@@ -33,9 +33,10 @@ struct MovieAudio {
     ~MovieAudio() { if(device)device->Release();if(window)DestroyWindow(window); }
 };
 
-// The intro follows the music volume through this process's own audio session (the
-// helper is its own process, so nothing else is affected): the level holds whatever
-// Bink's buffers on the borrowed device make of BinkSetVolume, which stays normal.
+// This process's own audio session has the level and the mute that EnbNext has in
+// Windows, so the two stand at the same place in its list. The music's level of the
+// game's options is BinkSetVolume's: Bink's buffers on the borrowed device follow it
+// (measured with the session's meter: a quarter of it, a quarter of the peaks).
 struct SessionVolume {
     ISimpleAudioVolume* volume=nullptr;
     bool com=false;
@@ -45,7 +46,12 @@ struct SessionVolume {
         if(SUCCEEDED(CoCreateInstance(__uuidof(MMDeviceEnumerator),nullptr,CLSCTX_ALL,IID_PPV_ARGS(&devices)))
             && SUCCEEDED(devices->GetDefaultAudioEndpoint(eRender,eConsole,&device))
             && SUCCEEDED(device->Activate(__uuidof(IAudioSessionManager),CLSCTX_ALL,nullptr,reinterpret_cast<void**>(&sessions))))
+        {
             sessions->GetSimpleAudioVolume(nullptr,FALSE,&volume);
+            // In Windows' list of the programs that play it stands under this name while the film is there.
+            IAudioSessionControl* control=nullptr;
+            if(SUCCEEDED(sessions->GetAudioSessionControl(nullptr,0,&control))){control->SetDisplayName(L"EnbNext (film)",nullptr);control->Release();}
+        }
         if(sessions)sessions->Release(); if(device)device->Release(); if(devices)devices->Release();
     }
     void Set(float level,bool muted) { if(volume){volume->SetMasterVolume(level,nullptr);volume->SetMute(muted,nullptr);} }
@@ -59,9 +65,15 @@ static bool Write(const void* data, DWORD count) {
     while(count) { DWORD n=0; if(!WriteFile(GetStdHandle(STD_OUTPUT_HANDLE),p,count,&n,nullptr)||!n)return false; p+=n;count-=n; }
     return true;
 }
+static bool Read(void* data, DWORD count) {
+    auto* p=static_cast<BYTE*>(data);
+    while(count) { DWORD n=0; if(!ReadFile(GetStdHandle(STD_INPUT_HANDLE),p,count,&n,nullptr)||!n)return false; p+=n;count-=n; }
+    return true;
+}
+static float Level(int of) { return of<=0?0.0f:of>=0x8000?1.0f:of/32768.0f; }
 template<class T> T Export(HMODULE library,const char* name) { return reinterpret_cast<T>(GetProcAddress(library,name)); }
 int wmain(int argc,wchar_t** argv) {
-    if(argc!=5&&argc!=6)return 2;
+    if(argc<5||argc>7)return 2;
     SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX|SEM_NOOPENFILEERRORBOX);
     HMODULE library=LoadLibraryExW(argv[1],nullptr,LOAD_WITH_ALTERED_SEARCH_PATH);
     Reply reply;
@@ -85,10 +97,10 @@ int wmain(int argc,wchar_t** argv) {
         if(FAILED(result) || !sound(reinterpret_cast<void*>(direct),reinterpret_cast<uint32_t>(audio.device)))
             fprintf(stderr,"Intro audio unavailable (0x%08lX); continuing video.\n",static_cast<unsigned long>(FAILED(result)?result:E_FAIL));
     }
-    // The requested level is Bink's scale (0x8000 normal): the session takes it as a fraction.
-    int requestedVolume=static_cast<int>(wcstol(argv[4],nullptr,10));
-    float level=requestedVolume<=0?0.0f:requestedVolume>=0x8000?1.0f:requestedVolume/32768.0f;
-    bool muted=argc==6&&wcstol(argv[5],nullptr,10)!=0;
+    // Both of 0x8000: the music's, which Bink takes as it is, and the session's, a fraction.
+    int music=static_cast<int>(wcstol(argv[4],nullptr,10));if(music<0)music=0;if(music>0x8000)music=0x8000;
+    float level=argc==7?Level(static_cast<int>(wcstol(argv[6],nullptr,10))):1.0f;
+    bool muted=argc>=6&&wcstol(argv[5],nullptr,10)!=0;
     SessionVolume session; session.Open(); session.Set(level,muted); // before the movie (and its sound) opens
     int size=WideCharToMultiByte(CP_ACP,WC_NO_BEST_FIT_CHARS,argv[2],-1,nullptr,0,nullptr,nullptr);
     std::vector<char> path(size); BOOL replaced=FALSE;
@@ -99,14 +111,19 @@ int wmain(int argc,wchar_t** argv) {
     if(!movie->width||!movie->height||!movie->rate||!movie->divisor||bytes>UINT32_MAX){close(movie);Write(&reply,sizeof(reply));FreeLibrary(library);return 6;}
     std::vector<BYTE> pixels;
     try { pixels.resize(static_cast<size_t>(bytes)); } catch(...) {close(movie);Write(&reply,sizeof(reply));FreeLibrary(library);return 7;}
-    volume(movie,muted?0:0x8000);
+    volume(movie,muted?0:music);
     auto metadata=[&] {reply.width=movie->width;reply.height=movie->height;reply.frames=movie->frames;reply.frame=movie->frame;reply.rate=movie->rate;reply.divisor=movie->divisor;};
     reply.status=0;metadata();bool connected=Write(&reply,sizeof(reply)), first=true;
     while(connected) {
-        BYTE command=0;DWORD read=0;
-        if(!ReadFile(GetStdHandle(STD_INPUT_HANDLE),&command,1,&read,nullptr)||read!=1||(command!='P'&&command!='M'))break;
+        BYTE command=0;
+        if(!Read(&command,1))break;
+        if(command=='V') { // the player has moved the volume of EnbNext: no picture is asked for with it
+            BYTE to[2];if(!Read(to,2))break;
+            level=Level(to[0]|to[1]<<8);session.Set(level,muted);continue;
+        }
+        if(command!='P'&&command!='M')break;
         bool nextMuted=command=='M';
-        if(nextMuted!=muted){muted=nextMuted;session.Set(level,muted);volume(movie,muted?0:0x8000);}
+        if(nextMuted!=muted){muted=nextMuted;session.Set(level,muted);volume(movie,muted?0:music);}
         reply.bytes=0;reply.status=0;
         if(movie->frame>=movie->frames)reply.status=2;
         else if(wait(movie)==0||first) {

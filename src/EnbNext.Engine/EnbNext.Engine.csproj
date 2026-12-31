@@ -9,9 +9,9 @@
   <ItemGroup>
     <ProjectReference Include="../EnbNext.Client/EnbNext.Client.csproj" />
     <ProjectReference Include="../EnbNext.Rendering.OpenGL/EnbNext.Rendering.OpenGL.csproj" />
+    <ProjectReference Include="../EnbNext.RetailRender/EnbNext.RetailRender.csproj" />
     <PackageReference Include="Silk.NET.OpenAL" Version="2.23.0" />
     <PackageReference Include="Silk.NET.OpenAL.Soft.Native" Version="1.23.1" />
-    <PackageReference Include="NLayer" Version="3.0.1" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="EnbNext" />

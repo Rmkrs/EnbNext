@@ -236,9 +236,4 @@ public static class EnbRetailKeyIdentity
         0x5d => "Menu",
         _ => "",
     };
-
-    public static string Display(ushort code, ushort modifiers) =>
-        ((modifiers & 0x200) != 0 ? "Ctrl-" : "") +
-        ((modifiers & 0x400) != 0 ? "Alt-" : "") +
-        ((modifiers & 0x100) != 0 ? "Shift-" : "") + Name(code);
 }

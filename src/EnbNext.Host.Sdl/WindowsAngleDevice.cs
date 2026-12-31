@@ -31,6 +31,7 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
     private readonly delegate* unmanaged<nint,int,nint*,uint> queryDisplay,queryDevice;
     private readonly nint gles;
     private nint display,surface,context;
+    private nint d3dDevice; // ANGLE's ID3D11Device; it goes with the display
     private bool disposed;
 
     /// <summary>The LUID asked for (null: the card Windows picks for this program).</summary>
@@ -87,6 +88,7 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
         display=getPlatformDisplay(0x3202,0,attributes); // EGL_PLATFORM_ANGLE_ANGLE, default native display
         if(display==0)throw Failure("eglGetPlatformDisplayEXT");
         int major,minor;if(initialize(display,&major,&minor)==0)throw Failure("eglInitialize");
+        AngleProgramCache.Install(display,ProcAddress,queryString,AdapterScope());
         if(bindApi(0x30A0)==0)throw Failure("eglBindAPI"); // EGL_OPENGL_ES_API
         int* wanted=stackalloc int[]{0x3024,8,0x3023,8,0x3022,8,0x3021,8,0x3025,24,0x3026,8,0x3040,0x40,0x3033,4,None};
         nint* configs=stackalloc nint[64];int count;
@@ -108,6 +110,12 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
         if(luid is long requested&&requested!=AdapterLuid)
             throw new InvalidOperationException("ANGLE did not start on the chosen graphics card (it uses "+AdapterName+").");
     }
+    // Stored programs belong to this ANGLE build and the card it runs on.
+    private string AdapterScope()
+    {
+        try{return "angle C3E413E81F52F644 "+ActualAdapter().Name;}
+        catch(InvalidOperationException){return "angle C3E413E81F52F644 unknown";}
+    }
     private int Attribute(nint config,int name){int value=0;configAttribute(display,config,name,&value);return value;}
     private InvalidOperationException Failure(string operation)=>new($"{operation} failed (EGL error 0x{getError():X}).");
 
@@ -117,6 +125,7 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
         nint device=0,d3d=0;
         if(queryDisplay(display,0x322C,&device)==0||device==0||queryDevice(device,0x33A1,&d3d)==0||d3d==0)
             throw new InvalidOperationException("ANGLE's Direct3D 11 device is unavailable.");
+        d3dDevice=d3d;
         // The device belongs to ANGLE: query interfaces from it, never release it.
         Guid dxgiDevice=new("54ec77fa-1377-44e6-8c32-88fd5f44c84c");nint dxgi=0,adapter=0;
         try
@@ -133,6 +142,18 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
             return(luid,name);
         }
         finally{if(adapter!=0)WindowsGraphicsAdapters.Release(adapter);if(dxgi!=0)WindowsGraphicsAdapters.Release(dxgi);}
+    }
+
+    /// <summary>No context, or the driver took ANGLE's Direct3D 11 device away: ID3D11Device::GetDeviceRemovedReason (slot 39) is
+    /// S_OK as long as it is there. A device that is gone stays gone; every GL call on it does nothing.</summary>
+    internal bool Lost=>context==0||d3dDevice!=0&&((delegate* unmanaged<nint,int>)(*(nint**)d3dDevice)[39])(d3dDevice)<0;
+
+    /// <summary>A new device and context in place of a lost one. A failure leaves none.</summary>
+    internal void Remake(long? luid)
+    {
+        Destroy();
+        try{Create(luid);}
+        catch{Destroy();throw;}
     }
 
     /// <summary>Moves presentation to another card. Every GL object of the old context must already be released;
@@ -183,7 +204,7 @@ internal sealed unsafe class WindowsAngleDevice : IDisposable
             if(surface!=0)destroySurface(display,surface);
             terminate(display);
         }
-        context=surface=display=0;
+        context=surface=display=d3dDevice=0;
     }
     public void Dispose()
     {

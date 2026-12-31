@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Text;
 
 namespace EnbNext.Assets;
 
@@ -10,17 +9,16 @@ namespace EnbNext.Assets;
 /// </summary>
 public static class EnbRetailCrtFormat
 {
-    /// <summary>
-    /// Formats <paramref name="value"/> exactly as sprintf(buffer, format, (double)value) does.
-    /// Returns null when the native call has no defined result: a conversion that reads past the
-    /// one double argument, dereferences a non-null argument as a pointer, stores through %n, or
-    /// writes more than <paramref name="capacity"/> bytes (terminating NUL included) or past
-    /// _output's 512-byte conversion buffer.
-    /// </summary>
-    public static string? Format(string format, float value, int capacity = int.MaxValue)
+
+    /// <summary>The "%.&lt;precision&gt;f" digits of _output for one float pushed as a double (FLD float / FSTP double):
+    /// __cfltcvt 00A2E7BC to _cftof, no '#', the sign written by the conversion. False when the digits do not fit
+    /// <paramref name="destination"/>.</summary>
+    public static bool TryFormatFixed(float value, int precision, Span<char> destination, out int written)
     {
-        var output = new Output(capacity);
-        return Run(format, Promote(value), ref output) ? output.Text.ToString() : null;
+        Span<char> scratch = stackalloc char[512];
+        written = 0;
+        if (!FloatingPoint.TryConvert(Promote(value), 'f', precision, false, false, false, scratch, out int count) || count > destination.Length) return false;
+        scratch[..count].CopyTo(destination); written = count; return true;
     }
 
     // x87 FLD/FSTP promotion. A signaling NaN is quieted; every float maps to a normal double.
@@ -39,199 +37,6 @@ public static class EnbRetailCrtFormat
             return sign | (ulong)(1023 - 126 - shift) << 52 | (ulong)(fraction & 0x7fffff) << 29;
         }
         return sign | (ulong)(exponent - 127 + 1023) << 52 | (ulong)fraction << 29;
-    }
-
-    private struct Output(int capacity)
-    {
-        public readonly StringBuilder Text = new();
-        public bool Overflow;
-        public void Put(char ch)
-        {
-            if (Text.Length + 1 >= capacity) { Overflow = true; return; }
-            Text.Append(ch);
-        }
-        public void Pad(char ch, int count) { for (; count > 0 && !Overflow; count--) Put(ch); }
-    }
-
-    private struct Arguments(ulong bits)
-    {
-        private int _offset;
-        public bool Undefined;
-        public uint Int32()
-        {
-            if (_offset + 4 > 8) { Undefined = true; return 0; }
-            uint value = (uint)(bits >> (_offset * 8)); _offset += 4; return value;
-        }
-        public ulong Int64()
-        {
-            if (_offset != 0) { Undefined = true; return 0; }
-            _offset = 8; return bits;
-        }
-    }
-
-    // 00B17B98: class nibble (indexed by char - ' ') and next-state nibble (class * 8 + state).
-    private static ReadOnlySpan<byte> Table =>
-    [
-        0x06,0x00,0x00,0x06,0x00,0x01,0x00,0x00,0x10,0x00,0x03,0x06,0x00,0x06,0x02,0x10,
-        0x04,0x45,0x45,0x45,0x05,0x05,0x05,0x05,0x05,0x35,0x30,0x00,0x50,0x00,0x00,0x00,
-        0x00,0x20,0x28,0x38,0x50,0x58,0x07,0x08,0x00,0x37,0x30,0x30,0x57,0x50,0x07,0x00,
-        0x00,0x20,0x20,0x08,0x00,0x00,0x00,0x00,0x08,0x60,0x68,0x60,0x60,0x60,0x60,0x00,
-        0x00,0x70,0x70,0x78,0x78,0x78,0x78,0x08,0x07,0x08,0x00,0x00,0x07,0x00,0x08,0x08,
-        0x08,0x00,0x00,0x08,0x00,0x08,0x00,0x07,0x08,
-    ];
-
-    private static bool Run(string format, ulong argumentBits, ref Output output)
-    {
-        var args = new Arguments(argumentBits);
-        int state = 0, flags = 0, width = 0, precision = -1, prefixLength = 0, hexAdjust = 0, textLength = 0;
-        bool caps = false, suppressed = false, wideText = false;
-        char prefix0 = '\0', prefix1 = '\0';
-        for (int i = 0; i < format.Length && format[i] != '\0';)
-        {
-            char ch = format[i++];
-            int cls = ch < ' ' || ch > 'x' ? 0 : Table[ch - ' '] & 0xf;
-            state = Table[cls * 8 + state] >> 4;
-            switch (state)
-            {
-                case 0:
-                    // C-locale _pctype marks no lead bytes.
-                    output.Put(ch);
-                    break;
-                case 1:
-                    precision = -1; caps = false; suppressed = false; width = 0; prefixLength = 0; flags = 0; wideText = false;
-                    break;
-                case 2:
-                    flags |= ch switch { ' ' => 2, '#' => 0x80, '+' => 1, '-' => 4, '0' => 8, _ => 0 };
-                    break;
-                case 3:
-                    if (ch == '*')
-                    {
-                        width = unchecked((int)args.Int32());
-                        if (width < 0) { flags |= 4; width = unchecked(-width); }
-                    }
-                    else width = unchecked(ch - '0' + width * 10);
-                    break;
-                case 4:
-                    precision = 0;
-                    break;
-                case 5:
-                    if (ch == '*') { precision = unchecked((int)args.Int32()); if (precision < 0) precision = -1; }
-                    else precision = unchecked(ch - '0' + precision * 10);
-                    break;
-                case 6:
-                    if (ch == 'I')
-                    {
-                        if (i + 1 < format.Length && format[i] == '6' && format[i + 1] == '4') { i += 2; flags |= 0x8000; }
-                        else { state = 0; output.Put(ch); }
-                    }
-                    else flags |= ch switch { 'h' => 0x20, 'l' => 0x10, 'w' => 0x800, _ => 0 };
-                    break;
-                case 7:
-                    string text = string.Empty;
-                    switch (ch)
-                    {
-                        case 'C' or 'c':
-                            if (ch == 'C' && (flags & 0x830) == 0) flags |= 0x800;
-                            uint character = args.Int32();
-                            if ((flags & 0x810) == 0) text = ((char)(byte)character).ToString();
-                            // 00A3B6DA's C-locale branch converts only code points below 0x100.
-                            else if ((ushort)character < 0x100) text = ((char)(ushort)character).ToString();
-                            else suppressed = true;
-                            textLength = suppressed ? -1 : 1;
-                            break;
-                        case 'E' or 'G' or 'e' or 'f' or 'g':
-                            if (ch is 'E' or 'G') { caps = true; ch = (char)(ch + 0x20); }
-                            flags |= 0x40;
-                            if (precision < 0) precision = 6;
-                            else if (precision == 0 && ch == 'g') precision = 1;
-                            ulong bits = args.Int64();
-                            if (args.Undefined) return false;
-                            string? converted = FloatingPoint.Convert(bits, ch, precision, caps,
-                                (flags & 0x80) != 0 && precision == 0, ch == 'g' && (flags & 0x80) == 0);
-                            if (converted is null) return false;
-                            if (converted.Length > 0 && converted[0] == '-') { flags |= 0x100; converted = converted[1..]; }
-                            text = converted; textLength = text.Length;
-                            break;
-                        case 'S' or 's':
-                            if (ch == 'S' && (flags & 0x830) == 0) flags |= 0x800;
-                            int limit = precision == -1 ? int.MaxValue : precision;
-                            if (args.Int32() != 0) return false; // non-null pointer: undefined read
-                            if ((flags & 0x810) != 0) wideText = true;
-                            text = limit < 0 ? "(null)" : "(null)"[..Math.Min(limit, 6)];
-                            textLength = text.Length;
-                            break;
-                        case 'Z':
-                            if (args.Int32() != 0) return false;
-                            text = "(null)"; textLength = 6;
-                            break;
-                        case 'n':
-                            return false;
-                        case 'd' or 'i' or 'o' or 'p' or 'u' or 'X' or 'x':
-                            int radix = 10;
-                            if (ch is 'd' or 'i') flags |= 0x40;
-                            else if (ch == 'o') { radix = 8; if ((flags & 0x80) != 0) flags |= 0x200; }
-                            else if (ch is 'p' or 'X' or 'x')
-                            {
-                                if (ch == 'p') precision = 8;
-                                hexAdjust = ch == 'x' ? 0x27 : 7; radix = 16;
-                                if ((flags & 0x80) != 0) { prefix0 = '0'; prefix1 = (char)(hexAdjust + 'Q'); prefixLength = 2; }
-                            }
-                            ulong number;
-                            if ((flags & 0x8000) != 0) number = args.Int64();
-                            else
-                            {
-                                uint raw = args.Int32();
-                                number = (flags & 0x20) != 0
-                                    ? (flags & 0x40) != 0 ? (ulong)(long)(short)raw : raw & 0xffff
-                                    : (flags & 0x40) != 0 ? (ulong)(long)(int)raw : raw;
-                            }
-                            if (args.Undefined) return false;
-                            if ((flags & 0x40) != 0 && (long)number < 0) { flags |= 0x100; number = unchecked((ulong)-(long)number); }
-                            if ((flags & 0x8000) == 0) number &= 0xffffffff;
-                            if (precision < 0) precision = 1; else flags &= ~8;
-                            if (number == 0) prefixLength = 0;
-                            // Digits are written backwards from the end of the 512-byte buffer.
-                            if (precision > 512) return false;
-                            var digits = new StringBuilder();
-                            while (precision > 0 || number != 0)
-                            {
-                                precision--;
-                                int digit = (int)(number % (ulong)radix) + '0';
-                                number /= (ulong)radix;
-                                if (digit > '9') digit += hexAdjust;
-                                digits.Insert(0, (char)digit);
-                            }
-                            if ((flags & 0x200) != 0 && (digits.Length == 0 || digits[0] != '0')) digits.Insert(0, '0');
-                            if (digits.Length > 512) return false;
-                            text = digits.ToString(); textLength = text.Length;
-                            break;
-                        default:
-                            // A type character without a handler ('B') outputs the previous field length;
-                            // only a first conversion (length 0) reads nothing.
-                            if (textLength != 0) return false;
-                            break;
-                    }
-                    if (args.Undefined) return false;
-                    if (!suppressed)
-                    {
-                        if ((flags & 0x40) != 0 && ((flags & 0x100) != 0 || (flags & 3) != 0))
-                        {
-                            prefix0 = (flags & 0x100) != 0 ? '-' : (flags & 1) != 0 ? '+' : ' ';
-                            prefixLength = 1;
-                        }
-                        int padding = unchecked(width - prefixLength - text.Length);
-                        if ((flags & 0xc) == 0) output.Pad(' ', padding);
-                        if (prefixLength > 0) output.Put(prefix0);
-                        if (prefixLength > 1) output.Put(prefix1);
-                        if ((flags & 8) != 0 && (flags & 4) == 0) output.Pad('0', padding);
-                        foreach (char c in text) { if (wideText && c >= 0x100) break; output.Put(c); }
-                        if ((flags & 4) != 0) output.Pad(' ', padding);
-                    }
-                    break;
-            }
-            if (output.Overflow) return false;
-        }
-        return !output.Overflow;
     }
 
     /// <summary>__cfltcvt 00A2E7BC with _cftoe/_cftof/_cftog, _fltout2 and $I10_OUTPUT.</summary>
@@ -258,19 +63,21 @@ public static class EnbRetailCrtFormat
             }
         }
 
+        [System.Runtime.CompilerServices.InlineArray(18)]
+        private struct MantissaDigits {private char _first;}
         private struct Decimal
         {
             public char Sign;
             public int Point;
-            public string Mantissa;
+            public MantissaDigits Mantissa;
+            public int MantissaLength;
         }
-
-        public static string? Convert(ulong bits, char kind, int precision, bool caps, bool forcePoint, bool cropZeros)
+        public static bool TryConvert(ulong bits,char kind,int precision,bool caps,bool forcePoint,bool cropZeros,
+            Span<char> chars,out int length)
         {
-            // Every write is at most a few dozen bytes beyond the precision, so a larger
-            // precision always overruns _output's 512-byte buffer.
-            if (precision > 4 * BufferSize) return null;
-            var buffer = new Buffer { Chars = new char[precision + 128] };
+            length=0;
+            chars.Clear();
+            var buffer = new Buffer { Chars = chars };
             Decimal value = Output(bits);
             switch (kind)
             {
@@ -296,14 +103,14 @@ public static class EnbRetailCrtFormat
             }
             if (forcePoint) ForceDecimalPoint(ref buffer);
             if (cropZeros) CropZeros(ref buffer);
-            if (buffer.Highest > BufferSize) return null;
-            return new string(buffer.Chars[..buffer.Length(0)]);
+            if (buffer.Highest > BufferSize) return false;
+            length=buffer.Length(0);return true;
         }
 
         // 00A3D6A4 _fptostr
         private static void ToString(ref Buffer buffer, int start, int digits, ref Decimal value)
         {
-            string mantissa = value.Mantissa;
+            ReadOnlySpan<char> mantissa=value.Mantissa[..value.MantissaLength];
             int m = 0, p = start + 1;
             buffer[start] = '0';
             int remaining = digits;
@@ -416,6 +223,12 @@ public static class EnbRetailCrtFormat
             do { c = buffer[source++]; buffer[++p] = c; } while (c != '\0');
         }
 
+        private static Decimal DecimalValue(char sign,int point,ReadOnlySpan<char> digits)
+        {
+            var value=new Decimal{Sign=sign,Point=point,MantissaLength=digits.Length};
+            digits.CopyTo(value.Mantissa);return value;
+        }
+
         // 00A3D71B _fltout2 = 00A3D777 __dtold + 00A3F4C7 $I10_OUTPUT(ld, 17, 0)
         private static Decimal Output(ulong bits)
         {
@@ -426,7 +239,7 @@ public static class EnbRetailCrtFormat
             int exponent;
             if (biased == 0)
             {
-                if ((high & 0xfffff) == 0 && low == 0) return new Decimal { Sign = ' ', Point = 0, Mantissa = "0" };
+                if ((high & 0xfffff) == 0 && low == 0) return DecimalValue(' ',0,"0");
                 exponent = 0x3c01; manHigh = 0;
             }
             else exponent = biased == 0x7ff ? 0x7fff : (int)biased + 0x3c00;
@@ -443,7 +256,7 @@ public static class EnbRetailCrtFormat
                     special = sign == '-' && manHigh == 0xc0000000 ? manLow == 0 ? "1#IND" : "1#QNAN"
                         : manHigh == 0x80000000 && manLow == 0 ? "1#INF" : "1#QNAN";
                 else special = "1#SNAN";
-                return new Decimal { Sign = sign, Point = 1, Mantissa = special };
+                return DecimalValue(sign,1,special);
             }
             int point = unchecked((short)(((((uint)expn >> 8) + (manHigh >> 24) * 2) * 0x4d - 0x134312f4 + (uint)expn * 0x4d10) >> 16));
             Span<byte> number = stackalloc byte[14];
@@ -480,23 +293,46 @@ public static class EnbRetailCrtFormat
             else
             {
                 while (last >= 0 && digits[last] == '0') last--;
-                if (last < 0) return new Decimal { Sign = ' ', Point = 0, Mantissa = "0" };
+                if (last < 0) return DecimalValue(' ',0,"0");
             }
-            return new Decimal { Sign = sign, Point = point, Mantissa = new string(digits[..(last + 1)]) };
+            return DecimalValue(sign,point,digits[..(last+1)]);
         }
 
         // 00BD3010 (+10^n) and 00BD3170 (-10^n): two base-eight groups reach every promoted binary32.
-        private static ReadOnlySpan<byte> Positive => Convert(
-            "000000000000000000a00240000000000000000000c80540000000000000000000fa08400000000000000000409c0c40" +
-            "000000000000000050c30f40000000000000000024f412400000000000000080969816400000000000000020bcbe1940" +
-            "000000000004bfc91b8e3440000000a1edccce1bc2d34e4020f09eb5702ba8adc59d6940d05dfd25e51a8e4f19eb8340" +
-            "7196d795430e058d29af9e40f9bfa044ed81128f8182b940");
-        private static ReadOnlySpan<byte> Negative => Convert(
-            "cdcccdccccccccccccccfb3f713d0ad7a3703d0ad7a3f83f5a643bdf4f8d976e1283f53fc3d32c6519e25817b7d1f13f" +
-            "d00f2384471b47acc5a7ee3f40a6b6696caf05bd3786eb3f333dbc427ae5d594bfd6e73fc2fdfdce61841177ccabe43f" +
-            "2f4c5be14dc4be9495e6c93f92c4533b7544cd14be9aaf3fde67ba943945ad1eb1cf943f2423c6e2bcba3b31618b7a3f" +
-            "615559c17eb1537c12bb5f3fd7ee2f8d06be928515fb443f");
-        private static byte[] Convert(string hex) => System.Convert.FromHexString(hex);
+        private static ReadOnlySpan<byte> Positive =>
+        [
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xa0,0x02,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xc8,0x05,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xfa,0x08,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x40,0x9c,0x0c,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x50,0xc3,0x0f,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x24,0xf4,0x12,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x80,0x96,0x98,0x16,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x20,0xbc,0xbe,0x19,0x40,
+            0x00,0x00,0x00,0x00,0x00,0x04,0xbf,0xc9,0x1b,0x8e,0x34,0x40,
+            0x00,0x00,0x00,0xa1,0xed,0xcc,0xce,0x1b,0xc2,0xd3,0x4e,0x40,
+            0x20,0xf0,0x9e,0xb5,0x70,0x2b,0xa8,0xad,0xc5,0x9d,0x69,0x40,
+            0xd0,0x5d,0xfd,0x25,0xe5,0x1a,0x8e,0x4f,0x19,0xeb,0x83,0x40,
+            0x71,0x96,0xd7,0x95,0x43,0x0e,0x05,0x8d,0x29,0xaf,0x9e,0x40,
+            0xf9,0xbf,0xa0,0x44,0xed,0x81,0x12,0x8f,0x81,0x82,0xb9,0x40,
+        ];
+        private static ReadOnlySpan<byte> Negative =>
+        [
+            0xcd,0xcc,0xcd,0xcc,0xcc,0xcc,0xcc,0xcc,0xcc,0xcc,0xfb,0x3f,
+            0x71,0x3d,0x0a,0xd7,0xa3,0x70,0x3d,0x0a,0xd7,0xa3,0xf8,0x3f,
+            0x5a,0x64,0x3b,0xdf,0x4f,0x8d,0x97,0x6e,0x12,0x83,0xf5,0x3f,
+            0xc3,0xd3,0x2c,0x65,0x19,0xe2,0x58,0x17,0xb7,0xd1,0xf1,0x3f,
+            0xd0,0x0f,0x23,0x84,0x47,0x1b,0x47,0xac,0xc5,0xa7,0xee,0x3f,
+            0x40,0xa6,0xb6,0x69,0x6c,0xaf,0x05,0xbd,0x37,0x86,0xeb,0x3f,
+            0x33,0x3d,0xbc,0x42,0x7a,0xe5,0xd5,0x94,0xbf,0xd6,0xe7,0x3f,
+            0xc2,0xfd,0xfd,0xce,0x61,0x84,0x11,0x77,0xcc,0xab,0xe4,0x3f,
+            0x2f,0x4c,0x5b,0xe1,0x4d,0xc4,0xbe,0x94,0x95,0xe6,0xc9,0x3f,
+            0x92,0xc4,0x53,0x3b,0x75,0x44,0xcd,0x14,0xbe,0x9a,0xaf,0x3f,
+            0xde,0x67,0xba,0x94,0x39,0x45,0xad,0x1e,0xb1,0xcf,0x94,0x3f,
+            0x24,0x23,0xc6,0xe2,0xbc,0xba,0x3b,0x31,0x61,0x8b,0x7a,0x3f,
+            0x61,0x55,0x59,0xc1,0x7e,0xb1,0x53,0x7c,0x12,0xbb,0x5f,0x3f,
+            0xd7,0xee,0x2f,0x8d,0x06,0xbe,0x92,0x85,0x15,0xfb,0x44,0x3f,
+        ];
 
         // 00A3F97A __multtenpow12(ld, power, 1)
         private static void MultiplyTenPower(Span<byte> number, int power)

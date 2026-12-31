@@ -65,25 +65,34 @@ internal sealed class Net7SiteAccounts : IDisposable
         {
             using var document=JsonDocument.Parse(json);
             var result=document.RootElement.GetProperty("result");
-            var accounts=result.GetProperty("accounts").EnumerateArray().ToArray();var avatars=result.GetProperty("avatars").EnumerateArray().ToArray();
+            var accounts=result.GetProperty("accounts");var avatars=result.GetProperty("avatars");
             var ids=new HashSet<int>();var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            var output=new Dictionary<int,SavedGameAccount>();
-            foreach(var a in accounts)
+            // Each account's five slots are filled in place and published once, in slot order.
+            var output=new Dictionary<int,(string Name,SavedGameCharacter?[] Slots)>();
+            foreach(var a in accounts.EnumerateArray())
             {
                 int id=Number(a,"id");string name=a.GetProperty("username").GetString()!.Trim();
                 if(id<=0||name.Length==0||!ids.Add(id)||!names.Add(name))throw new FormatException();
-                output.Add(id,new(Guid.Empty,"sunrise.net-7.org",name,[]));
+                output.Add(id,(name,new SavedGameCharacter?[5]));
             }
             var avatarIds=new HashSet<int>();var avatarNames=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var slots=new HashSet<(int,int)>();
-            foreach(var a in avatars)
+            foreach(var a in avatars.EnumerateArray())
             {
                 int id=Number(a,"id"),account=Number(a,"account_id"),slot=Number(a,"slot");var info=a.GetProperty("avatar");string name=info.GetProperty("name").GetString()!.Trim();
                 if(id<=0||slot is <0 or >4||name.Length==0||!output.ContainsKey(account)||!avatarIds.Add(id)||!avatarNames.Add(name)||!slots.Add((account,slot)))throw new FormatException();
                 string? Text(string key)=>info.TryGetProperty(key,out var value)&&value.ValueKind==JsonValueKind.String?value.GetString():null;
                 string? profession=Text("prof");
-                var owner=output[account];output[account]=owner with {Characters=[..owner.Characters,new(slot,name,Text("race"),profession)]};
+                output[account].Slots[slot]=new(slot,name,Text("race"),profession);
             }
-            return output.Values.Select(a=>a with {Characters=a.Characters.OrderBy(c=>c.Slot).ToArray()}).ToArray();
+            var saved=new SavedGameAccount[output.Count];int at=0;
+            foreach(var (accountName,accountSlots) in output.Values)
+            {
+                int count=0;foreach(var c in accountSlots)if(c is not null)count++;
+                var characters=new SavedGameCharacter[count];count=0;
+                foreach(var c in accountSlots)if(c is not null)characters[count++]=c;
+                saved[at++]=new(Guid.Empty,"sunrise.net-7.org",accountName,characters);
+            }
+            return saved;
         }
         catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException or NullReferenceException)
         {throw new IOException("Net-7.org returned an incomplete or inconsistent account list. No saved accounts were changed.");}

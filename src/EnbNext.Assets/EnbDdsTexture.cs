@@ -12,7 +12,7 @@ namespace EnbNext.Assets;
 /// </summary>
 public sealed class EnbDdsTexture
 {
-    private delegate EnbColor32[] DecodeMipDelegate(ReadOnlySpan<byte> blocks, int width, int height);
+    private delegate ReadOnlyMemory<EnbColor32> DecodeMipDelegate(ReadOnlySpan<byte> blocks, int width, int height);
     private const uint DdsMagic = 0x20534444; // "DDS "
     private const uint Dxt1FourCc = 0x31545844; // "DXT1"
     private const uint Dxt3FourCc = 0x33545844; // "DXT3"
@@ -34,23 +34,54 @@ public sealed class EnbDdsTexture
     public int Height { get; }
     public IReadOnlyList<EnbTextureMipLevel> MipLevels => _mipLevels;
 
-    internal EnbColor32[] CopyPixels() => _mipLevels[0].CopyPixels();
-
-    internal EnbTextureMipLevel[] CopyMipLevels()
-        => _mipLevels.Select(static level => level.Clone()).ToArray();
-
     public static bool TryDecodeDxt1(ReadOnlySpan<byte> bytes, out EnbDdsTexture texture)
         => TryDecodeBlockCompressed(bytes, Dxt1FourCc, 8, DecodeDxt1Mip, out texture);
 
     /// <summary>Adjust endpoints before interpolation, preserving the authored
     /// DXT1 palette mode. Reinterpreting shifted endpoint ordering creates holes
-    /// in opaque gas textures. Decoded GPU uploads also handle equal endpoints
-    /// without inventing a replacement compressed color.</summary>
+    /// in opaque gas textures. The result stays compressed, as retail's shifted
+    /// blocks do (009A142A copies blocks into the device texture): where the shift
+    /// reverses a block's endpoint order, the endpoints are swapped and its
+    /// selectors remapped so that every texel keeps the colour it had.</summary>
     public static bool TryDecodeDxt1Hsv(ReadOnlySpan<byte> bytes, Vector3 shift, out EnbDdsTexture texture)
     {
         texture = default!;
-        return TryDecodeBlockCompressed(bytes, Dxt1FourCc, 8,
-            (blocks, width, height) => DecodeDxt1Mip(blocks, width, height, shift), out texture, retainCompressed: false);
+        if (!EnbCurrentRetailHsvRuntime.ChangesDdsColor(shift)) return TryDecodeDxt1(bytes, out texture);
+        if (bytes.Length < HeaderLength) return false;
+        // The shifted copy is native scratch, freed once it is decoded.
+        using var scratch = EnbNativeScratch<byte>.Rent(bytes.Length);
+        var shifted = scratch.Span;
+        bytes.CopyTo(shifted);
+        ShiftDxt1Blocks(shifted[HeaderLength..], shift);
+        return TryDecodeDxt1(shifted, out texture);
+    }
+
+    // Every whole 8-byte block after the header: endpoints shifted, the authored palette mode kept.
+    private static void ShiftDxt1Blocks(Span<byte> blocks, Vector3 shift)
+    {
+        using var shifter = new EnbCurrentRetailHsvRuntime.Rgb565Shift(shift);
+        for (int offset = 0; offset + 8 <= blocks.Length; offset += 8)
+        {
+            var block = blocks.Slice(offset, 8);
+            ushort color0 = BinaryPrimitives.ReadUInt16LittleEndian(block);
+            ushort color1 = BinaryPrimitives.ReadUInt16LittleEndian(block[2..]);
+            uint indices = BinaryPrimitives.ReadUInt32LittleEndian(block[4..]);
+            ushort shifted0 = shifter.Apply(color0);
+            ushort shifted1 = shifter.Apply(color1);
+            if (color0 > color1)
+            {
+                // Four colours. Reversed: swap, and 0<->1, 2<->3 name the same colours.
+                if (shifted0 < shifted1) { (shifted0, shifted1) = (shifted1, shifted0); indices ^= 0x55555555u; }
+                // Equal: all four colours are one colour, but the block now reads as three colours plus
+                // transparent, so selector 3 becomes 0.
+                else if (shifted0 == shifted1) { uint both = indices & (indices >> 1) & 0x55555555u; indices &= ~(both | both << 1); }
+            }
+            // Three colours plus transparent. Reversed: swap, and 0<->1 (the midpoint and transparent stay).
+            else if (shifted0 > shifted1) { (shifted0, shifted1) = (shifted1, shifted0); indices ^= ~(indices >> 1) & 0x55555555u; }
+            BinaryPrimitives.WriteUInt16LittleEndian(block, shifted0);
+            BinaryPrimitives.WriteUInt16LittleEndian(block[2..], shifted1);
+            BinaryPrimitives.WriteUInt32LittleEndian(block[4..], indices);
+        }
     }
 
     public static bool TryDecodeDxt5(ReadOnlySpan<byte> bytes, out EnbDdsTexture texture)
@@ -65,15 +96,6 @@ public sealed class EnbDdsTexture
         => TryDecodeBlockCompressed(bytes, 0x32545844, 16, DecodeDxt3Mip, out texture);
     public static bool TryDecodeDxt4(ReadOnlySpan<byte> bytes, out EnbDdsTexture texture)
         => TryDecodeBlockCompressed(bytes, 0x34545844, 16, DecodeDxt5Mip, out texture);
-
-    /// <summary>Native20->21 creates opaque alpha in every block. For this
-    /// conversion the BC2 color block and opaque alpha are retained.</summary>
-    public static bool TryDecodeDxt1AsDxt2Hsv(ReadOnlySpan<byte> bytes,Vector3 shift,out EnbDdsTexture texture)
-    {
-        texture=default!;
-        return EnbCurrentRetailHsvRuntime.TryConvertDxt1ToDxt2(bytes,shift,out var converted) &&
-            TryDecodeBlockCompressed(converted,0x32545844,16,DecodeDxt3Mip,out texture);
-    }
 
     private static bool TryDecodeBlockCompressed(
         ReadOnlySpan<byte> bytes,
@@ -132,7 +154,7 @@ public sealed class EnbDdsTexture
             // CPU pixels remain available to asset consumers, but must not
             // replace the hardware's compressed-format interpolation on upload.
             mipLevels[level] = retainCompressed
-                ? new EnbTextureMipLevel(mipWidth,mipHeight,expectedFourCc,bytes.Slice(sourceOffset,mipLength).ToArray())
+                ? new EnbTextureMipLevel(mipWidth,mipHeight,expectedFourCc,EnbAssetStorage.BufferCopy(bytes.Slice(sourceOffset,mipLength)))
                 : new EnbTextureMipLevel(mipWidth, mipHeight, decodeMip(bytes.Slice(sourceOffset,mipLength),mipWidth,mipHeight));
             sourceOffset += mipLength;
             mipWidth = Math.Max(1, mipWidth / 2);
@@ -144,22 +166,50 @@ public sealed class EnbDdsTexture
     }
 
     internal static EnbColor32[] DecodeCompressedMip(ReadOnlySpan<byte> blocks,int width,int height,uint fourCc)
-        => fourCc switch
+    {
+        var pixels = EnbAssetStorage.Array<EnbColor32>(checked(width * height));
+        DecodeCompressedMipInto(blocks,width,height,fourCc,pixels);
+        return pixels;
+    }
+
+    /// <summary>Decodes a mip into <paramref name="pixels"/>, which holds exactly width*height pixels.</summary>
+    internal static void DecodeCompressedMipInto(ReadOnlySpan<byte> blocks,int width,int height,uint fourCc,Span<EnbColor32> pixels)
+    {
+        if (pixels.Length != checked(width * height)) throw new ArgumentException("The destination is not the size of the mip.", nameof(pixels));
+        switch (fourCc)
         {
-            0x31545844 => DecodeDxt1Mip(blocks,width,height),
-            0x32545844 or 0x33545844 => DecodeDxt3Mip(blocks,width,height),
-            0x34545844 or 0x35545844 => DecodeDxt5Mip(blocks,width,height),
-            _ => throw new InvalidDataException("Unsupported retained compressed mip format."),
-        };
+            case 0x31545844: DecodeDxt1MipInto(blocks,width,height,Vector3.Zero,pixels); break;
+            case 0x32545844 or 0x33545844: DecodeDxt3MipInto(blocks,width,height,pixels); break;
+            case 0x34545844 or 0x35545844: DecodeDxt5MipInto(blocks,width,height,pixels); break;
+            default: throw new InvalidDataException("Unsupported retained compressed mip format.");
+        }
+    }
 
-    private static EnbColor32[] DecodeDxt1Mip(ReadOnlySpan<byte> blocks, int width, int height)
-        => DecodeDxt1Mip(blocks, width, height, Vector3.Zero);
+    private static ReadOnlyMemory<EnbColor32> DecodeDxt1Mip(ReadOnlySpan<byte> blocks, int width, int height)
+    {
+        var pixels = EnbAssetStorage.Buffer<EnbColor32>(checked(width * height));
+        DecodeDxt1MipInto(blocks, width, height, Vector3.Zero, pixels.Span);
+        return pixels;
+    }
 
-    private static EnbColor32[] DecodeDxt1Mip(ReadOnlySpan<byte> blocks, int width, int height, Vector3 shift)
+    private static ReadOnlyMemory<EnbColor32> DecodeDxt3Mip(ReadOnlySpan<byte> blocks, int width, int height)
+    {
+        var pixels = EnbAssetStorage.Buffer<EnbColor32>(checked(width * height));
+        DecodeDxt3MipInto(blocks, width, height, pixels.Span);
+        return pixels;
+    }
+
+    private static ReadOnlyMemory<EnbColor32> DecodeDxt5Mip(ReadOnlySpan<byte> blocks, int width, int height)
+    {
+        var pixels = EnbAssetStorage.Buffer<EnbColor32>(checked(width * height));
+        DecodeDxt5MipInto(blocks, width, height, pixels.Span);
+        return pixels;
+    }
+
+    private static void DecodeDxt1MipInto(ReadOnlySpan<byte> blocks, int width, int height, Vector3 shift, Span<EnbColor32> pixels)
     {
         int blockWidth = (width + 3) / 4;
         int blockHeight = (height + 3) / 4;
-        var pixels = new EnbColor32[checked(width * height)];
         int blockOffset = 0;
         Span<EnbColor32> palette = stackalloc EnbColor32[4];
 
@@ -213,14 +263,11 @@ public sealed class EnbDdsTexture
                 }
             }
         }
-
-        return pixels;
     }
 
 
-    private static EnbColor32[] DecodeDxt3Mip(ReadOnlySpan<byte> blocks, int width, int height)
+    private static void DecodeDxt3MipInto(ReadOnlySpan<byte> blocks, int width, int height, Span<EnbColor32> pixels)
     {
-        var pixels = new EnbColor32[checked(width * height)];
         Span<EnbColor32> palette = stackalloc EnbColor32[4];
         int offset = 0;
         for (int by = 0; by < (height + 3) / 4; by++)
@@ -242,14 +289,12 @@ public sealed class EnbDdsTexture
                 pixels[(by * 4 + py) * width + bx * 4 + px] = new(rgb.R, rgb.G, rgb.B, alpha);
             }
         }
-        return pixels;
     }
 
-    private static EnbColor32[] DecodeDxt5Mip(ReadOnlySpan<byte> blocks, int width, int height)
+    private static void DecodeDxt5MipInto(ReadOnlySpan<byte> blocks, int width, int height, Span<EnbColor32> pixels)
     {
         int blockWidth = (width + 3) / 4;
         int blockHeight = (height + 3) / 4;
-        var pixels = new EnbColor32[checked(width * height)];
         int blockOffset = 0;
         Span<EnbColor32> colorPalette = stackalloc EnbColor32[4];
         Span<byte> alphaPalette = stackalloc byte[8];
@@ -311,8 +356,6 @@ public sealed class EnbDdsTexture
                 }
             }
         }
-
-        return pixels;
     }
 
     public EnbColor32 SampleBilinearWrap(float u, float v)

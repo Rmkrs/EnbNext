@@ -26,8 +26,6 @@ internal sealed class GroupLaunchSession(SavedLoginGroup group) : IDisposable
     private readonly ConcurrentQueue<(int Index,int Attempt,string State,string Error)> notifications=new();
     private readonly List<Task> readers=[];
     internal Task ReadersCompleted=>Task.WhenAll(readers);
-    // Owner revision 20 Nov: members no longer wait for the previous one to enter the game.
-    public int Next => Paused||Stopped?-1:Array.FindIndex(Members,m=>m.State=="Waiting");
     public bool Begin(int index)
     {
         var member=Members[index];if(member.State is "Starting" or "Online" || member.Process is {} process && !process.HasExited)return false;
@@ -40,12 +38,6 @@ internal sealed class GroupLaunchSession(SavedLoginGroup group) : IDisposable
     }
     public void Continue() { Paused=false;Stopped=false;Revision++; }
     public void Stop() { Stopped=true;Revision++; }
-    public void Skip()
-    {
-        int failed=Array.FindIndex(Members,m=>m.State=="Failed");
-        if(failed>=0)Report(failed,"Offline",Members[failed].Error);
-        Continue();
-    }
     public string Listen(int index)
     {
         string name="EnbNext-launch-"+Guid.NewGuid().ToString("N");int attempt=Members[index].Attempt;

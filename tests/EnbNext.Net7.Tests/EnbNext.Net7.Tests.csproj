@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <!-- The end of a background collection counts what is left of a thread's allocation block (up to 8 KB) as allocated by
+         that thread, so an exact GetAllocatedBytesForCurrentThread test can fail without an allocation (EnbSharedStaticsCollectionTests). -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>EnbNext.Net7.Tests</RootNamespace>
     <IsPackable>false</IsPackable>
@@ -12,6 +15,63 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Next's own speeches, where the program has them: beside itself. -->
+    <None Include="..\..\src\EnbNext.App\Assets\Audio\CharacterCreation\*.mp3" Link="Assets\Audio\CharacterCreation\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\EnbNext.App\DeviceLossRecovery.cs" Link="DeviceLossRecovery.cs" />
+    <Compile Include="..\..\src\EnbNext.App\GraphicsRemake.cs" Link="GraphicsRemake.cs" />
+    <Compile Include="..\..\src\EnbNext.App\UnhandledFaults.cs" Link="UnhandledFaults.cs" />
+    <Compile Include="..\..\src\EnbNext.App\CrashFile.cs" Link="CrashFile.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostDump.cs" Link="EnbHostDump.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostSilentEnd.cs" Link="EnbHostSilentEnd.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbBrowserPages.cs" Link="EnbBrowserPages.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostPages.cs" Link="EnbHostPages.cs" />
+    <Compile Include="..\..\src\EnbNext.App\CefBrowserService.cs" Link="CefBrowserService.cs" />
+    <Compile Include="..\..\src\EnbNext.App\CefNative.cs" Link="CefNative.cs" />
+    <Compile Include="..\..\src\EnbNext.App\BrowserPageRules.cs" Link="BrowserPageRules.cs" />
+    <Compile Include="..\..\src\EnbNext.App\BrowserPageInput.cs" Link="BrowserPageInput.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostFiles.cs" Link="EnbHostFiles.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostTextures.cs" Link="EnbHostTextures.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostScreenshots.cs" Link="EnbHostScreenshots.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostFilms.cs" Link="EnbHostFilms.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostKeys.cs" Link="EnbHostKeys.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostCard.cs" Link="EnbHostCard.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostWindow.cs" Link="EnbHostWindow.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostClient.cs" Link="EnbHostClient.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostProgram.cs" Link="EnbHostProgram.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostLogin.cs" Link="EnbHostLogin.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostUpdate.cs" Link="EnbHostUpdate.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostImport.cs" Link="EnbHostImport.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbCodePrewarm.cs" Link="EnbCodePrewarm.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbCefSwitches.cs" Link="EnbCefSwitches.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostFirstStart.cs" Link="EnbHostFirstStart.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostProxySwitches.cs" Link="EnbHostProxySwitches.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostOwnThings.cs" Link="EnbHostOwnThings.cs" />
+    <Compile Include="..\..\src\EnbNext.App\RetailBinkDecoder.cs" Link="RetailBinkDecoder.cs" />
+    <Compile Include="..\..\src\EnbNext.App\FfmpegVideoDecoder.cs" Link="FfmpegVideoDecoder.cs" />
+    <Compile Include="..\..\src\EnbNext.App\RetailVideoFont.cs" Link="RetailVideoFont.cs" />
+    <Compile Include="..\..\src\EnbNext.App\PortableVideoFont.cs" Link="PortableVideoFont.cs" />
+    <Compile Include="..\..\src\EnbNext.App\VideoFontLayout.cs" Link="VideoFontLayout.cs" />
+    <Compile Include="..\..\src\EnbNext.App\SdlHostSurface.cs" Link="SdlHostSurface.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbOwnFile.cs" Link="EnbOwnFile.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbGameUpdate.cs" Link="EnbGameUpdate.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbUpdateServer.cs" Link="EnbUpdateServer.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbUpdateLocks.cs" Link="EnbUpdateLocks.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostLaunch.cs" Link="EnbHostLaunch.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostReconnect.cs" Link="EnbHostReconnect.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostWayBack.cs" Link="EnbHostWayBack.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostConsole.cs" Link="EnbHostConsole.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostFaults.cs" Link="EnbHostFaults.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostReports.cs" Link="EnbHostReports.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostTold.cs" Link="EnbHostTold.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostGroups.cs" Link="EnbHostGroups.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostGroupLaunch.cs" Link="EnbHostGroupLaunch.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostSound.cs" Link="EnbHostSound.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbPlayerFolder.cs" Link="EnbPlayerFolder.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbIniMerge.cs" Link="EnbIniMerge.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbBytesFile.cs" Link="EnbBytesFile.cs" />
+    <Compile Include="..\..\src\EnbNext.App\DiagnosticFiles.cs" Link="DiagnosticFiles.cs" />
     <Compile Include="..\..\src\EnbNext.App\StartupLogin.cs" Link="StartupLogin.cs" />
     <Compile Include="..\..\src\EnbNext.App\SavedAccountStore.cs" Link="SavedAccountStore.cs" />
     <Compile Include="..\..\src\EnbNext.App\SavedGroupStore.cs" Link="SavedGroupStore.cs" />
@@ -21,13 +81,22 @@
     <Compile Include="..\..\src\EnbNext.App\MultiboxPeer.cs" Link="MultiboxPeer.cs" />
     <Compile Include="..\..\src\EnbNext.App\MultiboxPeer.Shortcuts.cs" Link="MultiboxPeer.Shortcuts.cs" />
     <Compile Include="..\..\src\EnbNext.App\MultiboxPeer.Combat.cs" Link="MultiboxPeer.Combat.cs" />
+    <Compile Include="..\..\src\EnbNext.App\Next*.cs" Link="%(Filename)%(Extension)" />
     <Compile Include="..\..\src\EnbNext.App\DiscordPresenceClient.cs" Link="DiscordPresenceClient.cs" />
     <Compile Include="..\..\src\EnbNext.App\DiscordPresenceActivity.cs" Link="DiscordPresenceActivity.cs" />
-    <Compile Include="..\..\src\EnbNext.App\LoginFailureFeedback.cs" Link="LoginFailureFeedback.cs" />
-    <Compile Include="..\..\src\EnbNext.App\StartupMovieCapture.cs" Link="StartupMovieCapture.cs" />
+    <Compile Include="..\..\src\EnbNext.App\EnbHostPresence.cs" Link="EnbHostPresence.cs" />
     <Compile Include="..\..\src\EnbNext.App\EnbStartupPreferences.cs" Link="EnbStartupPreferences.cs" />
     <Compile Include="..\..\src\EnbNext.App\EnbCharacterDisplayPreferences.cs" Link="EnbCharacterDisplayPreferences.cs" />
     <Compile Include="..\..\src\EnbNext.App\SessionDiagnosticLog.cs" Link="SessionDiagnosticLog.cs" />
+    <Compile Include="..\..\src\EnbNext.App\SdlScreenshot.cs" Link="SdlScreenshot.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\RecordingDX8Device.cs" Link="RetailRenderSupport\RecordingDX8Device.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\DX8SuccessCalls.cs" Link="RetailRenderSupport\DX8SuccessCalls.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\SharedStaticsScan.cs" Link="RetailRenderSupport\SharedStaticsScan.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\EnbAllocations.cs" Link="RetailRenderSupport\EnbAllocations.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\EnbTestProcessLimit.cs" Link="RetailRenderSupport\EnbTestProcessLimit.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\EnbTestPivot.cs" Link="RetailRenderSupport\EnbTestPivot.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\TestCaps.cs" Link="RetailRenderSupport\TestCaps.cs" />
+    <Compile Include="..\EnbNext.RetailRender.Tests\TestRenderObjClass.cs" Link="RetailRenderSupport\TestRenderObjClass.cs" />
     <ProjectReference Include="..\..\src\EnbNext.Assets\EnbNext.Assets.csproj" />
     <ProjectReference Include="..\..\src\EnbNext.Net7\EnbNext.Net7.csproj" />
     <ProjectReference Include="..\..\src\EnbNext.Presentation\EnbNext.Presentation.csproj" />
@@ -35,9 +104,10 @@
     <ProjectReference Include="..\..\src\EnbNext.Rendering.OpenGL\EnbNext.Rendering.OpenGL.csproj" />
     <ProjectReference Include="..\..\src\EnbNext.Client\EnbNext.Client.csproj" />
     <ProjectReference Include="..\..\src\EnbNext.Engine\EnbNext.Engine.csproj" />
+    <ProjectReference Include="..\..\src\EnbNext.Host.Sdl\EnbNext.Host.Sdl.csproj" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
-  <ItemGroup><ProjectReference Include="../EnbNext.TestSupport/EnbNext.TestSupport.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../EnbNext.TestSupport/EnbNext.TestSupport.csproj" /><ProjectReference Include="../EnbNext.DrawTrace/EnbNext.DrawTrace.csproj" /></ItemGroup>
   <ItemGroup></ItemGroup>
 </Project>

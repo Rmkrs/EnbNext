@@ -1,0 +1,77 @@
+== ItLooksAsTodays
+--
+- True
+- EnbUiRect(X 722.8, Y 230.4, Width 266, Height 113)
+> "two"
+  EnbOwnMissionTracker 722.8,230.4 266x113
+  picture 64x1 #7e66299857e0 722.8,230.4 266x113
+  icon "" 729,236 64x64 #FFD159 in 729,236 64x19
+  icon "" 793,217 64x64 #FFD159 in 793,236 25x19
+  icon "" 729,255 128x128 #D9D9D9 in 729,255 128x19
+  icon "" 857,236 128x128 #D9D9D9 in 857,255 95x19
+  icon "" 729,274 128x128 #D9D9D9 in 729,274 128x19
+  icon "" 857,255 128x128 #D9D9D9 in 857,274 124x19
+  icon "" 729,299 128x128 #FFD159 in 729,299 128x19
+  icon "" 857,280 128x128 #FFD159 in 857,299 90x19
+  icon "" 953,299 32x32 #FFED00 in 953,299 30x19
+  icon "" 729,318 64x64 #D9D9D9 in 729,318 64x19
+  icon "" 793,299 64x64 #D9D9D9 in 793,318 22x19
+  place 2/0 722.8,230.4 266x113 None
+  place 1/500 722.8,233.4 266x63 None "a text of 258 #140ee3bae91c"
+  place 1/501 722.8,296.4 266x44 None "a text of 189 #259cce490201"
+- [500, 501]
+- 11
+- True
+- EnbUiRect(X 722.8, Y 230.4, Width 266, Height 113)
+> "light"
+  =8
+  icon "" 729,299 128x128 #FFFF4C in 729,299 128x19
+  icon "" 857,280 128x128 #FFFF4C in 857,299 90x19
+  =6
+  mouse on 1/501 "a text of 189 #259cce490201"
+- [500, 501]
+- 11
+- True
+- EnbUiRect(X 722.8, Y 230.4, Width 266, Height 113)
+> "light"
+  =2
+  icon "" 729,236 64x64 #FFFF4C in 729,236 64x19
+  icon "" 793,217 64x64 #FFFF4C in 793,236 25x19
+  =4
+  icon "" 729,299 128x128 #FFD159 in 729,299 128x19
+  icon "" 857,280 128x128 #FFD159 in 857,299 90x19
+  =6
+  mouse on 1/500 "a text of 258 #140ee3bae91c"
+- [500, 501]
+- 11
+- True
+- EnbUiRect(X 522.8, Y 280.4, Width 266, Height 113)
+> "moved"
+  EnbOwnMissionTracker 522.8,280.4 266x113
+  picture 64x1 #7e66299857e0 522.8,280.4 266x113
+  icon "" 529,286 64x64 #FFD159 in 529,286 64x19
+  icon "" 593,267 64x64 #FFD159 in 593,286 25x19
+  icon "" 529,305 128x128 #D9D9D9 in 529,305 128x19
+  icon "" 657,286 128x128 #D9D9D9 in 657,305 95x19
+  icon "" 529,324 128x128 #D9D9D9 in 529,324 128x19
+  icon "" 657,305 128x128 #D9D9D9 in 657,324 124x19
+  icon "" 529,349 128x128 #FFD159 in 529,349 128x19
+  icon "" 657,330 128x128 #FFD159 in 657,349 90x19
+  icon "" 753,349 32x32 #FFED00 in 753,349 30x19
+  icon "" 529,368 64x64 #D9D9D9 in 529,368 64x19
+  icon "" 593,349 64x64 #D9D9D9 in 593,368 22x19
+  place 2/0 522.8,280.4 266x113 None
+  place 1/500 522.8,283.4 266x63 None "a text of 258 #140ee3bae91c"
+  place 1/501 522.8,346.4 266x44 None "a text of 189 #259cce490201"
+- [500, 501]
+- 11
+- True
+- EnbUiRect(X 522.8, Y 280.4, Width 266, Height 113)
+* "without its back" 15 #c417cd50d02f
+- [500, 501]
+- 11
+- True
+- EnbUiRect(X 522.8, Y 280.4, Width 266, Height 69)
+* "one" 9 #6ef8530554fd
+- [500]
+- 6

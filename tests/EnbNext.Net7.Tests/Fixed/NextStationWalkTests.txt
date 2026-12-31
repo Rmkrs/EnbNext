@@ -1,0 +1,145 @@
+== FreeMovementIsTodays
+--
+- -0.16
+- 0.16
+- -0.32
+- 0.32
+- -0.48
+- 0.48
+- -0.64
+- 0.64
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.785
+- 0.785
+- -0.625
+- 0.625
+- -0.465
+- 0.465
+- -0.305
+- 0.305
+- -0.145
+- 0.145
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 3592 more #e2ad67b9bd06
+== TheMapIsTodays
+--
+- (0, 0, 131, 257, Vector2(X 18.677, Y -128.387), 33667 bytes #8171b3cbb334)
+- [("a text of 8 #cb5587783747", "To Main Deck", Door, Vector2(X 104.724, Y -0.032)), ("a text of 12 #61004f742f8e", "Analyze", Terminal, Vector2(X 103.79, Y 18.288)), ("a text of 12 #2ccb0a5f88e4", "Training", Terminal, Vector2(X 103.79, Y -18.009))]
+- [(1, Vector2(X 104.724, Y -0.032), Vector2(X 1, Y 0), 41.453)]
+- (0, 1, 143, 181, Vector2(X -92.269, Y -90.254), 25883 bytes #81be622a7b88)
+- [("a text of 8 #0c9d03ee0a3f", "To Hangar", Door, Vector2(X -48.123, Y 0.079)), ("a text of 8 #bbacefced7d3", "To Bazaar", Door, Vector2(X 0.202, Y -46.108)), ("a text of 8 #62f3f3507c63", "To Lounge", Door, Vector2(X 0.198, Y 46.31)), ("a text of 7 #a71d73204e0a", "a text of 10 #68dd38306e2c", Character, Vector2(X -2.362, Y 28.196)), ("a text of 7 #3c34f17805c0", "a text of 10 #05401f26c7ca", Character, Vector2(X 34.734, Y -2.787)), ("a text of 8 #f222ec4ea129", "a text of 11 #59a45bb89af3", Character, Vector2(X -14.265, Y -13.131)), ("a text of 8 #6d1e7b348aeb", "a text of 11 #13232782bb14", Character, Vector2(X -17.486, Y 11.489)), ("a text of 8 #3ab33447f532", "a text of 11 #7ed2c14386a4", Character, Vector2(X -26.527, Y 19.133)), ("a text of 8 #747c87da9374", "a text of 11 #66c975a1ed49", Character, Vector2(X 26.179, Y 25.526)), ("a text of 7 #57efccca6153", "a text of 10 #7b963f7edba3", Character, Vector2(X 21.575, Y -23.713)), ("npc/1/3", "a text of 10 #0528cc389cd9", Character, Vector2(X 2.33, Y -41.045)), ("a text of 7 #de145709c6b1", "a text of 10 #a63428f26beb", Character, Vector2(X -29.299, Y -22.625)), ("a text of 7 #87bda8c84495", "a text of 10 #a6bc016c1919", Character, Vector2(X -34.648, Y -6.615)), ("a text of 7 #9e33da01886a", "a text of 10 #7a56cf68f969", Character, Vector2(X -20.566, Y 25.564)), ("a text of 7 #d650da46536c", "a text of 10 #8277613ec287", Character, Vector2(X 21.826, Y 9.832)), ("a text of 7 #129b8fdf7615", "a text of 10 #47e53e628426", Character, Vector2(X 31.563, Y -16.148)), ("a text of 7 #793911bb86a8", "a text of 10 #7397d8f4754d", Character, Vector2(X 5.784, Y -25.025)), ("a text of 12 #73ef23935c74", "Refining", Terminal, Vector2(X 13.295, Y 31.436)), ("a text of 12 #1fc5785dfb4d", "Analyze", Terminal, Vector2(X -11.295, Y 32.086)), ("a text of 12 #64289b85adc9", "Manufacturing", Terminal, Vector2(X -10.678, Y -31.665)), ("a text of 12 #f370ba86fc7f", "Jobs", Terminal, Vector2(X 14.343, Y -33.186))]
+- [(0, Vector2(X -48.123, Y 0.079), Vector2(X -1, Y 0), 41.646), (2, Vector2(X 0.202, Y -46.108), Vector2(X 0, Y -1), 41.646), (3, Vector2(X 0.198, Y 46.31), Vector2(X 0, Y 1), 41.936)]
+- (0, 2, 278, 160, Vector2(X -225.988, Y -66.228), 44480 bytes #b8b7cbce4987)
+- [("a text of 8 #435f278878d9", "To Main Deck", Door, Vector2(X -0.009, Y 49.277)), ("a text of 7 #03abf294fab0", "a text of 11 #73704f082058", Vendor, Vector2(X 9.401, Y 11.099)), ("a text of 7 #5ca4039a9db7", "a text of 11 #6c5ab6486c8e", Vendor, Vector2(X 36.082, Y 12.273)), ("a text of 8 #9d3bc9cdcce4", "a text of 11 #5f50c510628a", Vendor, Vector2(X 10.221, Y -40.178)), ("a text of 8 #37a63fb70c55", "a text of 11 #e4af71fcb623", Vendor, Vector2(X -16.209, Y 14.027)), ("a text of 8 #8bb9f8f28f4b", "a text of 11 #41b29db08c8c", Character, Vector2(X -8.882, Y 26.065)), ("a text of 8 #6713ef6a2e30", "a text of 11 #867f057327d6", Vendor, Vector2(X 11.23, Y 27.209)), ("a text of 7 #b1b8f0219419", "a text of 11 #6e54e2f0c097", Vendor, Vector2(X 33.437, Y 23.038)), ("npc/2/3", "a text of 11 #6389c8b32a46", Character, Vector2(X 34.329, Y -19.094)), ("a text of 7 #5e81a2a2ddd5", "a text of 11 #99b94399b005", Vendor, Vector2(X -182.627, Y -0.762)), ("a text of 7 #53039bedf2f5", "a text of 11 #6efd25404687", Vendor, Vector2(X 26.768, Y -30.943)), ("a text of 7 #5d0d7dd8b462", "a text of 11 #fac114cefc77", Vendor, Vector2(X -14.685, Y -15.271)), ("a text of 7 #9a3504862ce1", "a text of 11 #1257eaa428c7", Vendor, Vector2(X 25.062, Y 10.079)), ("a text of 7 #6dfc5fdbb3ef", "a text of 11 #700f23c8fb0e", Vendor, Vector2(X 21.032, Y -12.057)), ("a text of 7 #c5a8efe51a98", "a text of 11 #65b7a81be11e", Vendor, Vector2(X 4.823, Y -21.358)), ("a text of 12 #50e9c2c96f74", "Analyze", Terminal, Vector2(X 15.23, Y 34.79))]
+- [(1, Vector2(X -0.009, Y 49.277), Vector2(X 0, Y 1), 41.995)]
+- (0, 3, 94, 140, Vector2(X -22.431, Y -89.647), 13160 bytes #e942675499ca)
+- [("door/3/1", "To Main Deck", Door, Vector2(X 12.189, Y -45.501)), ("a text of 7 #782a680502ab", "a text of 11 #98bfddef71ed", Character, Vector2(X -12.065, Y -6.298)), ("a text of 7 #cffd1b05b478", "a text of 11 #e4f77afa6fd2", Character, Vector2(X 23.781, Y -33.379)), ("a text of 8 #54accb0ca22a", "a text of 11 #3190f30deb75", Character, Vector2(X -10.556, Y -14.985)), ("a text of 8 #69458fb4a228", "a text of 11 #7cdb24ddf7e3", Character, Vector2(X 36.46, Y 20.04)), ("a text of 8 #4d379a7fdff7", "a text of 11 #0612d8f41706", Character, Vector2(X 21.305, Y 8.126)), ("a text of 8 #cc42ef8f1f81", "a text of 11 #bd7fd8e219e1", Character, Vector2(X -7.01, Y 27.854)), ("a text of 7 #86a4baf4850d", "a text of 11 #f91cbed033e6", Character, Vector2(X 36.312, Y -18.77)), ("a text of 7 #9a6187664603", "a text of 11 #9c2c147cbf2e", Character, Vector2(X 31.061, Y 27.662)), ("a text of 7 #6d6d197ea0c4", "a text of 11 #f9bd9dde4357", Character, Vector2(X 30.641, Y -28.794)), ("a text of 7 #ba50f0dbd7b5", "a text of 11 #72cde0fcd9aa", Character, Vector2(X -8.027, Y -24.135)), ("a text of 7 #6b4a28bcd9d4", "a text of 11 #539a5ff095df", Character, Vector2(X 4.921, Y 17.956)), ("a text of 7 #0f33b35d8f0d", "a text of 11 #4cf96a16ee19", Character, Vector2(X 40.24, Y -10.385)), ("a text of 7 #d759df15be3d", "a text of 11 #6b42b1e4ffb4", Character, Vector2(X 23.345, Y -9.361)), ("a text of 7 #de73cf769723", "a text of 11 #6b9a543d9247", Character, Vector2(X 25.994, Y 32.924)), ("a text of 12 #6abd062c149f", "Intergalactic Net", Terminal, Vector2(X 18.926, Y 36.196)), ("a text of 12 #4d967638d609", "Customize Avatar", Terminal, Vector2(X -3.181, Y 36.287))]
+- [(1, Vector2(X 12.189, Y -45.501), Vector2(X 0, Y -1), 41.646)]
+- picture 460x280 #af8a78aab686
+- 1
+- Vector2(X -227.246, Y -227.277)
+- (1, 0, 689, 470, Vector2(X -557.344, Y -236.479), 323830 bytes #37b35a4d594c)
+- [("a text of 8 #cb5587783747", "To Main Deck", Door, Vector2(X 88.202, Y -1.207)), ("a text of 12 #61004f742f8e", "Analyze", Terminal, Vector2(X 88.867, Y 9.482)), ("a text of 12 #2ccb0a5f88e4", "Training", Terminal, Vector2(X 88.867, Y -11.601))]
+- [(1, Vector2(X 88.202, Y -1.207), Vector2(X 1, Y 0), 40.954)]
+- (1, 1, 354, 215, Vector2(X -117.08, Y -95.829), 76110 bytes #905b5dbc3cf4)
+- [("a text of 8 #0c9d03ee0a3f", "To Hangar", Door, Vector2(X -74.001, Y 11.257)), ("a text of 8 #bbacefced7d3", "To Bazaar", Door, Vector2(X -43.152, Y -42.237)), ("a text of 8 #62f3f3507c63", "To Lounge", Door, Vector2(X -43.396, Y 64.837)), ("a text of 7 #a71d73204e0a", "a text of 10 #68dd38306e2c", Character, Vector2(X -1.472, Y -35.524)), ("a text of 7 #3c34f17805c0", "a text of 10 #05401f26c7ca", Character, Vector2(X -51.372, Y 25.52)), ("a text of 8 #f222ec4ea129", "a text of 11 #59a45bb89af3", Character, Vector2(X 31.893, Y 53.978)), ("a text of 8 #6d1e7b348aeb", "a text of 11 #13232782bb14", Character, Vector2(X 34.69, Y -5.085)), ("a text of 8 #3ab33447f532", "a text of 11 #7ed2c14386a4", Character, Vector2(X -29.119, Y -36.399)), ("a text of 8 #747c87da9374", "a text of 11 #66c975a1ed49", Character, Vector2(X -54.013, Y -35.004)), ("a text of 7 #57efccca6153", "a text of 10 #7b963f7edba3", Character, Vector2(X -61.479, Y 35.531)), ("npc/1/3", "a text of 10 #0528cc389cd9", Character, Vector2(X -3.929, Y 11.866)), ("a text of 7 #de145709c6b1", "a text of 10 #a63428f26beb", Character, Vector2(X -0.553, Y 58.241)), ("a text of 7 #87bda8c84495", "a text of 10 #a6bc016c1919", Character, Vector2(X 62.603, Y 11.678)), ("a text of 7 #9e33da01886a", "a text of 10 #7a56cf68f969", Character, Vector2(X 30.922, Y -30.304)), ("a text of 7 #d650da46536c", "a text of 10 #8277613ec287", Character, Vector2(X -61.166, Y -14.31)), ("a text of 7 #129b8fdf7615", "a text of 10 #47e53e628426", Character, Vector2(X -37.928, Y 30.109)), ("a text of 7 #793911bb86a8", "a text of 10 #7397d8f4754d", Character, Vector2(X 33.446, Y 27.735)), ("a text of 12 #73ef23935c74", "Refining", Terminal, Vector2(X -54.423, Y -19.785)), ("a text of 12 #1fc5785dfb4d", "Analyze", Terminal, Vector2(X -29.832, Y -20.435)), ("a text of 12 #64289b85adc9", "Manufacturing", Terminal, Vector2(X -30.449, Y 43.316)), ("a text of 12 #f370ba86fc7f", "Jobs", Terminal, Vector2(X -55.47, Y 44.837))]
+- [(0, Vector2(X -74.001, Y 11.257), Vector2(X -1, Y 0), 40.578), (2, Vector2(X -43.152, Y -42.237), Vector2(X 0, Y -1), 41.092), (3, Vector2(X -43.396, Y 64.837), Vector2(X 0, Y 1), 40.834)]
+- (1, 2, 120, 160, Vector2(X -59.673, Y -59.684), 19200 bytes #5d3e72384984)
+- [("a text of 8 #435f278878d9", "To Main Deck", Door, Vector2(X -0.009, Y 56.378)), ("a text of 7 #03abf294fab0", "a text of 11 #73704f082058", Vendor, Vector2(X 37.412, Y 37.879)), ("a text of 7 #5ca4039a9db7", "a text of 11 #6c5ab6486c8e", Vendor, Vector2(X 51.981, Y -0.658)), ("a text of 8 #9d3bc9cdcce4", "a text of 11 #5f50c510628a", Vendor, Vector2(X -14.637, Y -20.98)), ("a text of 8 #37a63fb70c55", "a text of 11 #e4af71fcb623", Vendor, Vector2(X -33.016, Y 17.726)), ("a text of 8 #8bb9f8f28f4b", "a text of 11 #41b29db08c8c", Character, Vector2(X -8.731, Y 22.422)), ("a text of 8 #6713ef6a2e30", "a text of 11 #867f057327d6", Vendor, Vector2(X 5.798, Y 31.638)), ("a text of 7 #b1b8f0219419", "a text of 11 #6e54e2f0c097", Vendor, Vector2(X 37.187, Y -37.447)), ("npc/2/3", "a text of 11 #6389c8b32a46", Character, Vector2(X 0.149, Y -51.547)), ("a text of 7 #5e81a2a2ddd5", "a text of 11 #99b94399b005", Vendor, Vector2(X -36.193, Y -36.434)), ("a text of 7 #53039bedf2f5", "a text of 11 #6efd25404687", Vendor, Vector2(X -52.238, Y -0.39)), ("a text of 7 #5d0d7dd8b462", "a text of 11 #fac114cefc77", Vendor, Vector2(X -36.972, Y 36.64)), ("a text of 7 #9a3504862ce1", "a text of 11 #1257eaa428c7", Vendor, Vector2(X 25.062, Y 10.079)), ("a text of 7 #6dfc5fdbb3ef", "a text of 11 #700f23c8fb0e", Vendor, Vector2(X 34.066, Y -18.357)), ("a text of 7 #c5a8efe51a98", "a text of 11 #65b7a81be11e", Vendor, Vector2(X 7.339, Y -20.808)), ("a text of 12 #50e9c2c96f74", "Analyze", Terminal, Vector2(X 14.692, Y 37.123))]
+- [(1, Vector2(X -0.009, Y 56.378), Vector2(X 0, Y 1), 40.438)]
+- (1, 3, 150, 190, Vector2(X -74.921, Y -114.836), 28500 bytes #6fe1897db816)
+- [("door/3/1", "To Main Deck", Door, Vector2(X 0.053, Y -71.757)), ("a text of 7 #782a680502ab", "a text of 11 #98bfddef71ed", Character, Vector2(X 33.485, Y 32.574)), ("a text of 7 #cffd1b05b478", "a text of 11 #e4f77afa6fd2", Character, Vector2(X 46.926, Y -0.857)), ("a text of 8 #54accb0ca22a", "a text of 11 #3190f30deb75", Character, Vector2(X -42.41, Y -17.179)), ("a text of 8 #69458fb4a228", "a text of 11 #7cdb24ddf7e3", Character, Vector2(X -41.23, Y 21.052)), ("a text of 8 #4d379a7fdff7", "a text of 11 #0612d8f41706", Character, Vector2(X -16.985, Y 43.415)), ("a text of 8 #cc42ef8f1f81", "a text of 11 #bd7fd8e219e1", Character, Vector2(X 19.521, Y 42.959)), ("a text of 7 #86a4baf4850d", "a text of 11 #f91cbed033e6", Character, Vector2(X 32.843, Y -33.425)), ("a text of 7 #9a6187664603", "a text of 11 #9c2c147cbf2e", Character, Vector2(X -21.272, Y -41.524)), ("a text of 7 #6d6d197ea0c4", "a text of 11 #f9bd9dde4357", Character, Vector2(X -32.454, Y -32.833)), ("a text of 7 #ba50f0dbd7b5", "a text of 11 #72cde0fcd9aa", Character, Vector2(X -46.582, Y -0.39)), ("a text of 7 #6b4a28bcd9d4", "a text of 11 #539a5ff095df", Character, Vector2(X -32.863, Y 32.904)), ("a text of 7 #0f33b35d8f0d", "a text of 11 #4cf96a16ee19", Character, Vector2(X 41.696, Y -19.833)), ("a text of 7 #d759df15be3d", "a text of 11 #6b42b1e4ffb4", Character, Vector2(X 43.131, Y 18.432)), ("a text of 7 #de73cf769723", "a text of 11 #6b9a543d9247", Character, Vector2(X 22.4, Y -41.407)), ("a text of 12 #6abd062c149f", "Intergalactic Net", Terminal, Vector2(X 44.146, Y 42.505)), ("a text of 12 #4d967638d609", "Customize Avatar", Terminal, Vector2(X -43.887, Y 42.505))]
+- [(1, Vector2(X 0.053, Y -71.757), Vector2(X 0, Y -1), 40.578)]
+- picture 536x888 #b8c33fd62a36
+- 1
+- Vector2(X -294.671, Y -802.579)
+- (2, 0, 295, 335, Vector2(X -153.113, Y -167.205), 98825 bytes #7e27decc55b1)
+- [("a text of 8 #cb5587783747", "To Main Deck", Door, Vector2(X 88.841, Y -0.029)), ("a text of 12 #61004f742f8e", "Analyze", Terminal, Vector2(X 89.107, Y 16)), ("a text of 12 #2ccb0a5f88e4", "Training", Terminal, Vector2(X 89.107, Y -16))]
+- [(1, Vector2(X 88.841, Y -0.029), Vector2(X 1, Y 0), 50.546)]
+- (2, 1, 121, 182, Vector2(X -81.086, Y -90.792), 22022 bytes #97fa965f57ca)
+- [("a text of 8 #0c9d03ee0a3f", "To Hangar", Door, Vector2(X -28.086, Y -0.029)), ("a text of 8 #bbacefced7d3", "To Bazaar", Door, Vector2(X 0.006, Y -37.792)), ("a text of 8 #62f3f3507c63", "To Lounge", Door, Vector2(X 0.037, Y 37.684)), ("a text of 7 #a71d73204e0a", "a text of 10 #68dd38306e2c", Character, Vector2(X 13.625, Y 31.606)), ("a text of 7 #3c34f17805c0", "a text of 10 #05401f26c7ca", Character, Vector2(X 17.754, Y 5.679)), ("a text of 8 #f222ec4ea129", "a text of 11 #59a45bb89af3", Character, Vector2(X 9.686, Y -29.934)), ("a text of 8 #6d1e7b348aeb", "a text of 11 #13232782bb14", Character, Vector2(X -23.534, Y 19.225)), ("a text of 8 #3ab33447f532", "a text of 11 #7ed2c14386a4", Character, Vector2(X -11.147, Y 31.584)), ("a text of 8 #747c87da9374", "a text of 11 #66c975a1ed49", Character, Vector2(X 10.075, Y 13.219)), ("a text of 7 #57efccca6153", "a text of 10 #7b963f7edba3", Character, Vector2(X 19.756, Y -29.577)), ("npc/1/3", "a text of 10 #0528cc389cd9", Character, Vector2(X -8.147, Y -27.811)), ("a text of 7 #de145709c6b1", "a text of 10 #a63428f26beb", Character, Vector2(X -21.139, Y -21.64)), ("a text of 7 #87bda8c84495", "a text of 10 #a6bc016c1919", Character, Vector2(X -19.699, Y 8.363)), ("a text of 7 #9e33da01886a", "a text of 10 #7a56cf68f969", Character, Vector2(X -0.112, Y 16.14)), ("a text of 7 #d650da46536c", "a text of 10 #8277613ec287", Character, Vector2(X 30.187, Y 13.054)), ("a text of 7 #129b8fdf7615", "a text of 10 #47e53e628426", Character, Vector2(X 30.293, Y -14.579)), ("a text of 7 #793911bb86a8", "a text of 10 #7397d8f4754d", Character, Vector2(X 4.442, Y -17.253)), ("a text of 12 #73ef23935c74", "Refining", Terminal, Vector2(X 26.522, Y 25.284)), ("a text of 12 #1fc5785dfb4d", "Analyze", Terminal, Vector2(X -19.433, Y 29.326)), ("a text of 12 #64289b85adc9", "Manufacturing", Terminal, Vector2(X -19.836, Y -29.948)), ("a text of 12 #f370ba86fc7f", "Jobs", Terminal, Vector2(X 26.616, Y -24.744))]
+- [(0, Vector2(X -28.086, Y -0.029), Vector2(X -1, Y 0), 50.5), (2, Vector2(X 0.006, Y -37.792), Vector2(X 0, Y -1), 50.5), (3, Vector2(X 0.037, Y 37.684), Vector2(X 0, Y 1), 51.024)]
+- (2, 2, 214, 160, Vector2(X -70.957, Y -46.158), 34240 bytes #b6aabc7f0063)
+- [("a text of 8 #435f278878d9", "To Main Deck", Door, Vector2(X 13.575, Y 39.454)), ("a text of 7 #03abf294fab0", "a text of 11 #73704f082058", Vendor, Vector2(X 28.447, Y 28.305)), ("a text of 7 #5ca4039a9db7", "a text of 11 #6c5ab6486c8e", Vendor, Vector2(X 32.192, Y 17.002)), ("a text of 8 #9d3bc9cdcce4", "a text of 11 #5f50c510628a", Vendor, Vector2(X -17.428, Y -12.474)), ("a text of 8 #37a63fb70c55", "a text of 11 #e4af71fcb623", Vendor, Vector2(X -17.571, Y 12.211)), ("a text of 8 #8bb9f8f28f4b", "a text of 11 #41b29db08c8c", Character, Vector2(X -0.732, Y 32.525)), ("a text of 8 #6713ef6a2e30", "a text of 11 #867f057327d6", Vendor, Vector2(X 10.075, Y 13.219)), ("a text of 7 #b1b8f0219419", "a text of 11 #6e54e2f0c097", Vendor, Vector2(X 27.551, Y -28.622)), ("npc/2/3", "a text of 11 #6389c8b32a46", Character, Vector2(X -0.063, Y -29.665)), ("a text of 7 #5e81a2a2ddd5", "a text of 11 #99b94399b005", Vendor, Vector2(X -22.485, Y -35.326)), ("a text of 7 #53039bedf2f5", "a text of 11 #6efd25404687", Vendor, Vector2(X -61.995, Y -0.026)), ("a text of 7 #5d0d7dd8b462", "a text of 11 #fac114cefc77", Vendor, Vector2(X -23.556, Y 36.451)), ("a text of 7 #9a3504862ce1", "a text of 11 #1257eaa428c7", Vendor, Vector2(X 22.197, Y 16.775)), ("a text of 7 #6dfc5fdbb3ef", "a text of 11 #700f23c8fb0e", Vendor, Vector2(X 31.996, Y -15.89)), ("a text of 7 #c5a8efe51a98", "a text of 11 #65b7a81be11e", Vendor, Vector2(X 4.442, Y -17.253)), ("a text of 12 #50e9c2c96f74", "Analyze", Terminal, Vector2(X 34.176, Y 22.448))]
+- [(1, Vector2(X 13.575, Y 39.454), Vector2(X 0, Y 1), 50.888)]
+- (2, 3, 286, 256, Vector2(X -194.662, Y -141.48), 73216 bytes #c44c7448cbbd)
+- [("door/3/1", "To Main Deck", Door, Vector2(X 0.037, Y -88.48)), ("a text of 7 #782a680502ab", "a text of 11 #98bfddef71ed", Character, Vector2(X -62.706, Y -25.622)), ("a text of 7 #cffd1b05b478", "a text of 11 #e4f77afa6fd2", Character, Vector2(X -62.6, Y 12.852)), ("a text of 8 #54accb0ca22a", "a text of 11 #3190f30deb75", Character, Vector2(X 10.816, Y 37.376)), ("a text of 8 #69458fb4a228", "a text of 11 #7cdb24ddf7e3", Character, Vector2(X -23.063, Y -83.048)), ("a text of 8 #4d379a7fdff7", "a text of 11 #0612d8f41706", Character, Vector2(X -29.6, Y 83.15)), ("a text of 8 #cc42ef8f1f81", "a text of 11 #bd7fd8e219e1", Character, Vector2(X -56.977, Y 71.765)), ("a text of 7 #86a4baf4850d", "a text of 11 #f91cbed033e6", Character, Vector2(X -11.025, Y 62.814)), ("a text of 7 #9a6187664603", "a text of 11 #9c2c147cbf2e", Character, Vector2(X 86.205, Y 19.332)), ("a text of 7 #6d6d197ea0c4", "a text of 11 #f9bd9dde4357", Character, Vector2(X 63.045, Y 11.991)), ("a text of 7 #ba50f0dbd7b5", "a text of 11 #72cde0fcd9aa", Character, Vector2(X 59.127, Y -26.293)), ("a text of 7 #6b4a28bcd9d4", "a text of 11 #539a5ff095df", Character, Vector2(X 11.092, Y -63.16)), ("a text of 7 #0f33b35d8f0d", "a text of 11 #4cf96a16ee19", Character, Vector2(X 41.508, Y 43.718)), ("a text of 7 #d759df15be3d", "a text of 11 #6b42b1e4ffb4", Character, Vector2(X -27.777, Y 19.303)), ("a text of 7 #de73cf769723", "a text of 11 #6b9a543d9247", Character, Vector2(X -10.67, Y -49.244)), ("a text of 12 #6abd062c149f", "Intergalactic Net", Terminal, Vector2(X -71.36, Y 48.256)), ("a text of 12 #4d967638d609", "Customize Avatar", Terminal, Vector2(X -66.732, Y -53.745))]
+- [(1, Vector2(X 0.037, Y -88.48), Vector2(X 0, Y -1), 50.5)]
+- picture 569x466 #1aa711860ff4
+- 1
+- Vector2(X -342.708, Y -372.586)
+- (3, 0, 180, 61, Vector2(X -36.827, Y -30.062), 10980 bytes #7e8038d6b9c7)
+- [("a text of 8 #cb5587783747", "To Main Deck", Door, Vector2(X 89.258, Y 0.915)), ("a text of 12 #61004f742f8e", "Analyze", Terminal, Vector2(X 88.414, Y 16.816)), ("a text of 12 #2ccb0a5f88e4", "Training", Terminal, Vector2(X 88.414, Y -15.517))]
+- [(1, Vector2(X 89.258, Y 0.915), Vector2(X 1, Y 0), 50.415)]
+- (3, 1, 172, 221, Vector2(X -109.698, Y -110.315), 38012 bytes #8d7bf5c25b98)
+- [("a text of 8 #0c9d03ee0a3f", "To Hangar", Door, Vector2(X -56.429, Y -1.077)), ("a text of 8 #bbacefced7d3", "To Bazaar", Door, Vector2(X 0.845, Y -57.046)), ("a text of 8 #62f3f3507c63", "To Lounge", Door, Vector2(X -0.559, Y 57.072)), ("a text of 7 #a71d73204e0a", "a text of 10 #68dd38306e2c", Character, Vector2(X -40.091, Y 2.887)), ("a text of 7 #3c34f17805c0", "a text of 10 #05401f26c7ca", Character, Vector2(X 30.518, Y 9.737)), ("a text of 8 #f222ec4ea129", "a text of 11 #59a45bb89af3", Character, Vector2(X -13.793, Y -17.006)), ("a text of 8 #6d1e7b348aeb", "a text of 11 #13232782bb14", Character, Vector2(X -13.169, Y 15.137)), ("a text of 8 #3ab33447f532", "a text of 11 #7ed2c14386a4", Character, Vector2(X -27.092, Y 42.46)), ("a text of 8 #747c87da9374", "a text of 11 #66c975a1ed49", Character, Vector2(X 24.253, Y 44.218)), ("a text of 7 #57efccca6153", "a text of 10 #7b963f7edba3", Character, Vector2(X 46.795, Y -0.495)), ("npc/1/3", "a text of 10 #0528cc389cd9", Character, Vector2(X 2.33, Y -41.045)), ("a text of 7 #de145709c6b1", "a text of 10 #a63428f26beb", Character, Vector2(X -41.935, Y -23.033)), ("a text of 7 #87bda8c84495", "a text of 10 #a6bc016c1919", Character, Vector2(X -23.285, Y -0.026)), ("a text of 7 #9e33da01886a", "a text of 10 #7a56cf68f969", Character, Vector2(X -7.807, Y 31.5)), ("a text of 7 #d650da46536c", "a text of 10 #8277613ec287", Character, Vector2(X 15.702, Y 15.528)), ("a text of 7 #129b8fdf7615", "a text of 10 #47e53e628426", Character, Vector2(X 31.563, Y -16.148)), ("a text of 7 #793911bb86a8", "a text of 10 #7397d8f4754d", Character, Vector2(X 12.628, Y -23.926)), ("a text of 12 #73ef23935c74", "Refining", Terminal, Vector2(X 28.061, Y 26.196)), ("a text of 12 #1fc5785dfb4d", "Analyze", Terminal, Vector2(X -31.328, Y 23.737)), ("a text of 12 #64289b85adc9", "Manufacturing", Terminal, Vector2(X -23.217, Y -31.068)), ("a text of 12 #f370ba86fc7f", "Jobs", Terminal, Vector2(X 26.469, Y -28.148))]
+- [(0, Vector2(X -56.429, Y -1.077), Vector2(X -1, Y 0), 50.769), (2, Vector2(X 0.845, Y -57.046), Vector2(X 0, Y -1), 50.769), (3, Vector2(X -0.559, Y 57.072), Vector2(X 0, Y 1), 51.113)]
+- (3, 2, 197, 238, Vector2(X -64.684, Y -127.464), 46886 bytes #e152a6159956)
+- [("a text of 8 #435f278878d9", "To Main Deck", Door, Vector2(X -0.2, Y 56.378)), ("a text of 7 #03abf294fab0", "a text of 11 #73704f082058", Vendor, Vector2(X 36.312, Y 36.171)), ("a text of 7 #5ca4039a9db7", "a text of 11 #6c5ab6486c8e", Vendor, Vector2(X 51.981, Y -0.658)), ("a text of 8 #9d3bc9cdcce4", "a text of 11 #5f50c510628a", Vendor, Vector2(X -6.476, Y -39.237)), ("a text of 8 #37a63fb70c55", "a text of 11 #e4af71fcb623", Vendor, Vector2(X -53.808, Y 16.417)), ("a text of 8 #8bb9f8f28f4b", "a text of 11 #41b29db08c8c", Character, Vector2(X -7.576, Y 18.148)), ("a text of 8 #6713ef6a2e30", "a text of 11 #867f057327d6", Vendor, Vector2(X 5.798, Y 31.638)), ("a text of 7 #b1b8f0219419", "a text of 11 #6e54e2f0c097", Vendor, Vector2(X 36.853, Y -37.083)), ("npc/2/3", "a text of 11 #6389c8b32a46", Character, Vector2(X 0.149, Y -51.547)), ("a text of 7 #5e81a2a2ddd5", "a text of 11 #99b94399b005", Vendor, Vector2(X 13.883, Y 19.646)), ("a text of 7 #53039bedf2f5", "a text of 11 #6efd25404687", Vendor, Vector2(X -27.077, Y 1.058)), ("a text of 7 #5d0d7dd8b462", "a text of 11 #fac114cefc77", Vendor, Vector2(X -52.786, Y -16.124)), ("a text of 7 #9a3504862ce1", "a text of 11 #1257eaa428c7", Vendor, Vector2(X 25.062, Y 10.079)), ("a text of 7 #6dfc5fdbb3ef", "a text of 11 #700f23c8fb0e", Vendor, Vector2(X 34.066, Y -18.357)), ("a text of 7 #c5a8efe51a98", "a text of 11 #65b7a81be11e", Vendor, Vector2(X 4.823, Y -21.358)), ("a text of 12 #50e9c2c96f74", "Analyze", Terminal, Vector2(X 19.098, Y 40.604))]
+- [(1, Vector2(X -0.2, Y 56.378), Vector2(X 0, Y 1), 50.659)]
+- (3, 3, 149, 171, Vector2(X -74.082, Y -92.192), 25479 bytes #912ae1a9377d)
+- [("door/3/1", "To Main Deck", Door, Vector2(X 0.053, Y -38.923)), ("a text of 7 #782a680502ab", "a text of 11 #98bfddef71ed", Character, Vector2(X -7.779, Y 10.962)), ("a text of 7 #cffd1b05b478", "a text of 11 #e4f77afa6fd2", Character, Vector2(X 23.097, Y -5.064)), ("a text of 8 #54accb0ca22a", "a text of 11 #3190f30deb75", Character, Vector2(X -14.637, Y -20.98)), ("a text of 8 #69458fb4a228", "a text of 11 #7cdb24ddf7e3", Character, Vector2(X -33.016, Y 17.726)), ("a text of 8 #4d379a7fdff7", "a text of 11 #0612d8f41706", Character, Vector2(X -18.41, Y 16.357)), ("a text of 8 #cc42ef8f1f81", "a text of 11 #bd7fd8e219e1", Character, Vector2(X 5.798, Y 31.638)), ("a text of 7 #86a4baf4850d", "a text of 11 #f91cbed033e6", Character, Vector2(X 33.137, Y -4.651)), ("a text of 7 #9a6187664603", "a text of 11 #9c2c147cbf2e", Character, Vector2(X 8.633, Y 10.763)), ("a text of 7 #6d6d197ea0c4", "a text of 11 #f9bd9dde4357", Character, Vector2(X -29.453, Y -14.75)), ("a text of 7 #ba50f0dbd7b5", "a text of 11 #72cde0fcd9aa", Character, Vector2(X -24.093, Y -0.39)), ("a text of 7 #6b4a28bcd9d4", "a text of 11 #539a5ff095df", Character, Vector2(X -14.878, Y 23.957)), ("a text of 7 #0f33b35d8f0d", "a text of 11 #4cf96a16ee19", Character, Vector2(X 22.632, Y 9.646)), ("a text of 7 #d759df15be3d", "a text of 11 #6b42b1e4ffb4", Character, Vector2(X 30.019, Y -16.231)), ("a text of 7 #de73cf769723", "a text of 11 #6b9a543d9247", Character, Vector2(X 7.339, Y -20.808)), ("a text of 12 #6abd062c149f", "Intergalactic Net", Terminal, Vector2(X 12.032, Y 24.047)), ("a text of 12 #4d967638d609", "Customize Avatar", Terminal, Vector2(X -7.515, Y 28.1))]
+- [(1, Vector2(X 0.053, Y -38.923), Vector2(X 0, Y -1), 50.769)]
+- picture 556x361 #d716ae76d601
+- 1
+- Vector2(X -278.185, Y -285.198)

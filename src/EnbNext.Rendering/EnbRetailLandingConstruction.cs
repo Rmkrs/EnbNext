@@ -24,7 +24,7 @@ public static class EnbRetailLandingConstruction
         float square=(float)((R)tangent.X*tangent.X+(R)tangent.Y*tangent.Y+(R)tangent.Z*tangent.Z);
         if(square!=0)
         {
-            float inverse=(float)EnbRetailLineCoalescing.ReciprocalSquareRoot(square);
+            float inverse=(float)EnbRetailReciprocal.ReciprocalSquareRoot(square);
             x*=inverse;y*=inverse;z*=inverse;
         }
         var outgoing=new Vector3((float)(x*forwardSpeed+(R)0),(float)(y*forwardSpeed+(R)0),

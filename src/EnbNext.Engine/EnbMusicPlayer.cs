@@ -33,8 +33,9 @@ internal sealed class EnbMusicPlayer
     /// Music for everyone (Other) always plays, as in retail.</summary>
     public int Races { get; set; }
     /// <summary>The folder with the player's own music (mp3 or wav; Combat and Planet subfolders for those moments).</summary>
-    public string Folder { get; set; } = DefaultFolder;
-    public static string DefaultFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), "EnbNext");
+    public string Folder { get => _folder ??= DefaultFolder; set => _folder = value; }
+    private string? _folder;
+    public static string DefaultFolder => EnbNext.Installation.EnbOwnPlaces.Music;
 
     // Requests from the window; the music audio takes them on its next update.
     public bool Paused { get; set; }

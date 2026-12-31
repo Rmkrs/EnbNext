@@ -1,4 +1,3 @@
-using EnbNext.Assets;
 using EnbNext.Installation;
 using Xunit;
 
@@ -19,7 +18,7 @@ public sealed class InstalledRetailTheoryAttribute : TheoryAttribute
 internal static class InstalledRetail
 {
     private static readonly Lazy<string?> Missing = new(() =>
-        EnbInstalledAssetLocator.TryLocate() is null ? "Earth & Beyond is not installed; configure EnbNext/install.json or ENBNEXT_EB_ROOT."
+        EnbTestInstallation.Needed ? null : EnbTestInstallation.Without is { } why ? why
         : EnbInstallDiscovery.FindLauncher() is null ? "The Net-7 launcher is not installed."
         : null);
 

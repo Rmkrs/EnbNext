@@ -30,8 +30,17 @@ public static class EnbRetailVideoTiles
     public static byte[] Rgb565(EnbRetailVideoTile tile, byte[] source, int movieWidth)
     {
         byte[] pixels = new byte[checked(tile.TextureWidth * tile.TextureHeight * 2)];
+        CopyRgb565(tile, source, movieWidth, pixels);
+        return pixels;
+    }
+
+    /// <summary>Writes the tile's pixels into <paramref name="pixels"/>, an array made by <see cref="Rgb565"/> for the
+    /// same tile: only the movie's rows are written, so the texture's padding stays as it was made.</summary>
+    public static void CopyRgb565(EnbRetailVideoTile tile, byte[] source, int movieWidth, byte[] pixels)
+    {
+        if (pixels.Length != checked(tile.TextureWidth * tile.TextureHeight * 2))
+            throw new ArgumentException("The pixel array was made for another tile.", nameof(pixels));
         for (int y = 0; y < tile.Height; y++)
             source.AsSpan(((y + tile.Y) * movieWidth + tile.X) * 2, tile.Width * 2).CopyTo(pixels.AsSpan(y * tile.TextureWidth * 2));
-        return pixels;
     }
 }

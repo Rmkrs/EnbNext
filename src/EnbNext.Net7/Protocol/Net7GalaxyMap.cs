@@ -53,10 +53,6 @@ public static class Net7GalaxyMapCodec
 {
     public const int CurrentFileSize = 12647;
     public const int CurrentFrameCount = 305;
-    public const string CurrentSha256 = "3F2441D7DE271ABF0F3E9D0732E0BE7BEBB4E1F35760A69233219D4F21E98B42";
-
-    /// <summary>Compatibility name; admission validates the format, not a release fingerprint.</summary>
-    public static Net7GalaxyMapData DecodePinnedCurrentAsset(ReadOnlySpan<byte> file) => DecodeCurrentGeometry(file);
 
     /// <summary>Structural decoder used by deterministic synthetic conformance fixtures.</summary>
     public static Net7GalaxyMapData DecodeCurrentGeometry(ReadOnlySpan<byte> file)

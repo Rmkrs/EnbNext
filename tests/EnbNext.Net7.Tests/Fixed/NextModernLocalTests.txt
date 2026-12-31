@@ -1,0 +1,3234 @@
+== AClickDoesWhatItDoesToday
+--
+- (7, 0)
+> "sorted by 7"
+  EnbOwnLocal 524.8,110.4 285x302
+  frame Window 524.8,110.4 285x302 by 0.75
+  picture 43x21 #407c60e11ebe 529.6,119.2 34.4x16.8
+  picture 54x18 #f4b48c48c675 737.6,120.8 43.2x14.4
+  picture 22x22 #ec192853a134 784,117.6 17.6x17.6
+  frame Info 532.3,138.9 199x18 by 0.75
+  picture 48x20 #7b0a36389fc3 536,140.8 38.4x16
+  picture 85x22 #2b8dd606eba6 734.4,139.2 68x17.6
+  picture 69x20 #5528da692a91 740.8,140.8 55.2x16
+  picture 41x20 #5f5ec4b73235 552,161.6 32.8x16
+  picture 56x20 #8fbd943af5ef 744,161.6 44.8x16
+  frame Info 532.3,180.9 270x224 by 0.75
+  picture 1x1 #907681a151ae 533.8,180.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,180.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,180.8 257x16 opacity 0
+  picture 48x20 #2bd61acaf77a 552,181.6 38.4x16
+  picture 45x20 #4f10ae4d6402 752.8,181.6 36x16
+  picture 1x1 #f8de494d620f 533.8,196.8 257x16
+  picture 1x1 #907681a151ae 533.8,196.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,196.8 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 533.8,196.8 257x16 opacity 0
+  picture 78x20 #28887920aa1c 552,197.6 62.4x16
+  picture 46x20 #b3d0d2549092 752,197.6 36.8x16
+  picture 1x1 #907681a151ae 533.8,212.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,212.8 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 533.8,212.8 257x16 opacity 0
+  picture 21x20 #cc604690ece4 535.2,213.6 16.8x16
+  picture 40x20 #30ce3804d531 552,213.6 32x16
+  picture 38x20 #fa8690635b45 758.4,213.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,228.8 257x16
+  picture 1x1 #907681a151ae 533.8,228.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,228.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,228.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,229.6 48.8x16
+  picture 38x20 #3398f287cf20 758.4,229.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,244.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,244.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,244.8 257x16 opacity 0
+  picture 18x20 #c4d1b2a1f65d 537.6,245.6 14.4x16
+  picture 75x20 #664cc4ece283 552,245.6 60x16
+  picture 38x20 #e62075c90da9 758.4,245.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,260.8 257x16
+  picture 1x1 #907681a151ae 533.8,260.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,260.8 260x16 opacity 0
+  picture 1x1 #82f873d3a728 533.8,260.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,261.6 10.4x16
+  picture 58x20 #6282a85b1797 552,261.6 46.4x16
+  picture 38x20 #561517f131d4 758.4,261.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,276.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,276.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,276.8 257x16 opacity 0
+  picture 14x20 #7a10f1d87852 540.8,277.6 11.2x16
+  picture 225x20 #743338de17cb 552,277.6 180x16
+  picture 38x20 #d646d649d5d6 758.4,277.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,292.8 257x16
+  picture 1x1 #907681a151ae 533.8,292.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,292.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,292.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,293.6 10.4x16
+  picture 56x20 #8d0165ee4d51 552,293.6 44.8x16
+  picture 38x20 #d646d649d5d6 758.4,293.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,308.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,308.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,308.8 257x16 opacity 0
+  picture 113x20 #c7009ba52694 552,309.6 90.4x16
+  picture 38x20 #216fd9c4c997 758.4,309.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,324.8 257x16
+  picture 1x1 #907681a151ae 533.8,324.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,324.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,324.8 257x16
+  picture 15x20 #e3716165159e 540,325.6 12x16
+  picture 57x20 #d395f82416e6 552,325.6 45.6x16
+  picture 38x20 #c294bd25a6b6 758.4,325.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,340.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,340.8 260x16 opacity 0
+  picture 1x1 #804fdefc886a 533.8,340.8 257x16 opacity 0
+  picture 13x20 #b2340edfa12e 541.6,341.6 10.4x16
+  picture 112x20 #d6169ebeab2a 552,341.6 89.6x16
+  picture 38x20 #110f8ec18d8a 758.4,341.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,356.8 257x16
+  picture 1x1 #907681a151ae 533.8,356.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,356.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,356.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,357.6 48.8x16
+  picture 35x20 #d022bd11382c 760.8,357.6 28x16
+  picture 13x13 #decde79d12a1 797.6,400.8 10.4x10.4
+  place -1/0 524.8,110.4 285x302 None
+  place 2/0 784.3,117.9 18x18 None "Close"
+  place -4/0 532.3,138.9 199x18 None "Find objects by name"
+  place 3/0 734.4,139.2 68x17.6 None "Choose the kinds of object to show (several at once)"
+  place 6/0 532.3,159.9 204x18 None "Sort by name"
+  place 7/0 736.3,159.9 56x18 None "Farthest first. Click for nearest first."
+  place 9/0 532.3,180.9 270x224 None
+  place 1/0 532.3,180.8 260x16 None
+  place 1/1 532.3,196.8 260x16 None
+  place 1/2 532.3,212.8 260x16 None
+  place 1/3 532.3,228.8 260x16 None
+  place 1/4 532.3,244.8 260x16 None
+  place 1/5 532.3,260.8 260x16 None
+  place 1/6 532.3,276.8 260x16 None
+  place 1/7 532.3,292.8 260x16 None
+  place 1/8 532.3,308.8 260x16 None
+  place 1/9 532.3,324.8 260x16 None
+  place 1/10 532.3,340.8 260x16 None
+  place 1/11 532.3,356.8 260x16 None
+  place 10/0 797.6,400.8 10.4x10.4 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 524.8, Y 110.4, Width 285, Height 302)
+- EnbUiRect(X 784.3, Y 117.9, Width 18, Height 18)
+- EnbUiRect(X 532.3, Y 138.9, Width 199, Height 18)
+- EnbUiRect(X 734.4, Y 139.2, Width 68, Height 17.6)
+- EnbUiRect(X 532.3, Y 159.9, Width 204, Height 18)
+- EnbUiRect(X 736.3, Y 159.9, Width 56, Height 18)
+- EnbUiRect(X 532.3, Y 180.9, Width 270, Height 224)
+- EnbUiRect(X 532.3, Y 180.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 196.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 212.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 228.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 244.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 260.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 276.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 292.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 308.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 324.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 340.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 356.8, Width 260, Height 16)
+- EnbUiRect(X 797.6, Y 400.8, Width 10.4, Height 10.4)
+- ("a text of 11 #b449c530dbde", "TextClick03.wav")
+- (6, 0)
+> "sorted by 6"
+  =9
+  picture 82x20 #2682a5aef368 552,161.6 65.6x16
+  picture 57x20 #c4176fb9fc7c 743.2,161.6 45.6x16
+  =3
+  picture 1x1 #804fdefc886a 533.8,180.8 257x16 opacity 0
+  picture 13x20 #b2340edfa12e 541.6,181.6 10.4x16
+  picture 112x20 #d6169ebeab2a 552,181.6 89.6x16
+  picture 38x20 #110f8ec18d8a 758.4,181.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,196.8 257x16
+  picture 1x1 #907681a151ae 533.8,196.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,196.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,196.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,197.6 10.4x16
+  picture 56x20 #8d0165ee4d51 552,197.6 44.8x16
+  picture 38x20 #d646d649d5d6 758.4,197.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,212.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,212.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,212.8 257x16
+  picture 15x20 #e3716165159e 540,213.6 12x16
+  picture 57x20 #d395f82416e6 552,213.6 45.6x16
+  picture 38x20 #c294bd25a6b6 758.4,213.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,228.8 257x16
+  picture 1x1 #907681a151ae 533.8,228.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,228.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,228.8 257x16 opacity 0
+  picture 113x20 #c7009ba52694 552,229.6 90.4x16
+  picture 38x20 #216fd9c4c997 758.4,229.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,244.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,244.8 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 533.8,244.8 257x16 opacity 0
+  picture 21x20 #cc604690ece4 535.2,245.6 16.8x16
+  picture 40x20 #30ce3804d531 552,245.6 32x16
+  picture 38x20 #fa8690635b45 758.4,245.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,260.8 257x16
+  picture 1x1 #907681a151ae 533.8,260.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,260.8 260x16 opacity 0
+  picture 1x1 #82f873d3a728 533.8,260.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,261.6 10.4x16
+  picture 58x20 #6282a85b1797 552,261.6 46.4x16
+  picture 38x20 #561517f131d4 758.4,261.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,276.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,276.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,276.8 257x16 opacity 0
+  picture 14x20 #7a10f1d87852 540.8,277.6 11.2x16
+  picture 225x20 #743338de17cb 552,277.6 180x16
+  picture 38x20 #d646d649d5d6 758.4,277.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,292.8 257x16
+  picture 1x1 #907681a151ae 533.8,292.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,292.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,292.8 257x16 opacity 0
+  picture 48x20 #2bd61acaf77a 552,293.6 38.4x16
+  picture 45x20 #4f10ae4d6402 752.8,293.6 36x16
+  picture 1x1 #907681a151ae 533.8,308.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,308.8 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 533.8,308.8 257x16 opacity 0
+  picture 78x20 #28887920aa1c 552,309.6 62.4x16
+  picture 46x20 #b3d0d2549092 752,309.6 36.8x16
+  picture 1x1 #f8de494d620f 533.8,324.8 257x16
+  picture 1x1 #907681a151ae 533.8,324.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,324.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,324.8 257x16 opacity 0
+  picture 18x20 #c4d1b2a1f65d 537.6,325.6 14.4x16
+  picture 75x20 #664cc4ece283 552,325.6 60x16
+  picture 38x20 #e62075c90da9 758.4,325.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,340.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,340.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,340.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,341.6 48.8x16
+  picture 35x20 #d022bd11382c 760.8,341.6 28x16
+  =5
+  picture 38x20 #3398f287cf20 758.4,357.6 30.4x16
+  =5
+  place 6/0 532.3,159.9 204x18 None "Sorted A to Z. Click for Z to A."
+  place 7/0 736.3,159.9 56x18 None "Sort by distance"
+  =14
+- 3
+- 46
+- EnbUiRect(X 524.8, Y 110.4, Width 285, Height 302)
+- EnbUiRect(X 784.3, Y 117.9, Width 18, Height 18)
+- EnbUiRect(X 532.3, Y 138.9, Width 199, Height 18)
+- EnbUiRect(X 734.4, Y 139.2, Width 68, Height 17.6)
+- EnbUiRect(X 532.3, Y 159.9, Width 204, Height 18)
+- EnbUiRect(X 736.3, Y 159.9, Width 56, Height 18)
+- EnbUiRect(X 532.3, Y 180.9, Width 270, Height 224)
+- EnbUiRect(X 532.3, Y 180.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 196.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 212.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 228.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 244.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 260.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 276.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 292.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 308.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 324.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 340.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 356.8, Width 260, Height 16)
+- EnbUiRect(X 797.6, Y 400.8, Width 10.4, Height 10.4)
+- ("a text of 11 #5c7626e71e18", "TextClick03.wav")
+- (6, 0)
+> "sorted by 6"
+  =9
+  picture 82x20 #2cc7e92b65bd 552,161.6 65.6x16
+  =4
+  picture 1x1 #989c1db1e57f 533.8,180.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,181.6 48.8x16
+  picture 38x20 #3398f287cf20 758.4,181.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,196.8 257x16
+  picture 1x1 #907681a151ae 533.8,196.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,196.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,196.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,197.6 48.8x16
+  picture 35x20 #d022bd11382c 760.8,197.6 28x16
+  picture 1x1 #907681a151ae 533.8,212.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,212.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,212.8 257x16 opacity 0
+  picture 18x20 #c4d1b2a1f65d 537.6,213.6 14.4x16
+  picture 75x20 #664cc4ece283 552,213.6 60x16
+  picture 38x20 #e62075c90da9 758.4,213.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,228.8 257x16
+  picture 1x1 #907681a151ae 533.8,228.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,228.8 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 533.8,228.8 257x16 opacity 0
+  picture 78x20 #28887920aa1c 552,229.6 62.4x16
+  picture 46x20 #b3d0d2549092 752,229.6 36.8x16
+  picture 1x1 #907681a151ae 533.8,244.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,244.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,244.8 257x16 opacity 0
+  picture 48x20 #2bd61acaf77a 552,245.6 38.4x16
+  picture 45x20 #4f10ae4d6402 752.8,245.6 36x16
+  picture 1x1 #f8de494d620f 533.8,260.8 257x16
+  picture 1x1 #907681a151ae 533.8,260.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,260.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,260.8 257x16 opacity 0
+  picture 14x20 #7a10f1d87852 540.8,261.6 11.2x16
+  picture 225x20 #743338de17cb 552,261.6 180x16
+  picture 38x20 #d646d649d5d6 758.4,261.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,276.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,276.8 260x16 opacity 0
+  picture 1x1 #82f873d3a728 533.8,276.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,277.6 10.4x16
+  picture 58x20 #6282a85b1797 552,277.6 46.4x16
+  picture 38x20 #561517f131d4 758.4,277.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,292.8 257x16
+  picture 1x1 #907681a151ae 533.8,292.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,292.8 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 533.8,292.8 257x16 opacity 0
+  picture 21x20 #cc604690ece4 535.2,293.6 16.8x16
+  picture 40x20 #30ce3804d531 552,293.6 32x16
+  picture 38x20 #fa8690635b45 758.4,293.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,308.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,308.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,308.8 257x16 opacity 0
+  picture 113x20 #c7009ba52694 552,309.6 90.4x16
+  picture 38x20 #216fd9c4c997 758.4,309.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,324.8 257x16
+  picture 1x1 #907681a151ae 533.8,324.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,324.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,324.8 257x16
+  picture 15x20 #e3716165159e 540,325.6 12x16
+  picture 57x20 #d395f82416e6 552,325.6 45.6x16
+  picture 38x20 #c294bd25a6b6 758.4,325.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,340.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,340.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,340.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,341.6 10.4x16
+  picture 56x20 #8d0165ee4d51 552,341.6 44.8x16
+  picture 38x20 #d646d649d5d6 758.4,341.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,356.8 257x16
+  picture 1x1 #907681a151ae 533.8,356.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,356.8 260x16 opacity 0
+  picture 1x1 #804fdefc886a 533.8,356.8 257x16 opacity 0
+  picture 13x20 #b2340edfa12e 541.6,357.6 10.4x16
+  picture 112x20 #d6169ebeab2a 552,357.6 89.6x16
+  picture 38x20 #110f8ec18d8a 758.4,357.6 30.4x16
+  =5
+  place 6/0 532.3,159.9 204x18 None "Sorted Z to A. Click for A to Z."
+  =15
+- 3
+- 46
+- EnbUiRect(X 524.8, Y 110.4, Width 285, Height 302)
+- EnbUiRect(X 784.3, Y 117.9, Width 18, Height 18)
+- EnbUiRect(X 532.3, Y 138.9, Width 199, Height 18)
+- EnbUiRect(X 734.4, Y 139.2, Width 68, Height 17.6)
+- EnbUiRect(X 532.3, Y 159.9, Width 204, Height 18)
+- EnbUiRect(X 736.3, Y 159.9, Width 56, Height 18)
+- EnbUiRect(X 532.3, Y 180.9, Width 270, Height 224)
+- EnbUiRect(X 532.3, Y 180.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 196.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 212.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 228.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 244.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 260.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 276.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 292.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 308.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 324.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 340.8, Width 260, Height 16)
+- EnbUiRect(X 532.3, Y 356.8, Width 260, Height 16)
+- EnbUiRect(X 797.6, Y 400.8, Width 10.4, Height 10.4)
+- ("a text of 11 #5c7626e71e18", "TextClick03.wav")
+- (7, 0)
+> "sorted by 7"
+  =9
+  picture 41x20 #5f5ec4b73235 552,161.6 32.8x16
+  picture 53x20 #e364cac39724 746.4,161.6 42.4x16
+  =5
+  picture 35x20 #d022bd11382c 760.8,181.6 28x16
+  =3
+  picture 1x1 #804fdefc886a 533.8,196.8 257x16 opacity 0
+  picture 13x20 #b2340edfa12e 541.6,197.6 10.4x16
+  picture 112x20 #d6169ebeab2a 552,197.6 89.6x16
+  picture 38x20 #110f8ec18d8a 758.4,197.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,212.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,212.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,212.8 257x16
+  picture 15x20 #e3716165159e 540,213.6 12x16
+  picture 57x20 #d395f82416e6 552,213.6 45.6x16
+  picture 38x20 #c294bd25a6b6 758.4,213.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,228.8 257x16
+  picture 1x1 #907681a151ae 533.8,228.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,228.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,228.8 257x16 opacity 0
+  picture 113x20 #c7009ba52694 552,229.6 90.4x16
+  picture 38x20 #216fd9c4c997 758.4,229.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,244.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,244.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,244.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,245.6 10.4x16
+  picture 56x20 #8d0165ee4d51 552,245.6 44.8x16
+  picture 38x20 #d646d649d5d6 758.4,245.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,260.8 257x16
+  picture 1x1 #907681a151ae 533.8,260.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,260.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,260.8 257x16 opacity 0
+  picture 14x20 #7a10f1d87852 540.8,261.6 11.2x16
+  picture 225x20 #743338de17cb 552,261.6 180x16
+  picture 38x20 #d646d649d5d6 758.4,261.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,276.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,276.8 260x16 opacity 0
+  picture 1x1 #82f873d3a728 533.8,276.8 257x16 opacity 0
+  picture 13x20 #5d55ac0363fb 541.6,277.6 10.4x16
+  picture 58x20 #6282a85b1797 552,277.6 46.4x16
+  picture 38x20 #561517f131d4 758.4,277.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,292.8 257x16
+  picture 1x1 #907681a151ae 533.8,292.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,292.8 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 533.8,292.8 257x16 opacity 0
+  picture 18x20 #c4d1b2a1f65d 537.6,293.6 14.4x16
+  picture 75x20 #664cc4ece283 552,293.6 60x16
+  picture 38x20 #e62075c90da9 758.4,293.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,308.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,308.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,308.8 257x16 opacity 0
+  picture 61x20 #e5173a30a75b 552,309.6 48.8x16
+  picture 38x20 #3398f287cf20 758.4,309.6 30.4x16
+  picture 1x1 #f8de494d620f 533.8,324.8 257x16
+  picture 1x1 #907681a151ae 533.8,324.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,324.8 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 533.8,324.8 257x16 opacity 0
+  picture 21x20 #cc604690ece4 535.2,325.6 16.8x16
+  picture 40x20 #30ce3804d531 552,325.6 32x16
+  picture 38x20 #fa8690635b45 758.4,325.6 30.4x16
+  picture 1x1 #907681a151ae 533.8,340.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,340.8 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 533.8,340.8 257x16 opacity 0
+  picture 78x20 #28887920aa1c 552,341.6 62.4x16
+  picture 46x20 #b3d0d2549092 752,341.6 36.8x16
+  picture 1x1 #f8de494d620f 533.8,356.8 257x16
+  picture 1x1 #907681a151ae 533.8,356.8 257x16 opacity 0
+  picture 256x20 #6240e5797434 532.3,356.8 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 533.8,356.8 257x16 opacity 0
+  picture 48x20 #2bd61acaf77a 552,357.6 38.4x16
+  picture 45x20 #4f10ae4d6402 752.8,357.6 36x16
+  =5
+  place 6/0 532.3,159.9 204x18 None "Sort by name"
+  place 7/0 736.3,159.9 56x18 None "Nearest first. Click for farthest first."
+  =14
+- 3
+- 46
+- EnbUiRect(X 524.8, Y 110.4, Width 285, Height 302)
+- EnbUiRect(X 784.3, Y 117.9, Width 18, Height 18)
+- EnbUiRect(X 532.3, Y 138.9, Width 199, Height 18)
+- EnbUiRect(X 734.4, Y 139.2, Width 68, Height 17.6)
+- EnbUiRect(X 532.3, Y 159.9, Width 204, Height 18)
+* "the kinds" 129 #8560aba7e00f
+* "over the kind 0" 131 #092197c16ed7
+* "over the kind 1" 131 #f003b7e6d5de
+* "over the kind 2" 131 #5d2d7f2b8e22
+* "over the kind 3" 131 #105aacac4e7e
+* "over the kind 4" 131 #e2251641c24a
+* "over the kind 5" 131 #c57f3ab8eacd
+* "over the kind 6" 131 #6c501ef2f3e0
+* "with the kind 1" 73 #9ed0062d7104
+* "with the kind 2" 88 #09894ca58fab
+* "with the kind 3" 103 #3291f49c5958
+* "with the kind 4" 109 #c50b529f88bf
+* "with the kind 5" 122 #7edafeefcbea
+* "with the kind 6" 129 #26978003ea45
+* "without the kind 1" 100 #ce65a730aca2
+* "without the kind 2" 85 #f6b2f454bde8
+* "without the kind 3" 70 #656bd427c567
+* "without the kind 4" 63 #2a3842ba5512
+* "without the kind 5" 50 #b20e79e125ec
+* "beside the kinds" 50 #b20e79e125ec
+* "everything" 106 #27f577299257
+* "the kinds again" 129 #8560aba7e00f
+* "a row closes them" 106 #27f577299257
+* "the kinds once more" 129 #8560aba7e00f
+* "and shut" 106 #27f577299257
+* "the kinds for the last time" 129 #8560aba7e00f
+* "the frame closes them" 106 #27f577299257
+* "a" 71 #e3a5fd138354
+* "are" 22 #9f7675d7f14e
+* "nothing is searched for" 106 #27f577299257
+* "Show speed" 120 #93679841eb7d
+* "Show your damage per second" 122 #f9c818ead775
+* "Show their damage per second" 124 #2485b76f066c
+* "Show your total damage" 126 #f1d2118d6ac2
+* "Show their total damage" 128 #aa2317402f19
+* "by the speed" 128 #d7597b07ad07
+* "the slowest first" 128 #0ed86d76e0d8
+* "by a damage" 128 #67d40fe0b8ef
+* "by the distance again" 128 #ed97194fb89e
+* "by the damage again" 128 #67d40fe0b8ef
+* "the least first" 128 #10876e86b8ed
+* "without the column" 126 #626318882c33
+* "More see-through" 131 #75151464d618
+* "More see-through" 131 #c5901a89f9c0
+* "More see-through" 131 #abb774e0a6ce
+* "More see-through" 131 #2ff096726ef1
+* "Less see-through" 131 #abb774e0a6ce
+* "Solid" 126 #626318882c33
+* "More see-through" 131 #75151464d618
+* "the kinds over it" 154 #adc57333b1d5
+* "solid again" 149 #5b05c8243453
+- 1425 more #62dbdbe8824c
+== AClickMeansWhatWasPressed
+--
+- (1, 3)
+- (1, 3)
+- (1, 3)
+- (1, 3)
+- (1, 11)
+- (1, 3)
+== ALongListIsTurned
+--
+> "many"
+  EnbOwnLocal 730,138 285x302
+  frame Window 730,138 285x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 734,146 36x18
+  picture 47x15 #77f62a9c464e 940,147 47x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 737.5,166.5 199x18 by 0.75
+  picture 40x17 #e46e1b17d732 740,168 40x17
+  picture 68x18 #7c2737826183 940,166 68x18
+  picture 57x17 #69347cd99643 945,168 57x17
+  picture 34x17 #2b09adb9f659 757,189 34x17
+  picture 44x17 #e6f268ca7145 950,189 44x17
+  frame Info 737.5,208.5 270x224 by 0.75
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 36x17 #a7e201f994e4 757,209 36x17
+  picture 31x17 #d5cf7d02e3eb 964,209 31x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  picture 1x1 #907681a151ae 739,224 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,224 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,224 257x16 opacity 0
+  picture 33x17 #0ce43e023ad5 757,225 33x17
+  picture 32x17 #4a7636ae7392 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,240 257x16 opacity 0
+  picture 35x17 #5334bb4e00d3 757,241 35x17
+  picture 31x17 #834ed77a2056 964,241 31x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  picture 1x1 #907681a151ae 739,256 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,256 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,256 257x16 opacity 0
+  picture 36x17 #548ad1988da4 757,257 36x17
+  picture 29x17 #68dd9fb46f1e 966,257 29x17
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 36x17 #dff3dda9cad0 757,273 36x17
+  picture 31x17 #bb2d7c33c68f 964,273 31x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 1x1 #907681a151ae 739,288 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,288 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,288 257x16 opacity 0
+  picture 36x17 #9736a5a259ad 757,289 36x17
+  picture 32x17 #a248d09f3b2d 962,289 32x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,304 257x16 opacity 0
+  picture 35x17 #3a8c8253b331 757,305 35x17
+  picture 32x17 #e0b3c3b4b759 962,305 32x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  picture 1x1 #907681a151ae 739,320 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,320 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,320 257x16 opacity 0
+  picture 35x17 #afd308531a14 757,321 35x17
+  picture 32x17 #aa7c1bd7251c 962,321 32x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 36x17 #46247f72477e 757,337 36x17
+  picture 32x17 #ff70f2fd51c1 962,337 32x17
+  picture 1x1 #f8de494d620f 739,352 257x16
+  picture 1x1 #907681a151ae 739,352 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,352 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,352 257x16 opacity 0
+  picture 35x17 #d62adb0106ee 757,353 35x17
+  picture 31x17 #507f60fd79da 964,353 31x17
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,368 257x16 opacity 0
+  picture 39x17 #e228ab25a3af 757,369 39x17
+  picture 31x17 #2804e741b34f 964,369 31x17
+  picture 1x1 #f8de494d620f 739,384 257x16
+  picture 1x1 #907681a151ae 739,384 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,384 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,384 257x16 opacity 0
+  picture 37x17 #b4f46a8dabff 757,385 37x17
+  picture 29x17 #b67861428d4a 966,385 29x17
+  picture 1x1 #907681a151ae 739,400 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,400 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,400 257x16 opacity 0
+  picture 39x17 #0c24eb2f8dfd 757,401 39x17
+  picture 32x17 #b9e294d73906 962,401 32x17
+  picture 1x1 #f8de494d620f 739,416 257x16
+  picture 1x1 #907681a151ae 739,416 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,416 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,416 257x16 opacity 0
+  picture 39x17 #f6e2e718d134 757,417 39x17
+  picture 32x17 #8857d449f238 962,417 32x17
+  picture 6x220 #b80e836e9e13 1000,210 6x220
+  picture 6x77 #d2a756835450 1000,210 6x77
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 1/7 737.5,320 260x16 None
+  place 1/8 737.5,336 260x16 None
+  place 1/9 737.5,352 260x16 None
+  place 1/10 737.5,368 260x16 None
+  place 1/11 737.5,384 260x16 None
+  place 1/12 737.5,400 260x16 None
+  place 1/13 737.5,416 260x16 None
+  place -5/0 998,210 10x220 None
+  place -6/0 998,210 10x77 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 400, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 416, Width 260, Height 16)
+- EnbUiRect(X 998, Y 210, Width 10, Height 220)
+- EnbUiRect(X 998, Y 210, Width 10, Height 77)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (1, 3)
+> "the wheel"
+  =12
+  picture 1x1 #f8de494d620f 739,208 257x16
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 36x17 #548ad1988da4 757,209 36x17
+  picture 29x17 #68dd9fb46f1e 966,209 29x17
+  =3
+  picture 36x17 #dff3dda9cad0 757,225 36x17
+  picture 31x17 #bb2d7c33c68f 964,225 31x17
+  picture 1x1 #f8de494d620f 739,240 257x16
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,240 257x16 opacity 0
+  picture 36x17 #9736a5a259ad 757,241 36x17
+  picture 32x17 #a248d09f3b2d 962,241 32x17
+  =1
+  picture 256x16 #41875daffa27 737.5,256 260x16
+  =1
+  picture 35x17 #3a8c8253b331 757,257 35x17
+  picture 32x17 #e0b3c3b4b759 962,257 32x17
+  picture 1x1 #f8de494d620f 739,272 257x16
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 35x17 #afd308531a14 757,273 35x17
+  picture 32x17 #aa7c1bd7251c 962,273 32x17
+  =3
+  picture 36x17 #46247f72477e 757,289 36x17
+  picture 32x17 #ff70f2fd51c1 962,289 32x17
+  picture 1x1 #f8de494d620f 739,304 257x16
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,304 257x16 opacity 0
+  picture 35x17 #d62adb0106ee 757,305 35x17
+  picture 31x17 #507f60fd79da 964,305 31x17
+  =3
+  picture 39x17 #e228ab25a3af 757,321 39x17
+  picture 31x17 #2804e741b34f 964,321 31x17
+  picture 1x1 #f8de494d620f 739,336 257x16
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 37x17 #b4f46a8dabff 757,337 37x17
+  picture 29x17 #b67861428d4a 966,337 29x17
+  =3
+  picture 39x17 #0c24eb2f8dfd 757,353 39x17
+  picture 32x17 #b9e294d73906 962,353 32x17
+  picture 1x1 #f8de494d620f 739,368 257x16
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,368 257x16 opacity 0
+  picture 39x17 #f6e2e718d134 757,369 39x17
+  picture 32x17 #8857d449f238 962,369 32x17
+  =3
+  picture 39x17 #5036b6016910 757,385 39x17
+  picture 31x17 #332619827af9 964,385 31x17
+  picture 1x1 #f8de494d620f 739,400 257x16
+  picture 1x1 #907681a151ae 739,400 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,400 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,400 257x16 opacity 0
+  picture 39x17 #934d15666a9c 757,401 39x17
+  picture 31x17 #25f858ed9682 964,401 31x17
+  =3
+  picture 39x17 #76ffa8ac86d8 757,417 39x17
+  picture 31x17 #c3fba4a6089d 964,417 31x17
+  =1
+  picture 6x77 #d2a756835450 1000,226 6x77
+  =23
+  place -6/0 998,226 10x77 None
+  =1
+  mouse on 1/3 "a text of 54 #ab2c636f29e1"
+- 3
+- 47
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 400, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 416, Width 260, Height 16)
+- EnbUiRect(X 998, Y 210, Width 10, Height 220)
+- EnbUiRect(X 998, Y 226, Width 10, Height 77)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+> "the wheel"
+  =12
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 35x17 #3a8c8253b331 757,209 35x17
+  picture 32x17 #e0b3c3b4b759 962,209 32x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  =3
+  picture 35x17 #afd308531a14 757,225 35x17
+  picture 32x17 #aa7c1bd7251c 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,240 257x16 opacity 0
+  picture 36x17 #46247f72477e 757,241 36x17
+  picture 32x17 #ff70f2fd51c1 962,241 32x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  =3
+  picture 35x17 #d62adb0106ee 757,257 35x17
+  picture 31x17 #507f60fd79da 964,257 31x17
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 39x17 #e228ab25a3af 757,273 39x17
+  picture 31x17 #2804e741b34f 964,273 31x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  =3
+  picture 37x17 #b4f46a8dabff 757,289 37x17
+  picture 29x17 #b67861428d4a 966,289 29x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,304 257x16 opacity 0
+  picture 39x17 #0c24eb2f8dfd 757,305 39x17
+  picture 32x17 #b9e294d73906 962,305 32x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  =3
+  picture 39x17 #f6e2e718d134 757,321 39x17
+  picture 32x17 #8857d449f238 962,321 32x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 39x17 #5036b6016910 757,337 39x17
+  picture 31x17 #332619827af9 964,337 31x17
+  picture 1x1 #f8de494d620f 739,352 257x16
+  =3
+  picture 39x17 #934d15666a9c 757,353 39x17
+  picture 31x17 #25f858ed9682 964,353 31x17
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,368 257x16 opacity 0
+  picture 39x17 #76ffa8ac86d8 757,369 39x17
+  picture 31x17 #c3fba4a6089d 964,369 31x17
+  picture 1x1 #f8de494d620f 739,384 257x16
+  =3
+  picture 39x17 #5057b2247174 757,385 39x17
+  picture 32x17 #0d2152424ca0 962,385 32x17
+  picture 1x1 #907681a151ae 739,400 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,400 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,400 257x16 opacity 0
+  picture 39x17 #05f884ed8e8c 757,401 39x17
+  picture 32x17 #bc9f65acac4e 962,401 32x17
+  picture 1x1 #f8de494d620f 739,416 257x16
+  =3
+  picture 39x17 #ece0f1ea1259 757,417 39x17
+  picture 31x17 #3eb563e8a612 964,417 31x17
+  =1
+  picture 6x77 #d2a756835450 1000,243 6x77
+  =23
+  place -6/0 998,243 10x77 None
+  =1
+  mouse on 1/3 "a text of 54 #4b497ba6d1cb"
+- 3
+- 47
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 400, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 416, Width 260, Height 16)
+- EnbUiRect(X 998, Y 210, Width 10, Height 220)
+- EnbUiRect(X 998, Y 243, Width 10, Height 77)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+> "the wheel"
+  =12
+  picture 1x1 #f8de494d620f 739,208 257x16
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 35x17 #d62adb0106ee 757,209 35x17
+  picture 31x17 #507f60fd79da 964,209 31x17
+  =3
+  picture 39x17 #e228ab25a3af 757,225 39x17
+  picture 31x17 #2804e741b34f 964,225 31x17
+  picture 1x1 #f8de494d620f 739,240 257x16
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,240 257x16 opacity 0
+  picture 37x17 #b4f46a8dabff 757,241 37x17
+  picture 29x17 #b67861428d4a 966,241 29x17
+  =3
+  picture 39x17 #0c24eb2f8dfd 757,257 39x17
+  picture 32x17 #b9e294d73906 962,257 32x17
+  picture 1x1 #f8de494d620f 739,272 257x16
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 39x17 #f6e2e718d134 757,273 39x17
+  picture 32x17 #8857d449f238 962,273 32x17
+  =3
+  picture 39x17 #5036b6016910 757,289 39x17
+  picture 31x17 #332619827af9 964,289 31x17
+  picture 1x1 #f8de494d620f 739,304 257x16
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,304 257x16 opacity 0
+  picture 39x17 #934d15666a9c 757,305 39x17
+  picture 31x17 #25f858ed9682 964,305 31x17
+  =3
+  picture 39x17 #76ffa8ac86d8 757,321 39x17
+  picture 31x17 #c3fba4a6089d 964,321 31x17
+  picture 1x1 #f8de494d620f 739,336 257x16
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 39x17 #5057b2247174 757,337 39x17
+  picture 32x17 #0d2152424ca0 962,337 32x17
+  =3
+  picture 39x17 #05f884ed8e8c 757,353 39x17
+  picture 32x17 #bc9f65acac4e 962,353 32x17
+  picture 1x1 #f8de494d620f 739,368 257x16
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,368 257x16 opacity 0
+  picture 39x17 #ece0f1ea1259 757,369 39x17
+  picture 31x17 #3eb563e8a612 964,369 31x17
+  =3
+  picture 41x17 #fc3f4c8c3b52 757,385 41x17
+  picture 32x17 #54544f25d9e6 962,385 32x17
+  picture 1x1 #f8de494d620f 739,400 257x16
+  picture 1x1 #907681a151ae 739,400 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,400 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,400 257x16 opacity 0
+  picture 39x17 #9efbd83aad30 757,401 39x17
+  picture 32x17 #a20c55690f89 962,401 32x17
+  =3
+  picture 41x17 #8abc5d441c1a 757,417 41x17
+  picture 27x17 #86f6dce83fd2 968,417 27x17
+  =1
+  picture 6x77 #d2a756835450 1000,260 6x77
+  =23
+  place -6/0 998,260 10x77 None
+  =1
+  mouse on 1/3 "a text of 55 #5a87773a37d4"
+- 3
+* "the wheel" 117 #3b691f11c99c
+* "the wheel" 117 #6452ab524736
+* "the wheel" 117 #5b7f548e93ba
+* "the wheel" 117 #de04efd9209e
+* "the wheel" 117 #a10bb99c740e
+* "the wheel" 117 #ab2106b5153a
+* "the wheel" 117 #69f04b24e895
+* "the wheel" 117 #111904a6f273
+* "the wheel" 117 #111904a6f273
+* "fewer" 117 #64d079585428
+* "by the name" 116 #f9317a533bb4
+* "searched" 116 #3bcf2405df36
+- 342 more #899c351d9af5
+== ARowBeginsItAndSaysSo
+--
+- (1, 3)
+> "it opens"
+  EnbOwnLocal 730,138 285x302
+  frame Window 730,138 285x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 734,146 36x18
+  picture 44x15 #0c820e98e01c 942,147 44x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 737.5,166.5 199x18 by 0.75
+  picture 40x17 #e46e1b17d732 740,168 40x17
+  picture 68x18 #7c2737826183 940,166 68x18
+  picture 57x17 #69347cd99643 945,168 57x17
+  picture 34x17 #2b09adb9f659 757,189 34x17
+  picture 44x17 #e6f268ca7145 950,189 44x17
+  frame Info 737.5,208.5 270x224 by 0.75
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 50x17 #af029099732e 757,209 50x17
+  picture 30x17 #8a54a1c650d0 964,209 30x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  picture 1x1 #907681a151ae 739,224 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,224 260x16 opacity 0
+  picture 1x1 #804fdefc886a 739,224 257x16 opacity 0
+  picture 12x17 #ac6f69bb026d 746,225 12x17
+  picture 91x17 #25b71bcb7f98 757,225 91x17
+  picture 32x17 #f5588d989677 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,240 257x16 opacity 0
+  picture 13x17 #d72ba52024ec 745,241 13x17
+  picture 47x17 #49c35e631944 757,241 47x17
+  picture 31x17 #bb2d7c33c68f 964,241 31x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  picture 1x1 #907681a151ae 739,256 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,256 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,256 257x16 opacity 0
+  picture 92x17 #7a0eb7847f97 757,257 92x17
+  picture 45x17 #b2463a748bdd 950,257 45x17
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,273 12x17
+  picture 46x17 #d6f275a5761c 757,273 46x17
+  picture 31x17 #f8979f7f5185 964,273 31x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 1x1 #907681a151ae 739,288 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,288 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,288 257x16 opacity 0
+  picture 12x17 #ed0df3100f68 746,289 12x17
+  picture 181x17 #4b1a64f77df9 757,289 181x17
+  picture 31x17 #f8979f7f5185 964,289 31x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #82f873d3a728 739,304 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,305 12x17
+  picture 48x17 #bfce52854aab 757,305 48x17
+  picture 32x17 #52d9dd85ff3e 962,305 32x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  picture 1x1 #907681a151ae 739,320 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,320 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,320 257x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 743,321 15x17
+  picture 62x17 #6877ef3baac0 757,321 62x17
+  picture 31x17 #3eb563e8a612 964,321 31x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 50x17 #af029099732e 757,337 50x17
+  picture 31x17 #48e8dad2b084 964,337 31x17
+  picture 1x1 #f8de494d620f 739,352 257x16
+  picture 1x1 #907681a151ae 739,352 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,352 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 739,352 257x16 opacity 0
+  picture 18x17 #66ee767ab6ce 740,353 18x17
+  picture 34x17 #a80d69b0cfeb 757,353 34x17
+  picture 32x17 #bda555814c11 962,353 32x17
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,368 257x16 opacity 0
+  picture 64x17 #1b4e4d10810f 757,369 64x17
+  picture 38x17 #6de2dc33a56d 956,369 38x17
+  picture 1x1 #f8de494d620f 739,384 257x16
+  picture 1x1 #907681a151ae 739,384 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,384 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,384 257x16 opacity 0
+  picture 40x17 #d018e5cd53e9 757,385 40x17
+  picture 37x17 #c54c55097700 958,385 37x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 1/7 737.5,320 260x16 None
+  place 1/8 737.5,336 260x16 None
+  place 1/9 737.5,352 260x16 None
+  place 1/10 737.5,368 260x16 None
+  place 1/11 737.5,384 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (1, 1)
+> "only the target"
+  =35
+  picture 32x17 #7761ff879254 962,257 32x17
+  =70
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (1, 5)
+- ["Target", "Approach"]
+> "on the way"
+  =26
+  picture 1x1 #fb9f1a300d3e 739,240 257x16
+  =21
+  picture 66x17 #0eb6d0c45d11 928,289 66x17
+  =57
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (1, 3)
+- ["Target", "Open loot", "Approach and open loot"]
+- (1, 3)
+- ["Target", "Open loot", "Approach and open loot"]
+- (1, 3)
+- ["Target", "Open loot", "Approach and open loot"]
+- (1, 3)
+- (1, 3)
+> "it was opened"
+  =26
+  picture 1x1 #fb9f1a300d3e 739,240 257x16 opacity 0
+  =5
+  picture 256x16 #41875daffa27 737.5,256 260x16
+  =1
+  picture 92x17 #880d57125175 757,257 92x17
+  =13
+  picture 31x17 #f8979f7f5185 964,289 31x17
+  =57
+  mouse on 1/3 "Corpse of a Drone\nOpened\nClick to open its loot\nRight-click for more"
+- 3
+- 47
+* "a far one" 113 #0ce65a085380
+* "it is forgotten" 107 #ce8d620db498
+- 65 more #1c5c422563e6
+== EachTypeIsOfTheKindOfToday
+--
+- (0, 1)
+- (1, 2)
+- (2, 1)
+- (3, 5)
+- (4, 6)
+- (5, 6)
+- (6, 6)
+- (7, 6)
+- (8, 6)
+- (9, 6)
+- (10, 6)
+- (11, 5)
+- (12, 5)
+- (13, 6)
+- (14, 6)
+- (15, 6)
+- (16, 6)
+- (17, 6)
+- (18, 6)
+- (19, 6)
+- (20, 6)
+- (21, 6)
+- (22, 6)
+- (23, 6)
+- (24, 5)
+- (25, 4)
+- (26, 6)
+- (27, 6)
+- (28, 6)
+- (29, 6)
+- (30, 6)
+- (31, 6)
+- (32, 6)
+- (33, 6)
+- (34, 3)
+- (35, 1)
+- (36, 6)
+- (37, 6)
+- (38, 3)
+- (39, 6)
+- (40, 6)
+- (41, 6)
+- (42, 6)
+- (43, 6)
+- (44, 6)
+- (45, 6)
+- (46, 6)
+- (47, 6)
+- (48, 6)
+- (49, 6)
+- (50, 6)
+- (51, 6)
+- (52, 6)
+- (53, 6)
+- (54, 6)
+- (55, 6)
+- (56, 6)
+- (57, 6)
+- (58, 6)
+- (59, 6)
+- (60, 6)
+- (61, 6)
+- (62, 6)
+- (63, 6)
+- (64, 6)
+- (65, 6)
+- (66, 6)
+- (67, 6)
+- (68, 6)
+- (69, 6)
+- (70, 6)
+- (71, 6)
+- (72, 6)
+- (73, 6)
+- (74, 6)
+- (75, 6)
+- (76, 6)
+- (77, 6)
+- (78, 6)
+- (79, 6)
+- 176 more #7e898fcf6ad9
+== InAStationItListsTheRooms
+--
+> "on the main deck"
+  EnbOwnLocal 730,138 285x302
+  frame Window 730,138 285x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 734,146 36x18
+  picture 32x15 #c207611cd062 954,147 32x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 737.5,166.5 197x18 by 0.75
+  picture 40x17 #e46e1b17d732 740,168 40x17
+  picture 70x18 #edefa5f405f6 938,166 70x18
+  picture 57x17 #69347cd99643 944,168 57x17
+  picture 34x17 #2b09adb9f659 740,189 34x17
+  picture 51x17 #6f6fb43aa4dc 944,189 51x17
+  frame Info 737.5,208.5 270x224 by 0.75
+  picture 29x17 #918e7dfb91d5 740,209 29x17
+  picture 55x17 #60ba0f9dd8ed 940,209 55x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  picture 31x17 #d519a059cacc 740,225 31x17
+  picture 55x17 #60ba0f9dd8ed 940,225 55x17
+  picture 37x17 #0abeb394d0ad 740,241 37x17
+  picture 55x17 #60ba0f9dd8ed 940,241 55x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  picture 35x17 #60b61d9b213a 740,257 35x17
+  picture 41x17 #5d2602caf47d 954,257 41x17
+  picture 72x17 #e24e286644aa 740,273 72x17
+  picture 40x17 #75512103c1be 954,273 40x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 45x17 #c822d083147b 740,289 45x17
+  picture 40x17 #75512103c1be 954,289 40x17
+  picture 26x17 #53f8f0e7c04b 740,305 26x17
+  picture 41x17 #e8ca8846e142 954,305 41x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 197x18 None "Find by name"
+  place 3/0 938,166 70x18 None "Choose what to show (several at once)"
+  place 6/0 737.5,187.5 197x18 None "Sort by name"
+  place 7/0 934.5,187.5 63x18 None "This room first, then the other rooms. Click for this room last."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 26
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 197, Height 18)
+- EnbUiRect(X 938, Y 166, Width 70, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 197, Height 18)
+- EnbUiRect(X 934.5, Y 187.5, Width 63, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (-1, 0)
+> "over -1/0"
+  =45
+  mouse on -1/0
+- 3
+- 26
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 197, Height 18)
+- EnbUiRect(X 938, Y 166, Width 70, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 197, Height 18)
+- EnbUiRect(X 934.5, Y 187.5, Width 63, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (2, 0)
+> "over 2/0"
+  =4
+  picture 18x18 #5dfd57c120c0 990,146 18x18
+  =40
+  mouse on 2/0 "Close"
+- 3
+- 26
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 197, Height 18)
+- EnbUiRect(X 938, Y 166, Width 70, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 197, Height 18)
+- EnbUiRect(X 934.5, Y 187.5, Width 63, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (-4, 0)
+> "over -4/0"
+  =4
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  =40
+  mouse on -4/0 "Find by name"
+- 3
+- 26
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 197, Height 18)
+- EnbUiRect(X 938, Y 166, Width 70, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 197, Height 18)
+- EnbUiRect(X 934.5, Y 187.5, Width 63, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (3, 0)
+* "over 3/0" 46 #66dc4255e72b
+- 3
+- 26
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 197, Height 18)
+- EnbUiRect(X 938, Y 166, Width 70, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 197, Height 18)
+- EnbUiRect(X 934.5, Y 187.5, Width 63, Height 18)
+* "over 6/0" 46 #5a2710723ca0
+* "over 7/0" 46 #8cdc0ab86415
+* "over 9/0" 46 #1564ccf1ab07
+* "over 1/0" 47 #6da69ef0a420
+* "over 1/1" 47 #4bfe886b43f0
+* "over 1/2" 47 #fcbdd7c987bc
+* "over 1/3" 47 #eebf66ebf66b
+* "over 1/4" 47 #9230cb83dadf
+* "over 1/5" 47 #0ebb6c8face9
+* "over 1/6" 47 #c32387a10a89
+* "over 10/0" 46 #73f15560b823
+* "sorted by 6" 45 #dffbaa0580e0
+* "sorted by 6" 45 #e6745697eb6a
+* "sorted by 7" 45 #1d4fea1249e3
+* "sorted by 7" 45 #46cd87d82508
+* "sorted by 7" 45 #1d4fea1249e3
+* "with the kind 1" 41 #99b22489e72c
+* "with the kind 2" 52 #c08a9fb811be
+* "with the kind 3" 55 #6be9b2376f70
+* "with the kind 4" 62 #b9afdb6f35b6
+* "everything" 45 #1d4fea1249e3
+* "seen through" 50 #cf82669764ce
+* "in the hangar" 47 #2c1952c2296c
+- 447 more #f7953d78f5c2
+== ItComesBackUntilThePlayerClosesIt
+--
+- (2, 0)
+== ItsPlaceAndSizeAreKept
+--
+> "where it begins"
+  EnbOwnLocal 388.667,92 285x302
+  frame Window 388.667,92 285x302 by 0.75
+  picture 50x24 #ef0150b85c43 394,101.333 33.333x16
+  picture 63x20 #8af7638bd2ad 602,102.667 42x13.333
+  picture 27x27 #4b29d4a3a0be 648,99.333 18x18
+  frame Info 396.167,120.5 199x18 by 0.75
+  picture 56x22 #f26d1d842ed0 400,122.667 37.333x14.667
+  picture 102x27 #a2da020861df 598,120.667 68x18
+  picture 82x22 #aee39f862242 604.667,122.667 54.667x14.667
+  picture 48x22 #53f550baa6c7 416,144 32x14.667
+  picture 63x22 #c44848ee6003 610,144 42x14.667
+  frame Info 396.167,162.5 270x224 by 0.75
+  picture 1x1 #907681a151ae 397.667,162.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,162.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,162.667 257x16 opacity 0
+  picture 72x22 #9c414cbb2089 416,164 48x14.667
+  picture 41x22 #934ff7ce8884 624.667,164 27.333x14.667
+  picture 1x1 #f8de494d620f 397.667,178.667 257x16
+  picture 1x1 #907681a151ae 397.667,178.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,178.667 260x16 opacity 0
+  picture 1x1 #804fdefc886a 397.667,178.667 257x16 opacity 0
+  picture 15x22 #215c166d8fe5 406,180 10x14.667
+  picture 133x22 #774ffc584d47 416,180 88.667x14.667
+  picture 44x22 #059223bd04d7 622.667,180 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,194.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,194.667 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,194.667 257x16
+  picture 17x22 #55cc1dc85f11 404.667,196 11.333x14.667
+  picture 67x22 #21590a53d18d 416,196 44.667x14.667
+  picture 44x22 #bc7f1f2cbad4 622.667,196 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,210.667 257x16
+  picture 1x1 #907681a151ae 397.667,210.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,210.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,210.667 257x16 opacity 0
+  picture 134x22 #4d3ea603e7db 416,212 89.333x14.667
+  picture 45x22 #088567afaaa1 622,212 30x14.667
+  picture 1x1 #907681a151ae 397.667,226.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,226.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,226.667 257x16 opacity 0
+  picture 15x22 #0d1658bf4a87 406,228 10x14.667
+  picture 66x22 #f119825378f8 416,228 44x14.667
+  picture 44x22 #92ca2619e023 622.667,228 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,242.667 257x16
+  picture 1x1 #907681a151ae 397.667,242.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,242.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,242.667 257x16 opacity 0
+  picture 15x22 #63e3eb57e3a6 406,244 10x14.667
+  picture 268x22 #e4a935e3f9ac 416,244 178.667x14.667
+  picture 44x22 #92ca2619e023 622.667,244 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,258.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,258.667 260x16 opacity 0
+  picture 1x1 #82f873d3a728 397.667,258.667 257x16 opacity 0
+  picture 15x22 #0d1658bf4a87 406,260 10x14.667
+  picture 68x22 #83b074767784 416,260 45.333x14.667
+  picture 45x22 #86ea2035e64c 622,260 30x14.667
+  picture 1x1 #f8de494d620f 397.667,274.667 257x16
+  picture 1x1 #907681a151ae 397.667,274.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,274.667 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,274.667 257x16 opacity 0
+  picture 20x22 #cff405c72113 402.667,276 13.333x14.667
+  picture 89x22 #2a9d2d7cc92f 416,276 59.333x14.667
+  picture 44x22 #381795646227 622.667,276 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,290.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,290.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,290.667 257x16 opacity 0
+  picture 72x22 #9c414cbb2089 416,292 48x14.667
+  picture 44x22 #00f79870b3e4 622.667,292 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,306.667 257x16
+  picture 1x1 #907681a151ae 397.667,306.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,306.667 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 397.667,306.667 257x16 opacity 0
+  picture 24x22 #bfdd49472c88 400,308 16x14.667
+  picture 47x22 #e1bf84199201 416,308 31.333x14.667
+  picture 44x22 #d2b59f233ed5 622.667,308 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,322.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,322.667 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 397.667,322.667 257x16 opacity 0
+  picture 92x22 #1ba1b3605abb 416,324 61.333x14.667
+  picture 53x22 #29965eb16e52 616.667,324 35.333x14.667
+  picture 1x1 #f8de494d620f 397.667,338.667 257x16
+  picture 1x1 #907681a151ae 397.667,338.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,338.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,338.667 257x16 opacity 0
+  picture 56x22 #d6c6f9dd9591 416,340 37.333x14.667
+  picture 53x22 #2408ec56c972 616.667,340 35.333x14.667
+  picture 16x16 #ee434e46d598 661.333,382 10.667x10.667
+  place -1/0 388.667,92 285x302 None
+  place 2/0 648.167,99.5 18x18 None "Close"
+  place -4/0 396.167,120.5 199x18 None "Find objects by name"
+  place 3/0 598,120.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 396.167,141.5 204x18 None "Sort by name"
+  place 7/0 600.167,141.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 396.167,162.5 270x224 None
+  place 1/0 396.167,162.667 260x16 None
+  place 1/1 396.167,178.667 260x16 None
+  place 1/2 396.167,194.667 260x16 None
+  place 1/3 396.167,210.667 260x16 None
+  place 1/4 396.167,226.667 260x16 None
+  place 1/5 396.167,242.667 260x16 None
+  place 1/6 396.167,258.667 260x16 None
+  place 1/7 396.167,274.667 260x16 None
+  place 1/8 396.167,290.667 260x16 None
+  place 1/9 396.167,306.667 260x16 None
+  place 1/10 396.167,322.667 260x16 None
+  place 1/11 396.167,338.667 260x16 None
+  place 10/0 661.333,382 10.667x10.667 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 388.667, Y 92, Width 285, Height 302)
+- EnbUiRect(X 648.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 199, Height 18)
+- EnbUiRect(X 598, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 204, Height 18)
+- EnbUiRect(X 600.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 270, Height 224)
+- EnbUiRect(X 396.167, Y 162.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 242.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 258.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 274.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 290.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 306.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 322.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 338.667, Width 260, Height 16)
+- EnbUiRect(X 661.333, Y 382, Width 10.667, Height 10.667)
+> "larger by -30 45"
+  EnbOwnLocal 388.667,92 255x350
+  frame Window 388.667,92 255x350 by 0.75
+  =1
+  picture 63x20 #8af7638bd2ad 572,102.667 42x13.333
+  picture 27x27 #4b29d4a3a0be 618,99.333 18x18
+  frame Info 396.167,120.5 169x18 by 0.75
+  =1
+  picture 102x27 #a2da020861df 568,120.667 68x18
+  picture 82x22 #aee39f862242 574.667,122.667 54.667x14.667
+  =1
+  picture 63x22 #c44848ee6003 580,144 42x14.667
+  frame Info 396.167,162.5 240x272 by 0.75
+  picture 1x1 #907681a151ae 397.667,162.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,162.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,162.667 227x16 opacity 0
+  =1
+  picture 41x22 #934ff7ce8884 594.667,164 27.333x14.667
+  picture 1x1 #f8de494d620f 397.667,178.667 227x16
+  picture 1x1 #907681a151ae 397.667,178.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,178.667 230x16 opacity 0
+  picture 1x1 #804fdefc886a 397.667,178.667 227x16 opacity 0
+  =2
+  picture 44x22 #059223bd04d7 592.667,180 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,194.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,194.667 230x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,194.667 227x16
+  =2
+  picture 44x22 #bc7f1f2cbad4 592.667,196 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,210.667 227x16
+  picture 1x1 #907681a151ae 397.667,210.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,210.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,210.667 227x16 opacity 0
+  =1
+  picture 45x22 #088567afaaa1 592,212 30x14.667
+  picture 1x1 #907681a151ae 397.667,226.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,226.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,226.667 227x16 opacity 0
+  =2
+  picture 44x22 #92ca2619e023 592.667,228 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,242.667 227x16
+  picture 1x1 #907681a151ae 397.667,242.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,242.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,242.667 227x16 opacity 0
+  =1
+  picture 225x22 #2132357ebed0 416,244 150x14.667
+  picture 44x22 #92ca2619e023 592.667,244 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,258.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,258.667 230x16 opacity 0
+  picture 1x1 #82f873d3a728 397.667,258.667 227x16 opacity 0
+  =2
+  picture 45x22 #86ea2035e64c 592,260 30x14.667
+  picture 1x1 #f8de494d620f 397.667,274.667 227x16
+  picture 1x1 #907681a151ae 397.667,274.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,274.667 230x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,274.667 227x16 opacity 0
+  =2
+  picture 44x22 #381795646227 592.667,276 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,290.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,290.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,290.667 227x16 opacity 0
+  =1
+  picture 44x22 #00f79870b3e4 592.667,292 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,306.667 227x16
+  picture 1x1 #907681a151ae 397.667,306.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,306.667 230x16 opacity 0
+  picture 1x1 #fcd9668d8e78 397.667,306.667 227x16 opacity 0
+  =2
+  picture 44x22 #d2b59f233ed5 592.667,308 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,322.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,322.667 230x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 397.667,322.667 227x16 opacity 0
+  =1
+  picture 53x22 #29965eb16e52 586.667,324 35.333x14.667
+  picture 1x1 #f8de494d620f 397.667,338.667 227x16
+  picture 1x1 #907681a151ae 397.667,338.667 227x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,338.667 230x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,338.667 227x16 opacity 0
+  =1
+  picture 53x22 #2408ec56c972 586.667,340 35.333x14.667
+  picture 16x16 #ee434e46d598 631.333,430 10.667x10.667
+  place -1/0 388.667,92 255x350 None
+  place 2/0 618.167,99.5 18x18 None "Close"
+  place -4/0 396.167,120.5 169x18 None "Find objects by name"
+  place 3/0 568,120.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 396.167,141.5 174x18 None "Sort by name"
+  place 7/0 570.167,141.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 396.167,162.5 240x272 None
+  place 1/0 396.167,162.667 230x16 None
+  place 1/1 396.167,178.667 230x16 None
+  place 1/2 396.167,194.667 230x16 None
+  place 1/3 396.167,210.667 230x16 None
+  place 1/4 396.167,226.667 230x16 None
+  place 1/5 396.167,242.667 230x16 None
+  place 1/6 396.167,258.667 230x16 None
+  place 1/7 396.167,274.667 230x16 None
+  place 1/8 396.167,290.667 230x16 None
+  place 1/9 396.167,306.667 230x16 None
+  place 1/10 396.167,322.667 230x16 None
+  place 1/11 396.167,338.667 230x16 None
+  place 10/0 631.333,430 10.667x10.667 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 388.667, Y 92, Width 255, Height 350)
+- EnbUiRect(X 618.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 169, Height 18)
+- EnbUiRect(X 568, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 174, Height 18)
+- EnbUiRect(X 570.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 240, Height 272)
+- EnbUiRect(X 396.167, Y 162.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 242.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 258.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 274.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 290.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 306.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 322.667, Width 230, Height 16)
+- EnbUiRect(X 396.167, Y 338.667, Width 230, Height 16)
+- EnbUiRect(X 631.333, Y 430, Width 10.667, Height 10.667)
+> "larger by -900 -900"
+  EnbOwnLocal 388.667,92 225x158
+  frame Window 388.667,92 225x158 by 0.75
+  =1
+  picture 63x20 #8af7638bd2ad 542,102.667 42x13.333
+  picture 27x27 #4b29d4a3a0be 588,99.333 18x18
+  frame Info 396.167,120.5 139x18 by 0.75
+  =1
+  picture 102x27 #a2da020861df 538,120.667 68x18
+  picture 82x22 #aee39f862242 544.667,122.667 54.667x14.667
+  =1
+  picture 63x22 #c44848ee6003 550,144 42x14.667
+  frame Info 396.167,162.5 210x80 by 0.75
+  picture 1x1 #907681a151ae 397.667,162.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,162.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,162.667 197x16 opacity 0
+  =1
+  picture 41x22 #934ff7ce8884 564.667,164 27.333x14.667
+  picture 1x1 #f8de494d620f 397.667,178.667 197x16
+  picture 1x1 #907681a151ae 397.667,178.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,178.667 200x16 opacity 0
+  picture 1x1 #804fdefc886a 397.667,178.667 197x16 opacity 0
+  =2
+  picture 44x22 #059223bd04d7 562.667,180 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,194.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,194.667 200x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,194.667 197x16
+  =2
+  picture 44x22 #bc7f1f2cbad4 562.667,196 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,210.667 197x16
+  picture 1x1 #907681a151ae 397.667,210.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,210.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,210.667 197x16 opacity 0
+  =1
+  picture 45x22 #088567afaaa1 562,212 30x14.667
+  picture 1x1 #907681a151ae 397.667,226.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,226.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,226.667 197x16 opacity 0
+  =2
+  picture 44x22 #92ca2619e023 562.667,228 29.333x14.667
+  picture 9x114 #362976048579 598,164.667 6x76
+  picture 9x48 #b49241f8e95d 598,164.667 6x32
+  picture 16x16 #ee434e46d598 601.333,238 10.667x10.667
+  place -1/0 388.667,92 225x158 None
+  place 2/0 588.167,99.5 18x18 None "Close"
+  place -4/0 396.167,120.5 139x18 None "Find objects by name"
+  place 3/0 538,120.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 396.167,141.5 144x18 None "Sort by name"
+  place 7/0 540.167,141.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 396.167,162.5 210x80 None
+  place 1/0 396.167,162.667 200x16 None
+  place 1/1 396.167,178.667 200x16 None
+  place 1/2 396.167,194.667 200x16 None
+  place 1/3 396.167,210.667 200x16 None
+  place 1/4 396.167,226.667 200x16 None
+  place -5/0 596,164.667 10x76 None
+  place -6/0 596,164.667 10x32 None
+  place 10/0 601.333,238 10.667x10.667 None "Drag to resize the window"
+- 3
+- 26
+- EnbUiRect(X 388.667, Y 92, Width 225, Height 158)
+- EnbUiRect(X 588.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 139, Height 18)
+- EnbUiRect(X 538, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 144, Height 18)
+- EnbUiRect(X 540.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 210, Height 80)
+- EnbUiRect(X 396.167, Y 162.667, Width 200, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 200, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 200, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 200, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 200, Height 16)
+- EnbUiRect(X 596, Y 164.667, Width 10, Height 76)
+- EnbUiRect(X 596, Y 164.667, Width 10, Height 32)
+- EnbUiRect(X 601.333, Y 238, Width 10.667, Height 10.667)
+> "elsewhere"
+  EnbOwnLocal 184.667,148 225x158
+  frame Window 184.667,148 225x158 by 0.75
+  picture 50x24 #ef0150b85c43 190,157.333 33.333x16
+  picture 63x20 #8af7638bd2ad 338,158.667 42x13.333
+  picture 27x27 #4b29d4a3a0be 384,155.333 18x18
+  frame Info 192.167,176.5 139x18 by 0.75
+  picture 56x22 #f26d1d842ed0 196,178.667 37.333x14.667
+  picture 102x27 #a2da020861df 334,176.667 68x18
+  picture 82x22 #aee39f862242 340.667,178.667 54.667x14.667
+  picture 48x22 #53f550baa6c7 212,200 32x14.667
+  picture 63x22 #c44848ee6003 346,200 42x14.667
+  frame Info 192.167,218.5 210x80 by 0.75
+  picture 1x1 #907681a151ae 193.667,218.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 192.167,218.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 193.667,218.667 197x16 opacity 0
+  picture 72x22 #9c414cbb2089 212,220 48x14.667
+  picture 41x22 #934ff7ce8884 360.667,220 27.333x14.667
+  picture 1x1 #f8de494d620f 193.667,234.667 197x16
+  picture 1x1 #907681a151ae 193.667,234.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 192.167,234.667 200x16 opacity 0
+  picture 1x1 #804fdefc886a 193.667,234.667 197x16 opacity 0
+  picture 15x22 #215c166d8fe5 202,236 10x14.667
+  picture 133x22 #774ffc584d47 212,236 88.667x14.667
+  picture 44x22 #059223bd04d7 358.667,236 29.333x14.667
+  picture 1x1 #907681a151ae 193.667,250.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 192.167,250.667 200x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 193.667,250.667 197x16
+  picture 17x22 #55cc1dc85f11 200.667,252 11.333x14.667
+  picture 67x22 #21590a53d18d 212,252 44.667x14.667
+  picture 44x22 #bc7f1f2cbad4 358.667,252 29.333x14.667
+  picture 1x1 #f8de494d620f 193.667,266.667 197x16
+  picture 1x1 #907681a151ae 193.667,266.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 192.167,266.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 193.667,266.667 197x16 opacity 0
+  picture 134x22 #4d3ea603e7db 212,268 89.333x14.667
+  picture 45x22 #088567afaaa1 358,268 30x14.667
+  picture 1x1 #907681a151ae 193.667,282.667 197x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 192.167,282.667 200x16 opacity 0
+  picture 1x1 #989c1db1e57f 193.667,282.667 197x16 opacity 0
+  picture 15x22 #0d1658bf4a87 202,284 10x14.667
+  picture 66x22 #f119825378f8 212,284 44x14.667
+  picture 44x22 #92ca2619e023 358.667,284 29.333x14.667
+  picture 9x114 #362976048579 394,220.667 6x76
+  picture 9x48 #b49241f8e95d 394,220.667 6x32
+  picture 16x16 #ee434e46d598 397.333,294 10.667x10.667
+  place -1/0 184.667,148 225x158 None
+  place 2/0 384.167,155.5 18x18 None "Close"
+  place -4/0 192.167,176.5 139x18 None "Find objects by name"
+  place 3/0 334,176.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 192.167,197.5 144x18 None "Sort by name"
+  place 7/0 336.167,197.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 192.167,218.5 210x80 None
+  place 1/0 192.167,218.667 200x16 None
+  place 1/1 192.167,234.667 200x16 None
+  place 1/2 192.167,250.667 200x16 None
+  place 1/3 192.167,266.667 200x16 None
+  place 1/4 192.167,282.667 200x16 None
+  place -5/0 392,220.667 10x76 None
+  place -6/0 392,220.667 10x32 None
+  place 10/0 397.333,294 10.667x10.667 None "Drag to resize the window"
+- 3
+- 26
+- EnbUiRect(X 184.667, Y 148, Width 225, Height 158)
+- EnbUiRect(X 384.167, Y 155.5, Width 18, Height 18)
+- EnbUiRect(X 192.167, Y 176.5, Width 139, Height 18)
+- EnbUiRect(X 334, Y 176.667, Width 68, Height 18)
+- EnbUiRect(X 192.167, Y 197.5, Width 144, Height 18)
+- EnbUiRect(X 336.167, Y 197.5, Width 56, Height 18)
+- EnbUiRect(X 192.167, Y 218.5, Width 210, Height 80)
+- EnbUiRect(X 192.167, Y 218.667, Width 200, Height 16)
+- EnbUiRect(X 192.167, Y 234.667, Width 200, Height 16)
+- EnbUiRect(X 192.167, Y 250.667, Width 200, Height 16)
+- EnbUiRect(X 192.167, Y 266.667, Width 200, Height 16)
+- EnbUiRect(X 192.167, Y 282.667, Width 200, Height 16)
+- EnbUiRect(X 392, Y 220.667, Width 10, Height 76)
+- EnbUiRect(X 392, Y 220.667, Width 10, Height 32)
+- EnbUiRect(X 397.333, Y 294, Width 10.667, Height 10.667)
+* "larger by 4000 4000" 106 #7416e8400cc2
+- 3
+- 46
+* "the menu at the corner" 106 #7416e8400cc2
+- 44 more #f767e08af0c3
+== SpaceAndAStationHaveTheirOwnPlaces
+--
+> "in space"
+  EnbOwnLocal 512,77 315x174
+  frame Window 512,77 315x174 by 0.75
+  picture 36x18 #46ea09c9d5aa 516,85 36x18
+  picture 44x15 #0c820e98e01c 754,86 44x15
+  picture 18x18 #a37277aab3a5 802,84 18x18
+  frame Info 519.5,105.5 229x18 by 0.75
+  picture 40x17 #e46e1b17d732 522,107 40x17
+  picture 68x18 #7c2737826183 752,106 68x18
+  picture 57x17 #69347cd99643 757,107 57x17
+  picture 34x17 #2b09adb9f659 539,128 34x17
+  picture 44x17 #e6f268ca7145 762,128 44x17
+  frame Info 519.5,147.5 300x96 by 0.75
+  picture 1x1 #907681a151ae 521,148 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,148 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,148 287x16 opacity 0
+  picture 50x17 #af029099732e 539,149 50x17
+  picture 30x17 #8a54a1c650d0 776,149 30x17
+  picture 1x1 #f8de494d620f 521,164 287x16
+  picture 1x1 #907681a151ae 521,164 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,164 290x16 opacity 0
+  picture 1x1 #804fdefc886a 521,164 287x16 opacity 0
+  picture 12x17 #ac6f69bb026d 528,165 12x17
+  picture 91x17 #25b71bcb7f98 539,165 91x17
+  picture 32x17 #f5588d989677 774,165 32x17
+  picture 1x1 #907681a151ae 521,180 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,180 290x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 521,180 287x16
+  picture 13x17 #d72ba52024ec 527,181 13x17
+  picture 47x17 #49c35e631944 539,181 47x17
+  picture 31x17 #bb2d7c33c68f 776,181 31x17
+  picture 1x1 #f8de494d620f 521,196 287x16
+  picture 1x1 #907681a151ae 521,196 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,196 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,196 287x16 opacity 0
+  picture 92x17 #7a0eb7847f97 539,197 92x17
+  picture 32x17 #7761ff879254 774,197 32x17
+  picture 1x1 #907681a151ae 521,212 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,212 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,212 287x16 opacity 0
+  picture 12x17 #2320f282629a 528,213 12x17
+  picture 46x17 #d6f275a5761c 539,213 46x17
+  picture 31x17 #f8979f7f5185 776,213 31x17
+  picture 1x1 #f8de494d620f 521,228 287x16
+  picture 1x1 #907681a151ae 521,228 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,228 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,228 287x16 opacity 0
+  picture 12x17 #ed0df3100f68 528,229 12x17
+  picture 210x17 #aad9048f41a2 539,229 210x17
+  picture 31x17 #f8979f7f5185 776,229 31x17
+  picture 6x92 #d7188dbd3245 812,150 6x92
+  picture 6x46 #f05af2f80733 812,150 6x46
+  picture 10x10 #880718bfda9a 816,240 10x10
+  place -1/0 512,77 315x174 None
+  place 2/0 801.5,84.5 18x18 None "Close"
+  place -4/0 519.5,105.5 229x18 None "Find objects by name"
+  place 3/0 752,106 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 519.5,126.5 234x18 None "Sort by name"
+  place 7/0 753.5,126.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 519.5,147.5 300x96 None
+  place 1/0 519.5,148 290x16 None
+  place 1/1 519.5,164 290x16 None
+  place 1/2 519.5,180 290x16 None
+  place 1/3 519.5,196 290x16 None
+  place 1/4 519.5,212 290x16 None
+  place 1/5 519.5,228 290x16 None
+  place -5/0 810,150 10x92 None
+  place -6/0 810,150 10x46 None
+  place 10/0 816,240 10x10 None "Drag to resize the window"
+- 3
+- 30
+- EnbUiRect(X 512, Y 77, Width 315, Height 174)
+- EnbUiRect(X 801.5, Y 84.5, Width 18, Height 18)
+- EnbUiRect(X 519.5, Y 105.5, Width 229, Height 18)
+- EnbUiRect(X 752, Y 106, Width 68, Height 18)
+- EnbUiRect(X 519.5, Y 126.5, Width 234, Height 18)
+- EnbUiRect(X 753.5, Y 126.5, Width 56, Height 18)
+- EnbUiRect(X 519.5, Y 147.5, Width 300, Height 96)
+- EnbUiRect(X 519.5, Y 148, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 164, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 180, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 196, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 212, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 228, Width 290, Height 16)
+- EnbUiRect(X 810, Y 150, Width 10, Height 92)
+- EnbUiRect(X 810, Y 150, Width 10, Height 46)
+- EnbUiRect(X 816, Y 240, Width 10, Height 10)
+- (1, 2)
+- (3, 0)
+- (10, 0)
+> "nobody is there"
+  EnbOwnLocal 102,154 240x206
+  frame Window 102,154 240x206 by 0.75
+  picture 36x18 #46ea09c9d5aa 106,162 36x18
+  picture 32x15 #7bd71bfdca31 282,163 32x15
+  picture 18x18 #a37277aab3a5 316,162 18x18
+  frame Info 109.5,182.5 152x18 by 0.75
+  picture 40x17 #e46e1b17d732 112,184 40x17
+  picture 70x18 #edefa5f405f6 264,182 70x18
+  picture 57x17 #69347cd99643 271,184 57x17
+  picture 34x17 #2b09adb9f659 112,205 34x17
+  picture 51x17 #6f6fb43aa4dc 270,205 51x17
+  frame Info 109.5,224.5 225x128 by 0.75
+  picture 70x17 #02b28659860d 112,225 70x17
+  picture 10x10 #880718bfda9a 330,348 10x10
+  place -1/0 102,154 240x206 None
+  place 2/0 316.5,161.5 18x18 None "Close"
+  place -4/0 109.5,182.5 152x18 None "Find by name"
+  place 3/0 264,182 70x18 None "Choose what to show (several at once)"
+  place 6/0 109.5,203.5 152x18 None "Sort by name"
+  place 7/0 261.5,203.5 63x18 None "This room first, then the other rooms. Click for this room last."
+  place 9/0 109.5,224.5 225x128 None
+  place 10/0 330,348 10x10 None "Drag to resize the window"
+- 3
+- 10
+- EnbUiRect(X 102, Y 154, Width 240, Height 206)
+- EnbUiRect(X 316.5, Y 161.5, Width 18, Height 18)
+- EnbUiRect(X 109.5, Y 182.5, Width 152, Height 18)
+- EnbUiRect(X 264, Y 182, Width 70, Height 18)
+- EnbUiRect(X 109.5, Y 203.5, Width 152, Height 18)
+- EnbUiRect(X 261.5, Y 203.5, Width 63, Height 18)
+- EnbUiRect(X 109.5, Y 224.5, Width 225, Height 128)
+- EnbUiRect(X 330, Y 348, Width 10, Height 10)
+> "in space again"
+  EnbOwnLocal 512,77 315x174
+  frame Window 512,77 315x174 by 0.75
+  picture 36x18 #46ea09c9d5aa 516,85 36x18
+  picture 44x15 #0c820e98e01c 754,86 44x15
+  picture 18x18 #a37277aab3a5 802,84 18x18
+  frame Info 519.5,105.5 229x18 by 0.75
+  picture 40x17 #e46e1b17d732 522,107 40x17
+  picture 68x18 #7c2737826183 752,106 68x18
+  picture 57x17 #69347cd99643 757,107 57x17
+  picture 34x17 #2b09adb9f659 539,128 34x17
+  picture 44x17 #e6f268ca7145 762,128 44x17
+  frame Info 519.5,147.5 300x96 by 0.75
+  picture 1x1 #907681a151ae 521,148 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,148 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,148 287x16 opacity 0
+  picture 50x17 #af029099732e 539,149 50x17
+  picture 30x17 #8a54a1c650d0 776,149 30x17
+  picture 1x1 #f8de494d620f 521,164 287x16
+  picture 1x1 #907681a151ae 521,164 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,164 290x16 opacity 0
+  picture 1x1 #804fdefc886a 521,164 287x16 opacity 0
+  picture 12x17 #ac6f69bb026d 528,165 12x17
+  picture 91x17 #25b71bcb7f98 539,165 91x17
+  picture 32x17 #f5588d989677 774,165 32x17
+  picture 1x1 #907681a151ae 521,180 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,180 290x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 521,180 287x16
+  picture 13x17 #d72ba52024ec 527,181 13x17
+  picture 47x17 #49c35e631944 539,181 47x17
+  picture 31x17 #bb2d7c33c68f 776,181 31x17
+  picture 1x1 #f8de494d620f 521,196 287x16
+  picture 1x1 #907681a151ae 521,196 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,196 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,196 287x16 opacity 0
+  picture 92x17 #7a0eb7847f97 539,197 92x17
+  picture 32x17 #7761ff879254 774,197 32x17
+  picture 1x1 #907681a151ae 521,212 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,212 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,212 287x16 opacity 0
+  picture 12x17 #2320f282629a 528,213 12x17
+  picture 46x17 #d6f275a5761c 539,213 46x17
+  picture 31x17 #f8979f7f5185 776,213 31x17
+  picture 1x1 #f8de494d620f 521,228 287x16
+  picture 1x1 #907681a151ae 521,228 287x16 opacity 0
+  picture 256x16 #41875daffa27 519.5,228 290x16 opacity 0
+  picture 1x1 #989c1db1e57f 521,228 287x16 opacity 0
+  picture 12x17 #ed0df3100f68 528,229 12x17
+  picture 210x17 #aad9048f41a2 539,229 210x17
+  picture 31x17 #f8979f7f5185 776,229 31x17
+  picture 6x92 #d7188dbd3245 812,150 6x92
+  picture 6x46 #f05af2f80733 812,150 6x46
+  picture 10x10 #880718bfda9a 816,240 10x10
+  place -1/0 512,77 315x174 None
+  place 2/0 801.5,84.5 18x18 None "Close"
+  place -4/0 519.5,105.5 229x18 None "Find objects by name"
+  place 3/0 752,106 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 519.5,126.5 234x18 None "Sort by name"
+  place 7/0 753.5,126.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 519.5,147.5 300x96 None
+  place 1/0 519.5,148 290x16 None
+  place 1/1 519.5,164 290x16 None
+  place 1/2 519.5,180 290x16 None
+  place 1/3 519.5,196 290x16 None
+  place 1/4 519.5,212 290x16 None
+  place 1/5 519.5,228 290x16 None
+  place -5/0 810,150 10x92 None
+  place -6/0 810,150 10x46 None
+  place 10/0 816,240 10x10 None "Drag to resize the window"
+- 3
+- 30
+- EnbUiRect(X 512, Y 77, Width 315, Height 174)
+- EnbUiRect(X 801.5, Y 84.5, Width 18, Height 18)
+- EnbUiRect(X 519.5, Y 105.5, Width 229, Height 18)
+- EnbUiRect(X 752, Y 106, Width 68, Height 18)
+- EnbUiRect(X 519.5, Y 126.5, Width 234, Height 18)
+- EnbUiRect(X 753.5, Y 126.5, Width 56, Height 18)
+- EnbUiRect(X 519.5, Y 147.5, Width 300, Height 96)
+- EnbUiRect(X 519.5, Y 148, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 164, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 180, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 196, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 212, Width 290, Height 16)
+- EnbUiRect(X 519.5, Y 228, Width 290, Height 16)
+- EnbUiRect(X 810, Y 150, Width 10, Height 92)
+- EnbUiRect(X 810, Y 150, Width 10, Height 46)
+- EnbUiRect(X 816, Y 240, Width 10, Height 10)
+== TheDamageIsAsToday
+--
+> "the damage"
+  EnbOwnLocal 419,138 596x302
+  frame Window 419,138 596x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 424,146 36x18
+  picture 44x15 #0c820e98e01c 942,147 44x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 426.5,166.5 510x18 by 0.75
+  picture 40x17 #e46e1b17d732 430,168 40x17
+  picture 68x18 #7c2737826183 940,166 68x18
+  picture 57x17 #69347cd99643 945,168 57x17
+  picture 36x17 #11b496fc1a74 696,189 36x17
+  picture 51x17 #0b1c052094d0 736,189 51x17
+  picture 53x17 #3260c8031835 792,189 53x17
+  picture 68x17 #2591bac29710 850,189 68x17
+  picture 70x17 #13852c07b8af 924,189 70x17
+  picture 34x17 #2b09adb9f659 446,189 34x17
+  picture 44x17 #e6f268ca7145 640,189 44x17
+  frame Info 426.5,208.5 581x224 by 0.75
+  picture 1x1 #907681a151ae 428,208 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,208 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,208 568x16 opacity 0
+  picture 50x17 #af029099732e 446,209 50x17
+  picture 30x17 #8a54a1c650d0 654,209 30x17
+  picture 12x17 #d6e5b44f308d 720,209 12x17
+  picture 1x1 #f8de494d620f 428,224 568x16
+  picture 1x1 #907681a151ae 428,224 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,224 571x16 opacity 0
+  picture 1x1 #804fdefc886a 428,224 568x16 opacity 0
+  picture 12x17 #ac6f69bb026d 435,225 12x17
+  picture 91x17 #25b71bcb7f98 446,225 91x17
+  picture 32x17 #f5588d989677 652,225 32x17
+  picture 12x17 #d6e5b44f308d 720,225 12x17
+  picture 1x1 #907681a151ae 428,240 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,240 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,240 568x16
+  picture 13x17 #d72ba52024ec 434,241 13x17
+  picture 47x17 #49c35e631944 446,241 47x17
+  picture 31x17 #bb2d7c33c68f 652,241 31x17
+  picture 22x17 #0d8cb0605887 710,241 22x17
+  picture 18x17 #7cbd3b9e8303 828,241 18x17
+  picture 16x17 #a6b9c3fe8f37 978,241 16x17
+  picture 1x1 #f8de494d620f 428,256 568x16
+  picture 1x1 #907681a151ae 428,256 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,256 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,256 568x16 opacity 0
+  picture 92x17 #7a0eb7847f97 446,257 92x17
+  picture 32x17 #7761ff879254 652,257 32x17
+  picture 12x17 #d6e5b44f308d 720,257 12x17
+  picture 1x1 #907681a151ae 428,272 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,272 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,272 568x16 opacity 0
+  picture 12x17 #ed0df3100f68 435,273 12x17
+  picture 181x17 #4b1a64f77df9 446,273 181x17
+  picture 31x17 #f8979f7f5185 652,273 31x17
+  picture 12x17 #d6e5b44f308d 720,273 12x17
+  picture 1x1 #f8de494d620f 428,288 568x16
+  picture 1x1 #907681a151ae 428,288 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,288 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,288 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,289 12x17
+  picture 46x17 #d6f275a5761c 446,289 46x17
+  picture 31x17 #555aad7a6a61 652,289 31x17
+  picture 12x17 #d6e5b44f308d 720,289 12x17
+  picture 1x1 #907681a151ae 428,304 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,304 571x16 opacity 0
+  picture 1x1 #82f873d3a728 428,304 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,305 12x17
+  picture 48x17 #bfce52854aab 446,305 48x17
+  picture 32x17 #52d9dd85ff3e 652,305 32x17
+  picture 12x17 #d6e5b44f308d 720,305 12x17
+  picture 1x1 #f8de494d620f 428,320 568x16
+  picture 1x1 #907681a151ae 428,320 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,320 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,320 568x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 432,321 15x17
+  picture 62x17 #6877ef3baac0 446,321 62x17
+  picture 31x17 #3eb563e8a612 652,321 31x17
+  picture 23x17 #83c0a9ea5541 708,321 23x17
+  picture 18x17 #ab2d43836777 770,321 18x17
+  picture 20x17 #6454a428b235 826,321 20x17
+  picture 26x17 #b4eb1306ae66 892,321 26x17
+  picture 25x17 #640bd4d89592 970,321 25x17
+  picture 1x1 #907681a151ae 428,336 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,336 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,336 568x16 opacity 0
+  picture 50x17 #af029099732e 446,337 50x17
+  picture 31x17 #48e8dad2b084 652,337 31x17
+  picture 12x17 #d6e5b44f308d 720,337 12x17
+  picture 1x1 #f8de494d620f 428,352 568x16
+  picture 1x1 #907681a151ae 428,352 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,352 571x16 opacity 0
+  picture 1x1 #fcd9668d8e78 428,352 568x16 opacity 0
+  picture 18x17 #66ee767ab6ce 429,353 18x17
+  picture 34x17 #a80d69b0cfeb 446,353 34x17
+  picture 32x17 #bda555814c11 652,353 32x17
+  picture 24x17 #49c8bdc72e97 708,353 24x17
+  picture 25x17 #9b3930bc98dc 762,353 25x17
+  picture 38x17 #adff3568c48c 880,353 38x17
+  picture 1x1 #907681a151ae 428,368 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,368 571x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 428,368 568x16 opacity 0
+  picture 64x17 #1b4e4d10810f 446,369 64x17
+  picture 38x17 #6de2dc33a56d 646,369 38x17
+  picture 12x17 #d6e5b44f308d 720,369 12x17
+  picture 1x1 #f8de494d620f 428,384 568x16
+  picture 1x1 #907681a151ae 428,384 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,384 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,384 568x16 opacity 0
+  picture 40x17 #d018e5cd53e9 446,385 40x17
+  picture 37x17 #c54c55097700 646,385 37x17
+  picture 12x17 #d6e5b44f308d 720,385 12x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 419,138 596x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 426.5,166.5 510x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 8/0 686.5,187.5 48x18 None
+  place 8/1 734.5,187.5 56x18 None
+  place 8/2 790.5,187.5 58x18 None
+  place 8/3 848.5,187.5 73x18 None
+  place 8/4 921.5,187.5 76x18 None
+  place 6/0 426.5,187.5 204x18 None "Sort by name"
+  place 7/0 630.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 426.5,208.5 581x224 None
+  place 1/0 426.5,208 571x16 None
+  place 1/1 426.5,224 571x16 None
+  place 1/2 426.5,240 571x16 None
+  place 1/3 426.5,256 571x16 None
+  place 1/4 426.5,272 571x16 None
+  place 1/5 426.5,288 571x16 None
+  place 1/6 426.5,304 571x16 None
+  place 1/7 426.5,320 571x16 None
+  place 1/8 426.5,336 571x16 None
+  place 1/9 426.5,352 571x16 None
+  place 1/10 426.5,368 571x16 None
+  place 1/11 426.5,384 571x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 71
+- EnbUiRect(X 419, Y 138, Width 596, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 426.5, Y 166.5, Width 510, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 686.5, Y 187.5, Width 48, Height 18)
+- EnbUiRect(X 734.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 790.5, Y 187.5, Width 58, Height 18)
+- EnbUiRect(X 848.5, Y 187.5, Width 73, Height 18)
+- EnbUiRect(X 921.5, Y 187.5, Width 76, Height 18)
+- EnbUiRect(X 426.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 630.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 426.5, Y 208.5, Width 581, Height 224)
+- EnbUiRect(X 426.5, Y 208, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 224, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 240, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 256, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 272, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 288, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 304, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 320, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 336, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 352, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 368, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 384, Width 571, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (8, 1)
+> "by the column 1"
+  =10
+  picture 51x17 #e832d09ecbb7 736,189 51x17
+  =4
+  picture 47x17 #1fdab623ccf3 636,189 47x17
+  =3
+  picture 1x1 #fcd9668d8e78 428,208 568x16 opacity 0
+  picture 18x17 #66ee767ab6ce 429,209 18x17
+  picture 34x17 #a80d69b0cfeb 446,209 34x17
+  picture 32x17 #bda555814c11 652,209 32x17
+  picture 24x17 #49c8bdc72e97 708,209 24x17
+  picture 25x17 #9b3930bc98dc 762,209 25x17
+  picture 38x17 #adff3568c48c 880,209 38x17
+  picture 1x1 #f8de494d620f 428,224 568x16
+  picture 1x1 #907681a151ae 428,224 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,224 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,224 568x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 432,225 15x17
+  picture 62x17 #6877ef3baac0 446,225 62x17
+  picture 31x17 #3eb563e8a612 652,225 31x17
+  picture 23x17 #83c0a9ea5541 708,225 23x17
+  picture 18x17 #ab2d43836777 770,225 18x17
+  picture 20x17 #6454a428b235 826,225 20x17
+  picture 26x17 #b4eb1306ae66 892,225 26x17
+  picture 25x17 #640bd4d89592 970,225 25x17
+  picture 1x1 #907681a151ae 428,240 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,240 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,240 568x16
+  picture 13x17 #d72ba52024ec 434,241 13x17
+  picture 47x17 #49c35e631944 446,241 47x17
+  picture 31x17 #bb2d7c33c68f 652,241 31x17
+  picture 22x17 #0d8cb0605887 710,241 22x17
+  picture 18x17 #7cbd3b9e8303 828,241 18x17
+  picture 16x17 #a6b9c3fe8f37 978,241 16x17
+  picture 1x1 #f8de494d620f 428,256 568x16
+  picture 1x1 #907681a151ae 428,256 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,256 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,256 568x16 opacity 0
+  picture 50x17 #af029099732e 446,257 50x17
+  picture 30x17 #8a54a1c650d0 654,257 30x17
+  picture 12x17 #d6e5b44f308d 720,257 12x17
+  picture 1x1 #907681a151ae 428,272 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,272 571x16 opacity 0
+  picture 1x1 #804fdefc886a 428,272 568x16 opacity 0
+  picture 12x17 #ac6f69bb026d 435,273 12x17
+  picture 91x17 #25b71bcb7f98 446,273 91x17
+  picture 32x17 #f5588d989677 652,273 32x17
+  picture 12x17 #d6e5b44f308d 720,273 12x17
+  picture 1x1 #f8de494d620f 428,288 568x16
+  picture 1x1 #907681a151ae 428,288 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,288 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,288 568x16 opacity 0
+  picture 92x17 #7a0eb7847f97 446,289 92x17
+  picture 32x17 #7761ff879254 652,289 32x17
+  picture 12x17 #d6e5b44f308d 720,289 12x17
+  picture 1x1 #907681a151ae 428,304 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,304 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,304 568x16 opacity 0
+  picture 12x17 #ed0df3100f68 435,305 12x17
+  picture 181x17 #4b1a64f77df9 446,305 181x17
+  picture 31x17 #f8979f7f5185 652,305 31x17
+  picture 12x17 #d6e5b44f308d 720,305 12x17
+  picture 1x1 #f8de494d620f 428,320 568x16
+  picture 1x1 #907681a151ae 428,320 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,320 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,320 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,321 12x17
+  picture 46x17 #d6f275a5761c 446,321 46x17
+  picture 31x17 #555aad7a6a61 652,321 31x17
+  picture 12x17 #d6e5b44f308d 720,321 12x17
+  picture 1x1 #907681a151ae 428,336 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,336 571x16 opacity 0
+  picture 1x1 #82f873d3a728 428,336 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,337 12x17
+  picture 48x17 #bfce52854aab 446,337 48x17
+  picture 32x17 #52d9dd85ff3e 652,337 32x17
+  picture 12x17 #d6e5b44f308d 720,337 12x17
+  picture 1x1 #f8de494d620f 428,352 568x16
+  picture 1x1 #907681a151ae 428,352 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,352 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,352 568x16 opacity 0
+  picture 50x17 #af029099732e 446,353 50x17
+  picture 31x17 #48e8dad2b084 652,353 31x17
+  picture 12x17 #d6e5b44f308d 720,353 12x17
+  =24
+  place 7/0 630.5,187.5 56x18 None "Sort by distance"
+  =14
+- 3
+- 71
+- EnbUiRect(X 419, Y 138, Width 596, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 426.5, Y 166.5, Width 510, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 686.5, Y 187.5, Width 48, Height 18)
+- EnbUiRect(X 734.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 790.5, Y 187.5, Width 58, Height 18)
+- EnbUiRect(X 848.5, Y 187.5, Width 73, Height 18)
+- EnbUiRect(X 921.5, Y 187.5, Width 76, Height 18)
+- EnbUiRect(X 426.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 630.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 426.5, Y 208.5, Width 581, Height 224)
+- EnbUiRect(X 426.5, Y 208, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 224, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 240, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 256, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 272, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 288, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 304, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 320, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 336, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 352, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 368, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 384, Width 571, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (8, 1)
+> "the least first by 1"
+  =19
+  picture 1x1 #989c1db1e57f 428,208 568x16 opacity 0
+  picture 40x17 #d018e5cd53e9 446,209 40x17
+  picture 37x17 #c54c55097700 646,209 37x17
+  picture 12x17 #d6e5b44f308d 720,209 12x17
+  picture 1x1 #f8de494d620f 428,224 568x16
+  picture 1x1 #907681a151ae 428,224 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,224 571x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 428,224 568x16 opacity 0
+  picture 64x17 #1b4e4d10810f 446,225 64x17
+  picture 38x17 #6de2dc33a56d 646,225 38x17
+  picture 12x17 #d6e5b44f308d 720,225 12x17
+  picture 1x1 #907681a151ae 428,240 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,240 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,240 568x16 opacity 0
+  picture 50x17 #af029099732e 446,241 50x17
+  picture 31x17 #48e8dad2b084 652,241 31x17
+  picture 12x17 #d6e5b44f308d 720,241 12x17
+  picture 1x1 #f8de494d620f 428,256 568x16
+  picture 1x1 #907681a151ae 428,256 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,256 571x16 opacity 0
+  picture 1x1 #82f873d3a728 428,256 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,257 12x17
+  picture 48x17 #bfce52854aab 446,257 48x17
+  picture 32x17 #52d9dd85ff3e 652,257 32x17
+  picture 12x17 #d6e5b44f308d 720,257 12x17
+  picture 1x1 #907681a151ae 428,272 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,272 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,272 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,273 12x17
+  picture 46x17 #d6f275a5761c 446,273 46x17
+  picture 31x17 #555aad7a6a61 652,273 31x17
+  picture 12x17 #d6e5b44f308d 720,273 12x17
+  picture 1x1 #f8de494d620f 428,288 568x16
+  picture 1x1 #907681a151ae 428,288 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,288 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,288 568x16 opacity 0
+  picture 12x17 #ed0df3100f68 435,289 12x17
+  picture 181x17 #4b1a64f77df9 446,289 181x17
+  picture 31x17 #f8979f7f5185 652,289 31x17
+  picture 12x17 #d6e5b44f308d 720,289 12x17
+  picture 1x1 #907681a151ae 428,304 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,304 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,304 568x16 opacity 0
+  picture 92x17 #7a0eb7847f97 446,305 92x17
+  picture 32x17 #7761ff879254 652,305 32x17
+  picture 12x17 #d6e5b44f308d 720,305 12x17
+  picture 1x1 #f8de494d620f 428,320 568x16
+  picture 1x1 #907681a151ae 428,320 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,320 571x16 opacity 0
+  picture 1x1 #804fdefc886a 428,320 568x16 opacity 0
+  picture 12x17 #ac6f69bb026d 435,321 12x17
+  picture 91x17 #25b71bcb7f98 446,321 91x17
+  picture 32x17 #f5588d989677 652,321 32x17
+  picture 12x17 #d6e5b44f308d 720,321 12x17
+  picture 1x1 #907681a151ae 428,336 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,336 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,336 568x16 opacity 0
+  picture 50x17 #af029099732e 446,337 50x17
+  picture 30x17 #8a54a1c650d0 654,337 30x17
+  picture 12x17 #d6e5b44f308d 720,337 12x17
+  picture 1x1 #f8de494d620f 428,352 568x16
+  picture 1x1 #907681a151ae 428,352 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,352 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,352 568x16
+  picture 13x17 #d72ba52024ec 434,353 13x17
+  picture 47x17 #49c35e631944 446,353 47x17
+  picture 31x17 #bb2d7c33c68f 652,353 31x17
+  picture 22x17 #0d8cb0605887 710,353 22x17
+  picture 18x17 #7cbd3b9e8303 828,353 18x17
+  picture 16x17 #a6b9c3fe8f37 978,353 16x17
+  picture 1x1 #907681a151ae 428,368 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,368 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,368 568x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 432,369 15x17
+  picture 62x17 #6877ef3baac0 446,369 62x17
+  picture 31x17 #3eb563e8a612 652,369 31x17
+  picture 23x17 #83c0a9ea5541 708,369 23x17
+  picture 18x17 #ab2d43836777 770,369 18x17
+  picture 20x17 #6454a428b235 826,369 20x17
+  picture 26x17 #b4eb1306ae66 892,369 26x17
+  picture 25x17 #640bd4d89592 970,369 25x17
+  picture 1x1 #f8de494d620f 428,384 568x16
+  picture 1x1 #907681a151ae 428,384 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,384 571x16 opacity 0
+  picture 1x1 #fcd9668d8e78 428,384 568x16 opacity 0
+  picture 18x17 #66ee767ab6ce 429,385 18x17
+  picture 34x17 #a80d69b0cfeb 446,385 34x17
+  picture 32x17 #bda555814c11 652,385 32x17
+  picture 24x17 #49c8bdc72e97 708,385 24x17
+  picture 25x17 #9b3930bc98dc 762,385 25x17
+  picture 38x17 #adff3568c48c 880,385 38x17
+  =26
+- 3
+- 71
+- EnbUiRect(X 419, Y 138, Width 596, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 426.5, Y 166.5, Width 510, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 686.5, Y 187.5, Width 48, Height 18)
+- EnbUiRect(X 734.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 790.5, Y 187.5, Width 58, Height 18)
+- EnbUiRect(X 848.5, Y 187.5, Width 73, Height 18)
+- EnbUiRect(X 921.5, Y 187.5, Width 76, Height 18)
+- EnbUiRect(X 426.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 630.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 426.5, Y 208.5, Width 581, Height 224)
+- EnbUiRect(X 426.5, Y 208, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 224, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 240, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 256, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 272, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 288, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 304, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 320, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 336, Width 571, Height 16)
+- EnbUiRect(X 426.5, Y 352, Width 571, Height 16)
+> "by the column 2"
+  =10
+  picture 51x17 #0b1c052094d0 736,189 51x17
+  picture 53x17 #021d2e06e0d8 792,189 53x17
+  =7
+  picture 1x1 #fb9f1a300d3e 428,208 568x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 432,209 15x17
+  picture 62x17 #6877ef3baac0 446,209 62x17
+  picture 31x17 #3eb563e8a612 652,209 31x17
+  picture 23x17 #83c0a9ea5541 708,209 23x17
+  picture 18x17 #ab2d43836777 770,209 18x17
+  picture 20x17 #6454a428b235 826,209 20x17
+  picture 26x17 #b4eb1306ae66 892,209 26x17
+  picture 25x17 #640bd4d89592 970,209 25x17
+  picture 1x1 #f8de494d620f 428,224 568x16
+  picture 1x1 #907681a151ae 428,224 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,224 571x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 428,224 568x16
+  picture 13x17 #d72ba52024ec 434,225 13x17
+  picture 47x17 #49c35e631944 446,225 47x17
+  picture 31x17 #bb2d7c33c68f 652,225 31x17
+  picture 22x17 #0d8cb0605887 710,225 22x17
+  picture 18x17 #7cbd3b9e8303 828,225 18x17
+  picture 16x17 #a6b9c3fe8f37 978,225 16x17
+  picture 1x1 #907681a151ae 428,240 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,240 571x16 opacity 0
+  picture 1x1 #fcd9668d8e78 428,240 568x16 opacity 0
+  picture 18x17 #66ee767ab6ce 429,241 18x17
+  picture 34x17 #a80d69b0cfeb 446,241 34x17
+  picture 32x17 #bda555814c11 652,241 32x17
+  picture 24x17 #49c8bdc72e97 708,241 24x17
+  picture 25x17 #9b3930bc98dc 762,241 25x17
+  picture 38x17 #adff3568c48c 880,241 38x17
+  picture 1x1 #f8de494d620f 428,256 568x16
+  picture 1x1 #907681a151ae 428,256 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,256 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,256 568x16 opacity 0
+  picture 50x17 #af029099732e 446,257 50x17
+  picture 30x17 #8a54a1c650d0 654,257 30x17
+  picture 12x17 #d6e5b44f308d 720,257 12x17
+  picture 1x1 #907681a151ae 428,272 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,272 571x16 opacity 0
+  picture 1x1 #804fdefc886a 428,272 568x16 opacity 0
+  picture 12x17 #ac6f69bb026d 435,273 12x17
+  picture 91x17 #25b71bcb7f98 446,273 91x17
+  picture 32x17 #f5588d989677 652,273 32x17
+  picture 12x17 #d6e5b44f308d 720,273 12x17
+  picture 1x1 #f8de494d620f 428,288 568x16
+  picture 1x1 #907681a151ae 428,288 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,288 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,288 568x16 opacity 0
+  picture 92x17 #7a0eb7847f97 446,289 92x17
+  picture 32x17 #7761ff879254 652,289 32x17
+  picture 12x17 #d6e5b44f308d 720,289 12x17
+  picture 1x1 #907681a151ae 428,304 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,304 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,304 568x16 opacity 0
+  picture 12x17 #ed0df3100f68 435,305 12x17
+  picture 181x17 #4b1a64f77df9 446,305 181x17
+  picture 31x17 #f8979f7f5185 652,305 31x17
+  picture 12x17 #d6e5b44f308d 720,305 12x17
+  picture 1x1 #f8de494d620f 428,320 568x16
+  picture 1x1 #907681a151ae 428,320 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,320 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,320 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,321 12x17
+  picture 46x17 #d6f275a5761c 446,321 46x17
+  picture 31x17 #555aad7a6a61 652,321 31x17
+  picture 12x17 #d6e5b44f308d 720,321 12x17
+  picture 1x1 #907681a151ae 428,336 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,336 571x16 opacity 0
+  picture 1x1 #82f873d3a728 428,336 568x16 opacity 0
+  picture 12x17 #2320f282629a 435,337 12x17
+  picture 48x17 #bfce52854aab 446,337 48x17
+  picture 32x17 #52d9dd85ff3e 652,337 32x17
+  picture 12x17 #d6e5b44f308d 720,337 12x17
+  picture 1x1 #f8de494d620f 428,352 568x16
+  picture 1x1 #907681a151ae 428,352 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,352 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,352 568x16 opacity 0
+  picture 50x17 #af029099732e 446,353 50x17
+  picture 31x17 #48e8dad2b084 652,353 31x17
+  picture 12x17 #d6e5b44f308d 720,353 12x17
+  picture 1x1 #907681a151ae 428,368 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,368 571x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 428,368 568x16 opacity 0
+  picture 64x17 #1b4e4d10810f 446,369 64x17
+  picture 38x17 #6de2dc33a56d 646,369 38x17
+  picture 12x17 #d6e5b44f308d 720,369 12x17
+  picture 1x1 #f8de494d620f 428,384 568x16
+  picture 1x1 #907681a151ae 428,384 568x16 opacity 0
+  picture 256x16 #41875daffa27 426.5,384 571x16 opacity 0
+  picture 1x1 #989c1db1e57f 428,384 568x16 opacity 0
+  picture 40x17 #d018e5cd53e9 446,385 40x17
+  picture 37x17 #c54c55097700 646,385 37x17
+  picture 12x17 #d6e5b44f308d 720,385 12x17
+  =26
+* "the least first by 2" 136 #4f53fe81abbb
+* "by the column 3" 136 #a1fd328eb0de
+* "the least first by 3" 136 #f12190d5e9d9
+* "by the column 4" 136 #514a731aac97
+* "the least first by 4" 136 #7352acfea35e
+* "one fight" 133 #50ee44c5209b
+* "without columns" 106 #4e8a5e5c05e4
+- 221 more #6c6177ad934f
+== TheObjectsRoundTheShipAreAsToday
+--
+> "nothing"
+  EnbOwnLocal 388.667,92 285x302
+  frame Window 388.667,92 285x302 by 0.75
+  picture 50x24 #ef0150b85c43 394,101.333 33.333x16
+  picture 59x20 #d34d54738262 604.667,102.667 39.333x13.333
+  picture 27x27 #4b29d4a3a0be 648,99.333 18x18
+  frame Info 396.167,120.5 199x18 by 0.75
+  picture 56x22 #f26d1d842ed0 400,122.667 37.333x14.667
+  picture 102x27 #a2da020861df 598,120.667 68x18
+  picture 82x22 #aee39f862242 604.667,122.667 54.667x14.667
+  picture 48x22 #53f550baa6c7 416,144 32x14.667
+  picture 63x22 #c44848ee6003 610,144 42x14.667
+  frame Info 396.167,162.5 270x224 by 0.75
+  picture 127x22 #c124522a6002 400,164 84.667x14.667
+  picture 16x16 #ee434e46d598 661.333,382 10.667x10.667
+  place -1/0 388.667,92 285x302 None
+  place 2/0 648.167,99.5 18x18 None "Close"
+  place -4/0 396.167,120.5 199x18 None "Find objects by name"
+  place 3/0 598,120.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 396.167,141.5 204x18 None "Sort by name"
+  place 7/0 600.167,141.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 396.167,162.5 270x224 None
+  place 10/0 661.333,382 10.667x10.667 None "Drag to resize the window"
+- 3
+- 10
+- EnbUiRect(X 388.667, Y 92, Width 285, Height 302)
+- EnbUiRect(X 648.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 199, Height 18)
+- EnbUiRect(X 598, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 204, Height 18)
+- EnbUiRect(X 600.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 270, Height 224)
+- EnbUiRect(X 661.333, Y 382, Width 10.667, Height 10.667)
+> "all"
+  =3
+  picture 63x20 #8af7638bd2ad 602,102.667 42x13.333
+  =8
+  picture 1x1 #907681a151ae 397.667,162.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,162.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,162.667 257x16 opacity 0
+  picture 72x22 #9c414cbb2089 416,164 48x14.667
+  picture 41x22 #934ff7ce8884 624.667,164 27.333x14.667
+  picture 1x1 #f8de494d620f 397.667,178.667 257x16
+  picture 1x1 #907681a151ae 397.667,178.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,178.667 260x16 opacity 0
+  picture 1x1 #804fdefc886a 397.667,178.667 257x16 opacity 0
+  picture 15x22 #215c166d8fe5 406,180 10x14.667
+  picture 133x22 #774ffc584d47 416,180 88.667x14.667
+  picture 44x22 #059223bd04d7 622.667,180 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,194.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,194.667 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,194.667 257x16 opacity 0
+  picture 17x22 #55cc1dc85f11 404.667,196 11.333x14.667
+  picture 67x22 #21590a53d18d 416,196 44.667x14.667
+  picture 44x22 #bc7f1f2cbad4 622.667,196 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,210.667 257x16
+  picture 1x1 #907681a151ae 397.667,210.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,210.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,210.667 257x16 opacity 0
+  picture 134x22 #4d3ea603e7db 416,212 89.333x14.667
+  picture 45x22 #088567afaaa1 622,212 30x14.667
+  picture 1x1 #907681a151ae 397.667,226.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,226.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,226.667 257x16 opacity 0
+  picture 15x22 #0d1658bf4a87 406,228 10x14.667
+  picture 66x22 #f119825378f8 416,228 44x14.667
+  picture 44x22 #92ca2619e023 622.667,228 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,242.667 257x16
+  picture 1x1 #907681a151ae 397.667,242.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,242.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,242.667 257x16 opacity 0
+  picture 15x22 #63e3eb57e3a6 406,244 10x14.667
+  picture 268x22 #e4a935e3f9ac 416,244 178.667x14.667
+  picture 44x22 #92ca2619e023 622.667,244 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,258.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,258.667 260x16 opacity 0
+  picture 1x1 #82f873d3a728 397.667,258.667 257x16 opacity 0
+  picture 15x22 #0d1658bf4a87 406,260 10x14.667
+  picture 68x22 #83b074767784 416,260 45.333x14.667
+  picture 45x22 #86ea2035e64c 622,260 30x14.667
+  picture 1x1 #f8de494d620f 397.667,274.667 257x16
+  picture 1x1 #907681a151ae 397.667,274.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,274.667 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 397.667,274.667 257x16 opacity 0
+  picture 20x22 #cff405c72113 402.667,276 13.333x14.667
+  picture 89x22 #2a9d2d7cc92f 416,276 59.333x14.667
+  picture 44x22 #381795646227 622.667,276 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,290.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,290.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,290.667 257x16 opacity 0
+  picture 72x22 #9c414cbb2089 416,292 48x14.667
+  picture 44x22 #00f79870b3e4 622.667,292 29.333x14.667
+  picture 1x1 #f8de494d620f 397.667,306.667 257x16
+  picture 1x1 #907681a151ae 397.667,306.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,306.667 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 397.667,306.667 257x16 opacity 0
+  picture 24x22 #bfdd49472c88 400,308 16x14.667
+  picture 47x22 #e1bf84199201 416,308 31.333x14.667
+  picture 44x22 #d2b59f233ed5 622.667,308 29.333x14.667
+  picture 1x1 #907681a151ae 397.667,322.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,322.667 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 397.667,322.667 257x16 opacity 0
+  picture 92x22 #1ba1b3605abb 416,324 61.333x14.667
+  picture 53x22 #29965eb16e52 616.667,324 35.333x14.667
+  picture 1x1 #f8de494d620f 397.667,338.667 257x16
+  picture 1x1 #907681a151ae 397.667,338.667 257x16 opacity 0
+  picture 256x24 #3be6cdbc44a9 396.167,338.667 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 397.667,338.667 257x16 opacity 0
+  picture 56x22 #d6c6f9dd9591 416,340 37.333x14.667
+  picture 53x22 #2408ec56c972 616.667,340 35.333x14.667
+  picture 16x16 #ee434e46d598 661.333,382 10.667x10.667
+  place -1/0 388.667,92 285x302 None
+  place 2/0 648.167,99.5 18x18 None "Close"
+  place -4/0 396.167,120.5 199x18 None "Find objects by name"
+  place 3/0 598,120.667 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 396.167,141.5 204x18 None "Sort by name"
+  place 7/0 600.167,141.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 396.167,162.5 270x224 None
+  place 1/0 396.167,162.667 260x16 None
+  place 1/1 396.167,178.667 260x16 None
+  place 1/2 396.167,194.667 260x16 None
+  place 1/3 396.167,210.667 260x16 None
+  place 1/4 396.167,226.667 260x16 None
+  place 1/5 396.167,242.667 260x16 None
+  place 1/6 396.167,258.667 260x16 None
+  place 1/7 396.167,274.667 260x16 None
+  place 1/8 396.167,290.667 260x16 None
+  place 1/9 396.167,306.667 260x16 None
+  place 1/10 396.167,322.667 260x16 None
+  place 1/11 396.167,338.667 260x16 None
+  place 10/0 661.333,382 10.667x10.667 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 388.667, Y 92, Width 285, Height 302)
+- EnbUiRect(X 648.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 199, Height 18)
+- EnbUiRect(X 598, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 204, Height 18)
+- EnbUiRect(X 600.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 270, Height 224)
+- EnbUiRect(X 396.167, Y 162.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 242.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 258.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 274.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 290.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 306.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 322.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 338.667, Width 260, Height 16)
+- EnbUiRect(X 661.333, Y 382, Width 10.667, Height 10.667)
+- (-1, 0)
+> "over -1/0"
+  =106
+  mouse on -1/0
+- 3
+- 46
+- EnbUiRect(X 388.667, Y 92, Width 285, Height 302)
+- EnbUiRect(X 648.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 199, Height 18)
+- EnbUiRect(X 598, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 204, Height 18)
+- EnbUiRect(X 600.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 270, Height 224)
+- EnbUiRect(X 396.167, Y 162.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 242.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 258.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 274.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 290.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 306.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 322.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 338.667, Width 260, Height 16)
+- EnbUiRect(X 661.333, Y 382, Width 10.667, Height 10.667)
+- (2, 0)
+> "over 2/0"
+  =4
+  picture 27x27 #21069ecc3539 648,99.333 18x18
+  =101
+  mouse on 2/0 "Close"
+- 3
+- 46
+- EnbUiRect(X 388.667, Y 92, Width 285, Height 302)
+- EnbUiRect(X 648.167, Y 99.5, Width 18, Height 18)
+- EnbUiRect(X 396.167, Y 120.5, Width 199, Height 18)
+- EnbUiRect(X 598, Y 120.667, Width 68, Height 18)
+- EnbUiRect(X 396.167, Y 141.5, Width 204, Height 18)
+- EnbUiRect(X 600.167, Y 141.5, Width 56, Height 18)
+- EnbUiRect(X 396.167, Y 162.5, Width 270, Height 224)
+- EnbUiRect(X 396.167, Y 162.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 178.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 194.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 210.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 226.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 242.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 258.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 274.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 290.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 306.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 322.667, Width 260, Height 16)
+- EnbUiRect(X 396.167, Y 338.667, Width 260, Height 16)
+- EnbUiRect(X 661.333, Y 382, Width 10.667, Height 10.667)
+- (-4, 0)
+* "over -4/0" 107 #e24a0c16e5c9
+- 3
+* "over 3/0" 107 #735b98e8de13
+* "over 6/0" 107 #5933b7578346
+* "over 7/0" 107 #c86d34a84aba
+* "over 9/0" 107 #d37b3426ffd8
+* "over 1/0" 107 #f4c46d3fa3a7
+* "over 1/1" 107 #0003b047f0c2
+* "over 1/2" 107 #044fff2090d7
+* "over 1/3" 107 #e15785bc2186
+* "over 1/4" 107 #817d0e3e6238
+* "over 1/5" 107 #f485fa130ada
+* "over 1/6" 107 #d06bc799f506
+* "over 1/7" 107 #219bd4c7c4db
+* "over 1/8" 107 #57adcd2abdf2
+* "over 1/9" 107 #d5b571002123
+* "over 1/10" 107 #c2602967fdf6
+* "over 1/11" 107 #c6d257507157
+* "over 10/0" 107 #7fbaf47e292a
+* "a target that is far" 113 #7c03348cb44c
+* "a target out of range" 113 #ca9c06fd5230
+- 458 more #883772065329
+--
+> "nothing"
+  EnbOwnLocal 730,138 285x302
+  frame Window 730,138 285x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 734,146 36x18
+  picture 42x15 #9b998a40a9aa 944,147 42x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 737.5,166.5 199x18 by 0.75
+  picture 40x17 #e46e1b17d732 740,168 40x17
+  picture 68x18 #7c2737826183 940,166 68x18
+  picture 57x17 #69347cd99643 945,168 57x17
+  picture 34x17 #2b09adb9f659 757,189 34x17
+  picture 44x17 #e6f268ca7145 950,189 44x17
+  frame Info 737.5,208.5 270x224 by 0.75
+  picture 87x17 #c49da01b4830 740,209 87x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 10
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+> "all"
+  =3
+  picture 44x15 #0c820e98e01c 942,147 44x15
+  =8
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 50x17 #af029099732e 757,209 50x17
+  picture 30x17 #8a54a1c650d0 964,209 30x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  picture 1x1 #907681a151ae 739,224 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,224 260x16 opacity 0
+  picture 1x1 #804fdefc886a 739,224 257x16 opacity 0
+  picture 12x17 #ac6f69bb026d 746,225 12x17
+  picture 91x17 #25b71bcb7f98 757,225 91x17
+  picture 32x17 #f5588d989677 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,240 257x16 opacity 0
+  picture 13x17 #d72ba52024ec 745,241 13x17
+  picture 47x17 #49c35e631944 757,241 47x17
+  picture 31x17 #bb2d7c33c68f 964,241 31x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  picture 1x1 #907681a151ae 739,256 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,256 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,256 257x16 opacity 0
+  picture 92x17 #7a0eb7847f97 757,257 92x17
+  picture 32x17 #7761ff879254 962,257 32x17
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,273 12x17
+  picture 46x17 #d6f275a5761c 757,273 46x17
+  picture 31x17 #f8979f7f5185 964,273 31x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 1x1 #907681a151ae 739,288 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,288 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,288 257x16 opacity 0
+  picture 12x17 #ed0df3100f68 746,289 12x17
+  picture 181x17 #4b1a64f77df9 757,289 181x17
+  picture 31x17 #f8979f7f5185 964,289 31x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #82f873d3a728 739,304 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,305 12x17
+  picture 48x17 #bfce52854aab 757,305 48x17
+  picture 32x17 #52d9dd85ff3e 962,305 32x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  picture 1x1 #907681a151ae 739,320 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,320 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,320 257x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 743,321 15x17
+  picture 62x17 #6877ef3baac0 757,321 62x17
+  picture 31x17 #3eb563e8a612 964,321 31x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,336 257x16 opacity 0
+  picture 50x17 #af029099732e 757,337 50x17
+  picture 31x17 #48e8dad2b084 964,337 31x17
+  picture 1x1 #f8de494d620f 739,352 257x16
+  picture 1x1 #907681a151ae 739,352 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,352 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 739,352 257x16 opacity 0
+  picture 18x17 #66ee767ab6ce 740,353 18x17
+  picture 34x17 #a80d69b0cfeb 757,353 34x17
+  picture 32x17 #bda555814c11 962,353 32x17
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,368 257x16 opacity 0
+  picture 64x17 #1b4e4d10810f 757,369 64x17
+  picture 38x17 #6de2dc33a56d 956,369 38x17
+  picture 1x1 #f8de494d620f 739,384 257x16
+  picture 1x1 #907681a151ae 739,384 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,384 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,384 257x16 opacity 0
+  picture 40x17 #d018e5cd53e9 757,385 40x17
+  picture 37x17 #c54c55097700 958,385 37x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 1/7 737.5,320 260x16 None
+  place 1/8 737.5,336 260x16 None
+  place 1/9 737.5,352 260x16 None
+  place 1/10 737.5,368 260x16 None
+  place 1/11 737.5,384 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (-1, 0)
+> "over -1/0"
+  =106
+  mouse on -1/0
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (2, 0)
+> "over 2/0"
+  =4
+  picture 18x18 #5dfd57c120c0 990,146 18x18
+  =101
+  mouse on 2/0 "Close"
+- 3
+- 46
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+- (-4, 0)
+* "over -4/0" 107 #c18b78e2f5b3
+- 3
+* "over 3/0" 107 #6db2ff76c266
+* "over 6/0" 107 #cb0af1880888
+* "over 7/0" 107 #c4d9a6ccb622
+* "over 9/0" 107 #6354969e47d3
+* "over 1/0" 107 #c532783e6270
+* "over 1/1" 107 #41f958ea47c4
+* "over 1/2" 107 #8129725806b8
+* "over 1/3" 107 #dc8257c64e87
+* "over 1/4" 107 #5b7b3fe0a542
+* "over 1/5" 107 #1275e943fe25
+* "over 1/6" 107 #29fc6f88e70e
+* "over 1/7" 107 #a708b0a8ef9f
+* "over 1/8" 107 #ef1a6cdd6007
+* "over 1/9" 107 #b262c9f815cf
+* "over 1/10" 107 #433280b14255
+* "over 1/11" 107 #53c0267a4f84
+* "over 10/0" 107 #ad5c8fd2a7f0
+* "a target that is far" 113 #9383feb8d94e
+* "a target out of range" 113 #196f91dea9d4
+- 458 more #6ebc76642749
+== WhatIsNowhereIsNotListed
+--
+> "without a range"
+  EnbOwnLocal 730,138 285x302
+  frame Window 730,138 285x302 by 0.75
+  picture 36x18 #46ea09c9d5aa 734,146 36x18
+  picture 45x15 #3559977b4ad3 942,147 45x15
+  picture 18x18 #a37277aab3a5 990,146 18x18
+  frame Info 737.5,166.5 199x18 by 0.75
+  picture 40x17 #e46e1b17d732 740,168 40x17
+  picture 68x18 #7c2737826183 940,166 68x18
+  picture 57x17 #69347cd99643 945,168 57x17
+  picture 34x17 #2b09adb9f659 757,189 34x17
+  picture 44x17 #e6f268ca7145 950,189 44x17
+  frame Info 737.5,208.5 270x224 by 0.75
+  picture 1x1 #907681a151ae 739,208 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,208 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,208 257x16 opacity 0
+  picture 50x17 #af029099732e 757,209 50x17
+  picture 30x17 #8a54a1c650d0 964,209 30x17
+  picture 1x1 #f8de494d620f 739,224 257x16
+  picture 1x1 #907681a151ae 739,224 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,224 260x16 opacity 0
+  picture 1x1 #804fdefc886a 739,224 257x16 opacity 0
+  picture 12x17 #ac6f69bb026d 746,225 12x17
+  picture 91x17 #25b71bcb7f98 757,225 91x17
+  picture 32x17 #f5588d989677 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,240 257x16
+  picture 13x17 #d72ba52024ec 745,241 13x17
+  picture 47x17 #49c35e631944 757,241 47x17
+  picture 31x17 #bb2d7c33c68f 964,241 31x17
+  picture 1x1 #f8de494d620f 739,256 257x16
+  picture 1x1 #907681a151ae 739,256 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,256 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,256 257x16 opacity 0
+  picture 92x17 #7a0eb7847f97 757,257 92x17
+  picture 32x17 #7761ff879254 962,257 32x17
+  picture 1x1 #907681a151ae 739,272 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,272 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,272 257x16 opacity 0
+  picture 55x17 #5c40c1519871 757,273 55x17
+  picture 32x17 #cbbacd0f68b7 962,273 32x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 1x1 #907681a151ae 739,288 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,288 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,288 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,289 12x17
+  picture 46x17 #d6f275a5761c 757,289 46x17
+  picture 31x17 #f8979f7f5185 964,289 31x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,304 257x16 opacity 0
+  picture 12x17 #ed0df3100f68 746,305 12x17
+  picture 181x17 #4b1a64f77df9 757,305 181x17
+  picture 31x17 #f8979f7f5185 964,305 31x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  picture 1x1 #907681a151ae 739,320 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,320 260x16 opacity 0
+  picture 1x1 #82f873d3a728 739,320 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,321 12x17
+  picture 48x17 #bfce52854aab 757,321 48x17
+  picture 32x17 #52d9dd85ff3e 962,321 32x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,336 257x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 743,337 15x17
+  picture 62x17 #6877ef3baac0 757,337 62x17
+  picture 31x17 #3eb563e8a612 964,337 31x17
+  picture 1x1 #f8de494d620f 739,352 257x16
+  picture 1x1 #907681a151ae 739,352 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,352 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,352 257x16 opacity 0
+  picture 50x17 #af029099732e 757,353 50x17
+  picture 31x17 #48e8dad2b084 964,353 31x17
+  picture 1x1 #907681a151ae 739,368 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,368 260x16 opacity 0
+  picture 1x1 #fcd9668d8e78 739,368 257x16 opacity 0
+  picture 18x17 #66ee767ab6ce 740,369 18x17
+  picture 34x17 #a80d69b0cfeb 757,369 34x17
+  picture 32x17 #bda555814c11 962,369 32x17
+  picture 1x1 #f8de494d620f 739,384 257x16
+  picture 1x1 #907681a151ae 739,384 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,384 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,384 257x16 opacity 0
+  picture 64x17 #1b4e4d10810f 757,385 64x17
+  picture 38x17 #6de2dc33a56d 956,385 38x17
+  picture 1x1 #907681a151ae 739,400 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,400 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,400 257x16 opacity 0
+  picture 40x17 #d018e5cd53e9 757,401 40x17
+  picture 37x17 #c54c55097700 958,401 37x17
+  picture 1x1 #f8de494d620f 739,416 257x16
+  picture 1x1 #907681a151ae 739,416 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,416 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,416 257x16 opacity 0
+  picture 57x17 #2beebb40a10a 757,417 57x17
+  picture 37x17 #bf16b617f087 958,417 37x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 1/7 737.5,320 260x16 None
+  place 1/8 737.5,336 260x16 None
+  place 1/9 737.5,352 260x16 None
+  place 1/10 737.5,368 260x16 None
+  place 1/11 737.5,384 260x16 None
+  place 1/12 737.5,400 260x16 None
+  place 1/13 737.5,416 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 51
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 400, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 416, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+> "within the scanner"
+  =3
+  picture 44x15 #5755ac45fbb1 942,147 44x15
+  =22
+  picture 1x1 #fb9f1a300d3e 739,240 257x16 opacity 0
+  =11
+  picture 1x1 #989c1db1e57f 739,272 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,273 12x17
+  picture 46x17 #d6f275a5761c 757,273 46x17
+  picture 31x17 #f8979f7f5185 964,273 31x17
+  picture 1x1 #f8de494d620f 739,288 257x16
+  picture 1x1 #907681a151ae 739,288 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,288 260x16 opacity 0
+  picture 1x1 #989c1db1e57f 739,288 257x16 opacity 0
+  picture 12x17 #ed0df3100f68 746,289 12x17
+  picture 181x17 #4b1a64f77df9 757,289 181x17
+  picture 31x17 #f8979f7f5185 964,289 31x17
+  picture 1x1 #907681a151ae 739,304 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,304 260x16 opacity 0
+  picture 1x1 #82f873d3a728 739,304 257x16 opacity 0
+  picture 12x17 #2320f282629a 746,305 12x17
+  picture 48x17 #bfce52854aab 757,305 48x17
+  picture 32x17 #52d9dd85ff3e 962,305 32x17
+  picture 1x1 #f8de494d620f 739,320 257x16
+  picture 1x1 #907681a151ae 739,320 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,320 260x16 opacity 0
+  picture 1x1 #fb9f1a300d3e 739,320 257x16 opacity 0
+  picture 15x17 #e8e2f6c6d51a 743,321 15x17
+  picture 62x17 #6877ef3baac0 757,321 62x17
+  picture 31x17 #3eb563e8a612 964,321 31x17
+  picture 1x1 #907681a151ae 739,336 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,336 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,336 257x16 opacity 0
+  picture 30x17 #215a61c5cb63 757,337 30x17
+  picture 29x17 #7a87dbae786b 966,337 29x17
+  =23
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 1/3 737.5,256 260x16 None
+  place 1/4 737.5,272 260x16 None
+  place 1/5 737.5,288 260x16 None
+  place 1/6 737.5,304 260x16 None
+  place 1/7 737.5,320 260x16 None
+  place 1/8 737.5,336 260x16 None
+  place 1/9 737.5,352 260x16 None
+  place 1/10 737.5,368 260x16 None
+  place 1/11 737.5,384 260x16 None
+  place 1/12 737.5,400 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 48
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 256, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 272, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 288, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 304, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 320, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 336, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 352, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 368, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 384, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 400, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+> "in the ship"
+  =3
+  picture 41x15 #3b304ea301cf 946,147 41x15
+  =10
+  picture 1x1 #ad3d5f7a23a4 739,208 257x16 opacity 0
+  picture 40x17 #a6e81620efa3 757,209 40x17
+  picture 32x17 #00574d851c59 962,209 32x17
+  =3
+  picture 1x1 #ad3d5f7a23a4 739,224 257x16 opacity 0
+  picture 37x17 #e96ac2e19b70 757,225 37x17
+  picture 32x17 #00574d851c59 962,225 32x17
+  picture 1x1 #907681a151ae 739,240 257x16 opacity 0
+  picture 256x16 #41875daffa27 737.5,240 260x16 opacity 0
+  picture 1x1 #ad3d5f7a23a4 739,240 257x16 opacity 0
+  picture 46x17 #7977fbd04ab1 757,241 46x17
+  picture 32x17 #00574d851c59 962,241 32x17
+  picture 10x10 #880718bfda9a 1004,428 10x10
+  place -1/0 730,138 285x302 None
+  place 2/0 989.5,145.5 18x18 None "Close"
+  place -4/0 737.5,166.5 199x18 None "Find objects by name"
+  place 3/0 940,166 68x18 None "Choose the kinds of object to show (several at once)"
+  place 6/0 737.5,187.5 204x18 None "Sort by name"
+  place 7/0 941.5,187.5 56x18 None "Nearest first. Click for farthest first."
+  place 9/0 737.5,208.5 270x224 None
+  place 1/0 737.5,208 260x16 None
+  place 1/1 737.5,224 260x16 None
+  place 1/2 737.5,240 260x16 None
+  place 10/0 1004,428 10x10 None "Drag to resize the window"
+- 3
+- 16
+- EnbUiRect(X 730, Y 138, Width 285, Height 302)
+- EnbUiRect(X 989.5, Y 145.5, Width 18, Height 18)
+- EnbUiRect(X 737.5, Y 166.5, Width 199, Height 18)
+- EnbUiRect(X 940, Y 166, Width 68, Height 18)
+- EnbUiRect(X 737.5, Y 187.5, Width 204, Height 18)
+- EnbUiRect(X 941.5, Y 187.5, Width 56, Height 18)
+- EnbUiRect(X 737.5, Y 208.5, Width 270, Height 224)
+- EnbUiRect(X 737.5, Y 208, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 224, Width 260, Height 16)
+- EnbUiRect(X 737.5, Y 240, Width 260, Height 16)
+- EnbUiRect(X 1004, Y 428, Width 10, Height 10)
+== WhoAttacksBlinksAndAQuietFrameMakesNothing
+--
+- (1, 2)

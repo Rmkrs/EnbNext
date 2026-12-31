@@ -1,0 +1,1562 @@
+== APriceTheServerHasNotSentIsNotWritten
+--
+- True
+== AQuestionIsAnsweredHereAlone
+--
+- True
+> "asked"
+  EnbOwnVendor 44,108 438x404
+  frame Window 44,108 438x404 by 0.75
+  picture 37x18 #7781eff6a800 50,118 37x18
+  picture 18x18 #a37277aab3a5 455,117 18x18
+  picture 1x1 #6ed280cc99e3 53,141 46x18
+  picture 1x1 #51832880304d 53,157 46x2
+  picture 37x17 #6e340b9e8b49 58,143 37x17
+  picture 36x17 #e9bd30657428 106,143 36x17
+  picture 49x17 #f6b93a9a94bf 154,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  picture 1x1 #6ed280cc99e3 54.5,183 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_red.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 8x13 #6e0e9a84171e 67,182 8x13
+  picture 278x17 #628803433bac 88,186 278x17
+  picture 59x15 #891eb90ec7c9 88,201 59x15
+  picture 37x17 #3b38ecd35c9d 423,193 37x17
+  picture 412x17 #712110e2ee90 50,463 412x17
+  picture 51x17 #9b7b5502a868 50,485 51x17
+  picture 72x21 #65befdb1a5f6 401,482 72x21 opacity 0.55
+  picture 52x17 #3a75774d4fb0 411,485 52x17
+  picture 72x21 #65befdb1a5f6 323,482 72x21 opacity 0.55
+  picture 24x17 #f335ab19c54f 347,485 24x17
+  frame Window 106,268 315x84 by 0.75
+  picture 300x17 #0b6dec123315 114,279 300x17
+  picture 252x17 #205612694aae 138,294 252x17
+  picture 72x21 #65befdb1a5f6 188,320 72x21
+  picture 23x17 #fecbb316fc20 213,324 23x17
+  picture 72x21 #65befdb1a5f6 266,320 72x21
+  picture 20x17 #7e74b74bf695 292,324 20x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 46x18 None "Show this kind of ware"
+  place 3/1 102,141 44x18 None "Show this kind of ware"
+  place 3/100 149,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/0 53,183 410x34 None "Rounds of an uncommonly long name that has no place in its column at all\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 5/13 401,482 72x21 None "Buy a full stack"
+  place 5/12 323,482 72x21 None "Buy one"
+  place 6/0 44,108 438x404 None
+  place 6/1 106,268 315x84 None
+  place 7/0 188,320 72x21 None "Go ahead"
+  place 7/1 266,320 72x21 None "Cancel"
+> "asked, mouse on 6/0"
+  =49
+  mouse on 6/1
+> "asked, mouse on 6/1"
+  =50
+> "asked, mouse on 7/0"
+  =29
+  picture 72x21 #546ebc96f559 188,320 72x21
+  picture 23x17 #63d2f507665a 213,324 23x17
+  =18
+  mouse on 7/0 "Go ahead"
+* "asked, mouse on 7/1" 50 #1ebd95d374e6
+== AQuietFrameMakesNothingAndNothingIsLeft
+--
+- True
+== AStackOfTheLastWareIsAskedWithItsOwnPrice
+--
+- True
+== AnotherWareUnderAHeldButtonIsNotBought
+--
+- True
+== ItIsMovedAndComesAndGoesAsEachOtherWindow
+--
+- True
+== TheSameClicksOnTheVendorDoTheSame
+--
+- True
+- "opened"
+- []
+- []
+- "a text of 23 #76c6cf7f1d3f"
+- []
+- []
+- "a text of 23 #ab0081f60709"
+- []
+- []
+> "step 1, vendorSellStack (-1 2)"
+  EnbOwnVendor 44,108 438x404
+  frame Window 44,108 438x404 by 0.75
+  picture 37x18 #7781eff6a800 50,118 37x18
+  picture 18x18 #a37277aab3a5 455,117 18x18
+  picture 1x1 #6ed280cc99e3 53,141 52x18
+  picture 1x1 #51832880304d 53,157 52x2
+  picture 43x17 #f0f0287f08ba 58,143 43x17
+  picture 41x17 #8760ea034ecb 112,143 41x17
+  picture 44x17 #a39217b81db1 165,143 44x17
+  picture 37x17 #f2e7295e9cf9 220,143 37x17
+  picture 36x17 #e9bd30657428 269,143 36x17
+  picture 33x17 #9b3ed3456237 316,143 33x17
+  picture 49x17 #f6b93a9a94bf 362,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_brown.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,182 12x13
+  picture 33x17 #8ffa4077d4a0 88,193 33x17
+  picture 63x17 #10d8093e2203 397,193 63x17
+  picture 1x1 #f8de494d620f 54.5,217 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,219 30x30
+  icon "icon_brown.tga" 56,219 30x30
+  icon "" 57.6,222.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,216 12x13
+  picture 33x17 #8ffa4077d4a0 88,227 33x17
+  picture 63x17 #9543abea0d52 397,227 63x17
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_brown.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,250 12x13
+  picture 33x17 #8ffa4077d4a0 88,261 33x17
+  picture 60x17 #bc9a732ca2b1 400,261 60x17
+  picture 1x1 #f8de494d620f 54.5,285 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,287 30x30
+  icon "icon_brown.tga" 56,287 30x30
+  icon "" 57.6,290.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,284 12x13
+  picture 33x17 #8ffa4077d4a0 88,295 33x17
+  picture 62x17 #82c0ec1a76a6 398,295 62x17
+  model -309.2,-53.2 38.4x38.4 at 56,321 30x30
+  icon "icon_brown.tga" 56,321 30x30
+  icon "" 57.6,324.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,318 12x13
+  picture 33x17 #8ffa4077d4a0 88,329 33x17
+  picture 61x17 #f0444d65062e 399,329 61x17
+  picture 1x1 #f8de494d620f 54.5,353 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,355 30x30
+  icon "icon_brown.tga" 56,355 30x30
+  icon "" 57.6,358.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,352 12x13
+  picture 33x17 #8ffa4077d4a0 88,363 33x17
+  picture 62x17 #26e59218ad9e 398,363 62x17
+  picture 116x17 #ee00aa6075d3 50,463 116x17
+  picture 87x17 #8077b91ff388 50,485 87x17
+  picture 72x21 #65befdb1a5f6 401,482 72x21 opacity 0.55
+  picture 53x17 #c26afa680dda 410,485 53x17
+  picture 72x21 #65befdb1a5f6 323,482 72x21 opacity 0.55
+  picture 25x17 #bccc0a35f476 346,485 25x17
+  frame Window 106,276 315x69 by 0.75
+  picture 295x17 #2ae08f364fab 116,287 295x17
+  picture 72x21 #65befdb1a5f6 188,314 72x21
+  picture 23x17 #fecbb316fc20 213,317 23x17
+  picture 72x21 #65befdb1a5f6 266,314 72x21
+  picture 20x17 #7e74b74bf695 292,317 20x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/8 53,183 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 2/43 53,217 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/4 56,219 30x30 None
+  place 2/10 53,251 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 56,253 30x30 None
+  place 2/52 53,285 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/5 56,287 30x30 None
+  place 2/28 53,319 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,321 30x30 None
+  place 2/31 53,353 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,355 30x30 None
+  place 5/15 401,482 72x21 None "Sell the whole stack"
+  place 5/14 323,482 72x21 None "Sell one"
+  place 6/0 44,108 438x404 None
+  place 6/1 106,276 315x69 None
+  place 7/0 188,314 72x21 None "Go ahead"
+  place 7/1 266,314 72x21 None "Cancel"
+- "a text of 16 #df8b0e7f2eb8"
+- ["a text of 11 #b1b635acfecb"]
+- []
+> "step 2, tradeYes (-1 2)"
+  =57
+  picture 72x21 #65befdb1a5f6 401,482 72x21
+  picture 53x17 #d61955d01db3 410,485 53x17
+  picture 72x21 #65befdb1a5f6 323,482 72x21
+  picture 25x17 #0447cf7e840c 346,485 25x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/8 53,183 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 2/43 53,217 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/4 56,219 30x30 None
+  place 2/10 53,251 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 56,253 30x30 None
+  place 2/52 53,285 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/5 56,287 30x30 None
+  place 2/28 53,319 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,321 30x30 None
+  place 2/31 53,353 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,355 30x30 None
+  place 5/15 401,482 72x21 None "Sell the whole stack"
+  place 5/14 323,482 72x21 None "Sell one"
+- "a text of 23 #393bd402587b"
+- []
+- []
+- "a text of 24 #f03fe20136e9"
+- []
+- []
+> "step 4, vendorCategory/2 (-1 -1)"
+  =4
+  picture 43x17 #457be8448fe6 58,143 43x17
+  picture 41x17 #8760ea034ecb 112,143 41x17
+  picture 1x1 #6ed280cc99e3 161,141 52x18
+  picture 1x1 #51832880304d 161,157 52x2
+  picture 44x17 #793739d9dc76 165,143 44x17
+  =8
+  icon "icon_grey.tga" 56,185 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,182 10x13
+  picture 38x17 #95142067726e 88,193 38x17
+  picture 52x17 #a8a33f01423e 408,193 52x17
+  =2
+  icon "icon_grey.tga" 56,219 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,216 10x13
+  picture 38x17 #95142067726e 88,227 38x17
+  picture 57x17 #f9b484169fac 403,227 57x17
+  =1
+  icon "icon_grey.tga" 56,253 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,250 10x13
+  picture 38x17 #95142067726e 88,261 38x17
+  picture 61x17 #5a96105a2591 399,261 61x17
+  =2
+  icon "icon_grey.tga" 56,287 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,284 10x13
+  picture 38x17 #95142067726e 88,295 38x17
+  picture 62x17 #2730f3c3ebbd 398,295 62x17
+  =1
+  icon "icon_grey.tga" 56,321 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,318 10x13
+  picture 38x17 #95142067726e 88,329 38x17
+  picture 61x17 #1e060894b21e 399,329 61x17
+  =2
+  icon "icon_grey.tga" 56,355 30x30
+  =1
+  picture 10x13 #582e3b2b3777 66,352 10x13
+  picture 38x17 #95142067726e 88,363 38x17
+  picture 62x17 #a434633b6e9b 398,363 62x17
+  picture 277x17 #718f9da84930 50,463 277x17
+  =1
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/6 53,183 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 2/21 53,217 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,219 30x30 None
+  place 2/17 53,251 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 56,253 30x30 None
+  place 2/34 53,285 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/4 56,287 30x30 None
+  place 2/55 53,319 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/5 56,321 30x30 None
+  place 2/20 53,353 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,355 30x30 None
+- "a text of 23 #e734a0f139df"
+- ["a text of 12 #ee4adb980587"]
+- ["a text of 16 #7d49b6b1467d"]
+- "a text of 23 #cd1657b689d7"
+- []
+- []
+- "a text of 18 #eef47fbc7e95"
+- ["a text of 11 #94b9ff37faef"]
+- []
+> "step 7, vendorSell (-1 3)"
+  =55
+  picture 152x17 #46e6aa96f0b4 50,463 152x17
+  =1
+  picture 72x21 #65befdb1a5f6 401,482 72x21
+  picture 25x17 #0447cf7e840c 424,485 25x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/6 53,183 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 2/21 53,217 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,219 30x30 None
+  place 2/17 53,251 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 56,253 30x30 None
+  place 2/34 53,285 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/4 56,287 30x30 None
+  place 2/55 53,319 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/5 56,321 30x30 None
+  place 2/20 53,353 410x34 None "Engine\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,355 30x30 None
+  place 5/14 401,482 72x21 None "Sell one"
+- "a text of 18 #e1964f846535"
+- ["a text of 11 #94b9ff37faef"]
+- []
+* "step 8, vendorSell (-1 3)" 84 #733bfb9a07d4
+- "a text of 18 #6262f4ffa133"
+- ["a text of 11 #94b9ff37faef"]
+- []
+* "step 9, vendorSell (-1 3)" 84 #733bfb9a07d4
+- "a text of 24 #6b0e954a6cc0"
+- []
+- []
+* "step 10, vendorSortPrice (-1 2)" 87 #018f1e1b2e0e
+- "a text of 24 #c0085e676af3"
+- []
+- []
+- "a text of 24 #0ec94e5fef10"
+- ["a text of 12 #0d98511801a8"]
+- ["a text of 16 #7d49b6b1467d"]
+- "a text of 18 #78c099e71189"
+- ["a text of 12 #0d98511801a8"]
+- []
+- "a text of 24 #65df9a1bd598"
+- ["a text of 12 #b0f8e63477f9"]
+- ["a text of 25 #7de7b7e89649"]
+- "a text of 18 #71838710bfc9"
+- ["a text of 12 #b0f8e63477f9"]
+- []
+- "a text of 18 #3a6d5e621c33"
+- ["a text of 12 #b0f8e63477f9"]
+- []
+- "a text of 18 #8e80c5e5de63"
+- ["a text of 12 #b0f8e63477f9"]
+- []
+- "a text of 24 #815a11dc8661"
+- ["a text of 12 #45d89c9f710a"]
+- ["a text of 25 #7de7b7e89649"]
+- "a text of 18 #36c7fb401545"
+- ["a text of 12 #45d89c9f710a"]
+- []
+- "a text of 18 #7616cc87bbda"
+- ["a text of 12 #45d89c9f710a"]
+- []
+- "a text of 25 #2c8ef1760023"
+- []
+- []
+* "step 21, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+- "a text of 24 #87cfafec49d2"
+- []
+- []
+- "a text of 24 #008c0e7dafc4"
+- ["a text of 12 #61bb4c4d74a4"]
+- ["a text of 25 #60a520a0b0dd"]
+- "a text of 24 #60889b7fb501"
+- ["a text of 12 #af8c3f887aad"]
+- ["a text of 25 #60a520a0b0dd"]
+- "a text of 18 #558270bdc1ee"
+* "step 27, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+* "step 30, vendorSell (-1 1)" 103 #90267694ef8b
+* "step 31, tradeNo (-1 1)" 92 #c9bd3f3a1769
+* "step 32, vendorSell (-1 1)" 103 #90267694ef8b
+* "step 33, tradeYes (-1 1)" 92 #c9bd3f3a1769
+* "step 34, vendorSell (-1 1)" 103 #90267694ef8b
+* "step 35, tradeNo (-1 1)" 92 #c9bd3f3a1769
+* "step 42, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 44, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 48, vendorSortName (-1 -1)" 81 #d26a7c3f9885
+* "step 49, vendorCategory/3 (-1 -1)" 87 #e6c52ab5699f
+* "step 50, vendorSelect/30 (30 -1)" 94 #c55e7d3af085
+* "step 51, vendorBuy (30 -1)" 94 #c55e7d3af085
+* "step 52, vendorSell (-1 3)" 90 #217caa7f035c
+* "step 53, vendorSortPrice (-1 -1)" 87 #ff86f8b37bf2
+* "step 54, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 57, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+* "step 58, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 59, vendorSortName (-1 -1)" 81 #d26a7c3f9885
+* "step 60, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 63, vendorSortPrice (-1 -1)" 102 #cd7b3c7c39d3
+* "step 64, vendorCategory/5 (-1 -1)" 102 #cd7b3c7c39d3
+* "step 70, vendorSortName (-1 -1)" 102 #d83002b8c947
+* "step 71, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 72, vendorSortName (-1 -1)" 109 #d567b7bdf720
+* "step 73, vendorSelect/3 (3 -1)" 116 #79c761eabaae
+* "step 74, vendorSortPrice (-1 -1)" 107 #16622afba221
+* "step 75, vendorSortName (-1 -1)" 109 #d567b7bdf720
+* "step 76, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 78, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 79, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 80, vendorSellStack (-1 2)" 118 #08f466842492
+* "step 81, tradeNo (-1 2)" 108 #5bf9a647d02c
+* "step 82, vendorSellStack (-1 2)" 118 #08f466842492
+* "step 83, tradeNo (-1 2)" 108 #5bf9a647d02c
+* "step 84, vendorSell (-1 2)" 108 #5bf9a647d02c
+* "step 85, vendorSellStack (-1 2)" 118 #08f466842492
+* "step 86, tradeYes (-1 2)" 108 #5bf9a647d02c
+* "step 87, vendorCompare (-1 -1)" 31 #de7b294806f9
+* "step 88, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 89, vendorSelect/13 (13 -1)" 116 #5f4e1af7410a
+* "step 90, vendorBuy (13 -1)" 116 #5f4e1af7410a
+* "step 91, vendorBuyStack (13 -1)" 126 #bb0c68634507
+* "step 92, tradeYes (13 -1)" 116 #5f4e1af7410a
+* "step 93, vendorSell (-1 1)" 123 #c2dcbe5370ae
+* "step 94, tradeYes (-1 1)" 112 #7575f4fbf3df
+* "step 95, vendorSell (-1 1)" 123 #c2dcbe5370ae
+* "step 96, tradeNo (-1 1)" 112 #7575f4fbf3df
+* "step 97, vendorSelect/2 (2 -1)" 116 #0e9a05f33942
+* "step 98, vendorBuyStack (2 -1)" 126 #b96dbc5a5501
+* "step 99, tradeYes (2 -1)" 116 #0e9a05f33942
+* "step 100, vendorSelect/58 (58 -1)" 116 #a61b59af5cd2
+* "step 101, vendorBuy (58 -1)" 116 #a61b59af5cd2
+* "step 102, vendorSellStack (-1 0)" 126 #8cf45e599db5
+* "step 103, tradeYes (-1 0)" 125 #5cc2c2f4661d
+* "step 104, tradeNo (-1 0)" 115 #4543ca9e76c1
+* "step 105, vendorSelect/27 (27 -1)" 116 #bcd3f0da2415
+* "step 106, vendorBuy (27 -1)" 116 #bcd3f0da2415
+* "step 107, vendorBuyStack (27 -1)" 126 #4892b597fbc0
+* "step 108, tradeYes (27 -1)" 116 #bcd3f0da2415
+* "step 109, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 110, vendorCategory/3 (-1 -1)" 87 #e6c52ab5699f
+* "step 111, vendorCompare (-1 -1)" 31 #de7b294806f9
+* "step 112, vendorCategory/3 (-1 -1)" 87 #e6c52ab5699f
+* "step 113, vendorCategory/0 (-1 -1)" 81 #eb1e9528b642
+* "step 114, vendorSell (-1 1)" 95 #d367ab81e282
+* "step 115, tradeYes (-1 1)" 84 #4c6f2177e604
+* "step 116, vendorSell (-1 1)" 95 #d367ab81e282
+* "step 117, tradeNo (-1 1)" 84 #4c6f2177e604
+* "step 118, vendorSell (-1 1)" 95 #d367ab81e282
+* "step 119, tradeNo (-1 1)" 84 #4c6f2177e604
+* "step 121, vendorCategory/2 (-1 -1)" 81 #d26a7c3f9885
+* "step 122, vendorSell (-1 3)" 84 #e047ec125099
+* "step 123, vendorSell (-1 3)" 84 #e047ec125099
+* "step 124, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 125, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 126, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 127, vendorCategory/2 (-1 -1)" 81 #d26a7c3f9885
+* "step 128, vendorSortPrice (-1 -1)" 81 #e00526fc037f
+* "step 131, vendorSell (-1 2)" 87 #018f1e1b2e0e
+* "step 132, vendorSortPrice (-1 2)" 87 #018f1e1b2e0e
+* "step 133, vendorSell (-1 2)" 87 #018f1e1b2e0e
+* "step 135, vendorSell (-1 0)" 97 #8f97db5fd9b0
+* "step 136, tradeNo (-1 0)" 87 #edac14775962
+* "step 138, vendorCompare (-1 -1)" 31 #1d80176502bb
+* "step 139, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+* "step 140, vendorCategory/4 (-1 -1)" 107 #16622afba221
+* "step 141, vendorSell (-1 3)" 110 #c591bf69a83d
+* "step 142, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+* "step 143, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 144, vendorCategory/3 (-1 -1)" 87 #ff86f8b37bf2
+* "step 145, vendorSelect/12 (12 -1)" 94 #9831cfd03cd8
+* "step 146, vendorCategory/5 (-1 -1)" 102 #cd7b3c7c39d3
+* "step 152, vendorSellStack (-1 2)" 118 #9edc4289797d
+* "step 153, tradeNo (-1 2)" 108 #3d26b94f8e83
+* "step 154, vendorSellStack (-1 2)" 118 #9edc4289797d
+* "step 155, tradeYes (-1 2)" 108 #3d26b94f8e83
+* "step 156, vendorSell (-1 0)" 118 #b34c207d21ee
+* "step 157, tradeYes (-1 0)" 108 #4c1f42d6f686
+* "step 158, vendorSell (-1 0)" 118 #b34c207d21ee
+* "step 159, tradeYes (-1 0)" 108 #4c1f42d6f686
+* "step 160, vendorSell (-1 0)" 118 #b34c207d21ee
+* "step 161, tradeYes (-1 0)" 108 #4c1f42d6f686
+* "step 162, vendorSellStack (-1 0)" 119 #daea56938a32
+* "step 163, tradeYes (-1 0)" 118 #b34c207d21ee
+* "step 164, tradeYes (-1 0)" 108 #4c1f42d6f686
+* "step 167, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 168, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 169, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 170, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 171, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 173, vendorCompare (-1 -1)" 31 #1d80176502bb
+* "step 174, vendorSell (-1 3)" 34 #4cec003d2a1d
+* "step 175, vendorSell (-1 3)" 34 #4cec003d2a1d
+* "step 176, vendorCategory/3 (-1 -1)" 87 #ff86f8b37bf2
+* "step 177, vendorSelect/30 (30 -1)" 94 #588892834271
+* "step 178, vendorBuy (30 -1)" 94 #588892834271
+* "step 179, vendorBuy (30 -1)" 94 #588892834271
+* "step 180, vendorCategory/3 (-1 -1)" 87 #ff86f8b37bf2
+* "step 181, vendorCategory/3 (-1 -1)" 87 #ff86f8b37bf2
+* "step 182, vendorSelect/25 (25 -1)" 94 #f028cdda2886
+* "step 183, vendorBuyStack (25 -1)" 105 #55ddab320c8a
+* "step 184, tradeNo (25 -1)" 94 #f028cdda2886
+* "step 185, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 191, vendorSell (-1 1)" 95 #000a6dd91f87
+* "step 192, tradeYes (-1 1)" 84 #38a81dd7f157
+* "step 193, vendorSell (-1 1)" 95 #000a6dd91f87
+* "step 194, tradeYes (-1 1)" 84 #38a81dd7f157
+* "step 195, vendorCategory/4 (-1 -1)" 107 #16622afba221
+* "step 196, vendorCompare (-1 -1)" 31 #1d80176502bb
+* "step 197, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 198, vendorCategory/3 (-1 -1)" 87 #ff86f8b37bf2
+* "step 199, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 200, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 201, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 202, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 203, vendorSell (-1 3)" 84 #b918eeb280f6
+* "step 204, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+* "step 205, vendorSell (-1 3)" 92 #0be3f63c7ad8
+* "step 206, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 208, vendorSortName (-1 -1)" 81 #d26a7c3f9885
+* "step 209, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 210, vendorSelect/13 (13 -1)" 116 #5f4e1af7410a
+* "step 211, vendorBuyStack (13 -1)" 126 #bb0c68634507
+* "step 212, tradeNo (13 -1)" 116 #5f4e1af7410a
+* "step 213, vendorSell (-1 0)" 125 #5cc2c2f4661d
+* "step 214, tradeYes (-1 0)" 115 #4543ca9e76c1
+* "step 215, vendorSelect/18 (18 -1)" 116 #a8fc5e0390ec
+* "step 216, vendorBuy (18 -1)" 116 #a8fc5e0390ec
+* "step 217, vendorBuy (18 -1)" 116 #a8fc5e0390ec
+* "step 218, vendorBuy (18 -1)" 116 #a8fc5e0390ec
+* "step 219, vendorBuy (18 -1)" 116 #a8fc5e0390ec
+* "step 220, vendorBuyStack (18 -1)" 126 #0757b4d7ccb8
+* "step 221, tradeNo (18 -1)" 116 #a8fc5e0390ec
+* "step 222, vendorSelect/27 (27 -1)" 116 #bcd3f0da2415
+* "step 223, vendorBuy (27 -1)" 116 #bcd3f0da2415
+* "step 224, vendorSelect/19 (19 -1)" 116 #5dc7231c1b7c
+* "step 225, vendorBuy (19 -1)" 116 #5dc7231c1b7c
+* "step 226, vendorSelect/27 (27 -1)" 116 #bcd3f0da2415
+* "step 227, vendorSell (-1 0)" 125 #5cc2c2f4661d
+* "step 228, tradeYes (-1 0)" 115 #4543ca9e76c1
+* "step 229, vendorSelect/19 (19 -1)" 116 #5dc7231c1b7c
+* "step 230, vendorBuy (19 -1)" 116 #5dc7231c1b7c
+* "step 231, vendorBuy (19 -1)" 116 #5dc7231c1b7c
+* "step 232, vendorSelect/3 (3 -1)" 116 #79c761eabaae
+* "step 233, vendorSelect/27 (27 -1)" 116 #bcd3f0da2415
+* "step 234, vendorSelect/58 (58 -1)" 116 #a61b59af5cd2
+* "step 235, vendorSelect/27 (27 -1)" 116 #bcd3f0da2415
+* "step 236, vendorBuy (27 -1)" 116 #bcd3f0da2415
+* "step 237, vendorBuy (27 -1)" 116 #bcd3f0da2415
+* "step 238, vendorSell (-1 2)" 115 #cfdef2982c0f
+* "step 239, vendorSell (-1 2)" 115 #cfdef2982c0f
+* "step 240, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 241, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 242, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 243, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 244, vendorSell (-1 3)" 105 #8c73e3a828da
+* "step 245, vendorCompare (-1 -1)" 31 #de7b294806f9
+* "step 246, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 247, vendorCategory/0 (-1 -1)" 81 #eb1e9528b642
+* "step 248, vendorCategory/0 (-1 -1)" 81 #eb1e9528b642
+* "step 249, vendorCategory/3 (-1 -1)" 87 #e6c52ab5699f
+* "step 250, vendorSelect/25 (25 -1)" 94 #aa50694c1b23
+* "step 251, vendorBuyStack (25 -1)" 105 #2a95cf5226f8
+* "step 252, tradeYes (25 -1)" 94 #aa50694c1b23
+* "step 253, vendorSell (-1 3)" 90 #217caa7f035c
+* "step 254, vendorSell (-1 3)" 90 #217caa7f035c
+* "step 255, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 264, vendorCategory/0 (-1 -1)" 81 #eb1e9528b642
+* "step 265, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 266, vendorSelect/42 (42 -1)" 116 #4cb7d5f9cc6b
+* "step 267, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 268, vendorCategory/1 (-1 -1)" 89 #de0b6116b697
+* "step 269, vendorSortName (-1 -1)" 89 #de0b6116b697
+* "step 270, vendorSellStack (-1 2)" 105 #43b8df803cce
+* "step 271, tradeNo (-1 2)" 95 #3bd3dbe5f778
+* "step 272, vendorSell (-1 2)" 95 #3bd3dbe5f778
+* "step 278, vendorCategory/4 (-1 -1)" 109 #d567b7bdf720
+* "step 279, vendorSell (-1 1)" 123 #c2dcbe5370ae
+* "step 280, tradeNo (-1 1)" 112 #7575f4fbf3df
+* "step 281, vendorCategory/5 (-1 -1)" 102 #d83002b8c947
+* "step 282, vendorCompare (-1 -1)" 31 #de7b294806f9
+* "step 283, vendorCategory/0 (-1 -1)" 81 #eb1e9528b642
+* "step 284, vendorCompare (-1 -1)" 31 #de7b294806f9
+* "step 285, vendorSortPrice (-1 -1)" 31 #1d80176502bb
+* "step 286, vendorSortPrice (-1 -1)" 31 #1d80176502bb
+* "step 287, vendorCategory/2 (-1 -1)" 81 #e00526fc037f
+* "step 297, vendorCategory/0 (-1 -1)" 81 #5e42c23459cf
+* "step 298, vendorCategory/4 (-1 -1)" 107 #16622afba221
+* "step 299, vendorCategory/1 (-1 -1)" 89 #2f13f2926ad7
+- 824 more #5333ad8359d8
+== TheVendorLooksAsTodays
+--
+- True
+> "opened"
+  EnbOwnVendor 0,72 438x404
+  frame Window 0,72 438x404 by 0.75
+  picture 52x24 #a95dd1453c8a 6.667,82.667 34.667x16
+  picture 27x27 #4b29d4a3a0be 410.667,81.333 18x18
+  picture 1x1 #6ed280cc99e3 9.333,105 52x18
+  picture 1x1 #51832880304d 9.333,121 52x2
+  picture 62x22 #9a582640d380 14.667,107.333 41.333x14.667
+  picture 59x22 #a80bb36b1875 69.333,107.333 39.333x14.667
+  picture 51x22 #1163fe8a7e09 122.667,107.333 34x14.667
+  picture 70x22 #ac8b437de05e 169.333,107.333 46.667x14.667
+  picture 48x22 #53f550baa6c7 44.667,128 32x14.667
+  picture 43x22 #46d84fbc3af4 386.667,128 28.667x14.667
+  frame Info 9,147 420x272 by 0.75
+  model -309.2,-53.2 38.4x38.4 at 12,148.667 30x30
+  icon "icon_brown.tga" 12,148.667 30x30
+  icon "" 13.067,150.8 27.867x25.733
+  picture 15x16 #10366963ea9d 22,146.667 10x10.667
+  picture 46x22 #7598525f708d 44.667,156.667 30.667x14.667
+  picture 86x22 #967f832d1e19 357.333,156.667 57.333x14.667
+  picture 1x1 #f8de494d620f 10.5,181.333 407x34
+  model -309.2,-53.2 38.4x38.4 at 12,183.333 30x30
+  icon "icon_brown.tga" 12,183.333 30x30
+  icon "" 13.067,185.467 27.867x25.733
+  picture 15x16 #10366963ea9d 22,181.333 10x10.667
+  picture 46x22 #7598525f708d 44.667,191.333 30.667x14.667
+  picture 87x22 #cc73bd62d3a6 357.333,191.333 58x14.667
+  picture 413x22 #acde0e3691d5 6.667,427.333 275.333x14.667
+  picture 127x22 #c6e27510f198 6.667,450 84.667x14.667
+  place -1/0 0,72 438x404 None
+  place -2/0 411,81 18x18 None "Close the trade"
+  place 3/0 9.333,105 52x18 None "Show this kind of ware"
+  place 3/1 64,105 50x18 None "Show this kind of ware"
+  place 3/2 117.333,105 44x18 None "Show this kind of ware"
+  place 3/100 164,105 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 46.5,126 282.5x18 None "Sort by name"
+  place 4/1 329,126 90x18 None "Sorted by price, lowest first"
+  place 9/0 9,147 420x272 None
+  place 2/1 9,146.667 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 12,148.667 30x30 None
+  place 2/3 9,181.333 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 12,183.333 30x30 None
+> "kind -1"
+  =4
+  picture 62x22 #0330de785429 14.667,107.333 41.333x14.667
+  picture 59x22 #a80bb36b1875 69.333,107.333 39.333x14.667
+  picture 51x22 #1163fe8a7e09 122.667,107.333 34x14.667
+  picture 1x1 #6ed280cc99e3 164,105 58x18
+  picture 1x1 #51832880304d 164,121 58x2
+  picture 70x22 #1c36dbc7dc31 169.333,107.333 46.667x14.667
+  =3
+  picture 249x22 #d2d722ce7208 14.667,157.333 166x14.667
+  picture 413x22 #acde0e3691d5 6.667,427.333 275.333x14.667
+  picture 127x22 #c6e27510f198 6.667,450 84.667x14.667
+  place -1/0 0,72 438x404 None
+  place -2/0 411,81 18x18 None "Close the trade"
+  place 3/0 9.333,105 52x18 None "Show this kind of ware"
+  place 3/1 64,105 50x18 None "Show this kind of ware"
+  place 3/2 117.333,105 44x18 None "Show this kind of ware"
+  place 3/100 164,105 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 46.5,126 282.5x18 None "Sort by name"
+  place 4/1 329,126 90x18 None "Sorted by price, lowest first"
+  place 9/0 9,147 420x272 None
+> "kind -1, mouse on vendorFrame/modern"
+  =25
+  mouse on 9/0
+> "kind -1, mouse on vendorClose"
+  =3
+  picture 27x27 #21069ecc3539 410.667,81.333 18x18
+  =21
+  mouse on -2/0 "Close the trade"
+* "kind -1, mouse on vendorCategory/0" 27 #f9c07dc25a4b
+* "kind -1, mouse on vendorCategory/1" 27 #ae2f154ed43d
+* "kind -1, mouse on vendorCategory/2" 27 #cdf3e880b55e
+* "kind -1, mouse on vendorCompare" 26 #11359804c692
+* "kind -1, mouse on vendorSortName" 26 #2c20f6ae3a71
+* "kind -1, mouse on vendorSortPrice" 26 #e0a496451b09
+* "kind -1, mouse on vendor/list" 26 #bdd65973fd46
+* "kind 0" 41 #f4bf3aa4c47f
+* "kind 0, mouse on vendorFrame/modern" 42 #96c26d38bc67
+* "kind 0, mouse on vendorClose" 42 #87c86224b5ac
+* "kind 0, mouse on vendorCategory/0" 42 #d70d1f3d920a
+* "kind 0, mouse on vendorCategory/1" 43 #fc67a9f0c75d
+* "kind 0, mouse on vendorCategory/2" 43 #927cd350742b
+* "kind 0, mouse on vendorCompare" 43 #472bd36b71a9
+* "kind 0, mouse on vendorSortName" 42 #9c1e9f793ec7
+* "kind 0, mouse on vendorSortPrice" 42 #1a8f0d1ed893
+* "kind 0, mouse on vendor/list" 42 #96c26d38bc67
+* "kind 0, mouse on vendorSelect/1" 43 #6e4482b9be09
+* "kind 0, mouse on vendorSelect/1/icon" 45 #76aa428762b0
+* "kind 0, mouse on vendorSelect/3" 43 #7fce1b25875d
+* "kind 0, mouse on vendorSelect/3/icon" 45 #594695d4d0cc
+* "kind 1" 32 #b91191b91244
+* "kind 1, mouse on vendorFrame/modern" 33 #e75438bca135
+* "kind 1, mouse on vendorClose" 33 #c0621296c37b
+* "kind 1, mouse on vendorCategory/0" 34 #dfe1e79ea570
+* "kind 1, mouse on vendorCategory/1" 33 #6ccd2e51492d
+* "kind 1, mouse on vendorCategory/2" 34 #bd0b26453aa6
+* "kind 1, mouse on vendorCompare" 34 #a72fd549cc64
+* "kind 1, mouse on vendorSortName" 33 #32774bb3d770
+* "kind 1, mouse on vendorSortPrice" 33 #8a8da3f18134
+* "kind 1, mouse on vendor/list" 33 #e75438bca135
+* "kind 1, mouse on vendorSelect/0" 34 #51642a56e2e8
+* "kind 1, mouse on vendorSelect/0/icon" 36 #de7056716db2
+* "kind 2" 42 #9c0f507b525a
+* "kind 2, mouse on vendorFrame/modern" 43 #c8e29f5c1424
+* "kind 2, mouse on vendorClose" 43 #0deb09657ced
+* "kind 2, mouse on vendorCategory/0" 44 #55aabb92afab
+* "kind 2, mouse on vendorCategory/1" 44 #ab2b5283cfa7
+* "kind 2, mouse on vendorCategory/2" 43 #2291ed2b3749
+* "kind 2, mouse on vendorCompare" 44 #4d4649830182
+* "kind 2, mouse on vendorSortName" 43 #064bcb30e6d4
+* "kind 2, mouse on vendorSortPrice" 43 #7c4d64a40836
+* "kind 2, mouse on vendor/list" 43 #c8e29f5c1424
+* "kind 2, mouse on vendorSelect/4" 44 #46f53aad798a
+* "kind 2, mouse on vendorSelect/4/icon" 48 #00c53e594fe4
+* "kind 2, mouse on vendorSelect/2" 44 #a53814579997
+* "kind 2, mouse on vendorSelect/2/icon" 49 #80934a59c506
+--
+- True
+> "opened"
+  EnbOwnVendor 0,86.4 438x404
+  frame Window 0,86.4 438x404 by 0.75
+  picture 44x21 #3aaf008fbe3c 6.4,96.8 35.2x16.8
+  picture 22x22 #ec192853a134 411.2,95.2 17.6x17.6
+  picture 1x1 #6ed280cc99e3 8.8,119.4 52x18
+  picture 1x1 #51832880304d 8.8,135.4 52x2
+  picture 52x20 #9009388575e1 13.6,121.6 41.6x16
+  picture 50x20 #684fcacf8400 68.8,121.6 40x16
+  picture 53x20 #5bb397d191ce 121.6,121.6 42.4x16
+  picture 45x20 #0626712ffc99 176.8,121.6 36x16
+  picture 43x20 #81d05c2c6b0d 225.6,121.6 34.4x16
+  picture 40x20 #0b1b5f2c4ad0 272.8,121.6 32x16
+  picture 60x20 #123a471170c5 317.6,121.6 48x16
+  picture 41x20 #5f5ec4b73235 44,142.4 32.8x16
+  picture 37x20 #bd8a06297252 385.6,142.4 29.6x16
+  frame Info 9,161.4 420x272 by 0.75
+  model -309.2,-53.2 38.4x38.4 at 12,163.2 30x30
+  icon "icon_brown.tga" 12,163.2 30x30
+  icon "" 13.28,165.76 27.44x24.88
+  picture 13x15 #944a1e0ad1af 21.6,160.8 10.4x12
+  picture 39x20 #e88c681dd35f 44,171.2 31.2x16
+  picture 67x20 #682181063683 361.6,171.2 53.6x16
+  picture 1x1 #f8de494d620f 10.5,195.2 407x34
+  model -309.2,-53.2 38.4x38.4 at 12,196.8 30x30
+  icon "icon_brown.tga" 12,196.8 30x30
+  icon "" 13.28,199.36 27.44x24.88
+  picture 13x15 #944a1e0ad1af 21.6,194.4 10.4x12
+  picture 39x20 #e88c681dd35f 44,204.8 31.2x16
+  picture 68x20 #e50c3032042c 360.8,204.8 54.4x16
+  model -309.2,-53.2 38.4x38.4 at 12,232 30x30
+  icon "icon_brown.tga" 12,232 30x30
+  icon "" 13.28,234.56 27.44x24.88
+  picture 13x15 #944a1e0ad1af 21.6,229.6 10.4x12
+  picture 39x20 #e88c681dd35f 44,239.2 31.2x16
+  picture 73x20 #3e7bf1623d50 356.8,239.2 58.4x16
+  picture 345x20 #c0081a4ad1c2 6.4,441.6 276x16
+  picture 107x20 #7f02ed8d49e9 6.4,464 85.6x16
+  place -1/0 0,86.4 438x404 None
+  place -2/0 411,95.4 18x18 None "Close the trade"
+  place 3/0 8.8,119.4 52x18 None "Show this kind of ware"
+  place 3/1 64,119.4 50x18 None "Show this kind of ware"
+  place 3/2 116.8,119.4 52x18 None "Show this kind of ware"
+  place 3/3 172,119.4 46x18 None "Show this kind of ware"
+  place 3/4 220.8,119.4 44x18 None "Show this kind of ware"
+  place 3/5 268,119.4 42x18 None "Show this kind of ware"
+  place 3/100 312.8,119.4 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 46.5,140.4 282.5x18 None "Sort by name"
+  place 4/1 329,140.4 90x18 None "Sorted by price, lowest first"
+  place 9/0 9,161.4 420x272 None
+  place 2/16 9,161.6 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 12,163.2 30x30 None
+  place 2/18 9,195.2 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 12,196.8 30x30 None
+  place 2/19 9,229.6 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 12,232 30x30 None
+> "kind -1"
+  =4
+  picture 52x20 #a5429419a5be 13.6,121.6 41.6x16
+  picture 50x20 #684fcacf8400 68.8,121.6 40x16
+  picture 53x20 #5bb397d191ce 121.6,121.6 42.4x16
+  picture 45x20 #0626712ffc99 176.8,121.6 36x16
+  picture 43x20 #81d05c2c6b0d 225.6,121.6 34.4x16
+  picture 40x20 #0b1b5f2c4ad0 272.8,121.6 32x16
+  picture 1x1 #6ed280cc99e3 312.8,119.4 58x18
+  picture 1x1 #51832880304d 312.8,135.4 58x2
+  picture 60x20 #6daad6d1c339 317.6,121.6 48x16
+  =3
+  picture 209x20 #5c7c22cb76b3 14.4,171.2 167.2x16
+  picture 345x20 #c0081a4ad1c2 6.4,441.6 276x16
+  picture 107x20 #7f02ed8d49e9 6.4,464 85.6x16
+  place -1/0 0,86.4 438x404 None
+  place -2/0 411,95.4 18x18 None "Close the trade"
+  place 3/0 8.8,119.4 52x18 None "Show this kind of ware"
+  place 3/1 64,119.4 50x18 None "Show this kind of ware"
+  place 3/2 116.8,119.4 52x18 None "Show this kind of ware"
+  place 3/3 172,119.4 46x18 None "Show this kind of ware"
+  place 3/4 220.8,119.4 44x18 None "Show this kind of ware"
+  place 3/5 268,119.4 42x18 None "Show this kind of ware"
+  place 3/100 312.8,119.4 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 46.5,140.4 282.5x18 None "Sort by name"
+  place 4/1 329,140.4 90x18 None "Sorted by price, lowest first"
+  place 9/0 9,161.4 420x272 None
+> "kind -1, mouse on vendorFrame/modern"
+  =31
+  mouse on 9/0
+> "kind -1, mouse on vendorClose"
+  =3
+  picture 22x22 #c900a71fce21 411.2,95.2 17.6x17.6
+  =27
+  mouse on -2/0 "Close the trade"
+* "kind -1, mouse on vendorCategory/0" 33 #c79cfc74f73d
+* "kind -1, mouse on vendorCategory/1" 33 #6c516d9ddbd5
+* "kind -1, mouse on vendorCategory/2" 33 #12b6ca9e3dd5
+* "kind -1, mouse on vendorCategory/3" 33 #3cc84d1e1fc5
+* "kind -1, mouse on vendorCategory/4" 33 #5b1d5a810476
+* "kind -1, mouse on vendorCategory/5" 33 #da0c322e937e
+* "kind -1, mouse on vendorCompare" 32 #b6991567b8ab
+* "kind -1, mouse on vendorSortName" 32 #b3195f3b979d
+* "kind -1, mouse on vendorSortPrice" 32 #0bf172a4fd42
+* "kind -1, mouse on vendor/list" 32 #43098ce80474
+* "kind 0" 55 #7c92a8eccf2f
+* "kind 0, mouse on vendorFrame/modern" 56 #6d93dabc71b5
+* "kind 0, mouse on vendorClose" 56 #1f497388b81f
+* "kind 0, mouse on vendorCategory/0" 56 #0259de95c7e4
+* "kind 0, mouse on vendorCategory/1" 57 #cc8125616519
+* "kind 0, mouse on vendorCategory/2" 57 #262c653408fb
+* "kind 0, mouse on vendorCategory/3" 57 #ba6644733f5a
+* "kind 0, mouse on vendorCategory/4" 57 #ff7e380fcefc
+* "kind 0, mouse on vendorCategory/5" 57 #8ceaabe79779
+* "kind 0, mouse on vendorCompare" 57 #bc89d6762fcf
+* "kind 0, mouse on vendorSortName" 56 #e7d13174400b
+* "kind 0, mouse on vendorSortPrice" 56 #7dd32c62ec2a
+* "kind 0, mouse on vendor/list" 56 #6d93dabc71b5
+* "kind 0, mouse on vendorSelect/16" 57 #f40dad3acbab
+* "kind 0, mouse on vendorSelect/16/icon" 59 #1e781a0f65db
+* "kind 0, mouse on vendorSelect/18" 57 #0dd63182bf00
+* "kind 0, mouse on vendorSelect/18/icon" 59 #2e1f476a0c8c
+* "kind 0, mouse on vendorSelect/19" 57 #404bf3bece68
+* "kind 0, mouse on vendorSelect/19/icon" 59 #741198b1e532
+* "kind 1" 38 #cdf1004bca1f
+* "kind 1, mouse on vendorFrame/modern" 39 #6c522c77a25d
+* "kind 1, mouse on vendorClose" 39 #a550e7cda617
+* "kind 1, mouse on vendorCategory/0" 40 #b915185cabff
+* "kind 1, mouse on vendorCategory/1" 39 #4cc4b6b8f149
+* "kind 1, mouse on vendorCategory/2" 40 #22742c614ab3
+* "kind 1, mouse on vendorCategory/3" 40 #161c00ec9869
+* "kind 1, mouse on vendorCategory/4" 40 #348cfb4d6ed7
+* "kind 1, mouse on vendorCategory/5" 40 #3512633e18a7
+* "kind 1, mouse on vendorCompare" 40 #eddd95332cd5
+* "kind 1, mouse on vendorSortName" 39 #b880c7df69fd
+* "kind 1, mouse on vendorSortPrice" 39 #7a5969acc1b4
+* "kind 1, mouse on vendor/list" 39 #6c522c77a25d
+* "kind 1, mouse on vendorSelect/13" 40 #064ad82ad035
+* "kind 1, mouse on vendorSelect/13/icon" 42 #569d9742ef4d
+* "kind 2" 38 #64bbee4cba05
+* "kind 2, mouse on vendorFrame/modern" 39 #d1c7c6e9013d
+* "kind 2, mouse on vendorClose" 39 #4ae6666e935a
+* "kind 2, mouse on vendorCategory/0" 40 #c6f514c9f0b8
+* "kind 2, mouse on vendorCategory/1" 40 #77494a2ff6f9
+* "kind 2, mouse on vendorCategory/2" 39 #7cb0aa282dcf
+* "kind 2, mouse on vendorCategory/3" 40 #f0fabcc94c6c
+* "kind 2, mouse on vendorCategory/4" 40 #430daae0be23
+* "kind 2, mouse on vendorCategory/5" 40 #b93d389b575d
+* "kind 2, mouse on vendorCompare" 40 #7860f632e452
+* "kind 2, mouse on vendorSortName" 39 #50c498e144a2
+* "kind 2, mouse on vendorSortPrice" 39 #38dc171aafac
+* "kind 2, mouse on vendor/list" 39 #d1c7c6e9013d
+* "kind 2, mouse on vendorSelect/9" 40 #ea403d0127ab
+* "kind 2, mouse on vendorSelect/9/icon" 42 #1a9a2f9c009d
+* "kind 3" 58 #63b916c1e0a7
+* "kind 3, mouse on vendorFrame/modern" 59 #c1034866855d
+* "kind 3, mouse on vendorClose" 59 #211b45ed9d40
+* "kind 3, mouse on vendorCategory/0" 60 #c581a585db78
+* "kind 3, mouse on vendorCategory/1" 60 #ea76c8f31d0f
+* "kind 3, mouse on vendorCategory/2" 60 #10ff1f25f940
+* "kind 3, mouse on vendorCategory/3" 59 #323b91ae6dbe
+* "kind 3, mouse on vendorCategory/4" 60 #6b31561ba3ce
+* "kind 3, mouse on vendorCategory/5" 60 #26ac1b074582
+* "kind 3, mouse on vendorCompare" 60 #aa26342e7b71
+* "kind 3, mouse on vendorSortName" 59 #e2d0f5452497
+* "kind 3, mouse on vendorSortPrice" 59 #270de71ae18f
+* "kind 3, mouse on vendor/list" 59 #c1034866855d
+* "kind 3, mouse on vendorSelect/0" 60 #5eca405ac0d2
+* "kind 3, mouse on vendorSelect/0/icon" 62 #193e715ab5c5
+* "kind 3, mouse on vendorSelect/2" 60 #a671aed7ef25
+* "kind 3, mouse on vendorSelect/2/icon" 62 #b2edbfbf9886
+* "kind 3, mouse on vendorSelect/5" 60 #b3b6fb147d28
+* "kind 3, mouse on vendorSelect/5/icon" 62 #f5f6f93e1be3
+* "kind 4" 65 #08b3159ba3c6
+* "kind 4, mouse on vendorFrame/modern" 67 #c46938fb1497
+* "kind 4, mouse on vendorClose" 66 #aadd4d29fb15
+* "kind 4, mouse on vendorCategory/0" 67 #c6f84fa57053
+* "kind 4, mouse on vendorCategory/1" 67 #3a78500c608c
+* "kind 4, mouse on vendorCategory/2" 67 #cb55febbf8d4
+* "kind 4, mouse on vendorCategory/3" 67 #354314026b73
+* "kind 4, mouse on vendorCategory/4" 66 #f35acaf29b32
+* "kind 4, mouse on vendorCategory/5" 67 #4408a23853cb
+* "kind 4, mouse on vendorCompare" 67 #49e1db0fd9e7
+* "kind 4, mouse on vendorSortName" 66 #278edd9e42d0
+* "kind 4, mouse on vendorSortPrice" 66 #e0980b36be43
+* "kind 4, mouse on vendor/list" 66 #f10767ad9bff
+* "kind 4, mouse on vendorSelect/14" 67 #01f4ea5fb533
+* "kind 4, mouse on vendorSelect/14/icon" 71 #02eba48d1756
+* "kind 4, mouse on vendorSelect/11" 67 #f5fe87204421
+* "kind 4, mouse on vendorSelect/11/icon" 72 #8a5d0baaf84d
+* "kind 4, mouse on vendorSelect/1" 67 #66ee18ee5c06
+* "kind 4, mouse on vendorSelect/1/icon" 71 #58535f690294
+* "kind 4, mouse on vendorSelect/10" 67 #c46938fb1497
+* "kind 4, mouse on vendorSelect/10/icon" 71 #f6bdff15917a
+* "kind 5" 64 #b784b7091e3b
+* "kind 5, mouse on vendorFrame/modern" 66 #651a2efc839c
+* "kind 5, mouse on vendorClose" 65 #bd8971507a9e
+* "kind 5, mouse on vendorCategory/0" 66 #6c868f08a833
+* "kind 5, mouse on vendorCategory/1" 66 #622925226adf
+* "kind 5, mouse on vendorCategory/2" 66 #133469d425f4
+* "kind 5, mouse on vendorCategory/3" 66 #979186f78993
+* "kind 5, mouse on vendorCategory/4" 66 #c591d5745097
+* "kind 5, mouse on vendorCategory/5" 65 #b2434b11b3f5
+* "kind 5, mouse on vendorCompare" 66 #caf1a952a721
+* "kind 5, mouse on vendorSortName" 65 #1dd30d0c53b1
+* "kind 5, mouse on vendorSortPrice" 65 #409c5e0ef111
+* "kind 5, mouse on vendor/list" 65 #64e8c4d89954
+* "kind 5, mouse on vendorSelect/17" 66 #979ec0dbe670
+* "kind 5, mouse on vendorSelect/17/icon" 68 #7b65bd91ad89
+* "kind 5, mouse on vendorSelect/15" 66 #04a0f2172f2e
+* "kind 5, mouse on vendorSelect/15/icon" 68 #e24d0674683d
+* "kind 5, mouse on vendorSelect/8" 66 #f3169b795d96
+* "kind 5, mouse on vendorSelect/8/icon" 68 #c1d8a9c8464c
+* "kind 5, mouse on vendorSelect/6" 66 #651a2efc839c
+* "kind 5, mouse on vendorSelect/6/icon" 68 #9e7c6878ada5
+* "to be sold: 0" 70 #b8d0961b773b
+* "to be sold: 1" 67 #a041ad84fe49
+* "to be sold: 2" 70 #393e712209a3
+* "to be sold: 3" 67 #d31cb60dfb7d
+--
+- True
+> "opened"
+  EnbOwnVendor 44,108 438x404
+  frame Window 44,108 438x404 by 0.75
+  picture 37x18 #7781eff6a800 50,118 37x18
+  picture 18x18 #a37277aab3a5 455,117 18x18
+  picture 1x1 #6ed280cc99e3 53,141 52x18
+  picture 1x1 #51832880304d 53,157 52x2
+  picture 43x17 #f0f0287f08ba 58,143 43x17
+  picture 41x17 #8760ea034ecb 112,143 41x17
+  picture 44x17 #a39217b81db1 165,143 44x17
+  picture 37x17 #f2e7295e9cf9 220,143 37x17
+  picture 36x17 #e9bd30657428 269,143 36x17
+  picture 33x17 #9b3ed3456237 316,143 33x17
+  picture 49x17 #f6b93a9a94bf 362,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_brown.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,182 12x13
+  picture 33x17 #8ffa4077d4a0 88,193 33x17
+  picture 63x17 #b7750c6bfc2a 397,193 63x17
+  picture 1x1 #f8de494d620f 54.5,217 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,219 30x30
+  icon "icon_brown.tga" 56,219 30x30
+  icon "" 57.6,222.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,216 12x13
+  picture 33x17 #8ffa4077d4a0 88,227 33x17
+  picture 62x17 #3d066f7704c8 398,227 62x17
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_brown.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 12x13 #07b3a071e2cd 65,250 12x13
+  picture 33x17 #8ffa4077d4a0 88,261 33x17
+  picture 62x17 #2e77c8f5b68a 398,261 62x17
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 87x17 #8077b91ff388 50,485 87x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/13 53,183 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/1 56,185 30x30 None
+  place 2/36 53,217 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,219 30x30 None
+  place 2/10 53,251 410x34 None "Cloak\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,253 30x30 None
+> "kind -1"
+  =4
+  picture 43x17 #457be8448fe6 58,143 43x17
+  picture 41x17 #8760ea034ecb 112,143 41x17
+  picture 44x17 #a39217b81db1 165,143 44x17
+  picture 37x17 #f2e7295e9cf9 220,143 37x17
+  picture 36x17 #e9bd30657428 269,143 36x17
+  picture 33x17 #9b3ed3456237 316,143 33x17
+  picture 1x1 #6ed280cc99e3 357,141 58x18
+  picture 1x1 #51832880304d 357,157 58x2
+  picture 49x17 #c06d9887ec53 362,143 49x17
+  =3
+  picture 168x17 #11b38ae0fa4c 58,193 168x17
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 87x17 #8077b91ff388 50,485 87x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 52x18 None "Show this kind of ware"
+  place 3/1 108,141 50x18 None "Show this kind of ware"
+  place 3/2 161,141 52x18 None "Show this kind of ware"
+  place 3/3 216,141 46x18 None "Show this kind of ware"
+  place 3/4 265,141 44x18 None "Show this kind of ware"
+  place 3/5 312,141 42x18 None "Show this kind of ware"
+  place 3/100 357,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+> "kind -1, mouse on vendorFrame/modern"
+  =31
+  mouse on 9/0
+> "kind -1, mouse on vendorClose"
+  =3
+  picture 18x18 #5dfd57c120c0 455,117 18x18
+  =27
+  mouse on -2/0 "Close the trade"
+* "kind -1, mouse on vendorCategory/0" 33 #75415cfbf05a
+* "kind -1, mouse on vendorCategory/1" 33 #8f0040f4d6e3
+* "kind -1, mouse on vendorCategory/2" 33 #f7780f361a97
+* "kind -1, mouse on vendorCategory/3" 33 #1bb34c644d4a
+* "kind -1, mouse on vendorCategory/4" 33 #54d61fb692fd
+* "kind -1, mouse on vendorCategory/5" 33 #bb92b8e931a8
+* "kind -1, mouse on vendorCompare" 32 #65f467812126
+* "kind -1, mouse on vendorSortName" 32 #adddf4d408c8
+* "kind -1, mouse on vendorSortPrice" 32 #0de0c48827d1
+* "kind -1, mouse on vendor/list" 32 #51e0cd9d44cc
+* "kind 0" 55 #30ed46b6e9ed
+* "kind 0, mouse on vendorFrame/modern" 56 #5cc04886abe9
+* "kind 0, mouse on vendorClose" 56 #2527bd5a6011
+* "kind 0, mouse on vendorCategory/0" 56 #669214ac89b5
+* "kind 0, mouse on vendorCategory/1" 57 #c20fe3da9b4b
+* "kind 0, mouse on vendorCategory/2" 57 #0867ddb02599
+* "kind 0, mouse on vendorCategory/3" 57 #96ad3ae12e81
+* "kind 0, mouse on vendorCategory/4" 57 #e9184a841cc9
+* "kind 0, mouse on vendorCategory/5" 57 #04e6f6fdfd10
+* "kind 0, mouse on vendorCompare" 57 #23b8b4245c89
+* "kind 0, mouse on vendorSortName" 56 #c16204a8b474
+* "kind 0, mouse on vendorSortPrice" 56 #07ad9e3fd168
+* "kind 0, mouse on vendor/list" 56 #5cc04886abe9
+* "kind 0, mouse on vendorSelect/13" 57 #710c0c1f8491
+* "kind 0, mouse on vendorSelect/13/icon" 59 #94a72168edb5
+* "kind 0, mouse on vendorSelect/36" 57 #c6314c35f4ba
+* "kind 0, mouse on vendorSelect/36/icon" 59 #eeba7733d3d5
+* "kind 0, mouse on vendorSelect/10" 57 #c45e82242f67
+* "kind 0, mouse on vendorSelect/10/icon" 59 #7d0d242b52f3
+* "kind 1" 72 #1363c6da5271
+* "kind 1, mouse on vendorFrame/modern" 74 #17c0b48074e3
+* "kind 1, mouse on vendorClose" 73 #7f2bc7c3884d
+* "kind 1, mouse on vendorCategory/0" 74 #1b87edcfc2d6
+* "kind 1, mouse on vendorCategory/1" 73 #e23c6f80a5e1
+* "kind 1, mouse on vendorCategory/2" 74 #2a59f48d8a15
+* "kind 1, mouse on vendorCategory/3" 74 #3f8719021014
+* "kind 1, mouse on vendorCategory/4" 74 #470ab6ef48d4
+* "kind 1, mouse on vendorCategory/5" 74 #cf9c005c7962
+* "kind 1, mouse on vendorCompare" 74 #c4404150df5e
+* "kind 1, mouse on vendorSortName" 73 #2ebfe0eee56f
+* "kind 1, mouse on vendorSortPrice" 73 #4de9339143d2
+* "kind 1, mouse on vendor/list" 74 #011ca8e50bbf
+* "kind 1, mouse on vendorSelect/20" 74 #e493d89de62e
+* "kind 1, mouse on vendorSelect/20/icon" 76 #5eca8c3b2fbd
+* "kind 1, mouse on vendorSelect/14" 74 #0d5121ef599a
+* "kind 1, mouse on vendorSelect/14/icon" 76 #28009becd559
+* "kind 1, mouse on vendorSelect/1" 74 #a0c3bdefa2fe
+* "kind 1, mouse on vendorSelect/1/icon" 76 #d4f39bcda381
+* "kind 1, mouse on vendorSelect/15" 74 #17c0b48074e3
+* "kind 1, mouse on vendorSelect/15/icon" 76 #5494d5b2152a
+* "kind 1, mouse on vendorSelect/6" 74 #011ca8e50bbf
+* "kind 1, mouse on vendorSelect/6/icon" 76 #dd1242f155bf
+* "kind 2" 64 #1c0b1456643e
+* "kind 2, mouse on vendorFrame/modern" 66 #ddcab419c0be
+* "kind 2, mouse on vendorClose" 65 #8363afeac65d
+* "kind 2, mouse on vendorCategory/0" 66 #764076847d45
+* "kind 2, mouse on vendorCategory/1" 66 #5958694495e7
+* "kind 2, mouse on vendorCategory/2" 65 #dc03fdc2f928
+* "kind 2, mouse on vendorCategory/3" 66 #44fe44f70266
+* "kind 2, mouse on vendorCategory/4" 66 #778cf7f5a6b7
+* "kind 2, mouse on vendorCategory/5" 66 #66dd136f2deb
+* "kind 2, mouse on vendorCompare" 66 #2c59caa984bb
+* "kind 2, mouse on vendorSortName" 65 #829362eb4b82
+* "kind 2, mouse on vendorSortPrice" 65 #1157f2f2d128
+* "kind 2, mouse on vendor/list" 65 #32a777f7aaa2
+* "kind 2, mouse on vendorSelect/12" 66 #61af3e5a2d9c
+* "kind 2, mouse on vendorSelect/12/icon" 68 #f35e2f8a81c5
+* "kind 2, mouse on vendorSelect/8" 66 #c2f9f26746b7
+* "kind 2, mouse on vendorSelect/8/icon" 68 #8d261d26b1aa
+* "kind 2, mouse on vendorSelect/24" 66 #d2c84505ea51
+* "kind 2, mouse on vendorSelect/24/icon" 68 #ca96127ff6ab
+* "kind 2, mouse on vendorSelect/31" 66 #ddcab419c0be
+* "kind 2, mouse on vendorSelect/31/icon" 68 #621105f44bb2
+* "kind 3" 49 #8885bb1b8fae
+* "kind 3, mouse on vendorFrame/modern" 50 #a764877281c8
+* "kind 3, mouse on vendorClose" 50 #cd0a571bc09d
+* "kind 3, mouse on vendorCategory/0" 51 #bd2704acb78e
+* "kind 3, mouse on vendorCategory/1" 51 #a4c9cb4da7ad
+* "kind 3, mouse on vendorCategory/2" 51 #0da7ecc29c8c
+* "kind 3, mouse on vendorCategory/3" 50 #18c0048d34d4
+* "kind 3, mouse on vendorCategory/4" 51 #11997e0817bb
+* "kind 3, mouse on vendorCategory/5" 51 #6fc1ec118c93
+* "kind 3, mouse on vendorCompare" 51 #b7ec25f6474d
+* "kind 3, mouse on vendorSortName" 50 #dd556c0fba6d
+* "kind 3, mouse on vendorSortPrice" 50 #28ce7f564b37
+* "kind 3, mouse on vendor/list" 50 #a764877281c8
+* "kind 3, mouse on vendorSelect/18" 51 #1313774363ab
+* "kind 3, mouse on vendorSelect/18/icon" 53 #55b206b957f7
+* "kind 3, mouse on vendorSelect/38" 51 #7cd72d1c446f
+* "kind 3, mouse on vendorSelect/38/icon" 53 #333d04ab7158
+* "kind 4" 106 #4ee1a2e7e928
+* "kind 4, mouse on vendorFrame/modern" 108 #110e34c8b212
+* "kind 4, mouse on vendorClose" 107 #dd79eeb303e7
+* "kind 4, mouse on vendorCategory/0" 108 #dcecdafcbcd5
+* "kind 4, mouse on vendorCategory/1" 108 #78c293247713
+* "kind 4, mouse on vendorCategory/2" 108 #089a638997f1
+* "kind 4, mouse on vendorCategory/3" 108 #afb890bd9ba8
+* "kind 4, mouse on vendorCategory/4" 107 #2d16071e4ff7
+* "kind 4, mouse on vendorCategory/5" 108 #ff86f79cf94f
+* "kind 4, mouse on vendorCompare" 108 #8f1cdf3f2b17
+* "kind 4, mouse on vendorSortName" 107 #f06de5a874ff
+* "kind 4, mouse on vendorSortPrice" 107 #0409db64dacf
+* "kind 4, mouse on vendor/list" 108 #0d7c60bfa4c9
+* "kind 4, mouse on vendorSelect/2" 108 #a2e3eb14dcf3
+* "kind 4, mouse on vendorSelect/2/icon" 113 #057cf4826439
+* "kind 4, mouse on vendorSelect/27" 108 #fb491c6b3935
+* "kind 4, mouse on vendorSelect/27/icon" 113 #65a84ca2b9b0
+* "kind 4, mouse on vendorSelect/3" 108 #7a630ac40df9
+* "kind 4, mouse on vendorSelect/3/icon" 112 #d7c1c114dc53
+* "kind 4, mouse on vendorSelect/26" 108 #110e34c8b212
+* "kind 4, mouse on vendorSelect/26/icon" 113 #ba981da33b1e
+* "kind 4, mouse on vendorSelect/0" 108 #0d7c60bfa4c9
+* "kind 4, mouse on vendorSelect/0/icon" 112 #fd47c6945d86
+* "kind 4, mouse on vendorSelect/30" 108 #7c82df9c9b23
+* "kind 4, mouse on vendorSelect/30/icon" 112 #a2af38ae61f2
+* "kind 4, mouse on vendorSelect/4" 108 #d30e6c58cc8b
+* "kind 4, mouse on vendorSelect/4/icon" 113 #4ada8b6a57e5
+* "kind 4, mouse on vendorSelect/19" 108 #c175067f350c
+* "kind 4, mouse on vendorSelect/19/icon" 112 #884c77d94d76
+* "kind 4, mouse on vendor/list/scrollTrack" 107 #d4716d4c9e88
+* "kind 4, mouse on vendor/list/scrollThumb" 107 #d4716d4c9e88
+* "kind 5" 102 #cef18a0f2adb
+* "kind 5, mouse on vendorFrame/modern" 104 #2b18ea1b6a64
+* "kind 5, mouse on vendorClose" 103 #332b162dd810
+* "kind 5, mouse on vendorCategory/0" 104 #9bb1eb6b436f
+* "kind 5, mouse on vendorCategory/1" 104 #ae0d0648d876
+* "kind 5, mouse on vendorCategory/2" 104 #78daa6a84a2d
+* "kind 5, mouse on vendorCategory/3" 104 #5a930251b112
+* "kind 5, mouse on vendorCategory/4" 104 #c6a7af98440d
+* "kind 5, mouse on vendorCategory/5" 103 #56e9ed6957dc
+* "kind 5, mouse on vendorCompare" 104 #d73261cb0b59
+* "kind 5, mouse on vendorSortName" 103 #2e96d711ef96
+* "kind 5, mouse on vendorSortPrice" 103 #da31988073e3
+* "kind 5, mouse on vendor/list" 104 #e3efa50d8af3
+* "kind 5, mouse on vendorSelect/28" 104 #4977509f6d2c
+* "kind 5, mouse on vendorSelect/28/icon" 106 #c18bb6059ff8
+* "kind 5, mouse on vendorSelect/34" 104 #b134bb1e6756
+* "kind 5, mouse on vendorSelect/34/icon" 106 #d163005ae636
+* "kind 5, mouse on vendorSelect/17" 104 #42ea570a27d1
+* "kind 5, mouse on vendorSelect/17/icon" 106 #d9faa790bbc5
+* "kind 5, mouse on vendorSelect/16" 104 #2b18ea1b6a64
+* "kind 5, mouse on vendorSelect/16/icon" 106 #8f109c902075
+* "kind 5, mouse on vendorSelect/29" 104 #e3efa50d8af3
+* "kind 5, mouse on vendorSelect/29/icon" 106 #bfab10a2ceed
+* "kind 5, mouse on vendorSelect/35" 104 #a941f7946f90
+* "kind 5, mouse on vendorSelect/35/icon" 106 #acb60fdfb78e
+* "kind 5, mouse on vendorSelect/5" 104 #71ffa28abf3c
+* "kind 5, mouse on vendorSelect/5/icon" 106 #a33d1026b063
+* "kind 5, mouse on vendorSelect/9" 104 #deea7a30abd2
+* "kind 5, mouse on vendorSelect/9/icon" 106 #28a1d61285c2
+* "kind 5, mouse on vendor/list/scrollTrack" 103 #3b86ea535fdc
+* "kind 5, mouse on vendor/list/scrollThumb" 103 #3b86ea535fdc
+* "to be sold: 0" 108 #f42f8bcbc49a
+* "to be sold: 1" 105 #98e095451886
+* "to be sold: 2" 108 #e1d1bead2425
+* "to be sold: 3" 105 #0bff616f4e3e
+--
+- True
+> "opened"
+  EnbOwnVendor 44,108 438x404
+  frame Window 44,108 438x404 by 0.75
+  picture 37x18 #7781eff6a800 50,118 37x18
+  picture 18x18 #a37277aab3a5 455,117 18x18
+  picture 49x17 #f6b93a9a94bf 58,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  picture 109x17 #e9e49563c813 58,193 109x17
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 87x17 #8077b91ff388 50,485 87x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/100 53,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+> "kind -1"
+  =4
+  picture 1x1 #6ed280cc99e3 53,141 58x18
+  picture 1x1 #51832880304d 53,157 58x2
+  picture 49x17 #c06d9887ec53 58,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  picture 168x17 #11b38ae0fa4c 58,193 168x17
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 87x17 #8077b91ff388 50,485 87x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/100 53,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+> "kind -1, mouse on vendorFrame/modern"
+  =19
+  mouse on 9/0
+> "kind -1, mouse on vendorClose"
+  =3
+  picture 18x18 #5dfd57c120c0 455,117 18x18
+  =15
+  mouse on -2/0 "Close the trade"
+* "kind -1, mouse on vendorCompare" 20 #008f9465c35c
+* "kind -1, mouse on vendorSortName" 20 #027066a3bce4
+* "kind -1, mouse on vendorSortPrice" 20 #c2ea11de59c6
+* "kind -1, mouse on vendor/list" 20 #12b7b343424e
+* "to be sold: 0" 25 #56770a82059c
+* "to be sold: 1" 22 #f96ffe4ed082
+* "to be sold: 2" 25 #1201c2ca3063
+* "to be sold: 3" 22 #bf6214cbe8e4
+== TheWheelTurnsTheWares
+--
+- True
+> "opened"
+  EnbOwnVendor 44,108 438x404
+  frame Window 44,108 438x404 by 0.75
+  picture 37x18 #7781eff6a800 50,118 37x18
+  picture 18x18 #a37277aab3a5 455,117 18x18
+  picture 1x1 #6ed280cc99e3 53,141 42x18
+  picture 1x1 #51832880304d 53,157 42x2
+  picture 33x17 #f2f195bcc5e2 58,143 33x17
+  picture 49x17 #f6b93a9a94bf 102,143 49x17
+  picture 34x17 #2b09adb9f659 88,164 34x17
+  picture 31x17 #405ff5b81374 429,164 31x17
+  frame Info 53,183 420x272 by 0.75
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_red.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,182 10x13
+  picture 57x17 #5d9f6e23d2fa 88,193 57x17
+  picture 47x17 #3d0651181877 413,193 47x17
+  picture 1x1 #f8de494d620f 54.5,217 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,219 30x30
+  icon "icon_red.tga" 56,219 30x30
+  icon "" 57.6,222.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,216 12x13
+  picture 63x17 #40e508913661 88,227 63x17
+  picture 46x17 #fa514af4449f 414,227 46x17
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_red.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,250 12x13
+  picture 63x17 #40e508913661 88,261 63x17
+  picture 47x17 #6944d8a070ab 413,261 47x17
+  picture 1x1 #f8de494d620f 54.5,285 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,287 30x30
+  icon "icon_red.tga" 56,287 30x30
+  icon "" 57.6,290.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,284 12x13
+  picture 63x17 #40e508913661 88,295 63x17
+  picture 46x17 #364e2ba4e5d5 414,295 46x17
+  model -309.2,-53.2 38.4x38.4 at 56,321 30x30
+  icon "icon_red.tga" 56,321 30x30
+  icon "" 57.6,324.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,318 12x13
+  picture 63x17 #40e508913661 88,329 63x17
+  picture 46x17 #36cc4ebb84f1 414,329 46x17
+  picture 1x1 #f8de494d620f 54.5,353 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,355 30x30
+  icon "icon_red.tga" 56,355 30x30
+  icon "" 57.6,358.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,352 12x13
+  picture 63x17 #40e508913661 88,363 63x17
+  picture 42x17 #f7d67093ad4a 418,363 42x17
+  model -309.2,-53.2 38.4x38.4 at 56,389 30x30
+  icon "icon_red.tga" 56,389 30x30
+  icon "" 57.6,392.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,386 10x13
+  picture 57x17 #5d9f6e23d2fa 88,397 57x17
+  picture 44x17 #6a55688270f1 416,397 44x17
+  picture 1x1 #f8de494d620f 54.5,421 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,423 30x30
+  icon "icon_red.tga" 56,423 30x30
+  icon "" 57.6,426.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,420 10x13
+  picture 57x17 #5d9f6e23d2fa 88,431 57x17
+  picture 45x17 #a00fbf531c75 415,431 45x17
+  picture 6x268 #bc5768216376 465,185 6x268
+  picture 6x107 #f07f89b44e7d 465,185 6x107
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 69x17 #8a1e7dd9b8ca 50,485 69x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 42x18 None "Show this kind of ware"
+  place 3/100 98,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/0 53,183 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/0 56,185 30x30 None
+  place 2/19 53,217 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/19 56,219 30x30 None
+  place 2/15 53,251 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/15 56,253 30x30 None
+  place 2/11 53,285 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/11 56,287 30x30 None
+  place 2/7 53,319 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/7 56,321 30x30 None
+  place 2/3 53,353 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,355 30x30 None
+  place 2/18 53,387 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/18 56,389 30x30 None
+  place 2/14 53,421 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/14 56,423 30x30 None
+  place -5/0 463,185 10x268 None
+  place -6/0 463,185 10x107 None
+> "the wheel -1"
+  =11
+  picture 1x1 #f8de494d620f 54.5,183 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_red.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,182 12x13
+  picture 63x17 #40e508913661 88,193 63x17
+  picture 46x17 #364e2ba4e5d5 414,193 46x17
+  =5
+  picture 46x17 #36cc4ebb84f1 414,227 46x17
+  picture 1x1 #f8de494d620f 54.5,251 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_red.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,250 12x13
+  picture 63x17 #40e508913661 88,261 63x17
+  picture 42x17 #f7d67093ad4a 418,261 42x17
+  =3
+  picture 10x13 #960c0811d543 66,284 10x13
+  picture 57x17 #5d9f6e23d2fa 88,295 57x17
+  picture 44x17 #6a55688270f1 416,295 44x17
+  picture 1x1 #f8de494d620f 54.5,319 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,321 30x30
+  icon "icon_red.tga" 56,321 30x30
+  icon "" 57.6,324.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,318 10x13
+  picture 57x17 #5d9f6e23d2fa 88,329 57x17
+  picture 45x17 #a00fbf531c75 415,329 45x17
+  =3
+  picture 10x13 #960c0811d543 66,352 10x13
+  picture 57x17 #5d9f6e23d2fa 88,363 57x17
+  picture 46x17 #39cf0399fb51 414,363 46x17
+  picture 1x1 #f8de494d620f 54.5,387 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,389 30x30
+  icon "icon_red.tga" 56,389 30x30
+  icon "" 57.6,392.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,386 10x13
+  picture 57x17 #5d9f6e23d2fa 88,397 57x17
+  picture 46x17 #71272a6b57b3 414,397 46x17
+  =5
+  picture 47x17 #01a425b45e30 413,431 47x17
+  =1
+  picture 6x107 #f07f89b44e7d 465,225 6x107
+  =9
+  place 2/11 53,183 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/11 56,185 30x30 None
+  place 2/7 53,217 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/7 56,219 30x30 None
+  place 2/3 53,251 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,253 30x30 None
+  place 2/18 53,285 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/18 56,287 30x30 None
+  place 2/14 53,319 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/14 56,321 30x30 None
+  place 2/10 53,353 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/10 56,355 30x30 None
+  place 2/6 53,387 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/6 56,389 30x30 None
+  place 2/2 53,421 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,423 30x30 None
+  =1
+  place -6/0 463,225 10x107 None
+  mouse on 2/0 ""
+> "the wheel -1"
+  =11
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_red.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,182 10x13
+  picture 57x17 #5d9f6e23d2fa 88,193 57x17
+  picture 44x17 #6a55688270f1 416,193 44x17
+  picture 1x1 #f8de494d620f 54.5,217 407x34
+  =3
+  picture 10x13 #960c0811d543 66,216 10x13
+  picture 57x17 #5d9f6e23d2fa 88,227 57x17
+  picture 45x17 #a00fbf531c75 415,227 45x17
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_red.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,250 10x13
+  picture 57x17 #5d9f6e23d2fa 88,261 57x17
+  picture 46x17 #39cf0399fb51 414,261 46x17
+  picture 1x1 #f8de494d620f 54.5,285 407x34
+  =5
+  picture 46x17 #71272a6b57b3 414,295 46x17
+  model -309.2,-53.2 38.4x38.4 at 56,321 30x30
+  icon "icon_red.tga" 56,321 30x30
+  icon "" 57.6,324.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,318 10x13
+  picture 57x17 #5d9f6e23d2fa 88,329 57x17
+  picture 47x17 #01a425b45e30 413,329 47x17
+  picture 1x1 #f8de494d620f 54.5,353 407x34
+  =3
+  picture 12x13 #3ced52b4e5c4 65,352 12x13
+  picture 63x17 #40e508913661 88,363 63x17
+  picture 46x17 #af26b0d643b7 414,363 46x17
+  model -309.2,-53.2 38.4x38.4 at 56,389 30x30
+  icon "icon_red.tga" 56,389 30x30
+  icon "" 57.6,392.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,386 12x13
+  picture 63x17 #40e508913661 88,397 63x17
+  picture 44x17 #2b9acf9fac9f 416,397 44x17
+  picture 1x1 #f8de494d620f 54.5,421 407x34
+  =3
+  picture 12x13 #3ced52b4e5c4 65,420 12x13
+  picture 63x17 #40e508913661 88,431 63x17
+  picture 46x17 #53fd31601842 414,431 46x17
+  =1
+  picture 6x107 #f07f89b44e7d 465,266 6x107
+  =9
+  place 2/18 53,183 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/18 56,185 30x30 None
+  place 2/14 53,217 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/14 56,219 30x30 None
+  place 2/10 53,251 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/10 56,253 30x30 None
+  place 2/6 53,285 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/6 56,287 30x30 None
+  place 2/2 53,319 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,321 30x30 None
+  place 2/17 53,353 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/17 56,355 30x30 None
+  place 2/13 53,387 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/13 56,389 30x30 None
+  place 2/9 53,421 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/9 56,423 30x30 None
+  =1
+  place -6/0 463,266 10x107 None
+  mouse on 2/11 ""
+> "the wheel 1"
+  =11
+  picture 1x1 #f8de494d620f 54.5,183 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,185 30x30
+  icon "icon_red.tga" 56,185 30x30
+  icon "" 57.6,188.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,182 12x13
+  picture 63x17 #40e508913661 88,193 63x17
+  picture 46x17 #364e2ba4e5d5 414,193 46x17
+  =3
+  picture 12x13 #3ced52b4e5c4 65,216 12x13
+  picture 63x17 #40e508913661 88,227 63x17
+  picture 46x17 #36cc4ebb84f1 414,227 46x17
+  picture 1x1 #f8de494d620f 54.5,251 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,253 30x30
+  icon "icon_red.tga" 56,253 30x30
+  icon "" 57.6,256.2 26.8x23.6
+  picture 12x13 #3ced52b4e5c4 65,250 12x13
+  picture 63x17 #40e508913661 88,261 63x17
+  picture 42x17 #f7d67093ad4a 418,261 42x17
+  picture 256x34 #244138d94c44 53,285 410x34
+  model -309.2,-53.2 38.4x38.4 at 56,287 30x30
+  icon "icon_red.tga" 56,287 30x30
+  icon "" 57.6,290.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,284 10x13
+  picture 57x17 #5d9f6e23d2fa 88,295 57x17
+  picture 44x17 #6a55688270f1 416,295 44x17
+  picture 1x1 #f8de494d620f 54.5,319 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,321 30x30
+  icon "icon_red.tga" 56,321 30x30
+  icon "" 57.6,324.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,318 10x13
+  picture 57x17 #5d9f6e23d2fa 88,329 57x17
+  picture 45x17 #a00fbf531c75 415,329 45x17
+  model -309.2,-53.2 38.4x38.4 at 56,355 30x30
+  icon "icon_red.tga" 56,355 30x30
+  icon "" 57.6,358.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,352 10x13
+  picture 57x17 #5d9f6e23d2fa 88,363 57x17
+  picture 46x17 #39cf0399fb51 414,363 46x17
+  picture 1x1 #f8de494d620f 54.5,387 407x34
+  model -309.2,-53.2 38.4x38.4 at 56,389 30x30
+  icon "icon_red.tga" 56,389 30x30
+  icon "" 57.6,392.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,386 10x13
+  picture 57x17 #5d9f6e23d2fa 88,397 57x17
+  picture 46x17 #71272a6b57b3 414,397 46x17
+  model -309.2,-53.2 38.4x38.4 at 56,423 30x30
+  icon "icon_red.tga" 56,423 30x30
+  icon "" 57.6,426.2 26.8x23.6
+  picture 10x13 #960c0811d543 66,420 10x13
+  picture 57x17 #5d9f6e23d2fa 88,431 57x17
+  picture 47x17 #01a425b45e30 413,431 47x17
+  picture 6x268 #bc5768216376 465,185 6x268
+  picture 6x107 #f07f89b44e7d 465,225 6x107
+  picture 277x17 #718f9da84930 50,463 277x17
+  picture 69x17 #8a1e7dd9b8ca 50,485 69x17
+  place -1/0 44,108 438x404 None
+  place -2/0 455,117 18x18 None "Close the trade"
+  place 3/0 53,141 42x18 None "Show this kind of ware"
+  place 3/100 98,141 58x18 None "a text of 72 #d95e1a228797"
+  place 4/0 90.5,162 282.5x18 None "Sort by name"
+  place 4/1 373,162 90x18 None "Sorted by price, lowest first"
+  place 9/0 53,183 420x272 None
+  place 2/11 53,183 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/11 56,185 30x30 None
+  place 2/7 53,217 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/7 56,219 30x30 None
+  place 2/3 53,251 410x34 None "Alpha Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/3 56,253 30x30 None
+  place 2/18 53,285 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/18 56,287 30x30 None
+  place 2/14 53,319 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/14 56,321 30x30 None
+  place 2/10 53,353 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/10 56,355 30x30 None
+  place 2/6 53,387 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/6 56,389 30x30 None
+  place 2/2 53,421 410x34 None "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+  place 1/2 56,423 30x30 None
+  place -5/0 463,185 10x268 None
+  place -6/0 463,225 10x107 None
+  mouse on 2/18 "Zeta Beam\nClick to choose it, then Buy\nControl-click buys one, Shift-click a stack"
+* "the wheel -1" 93 #16ac3cafa621
+* "the wheel -1" 93 #6b923984441a
+* "the wheel -1" 93 #664edbb23c57
+* "the wheel -1" 94 #ff2236c8ba8d
+* "another order" 92 #968516ede6d4
+* "the wheel -1" 93 #4486f1f0a241

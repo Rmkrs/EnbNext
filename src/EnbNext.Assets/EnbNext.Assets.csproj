@@ -4,6 +4,7 @@
     <RootNamespace>EnbNext.Assets</RootNamespace>
     <AssemblyName>EnbNext.Assets</AssemblyName>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="../EnbNext.Installation/EnbNext.Installation.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../EnbNext.Installation/EnbNext.Installation.csproj" /><ProjectReference Include="../EnbNext.RetailMath/EnbNext.RetailMath.csproj" /></ItemGroup>
 </Project>

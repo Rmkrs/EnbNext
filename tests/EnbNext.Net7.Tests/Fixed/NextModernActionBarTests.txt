@@ -1,0 +1,1753 @@
+== AClickUsesWhatLiesThere
+--
+> "held 0 0"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  icon "" 374.99,638.423 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- "a text of 8 #64818c0bbd91"
+- ["TextClick03.wav"]
+> "held 0 1"
+  =49
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- "a text of 8 #4ed6748d91aa"
+- ["TextClick03.wav"]
+> "held 0 2"
+  =49
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- "a text of 11 #2e4a616f1703"
+- ["TextClick03.wav"]
+> "held 0 3"
+  =49
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- ""
+- []
+* "held 0 4" 49 #150d0dee7063
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- "a text of 8 #43a194bda479"
+- ["TextClick03.wav"]
+* "held 0 5" 49 #150d0dee7063
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+* "held 0 6" 49 #150d0dee7063
+* "held 0 7" 49 #150d0dee7063
+* "held 0 8" 49 #150d0dee7063
+* "held 0 9" 49 #150d0dee7063
+* "held 0 10" 49 #150d0dee7063
+* "held 0 11" 49 #150d0dee7063
+* "held 1 0" 49 #150d0dee7063
+* "held 1 1" 49 #150d0dee7063
+* "held 1 2" 49 #150d0dee7063
+* "held 1 3" 49 #150d0dee7063
+* "held 1 4" 49 #150d0dee7063
+* "held 1 5" 49 #150d0dee7063
+* "held 1 6" 49 #150d0dee7063
+* "held 1 7" 49 #150d0dee7063
+* "held 1 8" 49 #150d0dee7063
+* "held 1 9" 49 #150d0dee7063
+* "held 1 10" 49 #150d0dee7063
+* "held 1 11" 49 #150d0dee7063
+- 274 more #9e8235cca31c
+== AShortcutIsDraggedToAnotherPlaceOrOut
+--
+- True
+> "0 on its way"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #4CCCFF
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 35
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "0 over 3"
+  =48
+- 35
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- 502.122
+- 625.566
+- 66.24
+- 69.12
+- ["TextClick03.wav", "SR_ziprollover02.wav", "TextClick02.wav"]
+- 1
+> "0 at 3"
+  =11
+  icon "" 514.443,638.423 41.598x43.407 #FFFFFF
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- True
+> "3 on its way"
+  =11
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 35
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* "3 over 8" 48 #b2652a365b36
+- 35
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- 455.638
+- 672.05
+- 66.24
+- 69.12
+- ["TextClick03.wav", "SR_ziprollover02.wav", "TextClick02.wav"]
+- 1
+* "3 at 8" 49 #a78b609d61b1
+- 36
+* "8 on its way" 48 #b2652a365b36
+* "8 over 0" 48 #b2652a365b36
+* "8 at 0" 49 #da21ef93bbcf
+* "2 on its way" 48 #5c64dfae04a8
+* "2 over 5" 48 #5c64dfae04a8
+* "2 at 5" 48 #33921344547b
+* "5 on its way" 47 #58629a93ea81
+* "5 over 5" 47 #58629a93ea81
+* "5 at 5" 48 #33921344547b
+* "9 on its way" 47 #472f69a03703
+* "9 over 1" 47 #472f69a03703
+* "9 at 1" 46 #5618274ae626
+* "11 on its way" 44 #339ffc8b1fc6
+* "11 over 10" 44 #339ffc8b1fc6
+* "11 at 10" 46 #21eb5c5a321b
+* "7 on its way" 45 #9fcbd57e7586
+* "7 over 6" 45 #9fcbd57e7586
+* "7 at 6" 45 #9fcbd57e7586
+* "6 on its way" 44 #9fc9a6db1c6a
+* "6 over " 44 #9fc9a6db1c6a
+* "6 at " 44 #9fc9a6db1c6a
+* "5 on its way" 43 #e721b44b1882
+* "5 over " 43 #e721b44b1882
+* "5 at " 43 #e721b44b1882
+- 380 more #1875740ba235
+== AnItemOfTheHoldOrTheShipBecomesAShortcut
+--
+> "with them"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  icon "" 374.99,638.423 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  icon "" 514.443,638.423 41.598x43.407 #FFFFFF
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,684.907 41.598x43.407 #994CFF
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  icon "" 560.927,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 39
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+== EachPlaceLooksAsToday
+--
+> "empty"
+  EnbOwnActionBar 273.6,491.2 272x88
+  model -171.174,189.28 42.24x42.24 at 273.6,491.2 42x42
+  picture 11x21 #c0b54c89db42 306.2,517.3 8.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,491.2 42x42
+  picture 14x21 #ddffe88fc44e 349.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,491.2 42x42
+  picture 14x21 #93ef12cf045e 395.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,491.2 42x42
+  picture 15x21 #2fbe5459611a 441,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,491.2 42x42
+  picture 15x21 #81e673c770ff 487,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,491.2 42x42
+  picture 14x21 #07e757c500f9 533.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 273.6,537.2 42x42
+  picture 21x21 #5d3c9c9af028 298.2,563.3 16.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,537.2 42x42
+  picture 24x21 #0e67a7614200 341.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,537.2 42x42
+  picture 24x21 #1e35192cdae0 387.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,537.2 42x42
+  picture 25x21 #b5745a3534e6 433,563.3 20x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,537.2 42x42
+  picture 24x21 #a65c38a1c6d3 479.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,537.2 42x42
+  picture 24x21 #e42de7b76c57 525.8,563.3 19.2x16.8
+  place 1/0 273.6,491.2 42x42 ActionBar
+  place 1/1 319.6,491.2 42x42 ActionBar
+  place 1/2 365.6,491.2 42x42 ActionBar
+  place 1/3 411.6,491.2 42x42 ActionBar
+  place 1/4 457.6,491.2 42x42 ActionBar
+  place 1/5 503.6,491.2 42x42 ActionBar
+  place 1/6 273.6,537.2 42x42 ActionBar
+  place 1/7 319.6,537.2 42x42 ActionBar
+  place 1/8 365.6,537.2 42x42 ActionBar
+  place 1/9 411.6,537.2 42x42 ActionBar
+  place 1/10 457.6,537.2 42x42 ActionBar
+  place 1/11 503.6,537.2 42x42 ActionBar
+- 24
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+> "filled"
+  =2
+  icon "" 274.018,490.723 41.165x42.955 #FFFFFF
+  picture 11x21 #c0b54c89db42 306.2,517.3 8.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,491.2 42x42
+  icon "" 320.018,490.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 318.244,489.844 44.712x44.712 runs
+  picture 14x21 #ddffe88fc44e 349.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,491.2 42x42
+  icon "a text of 19 #55a7c0dfa39f" 366.018,490.723 41.165x42.955 #994CFF
+  picture 14x21 #93ef12cf045e 395.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,491.2 42x42
+  picture 15x21 #2fbe5459611a 441,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,491.2 42x42
+  icon "" 458.018,490.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 456.244,489.844 44.712x44.712 runs
+  picture 15x21 #81e673c770ff 487,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,491.2 42x42
+  icon "a text of 18 #e5d001fc71d4" 504.018,490.723 41.165x42.955 #994CFF
+  picture 14x21 #07e757c500f9 533.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 273.6,537.2 42x42
+  icon "" 274.018,536.723 41.165x42.955 #FFFFFF
+  picture 21x21 #5d3c9c9af028 298.2,563.3 16.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,537.2 42x42
+  icon "" 320.018,536.723 41.165x42.955 #FFFFFF
+  picture 24x21 #0e67a7614200 341.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,537.2 42x42
+  picture 24x21 #1e35192cdae0 387.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,537.2 42x42
+  icon "a text of 20 #0d49c0b7bb6a" 412.018,536.723 41.165x42.955 #994CFF
+  picture 25x21 #b5745a3534e6 433,563.3 20x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,537.2 42x42
+  picture 24x21 #a65c38a1c6d3 479.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,537.2 42x42
+  icon "" 504.018,536.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 502.244,535.844 44.712x44.712 runs
+  picture 24x21 #e42de7b76c57 525.8,563.3 19.2x16.8
+  place 1/0 273.6,491.2 42x42 ActionBar
+  place 1/1 319.6,491.2 42x42 ActionBar
+  place 1/2 365.6,491.2 42x42 ActionBar
+  place 1/3 411.6,491.2 42x42 ActionBar
+  place 1/4 457.6,491.2 42x42 ActionBar
+  place 1/5 503.6,491.2 42x42 ActionBar
+  place 1/6 273.6,537.2 42x42 ActionBar
+  place 1/7 319.6,537.2 42x42 ActionBar
+  place 1/8 365.6,537.2 42x42 ActionBar
+  place 1/9 411.6,537.2 42x42 ActionBar
+  place 1/10 457.6,537.2 42x42 ActionBar
+  place 1/11 503.6,537.2 42x42 ActionBar
+- 36
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+> "with one he cannot use"
+  =12
+  icon "" 412.018,490.723 41.165x42.955 #FFFFFF
+  model -16.4,-16.4 32.8x32.8 at 414.715,494.315 35.769x35.769 runs
+  picture 15x21 #2fbe5459611a 441,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,491.2 42x42
+  icon "" 458.018,490.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 456.244,489.844 44.712x44.712 runs
+  picture 15x21 #81e673c770ff 487,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,491.2 42x42
+  icon "a text of 18 #e5d001fc71d4" 504.018,490.723 41.165x42.955 #994CFF
+  picture 14x21 #07e757c500f9 533.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 273.6,537.2 42x42
+  icon "" 274.018,536.723 41.165x42.955 #FFFFFF
+  picture 21x21 #5d3c9c9af028 298.2,563.3 16.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,537.2 42x42
+  icon "" 320.018,536.723 41.165x42.955 #FFFFFF
+  picture 24x21 #0e67a7614200 341.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,537.2 42x42
+  icon "" 366.018,536.723 41.165x42.955 #FFFFFF
+  model -16.4,-16.4 32.8x32.8 at 368.715,540.315 35.769x35.769 runs
+  picture 24x21 #1e35192cdae0 387.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,537.2 42x42
+  icon "a text of 20 #0d49c0b7bb6a" 412.018,536.723 41.165x42.955 #994CFF
+  picture 25x21 #b5745a3534e6 433,563.3 20x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,537.2 42x42
+  picture 24x21 #a65c38a1c6d3 479.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,537.2 42x42
+  icon "" 504.018,536.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 502.244,535.844 44.712x44.712 runs
+  picture 24x21 #e42de7b76c57 525.8,563.3 19.2x16.8
+  place 1/0 273.6,491.2 42x42 ActionBar
+  place 1/1 319.6,491.2 42x42 ActionBar
+  place 1/2 365.6,491.2 42x42 ActionBar
+  place 1/3 411.6,491.2 42x42 ActionBar
+  place 1/4 457.6,491.2 42x42 ActionBar
+  place 1/5 503.6,491.2 42x42 ActionBar
+  place 1/6 273.6,537.2 42x42 ActionBar
+  place 1/7 319.6,537.2 42x42 ActionBar
+  place 1/8 365.6,537.2 42x42 ActionBar
+  place 1/9 411.6,537.2 42x42 ActionBar
+  place 1/10 457.6,537.2 42x42 ActionBar
+  place 1/11 503.6,537.2 42x42 ActionBar
+- 40
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+> "without it"
+  =12
+  picture 15x21 #2fbe5459611a 441,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,491.2 42x42
+  icon "" 458.018,490.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 456.244,489.844 44.712x44.712 runs
+  picture 15x21 #81e673c770ff 487,517.3 12x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,491.2 42x42
+  icon "a text of 18 #e5d001fc71d4" 504.018,490.723 41.165x42.955 #994CFF
+  picture 14x21 #07e757c500f9 533.8,517.3 11.2x16.8
+  model -171.174,189.28 42.24x42.24 at 273.6,537.2 42x42
+  icon "" 274.018,536.723 41.165x42.955 #FFFFFF
+  picture 21x21 #5d3c9c9af028 298.2,563.3 16.8x16.8
+  model -171.174,189.28 42.24x42.24 at 319.6,537.2 42x42
+  icon "" 320.018,536.723 41.165x42.955 #FFFFFF
+  picture 24x21 #0e67a7614200 341.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 365.6,537.2 42x42
+  picture 24x21 #1e35192cdae0 387.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 411.6,537.2 42x42
+  icon "a text of 20 #0d49c0b7bb6a" 412.018,536.723 41.165x42.955 #994CFF
+  picture 25x21 #b5745a3534e6 433,563.3 20x16.8
+  model -171.174,189.28 42.24x42.24 at 457.6,537.2 42x42
+  picture 24x21 #a65c38a1c6d3 479.8,563.3 19.2x16.8
+  model -171.174,189.28 42.24x42.24 at 503.6,537.2 42x42
+  icon "" 504.018,536.723 41.165x42.955 #FFFFFF
+  model -20.5,-20.5 41x41 at 502.244,535.844 44.712x44.712 runs
+  picture 24x21 #e42de7b76c57 525.8,563.3 19.2x16.8
+  place 1/0 273.6,491.2 42x42 ActionBar
+  place 1/1 319.6,491.2 42x42 ActionBar
+  place 1/2 365.6,491.2 42x42 ActionBar
+  place 1/3 411.6,491.2 42x42 ActionBar
+  place 1/4 457.6,491.2 42x42 ActionBar
+  place 1/5 503.6,491.2 42x42 ActionBar
+  place 1/6 273.6,537.2 42x42 ActionBar
+  place 1/7 319.6,537.2 42x42 ActionBar
+  place 1/8 365.6,537.2 42x42 ActionBar
+  place 1/9 411.6,537.2 42x42 ActionBar
+  place 1/10 457.6,537.2 42x42 ActionBar
+  place 1/11 503.6,537.2 42x42 ActionBar
+- 36
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+* ", state 0, validity 0" 46 #e934f01e9a3c
+- 33
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+* ", state 0, validity 10" 58 #deea89d1a3c4
+- 45
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 491.2, Width 42, Height 42)
+- EnbUiRect(X 273.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 319.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 365.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 411.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 457.6, Y 537.2, Width 42, Height 42)
+- EnbUiRect(X 503.6, Y 537.2, Width 42, Height 42)
+* ", state 0, validity 100" 55 #9860c6990b48
+- 42
+- EnbUiRect(X 273.6, Y 491.2, Width 42, Height 42)
+* ", state 0, validity 8" 52 #c44b20a9107c
+* ", state 1, validity 0" 51 #6be8fb970ee1
+* ", state 1, validity 10" 63 #8377c5e0acbc
+* ", state 1, validity 100" 60 #147873eb0a94
+* ", state 1, validity 8" 57 #21d863b684c2
+* ", state 2, validity 0" 48 #178c4f562ebf
+* ", state 2, validity 10" 60 #ed3814001b80
+* ", state 2, validity 100" 57 #df615289dcde
+* ", state 2, validity 8" 54 #9e4cb889eec8
+* ", state 8, validity 0" 51 #e9595f55ba06
+* ", state 8, validity 10" 63 #ea8f17ce643e
+* ", state 8, validity 100" 60 #24adb31d3dba
+* ", state 8, validity 8" 57 #15263fecb953
+* ", state 80, validity 0" 48 #195d536ded1e
+* ", state 80, validity 10" 60 #eda0ec20f453
+* ", state 80, validity 100" 57 #b13856edd0f0
+* ", state 80, validity 8" 54 #573a58a34674
+* ", state 801, validity 0" 51 #6be8fb970ee1
+* ", state 801, validity 10" 63 #8377c5e0acbc
+* ", state 801, validity 100" 60 #147873eb0a94
+* ", state 801, validity 8" 57 #21d863b684c2
+* ", state 10, validity 0" 46 #e934f01e9a3c
+* ", state 10, validity 10" 58 #deea89d1a3c4
+* ", state 10, validity 100" 55 #9860c6990b48
+* ", state 10, validity 8" 52 #c44b20a9107c
+* "500, state 0, validity 0" 54 #443993466b10
+* "500, state 0, validity 10" 60 #66b63141ad42
+* "500, state 0, validity 100" 57 #f90cb43003b6
+* "500, state 0, validity 8" 54 #25a2cd73a961
+* "500, state 1, validity 0" 59 #be2f4d9b9957
+* "500, state 1, validity 10" 65 #1aedb93332ae
+* "500, state 1, validity 100" 62 #be35bb3f67da
+* "500, state 1, validity 8" 59 #2f65e90a1ac0
+* "500, state 2, validity 0" 54 #1da9de711164
+* "500, state 2, validity 10" 60 #ed3814001b80
+* "500, state 2, validity 100" 57 #df615289dcde
+* "500, state 2, validity 8" 54 #9e4cb889eec8
+* "500, state 8, validity 0" 59 #ead7ec6f012b
+* "500, state 8, validity 10" 65 #ea2f28379fb8
+* "500, state 8, validity 100" 62 #aa79ea4429e2
+* "500, state 8, validity 8" 59 #2fdd1b00cade
+* "500, state 80, validity 0" 56 #2275bf134387
+* "500, state 80, validity 10" 62 #354141288e5b
+* "500, state 80, validity 100" 59 #54b201005ad3
+* "500, state 80, validity 8" 56 #21e668557be6
+* "500, state 801, validity 0" 59 #8a9ae0507b13
+* "500, state 801, validity 10" 65 #a71f27d9be92
+* "500, state 801, validity 100" 62 #bc9786dc4ec3
+* "500, state 801, validity 8" 59 #3ec5524bfc23
+* "500, state 10, validity 0" 52 #7e106f80ff19
+* "500, state 10, validity 10" 58 #deea89d1a3c4
+* "500, state 10, validity 100" 55 #9860c6990b48
+* "500, state 10, validity 8" 52 #c44b20a9107c
+* "1200, state 0, validity 0" 54 #9d09057b0854
+* "1200, state 0, validity 10" 60 #6be9f09fe74c
+* "1200, state 0, validity 100" 57 #eed8adbb41a7
+* "1200, state 0, validity 8" 54 #de3f102635da
+* "1200, state 1, validity 0" 59 #7605f09fd84e
+* "1200, state 1, validity 10" 65 #9c4cb4a76d65
+* "1200, state 1, validity 100" 62 #586db1584815
+* "1200, state 1, validity 8" 59 #375c68e2c469
+* "1200, state 2, validity 0" 54 #e5fa09c7ac3c
+* "1200, state 2, validity 10" 60 #ed3814001b80
+* "1200, state 2, validity 100" 57 #df615289dcde
+* "1200, state 2, validity 8" 54 #9e4cb889eec8
+* "1200, state 8, validity 0" 59 #1ba1451d5459
+* "1200, state 8, validity 10" 65 #8956fcf2e839
+* "1200, state 8, validity 100" 62 #0cba180dc927
+* "1200, state 8, validity 8" 59 #0dcc8f6f593d
+* "1200, state 80, validity 0" 56 #2d426f8d5dda
+* "1200, state 80, validity 10" 62 #4baab8b7d6e1
+* "1200, state 80, validity 100" 59 #4bd066f8d9c9
+* "1200, state 80, validity 8" 56 #dae2c1ed4e22
+* "1200, state 801, validity 0" 59 #bdd42d2d0674
+* "1200, state 801, validity 10" 65 #3f317d679c61
+* "1200, state 801, validity 100" 62 #eee3aefb2449
+* "1200, state 801, validity 8" 59 #c8ca0d5f3cd4
+* "1200, state 10, validity 0" 52 #d591923a07c2
+* "1200, state 10, validity 10" 58 #deea89d1a3c4
+* "1200, state 10, validity 100" 55 #9860c6990b48
+* "1200, state 10, validity 8" 52 #c44b20a9107c
+* "1999, state 0, validity 0" 54 #82da8da7536e
+* "1999, state 0, validity 10" 60 #491e285e5c09
+* "1999, state 0, validity 100" 57 #bafb6587c4fb
+* "1999, state 0, validity 8" 54 #e60ed7280180
+* "1999, state 1, validity 0" 59 #bcfeeea4d976
+* "1999, state 1, validity 10" 65 #0ddb3cca42ec
+* "1999, state 1, validity 100" 62 #7e5a9fdfb17d
+* "1999, state 1, validity 8" 59 #0af9212cf9e8
+* "1999, state 2, validity 0" 54 #0ae923145515
+* "1999, state 2, validity 10" 60 #ed3814001b80
+* "1999, state 2, validity 100" 57 #df615289dcde
+* "1999, state 2, validity 8" 54 #9e4cb889eec8
+* "1999, state 8, validity 0" 59 #4964eed29586
+* "1999, state 8, validity 10" 65 #c9e0f122739c
+* "1999, state 8, validity 100" 62 #5b62aa54d5ba
+* "1999, state 8, validity 8" 59 #0d7491d91ba6
+* "1999, state 80, validity 0" 56 #b37fde46aaff
+* "1999, state 80, validity 10" 62 #cb12f2081d6a
+* "1999, state 80, validity 100" 59 #93dc99daea2a
+* "1999, state 80, validity 8" 56 #9c644082a11d
+* "1999, state 801, validity 0" 59 #6bcdc9264410
+* "1999, state 801, validity 10" 65 #dc3bed86c44e
+* "1999, state 801, validity 100" 62 #0fd6462f0e8e
+* "1999, state 801, validity 8" 59 #c9dcad97dfb8
+* "1999, state 10, validity 0" 52 #c596cf102413
+* "1999, state 10, validity 10" 58 #deea89d1a3c4
+* "1999, state 10, validity 100" 55 #9860c6990b48
+* "1999, state 10, validity 8" 52 #c44b20a9107c
+* "5000, state 0, validity 0" 54 #d645ccaf7f9b
+* "5000, state 0, validity 10" 60 #f9b10c674812
+* "5000, state 0, validity 100" 57 #dbfda2247ccd
+* "5000, state 0, validity 8" 54 #7cc9ba096547
+* "5000, state 1, validity 0" 59 #6bcdc9264410
+* "5000, state 1, validity 10" 65 #dc3bed86c44e
+* "5000, state 1, validity 100" 62 #0fd6462f0e8e
+* "5000, state 1, validity 8" 59 #c9dcad97dfb8
+* "5000, state 2, validity 0" 54 #0ae923145515
+* "5000, state 2, validity 10" 60 #ed3814001b80
+* "5000, state 2, validity 100" 57 #df615289dcde
+* "5000, state 2, validity 8" 54 #9e4cb889eec8
+* "5000, state 8, validity 0" 59 #4964eed29586
+* "5000, state 8, validity 10" 65 #c9e0f122739c
+* "5000, state 8, validity 100" 62 #5b62aa54d5ba
+* "5000, state 8, validity 8" 59 #0d7491d91ba6
+* "5000, state 80, validity 0" 56 #b37fde46aaff
+* "5000, state 80, validity 10" 62 #cb12f2081d6a
+* "5000, state 80, validity 100" 59 #93dc99daea2a
+* "5000, state 80, validity 8" 56 #9c644082a11d
+* "5000, state 801, validity 0" 59 #6bcdc9264410
+* "5000, state 801, validity 10" 65 #dc3bed86c44e
+* "5000, state 801, validity 100" 62 #0fd6462f0e8e
+* "5000, state 801, validity 8" 59 #c9dcad97dfb8
+* "5000, state 10, validity 0" 52 #c596cf102413
+* "5000, state 10, validity 10" 58 #deea89d1a3c4
+* "5000, state 10, validity 100" 55 #9860c6990b48
+* "5000, state 10, validity 8" 52 #c44b20a9107c
+* "ready in a while 0" 54 #333676248ce8
+* "ready in a while 1" 54 #333676248ce8
+* "ready in a while 2" 54 #333676248ce8
+* "ready in a while 3" 54 #333676248ce8
+* "ready in a while 4" 54 #333676248ce8
+* "ready in a while 5" 54 #333676248ce8
+* "ready in a while 6" 54 #333676248ce8
+* "ready in a while 7" 54 #333676248ce8
+* "ready in a while 8" 54 #333676248ce8
+* "ready in a while 9" 53 #93e54ce4631d
+* "ready in a while 10" 53 #93e54ce4631d
+* "ready in a while 11" 53 #93e54ce4631d
+* "ready in a while 12" 53 #93e54ce4631d
+* "ready in a while 13" 53 #93e54ce4631d
+* "ready in a while 14" 52 #c44b20a9107c
+* "ready in a while 15" 52 #c44b20a9107c
+* "ready in a while 16" 52 #c44b20a9107c
+* "ready in a while 17" 52 #c44b20a9107c
+* "ready in a while 18" 52 #c44b20a9107c
+* "ready in a while 19" 52 #c44b20a9107c
+* "one is gone" 50 #1a8cbe76cb4c
+* "on 0" 54 #0feb942ff84a
+* "on 1" 51 #e822e5d68316
+* "on 2" 59 #e84fc44a16b5
+* "on 3" 51 #cb76f662483e
+* "on 4" 54 #15a389950c22
+* "on 5" 59 #57731eb00842
+* "on 6" 54 #0644758b24e1
+* "on 7" 53 #f8af9573f907
+* "on 8" 51 #d486fde147f4
+* "on 9" 59 #fc8d501c68a2
+* "on 10" 51 #8c0d5cdaac41
+* "on 11" 54 #9dbda76c8272
+- 2245 more #dad9729fa7b9
+--
+> "empty"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 24
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "filled"
+  =2
+  icon "" 374.99,638.423 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "with one he cannot use"
+  =12
+  icon "" 514.443,638.423 41.598x43.407 #FFFFFF
+  model -16.4,-16.4 32.8x32.8 at 517.169,642.053 36.146x36.146 runs
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  icon "" 467.959,684.907 41.598x43.407 #FFFFFF
+  model -16.4,-16.4 32.8x32.8 at 470.685,688.538 36.146x36.146 runs
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 40
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "without it"
+  =12
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* ", state 0, validity 0" 46 #9d4a398c9106
+- 33
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* ", state 0, validity 10" 58 #106e54c76b3f
+- 45
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* ", state 0, validity 100" 55 #14792a31de09
+- 42
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+* ", state 0, validity 8" 52 #d223ef351105
+* ", state 1, validity 0" 51 #abcdd2eb07a0
+* ", state 1, validity 10" 63 #6a58073b3251
+* ", state 1, validity 100" 60 #73ae2e0a1e1c
+* ", state 1, validity 8" 57 #5c5543a7bf4b
+* ", state 2, validity 0" 48 #3f620c53368c
+* ", state 2, validity 10" 60 #a8ba51121093
+* ", state 2, validity 100" 57 #a230a4bb1d42
+* ", state 2, validity 8" 54 #74a0c3ff631f
+* ", state 8, validity 0" 51 #013d4f1ab0f9
+* ", state 8, validity 10" 63 #fabf4c786ab0
+* ", state 8, validity 100" 60 #04a4e9f7903a
+* ", state 8, validity 8" 57 #a2de62724325
+* ", state 80, validity 0" 48 #374ae34216c1
+* ", state 80, validity 10" 60 #1e9f3a37c2ea
+* ", state 80, validity 100" 57 #0a4e74b86f22
+* ", state 80, validity 8" 54 #9d95efcdac75
+* ", state 801, validity 0" 51 #abcdd2eb07a0
+* ", state 801, validity 10" 63 #6a58073b3251
+* ", state 801, validity 100" 60 #73ae2e0a1e1c
+* ", state 801, validity 8" 57 #5c5543a7bf4b
+* ", state 10, validity 0" 46 #9d4a398c9106
+* ", state 10, validity 10" 58 #106e54c76b3f
+* ", state 10, validity 100" 55 #14792a31de09
+* ", state 10, validity 8" 52 #d223ef351105
+* "500, state 0, validity 0" 54 #54dadbdb3aa6
+* "500, state 0, validity 10" 60 #1c0894d4d21c
+* "500, state 0, validity 100" 57 #f7ed65c8b3a6
+* "500, state 0, validity 8" 54 #52753923903b
+* "500, state 1, validity 0" 59 #138771283fb0
+* "500, state 1, validity 10" 65 #74502bf39af1
+* "500, state 1, validity 100" 62 #2dfc78ccb2ba
+* "500, state 1, validity 8" 59 #41ebe5ac3e22
+* "500, state 2, validity 0" 54 #10eeb1db3438
+* "500, state 2, validity 10" 60 #a8ba51121093
+* "500, state 2, validity 100" 57 #a230a4bb1d42
+* "500, state 2, validity 8" 54 #74a0c3ff631f
+* "500, state 8, validity 0" 59 #f6a728c7a996
+* "500, state 8, validity 10" 65 #6a3cc67f5277
+* "500, state 8, validity 100" 62 #c7a708f46388
+* "500, state 8, validity 8" 59 #72feb90e59b9
+* "500, state 80, validity 0" 56 #f417f40cd586
+* "500, state 80, validity 10" 62 #42cd35c3b622
+* "500, state 80, validity 100" 59 #c3f69924f6a8
+* "500, state 80, validity 8" 56 #66972e6b0410
+* "500, state 801, validity 0" 59 #84a716ad3569
+* "500, state 801, validity 10" 65 #2133af85cee3
+* "500, state 801, validity 100" 62 #53aefe57ad06
+* "500, state 801, validity 8" 59 #288d9ca9bb87
+* "500, state 10, validity 0" 52 #d24215a4e49a
+* "500, state 10, validity 10" 58 #106e54c76b3f
+* "500, state 10, validity 100" 55 #14792a31de09
+* "500, state 10, validity 8" 52 #d223ef351105
+* "1200, state 0, validity 0" 54 #043db3e47fc3
+* "1200, state 0, validity 10" 60 #7ec2081d317a
+* "1200, state 0, validity 100" 57 #ee7fe30972d8
+* "1200, state 0, validity 8" 54 #c99d5390bcfe
+* "1200, state 1, validity 0" 59 #e1f3a9597f8e
+* "1200, state 1, validity 10" 65 #3178d563b36f
+* "1200, state 1, validity 100" 62 #09d7c0895dc3
+* "1200, state 1, validity 8" 59 #29a6d8ec7843
+* "1200, state 2, validity 0" 54 #d1f957f28178
+* "1200, state 2, validity 10" 60 #a8ba51121093
+* "1200, state 2, validity 100" 57 #a230a4bb1d42
+* "1200, state 2, validity 8" 54 #74a0c3ff631f
+* "1200, state 8, validity 0" 59 #07e40794d5d2
+* "1200, state 8, validity 10" 65 #6a195822c818
+* "1200, state 8, validity 100" 62 #ac46815d0af1
+* "1200, state 8, validity 8" 59 #a8bba62c1f53
+* "1200, state 80, validity 0" 56 #048d5503da63
+* "1200, state 80, validity 10" 62 #5c498abae3ed
+* "1200, state 80, validity 100" 59 #d0402e3d7767
+* "1200, state 80, validity 8" 56 #ca43bb7ea04f
+* "1200, state 801, validity 0" 59 #290eedc5622b
+* "1200, state 801, validity 10" 65 #b315f76c2228
+* "1200, state 801, validity 100" 62 #91a9f9f773c6
+* "1200, state 801, validity 8" 59 #06c70aaf1795
+* "1200, state 10, validity 0" 52 #f318a3f2855f
+* "1200, state 10, validity 10" 58 #106e54c76b3f
+* "1200, state 10, validity 100" 55 #14792a31de09
+* "1200, state 10, validity 8" 52 #d223ef351105
+* "1999, state 0, validity 0" 54 #4d42ecad01cc
+* "1999, state 0, validity 10" 60 #ce1cd5c40f70
+* "1999, state 0, validity 100" 57 #e686ab676ec9
+* "1999, state 0, validity 8" 54 #7a0b6eee52c6
+* "1999, state 1, validity 0" 59 #c86a521e3f13
+* "1999, state 1, validity 10" 65 #7b2cf1c12491
+* "1999, state 1, validity 100" 62 #9f9201fc1a4f
+* "1999, state 1, validity 8" 59 #0db7e6ed6403
+* "1999, state 2, validity 0" 54 #d82bd7066fb3
+* "1999, state 2, validity 10" 60 #a8ba51121093
+* "1999, state 2, validity 100" 57 #a230a4bb1d42
+* "1999, state 2, validity 8" 54 #74a0c3ff631f
+* "1999, state 8, validity 0" 59 #68bce205beec
+* "1999, state 8, validity 10" 65 #c81fdc0c803e
+* "1999, state 8, validity 100" 62 #dbf586d86a81
+* "1999, state 8, validity 8" 59 #9442985a4af2
+* "1999, state 80, validity 0" 56 #5109bdc380f7
+* "1999, state 80, validity 10" 62 #9ec5cdf394e3
+* "1999, state 80, validity 100" 59 #4933b11cd697
+* "1999, state 80, validity 8" 56 #898c4b015c71
+* "1999, state 801, validity 0" 59 #5d55d33da039
+* "1999, state 801, validity 10" 65 #657cca5055ac
+* "1999, state 801, validity 100" 62 #17418275b624
+* "1999, state 801, validity 8" 59 #8ae21b04b712
+* "1999, state 10, validity 0" 52 #d036f3cb4b0c
+* "1999, state 10, validity 10" 58 #106e54c76b3f
+* "1999, state 10, validity 100" 55 #14792a31de09
+* "1999, state 10, validity 8" 52 #d223ef351105
+* "5000, state 0, validity 0" 54 #415e65471625
+* "5000, state 0, validity 10" 60 #ea6e498994fb
+* "5000, state 0, validity 100" 57 #a6194455b156
+* "5000, state 0, validity 8" 54 #1923a2ef3d0f
+* "5000, state 1, validity 0" 59 #5d55d33da039
+* "5000, state 1, validity 10" 65 #657cca5055ac
+* "5000, state 1, validity 100" 62 #17418275b624
+* "5000, state 1, validity 8" 59 #8ae21b04b712
+* "5000, state 2, validity 0" 54 #d82bd7066fb3
+* "5000, state 2, validity 10" 60 #a8ba51121093
+* "5000, state 2, validity 100" 57 #a230a4bb1d42
+* "5000, state 2, validity 8" 54 #74a0c3ff631f
+* "5000, state 8, validity 0" 59 #68bce205beec
+* "5000, state 8, validity 10" 65 #c81fdc0c803e
+* "5000, state 8, validity 100" 62 #dbf586d86a81
+* "5000, state 8, validity 8" 59 #9442985a4af2
+* "5000, state 80, validity 0" 56 #5109bdc380f7
+* "5000, state 80, validity 10" 62 #9ec5cdf394e3
+* "5000, state 80, validity 100" 59 #4933b11cd697
+* "5000, state 80, validity 8" 56 #898c4b015c71
+* "5000, state 801, validity 0" 59 #5d55d33da039
+* "5000, state 801, validity 10" 65 #657cca5055ac
+* "5000, state 801, validity 100" 62 #17418275b624
+* "5000, state 801, validity 8" 59 #8ae21b04b712
+* "5000, state 10, validity 0" 52 #d036f3cb4b0c
+* "5000, state 10, validity 10" 58 #106e54c76b3f
+* "5000, state 10, validity 100" 55 #14792a31de09
+* "5000, state 10, validity 8" 52 #d223ef351105
+* "ready in a while 0" 54 #ee7cc11ae191
+* "ready in a while 1" 54 #ee7cc11ae191
+* "ready in a while 2" 54 #ee7cc11ae191
+* "ready in a while 3" 54 #ee7cc11ae191
+* "ready in a while 4" 54 #ee7cc11ae191
+* "ready in a while 5" 54 #ee7cc11ae191
+* "ready in a while 6" 54 #ee7cc11ae191
+* "ready in a while 7" 54 #ee7cc11ae191
+* "ready in a while 8" 54 #ee7cc11ae191
+* "ready in a while 9" 53 #80e403c59dbc
+* "ready in a while 10" 53 #80e403c59dbc
+* "ready in a while 11" 53 #80e403c59dbc
+* "ready in a while 12" 53 #80e403c59dbc
+* "ready in a while 13" 53 #80e403c59dbc
+* "ready in a while 14" 52 #d223ef351105
+* "ready in a while 15" 52 #d223ef351105
+* "ready in a while 16" 52 #d223ef351105
+* "ready in a while 17" 52 #d223ef351105
+* "ready in a while 18" 52 #d223ef351105
+* "ready in a while 19" 52 #d223ef351105
+* "one is gone" 50 #000d8274d4f9
+* "on 0" 54 #4039cca4db89
+* "on 1" 51 #6ea9d6a990e3
+* "on 2" 59 #b6873fdcf65e
+* "on 3" 51 #3afbc5171fe9
+* "on 4" 54 #13ff922ed0b5
+* "on 5" 59 #a87b444df5a8
+* "on 6" 54 #7580872111cd
+* "on 7" 53 #7bd901186f78
+* "on 8" 51 #bc1a57c2f3ad
+* "on 9" 59 #8d0f83d9b1c9
+* "on 10" 51 #88821a109e2e
+* "on 11" 54 #84687915db46
+- 2245 more #630748ee611d
+== ItStandsWhereThePlayerHasIt
+--
+> "ActionBar/Rows=1"
+  EnbOwnActionBar 235.116,685.389 553.768x42.442
+  model -171.174,189.28 42.24x42.24 at 235.116,685.389 42.442x42.442
+  icon "" 235.538,684.907 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 266.526,710.753 11x19
+  model -171.174,189.28 42.24x42.24 at 281.6,685.389 42.442x42.442
+  icon "" 282.022,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 280.23,684.019 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 311.011,710.753 13x19
+  model -171.174,189.28 42.24x42.24 at 328.084,685.389 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 328.506,684.907 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 357.495,710.753 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  picture 13x19 #aee013c42158 403.979,710.753 13x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,684.019 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 450.463,710.753 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 467.959,684.907 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 496.947,710.753 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "" 514.443,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 538.432,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  icon "" 560.927,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 628.4,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 653.474,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 653.896,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 674.884,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 699.958,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 721.368,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 746.442,685.389 42.442x42.442
+  icon "" 746.864,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 745.072,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 767.853,710.753 21x19
+  place 1/0 235.116,685.389 42.442x42.442 ActionBar
+  place 1/1 281.6,685.389 42.442x42.442 ActionBar
+  place 1/2 328.084,685.389 42.442x42.442 ActionBar
+  place 1/3 374.568,685.389 42.442x42.442 ActionBar
+  place 1/4 421.053,685.389 42.442x42.442 ActionBar
+  place 1/5 467.537,685.389 42.442x42.442 ActionBar
+  place 1/6 514.021,685.389 42.442x42.442 ActionBar
+  place 1/7 560.505,685.389 42.442x42.442 ActionBar
+  place 1/8 606.989,685.389 42.442x42.442 ActionBar
+  place 1/9 653.474,685.389 42.442x42.442 ActionBar
+  place 1/10 699.958,685.389 42.442x42.442 ActionBar
+  place 1/11 746.442,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 235.116, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 281.6, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 328.084, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 653.474, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 699.958, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 746.442, Y 685.389, Width 42.442, Height 42.442)
+> "ActionBar/Rows=2"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  icon "" 374.99,638.423 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "the other rail"
+  EnbOwnActionBar 374.568,658.105 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,658.105 42.442x42.442
+  icon "" 374.99,657.623 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,683.468 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,658.105 42.442x42.442
+  icon "" 421.475,657.623 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,656.735 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,683.468 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,658.105 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,657.623 41.598x43.407 #994CFF
+  picture 13x19 #319ab6e2d445 496.947,683.468 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,658.105 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,683.468 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,658.105 42.442x42.442
+  icon "" 560.927,657.623 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,656.735 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,683.468 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,658.105 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,657.623 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,683.468 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,704.589 42.442x42.442
+  icon "" 374.99,704.107 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,729.953 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,704.589 42.442x42.442
+  icon "" 421.475,704.107 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,729.953 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,704.589 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,729.953 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,704.589 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,704.107 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,729.953 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,704.589 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,729.953 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,704.589 42.442x42.442
+  icon "" 607.411,704.107 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,703.219 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,729.953 21x19
+  place 1/0 374.568,658.105 42.442x42.442 ActionBar
+  place 1/1 421.053,658.105 42.442x42.442 ActionBar
+  place 1/2 467.537,658.105 42.442x42.442 ActionBar
+  place 1/3 514.021,658.105 42.442x42.442 ActionBar
+  place 1/4 560.505,658.105 42.442x42.442 ActionBar
+  place 1/5 606.989,658.105 42.442x42.442 ActionBar
+  place 1/6 374.568,704.589 42.442x42.442 ActionBar
+  place 1/7 421.053,704.589 42.442x42.442 ActionBar
+  place 1/8 467.537,704.589 42.442x42.442 ActionBar
+  place 1/9 514.021,704.589 42.442x42.442 ActionBar
+  place 1/10 560.505,704.589 42.442x42.442 ActionBar
+  place 1/11 606.989,704.589 42.442x42.442 ActionBar
+- 36
+- EnbUiRect(X 374.568, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 658.105, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 704.589, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 704.589, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 704.589, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 704.589, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 704.589, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 704.589, Width 42.442, Height 42.442)
+> "in a station"
+  =1
+- 0
+* "outside" 49 #150d0dee7063
+- 36
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+== TheRightButtonExaminesOrOpensTheAbilities
+--
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- [EnbUiRect(X 458.318, Y 478.841, Width 188.143, Height 53.355), EnbUiRect(X 454.966, Y 471.726, Width 67.584, Height 67.584), EnbUiRect(X 458.318, Y 532.195, Width 188.143, Height 53.355), EnbUiRect(X 454.966, Y 525.081, Width 67.584, Height 67.584), EnbUiRect(X 458.318, Y 585.55, Width 188.143, Height 53.355), EnbUiRect(X 454.966, Y 578.436, Width 67.584, Height 67.584)]
+- [EnbUiRect(X 597.77, Y 478.841, Width 188.143, Height 53.355), EnbUiRect(X 594.419, Y 471.726, Width 67.584, Height 67.584), EnbUiRect(X 597.77, Y 532.195, Width 188.143, Height 53.355), EnbUiRect(X 594.419, Y 525.081, Width 67.584, Height 67.584), EnbUiRect(X 597.77, Y 585.55, Width 188.143, Height 53.355), EnbUiRect(X 594.419, Y 578.436, Width 67.584, Height 67.584)]
+- [EnbUiRect(X 504.802, Y 525.325, Width 188.143, Height 53.355), EnbUiRect(X 501.45, Y 518.21, Width 67.584, Height 67.584), EnbUiRect(X 504.802, Y 578.68, Width 188.143, Height 53.355), EnbUiRect(X 501.45, Y 571.565, Width 67.584, Height 67.584), EnbUiRect(X 504.802, Y 632.035, Width 188.143, Height 53.355), EnbUiRect(X 501.45, Y 624.92, Width 67.584, Height 67.584)]
+== WhatIsPreparedHasItsBar
+--
+> "133: 0"
+  EnbOwnActionBar 374.568,638.905 274.863x88.926
+  model -171.174,189.28 42.24x42.24 at 374.568,638.905 42.442x42.442
+  icon "" 374.99,638.423 41.598x43.407 #FFFFFF
+  picture 11x19 #8eeca7caaff1 405.979,664.268 11x19
+  model -171.174,189.28 42.24x42.24 at 421.053,638.905 42.442x42.442
+  icon "" 421.475,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 419.682,637.535 45.182x45.182 runs
+  picture 13x19 #cebc3b1fa26a 450.463,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 467.537,638.905 42.442x42.442
+  icon "a text of 19 #55a7c0dfa39f" 467.959,638.423 41.598x43.407 #994CFF
+  model -16.765,-17.15 33.531x34.3 at 470.282,641.227 36.952x37.799 runs
+  picture 13x19 #319ab6e2d445 496.947,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 514.021,638.905 42.442x42.442
+  picture 13x19 #aee013c42158 543.432,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 560.505,638.905 42.442x42.442
+  icon "" 560.927,638.423 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 559.135,637.535 45.182x45.182 runs
+  picture 13x19 #bd50edbe0e33 589.916,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 606.989,638.905 42.442x42.442
+  icon "a text of 18 #e5d001fc71d4" 607.411,638.423 41.598x43.407 #994CFF
+  picture 13x19 #823f82055fe0 636.4,664.268 13x19
+  model -171.174,189.28 42.24x42.24 at 374.568,685.389 42.442x42.442
+  icon "" 374.99,684.907 41.598x43.407 #FFFFFF
+  picture 18x19 #6fca7e16afb1 398.979,710.753 18x19
+  model -171.174,189.28 42.24x42.24 at 421.053,685.389 42.442x42.442
+  icon "" 421.475,684.907 41.598x43.407 #FFFFFF
+  picture 21x19 #578d828bb141 442.463,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 467.537,685.389 42.442x42.442
+  picture 21x19 #5a886313d956 488.947,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 514.021,685.389 42.442x42.442
+  icon "a text of 20 #0d49c0b7bb6a" 514.443,684.907 41.598x43.407 #994CFF
+  picture 21x19 #158296e9ba64 535.432,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 560.505,685.389 42.442x42.442
+  picture 21x19 #01e03c97df37 581.916,710.753 21x19
+  model -171.174,189.28 42.24x42.24 at 606.989,685.389 42.442x42.442
+  icon "" 607.411,684.907 41.598x43.407 #FFFFFF
+  model -20.5,-20.5 41x41 at 605.619,684.019 45.182x45.182 runs
+  picture 21x19 #3a7ae5506d97 628.4,710.753 21x19
+  frame Info 400.842,614.653 222.316x18.189 by 1.011
+  model -162,187 115x4 at 404.884,618.695 214.232x10.105 runs filled 0.058
+  picture 82x17 #cce3ac7fcee3 403.905,615 82x17
+  picture 18x17 #a98e31ba3e0a 602.095,616 18x17
+  place 1/0 374.568,638.905 42.442x42.442 ActionBar
+  place 1/1 421.053,638.905 42.442x42.442 ActionBar
+  place 1/2 467.537,638.905 42.442x42.442 ActionBar
+  place 1/3 514.021,638.905 42.442x42.442 ActionBar
+  place 1/4 560.505,638.905 42.442x42.442 ActionBar
+  place 1/5 606.989,638.905 42.442x42.442 ActionBar
+  place 1/6 374.568,685.389 42.442x42.442 ActionBar
+  place 1/7 421.053,685.389 42.442x42.442 ActionBar
+  place 1/8 467.537,685.389 42.442x42.442 ActionBar
+  place 1/9 514.021,685.389 42.442x42.442 ActionBar
+  place 1/10 560.505,685.389 42.442x42.442 ActionBar
+  place 1/11 606.989,685.389 42.442x42.442 ActionBar
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "133: 1"
+  =39
+  model -162,187 115x4 at 404.884,618.695 214.232x10.105 runs filled 0.123
+  =1
+  picture 18x17 #07dd6d6aae71 602.095,616 18x17
+  =12
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "133: 2"
+  =39
+  model -162,187 115x4 at 404.884,618.695 214.232x10.105 runs filled 0.187
+  =1
+  picture 17x17 #ea5a082bf69a 603.095,616 17x17
+  =12
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+> "133: 3"
+  =39
+  model -162,187 115x4 at 404.884,618.695 214.232x10.105 runs filled 0.252
+  =1
+  picture 17x17 #b958e28c801e 603.095,616 17x17
+  =12
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* "133: 4" 54 #15037b1e03dc
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* "133: 5" 54 #479aa1bb9111
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 638.905, Width 42.442, Height 42.442)
+- EnbUiRect(X 374.568, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 421.053, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 467.537, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 514.021, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 560.505, Y 685.389, Width 42.442, Height 42.442)
+- EnbUiRect(X 606.989, Y 685.389, Width 42.442, Height 42.442)
+* "133: 6" 54 #328cd03aff68
+- 41
+- EnbUiRect(X 374.568, Y 638.905, Width 42.442, Height 42.442)
+* "133: 7" 54 #224f56545170
+* "133: 8" 54 #fe8c98ace880
+* "133: 9" 54 #9bd17a53444c
+* "133: 10" 54 #137977be4289
+* "133: 11" 54 #2a569908ecc4
+* "133: 12" 54 #e98b641856b7
+* "133: 13" 54 #2f2da273d550
+* "133: 14" 54 #61098ab43099
+* "133: 15" 50 #7c437cd259e8
+* "133: 16" 50 #7c437cd259e8
+* "133: 17" 50 #7c437cd259e8
+* "133: 18" 50 #7c437cd259e8
+* "133: 19" 50 #7c437cd259e8
+* "169: 0" 53 #65f6d52da2fc
+* "169: 1" 53 #c7350f9fb33b
+* "169: 2" 53 #f8138c7fdc66
+* "169: 3" 53 #380fdf553272
+* "169: 4" 53 #791fd9c1ce00
+* "169: 5" 53 #66ee6459b191
+* "169: 6" 53 #411c03a5526e
+* "169: 7" 53 #f1e4d97c8798
+* "169: 8" 53 #6ae79164ef89
+* "169: 9" 53 #6f5ec7d3f7ab
+* "169: 10" 53 #73a4f83247e8
+* "169: 11" 53 #e8a4251c4b95
+* "169: 12" 53 #3932232185a7
+* "169: 13" 53 #73cf8a6d6977
+* "169: 14" 53 #2d896244ce7f
+* "169: 15" 49 #150d0dee7063
+* "169: 16" 49 #150d0dee7063
+* "169: 17" 49 #150d0dee7063
+* "169: 18" 49 #150d0dee7063
+* "169: 19" 49 #150d0dee7063
+* "500: 0" 53 #d33e148b8c81
+* "500: 1" 53 #b99f97a73619
+* "500: 2" 53 #1e61cadbf26c
+* "500: 3" 53 #489929448689
+* "500: 4" 53 #4724c11516f9
+* "500: 5" 53 #646395de1372
+* "500: 6" 53 #37806a52f312
+* "500: 7" 53 #d17544e1262d
+* "500: 8" 53 #daa485743e74
+* "500: 9" 53 #7265e3193bb9
+* "500: 10" 53 #8a28a0f6496d
+* "500: 11" 53 #86276a782604
+* "500: 12" 53 #598d9827ee7d
+* "500: 13" 53 #2cf710ad13fe
+* "500: 14" 53 #a2061cbafb0f
+* "500: 15" 49 #150d0dee7063
+* "500: 16" 49 #150d0dee7063
+* "500: 17" 49 #150d0dee7063
+* "500: 18" 49 #150d0dee7063
+* "500: 19" 49 #150d0dee7063
+* "over" 49 #150d0dee7063
+- 713 more #84659d637931

@@ -1,7 +1,5 @@
 namespace EnbNext.Presentation;
 
-public enum EnbDisplayScope { System, Character }
-
 public enum EnbDisplayMode
 {
     Windowed,

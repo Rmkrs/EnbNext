@@ -1,0 +1,298 @@
+== AFlightOverTwoGates
+--
+- False
+- True
+- null
+- null
+- False
+- True
+- True
+- 3
+- 81
+- True
+- False
+- True
+- 3
+- 81
+- False
+- "target 81"
+- (True, null)
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- "a text of 26 #f67d4176675f"
+- (True, null)
+- "a text of 26 #f67d4176675f"
+- (True, null)
+- "a text of 26 #f67d4176675f"
+- (True, null)
+- "a text of 38 #d4cdbf2c8610"
+- (True, null)
+- "a text of 38 #d4cdbf2c8610"
+- (True, null)
+- "a text of 38 #d4cdbf2c8610"
+- (True, null)
+- "a text of 38 #d4cdbf2c8610"
+- (True, null)
+- "a text of 38 #d4cdbf2c8610"
+- (True, null)
+- "a text of 49 #28f427d8adab"
+- (True, null)
+- "a text of 61 #99f1bf6e197c"
+- (True, null)
+- "a text of 61 #99f1bf6e197c"
+- (False, "Destination reached")
+== AFrameOfAFlightMakesNothing
+--
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+== ANewSectorHasTimeToShowItsGates
+--
+- True
+- True
+- 4
+- 81
+- True
+- "target 81"
+- (True, null)
+- True
+- True
+- 4
+- 81
+- True
+- "target 81"
+- (True, null)
+== AShipThatDoesNotMoveIsSaidOnce
+--
+- True
+- True
+- 3
+- 81
+- True
+== AWormholeHasItsTime
+--
+- True
+- True
+- 3
+- null
+- True
+- "open 8Ann"
+- (True, null)
+== AnotherGateOnTheWayEndsIt
+--
+- True
+- True
+- 3
+- 81
+- True
+== AnotherSessionIsNoFlight
+--
+- True
+- True
+- 3
+- 81
+- True
+- True
+- True
+- 3
+- 81
+- True
+== OnAPlanetAWormholeIsAWayOut
+--
+- False
+- True
+- 3
+- 81
+- False
+- True
+- True
+- 3
+- null
+- True
+- "open 8"
+- (True, null)
+- "open 8"
+- (False, "Destination reached")
+--
+- False
+- True
+- 3
+- 81
+- False
+- True
+- True
+- 3
+- null
+- True
+- "open 8Ann"
+- (True, null)
+- "open 8Ann"
+- (False, "Destination reached")
+--
+- False
+- True
+- 3
+- 81
+- False
+- True
+- True
+- 3
+- null
+- True
+- "open 8Ann"
+- (True, null)
+- "open 8Ann"
+- (False, "Destination reached")
+== ThePlayerTakesTheShip
+--
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+- True
+- True
+- 3
+- 81
+- True
+- "target 81"
+- (True, null)
+- "a text of 15 #7ec83fd289f1"
+- (True, null)
+== ThousandsOfFramesOfMadeUpFlights
+--
+- False
+- True
+- null
+- null
+- False
+- ""
+- (False, null)
+- False
+- True
+- null
+- null
+- False
+- ""
+- (False, null)
+- True
+- True
+- 4
+- 81
+- True
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- (True, null)
+- ""
+- 113751 more #b8e1b87ea8df

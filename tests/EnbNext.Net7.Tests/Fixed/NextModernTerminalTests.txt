@@ -1,0 +1,2359 @@
+== AnotherJobUnderAPressIsNotTaken
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "three jobs"
+  =22
+  picture 40x19 #2f9a0edbbc20 244,266 40x19
+  picture 13x19 #995cf8eafdc9 433,266 13x19
+  picture 32x19 #bb603bf47014 478,266 32x19
+  picture 31x19 #575e7399ee6d 581,266 31x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 33x19 #7a9fb011c561 244,286 33x19
+  picture 18x19 #b03b97bf8ec7 433,286 18x19
+  picture 25x19 #1c995128784d 478,286 25x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Guard\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "Hunt\nClick for the job's details"
+- 4
+- 27
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- 50 more #113fbee53024
+== ItWaitsForTheServer
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "three jobs"
+  =22
+  picture 40x19 #2f9a0edbbc20 244,266 40x19
+  picture 13x19 #995cf8eafdc9 433,266 13x19
+  picture 32x19 #bb603bf47014 478,266 32x19
+  picture 31x19 #575e7399ee6d 581,266 31x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 33x19 #7a9fb011c561 244,286 33x19
+  picture 18x19 #b03b97bf8ec7 433,286 18x19
+  picture 25x19 #1c995128784d 478,286 25x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Guard\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "Hunt\nClick for the job's details"
+- 4
+- 27
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "asked"
+  =3
+  picture 21x21 #e0b28907217b 1019,183 21x21 opacity 0.45
+  picture 98x21 #b2dac32b8b51 240,210 98x21 opacity 0.55
+  picture 49x19 #5fc3cd97db43 264,212 49x19
+  =1
+  picture 98x21 #b2dac32b8b51 341,210 98x21 opacity 0.55
+  picture 38x19 #bf7f5b30f160 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21 opacity 0.55
+  picture 50x19 #55744124d09c 467,212 50x19
+  =15
+  picture 1x1 #6ed280cc99e3 243.444,284.667 456.889x20
+  picture 33x19 #59b8d490953e 244,286 33x19
+  picture 18x19 #c3ffa17be377 433,286 18x19
+  picture 25x19 #d62eb9d8985d 478,286 25x19
+  picture 69x19 #f6b1701a4abe 581,286 69x19
+  =13
+> "not closed"
+  =44
+* "not closed with Escape" 44 #6132bca0537b
+* "no other kind" 44 #6132bca0537b
+* "told" 53 #13e8a9bafe1c
+* "wanted" 51 #b40a9ae7b65d
+* "once" 51 #b40a9ae7b65d
+* "not now" 49 #f19386c9b7cb
+* "opened" 37 #caf40ff0539b
+* "again" 47 #80677e7b1661
+* "ended" 41 #8179e46a888d
+* "listed again" 47 #80677e7b1661
+- 830 more #c9c52436a176
+== TheClientOpensItAndTheRoomStays
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "three jobs"
+  =22
+  picture 40x19 #2f9a0edbbc20 244,266 40x19
+  picture 13x19 #995cf8eafdc9 433,266 13x19
+  picture 32x19 #bb603bf47014 478,266 32x19
+  picture 31x19 #575e7399ee6d 581,266 31x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 33x19 #7a9fb011c561 244,286 33x19
+  picture 18x19 #b03b97bf8ec7 433,286 18x19
+  picture 25x19 #1c995128784d 478,286 25x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Guard\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "Hunt\nClick for the job's details"
+- 4
+- 27
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- 50 more #113fbee53024
+== TheFiltersAndThePlaceOfTheList
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "many"
+  =19
+  picture 32x17 #aef86b2b936f 428,245 32x17
+  picture 47x17 #96458db97e3e 472,245 47x17
+  picture 43x17 #a06d15db217c 572,245 43x17
+  picture 31x19 #8b8aeca85d4b 244,266 31x19
+  picture 11x19 #59d106414b13 428,266 11x19
+  picture 32x19 #bb603bf47014 472,266 32x19
+  picture 11x19 #59d106414b13 572,266 11x19
+  picture 1x1 #f8de494d620f 243.444,284.667 444.889x20
+  picture 28x19 #7ad45c749e68 244,286 28x19
+  picture 13x19 #421e07f2e7d3 428,286 13x19
+  picture 68x19 #43cdf002089f 472,286 68x19
+  picture 11x19 #59d106414b13 572,286 11x19
+  picture 30x19 #748c89a43113 244,306 30x19
+  picture 14x19 #ef5bca24db7a 428,306 14x19
+  picture 32x19 #bb603bf47014 472,306 32x19
+  picture 11x19 #59d106414b13 572,306 11x19
+  picture 1x1 #f8de494d620f 243.444,324.667 444.889x20
+  picture 31x19 #906f5454226f 244,326 31x19
+  picture 11x19 #59d106414b13 428,326 11x19
+  picture 68x19 #43cdf002089f 472,326 68x19
+  picture 11x19 #59d106414b13 572,326 11x19
+  picture 30x19 #a15ffb3a4fa8 244,346 30x19
+  picture 13x19 #667824b714dd 428,346 13x19
+  picture 32x19 #bb603bf47014 472,346 32x19
+  picture 11x19 #59d106414b13 572,346 11x19
+  picture 1x1 #f8de494d620f 243.444,364.667 444.889x20
+  picture 30x19 #beacac8286fd 244,366 30x19
+  picture 14x19 #ef5bca24db7a 428,366 14x19
+  picture 68x19 #43cdf002089f 472,366 68x19
+  picture 11x19 #59d106414b13 572,366 11x19
+  picture 30x19 #aecf47205beb 244,386 30x19
+  picture 13x19 #421e07f2e7d3 428,386 13x19
+  picture 32x19 #bb603bf47014 472,386 32x19
+  picture 11x19 #59d106414b13 572,386 11x19
+  picture 1x1 #f8de494d620f 243.444,404.667 444.889x20
+  picture 26x19 #661f993b9f05 244,406 26x19
+  picture 11x19 #59d106414b13 428,406 11x19
+  picture 68x19 #43cdf002089f 472,406 68x19
+  picture 11x19 #59d106414b13 572,406 11x19
+  picture 26x19 #65568c5a0c4c 244,426 26x19
+  picture 13x19 #667824b714dd 428,426 13x19
+  picture 32x19 #bb603bf47014 472,426 32x19
+  picture 11x19 #59d106414b13 572,426 11x19
+  picture 1x1 #f8de494d620f 243.444,444.667 444.889x20
+  picture 26x19 #f79ff1d4a055 244,446 26x19
+  picture 14x19 #ef5bca24db7a 428,446 14x19
+  picture 68x19 #43cdf002089f 472,446 68x19
+  picture 11x19 #59d106414b13 572,446 11x19
+  picture 26x19 #57fa16c88e6c 244,466 26x19
+  picture 13x19 #421e07f2e7d3 428,466 13x19
+  picture 32x19 #bb603bf47014 472,466 32x19
+  picture 11x19 #59d106414b13 572,466 11x19
+  picture 1x1 #f8de494d620f 243.444,484.667 444.889x20
+  picture 26x19 #cd47d003770c 244,486 26x19
+  picture 13x19 #667824b714dd 428,486 13x19
+  picture 68x19 #43cdf002089f 472,486 68x19
+  picture 11x19 #59d106414b13 572,486 11x19
+  picture 26x19 #cea954e3cd49 244,506 26x19
+  picture 11x19 #59d106414b13 428,506 11x19
+  picture 32x19 #bb603bf47014 472,506 32x19
+  picture 11x19 #59d106414b13 572,506 11x19
+  picture 1x1 #f8de494d620f 243.444,524.667 444.889x20
+  picture 26x19 #eb73cbc5a53a 244,526 26x19
+  picture 13x19 #421e07f2e7d3 428,526 13x19
+  picture 68x19 #43cdf002089f 472,526 68x19
+  picture 11x19 #59d106414b13 572,526 11x19
+  picture 24x19 #9f7d0340b027 244,546 24x19
+  picture 14x19 #ef5bca24db7a 428,546 14x19
+  picture 32x19 #bb603bf47014 472,546 32x19
+  picture 11x19 #59d106414b13 572,546 11x19
+  picture 1x1 #f8de494d620f 243.444,564.667 444.889x20
+  picture 26x19 #2658187784ab 244,566 26x19
+  picture 11x19 #59d106414b13 428,566 11x19
+  picture 68x19 #43cdf002089f 472,566 68x19
+  picture 11x19 #59d106414b13 572,566 11x19
+  picture 26x19 #b4d4439c532f 244,586 26x19
+  picture 13x19 #667824b714dd 428,586 13x19
+  picture 32x19 #bb603bf47014 472,586 32x19
+  picture 11x19 #59d106414b13 572,586 11x19
+  picture 1x1 #f8de494d620f 243.444,604.667 444.889x20
+  picture 26x19 #ecc59ed06f92 244,606 26x19
+  picture 14x19 #ef5bca24db7a 428,606 14x19
+  picture 68x19 #43cdf002089f 472,606 68x19
+  picture 11x19 #59d106414b13 572,606 11x19
+  picture 26x19 #50f302446519 244,626 26x19
+  picture 13x19 #421e07f2e7d3 428,626 13x19
+  picture 32x19 #bb603bf47014 472,626 32x19
+  picture 11x19 #59d106414b13 572,626 11x19
+  picture 1x1 #f8de494d620f 243.444,644.667 444.889x20
+  picture 26x19 #cd60369bc44a 244,646 26x19
+  picture 13x19 #667824b714dd 428,646 13x19
+  picture 68x19 #43cdf002089f 472,646 68x19
+  picture 11x19 #59d106414b13 572,646 11x19
+  picture 7x394 #7423da719e47 694,268 7x394
+  picture 7x131 #b7790bbfaffe 694,268 7x131
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 183.867x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 430.867,241.556 43.778x21.333 None "Sort by level"
+  place 2/2 474.644,241.556 100.689x21.333 None "Sort by sponsor"
+  place 2/3 575.333,241.556 109.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 444.889x20 None "a text of 32 #7b06bb54302b"
+  place 3/1 243.444,284.667 444.889x20 None "a text of 32 #b29bb4f52d74"
+  place 3/2 243.444,304.667 444.889x20 None "a text of 32 #5f0e4c6a3c1f"
+  place 3/3 243.444,324.667 444.889x20 None "a text of 32 #1b708b7e91d6"
+  place 3/4 243.444,344.667 444.889x20 None "a text of 32 #233adf4c03ec"
+  place 3/5 243.444,364.667 444.889x20 None "a text of 32 #46164c84fe01"
+  place 3/6 243.444,384.667 444.889x20 None "a text of 32 #24c47dd3f3c4"
+  place 3/7 243.444,404.667 444.889x20 None "J20\nClick for the job's details"
+  place 3/8 243.444,424.667 444.889x20 None "a text of 31 #1a9f2bb122cc"
+  place 3/9 243.444,444.667 444.889x20 None "a text of 31 #50334e0b00b1"
+  place 3/10 243.444,464.667 444.889x20 None "a text of 31 #4fa1de28199f"
+  place 3/11 243.444,484.667 444.889x20 None "a text of 31 #3377913054fd"
+  place 3/12 243.444,504.667 444.889x20 None "a text of 31 #eac6f41c07a4"
+  place 3/13 243.444,524.667 444.889x20 None "a text of 31 #350d9b0212f6"
+  place 3/14 243.444,544.667 444.889x20 None "a text of 31 #1e6f3334884b"
+  place 3/15 243.444,564.667 444.889x20 None "a text of 31 #c1e63f012613"
+  place 3/16 243.444,584.667 444.889x20 None "a text of 31 #8492cb7e2dac"
+  place 3/17 243.444,604.667 444.889x20 None "a text of 31 #fa93352106de"
+  place 3/18 243.444,624.667 444.889x20 None "a text of 31 #80384fbbe484"
+  place 3/19 243.444,644.667 444.889x20 None "a text of 31 #bfd2b6b9b41b"
+  place -5/0 691,268 13x394 None
+  place -6/0 691,268 13x131 None
+- 4
+- 110
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "down"
+  =22
+  picture 30x19 #aecf47205beb 244,266 30x19
+  picture 13x19 #421e07f2e7d3 428,266 13x19
+  =3
+  picture 26x19 #661f993b9f05 244,286 26x19
+  picture 11x19 #59d106414b13 428,286 11x19
+  =2
+  picture 256x20 #6240e5797434 243.444,304.667 444.889x20
+  picture 26x19 #65568c5a0c4c 244,306 26x19
+  picture 13x19 #667824b714dd 428,306 13x19
+  picture 32x19 #bb603bf47014 472,306 32x19
+  picture 11x19 #59d106414b13 572,306 11x19
+  picture 1x1 #f8de494d620f 243.444,324.667 444.889x20
+  picture 26x19 #f79ff1d4a055 244,326 26x19
+  picture 14x19 #ef5bca24db7a 428,326 14x19
+  picture 68x19 #43cdf002089f 472,326 68x19
+  picture 11x19 #59d106414b13 572,326 11x19
+  picture 26x19 #57fa16c88e6c 244,346 26x19
+  picture 13x19 #421e07f2e7d3 428,346 13x19
+  picture 32x19 #bb603bf47014 472,346 32x19
+  picture 11x19 #59d106414b13 572,346 11x19
+  picture 1x1 #f8de494d620f 243.444,364.667 444.889x20
+  picture 26x19 #cd47d003770c 244,366 26x19
+  picture 13x19 #667824b714dd 428,366 13x19
+  picture 68x19 #43cdf002089f 472,366 68x19
+  picture 11x19 #59d106414b13 572,366 11x19
+  picture 26x19 #cea954e3cd49 244,386 26x19
+  picture 11x19 #59d106414b13 428,386 11x19
+  picture 32x19 #bb603bf47014 472,386 32x19
+  picture 11x19 #59d106414b13 572,386 11x19
+  picture 1x1 #f8de494d620f 243.444,404.667 444.889x20
+  picture 26x19 #eb73cbc5a53a 244,406 26x19
+  picture 13x19 #421e07f2e7d3 428,406 13x19
+  picture 68x19 #43cdf002089f 472,406 68x19
+  picture 11x19 #59d106414b13 572,406 11x19
+  picture 24x19 #9f7d0340b027 244,426 24x19
+  picture 14x19 #ef5bca24db7a 428,426 14x19
+  picture 32x19 #bb603bf47014 472,426 32x19
+  picture 11x19 #59d106414b13 572,426 11x19
+  picture 1x1 #f8de494d620f 243.444,444.667 444.889x20
+  picture 26x19 #2658187784ab 244,446 26x19
+  picture 11x19 #59d106414b13 428,446 11x19
+  picture 68x19 #43cdf002089f 472,446 68x19
+  picture 11x19 #59d106414b13 572,446 11x19
+  picture 26x19 #b4d4439c532f 244,466 26x19
+  picture 13x19 #667824b714dd 428,466 13x19
+  picture 32x19 #bb603bf47014 472,466 32x19
+  picture 11x19 #59d106414b13 572,466 11x19
+  picture 1x1 #f8de494d620f 243.444,484.667 444.889x20
+  picture 26x19 #ecc59ed06f92 244,486 26x19
+  picture 14x19 #ef5bca24db7a 428,486 14x19
+  picture 68x19 #43cdf002089f 472,486 68x19
+  picture 11x19 #59d106414b13 572,486 11x19
+  picture 26x19 #50f302446519 244,506 26x19
+  picture 13x19 #421e07f2e7d3 428,506 13x19
+  picture 32x19 #bb603bf47014 472,506 32x19
+  picture 11x19 #59d106414b13 572,506 11x19
+  picture 1x1 #f8de494d620f 243.444,524.667 444.889x20
+  picture 26x19 #cd60369bc44a 244,526 26x19
+  picture 13x19 #667824b714dd 428,526 13x19
+  picture 68x19 #43cdf002089f 472,526 68x19
+  picture 11x19 #59d106414b13 572,526 11x19
+  picture 27x19 #5e11d5ba6df6 244,546 27x19
+  picture 11x19 #59d106414b13 428,546 11x19
+  picture 32x19 #bb603bf47014 472,546 32x19
+  picture 11x19 #59d106414b13 572,546 11x19
+  picture 1x1 #f8de494d620f 243.444,564.667 444.889x20
+  picture 24x19 #7ebbfb1cef7b 244,566 24x19
+  picture 13x19 #421e07f2e7d3 428,566 13x19
+  picture 68x19 #43cdf002089f 472,566 68x19
+  picture 11x19 #59d106414b13 572,566 11x19
+  picture 26x19 #90a16b7ac0fc 244,586 26x19
+  picture 14x19 #ef5bca24db7a 428,586 14x19
+  picture 32x19 #bb603bf47014 472,586 32x19
+  picture 11x19 #59d106414b13 572,586 11x19
+  picture 1x1 #f8de494d620f 243.444,604.667 444.889x20
+  picture 27x19 #e6933c06bb5e 244,606 27x19
+  picture 11x19 #59d106414b13 428,606 11x19
+  picture 68x19 #43cdf002089f 472,606 68x19
+  picture 11x19 #59d106414b13 572,606 11x19
+  picture 26x19 #d28f6384c25c 244,626 26x19
+  picture 13x19 #667824b714dd 428,626 13x19
+  picture 32x19 #bb603bf47014 472,626 32x19
+  picture 11x19 #59d106414b13 572,626 11x19
+  picture 1x1 #f8de494d620f 243.444,644.667 444.889x20
+  picture 26x19 #580d4f6b4db2 244,646 26x19
+  picture 14x19 #ef5bca24db7a 428,646 14x19
+  picture 68x19 #43cdf002089f 472,646 68x19
+  picture 11x19 #59d106414b13 572,646 11x19
+  picture 7x394 #7423da719e47 694,268 7x394
+  picture 7x131 #b7790bbfaffe 694,307 7x131
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 183.867x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 430.867,241.556 43.778x21.333 None "Sort by level"
+  place 2/2 474.644,241.556 100.689x21.333 None "Sort by sponsor"
+  place 2/3 575.333,241.556 109.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 444.889x20 None "a text of 32 #24c47dd3f3c4"
+  place 3/1 243.444,284.667 444.889x20 None "J20\nClick for the job's details"
+  place 3/2 243.444,304.667 444.889x20 None "a text of 31 #1a9f2bb122cc"
+  place 3/3 243.444,324.667 444.889x20 None "a text of 31 #50334e0b00b1"
+  place 3/4 243.444,344.667 444.889x20 None "a text of 31 #4fa1de28199f"
+  place 3/5 243.444,364.667 444.889x20 None "a text of 31 #3377913054fd"
+  place 3/6 243.444,384.667 444.889x20 None "a text of 31 #eac6f41c07a4"
+  place 3/7 243.444,404.667 444.889x20 None "a text of 31 #350d9b0212f6"
+  place 3/8 243.444,424.667 444.889x20 None "a text of 31 #1e6f3334884b"
+  place 3/9 243.444,444.667 444.889x20 None "a text of 31 #c1e63f012613"
+  place 3/10 243.444,464.667 444.889x20 None "a text of 31 #8492cb7e2dac"
+  place 3/11 243.444,484.667 444.889x20 None "a text of 31 #fa93352106de"
+  place 3/12 243.444,504.667 444.889x20 None "a text of 31 #80384fbbe484"
+  place 3/13 243.444,524.667 444.889x20 None "a text of 31 #bfd2b6b9b41b"
+  place 3/14 243.444,544.667 444.889x20 None "a text of 31 #fd614d97db68"
+  place 3/15 243.444,564.667 444.889x20 None "a text of 31 #85f7494a0acc"
+  place 3/16 243.444,584.667 444.889x20 None "a text of 31 #9fe2e2505f4e"
+  place 3/17 243.444,604.667 444.889x20 None "a text of 31 #5f12889ecd32"
+  place 3/18 243.444,624.667 444.889x20 None "a text of 31 #f9916b0552a6"
+  place 3/19 243.444,644.667 444.889x20 None "a text of 31 #d3802f9e45db"
+  place -5/0 691,268 13x394 None
+  place -6/0 691,307 13x131 None
+  mouse on 3/2 "J20\nClick for the job's details"
+> "the same kind"
+  =31
+  picture 26x19 #65568c5a0c4c 244,306 26x19
+  picture 13x19 #667824b714dd 428,306 13x19
+  picture 32x19 #bb603bf47014 472,306 32x19
+  picture 11x19 #59d106414b13 572,306 11x19
+  picture 1x1 #f8de494d620f 243.444,324.667 444.889x20
+  picture 26x19 #f79ff1d4a055 244,326 26x19
+  picture 14x19 #ef5bca24db7a 428,326 14x19
+  picture 68x19 #43cdf002089f 472,326 68x19
+  picture 11x19 #59d106414b13 572,326 11x19
+  picture 26x19 #57fa16c88e6c 244,346 26x19
+  picture 13x19 #421e07f2e7d3 428,346 13x19
+  picture 32x19 #bb603bf47014 472,346 32x19
+  picture 11x19 #59d106414b13 572,346 11x19
+  picture 1x1 #f8de494d620f 243.444,364.667 444.889x20
+  picture 26x19 #cd47d003770c 244,366 26x19
+  picture 13x19 #667824b714dd 428,366 13x19
+  picture 68x19 #43cdf002089f 472,366 68x19
+  picture 11x19 #59d106414b13 572,366 11x19
+  picture 26x19 #cea954e3cd49 244,386 26x19
+  picture 11x19 #59d106414b13 428,386 11x19
+  picture 32x19 #bb603bf47014 472,386 32x19
+  picture 11x19 #59d106414b13 572,386 11x19
+  picture 1x1 #f8de494d620f 243.444,404.667 444.889x20
+  picture 26x19 #eb73cbc5a53a 244,406 26x19
+  picture 13x19 #421e07f2e7d3 428,406 13x19
+  picture 68x19 #43cdf002089f 472,406 68x19
+  picture 11x19 #59d106414b13 572,406 11x19
+  picture 24x19 #9f7d0340b027 244,426 24x19
+  picture 14x19 #ef5bca24db7a 428,426 14x19
+  picture 32x19 #bb603bf47014 472,426 32x19
+  picture 11x19 #59d106414b13 572,426 11x19
+  picture 1x1 #f8de494d620f 243.444,444.667 444.889x20
+  picture 26x19 #2658187784ab 244,446 26x19
+  picture 11x19 #59d106414b13 428,446 11x19
+  picture 68x19 #43cdf002089f 472,446 68x19
+  picture 11x19 #59d106414b13 572,446 11x19
+  picture 26x19 #b4d4439c532f 244,466 26x19
+  picture 13x19 #667824b714dd 428,466 13x19
+  picture 32x19 #bb603bf47014 472,466 32x19
+  picture 11x19 #59d106414b13 572,466 11x19
+  picture 1x1 #f8de494d620f 243.444,484.667 444.889x20
+  picture 26x19 #ecc59ed06f92 244,486 26x19
+  picture 14x19 #ef5bca24db7a 428,486 14x19
+  picture 68x19 #43cdf002089f 472,486 68x19
+  picture 11x19 #59d106414b13 572,486 11x19
+  picture 26x19 #50f302446519 244,506 26x19
+  picture 13x19 #421e07f2e7d3 428,506 13x19
+  picture 32x19 #bb603bf47014 472,506 32x19
+  picture 11x19 #59d106414b13 572,506 11x19
+  picture 1x1 #f8de494d620f 243.444,524.667 444.889x20
+  picture 26x19 #cd60369bc44a 244,526 26x19
+  picture 13x19 #667824b714dd 428,526 13x19
+  picture 68x19 #43cdf002089f 472,526 68x19
+  picture 11x19 #59d106414b13 572,526 11x19
+  picture 27x19 #5e11d5ba6df6 244,546 27x19
+  picture 11x19 #59d106414b13 428,546 11x19
+  picture 32x19 #bb603bf47014 472,546 32x19
+  picture 11x19 #59d106414b13 572,546 11x19
+  picture 1x1 #f8de494d620f 243.444,564.667 444.889x20
+  picture 24x19 #7ebbfb1cef7b 244,566 24x19
+  picture 13x19 #421e07f2e7d3 428,566 13x19
+  picture 68x19 #43cdf002089f 472,566 68x19
+  picture 11x19 #59d106414b13 572,566 11x19
+  picture 26x19 #90a16b7ac0fc 244,586 26x19
+  picture 14x19 #ef5bca24db7a 428,586 14x19
+  picture 32x19 #bb603bf47014 472,586 32x19
+  picture 11x19 #59d106414b13 572,586 11x19
+  picture 1x1 #f8de494d620f 243.444,604.667 444.889x20
+  picture 27x19 #e6933c06bb5e 244,606 27x19
+  picture 11x19 #59d106414b13 428,606 11x19
+  picture 68x19 #43cdf002089f 472,606 68x19
+  picture 11x19 #59d106414b13 572,606 11x19
+  picture 26x19 #d28f6384c25c 244,626 26x19
+  picture 13x19 #667824b714dd 428,626 13x19
+  picture 32x19 #bb603bf47014 472,626 32x19
+  picture 11x19 #59d106414b13 572,626 11x19
+  picture 1x1 #f8de494d620f 243.444,644.667 444.889x20
+  picture 26x19 #580d4f6b4db2 244,646 26x19
+  picture 14x19 #ef5bca24db7a 428,646 14x19
+  picture 68x19 #43cdf002089f 472,646 68x19
+  picture 11x19 #59d106414b13 572,646 11x19
+  picture 7x394 #7423da719e47 694,268 7x394
+  picture 7x131 #b7790bbfaffe 694,307 7x131
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 183.867x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 430.867,241.556 43.778x21.333 None "Sort by level"
+  place 2/2 474.644,241.556 100.689x21.333 None "Sort by sponsor"
+  place 2/3 575.333,241.556 109.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 444.889x20 None "a text of 32 #24c47dd3f3c4"
+  place 3/1 243.444,284.667 444.889x20 None "J20\nClick for the job's details"
+  place 3/2 243.444,304.667 444.889x20 None "a text of 31 #1a9f2bb122cc"
+  place 3/3 243.444,324.667 444.889x20 None "a text of 31 #50334e0b00b1"
+  place 3/4 243.444,344.667 444.889x20 None "a text of 31 #4fa1de28199f"
+  place 3/5 243.444,364.667 444.889x20 None "a text of 31 #3377913054fd"
+  place 3/6 243.444,384.667 444.889x20 None "a text of 31 #eac6f41c07a4"
+  place 3/7 243.444,404.667 444.889x20 None "a text of 31 #350d9b0212f6"
+  place 3/8 243.444,424.667 444.889x20 None "a text of 31 #1e6f3334884b"
+  place 3/9 243.444,444.667 444.889x20 None "a text of 31 #c1e63f012613"
+  place 3/10 243.444,464.667 444.889x20 None "a text of 31 #8492cb7e2dac"
+  place 3/11 243.444,484.667 444.889x20 None "a text of 31 #fa93352106de"
+  place 3/12 243.444,504.667 444.889x20 None "a text of 31 #80384fbbe484"
+  place 3/13 243.444,524.667 444.889x20 None "a text of 31 #bfd2b6b9b41b"
+  place 3/14 243.444,544.667 444.889x20 None "a text of 31 #fd614d97db68"
+  place 3/15 243.444,564.667 444.889x20 None "a text of 31 #85f7494a0acc"
+  place 3/16 243.444,584.667 444.889x20 None "a text of 31 #9fe2e2505f4e"
+  place 3/17 243.444,604.667 444.889x20 None "a text of 31 #5f12889ecd32"
+  place 3/18 243.444,624.667 444.889x20 None "a text of 31 #f9916b0552a6"
+  place 3/19 243.444,644.667 444.889x20 None "a text of 31 #d3802f9e45db"
+  place -5/0 691,268 13x394 None
+  place -6/0 691,307 13x131 None
+* "another kind" 149 #54daa3526734
+* "back" 149 #1dcc62bae77a
+* "sponsors" 160 #b35bfff24f47
+* "one sponsor" 160 #9a19e050c76a
+* "two sponsors" 160 #4fd600bfdbff
+* "levels" 166 #662b29d98b84
+* "one level of two sponsors" 134 #2c6173fcc8d7
+* "all levels" 149 #36db86625547
+* "a click beside the list closes it" 149 #36db86625547
+* "down again" 151 #2371152de2c9
+* "the wheel on 2" 150 #438cfddebbf9
+* "the wheel on 4" 150 #1c09d52b6302
+* "the wheel on -4" 150 #d0f77678b410
+* "searched" 149 #811474f31479
+* "many levels" 149 #1a07fa9459d5
+* "the list of the levels" 197 #62bc88f3aa8d
+* "further down in it" 199 #343609d29eb2
+* "opened anew" 197 #62bc88f3aa8d
+* "one ended" 149 #1a07fa9459d5
+* "and is there again" 149 #1a07fa9459d5
+- 3873 more #5616af8a312a
+== TheJobsAreAsToday
+--
+> "opened"
+  EnbOwnJobs 15,18 610x435
+  frame Window 15,18 610x435 by 0.75
+  picture 32x18 #dcd63d83097d 20,26 32x18
+  picture 18x18 #a37277aab3a5 600,26 18x18
+  picture 82x18 #ad0af823cfc3 22,48 82x18
+  picture 42x17 #b57306a10eb8 42,50 42x17
+  picture 1x1 #118d28f3de63 25.5,64.5 76x1.5
+  picture 82x18 #ad0af823cfc3 108,48 82x18
+  picture 33x17 #d09f802a1caf 132,50 33x17
+  picture 82x18 #ad0af823cfc3 192,48 82x18
+  picture 43x17 #bb049f23fe28 212,50 43x17
+  frame Info 283.5,48 93x18 by 0.75
+  picture 40x17 #e46e1b17d732 286,50 40x17
+  picture 90x18 #1203e71b2ef2 381,48 90x18
+  picture 50x17 #3ff195ad6c35 401,50 50x17
+  picture 142x18 #72abd51496b4 476,48 142x18
+  picture 66x17 #80f635bca6e8 514,50 66x17
+  frame Info 22.5,72 345x373.5 by 0.75
+  picture 30x15 #2f0bf217a888 26,77 30x15
+  picture 28x15 #5286b0af5424 165,77 28x15
+  picture 40x15 #cf9a4de5fa0a 199,77 40x15
+  picture 38x15 #f7edb8aa7632 275,77 38x15
+  picture 117x17 #ad6841f3ea26 26,95 117x17
+  frame Info 373.5,72 244x373.5 by 0.75
+  place -1/0 15,18 610x435 None
+  place -2/0 599.5,25.5 18x18 None "Close"
+  place 1/0 22,48 82x18 None "Combat jobs"
+  place 1/1 108,48 82x18 None "Trade jobs"
+  place 1/2 192,48 82x18 None "Explore jobs"
+  place -4/0 283.5,48 93x18 None "Find jobs by name or sponsor"
+  place 4/1 381,48 90x18 None "Show only jobs of these levels (several at once)"
+  place 4/2 476,48 142x18 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 28.5,75 139.86x18 None "Sorted low to high. Click to reverse."
+  place 2/1 168.36,75 33.3x18 None "Sort by level"
+  place 2/2 201.66,75 76.59x18 None "Sort by sponsor"
+  place 2/3 278.25,75 83.25x18 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 15, Y 18, Width 610, Height 435)
+- "terminal/exit"
+- EnbUiRect(X 599.5, Y 25.5, Width 18, Height 18)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 22, Y 48, Width 82, Height 18)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 108, Y 48, Width 82, Height 18)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 192, Y 48, Width 82, Height 18)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 283.5, Y 48, Width 93, Height 18)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 381, Y 48, Width 90, Height 18)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 476, Y 48, Width 142, Height 18)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 28.5, Y 75, Width 139.86, Height 18)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 168.36, Y 75, Width 33.3, Height 18)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 201.66, Y 75, Width 76.59, Height 18)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 278.25, Y 75, Width 83.25, Height 18)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "step 0: column"
+  =18
+  picture 30x15 #82d19828d0e5 26,77 30x15
+  =1
+  picture 40x15 #f5cc247532de 199,77 40x15
+  =11
+  place 2/0 28.5,75 139.86x18 None "Sort by name"
+  =1
+  place 2/2 201.66,75 76.59x18 None "Sorted low to high. Click to reverse."
+  =1
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 15, Y 18, Width 610, Height 435)
+- "terminal/exit"
+- EnbUiRect(X 599.5, Y 25.5, Width 18, Height 18)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 22, Y 48, Width 82, Height 18)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 108, Y 48, Width 82, Height 18)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "step 1: goes into the search"
+  =12
+  picture 9x17 #4c9fbaa54195 286,50 9x17
+  =23
+> "step 1: types"
+  =12
+  picture 25x17 #8ca3a6936d8d 286,50 25x17
+  =23
+* "step 1: search" 36 #5c85f2501ce4
+* "step 2: more jobs" 36 #27d10c961eb6
+* "step 4: kind" 40 #d2a4f6aa3b63
+* "step 5: column" 40 #b87b6ac86f63
+* "step 6: row" 40 #9286bebe75ad
+* "step 7: filter" 48 #751ba3d7d7ba
+* "step 11: wheel" 50 #8c1cc5bb104b
+* "step 16: wheel" 50 #8c1cc5bb104b
+* "step 17: more jobs" 64 #0603a0085131
+* "step 18: waits" 64 #0603a0085131
+* "step 18: the server answers" 73 #99c10e0d483c
+* "step 19: more jobs" 99 #6756d75177d9
+* "step 20: goes into the search" 77 #317be4575687
+* "step 20: types" 77 #317be4575687
+* "step 20: search" 77 #8a65956ca0e8
+* "step 21: kind" 72 #29e954c130d9
+* "step 23: goes into the search" 72 #c5ba285f2117
+* "step 23: types" 36 #7e8a01f9f58c
+* "step 23: search" 72 #29e954c130d9
+* "step 24: filter" 86 #a590b9ab23ba
+* "step 25: column" 72 #144d5d9c636f
+* "step 26: wheel" 73 #c19ec61a32b6
+* "step 27: goes into the search" 72 #5afeb334307e
+* "step 27: types" 72 #62d362d79fac
+* "step 27: search" 72 #144d5d9c636f
+* "step 28: more jobs" 92 #87b35b97edda
+* "step 29: one goes" 92 #87b35b97edda
+* "step 30: more jobs" 103 #661db8a9d980
+* "step 31: more jobs" 134 #2a0ef3041f17
+* "step 32: kind" 97 #3cc234aacb32
+* "step 33: column" 97 #1166627afaa9
+* "step 34: filter" 135 #a9d5ed0ee599
+* "step 35: column" 97 #83a370f50d33
+* "step 36: more jobs" 97 #83a370f50d33
+* "step 38: kind" 97 #83a370f50d33
+* "step 39: kind" 144 #5f00135d546b
+* "step 40: more jobs" 144 #5f00135d546b
+* "step 41: one goes" 144 #5f00135d546b
+* "step 42: row" 124 #169ecac13041
+* "step 43: one goes" 124 #169ecac13041
+* "step 44: column" 124 #169ecac13041
+* "step 48: one goes" 124 #169ecac13041
+* "step 49: wheel" 125 #91fafd238180
+* "step 50: more jobs" 129 #46dc1cf5c82b
+* "step 51: column" 128 #e2faac823b20
+* "step 54: more jobs" 130 #e6a8fd5c346f
+* "step 55: wheel" 129 #c94a7c20dc52
+* "step 59: goes into the search" 128 #7244d3519edf
+* "step 59: types" 36 #7ef6ce9f438d
+* "step 59: search" 36 #7ef6ce9f438d
+* "step 60: filter" 84 #da3e89b02048
+* "step 62: one goes" 84 #da3e89b02048
+* "step 63: goes into the search" 36 #7ef6ce9f438d
+* "step 63: types" 36 #7ef6ce9f438d
+* "step 63: search" 130 #e6a8fd5c346f
+* "step 74: goes into the search" 130 #0fd9af5d82f1
+* "step 74: types" 125 #f9954da6e3c6
+* "step 74: search" 125 #b7e3e2ce2eea
+* "step 75: column" 125 #b7e3e2ce2eea
+* "step 76: goes into the search" 125 #f9954da6e3c6
+* "step 76: types" 36 #148500026ef9
+* "step 76: search" 130 #e6a8fd5c346f
+* "step 77: wheel" 129 #c94a7c20dc52
+* "step 80: goes into the search" 128 #7244d3519edf
+* "step 80: types" 44 #a06f4ace8f1d
+* "step 80: search" 44 #ccad356729f5
+* "step 81: one goes" 44 #ccad356729f5
+* "step 82: more jobs" 44 #ccad356729f5
+* "step 83: column" 44 #ccad356729f5
+* "step 88: wheel" 45 #95786091f879
+* "step 89: waits" 45 #95786091f879
+* "step 89: the server answers" 54 #f32a555b0501
+* "step 91: wheel" 55 #c2fcced48010
+* "step 92: row" 45 #5ece11115e89
+* "step 93: column" 45 #5ece11115e89
+* "step 95: column" 45 #5ece11115e89
+* "step 96: column" 45 #5ece11115e89
+* "step 99: column" 45 #5ece11115e89
+* "step 101: goes into the search" 45 #0cc54ddf4266
+* "step 101: types" 45 #f462d4e993fe
+* "step 101: search" 45 #7abc7fbb02ba
+* "step 102: goes into the search" 45 #f462d4e993fe
+* "step 102: types" 130 #6fe191b953e5
+* "step 102: search" 130 #6152f0f41066
+* "step 109: waits" 130 #6152f0f41066
+* "step 109: the server answers" 163 #204d74ba6990
+* "step 110: one goes" 163 #204d74ba6990
+* "step 111: column" 161 #f85141579ad5
+* "step 112: wheel" 163 #67ef43157437
+* "step 113: wheel" 164 #52d12a985785
+* "step 114: goes into the search" 162 #a8552f745875
+* "step 114: types" 80 #d9a28992cba0
+* "step 114: search" 161 #f85141579ad5
+* "step 115: one goes" 161 #8fae8cf84572
+* "step 116: goes into the search" 161 #936ec613c0a3
+* "step 116: types" 48 #9493b11d9b93
+* "step 116: search" 161 #8fae8cf84572
+* "step 117: more jobs" 162 #3b43a3e1f47f
+* "step 118: way or accept" 141 #23b012a1920a
+* "step 119: way or accept" 141 #23b012a1920a
+- 9244 more #8498508fa5a8
+--
+> "opened"
+  EnbOwnJobs 167.2,130.4 690x442.5
+  frame Window 167.2,130.4 690x442.5 by 0.75
+  picture 38x21 #b14133f5334e 172,139.2 30.4x16.8
+  picture 22x22 #ec192853a134 832,137.6 17.6x17.6
+  picture 102x22 #892f864cf187 174.4,160 81.6x17.6
+  picture 51x20 #90effb50a22f 195.2,162.4 40.8x16
+  picture 1x1 #118d28f3de63 177.7,176.9 76x1.5
+  picture 102x22 #892f864cf187 260,160 81.6x17.6
+  picture 40x20 #97b84ee12b0c 284.8,162.4 32x16
+  picture 102x22 #892f864cf187 344.8,160 81.6x17.6
+  picture 52x20 #bffd4ff6de03 364.8,162.4 41.6x16
+  frame Info 435.7,160.4 173x18 by 0.75
+  picture 48x20 #7b0a36389fc3 439.2,162.4 38.4x16
+  picture 112x22 #f90a8aa3d407 612.8,160 89.6x17.6
+  picture 61x20 #f893627bd4bf 633.6,162.4 48.8x16
+  picture 178x22 #ba6a334202b4 708,160 142.4x17.6
+  picture 81x20 #1faebbf05a8b 746.4,162.4 64.8x16
+  frame Info 174.7,184.4 392x381 by 0.75
+  picture 36x18 #76db5a1a2bc9 178.4,190.4 28.8x14.4
+  picture 34x18 #f9395e29e016 337.6,190.4 27.2x14.4
+  picture 49x18 #54f52b03d23e 376,190.4 39.2x14.4
+  picture 45x18 #20c91693f937 463.2,190.4 36x14.4
+  picture 144x20 #02bfefe1061d 178.4,208 115.2x16
+  frame Info 572.7,184.4 277x381 by 0.75
+  place -1/0 167.2,130.4 690x442.5 None
+  place -2/0 831.7,137.9 18x18 None "Close"
+  place 1/0 174.4,160 81.6x17.6 None "Combat jobs"
+  place 1/1 260,160 81.6x17.6 None "Trade jobs"
+  place 1/2 344.8,160 81.6x17.6 None "Explore jobs"
+  place -4/0 435.7,160.4 173x18 None "Find jobs by name or sponsor"
+  place 4/1 612.8,160 89.6x17.6 None "Show only jobs of these levels (several at once)"
+  place 4/2 708,160 142.4x17.6 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 180.7,187.4 159.6x18 None "Sorted low to high. Click to reverse."
+  place 2/1 340.3,187.4 38x18 None "Sort by level"
+  place 2/2 378.3,187.4 87.4x18 None "Sort by sponsor"
+  place 2/3 465.7,187.4 95x18 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 167.2, Y 130.4, Width 690, Height 442.5)
+- "terminal/exit"
+- EnbUiRect(X 831.7, Y 137.9, Width 18, Height 18)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 174.4, Y 160, Width 81.6, Height 17.6)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 260, Y 160, Width 81.6, Height 17.6)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 344.8, Y 160, Width 81.6, Height 17.6)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 435.7, Y 160.4, Width 173, Height 18)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 612.8, Y 160, Width 89.6, Height 17.6)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 708, Y 160, Width 142.4, Height 17.6)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 180.7, Y 187.4, Width 159.6, Height 18)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 340.3, Y 187.4, Width 38, Height 18)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 378.3, Y 187.4, Width 87.4, Height 18)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 465.7, Y 187.4, Width 95, Height 18)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "step 0: filter"
+  =24
+  frame Window 612.8,181.6 90x22 by 0.75
+  picture 13x13 #84c8ffcf2e06 619.2,187.2 10.4x10.4
+  picture 61x20 #8e076c13ef18 631.2,185.6 48.8x16
+  place -1/0 167.2,130.4 690x442.5 None
+  place -2/0 831.7,137.9 18x18 None "Close"
+  place 1/0 174.4,160 81.6x17.6 None "Combat jobs"
+  place 1/1 260,160 81.6x17.6 None "Trade jobs"
+  place 1/2 344.8,160 81.6x17.6 None "Explore jobs"
+  place -4/0 435.7,160.4 173x18 None "Find jobs by name or sponsor"
+  place 4/1 612.8,160 89.6x17.6 None "Show only jobs of these levels (several at once)"
+  place 4/2 708,160 142.4x17.6 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 180.7,187.4 159.6x18 None "Sorted low to high. Click to reverse."
+  place 2/1 340.3,187.4 38x18 None "Sort by level"
+  place 2/2 378.3,187.4 87.4x18 None "Sort by sponsor"
+  place 2/3 465.7,187.4 95x18 None "Sort by reward"
+  place 5/0 612.8,181.6 90x22 None
+  place 6/0 614.3,184.6 87x16 None
+- 5
+- 21
+- "mterm/frame"
+- EnbUiRect(X 167.2, Y 130.4, Width 690, Height 442.5)
+- "terminal/exit"
+- EnbUiRect(X 831.7, Y 137.9, Width 18, Height 18)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 174.4, Y 160, Width 81.6, Height 17.6)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 260, Y 160, Width 81.6, Height 17.6)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "step 1: more jobs"
+  =22
+  picture 42x20 #f7b0e20effb7 178.4,208 33.6x16
+  picture 15x20 #78c108ae8fc5 337.6,208 12x16
+  picture 71x20 #1ef2991e5836 376,208 56.8x16
+  picture 113x20 #b9b773aebcc9 463.2,208 90.4x16
+  picture 1x1 #f8de494d620f 177.7,222.9 386x16
+  picture 33x20 #8728c0094c32 178.4,224 26.4x16
+  picture 13x20 #14c122da4b7c 337.6,224 10.4x16
+  picture 33x20 #c7f7ccaa3b7b 376,224 26.4x16
+  picture 13x20 #c910f8ae9db0 463.2,224 10.4x16
+  picture 103x20 #e9ef901390b0 178.4,240 82.4x16
+  picture 20x20 #67828f3d2924 337.6,240 16x16
+  picture 26x20 #1d2abfa2ad05 376,240 20.8x16
+  picture 13x20 #c910f8ae9db0 463.2,240 10.4x16
+  picture 1x1 #f8de494d620f 177.7,254.9 386x16
+  picture 42x20 #f74fcbd08a70 178.4,256 33.6x16
+  picture 21x20 #a7a5dd50fcb4 337.6,256 16.8x16
+  picture 71x20 #1ef2991e5836 376,256 56.8x16
+  picture 13x20 #c910f8ae9db0 463.2,256 10.4x16
+  picture 42x20 #f74fcbd08a70 178.4,272 33.6x16
+  picture 25x20 #ef2bf04a8d7d 337.6,272 20x16
+  picture 24x20 #60f7dbfd5177 376,272 19.2x16
+  picture 35x20 #ff8421ac8da6 463.2,272 28x16
+  picture 1x1 #f8de494d620f 177.7,286.9 386x16
+  picture 70x20 #88655e0fed56 178.4,288 56x16
+  picture 21x20 #16247b541ba8 337.6,288 16.8x16
+  picture 106x20 #7d2770a385ae 376,288 84.8x16
+  picture 35x20 #ff8421ac8da6 463.2,288 28x16
+  frame Info 572.7,184.4 277x381 by 0.75
+  frame Window 612.8,181.6 90x118 by 0.75
+  picture 13x13 #84c8ffcf2e06 619.2,187.2 10.4x10.4
+  picture 61x20 #8e076c13ef18 631.2,185.6 48.8x16
+  picture 13x13 #598774794cea 619.2,203.2 10.4x10.4
+  picture 13x20 #ba7aa001d4e1 631.2,201.6 10.4x16
+  picture 13x13 #598774794cea 619.2,219.2 10.4x10.4
+  picture 15x20 #128a1dc421f8 631.2,217.6 12x16
+  picture 13x13 #598774794cea 619.2,235.2 10.4x10.4
+  picture 21x20 #7af7266ad852 631.2,233.6 16.8x16
+  picture 13x13 #598774794cea 619.2,251.2 10.4x10.4
+  picture 21x20 #d2abfdcdc2ec 631.2,249.6 16.8x16
+  picture 13x13 #598774794cea 619.2,267.2 10.4x10.4
+  picture 20x20 #380bd066fbe5 631.2,265.6 16x16
+  picture 13x13 #598774794cea 619.2,283.2 10.4x10.4
+  picture 25x20 #c78c5e0d26a5 631.2,281.6 20x16
+  place -1/0 167.2,130.4 690x442.5 None
+  place -2/0 831.7,137.9 18x18 None "Close"
+  place 1/0 174.4,160 81.6x17.6 None "Combat jobs"
+  place 1/1 260,160 81.6x17.6 None "Trade jobs"
+  place 1/2 344.8,160 81.6x17.6 None "Explore jobs"
+  place -4/0 435.7,160.4 173x18 None "Find jobs by name or sponsor"
+  place 4/1 612.8,160 89.6x17.6 None "Show only jobs of these levels (several at once)"
+  place 4/2 708,160 142.4x17.6 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 180.7,187.4 159.6x18 None "Sorted low to high. Click to reverse."
+  place 2/1 340.3,187.4 38x18 None "Sort by level"
+  place 2/2 378.3,187.4 87.4x18 None "Sort by sponsor"
+  place 2/3 465.7,187.4 95x18 None "Sort by reward"
+  place 3/0 177.7,206.9 386x16 None "Guard\nClick for the job's details"
+  place 3/1 177.7,222.9 386x16 None "Haul\nClick for the job's details"
+  place 3/2 177.7,238.9 386x16 None "Hunt the Chavez\nClick for the job's details"
+  place 3/3 177.7,254.9 386x16 None "Patrol\nClick for the job's details"
+  place 3/4 177.7,270.9 386x16 None "Patrol\nClick for the job's details"
+  place 3/5 177.7,286.9 386x16 None "deliver ore\nClick for the job's details"
+  place 5/0 612.8,181.6 90x118 None
+  place 6/0 614.3,184.6 87x16 None
+  place 6/1 614.3,200.6 87x16 None
+  place 6/2 614.3,216.6 87x16 None
+  place 6/3 614.3,232.6 87x16 None
+  place 6/4 614.3,248.6 87x16 None
+  place 6/5 614.3,264.6 87x16 None
+  place 6/6 614.3,280.6 87x16 None
+> "step 2: row"
+  =3
+  picture 22x22 #ec192853a134 832,137.6 17.6x17.6 opacity 0.45
+  picture 102x22 #892f864cf187 174.4,160 81.6x17.6 opacity 0.55
+  picture 51x20 #742c24499efd 195.2,162.4 40.8x16
+  =1
+  picture 102x22 #892f864cf187 260,160 81.6x17.6 opacity 0.55
+  picture 40x20 #57a5b37e50d7 284.8,162.4 32x16
+  picture 102x22 #892f864cf187 344.8,160 81.6x17.6 opacity 0.55
+  picture 52x20 #fc1043524184 364.8,162.4 41.6x16
+  =24
+  picture 1x1 #6ed280cc99e3 177.7,254.9 386x16
+  picture 42x20 #572215a35e5d 178.4,256 33.6x16
+  picture 21x20 #8ab4646d728d 337.6,256 16.8x16
+  picture 71x20 #0555ce0b7da2 376,256 56.8x16
+  picture 13x20 #c3fb7fc8e1d9 463.2,256 10.4x16
+  =10
+  place -1/0 167.2,130.4 690x442.5 None
+  place -2/0 831.7,137.9 18x18 None "Close"
+  place 1/0 174.4,160 81.6x17.6 None "Combat jobs"
+  place 1/1 260,160 81.6x17.6 None "Trade jobs"
+  place 1/2 344.8,160 81.6x17.6 None "Explore jobs"
+  place -4/0 435.7,160.4 173x18 None "Find jobs by name or sponsor"
+  place 4/1 612.8,160 89.6x17.6 None "Show only jobs of these levels (several at once)"
+  place 4/2 708,160 142.4x17.6 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 180.7,187.4 159.6x18 None "Sorted low to high. Click to reverse."
+  place 2/1 340.3,187.4 38x18 None "Sort by level"
+  place 2/2 378.3,187.4 87.4x18 None "Sort by sponsor"
+  place 2/3 465.7,187.4 95x18 None "Sort by reward"
+* "step 3: waits" 62 #fbe82e49527e
+* "step 3: the server answers" 82 #6092e577a596
+* "step 4: filter" 105 #a0264024d772
+* "step 5: goes into the search" 82 #ffd8952a320f
+* "step 5: types" 50 #6b9c469e761f
+* "step 5: search" 50 #6b9c469e761f
+* "step 6: filter" 73 #12a5d0979cc3
+* "step 9: more jobs" 76 #a328f3628a27
+* "step 10: more jobs" 82 #e4185772c507
+* "step 11: wheel" 84 #0cd2806fa28a
+* "step 12: column" 50 #1b759ef6084b
+* "step 16: goes into the search" 50 #1b759ef6084b
+* "step 16: types" 50 #1b759ef6084b
+* "step 16: search" 103 #08404f04553a
+* "step 17: goes into the search" 103 #1098709f8165
+* "step 17: types" 64 #74974a28b55a
+* "step 17: search" 64 #20b26994f4ee
+* "step 18: row" 48 #9862d10bd4eb
+* "step 21: more jobs" 48 #9862d10bd4eb
+* "step 23: more jobs" 48 #9862d10bd4eb
+* "step 24: goes into the search" 48 #6a2a090c1cf8
+* "step 24: types" 36 #29a90eb4d8c4
+* "step 24: search" 97 #5efaa1f0e4ee
+* "step 26: goes into the search" 97 #303e8fa734f4
+* "step 26: types" 36 #ffd2a4d879cb
+* "step 26: search" 36 #ffd2a4d879cb
+* "step 27: one goes" 36 #ffd2a4d879cb
+* "step 28: waits" 36 #ffd2a4d879cb
+* "step 28: the server answers" 42 #5b8a88d67e58
+* "step 29: one goes" 42 #5b8a88d67e58
+* "step 30: more jobs" 42 #5b8a88d67e58
+* "step 32: one goes" 42 #5b8a88d67e58
+* "step 33: more jobs" 42 #5b8a88d67e58
+* "step 34: goes into the search" 42 #5b8a88d67e58
+* "step 34: types" 42 #5b8a88d67e58
+* "step 34: search" 42 #5b8a88d67e58
+* "step 35: column" 42 #ccd782cb1aa5
+* "step 36: more jobs" 42 #ccd782cb1aa5
+* "step 37: goes into the search" 42 #ccd782cb1aa5
+* "step 37: types" 42 #ccd782cb1aa5
+* "step 37: search" 162 #5dcbceea4569
+* "step 38: column" 162 #22c908b2ecd6
+* "step 39: one goes" 162 #61d4e6bb6652
+* "step 40: goes into the search" 162 #191acfaadbf3
+* "step 40: types" 162 #6e70ec8f5bff
+* "step 40: search" 162 #b408c9d642fe
+* "step 41: way or accept" 162 #b408c9d642fe
+* "step 43: row" 134 #a3ea537a1675
+* "step 46: filter" 182 #af8987daaf41
+* "step 49: waits" 182 #af8987daaf41
+* "step 49: the server answers" 208 #6a2a3be453ae
+* "step 50: goes into the search" 160 #b17cc4d913e5
+* "step 50: types" 87 #6684bbcc4c53
+* "step 50: search" 160 #5e42199e6f46
+* "step 51: way or accept" 138 #c86708d6deb2
+* "step 53: one goes" 138 #c86708d6deb2
+* "step 56: one goes" 138 #c86708d6deb2
+* "step 57: column" 138 #c86708d6deb2
+* "step 58: waits" 138 #c86708d6deb2
+* "step 58: the server answers" 156 #30291d3bd219
+* "step 59: goes into the search" 156 #6cfbfd268893
+* "step 59: types" 38 #8baf5fbe5266
+* "step 59: search" 156 #30291d3bd219
+* "step 62: column" 156 #01c60e2dc914
+* "step 63: column" 156 #d18a003dab5c
+* "step 64: kind" 156 #d18a003dab5c
+* "step 65: filter" 204 #7451903614ad
+* "step 68: row" 133 #ef488e2a137c
+* "step 69: column" 133 #ef488e2a137c
+* "step 71: waits" 133 #ef488e2a137c
+* "step 71: the server answers" 166 #7ecde9922375
+* "step 72: column" 165 #d98da3a49ad9
+* "step 73: way or accept" 143 #23e8206efc69
+* "step 75: one goes" 138 #2b03c7eb4a3a
+* "step 78: way or accept" 138 #2b03c7eb4a3a
+* "step 79: way or accept" 138 #2b03c7eb4a3a
+* "step 81: filter" 161 #061023001385
+* "step 82: wheel" 163 #80932ae854b9
+* "step 83: goes into the search" 138 #b69c90593a44
+* "step 83: types" 138 #b69c90593a44
+* "step 83: search" 138 #2b03c7eb4a3a
+* "step 84: waits" 138 #2b03c7eb4a3a
+* "step 84: the server answers" 151 #e260cf920ad7
+* "step 85: goes into the search" 151 #631916b4365d
+* "step 85: types" 86 #870212d4c024
+* "step 85: search" 151 #e260cf920ad7
+* "step 86: row" 128 #0ad1412b71b5
+* "step 87: waits" 128 #0ad1412b71b5
+* "step 87: the server answers" 176 #cfa9b38c00d6
+* "step 88: way or accept" 155 #0550151283b0
+* "step 89: filter" 203 #b6e287f77844
+* "step 90: waits" 203 #b6e287f77844
+* "step 90: the server answers" 200 #29a4d140e106
+* "step 91: goes into the search" 152 #c459f120ff0c
+* "step 91: types" 141 #c4017bc7a9e1
+* "step 91: search" 141 #abb716e835f1
+* "step 93: row" 119 #f7fedec7ae94
+* "step 94: one goes" 119 #f7fedec7ae94
+* "step 95: filter" 142 #56b2821728d7
+* "step 96: filter" 119 #f7fedec7ae94
+* "step 97: column" 119 #f7fedec7ae94
+* "step 101: column" 119 #f7fedec7ae94
+* "step 102: one goes" 119 #f7fedec7ae94
+* "step 103: waits" 119 #f7fedec7ae94
+* "step 103: the server answers" 144 #f57d69d7b4f7
+* "step 104: row" 118 #a0e7afcb9daa
+* "step 105: wheel" 119 #bd1649d42130
+* "step 106: goes into the search" 118 #042ce263a3d6
+* "step 106: types" 36 #eceb2bb280eb
+* "step 106: search" 127 #458c26f2128b
+* "step 107: filter" 150 #0e8b7158e181
+* "step 108: wheel" 152 #9d9c71dfe585
+* "step 109: one goes" 152 #9d9c71dfe585
+* "step 111: more jobs" 160 #af1e2476f22c
+* "step 112: column" 135 #6e8fcbf5282f
+* "step 113: column" 135 #6e8fcbf5282f
+* "step 115: one goes" 135 #6e8fcbf5282f
+* "step 118: one goes" 135 #6e8fcbf5282f
+* "step 119: column" 135 #6e8fcbf5282f
+* "step 122: waits" 135 #6e8fcbf5282f
+* "step 122: the server answers" 184 #2df63c9c702e
+* "step 123: goes into the search" 184 #8b1926f753a5
+* "step 123: types" 170 #54723dc27dea
+* "step 123: search" 170 #78e999d3fcad
+* "step 124: filter" 218 #cb0ebc0a0388
+* "step 125: wheel" 220 #fbc8e6c39ccc
+* "step 126: one goes" 220 #fbc8e6c39ccc
+* "step 127: column" 171 #f2c03ac86ddc
+* "step 129: filter" 194 #215dbe78097d
+* "step 131: way or accept" 151 #30f7d2da8493
+* "step 134: one goes" 145 #adc6e31e0601
+* "step 135: way or accept" 145 #604d978f8229
+* "step 136: filter" 168 #36deac92dee1
+* "step 138: waits" 168 #36deac92dee1
+* "step 138: the server answers" 163 #4ce9e19f0660
+* "step 139: one goes" 163 #4ce9e19f0660
+* "step 140: row" 119 #0656e72c0d55
+* "step 142: column" 119 #0656e72c0d55
+* "step 143: wheel" 120 #e7c46794bfa7
+* "step 144: waits" 120 #e7c46794bfa7
+* "step 144: the server answers" 166 #5212f69fe6e5
+* "step 145: one goes" 161 #80f7eb188326
+* "step 146: column" 159 #d5e86df92872
+* "step 147: kind" 155 #7f097d5f4bc6
+* "step 148: column" 156 #f299cff79854
+* "step 149: goes into the search" 156 #5023ce760a3e
+* "step 149: types" 36 #5fddacd02b93
+* "step 149: search" 36 #04a9210c79b9
+* "step 150: kind" 36 #5411abea36cd
+* "step 152: kind" 36 #04a9210c79b9
+* "step 154: one goes" 36 #04a9210c79b9
+* "step 156: column" 36 #3f14f18cde64
+* "step 158: kind" 36 #3b63b3cae190
+* "step 159: one goes" 36 #3b63b3cae190
+* "step 161: column" 36 #a4c8b219eeb9
+* "step 162: filter" 56 #b0f05455071a
+* "step 163: kind" 36 #5411abea36cd
+* "step 165: one goes" 36 #5411abea36cd
+* "step 166: wheel" 37 #1289705cd4b6
+* "step 167: goes into the search" 36 #75914d15e4e4
+* "step 167: types" 36 #a24f88ad1045
+* "step 167: search" 36 #8c9db5d91795
+* "step 171: column" 36 #f382b47c9525
+* "step 172: filter" 59 #d88743b3c8dc
+* "step 173: filter" 84 #ba888e8eb9e6
+* "step 174: column" 36 #70f2d0159812
+* "step 175: kind" 36 #70f2d0159812
+* "step 176: kind" 36 #70f2d0159812
+* "step 177: goes into the search" 36 #6623caa2e2d8
+* "step 177: types" 36 #213a07c7aa98
+* "step 177: search" 36 #213a07c7aa98
+* "step 180: goes into the search" 36 #213a07c7aa98
+* "step 180: types" 36 #213a07c7aa98
+* "step 180: search" 36 #213a07c7aa98
+* "step 181: one goes" 36 #213a07c7aa98
+* "step 182: wheel" 37 #03734d6d4b2d
+* "step 184: column" 36 #43ba84d7517b
+* "step 185: filter" 59 #9239962cea1d
+* "step 188: column" 36 #1059b339bd04
+* "step 189: wheel" 37 #4394e60267bd
+* "step 190: goes into the search" 36 #1059b339bd04
+* "step 190: types" 36 #1059b339bd04
+* "step 190: search" 36 #1059b339bd04
+* "step 191: kind" 36 #1059b339bd04
+* "step 192: wheel" 37 #4394e60267bd
+* "step 194: wheel" 37 #9ad43fcc6bd3
+* "step 198: one goes" 37 #9ad43fcc6bd3
+* "step 199: goes into the search" 36 #1059b339bd04
+* "step 199: types" 36 #1059b339bd04
+* "step 199: search" 142 #41334a8f80cc
+* "step 200: one goes" 142 #41334a8f80cc
+* "step 201: row" 123 #51d7284cd08e
+* "step 202: waits" 123 #51d7284cd08e
+* "step 202: the server answers" 171 #17e33692b369
+* "step 203: column" 171 #f41c496cef64
+* "step 204: row" 123 #79b53fd6e301
+* "step 205: filter" 146 #eba20ee91da3
+* "step 207: column" 123 #79b53fd6e301
+* "step 208: goes into the search" 123 #90ee0d8489ac
+* "step 208: types" 52 #e998e44a30c8
+* "step 208: search" 52 #7bb839e0d974
+* "step 210: more jobs" 52 #7bb839e0d974
+* "step 211: column" 52 #7bb839e0d974
+* "step 212: column" 52 #7bb839e0d974
+* "step 215: goes into the search" 52 #e998e44a30c8
+* "step 215: types" 36 #dea7c4186865
+* "step 215: search" 131 #fb54e4950002
+* "step 217: goes into the search" 131 #c88deaacb403
+* "step 217: types" 74 #db86ae605c32
+* "step 217: search" 74 #a26c9779102f
+- 20059 more #96fb1274c581
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "step 1: more jobs"
+  =22
+  picture 98x19 #70fe586a0945 244,266 98x19
+  picture 20x19 #a435ad46809f 433,266 20x19
+  picture 32x19 #bb603bf47014 478,266 32x19
+  picture 20x19 #993025f87980 581,266 20x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 67x19 #b513a5efa2ea 244,286 67x19
+  picture 24x19 #269d097df8ff 433,286 24x19
+  picture 23x19 #e99a056dde65 478,286 23x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Hunt the Chavez\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "deliver ore\nClick for the job's details"
+- 4
+- 27
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "step 2: row"
+  =3
+  picture 21x21 #e0b28907217b 1019,183 21x21 opacity 0.45
+  picture 98x21 #b2dac32b8b51 240,210 98x21 opacity 0.55
+  picture 49x19 #5fc3cd97db43 264,212 49x19
+  =1
+  picture 98x21 #b2dac32b8b51 341,210 98x21 opacity 0.55
+  picture 38x19 #bf7f5b30f160 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21 opacity 0.55
+  picture 50x19 #55744124d09c 467,212 50x19
+  =15
+  picture 1x1 #6ed280cc99e3 243.444,284.667 456.889x20
+  picture 67x19 #96f96e48c7b6 244,286 67x19
+  picture 24x19 #0a2ac30a7d53 433,286 24x19
+  picture 23x19 #8a245cfcdc46 478,286 23x19
+  picture 69x19 #f6b1701a4abe 581,286 69x19
+  =13
+> "step 3: column"
+  =44
+* "step 4: filter" 55 #80d358bc9188
+* "step 6: filter" 44 #fa36bce0efcd
+* "step 9: one goes" 44 #fa36bce0efcd
+* "step 10: filter" 55 #80d358bc9188
+* "step 11: more jobs" 120 #bb18635ad90e
+* "step 12: filter" 82 #5dcfc16945c5
+* "step 13: more jobs" 86 #303cb771e5ee
+* "step 14: filter" 106 #f8b4812ada71
+* "step 15: more jobs" 113 #de78323ea882
+* "step 16: filter" 93 #dfdbf8257743
+* "step 19: column" 93 #dfdbf8257743
+* "step 20: goes into the search" 93 #4fc5427ab572
+* "step 20: types" 44 #ccba5cee5f02
+* "step 20: search" 93 #dfdbf8257743
+* "step 21: goes into the search" 93 #4fc5427ab572
+* "step 21: types" 85 #72a5ba334e38
+* "step 21: search" 85 #bf0fbb55ee5e
+* "step 25: more jobs" 102 #ac8b999267e8
+* "step 27: more jobs" 102 #ac8b999267e8
+* "step 29: more jobs" 105 #60862c159547
+* "step 30: one goes" 102 #a7676962f1ea
+* "step 32: more jobs" 106 #abf7e7804c4f
+* "step 33: column" 106 #abf7e7804c4f
+* "step 35: one goes" 106 #abf7e7804c4f
+* "step 36: waits" 106 #abf7e7804c4f
+* "step 36: the server answers" 129 #1603b97a1ca0
+* "step 37: row" 107 #8f3aff409047
+* "step 38: waits" 107 #8f3aff409047
+* "step 38: the server answers" 135 #d9437076a848
+* "step 39: more jobs" 144 #4a1d9cce45af
+* "step 40: column" 145 #4cfaeb3e2f59
+* "step 41: kind" 98 #58317fe1db5b
+* "step 44: row" 87 #6c757f7ab440
+* "step 46: more jobs" 91 #a5fd9d0f17a1
+* "step 48: goes into the search" 91 #a35cc4bb6e5d
+* "step 48: types" 91 #6566dd7720f1
+* "step 48: search" 91 #025379328942
+* "step 49: one goes" 87 #2c53c9c7c394
+* "step 50: wheel" 88 #6a5f27900a02
+* "step 51: column" 87 #2c53c9c7c394
+* "step 52: one goes" 87 #2c53c9c7c394
+* "step 53: goes into the search" 87 #7e30916e82c0
+* "step 53: types" 87 #c5e126761b53
+* "step 53: search" 87 #2c53c9c7c394
+* "step 54: more jobs" 87 #2c53c9c7c394
+* "step 55: wheel" 88 #6a5f27900a02
+* "step 56: one goes" 88 #6a5f27900a02
+* "step 59: waits" 88 #6a5f27900a02
+* "step 59: the server answers" 112 #e341f0ae3a6f
+* "step 60: more jobs" 123 #f78ae8fb18ff
+* "step 61: row" 95 #e107ae950d3d
+* "step 62: goes into the search" 95 #01de30222a42
+* "step 62: types" 36 #93f0a5368af0
+* "step 62: search" 36 #93f0a5368af0
+* "step 64: wheel" 37 #af62b6dfea83
+* "step 65: one goes" 37 #af62b6dfea83
+* "step 66: column" 36 #93f0a5368af0
+* "step 68: waits" 36 #93f0a5368af0
+* "step 68: the server answers" 47 #95abff9c4517
+* "step 69: goes into the search" 47 #95abff9c4517
+* "step 69: types" 47 #95abff9c4517
+* "step 69: search" 47 #95abff9c4517
+* "step 70: goes into the search" 47 #95abff9c4517
+* "step 70: types" 47 #95abff9c4517
+* "step 70: search" 47 #95abff9c4517
+* "step 71: wheel" 48 #63567f6bdf50
+* "step 72: column" 47 #f0fce60707b5
+* "step 73: filter" 70 #0f0bd7443403
+* "step 74: wheel" 72 #4a3f748b88c5
+* "step 79: kind" 47 #f0fce60707b5
+* "step 80: wheel" 48 #45d7a635dd17
+* "step 81: column" 47 #c581ef6ed26d
+* "step 82: goes into the search" 47 #c581ef6ed26d
+* "step 82: types" 47 #c581ef6ed26d
+* "step 82: search" 121 #90757f9f5e56
+* "step 83: row" 95 #e4b7dec5f449
+* "step 84: wheel" 96 #dbf4c4d18cd5
+* "step 86: filter" 143 #bd6796b98df7
+* "step 87: one goes" 143 #bd6796b98df7
+* "step 88: filter" 87 #4ad30496f32b
+* "step 89: wheel" 89 #385b38edc612
+* "step 90: waits" 89 #385b38edc612
+* "step 90: the server answers" 97 #88b1afc35a97
+* "step 91: kind" 47 #1d99eb11ba61
+* "step 92: wheel" 49 #f29acf580169
+* "step 93: wheel" 48 #7210b00b40f7
+* "step 94: filter" 70 #37c30ef0c484
+* "step 95: way or accept" 46 #1ebdb5fbcac7
+* "step 98: wheel" 47 #52414a238295
+* "step 99: filter" 94 #6f2389e1b121
+* "step 101: column" 46 #1ebdb5fbcac7
+* "step 102: filter" 69 #dc4ac3266eb9
+* "step 103: waits" 69 #dc4ac3266eb9
+* "step 103: the server answers" 67 #afb56e8eee6d
+* "step 105: wheel" 69 #90649d490924
+* "step 106: row" 40 #2dcad3ec1987
+* "step 108: wheel" 41 #1e1f8da716f0
+* "step 110: waits" 41 #1e1f8da716f0
+* "step 110: the server answers" 48 #8b70eb438329
+* "step 111: column" 47 #8ffc9b4ebc0e
+* "step 112: kind" 36 #b8b96ebc16f6
+* "step 115: kind" 40 #f3bc43ab4510
+* "step 117: row" 40 #4ea6bda787db
+* "step 118: column" 40 #4ea6bda787db
+* "step 119: goes into the search" 40 #475c15f4fb0a
+* "step 119: types" 40 #553f616e36c0
+* "step 119: search" 40 #6256705d2137
+* "step 120: goes into the search" 40 #553f616e36c0
+* "step 120: types" 40 #475c15f4fb0a
+* "step 120: search" 40 #4ea6bda787db
+* "step 122: filter" 88 #cf3f2090b874
+* "step 124: column" 40 #4ea6bda787db
+* "step 125: wheel" 41 #08b976ee25c9
+* "step 126: waits" 41 #08b976ee25c9
+* "step 126: the server answers" 69 #820b7fd9c5b9
+* "step 127: wheel" 69 #114d3e00dfae
+* "step 128: filter" 91 #ed20454b15d5
+* "step 130: kind" 36 #97232609f302
+* "step 132: filter" 59 #3219b562ad33
+* "step 133: goes into the search" 36 #ea5d8215f600
+* "step 133: types" 36 #a1dde65b1883
+* "step 133: search" 36 #a1dde65b1883
+* "step 134: wheel" 37 #0425ad8acb77
+* "step 143: goes into the search" 36 #a1dde65b1883
+* "step 143: types" 36 #a1dde65b1883
+* "step 143: search" 36 #97232609f302
+* "step 144: column" 36 #8a44fcadb958
+* "step 145: column" 36 #6dbfdcc2cda3
+* "step 147: kind" 36 #6dbfdcc2cda3
+* "step 148: goes into the search" 36 #38fd27be6a77
+* "step 148: types" 36 #6699c5a244c6
+* "step 148: search" 36 #6dbfdcc2cda3
+* "step 149: column" 36 #7cce2df23f22
+* "step 150: kind" 36 #306373df5d6c
+* "step 152: wheel" 37 #d6ba74b917e0
+* "step 154: column" 36 #dcef4aaa9960
+* "step 155: kind" 36 #dcef4aaa9960
+* "step 158: wheel" 37 #f2077b42214d
+* "step 160: filter" 59 #0bde186490bf
+* "step 162: filter" 36 #dcef4aaa9960
+* "step 163: one goes" 36 #dcef4aaa9960
+* "step 165: goes into the search" 36 #49e9938e97a5
+* "step 165: types" 36 #bee8a0f209f5
+* "step 165: search" 36 #dcef4aaa9960
+* "step 166: goes into the search" 36 #49e9938e97a5
+* "step 166: types" 36 #679fff7e85d0
+* "step 166: search" 36 #dcef4aaa9960
+* "step 168: goes into the search" 36 #49e9938e97a5
+* "step 168: types" 36 #679fff7e85d0
+* "step 168: search" 36 #dcef4aaa9960
+* "step 169: wheel" 37 #041f6bf5d3d2
+* "step 170: filter" 84 #7700ac623e84
+* "step 171: kind" 40 #ef05b62875e0
+* "step 174: goes into the search" 40 #e7e5e2c021e3
+* "step 174: types" 40 #f59c04afcbc4
+* "step 174: search" 40 #ef05b62875e0
+* "step 176: column" 40 #47f46eaae03a
+* "step 177: kind" 36 #7cce2df23f22
+* "step 179: filter" 84 #c5a81ab80493
+* "step 182: filter" 88 #c066b2ab3d25
+* "step 183: filter" 94 #b346539ea9e7
+* "step 184: filter" 69 #0a5eb0f73cee
+* "step 185: row" 45 #3f943f7f0f6f
+* "step 186: wheel" 46 #faaf945f3669
+* "step 187: goes into the search" 45 #216da38d2029
+* "step 187: types" 45 #1c6ed84423d3
+* "step 187: search" 45 #3f943f7f0f6f
+* "step 188: goes into the search" 45 #216da38d2029
+* "step 188: types" 36 #1ea6b8528cd8
+* "step 188: search" 45 #3f943f7f0f6f
+* "step 189: filter" 68 #0a648d4d1f9f
+* "step 190: filter" 45 #3f943f7f0f6f
+* "step 191: goes into the search" 45 #216da38d2029
+* "step 191: types" 36 #c80065fd5e6f
+* "step 191: search" 45 #3f943f7f0f6f
+* "step 194: more jobs" 45 #3f943f7f0f6f
+* "step 195: wheel" 46 #b15ed8040bd1
+* "step 196: one goes" 46 #b15ed8040bd1
+* "step 197: wheel" 46 #f42e8dc66b3d
+* "step 198: goes into the search" 45 #216da38d2029
+* "step 198: types" 36 #1ea6b8528cd8
+* "step 198: search" 36 #efdba52cc8f7
+* "step 199: wheel" 37 #d0b5acf060d7
+* "step 200: filter" 84 #f8b291f3cc37
+* "step 201: wheel" 86 #22cd6dddc3f4
+* "step 202: wheel" 86 #53c2c86cb72d
+* "step 203: one goes" 86 #53c2c86cb72d
+* "step 205: column" 36 #efdba52cc8f7
+* "step 207: wheel" 37 #d0b5acf060d7
+* "step 209: waits" 37 #d0b5acf060d7
+* "step 209: the server answers" 43 #c7fdda514fc4
+* "step 210: one goes" 43 #c7fdda514fc4
+* "step 211: goes into the search" 42 #28810fd1e7c1
+* "step 211: types" 42 #6380ae7b3f6e
+* "step 211: search" 47 #1ec798bbe402
+* "step 212: filter" 70 #e1717655fbfd
+* "step 213: one goes" 70 #e1717655fbfd
+* "step 214: filter" 47 #1ec798bbe402
+* "step 215: way or accept" 47 #1ec798bbe402
+* "step 216: filter" 95 #c7d088b864bb
+* "step 218: kind" 36 #c3abe255c896
+* "step 219: kind" 40 #220db442c61e
+- 14374 more #748bab7b5dc3
+== TheJumpsFollowTheShip
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]
+> "three jobs"
+  =22
+  picture 40x19 #2f9a0edbbc20 244,266 40x19
+  picture 13x19 #995cf8eafdc9 433,266 13x19
+  picture 32x19 #bb603bf47014 478,266 32x19
+  picture 31x19 #575e7399ee6d 581,266 31x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 33x19 #7a9fb011c561 244,286 33x19
+  picture 18x19 #b03b97bf8ec7 433,286 18x19
+  picture 25x19 #1c995128784d 478,286 25x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Guard\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "Hunt\nClick for the job's details"
+- 4
+- 27
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+> "three jumps"
+  =22
+  picture 1x1 #6ed280cc99e3 243.444,264.667 456.889x20
+  picture 40x19 #c6bbfeec3e83 244,266 40x19
+  picture 13x19 #f3ac97c41506 433,266 13x19
+  picture 32x19 #38b2967ca5d5 478,266 32x19
+  picture 31x19 #60c639c42128 581,266 31x19
+  picture 1x1 #f8de494d620f 243.444,284.667 456.889x20
+  picture 33x19 #7a9fb011c561 244,286 33x19
+  picture 18x19 #b03b97bf8ec7 433,286 18x19
+  picture 25x19 #1c995128784d 478,286 25x19
+  picture 69x19 #387378b2eab4 581,286 69x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  picture 45x21 #4629c54dfc88 717,246 45x21
+  picture 60x17 #54229fb4ecc3 717,561 60x17
+  picture 132x19 #2f6a4d100b6b 788,560 132x19
+  picture 95x17 #af3ab759c5c3 788,584 95x17
+  picture 107x23 #ad8ca12ce53a 924,580 107x23
+  picture 56x17 #e07f552b075d 950,584 56x17
+  picture 71x19 #d1021bc825e0 717,272 71x19
+  picture 43x17 #902d8f297bc3 717,609 43x17
+  picture 31x19 #45b4bb634abd 717,628 31x19
+  picture 107x27 #bebc19ef1860 924,654 107x27
+  picture 44x19 #1cc55b219993 956,659 44x19
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+  place 3/0 243.444,264.667 456.889x20 None "Guard\nClick for the job's details"
+  place 3/1 243.444,284.667 456.889x20 None "Hunt\nClick for the job's details"
+  place 7/0 924,580 107x23 None "a text of 27 #77770cff8624"
+  place 8/0 924,654 107x27 None "Accept this job"
+> "not yet"
+  =60
+* "one jump" 60 #7620ab15e4de
+* "here" 60 #3fa9cc32205a
+- 370 more #b4b0027442c9
+== TheNewsLieInTheirWindow
+--
+- EnbUiRect(X 182.4, Y 112, Width 660, Height 487.5)
+- 4
+- EnbUiRect(X 187.2, Y 120.8, Width 94.4, Height 16.8)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 816.8, Y 119.2, Width 17.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 189.9, Y 142, Width 645, Height 450)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 480, Y 360, Width 64.8, Height 16)
+- 1
+- ReadOnlyMemory`1()
+--
+- EnbUiRect(X 249, Y 153, Width 781.778, Height 577.444)
+- 4
+- EnbUiRect(X 255, Y 163, Width 112, Height 21)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 1001, Y 162, Width 21, Height 21)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 257.889, Y 188.556, Width 764, Height 533)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 601, Y 447, Width 77, Height 19)
+- 1
+- ReadOnlyMemory`1()
+== WhatRetailSaysStays
+--
+> "opened"
+  EnbOwnJobs 231,174 817.778x524.444
+  frame Window 231,174 817.778x524.444 by 0.889
+  picture 37x21 #4ffc2c2204f2 237,184 37x21
+  picture 21x21 #e0b28907217b 1019,183 21x21
+  picture 98x21 #b2dac32b8b51 240,210 98x21
+  picture 49x19 #f53f9440dc0a 264,212 49x19
+  picture 1x1 #118d28f3de63 243.444,229.111 90.889x1.778
+  picture 98x21 #b2dac32b8b51 341,210 98x21
+  picture 38x19 #3555a24bf1d9 371,212 38x19
+  picture 98x21 #b2dac32b8b51 443,210 98x21
+  picture 50x19 #76242ce1b4a6 467,212 50x19
+  frame Info 551.667,209.556 201.556x21.333 by 0.889
+  picture 46x19 #d17df1ed069f 556,212 46x19
+  picture 107x21 #6e436e248220 759,210 107x21
+  picture 58x19 #0502400f525c 783,212 58x19
+  picture 169x21 #0f065eed291b 871,210 169x21
+  picture 77x19 #ffebcbe41fda 917,212 77x19
+  frame Info 239.889,238 464x451.556 by 0.889
+  picture 34x17 #b03f8f775cbf 244,245 34x17
+  picture 32x17 #aef86b2b936f 433,245 32x17
+  picture 47x17 #96458db97e3e 478,245 47x17
+  picture 43x17 #a06d15db217c 581,245 43x17
+  picture 137x19 #4dc0ba38e635 244,266 137x19
+  frame Info 711,238 328.889x451.556 by 0.889
+  place -1/0 231,174 817.778x524.444 None
+  place -2/0 1018.556,182.889 21.333x21.333 None "Close"
+  place 1/0 240,210 98x21 None "Combat jobs"
+  place 1/1 341,210 98x21 None "Trade jobs"
+  place 1/2 443,210 98x21 None "Explore jobs"
+  place -4/0 551.667,209.556 201.556x21.333 None "Find jobs by name or sponsor"
+  place 4/1 759,210 107x21 None "Show only jobs of these levels (several at once)"
+  place 4/2 871,210 169x21 None "Show only jobs from these sponsors (several at once)"
+  place 2/0 247,241.556 188.907x21.333 None "Sorted low to high. Click to reverse."
+  place 2/1 435.907,241.556 44.978x21.333 None "Sort by level"
+  place 2/2 480.884,241.556 103.449x21.333 None "Sort by sponsor"
+  place 2/3 584.333,241.556 112.444x21.333 None "Sort by reward"
+- 4
+- 19
+- "mterm/frame"
+- EnbUiRect(X 231, Y 174, Width 817.778, Height 524.444)
+- "terminal/exit"
+- EnbUiRect(X 1018.556, Y 182.889, Width 21.333, Height 21.333)
+- "terminal/exit"
+- "terminal/exit"
+- ("terminal/exit", "Close")
+- "a text of 9 #8d0cca995b77"
+- EnbUiRect(X 240, Y 210, Width 98, Height 21)
+- "a text of 9 #8d0cca995b77"
+- "a text of 9 #8d0cca995b77"
+- ("a text of 9 #8d0cca995b77", "Combat jobs")
+- "a text of 9 #d8ca77c9a3d5"
+- EnbUiRect(X 341, Y 210, Width 98, Height 21)
+- "a text of 9 #d8ca77c9a3d5"
+- "a text of 9 #d8ca77c9a3d5"
+- ("a text of 9 #d8ca77c9a3d5", "Trade jobs")
+- "a text of 9 #4fc16aec1348"
+- EnbUiRect(X 443, Y 210, Width 98, Height 21)
+- "a text of 9 #4fc16aec1348"
+- "a text of 9 #4fc16aec1348"
+- ("a text of 9 #4fc16aec1348", "Explore jobs")
+- "mjobs/search"
+- EnbUiRect(X 551.667, Y 209.556, Width 201.556, Height 21.333)
+- "mjobs/search"
+- "mjobs/search"
+- ("mjobs/search", "Find jobs by name or sponsor")
+- "mjobs/level"
+- EnbUiRect(X 759, Y 210, Width 107, Height 21)
+- "mjobs/level"
+- "mjobs/level"
+- ("mjobs/level", "Show only jobs of these levels (several at once)")
+- "mjobs/sponsor"
+- EnbUiRect(X 871, Y 210, Width 169, Height 21)
+- "mjobs/sponsor"
+- "mjobs/sponsor"
+- ("mjobs/sponsor", "Show only jobs from these sponsors (several at once)")
+- "a text of 9 #7f0687b4c633"
+- EnbUiRect(X 247, Y 241.556, Width 188.907, Height 21.333)
+- "a text of 9 #7f0687b4c633"
+- "a text of 9 #7f0687b4c633"
+- ("a text of 9 #7f0687b4c633", "Sorted low to high. Click to reverse.")
+- "a text of 9 #c937ed8cb81a"
+- EnbUiRect(X 435.907, Y 241.556, Width 44.978, Height 21.333)
+- "a text of 9 #c937ed8cb81a"
+- "a text of 9 #c937ed8cb81a"
+- ("a text of 9 #c937ed8cb81a", "Sort by level")
+- "a text of 9 #4916582511e3"
+- EnbUiRect(X 480.884, Y 241.556, Width 103.449, Height 21.333)
+- "a text of 9 #4916582511e3"
+- "a text of 9 #4916582511e3"
+- ("a text of 9 #4916582511e3", "Sort by sponsor")
+- "a text of 9 #0d92436c9aae"
+- EnbUiRect(X 584.333, Y 241.556, Width 112.444, Height 21.333)
+- "a text of 9 #0d92436c9aae"
+- "a text of 9 #0d92436c9aae"
+- ("a text of 9 #0d92436c9aae", "Sort by reward")
+- ["6 0"]

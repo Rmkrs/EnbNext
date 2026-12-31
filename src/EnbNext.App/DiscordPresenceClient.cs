@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.IO.Pipes;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading.Channels;
 
@@ -17,13 +18,21 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
     private readonly Task worker;
     private DiscordPresenceActivity? desired;
     private int stopping,disposed;
+    // Wakes the worker's retry wait after five seconds, as a change would: one timer serves every retry.
+    private readonly Timer retryTimer;
     public DiscordPresenceClient():this(ConnectAsync){}
     internal DiscordPresenceClient(Func<CancellationToken,Task<Stream?>> connect)
-    {this.connect=connect;worker=Task.Run(RunAsync);}
+    {
+        this.connect=connect;
+        retryTimer=new(static state=>((Channel<byte>)state!).Writer.TryWrite(1),changed,Timeout.Infinite,Timeout.Infinite);
+        worker=Task.Run(RunAsync);
+    }
     public void SetActivity(DiscordPresenceActivity? value)
     {
         if(Volatile.Read(ref stopping)!=0)return;
-        if(Equals(Interlocked.Exchange(ref desired,value),value))return;
+        // An equal activity keeps the one already held.
+        if(Equals(Volatile.Read(ref desired),value))return;
+        Volatile.Write(ref desired,value);
         changed.Writer.TryWrite(0);
     }
     public async ValueTask DisposeAsync()
@@ -35,7 +44,7 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
         }
         await worker.ConfigureAwait(false);
         // The worker has retired every pending operation before returning.
-        if(Interlocked.Exchange(ref disposed,1)==0)stop.Dispose();
+        if(Interlocked.Exchange(ref disposed,1)==0){retryTimer.Dispose();stop.Dispose();}
     }
     private async Task RunAsync()
     {
@@ -47,7 +56,9 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
                 if(Volatile.Read(ref desired) is null)
                 {
                     if(Volatile.Read(ref stopping)!=0)return;
-                    await changed.Reader.WaitToReadAsync(stop.Token).ConfigureAwait(false);continue;
+                    // Without a token the channel's own waiter is reused; DisposeAsync writes after it sets stopping, so a
+                    // stop always wakes this wait.
+                    await changed.Reader.WaitToReadAsync().ConfigureAwait(false);continue;
                 }
                 try
                 {
@@ -57,10 +68,9 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
                 catch(Exception ex) when(IsUnavailable(ex)){}
                 if(Volatile.Read(ref stopping)!=0)return;
                 // Failed/absent Discord is optional. Retry quietly, never on the render thread.
-                using var retry=CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
-                retry.CancelAfter(TimeSpan.FromSeconds(5));
-                try{await changed.Reader.WaitToReadAsync(retry.Token).ConfigureAwait(false);}
-                catch(OperationCanceledException) when(!stop.IsCancellationRequested){}
+                retryTimer.Change(5000,Timeout.Infinite);
+                await changed.Reader.WaitToReadAsync().ConfigureAwait(false);
+                retryTimer.Change(Timeout.Infinite,Timeout.Infinite);
             }
         }
         catch(OperationCanceledException){}
@@ -153,24 +163,28 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
         or OperationCanceledException or JsonException or InvalidOperationException or ArgumentException;
     private static async Task<Stream?> ConnectAsync(CancellationToken token)
     {
-        string directory=Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR")??Environment.GetEnvironmentVariable("TMPDIR")
-            ??Environment.GetEnvironmentVariable("TMP")??Environment.GetEnvironmentVariable("TEMP")??"/tmp";
+        // A client connecting to a pipe nobody serves polls for it on a pool thread until its deadline:
+        // with Discord closed every attempt would spin through all ten names. Absent pipes are skipped;
+        // the pipe namespace is listed, not probed, so a served pipe sees no extra connection.
+        int served=OperatingSystem.IsWindows()?ServedPipes():-1;
+        if(served==0)return null;
         for(int index=0;index<10;index++)
         {
             token.ThrowIfCancellationRequested();
+            if((served&(1<<index))==0)continue;
             Stream? stream=null;Socket? socket=null;
             try
             {
                 using var deadline=CancellationTokenSource.CreateLinkedTokenSource(token);deadline.CancelAfter(100);
                 if(OperatingSystem.IsWindows())
                 {
-                    var pipe=new NamedPipeClientStream(".","discord-ipc-"+index,PipeDirection.InOut,PipeOptions.Asynchronous);
+                    var pipe=new NamedPipeClientStream(".",PipeNames[index],PipeDirection.InOut,PipeOptions.Asynchronous);
                     stream=pipe;await pipe.ConnectAsync(deadline.Token).ConfigureAwait(false);
                 }
                 else
                 {
                     socket=new(AddressFamily.Unix,SocketType.Stream,ProtocolType.Unspecified);
-                    await socket.ConnectAsync(new UnixDomainSocketEndPoint(Path.Combine(directory,"discord-ipc-"+index)),deadline.Token).ConfigureAwait(false);
+                    await socket.ConnectAsync(new UnixDomainSocketEndPoint(Path.Combine(SocketDirectory.Value,PipeNames[index])),deadline.Token).ConfigureAwait(false);
                     stream=new NetworkStream(socket,ownsSocket:true);socket=null;
                 }
                 return stream;
@@ -179,4 +193,23 @@ internal sealed class DiscordPresenceClient : IAsyncDisposable
         }
         return null;
     }
+    private static readonly string[] PipeNames=["discord-ipc-0","discord-ipc-1","discord-ipc-2","discord-ipc-3","discord-ipc-4",
+        "discord-ipc-5","discord-ipc-6","discord-ipc-7","discord-ipc-8","discord-ipc-9"];
+    private static readonly Lazy<string> SocketDirectory=new(()=>Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR")??Environment.GetEnvironmentVariable("TMPDIR")
+        ??Environment.GetEnvironmentVariable("TMP")??Environment.GetEnvironmentVariable("TEMP")??"/tmp");
+    private static readonly string[] PipePaths=[..PipeNames.Select(name=>@"\\.\pipe\"+name)];
+    private const int ErrorFileNotFound=2;
+    /// <summary>The served Discord pipes as bits by their digit (discord-ipc-0 is bit 0).</summary>
+    private static int ServedPipes()
+    {
+        int served=0;
+        // Each name is asked whether a server holds it (WaitNamedPipe opens no connection): a pipe nobody serves
+        // answers "not found" at once, a busy one times out after a millisecond and still counts as served.
+        for(int index=0;index<PipePaths.Length;index++)
+            if(WaitNamedPipeW(PipePaths[index],1) || Marshal.GetLastPInvokeError()!=ErrorFileNotFound)served|=1<<index;
+        return served;
+    }
+    [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true,ExactSpelling=true)]
+    [return:MarshalAs(UnmanagedType.Bool)]
+    private static extern bool WaitNamedPipeW(string name,uint timeout);
 }

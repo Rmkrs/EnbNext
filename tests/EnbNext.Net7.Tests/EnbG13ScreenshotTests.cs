@@ -1,6 +1,5 @@
 using System.Buffers.Binary;
 using System.Text;
-using EnbNext.App;
 using EnbNext.Assets;
 using EnbNext.Rendering;
 
@@ -68,36 +67,5 @@ public sealed class EnbG13ScreenshotTests
         Assert.Throws<InvalidDataException>(()=>EnbScreenshotOutput.Extent(65536,1,EnbScreenshotFormat.Tga));
         Assert.Throws<ArgumentOutOfRangeException>(()=>EnbScreenshotOutput.Extent(8,8,(EnbScreenshotFormat)3));
         Assert.Throws<ArgumentException>(()=>EnbScreenshotOutput.ConvertBgra(new byte[20],8,8,32,EnbScreenshotFormat.Bmp));
-    }
-
-    [Fact]
-    public void CaptureOptionKeepsCredentialsOpaqueAndDefaultsToFrames()
-    {
-        var defaults=StartupMovieCapture.Parse(["-CREATEMOVIE"]);
-        Assert.Equal("Frames",defaults.Prefix);Assert.Empty(defaults.Remaining);
-        var parsed=StartupMovieCapture.Parse(["--password","-CREATEMOVIE","-createmovie","folder/Take"]);
-        Assert.Equal("folder/Take",parsed.Prefix);Assert.Equal(new[]{"--password","-CREATEMOVIE"},parsed.Remaining);
-        Assert.Null(StartupMovieCapture.Parse([]).Prefix);
-        Assert.Equal("Take",StartupMovieCapture.Parse(["-CREATEMOVIETake","-CREATEMOVIE","Later"]).Prefix);
-    }
-
-    [Fact]
-    public void CaptureClockIgnoresWallAndSkipAdvances33_33_34AndHoldsPausePhase()
-    {
-        using var movie=new EnbRetailMovieRuntime(EnbRetailMovieScript.Parse("0 DEBUG_MODE\r\n"u8.ToArray()),new Scene(),true);
-        var clock=new EnbRetailMovieClock();
-        clock.Advance(movie,900,true);Assert.Equal(0u,movie.Milliseconds);
-        clock.Advance(movie,901,true);Assert.Equal(33u,movie.Milliseconds);
-        movie.Input(0x20);clock.Advance(movie,99999,true);Assert.Equal(33u,movie.Milliseconds);
-        movie.Input(0x6b);movie.Input(0x20);
-        clock.Advance(movie,1,true);Assert.Equal(66u,movie.Milliseconds);
-        clock.Advance(movie,800000,true);Assert.Equal(100u,movie.Milliseconds);
-        for(int i=0;i<27;i++)clock.Advance(movie,0,true);
-        Assert.Equal(1000u,movie.Milliseconds);
-    }
-    private sealed class Scene:IEnbRetailMovieScene
-    {
-        public bool Execute(string c,EnbRetailMovieArguments a,bool p,uint m)=>true;
-        public void Update(uint m){} public void PlaySoundtrack(string n){} public void ExpireEffect(int id){} public void CycleCamera(){} public void Dispose(){}
     }
 }

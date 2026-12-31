@@ -67,11 +67,6 @@
         "resolved": "9.0.9",
         "contentHash": "fNGvKct2De8ghm0Bpfq0iWthtzIWabgOTi+gJhNOPhNJIowXNEUE2eZNW/zNCzrHVA3PXg2yZ+3cWZndC2IqYA=="
       },
-      "NLayer": {
-        "type": "Transitive",
-        "resolved": "3.0.1",
-        "contentHash": "wmio64yT/zvjGlVaU6uWpjUaj3CkwfPcs2BngElCAc0LA/ORVaPOzqaaq4BGS6gqIp8fa3eZecnWLHUqnR436w=="
-      },
       "Silk.NET.Core": {
         "type": "Transitive",
         "resolved": "2.23.0",
@@ -102,24 +97,24 @@
       "enbnext.assets": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Installation": "[1.0.0, )"
+          "EnbNext.Installation": "[0.1.0, )",
+          "EnbNext.RetailMath": "[0.1.0, )"
         }
       },
       "enbnext.client": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Assets": "[1.0.0, )",
-          "EnbNext.Net7": "[1.0.0, )",
-          "EnbNext.Presentation": "[1.0.0, )",
-          "EnbNext.Protocol": "[1.0.0, )"
+          "EnbNext.Assets": "[0.1.0, )",
+          "EnbNext.Net7": "[0.1.0, )",
+          "EnbNext.Presentation": "[0.1.0, )"
         }
       },
       "enbnext.engine": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Client": "[1.0.0, )",
-          "EnbNext.Rendering.OpenGL": "[1.0.0, )",
-          "NLayer": "[3.0.1, )",
+          "EnbNext.Client": "[0.1.0, )",
+          "EnbNext.Rendering.OpenGL": "[0.1.0, )",
+          "EnbNext.RetailRender": "[0.1.0, )",
           "Silk.NET.OpenAL": "[2.23.0, )",
           "Silk.NET.OpenAL.Soft.Native": "[1.23.1, )"
         }
@@ -130,37 +125,40 @@
       "enbnext.net7": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Installation": "[1.0.0, )",
-          "EnbNext.Protocol": "[1.0.0, )",
-          "EnbNext.RetailMath": "[1.0.0, )"
+          "EnbNext.Installation": "[0.1.0, )",
+          "EnbNext.RetailMath": "[0.1.0, )"
         }
       },
       "enbnext.presentation": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Assets": "[1.0.0, )",
-          "EnbNext.Net7": "[1.0.0, )"
+          "EnbNext.Assets": "[0.1.0, )",
+          "EnbNext.Net7": "[0.1.0, )"
         }
-      },
-      "enbnext.protocol": {
-        "type": "Project"
       },
       "enbnext.rendering": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Assets": "[1.0.0, )",
-          "EnbNext.Presentation": "[1.0.0, )",
-          "EnbNext.RetailMath": "[1.0.0, )"
+          "EnbNext.Assets": "[0.1.0, )",
+          "EnbNext.Presentation": "[0.1.0, )",
+          "EnbNext.RetailMath": "[0.1.0, )"
         }
       },
       "enbnext.rendering.opengl": {
         "type": "Project",
         "dependencies": {
-          "EnbNext.Rendering": "[1.0.0, )"
+          "EnbNext.Rendering": "[0.1.0, )"
         }
       },
       "enbnext.retailmath": {
         "type": "Project"
+      },
+      "enbnext.retailrender": {
+        "type": "Project",
+        "dependencies": {
+          "EnbNext.Assets": "[0.1.0, )",
+          "EnbNext.RetailMath": "[0.1.0, )"
+        }
       }
     },
     "net10.0/linux-x64": {

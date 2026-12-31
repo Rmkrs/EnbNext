@@ -130,28 +130,5 @@ public sealed class UiLayoutProfileTests : IDisposable
         ui.Create("Visibility",false);Assert.True(ui.Save());Assert.True(ui.Visible(EnbUiGroup.Chat));Assert.False(ui.Preview(EnbUiGroup.Equipment));
         ui.Begin();Assert.False(ui.Preview(EnbUiGroup.Equipment));Assert.True(ui.Visible(EnbUiGroup.Chat));ui.Cancel();
     }
-    [Theory]
-    [InlineData(1920,1080,1d)]
-    [InlineData(2560,1440,1d)]
-    [InlineData(2560,1440,1.5)]
-    [InlineData(2560,1440,2d)]
-    public void EditorButtonInkFitsAtEverySupportedScale(int width,int height,double scale)
-    {
-        var paths=EnbNext.Assets.EnbInstalledAssetLocator.TryLocate();if(paths is null)return;
-        var assets=EnbNext.Assets.EnbRetailAssetBundle.Load(paths);
-        using var panel=new EnbNext.Rendering.EnbQuitPanel(assets,EnbFontEffectPalette.Load(assets.Paths.ClientIniDirectory));
-        var box=new EnbUiRect(100,100,140,30);
-        foreach(string text in new[]{"Group Finder","Duplicate","Rename","Delete","Default (locked)"})
-        {
-            var draw=panel.Control(text,"quit/BTTN02",box,text,new(width/scale,height/scale),scale);
-            var image=Assert.Single(draw.Images);var pixels=image.Raster.BgraPixels.AsSpan();
-            Assert.Equal(box,image.Clip);
-            for(int y=0;y<image.Raster.Height;y++)for(int x=0;x<image.Raster.Width;x++)if(pixels[(y*image.Raster.Width+x)*4+3]!=0)
-            {
-                double px=image.Bounds.Left+(x+.5)*image.Bounds.Width/image.Raster.Width,py=image.Bounds.Top+(y+.5)*image.Bounds.Height/image.Raster.Height;
-                Assert.True(px>=box.Left&&px<=box.Right&&py>=box.Top&&py<=box.Bottom,"Visible text must fit without relying on clipping.");
-            }
-        }
-    }
     public void Dispose(){if(Directory.Exists(directory))Directory.Delete(directory,true);}
 }

@@ -7,6 +7,7 @@ using Xunit;
 
 namespace EnbNext.Net7.Tests;
 
+[Collection(LoadSensitiveCollection.Name)]
 public sealed class EnbNextLagReportTests
 {
     // Frames start an hour ahead of now, clear of any hold.
@@ -158,6 +159,9 @@ public sealed class EnbNextLagReportTests
         string[] timeline = monitor.TimelineCsv().Split('\n', StringSplitOptions.RemoveEmptyEntries);
         Assert.StartsWith("utc,frames,fps", timeline[0], StringComparison.Ordinal);
         Assert.Equal(EnbLagMonitor.SecondCapacity + 1, timeline.Length);
+        // Each second also carries the garbage collector's work: collections per generation, pause and bytes allocated.
+        Assert.EndsWith(",gc_gen0,gc_gen1,gc_gen2,gc_pause_ms,allocated_kb", timeline[0], StringComparison.Ordinal);
+        Assert.All(timeline.Skip(1), row => Assert.Equal(16, row.Split(',').Length));
         string[] frames = monitor.FramesCsv().Split('\n', StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(EnbLagMonitor.FrameCapacity + 1, frames.Length);
         Assert.StartsWith("0.0,10.00,", frames[^1], StringComparison.Ordinal);
@@ -166,14 +170,14 @@ public sealed class EnbNextLagReportTests
     [Fact]
     public void PackageHoldsTheSummaryAndFilesWithoutTheNames()
     {
-        var summary = new JsonObject { ["trigger"] = new JsonObject { ["kind"] = "freeze" }, ["note"] = "Huronimous in Earth" };
+        var summary = new JsonObject { ["trigger"] = new JsonObject { ["kind"] = "freeze" }, ["note"] = "Tester in Earth" };
         byte[] package = EnbLagReport.Package(summary,
-            [("session.log", "RECONNECT: logging huronimous Smith in again from C:\\Users\\bjorn\\AppData"), ("frames.csv", "ms\n16\n")],
-            ["Huronimous Smith", "Huronimous", "bjorn", null, "ab"]);
+            [("session.log", "RECONNECT: logging tester Smith in again from /home/pilot/.local"), ("frames.csv", "ms\n16\n")],
+            ["Tester Smith", "Tester", "pilot", null, "ab"]);
         using var archive = new ZipArchive(new MemoryStream(package));
         Assert.Equal(["report.json", "session.log", "frames.csv"], archive.Entries.Select(e => e.FullName));
         string Read(string name) { using var reader = new StreamReader(archive.GetEntry(name)!.Open(), Encoding.UTF8); return reader.ReadToEnd(); }
-        Assert.Equal("RECONNECT: logging <name> in again from C:\\Users\\<name>\\AppData", Read("session.log"));
+        Assert.Equal("RECONNECT: logging <name> in again from /home/<name>/.local", Read("session.log"));
         Assert.Contains("<name> in Earth", Read("report.json"), StringComparison.Ordinal);
         Assert.Equal("freeze", JsonNode.Parse(Read("report.json"))!["trigger"]!["kind"]!.GetValue<string>());
         Assert.Equal("ms\n16\n", Read("frames.csv"));

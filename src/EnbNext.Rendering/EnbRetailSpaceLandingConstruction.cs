@@ -45,7 +45,7 @@ public static class EnbRetailSpaceLandingConstruction
     {
         R square=(R)v.X*v.X+(R)v.Y*v.Y+(R)v.Z*v.Z;
         if((float)square==0)return v;
-        R inverse=(double)EnbRetailLineCoalescing.ReciprocalSquareRoot((float)square);
+        R inverse=(double)EnbRetailReciprocal.ReciprocalSquareRoot((float)square);
         return new((float)((R)v.X*inverse),(float)((R)v.Y*inverse),(float)((R)v.Z*inverse));
     }
 }

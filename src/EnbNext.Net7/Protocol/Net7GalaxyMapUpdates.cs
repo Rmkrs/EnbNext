@@ -29,9 +29,10 @@ public static class Net7GalaxyMapUpdates
     private static Net7GalaxyMapData RetainOrder(Net7GalaxyMapData previous,Net7GalaxyMapData current)
         => ReferenceEquals(previous,current) ? previous : current with
         {
-            SystemOrder=(previous.SystemOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Systems.Select(s=>s.SystemHashId))).Retain(current.Systems.Select(s=>s.SystemHashId)),
-            SectorOrder=(previous.SectorOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Sectors.Select(s=>s.SectorHashId))).Retain(current.Sectors.Select(s=>s.SectorHashId)),
-            GateOrder=(previous.GateOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Gates.Select(s=>s.GateHashId))).Retain(current.Gates.Select(s=>s.GateHashId))
+            // A table the command left untouched keeps its order (an auxiliary-only command changes none).
+            SystemOrder=ReferenceEquals(previous.Systems,current.Systems) && previous.SystemOrder is {} systems ? systems : (previous.SystemOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Systems,static s=>s.SystemHashId)).Retain(current.Systems,static s=>s.SystemHashId),
+            SectorOrder=ReferenceEquals(previous.Sectors,current.Sectors) && previous.SectorOrder is {} sectors ? sectors : (previous.SectorOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Sectors,static s=>s.SectorHashId)).Retain(current.Sectors,static s=>s.SectorHashId),
+            GateOrder=ReferenceEquals(previous.Gates,current.Gates) && previous.GateOrder is {} gates ? gates : (previous.GateOrder ?? Net7GalaxyMapOrder.Empty.Retain(previous.Gates,static s=>s.GateHashId)).Retain(current.Gates,static s=>s.GateHashId)
         };
 
     private static Net7GalaxyMapData ApplyCore(Net7GalaxyMapData map, ReadOnlySpan<byte> payload)
@@ -54,28 +55,10 @@ public static class Net7GalaxyMapUpdates
         }
     }
 
-    // Current proxy 0040F270 requeues GalaxyMap.dat on each login completion.
-    // Retail ignores duplicate hashes, so this is a replay, not a catalog reset.
-    public static Net7GalaxyMapData ReplayLocalAsset(Net7GalaxyMapData map, Net7GalaxyMapData asset, Action<string>? rejected = null)
-    {
-        var previous=map;
-        if (!map.AuxiliaryBlob.AsSpan().SequenceEqual(asset.AuxiliaryBlob))
-            map = map with { AuxiliaryBlob = asset.AuxiliaryBlob.ToArray() };
-        void ApplyRecord(Func<Net7GalaxyMapData,Net7GalaxyMapData> add)
-        {
-            try { map = add(map); }
-            catch (InvalidDataException ex) { rejected?.Invoke(ex.Message); }
-        }
-        foreach (var system in asset.Systems) ApplyRecord(m => AddSystem(m, system));
-        foreach (var sector in asset.Sectors) ApplyRecord(m => AddSector(m, sector));
-        foreach (var gate in asset.Gates) ApplyRecord(m => AddGate(m, gate));
-        return RetainOrder(previous,map);
-    }
-
     private static Net7GalaxyMapData AddSystem(Net7GalaxyMapData map, Net7GalaxySystemRecord system)
     {
         // 00836F30/00837190/008373F0 ignore duplicate hashes.
-        if (map.Systems.Any(s => s.SystemHashId == system.SystemHashId)) return map;
+        foreach (var s in map.Systems) if (s.SystemHashId == system.SystemHashId) return map;
         uint id = Admit(map, system.Field0);
         var index = CopyIndex(map); index[id] = (1, system.SystemHashId);
         return map with { AllData = index, Systems = [..map.Systems, system with { Field0 = id }], RecordCount = Math.Max(Count(map), id + 1) };
@@ -83,7 +66,7 @@ public static class Net7GalaxyMapUpdates
 
     private static Net7GalaxyMapData AddSector(Net7GalaxyMapData map, Net7GalaxySectorRecord sector)
     {
-        if (map.Sectors.Any(s => s.SectorHashId == sector.SectorHashId)) return map;
+        foreach (var s in map.Sectors) if (s.SectorHashId == sector.SectorHashId) return map;
         uint id = Admit(map, sector.Field0);
         var index = CopyIndex(map); index[id] = (2, sector.SectorHashId);
         return map with { AllData = index, Sectors = [..map.Sectors, sector with { Field0 = id }], RecordCount = Math.Max(Count(map), id + 1) };
@@ -91,7 +74,7 @@ public static class Net7GalaxyMapUpdates
 
     private static Net7GalaxyMapData AddGate(Net7GalaxyMapData map, Net7GalaxyGateRecord gate)
     {
-        if (map.Gates.Any(g => g.GateHashId == gate.GateHashId)) return map;
+        foreach (var g in map.Gates) if (g.GateHashId == gate.GateHashId) return map;
         uint id = Admit(map, gate.GateHashId);
         var index = CopyIndex(map); index[id] = (3, gate.GateHashId);
         return map with { AllData = index, Gates = [..map.Gates, gate with { GateHashId = id }], RecordCount = Math.Max(Count(map), id + 1) };
@@ -111,7 +94,7 @@ public static class Net7GalaxyMapUpdates
 
     // 008365C0 (command 4 via 007A4C50) stores the count as MaxDataObjects; raw
     // 00836604/00836606 grow AllData only for a larger count. A smaller count keeps
-    // every slot: the presence reply bounds by the count, removal still finds them (MAP-D01).
+    // every slot: the presence reply bounds by the count, removal still finds them.
     public static Net7GalaxyMapData ResizeAllData(Net7GalaxyMapData map, uint count)
         => map with { AllData = CopyIndex(map), RecordCount = count };
 
@@ -119,27 +102,46 @@ public static class Net7GalaxyMapUpdates
     {
         var index = CopyIndex(map);
         uint count = Count(map);
+        // Every removed slot's hash is gathered first, then each kind's list is copied once without them (a hash
+        // removed twice leaves the same list as removing it once).
+        HashSet<uint>? systems = null, sectors = null, gates = null;
         for (int i = 0; i + 4 <= blob.Length; i += 4)
         {
             uint id = BinaryPrimitives.ReadUInt32LittleEndian(blob[i..]);
             if (!index.Remove(id, out var record)) continue;
             // 00836B70 removes only the hash entry owned by the occupied slot.
-            map = record.Kind switch
+            switch (record.Kind)
             {
-                1 => map with { Systems = map.Systems.Where(s => s.SystemHashId != record.Hash).ToArray() },
-                2 => map with { Sectors = map.Sectors.Where(s => s.SectorHashId != record.Hash).ToArray() },
-                3 => map with { Gates = map.Gates.Where(s => s.GateHashId != record.Hash).ToArray() },
-                _ => map
-            };
+                case 1: (systems ??= []).Add(record.Hash); break;
+                case 2: (sectors ??= []).Add(record.Hash); break;
+                case 3: (gates ??= []).Add(record.Hash); break;
+            }
         }
-        return map with { AllData = index, RecordCount = count };
+        return map with
+        {
+            AllData = index, RecordCount = count,
+            Systems = systems is null ? map.Systems : Without(map.Systems, systems, static s => s.SystemHashId),
+            Sectors = sectors is null ? map.Sectors : Without(map.Sectors, sectors, static s => s.SectorHashId),
+            Gates = gates is null ? map.Gates : Without(map.Gates, gates, static g => g.GateHashId)
+        };
+    }
+
+    private static T[] Without<T>(IReadOnlyList<T> records, HashSet<uint> removed, Func<T, uint> hash)
+    {
+        int kept = 0;
+        for (int i = 0; i < records.Count; i++) if (!removed.Contains(hash(records[i]))) kept++;
+        var result = new T[kept]; kept = 0;
+        for (int i = 0; i < records.Count; i++) if (!removed.Contains(hash(records[i]))) result[kept++] = records[i];
+        return result;
     }
 
     private static uint Count(Net7GalaxyMapData map)
     {
         if (map.RecordCount is { } retained) return retained;
-        ulong count = map.Systems.Select(s => s.Field0).Concat(map.Sectors.Select(s => s.Field0))
-            .Concat(map.Gates.Select(g => g.GateHashId)).Select(id => (ulong)id + 1).DefaultIfEmpty().Max();
+        ulong count = 0;
+        foreach (var s in map.Systems) count = Math.Max(count, (ulong)s.Field0 + 1);
+        foreach (var s in map.Sectors) count = Math.Max(count, (ulong)s.Field0 + 1);
+        foreach (var g in map.Gates) count = Math.Max(count, (ulong)g.GateHashId + 1);
         if (count > uint.MaxValue) throw new InvalidDataException("GalaxyMap record index overflow.");
         return (uint)count;
     }

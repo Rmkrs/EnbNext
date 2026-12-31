@@ -4,6 +4,7 @@
     <RootNamespace>EnbNext.Presentation</RootNamespace>
     <AssemblyName>EnbNext.Presentation</AssemblyName>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\EnbNext.Assets\EnbNext.Assets.csproj" />

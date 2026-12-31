@@ -1,5 +1,3 @@
-using EnbNext.Engine;
-
 namespace EnbNext.Net7.Tests;
 
 public sealed class EnbFactionKillReactionsTests
@@ -12,15 +10,4 @@ public sealed class EnbFactionKillReactionsTests
     [InlineData("Mordana", 1)] [InlineData("Pirate", .5)] [InlineData("V'Rix", 5)] [InlineData("PC", -.5)] [InlineData("TA", -.5)]
     public void EachColumnAddsUpToTheChartsNetChange(string killed, double net)
         => Assert.Equal(net, EnbFactionKillReactions.Net(killed), 3);
-
-    [Fact]
-    public void AFactionsDetailsAreItsColumnAndItsRow()
-    {
-        // What raises or lowers Centuriata Warriors (its row), the faction itself left out.
-        var changing = EnbFactionKillReactions.Changing("PW");
-        Assert.Equal(["JE", "Mordana", "Pirate", "V'Rix"], changing.Where(r => r.Multiplier > 0).Select(r => r.Killed).Order());
-        Assert.Equal(["PE", "PT", "TT"], changing.Where(r => r.Multiplier < 0).Select(r => r.Killed).Order());
-        Assert.DoesNotContain(changing, r => r.Killed == "PW");
-        Assert.Contains(EnbFactionKillReactions.Changing("TW"), r => r.Killed == "Alliance" && r.Estimated);
-    }
 }

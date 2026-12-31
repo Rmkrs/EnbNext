@@ -1,0 +1,16 @@
+enbnext-draw-trace 1
+scene hlod-ship
+frame 0
+object	1	hlod-ship	0	0
+frame 1
+object	1	hlod-ship	0	1
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY004	SPE01A.BODY004	SPE01A	4	root	0	0	1	0	1	0	0	0	0	1	0	0	0	0	1	0	99.93279	5.837703E-06	-1.3336108E-07	1
+draw	1	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY014	SPE01A.BODY014	SPE01A	3	root	0	1	1	0	1	0	0	0	0	1	0	0	0	0	1	0	105.5513	5.837703E-06	-1.3336108E-07	1
+frame 2
+object	1	hlod-ship	0	2
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY003	SPE01A.BODY003	SPE01A	4	root	0	0	2	0	1	0	0	0	0	1	0	0	0	0	1	0	99.93279	5.837703E-06	-1.3336108E-07	1
+draw	1	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY013	SPE01A.BODY013	SPE01A	3	root	0	1	2	0	1	0	0	0	0	1	0	0	0	0	1	0	105.5513	5.837703E-06	-1.3336108E-07	1
+frame 3
+object	1	hlod-ship	0	3
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY002	SPE01A.BODY002	SPE01A	4	root	0	0	3	0	1	0	0	0	0	1	0	0	0	0	1	0	99.93279	5.837703E-06	-1.3336108E-07	1
+draw	1	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY012	SPE01A.BODY012	SPE01A	3	root	0	1	3	0	1	0	0	0	0	1	0	0	0	0	1	0	105.5513	5.837703E-06	-1.3336108E-07	1

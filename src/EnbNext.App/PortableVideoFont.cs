@@ -1,3 +1,4 @@
+using EnbNext.Assets;
 using SkiaSharp;
 
 namespace EnbNext.App;
@@ -13,11 +14,11 @@ internal sealed class PortableVideoFont : EnbNext.Engine.IEnbVideoFont
     private readonly Dictionary<char, (int Width, byte[] Pixels)> _glyphs = [];
     private bool _disposed;
 
-    public PortableVideoFont()
+    // CreateFontW(-MulDiv(14, 96, 72)): a 19-pixel character height. Another family and size: a line of Next's own.
+    public PortableVideoFont(string family = "Arial", float size = 19f)
     {
-        _typeface = SKTypeface.FromFamilyName("Arial") ?? SKTypeface.Default;
-        // CreateFontW(-MulDiv(14, 96, 72)): a 19-pixel character height.
-        _font = new SKFont(_typeface, 19f) { Edging = SKFontEdging.Antialias, Subpixel = false };
+        _typeface = SKTypeface.FromFamilyName(family) ?? SKTypeface.Default;
+        _font = new SKFont(_typeface, size) { Edging = SKFontEdging.Antialias, Subpixel = false };
         var metrics = _font.Metrics;
         _ascent = (int)Math.Ceiling(-metrics.Ascent);
         _height = Math.Max(1, _ascent + (int)Math.Ceiling(metrics.Descent));
@@ -44,7 +45,7 @@ internal sealed class PortableVideoFont : EnbNext.Engine.IEnbVideoFont
         return _glyphs[value] = (width, pixels);
     }
 
-    public (EnbUiRaster Raster, int MeasuredWidth) Build(string? text, uint color) => VideoFontLayout.Build(text, color, _height, Glyph);
+    public (EnbTextureImage Texture, int MeasuredWidth) Build(string? text, uint color) => VideoFontLayout.Build(text, color, _height, Glyph);
 
     public void Dispose()
     {

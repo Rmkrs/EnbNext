@@ -3,8 +3,6 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using EnbNext.App;
-using EnbNext.Presentation;
-using Xunit;
 
 namespace EnbNext.Net7.Tests;
 
@@ -39,28 +37,6 @@ public sealed class DiscordPresenceTests
         Assert.Equal(space.StartedAt,dock.StartedAt);
         using var clear=JsonDocument.Parse(DiscordPresenceClient.ActivityPayload(null));
         Assert.Equal(JsonValueKind.Null,clear.RootElement.GetProperty("args").GetProperty("activity").ValueKind);
-    }
-    [Fact]
-    public void SessionPreservesElapsedAcrossHandoffsAndOptInButResetsAtLogout()
-    {
-        var session=new DiscordPresenceSession();
-        var pilot=new EnbNext.Client.Models.CharacterSummary(0,1,1,"Test","Pilot",0,0,0,50,50,50,1,"Earth",1,0,0,0);
-        EnbSceneSnapshot Scene(string name,bool docked=false,bool transition=false)=>new(0,0,1,null,null,transition,null,null!,[],null!,null!,[],[],null,null,[],[])
-            {LocationTransition=new(1,"Earth","Sol",name,docked?"":"Sol"),ActiveStarbaseId=docked?1u:null,Music=new(0,151,0)};
-        var first=session.Update(EnbNext.Client.ClientLifecycleState.InWorld,true,pilot,Scene("Earth"),new(),100);
-        Assert.Null(first); // The clock starts even while sharing is disabled.
-        first=session.Update(EnbNext.Client.ClientLifecycleState.InWorld,true,pilot,Scene("Earth"),new(true,true),120)!;
-        Assert.Equal(100,first.StartedAt);Assert.Contains("Test Pilot",first.State);Assert.Contains("151",first.State);
-        var transition=session.Update(EnbNext.Client.ClientLifecycleState.Redirecting,true,pilot,Scene("Earth Station",true,true),new(true,false),130)!;
-        Assert.Equal("Earth",transition.Details);Assert.DoesNotContain("Test Pilot",transition.State);
-        var station=session.Update(EnbNext.Client.ClientLifecycleState.InWorld,true,pilot,Scene("Earth Station",true),new(true),140)!;
-        Assert.Equal("Docked at Earth Station",station.Details);Assert.Equal(100,station.StartedAt);
-        var undock=session.Update(EnbNext.Client.ClientLifecycleState.InWorld,true,pilot,Scene("Earth"),new(true),150)!;
-        Assert.Equal("Earth",undock.Details);Assert.Equal(100,undock.StartedAt);
-        Assert.Null(session.Update(EnbNext.Client.ClientLifecycleState.CharacterSelection,true,pilot,null,new(true),160));
-        var second=session.Update(EnbNext.Client.ClientLifecycleState.InWorld,true,pilot,Scene("Mars"),new(true),200)!;
-        Assert.Equal(200,second.StartedAt);Assert.Equal("Mars",second.Details);
-        Assert.Null(session.Update(EnbNext.Client.ClientLifecycleState.Faulted,true,pilot,null,new(true),210));
     }
     [Fact]
     public void Utf8LimitsDoNotSplitCharacters()

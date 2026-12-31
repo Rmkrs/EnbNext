@@ -1,0 +1,144 @@
+== ASectorIsJoinedWithTheSameBytes
+--
+- "02"
+- 55600 bytes #1db7346427e4
+== ActionsAndItemsAreTheSame
+--
+- "2C"
+- 7200 bytes #900e1f5d7f83
+- "2D"
+- 11252 bytes #7af174af7357
+- "5A"
+- 5600 bytes #db61bee63c3c
+- "27"
+- 10400 bytes #ea9e39218a8f
+- "28"
+- 9200 bytes #5418e479c574
+- "29"
+- 5200 bytes #85353dd50606
+- "5D"
+- 3200 bytes #af6c69e2b32e
+- "18"
+- 4000 bytes #4fc92763ce5e
+- "57"
+- 5600 bytes #22fc230492c6
+- "58"
+- 5600 bytes #663d5a2e51df
+- "68"
+- 9832 bytes #6648dfb9727e
+== TheAccountsServerHearsWhatNextTellsIt
+--
+> "ticket"
+  "a text of 35 #63bab3e2f842"
+> "enter, delete, create"
+  "2004 000000030600746573746572"
+  "a text of 29 #d18d27b6a27f"
+  "a text of 1083 #a189ffb0afc8"
+== TheFlightIsTheSame
+--
+- "12"
+- 4000 bytes #29a862f55142
+- "13"
+- 4000 bytes #e2338d3fd712
+- "14"
+- 2800 bytes #57ade2a111bd
+- "51"
+- 4000 bytes #ada983a90262
+- "8D"
+- 2400 bytes #0c968aba4aab
+- "8F"
+- 2400 bytes #e05aa4f0b352
+- "8E"
+- 2800 bytes #93c4a9fe5f59
+- "9B"
+- 9568 bytes #4378261633ef
+== TheGlobalServerHearsWhatNextTellsIt
+--
+> "ticket"
+  "a text of 65 #4630ad52f95d"
+> "enter, delete, create"
+  "a text of 11 #b15ed1b11476"
+  "71 00000004"
+  "a text of 1081 #d45030c107d1"
+== TheGroupAndTheGuildAreTheSame
+--
+- "BC"
+- 5600 bytes #752943801435
+- "2E"
+- 4400 bytes #357c7bc71744
+- "C5"
+- 8298 bytes #c1dab2c957d4
+- "C9"
+- 2800 bytes #64bef07b7d66
+- "CD"
+- 9710 bytes #95dc27a86151
+- "D4"
+- 2400 bytes #e512c383be9f
+- "E8"
+- 2400 bytes #89397e7c4739
+- "EC"
+- 9378 bytes #e8760ae9fe35
+- "ED"
+- 9470 bytes #75fe1b2b0d7d
+== TheLooksOfThePersonAndTheShipAreTheSame
+--
+- "84"
+- 100148 bytes #7eee6aa127e3
+- "82"
+- 80000 bytes #97bc1f3931e2
+== TheMapAndTheSmallOnesAreTheSame
+--
+- "98"
+- 65246 bytes #4ac90b0f4add
+- "1A"
+- 5600 bytes #833d7909070c
+- "06"
+- 2400 bytes #a0e3e4185b84
+- "17"
+- 4000 bytes #a211f4ae745a
+- "44"
+- 2400 bytes #7180fddf986a
+== TheStationAndTheLaboratoryAreTheSame
+--
+- "4E"
+- 4400 bytes #f239643382aa
+- "79"
+- 4000 bytes #c8ea2cfcf958
+- "7A"
+- 4000 bytes #ca126588189b
+- "7B"
+- 4000 bytes #d22a822ae09b
+- "7C"
+- 4000 bytes #70bcdc5d6adc
+- "7E"
+- 4000 bytes #36da8584cad1
+- "80"
+- 4400 bytes #e9931f08042a
+- "86"
+- 4000 bytes #b703c828fa68
+- "87"
+- 4000 bytes #7f4f26103808
+- "9D"
+- 12000 bytes #88c806e89b25
+- "9F"
+- 5600 bytes #c617dc46ebb2
+- "B9"
+- 2400 bytes #3ff79ff918aa
+- "65"
+- 4000 bytes #97bd84a430e5
+== WhatIsSaidIsTheSame
+--
+- "33"
+- 45826 bytes #5fcf5da803da
+- "A3"
+- 21896 bytes #f725fba7142f
+- "5E"
+- 14170 bytes #ded3ce84672d
+- "C0"
+- 5600 bytes #108f6e1695bc
+- "A1"
+- 4000 bytes #a9ac1f9b880e
+- "55"
+- 2800 bytes #7166aa1dbe45
+- "88"
+- 53896 bytes #e7afaea3020c

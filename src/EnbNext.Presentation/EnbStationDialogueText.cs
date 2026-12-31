@@ -9,6 +9,8 @@ public static class EnbStationDialogueText
     // Preserve the wire text separately for speech/animation interpretation.
     public static string Display(string text)
     {
+        // Text without a slash command or the marker shows as it is.
+        if (text.IndexOf('/') < 0 && !text.Contains("?.", StringComparison.Ordinal)) return text;
         var result = new StringBuilder(text.Length);
         bool visible = true;
         for (int i = 0; i < text.Length; i++)

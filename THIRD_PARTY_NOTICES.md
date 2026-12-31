@@ -12,7 +12,7 @@ build (`LICENSE.txt` and `CREDITS.html` next to the client).
 | Chromium Embedded Framework (CEF) | 150.0.23+g4ccc4ca+chromium-150.0.7871.287 | BSD-3-Clause; bundled Chromium components under the licences listed in `CREDITS.html` | In-game web terminals; downloaded at build time |
 | SkiaSharp | 3.119.4 | MIT (Skia: BSD-3-Clause) | Host UI surfaces and screenshots |
 | HarfBuzzSharp | 8.3.1.3 | MIT (HarfBuzz: MIT-style "Old MIT") | Text shaping for SkiaSharp |
-| NLayer | 3.0.1 | MIT | MP3 decoding (managed, all platforms) |
+| NLayer (layer III decoder; portions courtesy of Fluendo S.A.) | 3.0.1 | MIT | MP3 decoding of the ported sound engine: moved into one block of memory in `src/EnbNext.Engine/EnbMp3Layer3*.cs`, with the licence text there |
 | Silk.NET.OpenAL | 2.23.0 | MIT | OpenAL bindings |
 | OpenAL Soft (via Silk.NET.OpenAL.Soft.Native) | 1.23.1 | LGPL-2.0-or-later | Audio output; loaded as a separate, replaceable native library |
 | .NET runtime and libraries | 10.0 | MIT | Runtime |

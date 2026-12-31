@@ -19,6 +19,37 @@ public sealed class EnbSettingsMirrorTests : IDisposable
     public EnbSettingsMirrorTests() => Directory.CreateDirectory(_folder);
     public void Dispose() { try { Directory.Delete(_folder, true); } catch (IOException) { } }
 
+    // A quiet step remembers both write times; settled, unchanged files are not read again, but a recent write is
+    // always read (a coarse file system can give a rewrite the same time) and a later time is always noticed.
+    [Fact]
+    public void QuietStepsSkipSettledFilesButNeverMissAWrite()
+    {
+        File.WriteAllText(Own("main"), Options("yes", "20"), Encoding.Latin1);
+        var main = GameOptions(); var alt = GameOptions();
+        main.Seed(Own("main"), Shared);
+        File.Copy(Own("main"), Own("alt"));
+        alt.Step(Own("alt"), Shared);
+        var old = DateTime.UtcNow.AddMinutes(-5);
+        foreach (string path in new[] { Own("alt"), Shared }) File.SetLastWriteTimeUtc(path, old);
+        Assert.Equal(EnbSettingsMirror.Change.None, alt.Step(Own("alt"), Shared));
+        // Settled and unchanged by time: the step answers from what it remembers.
+        File.WriteAllText(Shared, Options("no", "20"), Encoding.Latin1); File.SetLastWriteTimeUtc(Shared, old);
+        Assert.Equal(EnbSettingsMirror.Change.None, alt.Step(Own("alt"), Shared));
+        // A later time, still settled, is read.
+        File.SetLastWriteTimeUtc(Shared, old.AddSeconds(1));
+        Assert.Equal(EnbSettingsMirror.Change.Taken, alt.Step(Own("alt"), Shared));
+        Assert.Equal("no", Values(Own("alt"))["Camera_Warp"]);
+        // A recent shared write keeping the time the last quiet step saw is still read.
+        File.WriteAllText(Shared, Options("yes", "20"), Encoding.Latin1);
+        Assert.Equal(EnbSettingsMirror.Change.Taken, alt.Step(Own("alt"), Shared));
+        File.SetLastWriteTimeUtc(Own("alt"), old);
+        Assert.Equal(EnbSettingsMirror.Change.None, alt.Step(Own("alt"), Shared));
+        var recent = File.GetLastWriteTimeUtc(Shared);
+        File.WriteAllText(Shared, Options("no", "20"), Encoding.Latin1); File.SetLastWriteTimeUtc(Shared, recent);
+        Assert.Equal(EnbSettingsMirror.Change.Taken, alt.Step(Own("alt"), Shared));
+        Assert.Equal("no", Values(Own("alt"))["Camera_Warp"]);
+    }
+
     [Fact]
     public void AChangeOnAnyCharacterReachesTheOthersAndTheyKeepTheirOwnGraphics()
     {

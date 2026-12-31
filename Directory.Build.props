@@ -1,12 +1,17 @@
 <Project>
   <PropertyGroup>
     <EnbNextBuildCache>$(MSBuildThisFileDirectory).build</EnbNextBuildCache>
-    <LangVersion>latest</LangVersion>
+    <!-- Fixed, not latest: the installed SDK must not change what the code means. -->
+    <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- Release builds set the version from the tag (v0.1.0 -> 0.1.0). -->
     <Version>0.1.0</Version>
+  </PropertyGroup>
+  <!-- A package does not say where it was built: the compiler writes the path of its symbols and of the sources into each library. Only when it is published, for a debugger finds the sources by those paths. -->
+  <PropertyGroup Condition="'$(PublishReadyToRun)' == 'true'">
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
   </PropertyGroup>
   <Import Project="$(EnbNextWorkshopProps)" Condition="'$(EnbNextWorkshopProps)' != ''" />
 </Project>

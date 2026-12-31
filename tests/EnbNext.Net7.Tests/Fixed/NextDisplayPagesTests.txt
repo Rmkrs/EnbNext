@@ -1,0 +1,230 @@
+== AdvancedIsTodays
+--
+- 169
+- 112
+- 474
+- 313.569
+- 176.393
+- 292.177
+- 261
+- 307.962
+- 371.893
+- 292.177
+- 466.717
+- 307.962
+- 342
+- 233
+- 468
+- 236
+- 36
+- 134
+- 6
+- 176
+- 139
+- 192
+- 155
+- ("as it opens ", 0, True, 1)
+- ("as it opens ", 0, True)
+- 200
+- 162
+- 216
+- 178
+- ("as it opens ", 1, True, 1)
+- ("as it opens ", 1, False)
+- 200
+- 178
+- 216
+- 194
+- ("as it opens ", 2, True, 1)
+- ("as it opens ", 2, True)
+- 200
+- 194
+- 216
+- 210
+- ("as it opens ", 3, True, 1)
+- ("as it opens ", 3, False)
+- 200
+- 210
+- 216
+- 226
+- ("as it opens ", 4, True, 1)
+- ("as it opens ", 4, False)
+- 176
+- 226
+- 192
+- 242
+- ("as it opens ", 5, True, 1)
+- ("as it opens ", 5, True)
+- ("as it opens ", "a text of 23 #748e45a5eca8", True)
+- 176
+- 139
+- 192
+- 155
+- ("0 0 ", 0, True, 1)
+- ("0 0 ", 0, False)
+- 200
+- 162
+- 216
+- 178
+- ("0 0 ", 1, False, 0.33)
+- ("0 0 ", 1, False)
+- 200
+- 178
+- 216
+- 194
+- ("0 0 ", 2, False, 0.33)
+- ("0 0 ", 2, True)
+- 200
+- 194
+- 216
+- 210
+- ("0 0 ", 3, False, 0.33)
+- ("0 0 ", 3, False)
+- 306 more #281fbc319e65
+--
+- 169
+- 112
+- 474
+- 313.569
+- 176.393
+- 292.177
+- 261
+- 307.962
+- 371.893
+- 292.177
+- 466.717
+- 307.962
+- 342
+- 233
+- 468
+- 236
+- 36
+- 134
+- 6
+- 176
+- 139
+- 192
+- 155
+- ("as it opens ", 0, True, 1)
+- ("as it opens ", 0, True)
+- 200
+- 162
+- 216
+- 178
+- ("as it opens ", 1, True, 1)
+- ("as it opens ", 1, False)
+- 200
+- 178
+- 216
+- 194
+- ("as it opens ", 2, True, 1)
+- ("as it opens ", 2, True)
+- 200
+- 194
+- 216
+- 210
+- ("as it opens ", 3, True, 1)
+- ("as it opens ", 3, False)
+- 200
+- 210
+- 216
+- 226
+- ("as it opens ", 4, True, 1)
+- ("as it opens ", 4, False)
+- 176
+- 226
+- 192
+- 242
+- ("as it opens ", 5, True, 1)
+- ("as it opens ", 5, True)
+- ("as it opens ", "a text of 23 #748e45a5eca8", True)
+- 176
+- 139
+- 192
+- 155
+- ("0 0 ", 0, True, 1)
+- ("0 0 ", 0, False)
+- 200
+- 162
+- 216
+- 178
+- ("0 0 ", 1, False, 0.33)
+- ("0 0 ", 1, False)
+- 200
+- 178
+- 216
+- 194
+- ("0 0 ", 2, False, 0.33)
+- ("0 0 ", 2, True)
+- 200
+- 194
+- 216
+- 210
+- ("0 0 ", 3, False, 0.33)
+- ("0 0 ", 3, False)
+- 316 more #90d2612dbbd8
+== OnlyWithAWindowToChange
+--
+- 321.5
+- 200.288
+- 465.5
+- 216.073
+- "Advanced Graphics"
+== TheSizeAndWhoseItIs
+--
+- "System"
+- 361.25
+- 144.062
+- 31.25
+- "Character"
+- 434.375
+- 144.062
+- 46.25
+- "System"
+- 361.25
+- 144.062
+- 31.25
+- "Character"
+- 434.375
+- 144.062
+- 46.25
+- "Borderless"
+- EnbUiRect(X 265.393, Y 235.296, Width 101.607, Height 12.812)
+- "a text of 10 #3aca1a00e3a9"
+- EnbUiRect(X 265.393, Y 221.485, Width 101.607, Height 12.812)
+- "a text of 10 #6a9775d7021b"
+- EnbUiRect(X 265.393, Y 207.673, Width 101.607, Height 12.812)
+- "1003 x 700"
+- EnbUiRect(X 265.393, Y 193.862, Width 101.607, Height 12.812)
+- "a text of 10 #4fe6e7d6f2e0"
+- EnbUiRect(X 265.393, Y 180.05, Width 101.607, Height 12.812)
+- "a text of 10 #db58344027e7"
+- EnbUiRect(X 265.393, Y 166.238, Width 101.607, Height 12.812)
+- "a text of 10 #5f2b5b4a79c8"
+- EnbUiRect(X 265.393, Y 152.427, Width 101.607, Height 12.812)
+- "a text of 10 #55cbe7949381"
+- EnbUiRect(X 265.393, Y 138.615, Width 101.607, Height 12.812)
+- "a text of 10 #eb0179dd42d2"
+- EnbUiRect(X 265.393, Y 124.804, Width 101.607, Height 12.812)
+- "a text of 10 #71d99cae685d"
+- EnbUiRect(X 265.393, Y 110.992, Width 101.607, Height 12.812)
+- "a text of 10 #e164f59e9b59"
+- EnbUiRect(X 265.393, Y 97.181, Width 101.607, Height 12.812)
+- "a text of 10 #c6fd4c00efad"
+- EnbUiRect(X 265.393, Y 83.369, Width 101.607, Height 12.812)
+- "a text of 10 #b66ee042d81d"
+- EnbUiRect(X 265.393, Y 69.558, Width 101.607, Height 12.812)
+- "a text of 10 #04c70a96451f"
+- EnbUiRect(X 265.393, Y 55.746, Width 101.607, Height 12.812)
+- "a text of 10 #ad7f2807da3a"
+- EnbUiRect(X 265.393, Y 41.935, Width 101.607, Height 12.812)
+- "a text of 10 #ac92adf95aa8"
+- EnbUiRect(X 265.393, Y 28.123, Width 101.607, Height 12.812)
+- "a text of 10 #a44691bbdbe8"
+- EnbUiRect(X 265.393, Y 14.312, Width 101.607, Height 12.812)
+- "1280 x 720"
+- EnbUiRect(X 265.393, Y 0.5, Width 101.607, Height 12.812)
+- "a long name"
+- 434
+- 143.877
+- 63

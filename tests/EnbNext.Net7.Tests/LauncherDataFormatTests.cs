@@ -2,7 +2,6 @@ using System.Buffers.Binary;
 using EnbNext.Net7.Gameplay;
 using EnbNext.Net7.LocalData;
 using EnbNext.Net7.Protocol;
-using Xunit;
 
 namespace EnbNext.Net7.Tests;
 
@@ -48,14 +47,11 @@ public sealed class LauncherDataFormatTests
             var data = Net7LocalDataAssets.LoadFromFolder(root);
             Assert.Equal(0, data.CData.RecordCount);
             Assert.Single(data.GalaxyMap.AuxiliaryBlob);
-            Assert.Equal(0, Net7CDataCatalog.DecodePinnedCurrentAsset(cdata).RecordCount);
+            Assert.Equal(0, Net7CDataCatalog.Decode(cdata).RecordCount);
             File.WriteAllBytes(mapPath, [0]);
             var error = Assert.Throws<Net7LocalDataException>(() => Net7LocalDataAssets.LoadFromFolder(root));
             Assert.Contains(mapPath, error.Message);
             Assert.IsType<InvalidDataException>(error.InnerException);
-            var feedback = EnbNext.App.LoginFailureFeedback.Report(error, _ => { }, _ => Assert.Fail("Installation errors are expected player feedback."));
-            Assert.True(feedback.Expected);
-            Assert.Contains("Net-7", feedback.Message);
             File.Delete(mapPath);
             Assert.Contains(mapPath, Assert.Throws<Net7LocalDataException>(() => Net7LocalDataAssets.LoadFromFolder(root)).Message);
         }

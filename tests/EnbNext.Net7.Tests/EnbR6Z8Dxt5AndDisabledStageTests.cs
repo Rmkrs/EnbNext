@@ -30,24 +30,6 @@ public sealed class EnbR6Z8Dxt5AndDisabledStageTests
     }
 
     [Fact]
-    public void Dxt5DecoderPreservesAuthoredMipChain()
-    {
-        byte[] dds = BuildDxt5(8, 8, mipCount: 2, alpha0: 255, alpha1: 0, color0: 0x07E0, color1: 0x001F);
-
-        Assert.True(EnbRetailTextureDecoder.TryDecode(dds, "R6Z8_CHAIN.DDS", out EnbTextureImage image));
-        Assert.Equal(EnbTextureFormat.DdsDxt5, image.Format);
-        Assert.Collection(
-            image.MipLevels,
-            mip => Assert.Equal((8, 8), (mip.Width, mip.Height)),
-            mip => Assert.Equal((4, 4), (mip.Width, mip.Height)));
-
-        EnbTextureUploadMipPlan upload = EnbTextureUploadMipPlanner.Compile(
-            image,
-            EnbRenderTextureRuntimeSettings.RetailDefaults);
-        Assert.Equal(1, upload.UploadMipCount);
-    }
-
-    [Fact]
     public void UnsupportedDdsFourCcStillFailsClosed()
     {
         byte[] dds = BuildDxt5(4, 4, mipCount: 1, alpha0: 255, alpha1: 0, color0: 0xFFFF, color1: 0);

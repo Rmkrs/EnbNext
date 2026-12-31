@@ -1,0 +1,1645 @@
+== ThePageOfTheOptionsLooksTheSame
+--
+> "from the options"
+  EnbOwnChatDialog 361,259 302x127
+  frame Window 361,259 302x127 by 0.75
+  picture 113x18 #dd9a8e195f4a 366,267 113x18
+  picture 18x18 #a37277aab3a5 638,266 18x18
+  picture 10x10 #566c6448be15 372,290 10x10
+  picture 62x17 #15eed4268526 384,288 62x17
+  picture 10x10 #0ac756de3ce9 372,306 10x10
+  picture 77x17 #6f239bbe617a 384,304 77x17
+  picture 10x10 #566c6448be15 372,322 10x10
+  picture 55x17 #f0261347ac87 384,320 55x17
+  picture 10x10 #0ac756de3ce9 372,338 10x10
+  picture 100x17 #617d0543dd3b 384,336 100x17
+  picture 10x10 #566c6448be15 516,290 10x10
+  picture 107x17 #161ebc2eff34 530,288 107x17
+  picture 10x10 #0ac756de3ce9 516,306 10x10
+  picture 94x17 #be23f8740ae1 530,304 94x17
+  picture 10x10 #0ac756de3ce9 516,322 10x10
+  picture 49x17 #d19b98e1bca5 530,320 49x17
+  picture 50x18 #11f520febc2f 552,360 50x18
+  picture 20x17 #61ded9e9e04b 568,362 20x17
+  picture 50x18 #11f520febc2f 606,360 50x18
+  picture 38x17 #df6567194bea 612,362 38x17
+  place 1/0 361,259 302x127 None
+  place -2/0 638,266 18x18 None "Close"
+  place 6/0 368.5,287.5 142x16 None
+  place 6/1 368.5,303.5 142x16 None
+  place 6/2 368.5,319.5 142x16 None
+  place 6/3 368.5,335.5 142x16 None
+  place 6/4 513.5,287.5 142x16 None
+  place 6/5 513.5,303.5 142x16 None
+  place 6/6 513.5,319.5 142x16 None
+  place 3/2 552,360 50x18 None
+  place 3/3 606,360 50x18 None
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+> "a click"
+  =8
+  picture 10x10 #0ac756de3ce9 372,322 10x10
+  =24
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+> "again"
+  =33
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+- "a text of 11 #6376796f4110"
+- "a text of 10 #24e851e022d0"
+- "a text of 11 #448c4a9bf4a7"
+- "a text of 16 #5490677d389d"
+- "a text of 15 #c2e1ab752454"
+- "a text of 16 #b277e9c1d074"
+- "a text of 16 #123abc863f2b"
+== TheSwitchesAreAsToday
+--
+> "opened"
+  EnbOwnChatDialog 190.667,151.333 302x127
+  frame Window 190.667,151.333 302x127 by 0.75
+  picture 166x24 #ebf811ecba09 196,160.667 110.667x16
+  picture 27x27 #4b29d4a3a0be 467.333,158.667 18x18
+  picture 16x16 #c42134258c89 201.333,182.667 10.667x10.667
+  picture 90x22 #fb4dd1e0e0eb 216,181.333 60x14.667
+  picture 16x16 #c42134258c89 201.333,198.667 10.667x10.667
+  picture 112x22 #f5af198b6180 216,197.333 74.667x14.667
+  picture 16x16 #b8ad542a3163 201.333,214.667 10.667x10.667
+  picture 79x22 #9d330a84989b 216,213.333 52.667x14.667
+  picture 16x16 #c42134258c89 201.333,230.667 10.667x10.667
+  picture 146x22 #1c46c6e8ef2d 216,229.333 97.333x14.667
+  picture 16x16 #c42134258c89 346,182.667 10.667x10.667
+  picture 158x22 #884e53b47c71 360.667,181.333 105.333x14.667
+  picture 16x16 #b8ad542a3163 346,198.667 10.667x10.667
+  picture 137x22 #c166427c8432 360.667,197.333 91.333x14.667
+  picture 16x16 #b8ad542a3163 346,214.667 10.667x10.667
+  picture 71x22 #b3917b924ba8 360.667,213.333 47.333x14.667
+  picture 75x27 #795ff5ac16aa 382,252.667 50x18
+  picture 27x22 #7c48121a0304 398,255.333 18x14.667
+  picture 75x27 #795ff5ac16aa 435.333,252.667 50x18
+  picture 54x22 #9b076f089267 442,255.333 36x14.667
+  place 1/0 190.667,151.333 302x127 None
+  place -2/0 467.333,158.667 18x18 None "Close"
+  place 6/0 198.167,179.833 142x16 None
+  place 6/1 198.167,195.833 142x16 None
+  place 6/2 198.167,211.833 142x16 None
+  place 6/3 198.167,227.833 142x16 None
+  place 6/4 343.167,179.833 142x16 None
+  place 6/5 343.167,195.833 142x16 None
+  place 6/6 343.167,211.833 142x16 None
+  place 3/2 382,252.667 50x18 None
+  place 3/3 435.333,252.667 50x18 None
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 190.667, Y 151.333, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 467.333, Y 158.667, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 198.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 198.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 198.167, Y 211.833, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 198.167, Y 227.833, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 343.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 343.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 343.167, Y 211.833, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 382, Y 252.667, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 435.333, Y 252.667, Width 50, Height 18)
+> "mouse on 0"
+  =4
+  picture 16x16 #fd3a03746562 201.333,182.667 10.667x10.667
+  picture 90x22 #ed23dccd3ff0 216,181.333 60x14.667
+  =27
+  mouse on 6/0
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 190.667, Y 151.333, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 467.333, Y 158.667, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 198.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 198.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 198.167, Y 211.833, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 198.167, Y 227.833, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 343.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 343.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 343.167, Y 211.833, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 382, Y 252.667, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 435.333, Y 252.667, Width 50, Height 18)
+> "clicked 0"
+  =4
+  picture 16x16 #b8ad542a3163 201.333,182.667 10.667x10.667
+  picture 90x22 #fb4dd1e0e0eb 216,181.333 60x14.667
+  =27
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 190.667, Y 151.333, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 467.333, Y 158.667, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 198.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 198.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 198.167, Y 211.833, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 198.167, Y 227.833, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 343.167, Y 179.833, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 343.167, Y 195.833, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 343.167, Y 211.833, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 382, Y 252.667, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 435.333, Y 252.667, Width 50, Height 18)
+> "mouse on 1"
+  =6
+  picture 16x16 #fd3a03746562 201.333,198.667 10.667x10.667
+  picture 112x22 #3aa72d3a6102 216,197.333 74.667x14.667
+  =25
+  mouse on 6/1
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 190.667, Y 151.333, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 467.333, Y 158.667, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 198.167, Y 179.833, Width 142, Height 16)
+* "clicked 1" 33 #0dc3b7cddf99
+* "mouse on 2" 34 #7987cd62cd6b
+* "clicked 2" 33 #c7ca129beb95
+* "mouse on 3" 34 #383fd741dcbb
+* "clicked 3" 33 #bb74e6fcdae3
+* "mouse on 4" 34 #e0cb9051bcaf
+* "clicked 4" 33 #360ece862cb7
+* "mouse on 5" 34 #8a6534ea7036
+* "clicked 5" 33 #70fca23d6d52
+* "mouse on 6" 34 #af97b125bdb3
+* "clicked 6" 33 #e6aa32b7a387
+* "opened" 33 #e6aa32b7a387
+* "mouse on 0" 34 #2a817d73aa39
+* "clicked 0" 33 #e6aa32b7a387
+* "mouse on 3" 34 #c0511e631431
+* "clicked 3" 33 #e6aa32b7a387
+* "mouse on 4" 34 #adfdac84e2a0
+* "clicked 4" 33 #1540eae08a2b
+* "opened" 33 #e6aa32b7a387
+* "mouse on 0" 34 #2a817d73aa39
+* "clicked 0" 33 #ab7b9231a3e5
+* "opened" 33 #e6aa32b7a387
+* "mouse on 0" 34 #2a817d73aa39
+* "clicked 0" 33 #ab7b9231a3e5
+* "mouse on 2" 34 #41ae5b2f7541
+* "clicked 2" 33 #ab7b9231a3e5
+* "mouse on 3" 34 #8702b187677c
+* "clicked 3" 33 #5b4409b26bee
+* "turned by the client" 33 #86924e9f0931
+* "opened" 33 #86924e9f0931
+* "mouse on 0" 34 #829562e317fb
+* "clicked 0" 33 #5b4409b26bee
+* "mouse on 2" 34 #9adeef793e5e
+* "clicked 2" 33 #8f1443b7ac2b
+* "mouse on 4" 34 #5a095102541d
+* "clicked 4" 33 #76a7bec16d1a
+* "turned by the client" 33 #78bf32173400
+* "opened" 33 #86924e9f0931
+* "opened" 33 #86924e9f0931
+* "mouse on 0" 34 #829562e317fb
+* "clicked 0" 33 #5b4409b26bee
+* "mouse on 2" 34 #9adeef793e5e
+* "clicked 2" 33 #5b4409b26bee
+* "mouse on 4" 34 #7e7d68c01c9d
+* "clicked 4" 33 #116e3398fcdd
+* "mouse on 5" 34 #38580d45164c
+* "clicked 5" 33 #2e0b4d985a19
+* "mouse on 6" 34 #ff409370b597
+* "clicked 6" 33 #2e0b4d985a19
+* "turned by the client" 33 #d03a4453e4d6
+* "opened" 33 #86924e9f0931
+* "mouse on 0" 34 #829562e317fb
+* "clicked 0" 33 #5b4409b26bee
+* "mouse on 2" 34 #9adeef793e5e
+* "clicked 2" 33 #8f1443b7ac2b
+* "mouse on 5" 34 #2562bbe517a6
+* "clicked 5" 33 #2b71f334636b
+* "mouse on 6" 34 #4286cfd3ef20
+* "clicked 6" 33 #2d83ca081f8d
+* "opened" 33 #86924e9f0931
+* "opened" 33 #86924e9f0931
+* "mouse on 0" 34 #829562e317fb
+* "clicked 0" 33 #5b4409b26bee
+* "mouse on 2" 34 #9adeef793e5e
+* "clicked 2" 33 #8f1443b7ac2b
+* "mouse on 4" 34 #5a095102541d
+* "clicked 4" 33 #8f1443b7ac2b
+* "mouse on 5" 34 #2562bbe517a6
+* "clicked 5" 33 #2b71f334636b
+* "mouse on 6" 34 #4286cfd3ef20
+* "clicked 6" 33 #2d83ca081f8d
+* "turned by the client" 33 #50d745e6a844
+* "opened" 33 #50d745e6a844
+* "mouse on 5" 34 #1e3d51d9d1c6
+* "clicked 5" 33 #50d745e6a844
+* "opened" 33 #50d745e6a844
+* "mouse on 0" 34 #e54ce4766613
+* "clicked 0" 33 #2d83ca081f8d
+* "mouse on 1" 34 #dcbfe827d6cb
+* "clicked 1" 33 #73ccb4d4e092
+* "mouse on 3" 34 #b72c39a3e546
+* "clicked 3" 33 #73ccb4d4e092
+* "opened" 33 #73ccb4d4e092
+* "opened" 33 #73ccb4d4e092
+* "mouse on 0" 34 #f649fa76ebf1
+* "clicked 0" 33 #6a5e5968d500
+* "opened" 33 #73ccb4d4e092
+* "mouse on 3" 34 #b72c39a3e546
+* "clicked 3" 33 #d7e0e42370a3
+* "mouse on 6" 34 #a73fa5dfc9be
+* "clicked 6" 33 #d7e0e42370a3
+* "opened" 33 #73ccb4d4e092
+* "mouse on 4" 34 #51e5761ccd64
+* "clicked 4" 33 #9344757cfa92
+* "mouse on 6" 34 #81b1e1a11218
+* "clicked 6" 33 #801f22d8ac82
+* "turned by the client" 33 #9bd469c40a77
+* "opened" 33 #9bd469c40a77
+* "mouse on 1" 34 #ab5647d5e769
+* "clicked 1" 33 #9bd469c40a77
+* "mouse on 4" 34 #5f1ec0bdbdbe
+* "clicked 4" 33 #1de19cd73819
+* "mouse on 5" 34 #06a4a531352d
+* "clicked 5" 33 #c6b8f2560fd7
+* "opened" 33 #c6b8f2560fd7
+* "mouse on 0" 34 #3f567d4669f7
+* "clicked 0" 33 #489b8a45b496
+* "mouse on 3" 34 #f47df41eb483
+* "clicked 3" 33 #265b8320598b
+* "mouse on 4" 34 #0868fa80dbf8
+* "clicked 4" 33 #b8550c59f33c
+* "opened" 33 #c6b8f2560fd7
+* "opened" 33 #c6b8f2560fd7
+* "opened" 33 #c6b8f2560fd7
+* "mouse on 5" 34 #0c4613da9c22
+* "clicked 5" 33 #1de19cd73819
+* "mouse on 6" 34 #3cbc42ab1534
+* "clicked 6" 33 #6a5e5968d500
+* "opened" 33 #c6b8f2560fd7
+* "mouse on 1" 34 #0db7b50b2e50
+* "clicked 1" 33 #c6b8f2560fd7
+* "mouse on 5" 34 #0c4613da9c22
+* "clicked 5" 33 #1de19cd73819
+* "mouse on 6" 34 #3cbc42ab1534
+* "clicked 6" 33 #6a5e5968d500
+* "opened" 33 #6a5e5968d500
+* "mouse on 0" 34 #3bfd676fdd8e
+* "clicked 0" 33 #6a5e5968d500
+* "opened" 33 #6a5e5968d500
+* "mouse on 4" 34 #f001388eee2b
+* "clicked 4" 33 #01869d705136
+- 4408 more #f3e02a320d36
+--
+> "opened"
+  EnbOwnChatDialog 204,161.6 411x193
+  frame Window 204,161.6 411x193 by 0.75
+  picture 170x21 #11164c5c328a 208.8,170.4 136x16.8
+  picture 22x22 #ec192853a134 589.6,168.8 17.6x17.6
+  picture 91x20 #fa79c881a8c2 212,192 72.8x16
+  picture 102x20 #aebc35414c0e 352,192 81.6x16
+  picture 13x13 #598774794cea 214.4,211.2 10.4x10.4
+  picture 66x20 #9212f0a38d4d 228.8,208.8 52.8x16
+  picture 13x13 #598774794cea 214.4,227.2 10.4x10.4
+  picture 100x20 #8279c7553014 228.8,224.8 80x16
+  picture 13x13 #598774794cea 214.4,243.2 10.4x10.4
+  picture 42x20 #0c44655e45ce 228.8,240.8 33.6x16
+  picture 13x13 #18728f35c518 214.4,259.2 10.4x10.4
+  picture 36x20 #68f44d44d8bd 228.8,256.8 28.8x16
+  picture 13x13 #18728f35c518 214.4,275.2 10.4x10.4
+  picture 38x20 #c075cb5016c6 228.8,272.8 30.4x16
+  picture 13x13 #18728f35c518 354.4,211.2 10.4x10.4
+  picture 83x20 #6c91c9857fff 368.8,208.8 66.4x16
+  picture 13x13 #18728f35c518 354.4,227.2 10.4x10.4
+  picture 64x20 #ae3f667149e2 368.8,224.8 51.2x16
+  picture 13x13 #18728f35c518 354.4,243.2 10.4x10.4
+  picture 90x20 #d5b52f09dfb2 368.8,240.8 72x16
+  picture 13x13 #18728f35c518 354.4,259.2 10.4x10.4
+  picture 59x20 #422f99b2070d 368.8,256.8 47.2x16
+  picture 13x13 #18728f35c518 354.4,275.2 10.4x10.4
+  picture 48x20 #c25d902a23cb 368.8,272.8 38.4x16
+  picture 13x13 #18728f35c518 354.4,291.2 10.4x10.4
+  picture 72x20 #a5e1a3f5910c 368.8,288.8 57.6x16
+  picture 13x13 #598774794cea 354.4,307.2 10.4x10.4
+  picture 81x20 #984b9184717b 368.8,304.8 64.8x16
+  picture 13x13 #18728f35c518 485.6,211.2 10.4x10.4
+  picture 61x20 #c7ec004a9651 499.2,208.8 48.8x16
+  picture 13x13 #598774794cea 485.6,227.2 10.4x10.4
+  picture 45x20 #a2d28cdc86c0 499.2,224.8 36x16
+  picture 13x13 #18728f35c518 485.6,243.2 10.4x10.4
+  picture 67x20 #8cdf2edcd33b 499.2,240.8 53.6x16
+  picture 13x13 #18728f35c518 485.6,259.2 10.4x10.4
+  picture 52x20 #31c56cac36ae 499.2,256.8 41.6x16
+  picture 13x13 #598774794cea 485.6,275.2 10.4x10.4
+  picture 65x20 #04ef999df431 499.2,272.8 52x16
+  picture 13x13 #18728f35c518 485.6,291.2 10.4x10.4
+  picture 49x20 #9b791c746e6a 499.2,288.8 39.2x16
+  picture 62x22 #5bbd48d267eb 504.8,328.8 49.6x17.6
+  picture 23x20 #2e2b184205a9 520,331.2 18.4x16
+  picture 62x22 #5bbd48d267eb 557.6,328.8 49.6x17.6
+  picture 46x20 #0d47366d850e 564,331.2 36.8x16
+  place 1/0 204,161.6 411x193 None
+  place -2/0 589.6,168.8 17.6x17.6 None "Close"
+  place 6/0 211.5,208.1 128x16 None
+  place 6/3 211.5,224.1 128x16 None
+  place 6/6 211.5,240.1 128x16 None
+  place 6/9 211.5,256.1 128x16 None
+  place 6/12 211.5,272.1 128x16 None
+  place 6/1 351.5,208.1 128x16 None
+  place 6/2 351.5,224.1 128x16 None
+  place 6/4 351.5,240.1 128x16 None
+  place 6/5 351.5,256.1 128x16 None
+  place 6/7 351.5,272.1 128x16 None
+  place 6/8 351.5,288.1 128x16 None
+  place 6/10 351.5,304.1 128x16 None
+  place 6/11 482.5,208.1 128x16 None
+  place 6/13 482.5,224.1 128x16 None
+  place 6/14 482.5,240.1 128x16 None
+  place 6/16 482.5,256.1 128x16 None
+  place 6/17 482.5,272.1 128x16 None
+  place 6/19 482.5,288.1 128x16 None
+  place 3/2 504.8,328.8 49.6x17.6 None
+  place 3/3 557.6,328.8 49.6x17.6 None
+- 1
+- 44
+- "chatdialog/block"
+- EnbUiRect(X 204, Y 161.6, Width 411, Height 193)
+- "chatdialog/mclose"
+- EnbUiRect(X 589.6, Y 168.8, Width 17.6, Height 17.6)
+- "a text of 28 #db31f502b359"
+- EnbUiRect(X 211.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #2c4da37aadec"
+- EnbUiRect(X 211.5, Y 224.1, Width 128, Height 16)
+- "a text of 28 #e90d1fe33a39"
+- EnbUiRect(X 211.5, Y 240.1, Width 128, Height 16)
+- "a text of 28 #21e3a4a39280"
+- EnbUiRect(X 211.5, Y 256.1, Width 128, Height 16)
+- "a text of 28 #16805126d9fa"
+- EnbUiRect(X 211.5, Y 272.1, Width 128, Height 16)
+- "a text of 28 #09efc02d0e6e"
+- EnbUiRect(X 351.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #43e06a3813e9"
+- EnbUiRect(X 351.5, Y 224.1, Width 128, Height 16)
+- "a text of 28 #98241ea2c99b"
+- EnbUiRect(X 351.5, Y 240.1, Width 128, Height 16)
+- "a text of 28 #b549058a6bd7"
+- EnbUiRect(X 351.5, Y 256.1, Width 128, Height 16)
+- "a text of 28 #1d79c6c3d7d5"
+- EnbUiRect(X 351.5, Y 272.1, Width 128, Height 16)
+- "a text of 28 #6c72989e29bf"
+- EnbUiRect(X 351.5, Y 288.1, Width 128, Height 16)
+- "a text of 28 #6a23f2d84b1a"
+- EnbUiRect(X 351.5, Y 304.1, Width 128, Height 16)
+- "a text of 28 #50bff1239ec7"
+- EnbUiRect(X 482.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #0697b339ea91"
+- EnbUiRect(X 482.5, Y 224.1, Width 128, Height 16)
+- "a text of 28 #3f0ce94e110e"
+- EnbUiRect(X 482.5, Y 240.1, Width 128, Height 16)
+- "a text of 28 #d8d05df2a92a"
+- EnbUiRect(X 482.5, Y 256.1, Width 128, Height 16)
+- "a text of 28 #460b0f397ee4"
+- EnbUiRect(X 482.5, Y 272.1, Width 128, Height 16)
+- "a text of 28 #a2fdc91de926"
+- EnbUiRect(X 482.5, Y 288.1, Width 128, Height 16)
+- "a text of 23 #030947d08f94"
+- EnbUiRect(X 504.8, Y 328.8, Width 49.6, Height 17.6)
+- "a text of 27 #4ee8daa908f6"
+- EnbUiRect(X 557.6, Y 328.8, Width 49.6, Height 17.6)
+> "mouse on 0"
+  =6
+  picture 13x13 #6f232eb073cb 214.4,211.2 10.4x10.4
+  picture 66x20 #4f10024ae386 228.8,208.8 52.8x16
+  =60
+  mouse on 6/0
+- 1
+- 44
+- "chatdialog/block"
+- EnbUiRect(X 204, Y 161.6, Width 411, Height 193)
+- "chatdialog/mclose"
+- EnbUiRect(X 589.6, Y 168.8, Width 17.6, Height 17.6)
+- "a text of 28 #db31f502b359"
+- EnbUiRect(X 211.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #2c4da37aadec"
+- EnbUiRect(X 211.5, Y 224.1, Width 128, Height 16)
+- "a text of 28 #e90d1fe33a39"
+- EnbUiRect(X 211.5, Y 240.1, Width 128, Height 16)
+- "a text of 28 #21e3a4a39280"
+- EnbUiRect(X 211.5, Y 256.1, Width 128, Height 16)
+- "a text of 28 #16805126d9fa"
+- EnbUiRect(X 211.5, Y 272.1, Width 128, Height 16)
+- "a text of 28 #09efc02d0e6e"
+- EnbUiRect(X 351.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #43e06a3813e9"
+- EnbUiRect(X 351.5, Y 224.1, Width 128, Height 16)
+- "a text of 28 #98241ea2c99b"
+- EnbUiRect(X 351.5, Y 240.1, Width 128, Height 16)
+- "a text of 28 #b549058a6bd7"
+- EnbUiRect(X 351.5, Y 256.1, Width 128, Height 16)
+- "a text of 28 #1d79c6c3d7d5"
+- EnbUiRect(X 351.5, Y 272.1, Width 128, Height 16)
+- "a text of 28 #6c72989e29bf"
+- EnbUiRect(X 351.5, Y 288.1, Width 128, Height 16)
+- "a text of 28 #6a23f2d84b1a"
+- EnbUiRect(X 351.5, Y 304.1, Width 128, Height 16)
+- "a text of 28 #50bff1239ec7"
+- EnbUiRect(X 482.5, Y 208.1, Width 128, Height 16)
+- "a text of 28 #0697b339ea91"
+- EnbUiRect(X 482.5, Y 224.1, Width 128, Height 16)
+> "clicked 0"
+  =6
+  picture 13x13 #18728f35c518 214.4,211.2 10.4x10.4
+  picture 66x20 #9212f0a38d4d 228.8,208.8 52.8x16
+  =60
+> "mouse on 3"
+  =8
+  picture 13x13 #6f232eb073cb 214.4,227.2 10.4x10.4
+  picture 100x20 #fa7b82375233 228.8,224.8 80x16
+  =58
+  mouse on 6/3
+* "clicked 3" 68 #181fc3c86001
+* "mouse on 6" 69 #e0fb8460cfd6
+* "clicked 6" 68 #3892a518b556
+* "mouse on 9" 69 #1580aedf745e
+* "clicked 9" 68 #8f5dfdfc1b85
+* "mouse on 12" 69 #5035d4d5fe04
+* "clicked 12" 68 #a2e3c4773100
+* "mouse on 1" 69 #ed073e07843b
+* "clicked 1" 68 #5c9e6e3144c0
+* "mouse on 2" 69 #0efccb67a9c9
+* "clicked 2" 68 #87984e5b423c
+* "mouse on 4" 69 #8c134109ae1f
+* "clicked 4" 68 #1f686570f2e7
+* "mouse on 5" 69 #c75ef486b100
+* "clicked 5" 68 #82a2540459c9
+* "mouse on 7" 69 #72844c79c774
+* "clicked 7" 68 #8076998d55ed
+* "mouse on 8" 69 #ca9ff33a2b13
+* "clicked 8" 68 #cd68aa703bae
+* "mouse on 10" 69 #a262a1f8a4cc
+* "clicked 10" 68 #ed50b6c8c5db
+* "mouse on 11" 69 #4df4ca907d8c
+* "clicked 11" 68 #6a382a4e3ac1
+* "mouse on 13" 69 #237154e129c4
+* "clicked 13" 68 #fea71e23aa4d
+* "mouse on 14" 69 #53dfc1d3bad7
+* "clicked 14" 68 #19b3cd5d7581
+* "mouse on 16" 69 #f92ccba56a30
+* "clicked 16" 68 #5ed9ed9debbd
+* "mouse on 17" 69 #ae3f03335862
+* "clicked 17" 68 #1724c50478c7
+* "mouse on 19" 69 #09fc7a923bb1
+* "clicked 19" 68 #e30299eae8f6
+* "opened" 68 #e30299eae8f6
+* "mouse on 6" 69 #7df08c487211
+* "clicked 6" 68 #8026c428a052
+* "mouse on 4" 69 #431cdc733077
+* "clicked 4" 68 #89fb7b60f0a8
+* "mouse on 8" 69 #fd8527003345
+* "clicked 8" 68 #97d09bf390cb
+* "mouse on 10" 69 #2c57d00279d8
+* "clicked 10" 68 #f492ef21b141
+* "mouse on 17" 69 #19bf1e2b144d
+* "clicked 17" 68 #8a8b06e820bd
+* "opened" 68 #e30299eae8f6
+* "mouse on 0" 69 #a5a9cb44849d
+* "clicked 0" 68 #4b5a69c11e1d
+* "mouse on 1" 69 #adfbaccc7aad
+* "clicked 1" 68 #659694cd6da4
+* "mouse on 2" 69 #ef8dd5062f30
+* "clicked 2" 68 #ef589c252b84
+* "mouse on 8" 69 #4f7a8687e120
+* "clicked 8" 68 #6087ce1f1c9d
+* "mouse on 11" 69 #d63fd7cfc608
+* "clicked 11" 68 #8e7821f8de04
+* "mouse on 14" 69 #e76e50854bf3
+* "clicked 14" 68 #9856d1d9365e
+* "mouse on 19" 69 #7d10fa0a2f52
+* "clicked 19" 68 #110a1ff1ef3d
+* "opened" 68 #e30299eae8f6
+* "mouse on 3" 69 #e4a33b61067a
+* "clicked 3" 68 #cb5663c9e5b8
+* "mouse on 12" 69 #296f64853b33
+* "clicked 12" 68 #205773891b44
+* "mouse on 1" 69 #715013ab0786
+* "clicked 1" 68 #14aa11fb4e93
+* "mouse on 7" 69 #498d28714ba7
+* "clicked 7" 68 #7e94f5358ca0
+* "mouse on 13" 69 #3204ac699f3d
+* "clicked 13" 68 #07ee958a7d21
+* "mouse on 19" 69 #9341aa974b41
+* "clicked 19" 68 #7262748a13f7
+* "opened" 68 #7262748a13f7
+* "mouse on 12" 69 #6fe846af3000
+* "clicked 12" 68 #ea6770bf4a05
+* "mouse on 2" 69 #b99604c51c10
+* "clicked 2" 68 #ea6770bf4a05
+* "mouse on 4" 69 #a28588622aa9
+* "clicked 4" 68 #30b0c1772dc6
+* "turned by the client" 68 #457c82ae63c6
+* "opened" 68 #7262748a13f7
+* "mouse on 7" 69 #8064c527d083
+* "clicked 7" 68 #7971c02555d2
+* "mouse on 10" 69 #6c6dea7544eb
+* "clicked 10" 68 #eabddddb644d
+* "mouse on 13" 69 #bd1b251abada
+* "clicked 13" 68 #eabddddb644d
+* "mouse on 19" 69 #651c02d2a3b3
+* "clicked 19" 68 #85a13f20f445
+* "opened" 68 #85a13f20f445
+* "mouse on 3" 69 #1d481b028910
+* "clicked 3" 68 #85a13f20f445
+* "mouse on 1" 69 #44d1e111f382
+* "clicked 1" 68 #85a13f20f445
+* "mouse on 10" 69 #e40f7ebe168b
+* "clicked 10" 68 #1b6da851678e
+* "mouse on 13" 69 #1d80d61e70cc
+* "clicked 13" 68 #14aa11fb4e93
+* "mouse on 14" 69 #1db0cf6c076f
+* "clicked 14" 68 #9a4e325df68a
+* "mouse on 16" 69 #fa9aba112f4f
+* "clicked 16" 68 #130e3f2cddcd
+* "mouse on 17" 69 #c71889bc34c6
+* "clicked 17" 68 #c699a42a647a
+* "mouse on 19" 69 #cf199eb459df
+* "clicked 19" 68 #3f7cd1800db7
+* "opened" 68 #3f7cd1800db7
+* "mouse on 3" 69 #2b75e9a6b546
+* "clicked 3" 68 #c6807d6e06fb
+* "mouse on 5" 69 #243fd84a2271
+* "clicked 5" 68 #90379d372f5b
+* "mouse on 8" 69 #df8fea5d98cb
+* "clicked 8" 68 #90379d372f5b
+* "mouse on 10" 69 #eb6778235b89
+* "clicked 10" 68 #46deed8927a8
+* "opened" 68 #46deed8927a8
+* "mouse on 3" 69 #3b948759b8f5
+* "clicked 3" 68 #526b2e0b3a0c
+* "mouse on 6" 69 #e79dc237653e
+* "clicked 6" 68 #f85430cd55f8
+* "mouse on 9" 69 #946a8f96e86d
+* "clicked 9" 68 #bb0178513edd
+* "mouse on 4" 69 #8bb60981fca0
+* "clicked 4" 68 #9c7b73ef884b
+* "mouse on 5" 69 #cba8e609fb38
+* "clicked 5" 68 #68d3bf08973f
+* "mouse on 7" 69 #0f07323c2e56
+* "clicked 7" 68 #68d3bf08973f
+* "mouse on 10" 69 #d500f4aa5aca
+* "clicked 10" 68 #a30598452196
+* "mouse on 11" 69 #ac911a41b7d3
+* "clicked 11" 68 #5be51c85820d
+* "turned by the client" 68 #c87c60d8632f
+* "opened" 68 #46deed8927a8
+* "mouse on 9" 69 #4e76ea3ba749
+* "clicked 9" 68 #13eafa3d796c
+* "mouse on 12" 69 #22864956f377
+* "clicked 12" 68 #47ad983330af
+* "opened" 68 #47ad983330af
+* "mouse on 0" 69 #73982f2b927b
+* "clicked 0" 68 #a44256dfe9a1
+* "mouse on 9" 69 #63a8add31ccc
+* "clicked 9" 68 #1a1e626a1ebe
+* "mouse on 13" 69 #43276e69608e
+* "clicked 13" 68 #caf7e8080c66
+* "opened" 68 #47ad983330af
+* "mouse on 9" 69 #1f5ce2b31626
+* "clicked 9" 68 #47ad983330af
+* "mouse on 5" 69 #354712521524
+* "clicked 5" 68 #7fe268adf6f9
+* "mouse on 11" 69 #ed846d3c95a6
+* "clicked 11" 68 #7fe268adf6f9
+* "mouse on 13" 69 #1fb3e26e04ac
+* "clicked 13" 68 #4d5face39b65
+* "mouse on 16" 69 #5c245c260b9b
+* "clicked 16" 68 #30e930395f16
+* "turned by the client" 68 #665a4b814d94
+* "opened" 68 #47ad983330af
+* "mouse on 12" 69 #e310ca475df5
+* "clicked 12" 68 #13eafa3d796c
+* "mouse on 4" 69 #ed428be4ef90
+* "clicked 4" 68 #041494c25c0d
+* "mouse on 8" 69 #f54e331766ba
+* "clicked 8" 68 #461231f79199
+* "mouse on 14" 69 #7e4673dcf7b9
+* "clicked 14" 68 #e5b390989841
+* "mouse on 16" 69 #f2b28695309e
+* "clicked 16" 68 #8d37f464b6b1
+* "opened" 68 #47ad983330af
+* "mouse on 12" 69 #e310ca475df5
+* "clicked 12" 68 #13eafa3d796c
+* "mouse on 5" 69 #26dcb1d30512
+* "clicked 5" 68 #13eafa3d796c
+* "mouse on 11" 69 #22102d6cfc9a
+* "clicked 11" 68 #c01614b36e96
+* "mouse on 13" 69 #ad2f11490e97
+* "clicked 13" 68 #c6a53ec7c2ca
+* "mouse on 14" 69 #0862485696de
+* "clicked 14" 68 #a97a1367206b
+* "opened" 68 #a97a1367206b
+* "mouse on 1" 69 #1e059e3ddf64
+* "clicked 1" 68 #a8cfb3307bca
+* "mouse on 4" 69 #f79f68f9e9f1
+* "clicked 4" 68 #631f652a5367
+* "mouse on 5" 69 #8d2c09eb8499
+* "clicked 5" 68 #d65a60f37a9d
+* "mouse on 10" 69 #89b0dda14c77
+* "clicked 10" 68 #d65a60f37a9d
+* "mouse on 11" 69 #fb1184a10e83
+* "clicked 11" 68 #d58981c5f99a
+* "mouse on 13" 69 #d5d8db00f083
+* "clicked 13" 68 #c274a2956deb
+* "mouse on 14" 69 #e5480bc8b7d9
+* "clicked 14" 68 #daa45da71e83
+* "turned by the client" 68 #d78439b40c48
+* "opened" 68 #d78439b40c48
+* "mouse on 3" 69 #4b70801cb06d
+* "clicked 3" 68 #d78439b40c48
+* "mouse on 12" 69 #b725245c3965
+* "clicked 12" 68 #098f747ab29b
+* "mouse on 4" 69 #8548bdfda9a0
+* "clicked 4" 68 #e9a2ddeb6dbe
+* "mouse on 5" 69 #c98f5b4b3623
+* "clicked 5" 68 #e9a2ddeb6dbe
+* "mouse on 16" 69 #ceb588d97f99
+* "clicked 16" 68 #cb1a1b4dc1ed
+* "mouse on 19" 69 #f7374fef255d
+* "clicked 19" 68 #5f87bbf44a8e
+* "turned by the client" 68 #161eb565ac2d
+* "opened" 68 #161eb565ac2d
+* "mouse on 1" 69 #5194b894b36b
+* "clicked 1" 68 #81b62424d2e1
+* "mouse on 2" 69 #bc42b8749fb4
+* "clicked 2" 68 #879f7aa0934f
+* "mouse on 7" 69 #ebf061846b82
+* "clicked 7" 68 #1d4dd153e053
+* "mouse on 10" 69 #9fe4a6f42764
+* "clicked 10" 68 #2c8c5ea6bcfe
+* "mouse on 17" 69 #0ad74b9596fd
+* "clicked 17" 68 #2c8c5ea6bcfe
+* "opened" 68 #161eb565ac2d
+* "mouse on 0" 69 #754b8e318f0d
+* "clicked 0" 68 #5f87bbf44a8e
+* "mouse on 6" 69 #7c9c246c27ce
+* "clicked 6" 68 #4f4f14e97644
+* "mouse on 2" 69 #d1f4fe5d3d5c
+* "clicked 2" 68 #2097e4f82171
+* "mouse on 4" 69 #6ce83ab2fce6
+* "clicked 4" 68 #57bdf74bbe87
+* "mouse on 5" 69 #6d0c4dc5692e
+* "clicked 5" 68 #176e09abfded
+* "mouse on 7" 69 #9cb3a43fc493
+* "clicked 7" 68 #64759726bc44
+* "mouse on 10" 69 #5991603f00fc
+* "clicked 10" 68 #42d5ba55b474
+* "mouse on 16" 69 #e1e6e0bf3e0b
+* "clicked 16" 68 #42d5ba55b474
+* "mouse on 17" 69 #a18703aeffea
+* "clicked 17" 68 #4eb85fec4f9f
+* "mouse on 19" 69 #f41a34e2817d
+* "clicked 19" 68 #ed63f8bb0b9b
+* "opened" 68 #ed63f8bb0b9b
+* "mouse on 3" 69 #aa0734fd1c70
+* "clicked 3" 68 #254182dfa202
+* "mouse on 1" 69 #19ca06094fbc
+* "clicked 1" 68 #254182dfa202
+* "mouse on 11" 69 #d8e9c70edc51
+* "clicked 11" 68 #3391d3015fda
+* "mouse on 13" 69 #b11f6192f4a0
+* "clicked 13" 68 #64f3f8c3381b
+* "mouse on 14" 69 #d28ac135501b
+* "clicked 14" 68 #32cc776130d3
+* "mouse on 16" 69 #45c7eb13708b
+* "clicked 16" 68 #32cc776130d3
+* "mouse on 19" 69 #843260cdd8b1
+* "clicked 19" 68 #c3d4ae79c017
+* "opened" 68 #ed63f8bb0b9b
+* "mouse on 2" 69 #207c02dcede1
+* "clicked 2" 68 #92f1a77cb193
+* "mouse on 7" 69 #17453c9ed05f
+* "clicked 7" 68 #2dfba3550603
+* "mouse on 13" 69 #bdaf75353375
+* "clicked 13" 68 #5a32b4dbed9a
+* "turned by the client" 68 #215326edbd21
+* "opened" 68 #ed63f8bb0b9b
+* "mouse on 2" 69 #207c02dcede1
+* "clicked 2" 68 #92f1a77cb193
+* "mouse on 4" 69 #ae0d88d36ac4
+* "clicked 4" 68 #92f1a77cb193
+* "mouse on 5" 69 #6fb74b73eacd
+* "clicked 5" 68 #97b0f86ec54b
+* "mouse on 7" 69 #b069f6d4c1bf
+* "clicked 7" 68 #68dee649ade1
+* "mouse on 8" 69 #134213ce376c
+* "clicked 8" 68 #4c7971b27c21
+* "mouse on 14" 69 #b940f5eb7920
+* "clicked 14" 68 #e1c88a6ca049
+* "mouse on 16" 69 #073316fbaede
+* "clicked 16" 68 #11910e97c17f
+* "turned by the client" 68 #5dc2a87b7deb
+* "opened" 68 #5dc2a87b7deb
+* "mouse on 0" 69 #a0890646c3dd
+* "clicked 0" 68 #11910e97c17f
+* "mouse on 8" 69 #3fce1c3298de
+* "clicked 8" 68 #f0150f1e5552
+* "mouse on 13" 69 #e75ab4aeb3ec
+* "clicked 13" 68 #25bda6e85dbb
+* "opened" 68 #25bda6e85dbb
+* "mouse on 0" 69 #0af7802b0cce
+* "clicked 0" 68 #623804774634
+* "mouse on 9" 69 #70aff5f58481
+* "clicked 9" 68 #98fc9a4b2573
+* "mouse on 1" 69 #b65df2dd5761
+* "clicked 1" 68 #98fc9a4b2573
+* "mouse on 5" 69 #0b5ecfb92fdc
+* "clicked 5" 68 #fa99ea5f22ed
+* "mouse on 7" 69 #32413096a14d
+* "clicked 7" 68 #053667c38849
+* "mouse on 8" 69 #fff527d54d22
+* "clicked 8" 68 #8200d236c41c
+* "mouse on 16" 69 #182616baa543
+* "clicked 16" 68 #930a7ff4c34a
+* "mouse on 17" 69 #5346bfc41133
+* "clicked 17" 68 #908a78f0b076
+* "opened" 68 #25bda6e85dbb
+* "mouse on 4" 69 #05d3829274a7
+* "clicked 4" 68 #19ec2d5c2e6a
+* "mouse on 10" 69 #374b376ba5df
+* "clicked 10" 68 #9c52cbe7ea5c
+- 15566 more #6f369587a6a1
+--
+> "opened"
+  EnbOwnChatDialog 306,226 411x193
+  frame Window 306,226 411x193 by 0.75
+  picture 137x18 #65a05a07c242 310,234 137x18
+  picture 18x18 #a37277aab3a5 692,234 18x18
+  picture 74x17 #53abda025d44 314,256 74x17
+  picture 83x17 #e2730c7aeb8e 454,256 83x17
+  picture 10x10 #0ac756de3ce9 316,276 10x10
+  picture 54x17 #b30170c18bae 330,273 54x17
+  picture 10x10 #566c6448be15 316,292 10x10
+  picture 81x17 #c9cff886630f 330,289 81x17
+  picture 10x10 #0ac756de3ce9 316,308 10x10
+  picture 35x17 #903d2793e86d 330,305 35x17
+  picture 10x10 #566c6448be15 316,324 10x10
+  picture 30x17 #a1239ca19618 330,321 30x17
+  picture 10x10 #0ac756de3ce9 316,340 10x10
+  picture 32x17 #3dae0ef423ba 330,337 32x17
+  picture 10x10 #0ac756de3ce9 456,276 10x10
+  picture 68x17 #9e3cb4a25dc0 470,273 68x17
+  picture 10x10 #0ac756de3ce9 456,292 10x10
+  picture 53x17 #25d85d5719bd 470,289 53x17
+  picture 10x10 #566c6448be15 456,308 10x10
+  picture 73x17 #bd70b1f737f0 470,305 73x17
+  picture 10x10 #0ac756de3ce9 456,324 10x10
+  picture 48x17 #b983a6d9af9f 470,321 48x17
+  picture 10x10 #566c6448be15 456,340 10x10
+  picture 39x17 #f1b8346d0723 470,337 39x17
+  picture 10x10 #0ac756de3ce9 456,356 10x10
+  picture 59x17 #ffc1598daa07 470,353 59x17
+  picture 10x10 #0ac756de3ce9 456,372 10x10
+  picture 66x17 #99ac19125044 470,369 66x17
+  picture 10x10 #0ac756de3ce9 588,276 10x10
+  picture 50x17 #c081e59ed506 600,273 50x17
+  picture 10x10 #566c6448be15 588,292 10x10
+  picture 38x17 #87e56b5b3b08 600,289 38x17
+  picture 10x10 #566c6448be15 588,308 10x10
+  picture 55x17 #fc2963bd4e4c 600,305 55x17
+  picture 10x10 #566c6448be15 588,324 10x10
+  picture 43x17 #aa69d4a4f8f1 600,321 43x17
+  picture 10x10 #0ac756de3ce9 588,340 10x10
+  picture 53x17 #d31b715ab6c9 600,337 53x17
+  picture 10x10 #566c6448be15 588,356 10x10
+  picture 40x17 #81f2ec5e2c58 600,353 40x17
+  picture 50x18 #11f520febc2f 606,394 50x18
+  picture 20x17 #61ded9e9e04b 622,395 20x17
+  picture 50x18 #11f520febc2f 660,394 50x18
+  picture 38x17 #df6567194bea 666,395 38x17
+  place 1/0 306,226 411x193 None
+  place -2/0 692,234 18x18 None "Close"
+  place 6/0 313.5,272.5 128x16 None
+  place 6/3 313.5,288.5 128x16 None
+  place 6/6 313.5,304.5 128x16 None
+  place 6/9 313.5,320.5 128x16 None
+  place 6/12 313.5,336.5 128x16 None
+  place 6/1 453.5,272.5 128x16 None
+  place 6/2 453.5,288.5 128x16 None
+  place 6/4 453.5,304.5 128x16 None
+  place 6/5 453.5,320.5 128x16 None
+  place 6/7 453.5,336.5 128x16 None
+  place 6/8 453.5,352.5 128x16 None
+  place 6/10 453.5,368.5 128x16 None
+  place 6/11 584.5,272.5 128x16 None
+  place 6/13 584.5,288.5 128x16 None
+  place 6/14 584.5,304.5 128x16 None
+  place 6/16 584.5,320.5 128x16 None
+  place 6/17 584.5,336.5 128x16 None
+  place 6/19 584.5,352.5 128x16 None
+  place 3/2 606,394 50x18 None
+  place 3/3 660,394 50x18 None
+- 1
+- 44
+- "chatdialog/block"
+- EnbUiRect(X 306, Y 226, Width 411, Height 193)
+- "chatdialog/mclose"
+- EnbUiRect(X 692, Y 234, Width 18, Height 18)
+- "a text of 28 #db31f502b359"
+- EnbUiRect(X 313.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #2c4da37aadec"
+- EnbUiRect(X 313.5, Y 288.5, Width 128, Height 16)
+- "a text of 28 #e90d1fe33a39"
+- EnbUiRect(X 313.5, Y 304.5, Width 128, Height 16)
+- "a text of 28 #21e3a4a39280"
+- EnbUiRect(X 313.5, Y 320.5, Width 128, Height 16)
+- "a text of 28 #16805126d9fa"
+- EnbUiRect(X 313.5, Y 336.5, Width 128, Height 16)
+- "a text of 28 #09efc02d0e6e"
+- EnbUiRect(X 453.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #43e06a3813e9"
+- EnbUiRect(X 453.5, Y 288.5, Width 128, Height 16)
+- "a text of 28 #98241ea2c99b"
+- EnbUiRect(X 453.5, Y 304.5, Width 128, Height 16)
+- "a text of 28 #b549058a6bd7"
+- EnbUiRect(X 453.5, Y 320.5, Width 128, Height 16)
+- "a text of 28 #1d79c6c3d7d5"
+- EnbUiRect(X 453.5, Y 336.5, Width 128, Height 16)
+- "a text of 28 #6c72989e29bf"
+- EnbUiRect(X 453.5, Y 352.5, Width 128, Height 16)
+- "a text of 28 #6a23f2d84b1a"
+- EnbUiRect(X 453.5, Y 368.5, Width 128, Height 16)
+- "a text of 28 #50bff1239ec7"
+- EnbUiRect(X 584.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #0697b339ea91"
+- EnbUiRect(X 584.5, Y 288.5, Width 128, Height 16)
+- "a text of 28 #3f0ce94e110e"
+- EnbUiRect(X 584.5, Y 304.5, Width 128, Height 16)
+- "a text of 28 #d8d05df2a92a"
+- EnbUiRect(X 584.5, Y 320.5, Width 128, Height 16)
+- "a text of 28 #460b0f397ee4"
+- EnbUiRect(X 584.5, Y 336.5, Width 128, Height 16)
+- "a text of 28 #a2fdc91de926"
+- EnbUiRect(X 584.5, Y 352.5, Width 128, Height 16)
+- "a text of 23 #030947d08f94"
+- EnbUiRect(X 606, Y 394, Width 50, Height 18)
+- "a text of 27 #4ee8daa908f6"
+- EnbUiRect(X 660, Y 394, Width 50, Height 18)
+> "mouse on 0"
+  =6
+  picture 10x10 #42da0a35a2e5 316,276 10x10
+  picture 54x17 #47fd1385c9e8 330,273 54x17
+  =60
+  mouse on 6/0
+- 1
+- 44
+- "chatdialog/block"
+- EnbUiRect(X 306, Y 226, Width 411, Height 193)
+- "chatdialog/mclose"
+- EnbUiRect(X 692, Y 234, Width 18, Height 18)
+- "a text of 28 #db31f502b359"
+- EnbUiRect(X 313.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #2c4da37aadec"
+- EnbUiRect(X 313.5, Y 288.5, Width 128, Height 16)
+- "a text of 28 #e90d1fe33a39"
+- EnbUiRect(X 313.5, Y 304.5, Width 128, Height 16)
+- "a text of 28 #21e3a4a39280"
+- EnbUiRect(X 313.5, Y 320.5, Width 128, Height 16)
+- "a text of 28 #16805126d9fa"
+- EnbUiRect(X 313.5, Y 336.5, Width 128, Height 16)
+- "a text of 28 #09efc02d0e6e"
+- EnbUiRect(X 453.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #43e06a3813e9"
+- EnbUiRect(X 453.5, Y 288.5, Width 128, Height 16)
+- "a text of 28 #98241ea2c99b"
+- EnbUiRect(X 453.5, Y 304.5, Width 128, Height 16)
+- "a text of 28 #b549058a6bd7"
+- EnbUiRect(X 453.5, Y 320.5, Width 128, Height 16)
+- "a text of 28 #1d79c6c3d7d5"
+- EnbUiRect(X 453.5, Y 336.5, Width 128, Height 16)
+- "a text of 28 #6c72989e29bf"
+- EnbUiRect(X 453.5, Y 352.5, Width 128, Height 16)
+- "a text of 28 #6a23f2d84b1a"
+- EnbUiRect(X 453.5, Y 368.5, Width 128, Height 16)
+- "a text of 28 #50bff1239ec7"
+- EnbUiRect(X 584.5, Y 272.5, Width 128, Height 16)
+- "a text of 28 #0697b339ea91"
+- EnbUiRect(X 584.5, Y 288.5, Width 128, Height 16)
+> "clicked 0"
+  =6
+  picture 10x10 #566c6448be15 316,276 10x10
+  picture 54x17 #b30170c18bae 330,273 54x17
+  =60
+> "mouse on 3"
+  =8
+  picture 10x10 #aef4924f33d4 316,292 10x10
+  picture 81x17 #9ace969f9f2d 330,289 81x17
+  =58
+  mouse on 6/3
+* "clicked 3" 68 #0c694cc86333
+* "mouse on 6" 69 #30a28b60f6b1
+* "clicked 6" 68 #321277b7327e
+* "mouse on 9" 69 #dbac138f0c71
+* "clicked 9" 68 #ab75d2fee6d3
+* "mouse on 12" 69 #fc4b6587755f
+* "clicked 12" 68 #d00cde058a25
+* "mouse on 1" 69 #f2ba8d9c2feb
+* "clicked 1" 68 #9804496396fd
+* "mouse on 2" 69 #d45a59e3f1ee
+* "clicked 2" 68 #cde380fb23e7
+* "mouse on 4" 69 #afc5b3e641aa
+* "clicked 4" 68 #a046f6ccc891
+* "mouse on 5" 69 #2e67c118d51a
+* "clicked 5" 68 #494e5d6912a1
+* "mouse on 7" 69 #a4177b097864
+* "clicked 7" 68 #0ce0d9b2ae2f
+* "mouse on 8" 69 #41ee8267395c
+* "clicked 8" 68 #1c2e63c8438c
+* "mouse on 10" 69 #0c0d8a1b586f
+* "clicked 10" 68 #8c7a8968a6d6
+* "mouse on 11" 69 #63d82174ace7
+* "clicked 11" 68 #8998d8b777f9
+* "mouse on 13" 69 #1f8093a70e4e
+* "clicked 13" 68 #8bc64ec21877
+* "mouse on 14" 69 #a85b2079af1a
+* "clicked 14" 68 #7d9b63c2e815
+* "mouse on 16" 69 #141f9d7564d2
+* "clicked 16" 68 #40511ad7df95
+* "mouse on 17" 69 #953fc2ffdd98
+* "clicked 17" 68 #b1466c4cbe13
+* "mouse on 19" 69 #e05424b72332
+* "clicked 19" 68 #6700689821a2
+* "opened" 68 #6700689821a2
+* "mouse on 12" 69 #02a227fa177a
+* "clicked 12" 68 #2e67176216de
+* "mouse on 2" 69 #457c1c266c49
+* "clicked 2" 68 #6ef4a6291892
+* "mouse on 7" 69 #15a32449715b
+* "clicked 7" 68 #9e280bb84d7e
+* "mouse on 8" 69 #ed346828a9ff
+* "clicked 8" 68 #7b0922bc6ab1
+* "mouse on 13" 69 #82938bc06d58
+* "clicked 13" 68 #7b0922bc6ab1
+* "mouse on 14" 69 #0444fbb8f2a8
+* "clicked 14" 68 #7b0922bc6ab1
+* "mouse on 16" 69 #38932becf21c
+* "clicked 16" 68 #1c5bf4105cab
+* "mouse on 17" 69 #40c1fcb4fe1e
+* "clicked 17" 68 #caefaa33c766
+* "opened" 68 #6700689821a2
+* "mouse on 0" 69 #e986852bee0e
+* "clicked 0" 68 #6700689821a2
+* "mouse on 3" 69 #fe664f3c61fe
+* "clicked 3" 68 #2c8a00f2ce54
+* "mouse on 2" 69 #e81ce9db7300
+* "clicked 2" 68 #4cf9f0c8c562
+* "mouse on 4" 69 #8bb4c1617afd
+* "clicked 4" 68 #4cf9f0c8c562
+* "mouse on 11" 69 #09a8bb50ee59
+* "clicked 11" 68 #6cc6202c83af
+* "mouse on 17" 69 #47c4b432daea
+* "clicked 17" 68 #6cc6202c83af
+* "turned by the client" 68 #020bffad7172
+* "opened" 68 #6700689821a2
+* "mouse on 6" 69 #68ad00477fa3
+* "clicked 6" 68 #6700689821a2
+* "mouse on 9" 69 #9c4bd47f9cfc
+* "clicked 9" 68 #13e8fc877824
+* "mouse on 4" 69 #0da77399a91d
+* "clicked 4" 68 #13e8fc877824
+* "mouse on 5" 69 #ec75f3c9b6f0
+* "clicked 5" 68 #971d04dc820d
+* "mouse on 10" 69 #a5263d69b746
+* "clicked 10" 68 #971d04dc820d
+* "mouse on 14" 69 #9b8b8caeee49
+* "clicked 14" 68 #93ee828dccee
+* "opened" 68 #93ee828dccee
+* "mouse on 6" 69 #e4518032d1c7
+* "clicked 6" 68 #93ee828dccee
+* "mouse on 9" 69 #8e69332dc206
+* "clicked 9" 68 #93ee828dccee
+* "mouse on 12" 69 #748c5c804805
+* "clicked 12" 68 #2b97e54be375
+* "mouse on 1" 69 #eca253cdb566
+* "clicked 1" 68 #2b97e54be375
+* "mouse on 8" 69 #55ff0301aaac
+* "clicked 8" 68 #d617085cd8c2
+* "mouse on 13" 69 #a220c280e564
+* "clicked 13" 68 #1ee85250f857
+* "mouse on 14" 69 #6c190ec362c1
+* "clicked 14" 68 #c5e5bb38b34c
+* "mouse on 16" 69 #e492a24fca84
+* "clicked 16" 68 #c5e5bb38b34c
+* "turned by the client" 68 #6086b3e72c25
+* "opened" 68 #6086b3e72c25
+* "mouse on 3" 69 #3ba61d4ff8e1
+* "clicked 3" 68 #32a1eec8ea54
+* "mouse on 12" 69 #25ec81e3e5f3
+* "clicked 12" 68 #64701686bade
+* "mouse on 2" 69 #813791e8ad26
+* "clicked 2" 68 #90dfef86ad77
+* "mouse on 5" 69 #b7e8f7e69a8c
+* "clicked 5" 68 #2f24eace1025
+* "mouse on 8" 69 #307ba67a99a9
+* "clicked 8" 68 #61a8674432ef
+* "mouse on 13" 69 #05dc1c0a66f7
+* "clicked 13" 68 #d6a69abb73e0
+* "mouse on 17" 69 #62c848388fb8
+* "clicked 17" 68 #473f12b156d3
+* "opened" 68 #6086b3e72c25
+* "mouse on 6" 69 #e8340b2a8a0c
+* "clicked 6" 68 #e48e8d84116a
+* "mouse on 1" 69 #3b0e7c972cc7
+* "clicked 1" 68 #f28a75806529
+* "mouse on 5" 69 #12b23c3bedb1
+* "clicked 5" 68 #0c7f3273936d
+* "mouse on 17" 69 #e4dac3a5a8fc
+* "clicked 17" 68 #f572006a436f
+* "opened" 68 #6086b3e72c25
+* "mouse on 3" 69 #3ba61d4ff8e1
+* "clicked 3" 68 #32a1eec8ea54
+* "mouse on 6" 69 #26bf849fd3d4
+* "clicked 6" 68 #32a1eec8ea54
+* "mouse on 2" 69 #8d5a9bfade99
+* "clicked 2" 68 #eea1cfb0479b
+* "mouse on 5" 69 #f7cc5370fc72
+* "clicked 5" 68 #327070888f63
+* "mouse on 7" 69 #ae7a0e41ce99
+* "clicked 7" 68 #327070888f63
+* "mouse on 8" 69 #f5bec262736a
+* "clicked 8" 68 #f607f6e1b876
+* "mouse on 10" 69 #6a66c16f9ac4
+* "clicked 10" 68 #f607f6e1b876
+* "opened" 68 #f607f6e1b876
+* "mouse on 6" 69 #a6fed5ce051d
+* "clicked 6" 68 #0b3d19a5b31d
+* "mouse on 9" 69 #66661f78bc23
+* "clicked 9" 68 #2bc206a568ce
+* "mouse on 2" 69 #bbfa218beb5a
+* "clicked 2" 68 #638e7d1430ec
+* "mouse on 7" 69 #cf580f9fe5d9
+* "clicked 7" 68 #2b20bde64d47
+* "mouse on 11" 69 #88721f2d2513
+* "clicked 11" 68 #466525da5ae5
+* "mouse on 13" 69 #9943760092ef
+* "clicked 13" 68 #7712a0fa26cb
+* "mouse on 16" 69 #c15674d0eba6
+* "clicked 16" 68 #32aab41bccac
+* "mouse on 19" 69 #72ebd17704fd
+* "clicked 19" 68 #bb4493129d28
+* "turned by the client" 68 #b5957366a22b
+* "opened" 68 #f607f6e1b876
+* "mouse on 0" 69 #d5234aa7b773
+* "clicked 0" 68 #ec2f85996057
+* "mouse on 9" 69 #5d2a2abad98a
+* "clicked 9" 68 #ec2f85996057
+* "mouse on 12" 69 #6bceaaebc0ce
+* "clicked 12" 68 #1b40e78a0871
+* "mouse on 1" 69 #c42fd7993aa8
+* "clicked 1" 68 #1b40e78a0871
+* "mouse on 8" 69 #ffe4b978ca0c
+* "clicked 8" 68 #3360d0534c61
+* "mouse on 10" 69 #4101d1462302
+* "clicked 10" 68 #a24acd5e0f60
+* "mouse on 11" 69 #330bd057aeec
+* "clicked 11" 68 #a24acd5e0f60
+* "mouse on 13" 69 #6349d7f6d08d
+* "clicked 13" 68 #a24acd5e0f60
+* "mouse on 17" 69 #888b929ecd00
+* "clicked 17" 68 #f4384d00c841
+* "turned by the client" 68 #7638e7389aa8
+* "opened" 68 #f607f6e1b876
+* "mouse on 3" 69 #4faa358c171e
+* "clicked 3" 68 #306071529215
+* "mouse on 9" 69 #4fef4d71c47e
+* "clicked 9" 68 #65bc6025638b
+* "mouse on 2" 69 #e5438189d70e
+* "clicked 2" 68 #7eda0e6d236e
+* "mouse on 4" 69 #226d5b12ce11
+* "clicked 4" 68 #2ea48dd4b7b9
+* "mouse on 8" 69 #cdf4aa7a58ac
+* "clicked 8" 68 #bea43f1c5ba6
+* "mouse on 14" 69 #695ea6efb49c
+* "clicked 14" 68 #e9dd873923a2
+* "mouse on 16" 69 #69c837fb6074
+* "clicked 16" 68 #8a974683bed0
+* "mouse on 19" 69 #914ef19f3027
+* "clicked 19" 68 #44b00850360c
+* "opened" 68 #44b00850360c
+* "mouse on 0" 69 #f859c957d2b1
+* "clicked 0" 68 #4493a6bdea4f
+* "mouse on 4" 69 #3e99210fcd91
+* "clicked 4" 68 #4493a6bdea4f
+* "mouse on 5" 69 #2a5e4b4a2196
+* "clicked 5" 68 #6d84d99d3311
+* "mouse on 8" 69 #c5058cd0dece
+* "clicked 8" 68 #051287905be8
+* "mouse on 10" 69 #7600be6882fb
+* "clicked 10" 68 #051287905be8
+* "mouse on 16" 69 #0da1a86233d7
+* "clicked 16" 68 #f83521ae10ce
+* "opened" 68 #f83521ae10ce
+* "mouse on 9" 69 #2a78386c0ff2
+* "clicked 9" 68 #f83521ae10ce
+* "mouse on 1" 69 #cb5bde59627b
+* "clicked 1" 68 #3c70e523d651
+* "mouse on 8" 69 #f42f34403fc4
+* "clicked 8" 68 #3c70e523d651
+* "mouse on 10" 69 #2b57f9e8029e
+* "clicked 10" 68 #c6d88bcdde7f
+* "mouse on 16" 69 #722c97965b2b
+* "clicked 16" 68 #f38f7c9b7c95
+* "opened" 68 #f83521ae10ce
+* "mouse on 3" 69 #e93548f5c9a5
+* "clicked 3" 68 #f79e0be80489
+* "mouse on 9" 69 #c4c7573a4356
+* "clicked 9" 68 #f79e0be80489
+* "mouse on 4" 69 #4d14a60f884f
+* "clicked 4" 68 #f79e0be80489
+* "mouse on 5" 69 #a0598db4b763
+* "clicked 5" 68 #f79e0be80489
+* "mouse on 10" 69 #a855856db78b
+* "clicked 10" 68 #ee85de924f09
+* "mouse on 13" 69 #0d6cbfc99425
+* "clicked 13" 68 #ee85de924f09
+* "opened" 68 #ee85de924f09
+* "mouse on 3" 69 #e9ea21de56f4
+* "clicked 3" 68 #d61076b9598a
+* "mouse on 5" 69 #735e5ea89a7f
+* "clicked 5" 68 #23b74ec22c32
+* "mouse on 7" 69 #a41ffd40d73f
+* "clicked 7" 68 #e8c82292018a
+* "mouse on 10" 69 #c7e18d5a3ef2
+* "clicked 10" 68 #e8c82292018a
+* "mouse on 11" 69 #54416c84403b
+* "clicked 11" 68 #3a629cf6e25f
+* "mouse on 14" 69 #85b59489902a
+* "clicked 14" 68 #e79734673512
+* "mouse on 19" 69 #a3c16e1b7e07
+* "clicked 19" 68 #e5348da10806
+* "opened" 68 #e5348da10806
+* "mouse on 2" 69 #24177afcfbe4
+* "clicked 2" 68 #7562f487a37d
+* "mouse on 8" 69 #1b7d351d3c7f
+* "clicked 8" 68 #7562f487a37d
+* "mouse on 10" 69 #b60ff59205e8
+* "clicked 10" 68 #f50360da4a2e
+* "mouse on 11" 69 #22ba641f8227
+* "clicked 11" 68 #d3421b6457fb
+* "mouse on 13" 69 #02581a5160c8
+* "clicked 13" 68 #d3421b6457fb
+* "mouse on 19" 69 #20f887b1ae9d
+* "clicked 19" 68 #b332fea6c2a2
+* "opened" 68 #b332fea6c2a2
+* "mouse on 6" 69 #008f084f956d
+* "clicked 6" 68 #f26cbc458d71
+* "mouse on 7" 69 #7a02a86f2c3a
+* "clicked 7" 68 #05cbaf9746d6
+* "mouse on 10" 69 #51838768994c
+* "clicked 10" 68 #05cbaf9746d6
+* "mouse on 11" 69 #99a37aa312f9
+* "clicked 11" 68 #514028adeb1f
+* "turned by the client" 68 #328a377e94d3
+* "opened" 68 #b332fea6c2a2
+* "mouse on 5" 69 #4e21b55c131d
+* "clicked 5" 68 #4f835b98ad7b
+* "mouse on 7" 69 #955caa3c12a2
+* "clicked 7" 68 #e4dc1a9d6b29
+* "mouse on 8" 69 #b8655033b0ac
+* "clicked 8" 68 #3794a23f6102
+* "mouse on 10" 69 #f3a73d5be03e
+* "clicked 10" 68 #c04fb00f7b98
+* "mouse on 11" 69 #544214f5938a
+* "clicked 11" 68 #26d326cf4930
+* "mouse on 16" 69 #ab3d7d763546
+* "clicked 16" 68 #09deee7d1d23
+* "opened" 68 #b332fea6c2a2
+* "mouse on 0" 69 #f2a316b4f88f
+* "clicked 0" 68 #b27d22260446
+* "mouse on 9" 69 #80e5ef9ee0bc
+* "clicked 9" 68 #86ec8dbd335e
+* "mouse on 12" 69 #e3164f4aea4c
+* "clicked 12" 68 #34f0f34441ce
+* "mouse on 10" 69 #f5b18b0365ad
+* "clicked 10" 68 #6d5a97e04665
+* "mouse on 11" 69 #9a0d00a9e3dd
+* "clicked 11" 68 #97de488b2af9
+* "mouse on 13" 69 #51bf0fa13c49
+* "clicked 13" 68 #cfb422d50fb2
+* "mouse on 17" 69 #365a30104023
+* "clicked 17" 68 #02320918737a
+* "opened" 68 #02320918737a
+* "mouse on 0" 69 #41fd45d4ef5e
+* "clicked 0" 68 #bd060b26297e
+* "mouse on 9" 69 #4720736caa3c
+* "clicked 9" 68 #a822ad54788b
+* "mouse on 13" 69 #bdc12dcbc311
+* "clicked 13" 68 #fdcce4a0e2c2
+* "mouse on 14" 69 #9214f5dcff92
+* "clicked 14" 68 #2ede9f660cb3
+* "opened" 68 #02320918737a
+* "mouse on 6" 69 #ec4bc92c4271
+* "clicked 6" 68 #154fc68104fd
+* "mouse on 10" 69 #65b1979e48b4
+* "clicked 10" 68 #154fc68104fd
+* "opened" 68 #154fc68104fd
+* "mouse on 6" 69 #b8b69cd735aa
+* "clicked 6" 68 #02320918737a
+* "mouse on 9" 69 #0ce7b7953292
+* "clicked 9" 68 #bea72ad635cc
+* "mouse on 2" 69 #047db271cfa0
+* "clicked 2" 68 #1cc874d799e2
+* "mouse on 5" 69 #595de2cde435
+* "clicked 5" 68 #28c72f1c1b10
+* "mouse on 7" 69 #9bf8682fea94
+* "clicked 7" 68 #b59a0ebc9d14
+* "mouse on 13" 69 #124026e4a33e
+* "clicked 13" 68 #b59a0ebc9d14
+* "mouse on 14" 69 #d7516230d747
+* "clicked 14" 68 #8f004b1d99f7
+* "mouse on 17" 69 #4292b6422e0a
+* "clicked 17" 68 #1a552975f9ae
+* "mouse on 19" 69 #5ad5175e88c1
+* "clicked 19" 68 #3fd1020b9d1c
+* "turned by the client" 68 #812c6d9fe87a
+* "opened" 68 #812c6d9fe87a
+* "mouse on 3" 69 #aadb5b12f47a
+* "clicked 3" 68 #2c96452b3ce0
+* "mouse on 12" 69 #d9b3deeaa88c
+* "clicked 12" 68 #2c96452b3ce0
+* "mouse on 8" 69 #676662c190eb
+* "clicked 8" 68 #8672ec3ae2a1
+* "mouse on 13" 69 #aff28b644b85
+* "clicked 13" 68 #907bfc8d968e
+* "mouse on 17" 69 #0d4ab9f65ed4
+* "clicked 17" 68 #14062304f08b
+* "turned by the client" 68 #b5f024f2080d
+* "opened" 68 #812c6d9fe87a
+* "mouse on 3" 69 #aadb5b12f47a
+* "clicked 3" 68 #2c96452b3ce0
+* "mouse on 1" 69 #315a1be5aabe
+* "clicked 1" 68 #ac1bb42b7429
+* "mouse on 2" 69 #4346bea986bd
+* "clicked 2" 68 #4f3f08ab7654
+* "mouse on 4" 69 #7630c57952f0
+* "clicked 4" 68 #506d128a5f70
+* "mouse on 8" 69 #625fda54e33f
+* "clicked 8" 68 #641705129269
+* "mouse on 13" 69 #8d3d69904589
+* "clicked 13" 68 #7d56f8c9a8ad
+* "mouse on 17" 69 #c377c66f2f37
+* "clicked 17" 68 #7d56f8c9a8ad
+- 17590 more #e0967a1a84b3
+--
+> "opened"
+  EnbOwnChatDialog 361,259 302x127
+  frame Window 361,259 302x127 by 0.75
+  picture 113x18 #dd9a8e195f4a 366,267 113x18
+  picture 18x18 #a37277aab3a5 638,266 18x18
+  picture 10x10 #566c6448be15 372,290 10x10
+  picture 62x17 #15eed4268526 384,288 62x17
+  picture 10x10 #0ac756de3ce9 372,306 10x10
+  picture 77x17 #6f239bbe617a 384,304 77x17
+  picture 10x10 #0ac756de3ce9 372,322 10x10
+  picture 55x17 #f0261347ac87 384,320 55x17
+  picture 10x10 #566c6448be15 372,338 10x10
+  picture 100x17 #617d0543dd3b 384,336 100x17
+  picture 10x10 #0ac756de3ce9 516,290 10x10
+  picture 107x17 #161ebc2eff34 530,288 107x17
+  picture 10x10 #0ac756de3ce9 516,306 10x10
+  picture 94x17 #be23f8740ae1 530,304 94x17
+  picture 10x10 #566c6448be15 516,322 10x10
+  picture 49x17 #d19b98e1bca5 530,320 49x17
+  picture 50x18 #11f520febc2f 552,360 50x18
+  picture 20x17 #61ded9e9e04b 568,362 20x17
+  picture 50x18 #11f520febc2f 606,360 50x18
+  picture 38x17 #df6567194bea 612,362 38x17
+  place 1/0 361,259 302x127 None
+  place -2/0 638,266 18x18 None "Close"
+  place 6/0 368.5,287.5 142x16 None
+  place 6/1 368.5,303.5 142x16 None
+  place 6/2 368.5,319.5 142x16 None
+  place 6/3 368.5,335.5 142x16 None
+  place 6/4 513.5,287.5 142x16 None
+  place 6/5 513.5,303.5 142x16 None
+  place 6/6 513.5,319.5 142x16 None
+  place 3/2 552,360 50x18 None
+  place 3/3 606,360 50x18 None
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+> "mouse on 0"
+  =4
+  picture 10x10 #aef4924f33d4 372,290 10x10
+  picture 62x17 #aa9819c5e9a5 384,288 62x17
+  =27
+  mouse on 6/0
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+> "clicked 0"
+  =4
+  picture 10x10 #0ac756de3ce9 372,290 10x10
+  picture 62x17 #15eed4268526 384,288 62x17
+  =27
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #56f4a7db8e01"
+- EnbUiRect(X 368.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #4eba353c41b1"
+- EnbUiRect(X 368.5, Y 319.5, Width 142, Height 16)
+- "a text of 28 #13d7494b9ecd"
+- EnbUiRect(X 368.5, Y 335.5, Width 142, Height 16)
+- "a text of 28 #f974d6236405"
+- EnbUiRect(X 513.5, Y 287.5, Width 142, Height 16)
+- "a text of 28 #10a1e51580bb"
+- EnbUiRect(X 513.5, Y 303.5, Width 142, Height 16)
+- "a text of 28 #075a8782bf24"
+- EnbUiRect(X 513.5, Y 319.5, Width 142, Height 16)
+- "a text of 23 #9c117f418ead"
+- EnbUiRect(X 552, Y 360, Width 50, Height 18)
+- "a text of 27 #757294a0f592"
+- EnbUiRect(X 606, Y 360, Width 50, Height 18)
+> "mouse on 1"
+  =6
+  picture 10x10 #42da0a35a2e5 372,306 10x10
+  picture 77x17 #3d1a59196a27 384,304 77x17
+  =25
+  mouse on 6/1
+- 1
+- 20
+- "chatdialog/block"
+- EnbUiRect(X 361, Y 259, Width 302, Height 127)
+- "chatdialog/mclose"
+- EnbUiRect(X 638, Y 266, Width 18, Height 18)
+- "a text of 28 #13dc8ecdc4b0"
+- EnbUiRect(X 368.5, Y 287.5, Width 142, Height 16)
+* "clicked 1" 33 #193a10ce9a3b
+* "mouse on 2" 34 #870525ea13ce
+* "clicked 2" 33 #f969abb5bc4f
+* "mouse on 3" 34 #d5ef3195104f
+* "clicked 3" 33 #81c6f29afe8f
+* "mouse on 4" 34 #2f7a0d86ca1f
+* "clicked 4" 33 #5204541f3200
+* "mouse on 5" 34 #0e5cb98e80db
+* "clicked 5" 33 #6a8d2376d88e
+* "mouse on 6" 34 #d1e3daa4a21a
+* "clicked 6" 33 #e73c02f1af9f
+* "opened" 33 #e73c02f1af9f
+* "mouse on 0" 34 #9106b546531d
+* "clicked 0" 33 #fcea8a8b37f6
+* "opened" 33 #e73c02f1af9f
+* "opened" 33 #e73c02f1af9f
+* "mouse on 1" 34 #307a4c0c87c1
+* "clicked 1" 33 #ee43332d1d0a
+* "mouse on 2" 34 #0aacb429b341
+* "clicked 2" 33 #9d5b99a7977b
+* "mouse on 4" 34 #72f0b5df8573
+* "clicked 4" 33 #86e93676eaea
+* "mouse on 5" 34 #22db37181cbd
+* "clicked 5" 33 #86e93676eaea
+* "opened" 33 #86e93676eaea
+* "mouse on 2" 34 #ab63192ab17c
+* "clicked 2" 33 #aecd7373a349
+* "mouse on 3" 34 #3d23677628f3
+* "clicked 3" 33 #a4463d183cac
+* "mouse on 5" 34 #d19170a2a572
+* "clicked 5" 33 #f5497ef2c562
+* "opened" 33 #f5497ef2c562
+* "mouse on 6" 34 #42d82144b456
+* "clicked 6" 33 #f5497ef2c562
+* "turned by the client" 33 #df56fc1d5f75
+* "opened" 33 #df56fc1d5f75
+* "mouse on 1" 34 #b34268fc23c0
+* "clicked 1" 33 #6c48f8dbca88
+* "mouse on 3" 34 #13a290b29e20
+* "clicked 3" 33 #eca383a25eb6
+* "mouse on 6" 34 #9c82ad8213c9
+* "clicked 6" 33 #c0ec44535114
+* "opened" 33 #c0ec44535114
+* "mouse on 3" 34 #18dbba6272f8
+* "clicked 3" 33 #c0ec44535114
+* "mouse on 5" 34 #ccab9e5a90b3
+* "clicked 5" 33 #2b0373fa9ea2
+* "mouse on 6" 34 #ee2b9e3a12dc
+* "clicked 6" 33 #2b0373fa9ea2
+* "turned by the client" 33 #c5c58faa399c
+* "opened" 33 #c0ec44535114
+* "mouse on 1" 34 #0eb987122d5c
+* "clicked 1" 33 #18a8fbdc9a62
+* "mouse on 2" 34 #35ae9ba1d111
+* "clicked 2" 33 #18a8fbdc9a62
+* "mouse on 4" 34 #2b266e39e58e
+* "clicked 4" 33 #53bd6364a140
+* "turned by the client" 33 #8f5ab1f4fa8e
+* "opened" 33 #8f5ab1f4fa8e
+* "turned by the client" 33 #53bd6364a140
+* "opened" 33 #53bd6364a140
+* "opened" 33 #53bd6364a140
+* "mouse on 2" 34 #9ea583e248fd
+* "clicked 2" 33 #15d3887149ff
+* "mouse on 4" 34 #9bf6fc156835
+* "clicked 4" 33 #15d3887149ff
+* "opened" 33 #53bd6364a140
+* "mouse on 2" 34 #9ea583e248fd
+* "clicked 2" 33 #15d3887149ff
+* "mouse on 5" 34 #499dca76ca17
+* "clicked 5" 33 #31b896353531
+* "opened" 33 #53bd6364a140
+* "mouse on 5" 34 #6a732b478aaa
+* "clicked 5" 33 #f2d741c71478
+* "turned by the client" 33 #ad05aa87d6a0
+* "opened" 33 #53bd6364a140
+* "mouse on 2" 34 #9ea583e248fd
+* "clicked 2" 33 #15d3887149ff
+* "mouse on 4" 34 #9bf6fc156835
+* "clicked 4" 33 #3557356b690a
+* "mouse on 5" 34 #80585e355d9d
+* "clicked 5" 33 #e9cefe10e58b
+* "mouse on 6" 34 #28004701cbcd
+* "clicked 6" 33 #e9cefe10e58b
+* "opened" 33 #53bd6364a140
+* "mouse on 1" 34 #ac316ac0d187
+* "clicked 1" 33 #a9f78f9b252a
+* "mouse on 5" 34 #c42f18cc0163
+* "clicked 5" 33 #a9f78f9b252a
+* "mouse on 6" 34 #9baacf683a31
+* "clicked 6" 33 #a9f78f9b252a
+* "opened" 33 #a9f78f9b252a
+* "mouse on 0" 34 #89ddb3f9c486
+* "clicked 0" 33 #a9f78f9b252a
+* "mouse on 1" 34 #434d54136406
+* "clicked 1" 33 #53bd6364a140
+* "mouse on 6" 34 #65bfdf901398
+* "clicked 6" 33 #5122ac1e7f36
+* "opened" 33 #5122ac1e7f36
+* "mouse on 3" 34 #7c65624fd49a
+* "clicked 3" 33 #5122ac1e7f36
+* "opened" 33 #5122ac1e7f36
+* "mouse on 3" 34 #7c65624fd49a
+* "clicked 3" 33 #30fb177e32a4
+* "mouse on 5" 34 #25458a0d4f13
+* "clicked 5" 33 #ddd51c2b490a
+* "opened" 33 #5122ac1e7f36
+* "opened" 33 #5122ac1e7f36
+* "mouse on 1" 34 #8a302ee4faef
+* "clicked 1" 33 #81ea333115a0
+* "opened" 33 #5122ac1e7f36
+* "mouse on 4" 34 #1e22f62f5a93
+* "clicked 4" 33 #f44ad1d5bbc2
+* "turned by the client" 33 #5367bfa9f9e1
+* "opened" 33 #5367bfa9f9e1
+* "mouse on 0" 34 #af0c44b230c6
+* "clicked 0" 33 #f44ad1d5bbc2
+* "mouse on 2" 34 #43d8e599e171
+* "clicked 2" 33 #a35f1f9e5cb5
+* "mouse on 3" 34 #e61910299eb5
+* "clicked 3" 33 #19ecace4f6dc
+* "opened" 33 #19ecace4f6dc
+* "mouse on 0" 34 #b1f7a0197871
+* "clicked 0" 33 #19ecace4f6dc
+* "mouse on 4" 34 #15bfec4da833
+* "clicked 4" 33 #511a1f183bd9
+* "mouse on 6" 34 #651befb701bb
+* "clicked 6" 33 #511a1f183bd9
+- 4336 more #e78a3ab6ec03

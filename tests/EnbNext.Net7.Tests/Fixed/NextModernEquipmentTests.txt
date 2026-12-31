@@ -1,0 +1,1311 @@
+== ALoadedWeaponBringsItsAmmunitionAlong
+--
+- True
+--
+- True
+== AQuietFrameMakesNothingAndNothingIsLeft
+--
+- True
+== AShipThatNothingElseDrawsIsThere
+--
+- True
+== EditModeScalesTheEquipmentWithTheShip
+--
+- True
+--
+- True
+== TheAmmunitionIsExaminedByItself
+--
+- True
+== TheEquipmentLooksAsTodays
+--
+- True
+> "nothing on it"
+  EnbOwnEquipment 112.8,86.4 593x318
+  frame Window 112.8,86.4 593x318 by 0.75
+  picture 62x21 #e1e40567399e 117.6,95.2 49.6x16.8
+  picture 22x22 #ec192853a134 680,93.6 17.6x17.6
+  picture 56x19 #3de43c33ad0b 119.2,116 44.8x15.2
+  picture 42x19 #7e25380380b2 169.6,116 33.6x15.2
+  picture 49x19 #df683635a68d 492.8,116 39.2x15.2
+  frame Info 213.3,129.9 272x204 by 0.75
+  scene 215.55,132.15 267.5x199.5 2500
+  model -309.2,-53.2 38.4x38.4 at 283.2,340 42x42
+  model -97.28,113.72 34.56x34.56 at 289.5,346.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 373.6,340 42x42
+  model 62.72,113.72 34.56x34.56 at 379.9,346.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 328,340 42x42
+  model -17.28,113.72 34.56x34.56 at 334.3,346.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 120,129.6 42x42
+  model -169.28,-91.28 34.56x34.56 at 126.3,135.9 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 120,175.2 42x42
+  model -169.28,-52.28 34.56x34.56 at 126.3,181.5 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 491.2,129.6 42x42
+  model 133.72,-91.28 34.56x34.56 at 497.5,135.9 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 491.2,175.2 42x42
+  model 133.72,-52.28 34.56x34.56 at 497.5,181.5 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 491.2,220 42x42
+  model 133.72,-13.28 34.56x34.56 at 497.5,226.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 120,220 42x42
+  model -169.28,-13.28 34.56x34.56 at 126.3,226.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 120,264.8 42x42
+  model -169.28,25.72 34.56x34.56 at 126.3,271.1 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 120,309.6 42x42
+  icon "im_blank.tga" 121.28,312.16 39.44x36.88 #000000
+  model -309.2,-53.2 38.4x38.4 at 120,355.2 42x42
+  icon "im_blank.tga" 121.28,357.76 39.44x36.88 #000000
+  model -309.2,-53.2 38.4x38.4 at 491.2,264.8 42x42
+  icon "im_blank.tga" 492.48,267.36 39.44x36.88 #000000
+  picture 47x19 #36a9c123192e 285.6,383.2 37.6x15.2
+  picture 49x19 #639964cb462b 329.6,383.2 39.2x15.2
+  picture 50x19 #b0107387e0ff 374.4,383.2 40x15.2
+  frame Info 542.3,114.9 156x282 by 0.75
+  picture 66x20 #0ea37af94958 548.8,121.6 52.8x16
+  picture 79x19 #2ec6ea8d4a5d 548.8,137.6 63.2x15.2
+  picture 33x19 #5e2e1c6174bf 665.6,137.6 26.4x15.2
+  picture 51x19 #9fa4d3fa2c6c 548.8,152 40.8x15.2
+  picture 11x19 #7df0cde6d1c8 683.2,152 8.8x15.2
+  picture 93x19 #6b3d55c0cf1a 548.8,166.4 74.4x15.2
+  picture 13x19 #0be210eef040 681.6,166.4 10.4x15.2
+  picture 40x19 #1fadbb1aee3c 548.8,180.8 32x15.2
+  picture 13x19 #0f76f7578c27 681.6,180.8 10.4x15.2
+  picture 72x19 #1e39e662d77c 548.8,195.2 57.6x15.2
+  picture 13x19 #fe0839b5340d 681.6,195.2 10.4x15.2
+  picture 59x19 #8ed84532d9c6 548.8,209.6 47.2x15.2
+  picture 13x19 #320ca2b58c2d 681.6,209.6 10.4x15.2
+  picture 71x19 #2569b47e9478 548.8,223.2 56.8x15.2
+  picture 29x19 #61d3790c8750 668.8,223.2 23.2x15.2
+  picture 52x19 #79db31aa1544 548.8,237.6 41.6x15.2
+  picture 29x19 #61d3790c8750 668.8,237.6 23.2x15.2
+  picture 55x20 #3aa5ccdaec66 548.8,260 44x16
+  picture 43x19 #38f8dc61e643 548.8,276.8 34.4x15.2
+  picture 13x19 #68fbcc4bdaf2 681.6,276.8 10.4x15.2
+  picture 59x19 #2824244bec56 548.8,291.2 47.2x15.2
+  picture 13x19 #22e008f2029d 681.6,291.2 10.4x15.2
+  picture 47x19 #614cee997f5c 548.8,305.6 37.6x15.2
+  picture 17x19 #af9d7801a5b5 678.4,305.6 13.6x15.2
+  picture 45x19 #7162a2135c86 548.8,320 36x15.2
+  picture 15x19 #20259fb21c03 680,320 12x15.2
+  picture 31x19 #9202b228f26c 548.8,334.4 24.8x15.2
+  picture 17x19 #00a1b2b2e7fe 678.4,334.4 13.6x15.2
+  picture 57x19 #7a87a5e4aa4e 548.8,348 45.6x15.2
+  picture 17x19 #9df030be3605 678.4,348 13.6x15.2
+  picture 46x19 #f721b8275a37 548.8,362.4 36.8x15.2
+  picture 17x19 #7d9ea69981b6 678.4,362.4 13.6x15.2
+  place -1/0 112.8,86.4 593x318 ModernEquipment
+  place -2/0 680.3,93.9 18x18 ModernEquipment "Close"
+  place 2/0 213.3,129.9 272x204 ModernEquipment
+  place 1/0 283.2,340 42x42 ModernEquipment
+  place 1/1 373.6,340 42x42 ModernEquipment
+  place 1/2 328,340 42x42 ModernEquipment
+  place 1/3 120,129.6 42x42 ModernEquipment
+  place 1/4 120,175.2 42x42 ModernEquipment
+  place 1/5 491.2,129.6 42x42 ModernEquipment
+  place 1/7 491.2,175.2 42x42 ModernEquipment
+  place 1/8 491.2,220 42x42 ModernEquipment
+  place 1/9 120,220 42x42 ModernEquipment
+  place 1/10 120,264.8 42x42 ModernEquipment
+  place 3/4 120,309.6 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/5 120,355.2 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/9 491.2,264.8 42x42 ModernEquipment "a text of 27 #152cff7849ad"
+  place 4/0 548.3,137.4 144x14.25 ModernEquipment "Hull Strength"
+  place 4/1 548.3,151.65 144x14.25 ModernEquipment "a text of 56 #7fd69e90a97d"
+  place 4/2 548.3,165.9 144x14.25 ModernEquipment "a text of 64 #753e14f640b7"
+  place 4/3 548.3,180.15 144x14.25 ModernEquipment "a text of 54 #79970ca971a3"
+  place 4/4 548.3,194.4 144x14.25 ModernEquipment "a text of 59 #6947d21193a6"
+  place 4/5 548.3,208.65 144x14.25 ModernEquipment "a text of 58 #43f02e6ad00f"
+  place 4/6 548.3,222.9 144x14.25 ModernEquipment "a text of 68 #f7f2432d689e"
+  place 4/7 548.3,237.15 144x14.25 ModernEquipment "a text of 68 #f109facd492a"
+  place 4/8 548.3,276.45 144x14.25 ModernEquipment "a text of 55 #084911f3c3a0"
+  place 4/9 548.3,290.7 144x14.25 ModernEquipment "a text of 58 #defe677ae165"
+  place 4/10 548.3,304.95 144x14.25 ModernEquipment "a text of 57 #eae08ee679de"
+  place 4/11 548.3,319.2 144x14.25 ModernEquipment "a text of 57 #32885c67d283"
+  place 4/12 548.3,333.45 144x14.25 ModernEquipment "a text of 54 #e39c40bf96bd"
+  place 4/13 548.3,347.7 144x14.25 ModernEquipment "a text of 59 #38e63225c8c9"
+  place 4/14 548.3,361.95 144x14.25 ModernEquipment "a text of 58 #c777b79251f6"
+> "nothing on it, mouse on mequip/frame"
+  =102
+  mouse on 2/0
+> "nothing on it, mouse on mequip/close"
+  =3
+  picture 22x22 #c900a71fce21 680,93.6 17.6x17.6
+  =98
+  mouse on -2/0 "Close"
+> "nothing on it, mouse on shipPreview"
+  =3
+  picture 22x22 #ec192853a134 680,93.6 17.6x17.6
+  =98
+  mouse on 2/0
+* "nothing on it, mouse on mequip/Shields" 104 #cebfd2a3134b
+* "nothing on it, mouse on mequip/Engines" 104 #219b29f01b02
+* "nothing on it, mouse on mequip/Reactor" 104 #327cb27c31c0
+* "nothing on it, mouse on mequip/weapon0" 104 #52a28e267b48
+* "nothing on it, mouse on mequip/weapon1" 104 #e81551b0058e
+* "nothing on it, mouse on mequip/device0" 104 #1466e747e097
+* "nothing on it, mouse on mequip/device1" 104 #f95460f90589
+* "nothing on it, mouse on mequip/device2" 104 #afbd7499ff9c
+* "nothing on it, mouse on mequip/weapon2" 104 #a4a07df81096
+* "nothing on it, mouse on mequip/weapon3" 104 #8a8452a50984
+* "nothing on it, mouse on mequip/weapon4" 103 #41919e45e301
+* "nothing on it, mouse on mequip/weapon5" 103 #25de74ff9de9
+* "nothing on it, mouse on mequip/device3" 103 #a66fbdffe3bf
+* "nothing on it, mouse on mequip/stat/HullPoints" 103 #7fbe7d9be224
+* "nothing on it, mouse on mequip/stat/Defense" 103 #ccc67e0e8670
+* "nothing on it, mouse on mequip/stat/MissileDefense" 103 #a22205ede4f7
+* "nothing on it, mouse on mequip/stat/Speed" 103 #c3dbe33457bf
+* "nothing on it, mouse on mequip/stat/WarpSpeed" 103 #20ef56e744bb
+* "nothing on it, mouse on mequip/stat/TurnRate" 103 #0e5374777184
+* "nothing on it, mouse on mequip/stat/ScanRange" 103 #349684f25fda
+* "nothing on it, mouse on mequip/stat/Visibility" 103 #934b4fa0641e
+* "nothing on it, mouse on mequip/resist/Impact" 103 #1e5457df6435
+* "nothing on it, mouse on mequip/resist/Explosive" 103 #9fcc664de9c5
+* "nothing on it, mouse on mequip/resist/Plasma" 103 #e16a817ad43b
+* "nothing on it, mouse on mequip/resist/Energy" 103 #10d92edbaaba
+* "nothing on it, mouse on mequip/resist/EMP" 103 #43fe72685744
+* "nothing on it, mouse on mequip/resist/Chemical" 103 #0ef1309f1600
+* "nothing on it, mouse on mequip/resist/Psionic" 103 #1416460ec593
+* "armed" 122 #51518d2bc35a
+* "armed, mouse on mequip/frame" 123 #3531f3351097
+* "armed, mouse on mequip/close" 123 #12f3ca352dfd
+* "armed, mouse on shipPreview" 123 #3531f3351097
+* "armed, mouse on mequip/Shields" 125 #656179faa28c
+* "armed, mouse on mequip/Engines" 124 #fa47a1eab749
+* "armed, mouse on mequip/Reactor" 125 #d3088289211a
+* "armed, mouse on mequip/weapon0" 125 #7b4bc772c47f
+* "armed, mouse on mequip/weapon1" 125 #60f23bc8c6a6
+* "armed, mouse on mequip/ammo1" 125 #a0995d44fb7d
+* "armed, mouse on mequip/device0" 124 #18e6abbd4220
+* "armed, mouse on mequip/device1" 125 #7d5470aea82b
+* "armed, mouse on mequip/device2" 124 #f146db43cdc9
+* "armed, mouse on mequip/weapon2" 125 #99de69f6abfb
+* "armed, mouse on mequip/ammo2" 124 #9457f329964f
+* "armed, mouse on mequip/weapon3" 124 #c683ca34ac59
+* "armed, mouse on mequip/weapon4" 123 #8ce03b3f58eb
+* "armed, mouse on mequip/weapon5" 123 #16928d7a3adc
+* "armed, mouse on mequip/device3" 123 #d74edee30180
+* "armed, mouse on mequip/stat/HullPoints" 123 #e2b527ebbaa1
+* "armed, mouse on mequip/stat/Defense" 123 #4dd7c68893d6
+* "armed, mouse on mequip/stat/MissileDefense" 123 #3d909cc97e1e
+* "armed, mouse on mequip/stat/Speed" 123 #703e9eb75a39
+* "armed, mouse on mequip/stat/WarpSpeed" 123 #f462b57cdb79
+* "armed, mouse on mequip/stat/TurnRate" 123 #dfd1b106e0bb
+* "armed, mouse on mequip/stat/ScanRange" 123 #703c9ba46933
+* "armed, mouse on mequip/stat/Visibility" 123 #b6f550562240
+* "armed, mouse on mequip/resist/Impact" 123 #8e4327fd44c1
+* "armed, mouse on mequip/resist/Explosive" 123 #60b201508e65
+* "armed, mouse on mequip/resist/Plasma" 123 #8c1853df5b32
+* "armed, mouse on mequip/resist/Energy" 123 #10ed9efc94ce
+* "armed, mouse on mequip/resist/EMP" 123 #c77865938752
+* "armed, mouse on mequip/resist/Chemical" 123 #c789b11edd6c
+* "armed, mouse on mequip/resist/Psionic" 123 #15882a44a93b
+* "a weak hull" 122 #2d820f698ee4
+* "a weak hull, mouse on mequip/frame" 123 #9a53510ae21e
+* "a weak hull, mouse on mequip/close" 123 #c19405f32832
+* "a weak hull, mouse on shipPreview" 123 #9a53510ae21e
+* "a weak hull, mouse on mequip/Shields" 125 #deda40b0e126
+* "a weak hull, mouse on mequip/Engines" 124 #9294cb543669
+* "a weak hull, mouse on mequip/Reactor" 125 #a079700e9eac
+* "a weak hull, mouse on mequip/weapon0" 125 #1d9994f4a3fa
+* "a weak hull, mouse on mequip/weapon1" 125 #b9377765d1ef
+* "a weak hull, mouse on mequip/ammo1" 125 #91b3e6486213
+* "a weak hull, mouse on mequip/device0" 124 #65a690e0f5f1
+* "a weak hull, mouse on mequip/device1" 125 #e054b8374be3
+* "a weak hull, mouse on mequip/device2" 124 #7c987990b200
+* "a weak hull, mouse on mequip/weapon2" 125 #5a1cd2b28179
+* "a weak hull, mouse on mequip/ammo2" 124 #0148990e1ad7
+* "a weak hull, mouse on mequip/weapon3" 124 #5cf7c7ff8e27
+* "a weak hull, mouse on mequip/weapon4" 123 #4aa45a486b74
+* "a weak hull, mouse on mequip/weapon5" 123 #e03e8ec0f123
+* "a weak hull, mouse on mequip/device3" 123 #2d9d85f66648
+* "a weak hull, mouse on mequip/stat/HullPoints" 123 #114cf2e34764
+* "a weak hull, mouse on mequip/stat/Defense" 123 #eac30a5e2ea9
+* "a weak hull, mouse on mequip/stat/MissileDefense" 123 #5799efd17669
+* "a weak hull, mouse on mequip/stat/Speed" 123 #5d437a99a872
+* "a weak hull, mouse on mequip/stat/WarpSpeed" 123 #62bb472807e5
+* "a weak hull, mouse on mequip/stat/TurnRate" 123 #d3077955da9a
+* "a weak hull, mouse on mequip/stat/ScanRange" 123 #ed6ec458e341
+* "a weak hull, mouse on mequip/stat/Visibility" 123 #962fd6a2994b
+* "a weak hull, mouse on mequip/resist/Impact" 123 #59634d1677b8
+* "a weak hull, mouse on mequip/resist/Explosive" 123 #f6c4d372cc65
+* "a weak hull, mouse on mequip/resist/Plasma" 123 #0d57396ae532
+* "a weak hull, mouse on mequip/resist/Energy" 123 #78ff5fcb5cd6
+* "a weak hull, mouse on mequip/resist/EMP" 123 #c3ddf329f0e3
+* "a weak hull, mouse on mequip/resist/Chemical" 123 #f9c47e9f944d
+* "a weak hull, mouse on mequip/resist/Psionic" 123 #3784333fe50f
+* "large numbers" 122 #fe7cd0bae760
+* "large numbers, mouse on mequip/frame" 123 #711251019b64
+* "large numbers, mouse on mequip/close" 123 #d45617b183f3
+* "large numbers, mouse on shipPreview" 123 #711251019b64
+* "large numbers, mouse on mequip/Shields" 125 #a56681fe9ebf
+* "large numbers, mouse on mequip/Engines" 124 #1deb00cd9a95
+* "large numbers, mouse on mequip/Reactor" 125 #444b262c9f8f
+* "large numbers, mouse on mequip/weapon0" 125 #3c8f4dcb009a
+* "large numbers, mouse on mequip/weapon1" 125 #8923aaa926c2
+* "large numbers, mouse on mequip/ammo1" 125 #fb401f779251
+* "large numbers, mouse on mequip/device0" 124 #9f898c51829f
+* "large numbers, mouse on mequip/device1" 125 #c068373f7954
+* "large numbers, mouse on mequip/device2" 124 #ed58f7ebf64c
+* "large numbers, mouse on mequip/weapon2" 125 #12388a603659
+* "large numbers, mouse on mequip/ammo2" 124 #d09f7bedb0b1
+* "large numbers, mouse on mequip/weapon3" 124 #7c23a7f2736b
+* "large numbers, mouse on mequip/weapon4" 123 #5f1f1ec48ca2
+* "large numbers, mouse on mequip/weapon5" 123 #0499fa299e91
+* "large numbers, mouse on mequip/device3" 123 #7cc6506a20bc
+* "large numbers, mouse on mequip/stat/HullPoints" 123 #af5e0b030f3a
+* "large numbers, mouse on mequip/stat/Defense" 123 #d78a6d20db0b
+* "large numbers, mouse on mequip/stat/MissileDefense" 123 #cbac239ca15a
+* "large numbers, mouse on mequip/stat/Speed" 123 #a5c7396687be
+* "large numbers, mouse on mequip/stat/WarpSpeed" 123 #ec3102ccb084
+* "large numbers, mouse on mequip/stat/TurnRate" 123 #e6bf93662f25
+* "large numbers, mouse on mequip/stat/ScanRange" 123 #934eea694fbe
+* "large numbers, mouse on mequip/stat/Visibility" 123 #58300ab5fe01
+* "large numbers, mouse on mequip/resist/Impact" 123 #4dea6f98a7eb
+* "large numbers, mouse on mequip/resist/Explosive" 123 #7c0b2534a7cc
+* "large numbers, mouse on mequip/resist/Plasma" 123 #f5d598991926
+* "large numbers, mouse on mequip/resist/Energy" 123 #e3ba641333cb
+* "large numbers, mouse on mequip/resist/EMP" 123 #9aa89286266c
+* "large numbers, mouse on mequip/resist/Chemical" 123 #68645d779caf
+* "large numbers, mouse on mequip/resist/Psionic" 123 #77660c3a757e
+* "below nothing" 122 #24596f34c382
+* "below nothing, mouse on mequip/frame" 123 #5b02cbffbe4c
+* "below nothing, mouse on mequip/close" 123 #8637d003ae06
+* "below nothing, mouse on shipPreview" 123 #5b02cbffbe4c
+* "below nothing, mouse on mequip/Shields" 125 #b1e0f000de10
+* "below nothing, mouse on mequip/Engines" 124 #a695a44a2aa8
+* "below nothing, mouse on mequip/Reactor" 125 #98052491f425
+* "below nothing, mouse on mequip/weapon0" 125 #dafeb1d5db18
+* "below nothing, mouse on mequip/weapon1" 125 #719737e09e20
+* "below nothing, mouse on mequip/ammo1" 125 #c0c1e6f59e3b
+* "below nothing, mouse on mequip/device0" 124 #8c28b4d99a45
+* "below nothing, mouse on mequip/device1" 125 #f26a11085fdc
+* "below nothing, mouse on mequip/device2" 124 #fe46afca1efd
+* "below nothing, mouse on mequip/weapon2" 125 #3a2d6f74be87
+* "below nothing, mouse on mequip/ammo2" 124 #827811b627e6
+* "below nothing, mouse on mequip/weapon3" 124 #2e1e3d20a4a2
+* "below nothing, mouse on mequip/weapon4" 123 #e1bbaf0ac930
+* "below nothing, mouse on mequip/weapon5" 123 #6b17e3aa74fc
+* "below nothing, mouse on mequip/device3" 123 #587aa63985fd
+* "below nothing, mouse on mequip/stat/HullPoints" 123 #bb059f58c768
+* "below nothing, mouse on mequip/stat/Defense" 123 #a85a881b07ae
+* "below nothing, mouse on mequip/stat/MissileDefense" 123 #b4bcd6e6ea19
+* "below nothing, mouse on mequip/stat/Speed" 123 #b8f4056b0978
+* "below nothing, mouse on mequip/stat/WarpSpeed" 123 #393d4f1f1424
+* "below nothing, mouse on mequip/stat/TurnRate" 123 #6b5ab792b884
+* "below nothing, mouse on mequip/stat/ScanRange" 123 #4990a066628e
+* "below nothing, mouse on mequip/stat/Visibility" 123 #994578eeb6ae
+* "below nothing, mouse on mequip/resist/Impact" 123 #538c120ea82a
+* "below nothing, mouse on mequip/resist/Explosive" 123 #f3c53067d3db
+* "below nothing, mouse on mequip/resist/Plasma" 123 #b116ae2dc714
+* "below nothing, mouse on mequip/resist/Energy" 123 #91b2448fc8bd
+* "below nothing, mouse on mequip/resist/EMP" 123 #8e41dfad4d8e
+* "below nothing, mouse on mequip/resist/Chemical" 123 #49cba8e6a735
+* "below nothing, mouse on mequip/resist/Psionic" 123 #8fdcc65deb3a
+* "the ship is \"Another\"" 122 #9acdefb41d1b
+* "the ship is \"\"" 122 #4c094417d388
+--
+- True
+> "nothing on it"
+  EnbOwnEquipment 216,108 593x318
+  frame Window 216,108 593x318 by 0.75
+  picture 51x18 #0c561ffdfe18 220,116 51x18
+  picture 18x18 #a37277aab3a5 784,116 18x18
+  picture 46x16 #d35617e6c875 222,137 46x16
+  picture 35x16 #c40208a1d29c 272,137 35x16
+  picture 41x16 #bc7f9dde2d8e 595,137 41x16
+  frame Info 316.5,151.5 272x204 by 0.75
+  scene 318.75,153.75 267.5x199.5 2500
+  model -309.2,-53.2 38.4x38.4 at 386,362 42x42
+  model -97.28,113.72 34.56x34.56 at 392.3,368.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 476,362 42x42
+  model 62.72,113.72 34.56x34.56 at 482.3,368.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 432,362 42x42
+  model -17.28,113.72 34.56x34.56 at 438.3,368.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,152 42x42
+  model -169.28,-91.28 34.56x34.56 at 230.3,158.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,196 42x42
+  model -169.28,-52.28 34.56x34.56 at 230.3,202.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 594,152 42x42
+  model 133.72,-91.28 34.56x34.56 at 600.3,158.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 594,196 42x42
+  model 133.72,-52.28 34.56x34.56 at 600.3,202.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 594,242 42x42
+  model 133.72,-13.28 34.56x34.56 at 600.3,248.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,242 42x42
+  model -169.28,-13.28 34.56x34.56 at 230.3,248.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,286 42x42
+  model -169.28,25.72 34.56x34.56 at 230.3,292.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,332 42x42
+  icon "im_blank.tga" 225.6,335.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 224,376 42x42
+  icon "im_blank.tga" 225.6,379.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 594,286 42x42
+  icon "im_blank.tga" 595.6,289.2 38.8x35.6 #000000
+  picture 39x16 #628a0e304d52 388,404 39x16
+  picture 41x16 #60969d912ee1 432,404 41x16
+  picture 41x16 #a2227c30e630 477,404 41x16
+  frame Info 645.5,136.5 156x282 by 0.75
+  picture 54x17 #7a3de3f24023 652,143 54x17
+  picture 65x16 #185b5430d2f2 652,159 65x16
+  picture 27x16 #9ce327765367 768,159 27x16
+  picture 42x16 #b58c3f75367d 652,173 42x16
+  picture 10x16 #faddd2cf55fa 786,173 10x16
+  picture 75x16 #2cb157a674b3 652,187 75x16
+  picture 12x16 #6c36c62893c0 784,187 12x16
+  picture 34x16 #11c1c2b84e54 652,202 34x16
+  picture 12x16 #4219b42e3bdd 784,202 12x16
+  picture 59x16 #314cfc5c7a02 652,216 59x16
+  picture 12x16 #2c4497e1d3bc 784,216 12x16
+  picture 49x16 #b6eaa4c502e4 652,230 49x16
+  picture 12x16 #fbb4fc05a756 784,230 12x16
+  picture 58x16 #6ce2efb78c9f 652,244 58x16
+  picture 25x16 #0177a156e14a 770,244 25x16
+  picture 43x16 #10ceb9d220f0 652,259 43x16
+  picture 25x16 #0177a156e14a 770,259 25x16
+  picture 45x17 #f482d663d5f8 652,282 45x17
+  picture 36x16 #7af510cd2c2a 652,298 36x16
+  picture 12x16 #795ccaf6f3f5 784,298 12x16
+  picture 48x16 #cd6ec89c1084 652,312 48x16
+  picture 12x16 #79381cc5afe1 784,312 12x16
+  picture 39x16 #db24895589a8 652,326 39x16
+  picture 15x16 #7408108352d2 780,326 15x16
+  picture 37x16 #1857780e85f9 652,341 37x16
+  picture 13x16 #2753855d2537 782,341 13x16
+  picture 26x16 #393eb7c7105d 652,355 26x16
+  picture 15x16 #ca16cec606f7 780,355 15x16
+  picture 47x16 #3e3fc2d942f2 652,369 47x16
+  picture 15x16 #03803ef2bbbf 780,369 15x16
+  picture 38x16 #ee3745b15d55 652,383 38x16
+  picture 15x16 #4e176b8b2869 780,383 15x16
+  place -1/0 216,108 593x318 ModernEquipment
+  place -2/0 783.5,115.5 18x18 ModernEquipment "Close"
+  place 2/0 316.5,151.5 272x204 ModernEquipment
+  place 1/0 386,362 42x42 ModernEquipment
+  place 1/1 476,362 42x42 ModernEquipment
+  place 1/2 432,362 42x42 ModernEquipment
+  place 1/3 224,152 42x42 ModernEquipment
+  place 1/4 224,196 42x42 ModernEquipment
+  place 1/5 594,152 42x42 ModernEquipment
+  place 1/7 594,196 42x42 ModernEquipment
+  place 1/8 594,242 42x42 ModernEquipment
+  place 1/9 224,242 42x42 ModernEquipment
+  place 1/10 224,286 42x42 ModernEquipment
+  place 3/4 224,332 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/5 224,376 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/9 594,286 42x42 ModernEquipment "a text of 27 #152cff7849ad"
+  place 4/0 651.5,159 144x14.25 ModernEquipment "Hull Strength"
+  place 4/1 651.5,173.25 144x14.25 ModernEquipment "a text of 56 #7fd69e90a97d"
+  place 4/2 651.5,187.5 144x14.25 ModernEquipment "a text of 64 #753e14f640b7"
+  place 4/3 651.5,201.75 144x14.25 ModernEquipment "a text of 54 #79970ca971a3"
+  place 4/4 651.5,216 144x14.25 ModernEquipment "a text of 59 #6947d21193a6"
+  place 4/5 651.5,230.25 144x14.25 ModernEquipment "a text of 58 #43f02e6ad00f"
+  place 4/6 651.5,244.5 144x14.25 ModernEquipment "a text of 68 #f7f2432d689e"
+  place 4/7 651.5,258.75 144x14.25 ModernEquipment "a text of 68 #f109facd492a"
+  place 4/8 651.5,298.05 144x14.25 ModernEquipment "a text of 55 #084911f3c3a0"
+  place 4/9 651.5,312.3 144x14.25 ModernEquipment "a text of 58 #defe677ae165"
+  place 4/10 651.5,326.55 144x14.25 ModernEquipment "a text of 57 #eae08ee679de"
+  place 4/11 651.5,340.8 144x14.25 ModernEquipment "a text of 57 #32885c67d283"
+  place 4/12 651.5,355.05 144x14.25 ModernEquipment "a text of 54 #e39c40bf96bd"
+  place 4/13 651.5,369.3 144x14.25 ModernEquipment "a text of 59 #38e63225c8c9"
+  place 4/14 651.5,383.55 144x14.25 ModernEquipment "a text of 58 #c777b79251f6"
+> "nothing on it, mouse on mequip/frame"
+  =102
+  mouse on 2/0
+> "nothing on it, mouse on mequip/close"
+  =3
+  picture 18x18 #5dfd57c120c0 784,116 18x18
+  =98
+  mouse on -2/0 "Close"
+> "nothing on it, mouse on shipPreview"
+  =3
+  picture 18x18 #a37277aab3a5 784,116 18x18
+  =98
+  mouse on 2/0
+* "nothing on it, mouse on mequip/Shields" 104 #93e4a58a3400
+* "nothing on it, mouse on mequip/Engines" 104 #853a6d03f149
+* "nothing on it, mouse on mequip/Reactor" 104 #74da7887f544
+* "nothing on it, mouse on mequip/weapon0" 104 #40809948790f
+* "nothing on it, mouse on mequip/weapon1" 104 #542a3dcaf417
+* "nothing on it, mouse on mequip/device0" 104 #453b926a2d57
+* "nothing on it, mouse on mequip/device1" 104 #388043e94bed
+* "nothing on it, mouse on mequip/device2" 104 #891b98330039
+* "nothing on it, mouse on mequip/weapon2" 104 #f87464a22169
+* "nothing on it, mouse on mequip/weapon3" 104 #58c3ff5355d1
+* "nothing on it, mouse on mequip/weapon4" 103 #2af9b1b3d54b
+* "nothing on it, mouse on mequip/weapon5" 103 #4b90ca6a5e11
+* "nothing on it, mouse on mequip/device3" 103 #0746d4fdfc69
+* "nothing on it, mouse on mequip/stat/HullPoints" 103 #26559e3792c4
+* "nothing on it, mouse on mequip/stat/Defense" 103 #e0008ed348b2
+* "nothing on it, mouse on mequip/stat/MissileDefense" 103 #4e24c0284ede
+* "nothing on it, mouse on mequip/stat/Speed" 103 #605df92c7a7a
+* "nothing on it, mouse on mequip/stat/WarpSpeed" 103 #f169a6a16cfd
+* "nothing on it, mouse on mequip/stat/TurnRate" 103 #5a1ec2181b4f
+* "nothing on it, mouse on mequip/stat/ScanRange" 103 #611fbc55be0c
+* "nothing on it, mouse on mequip/stat/Visibility" 103 #6e682186a3de
+* "nothing on it, mouse on mequip/resist/Impact" 103 #07d12b92e23e
+* "nothing on it, mouse on mequip/resist/Explosive" 103 #a34c5b19e807
+* "nothing on it, mouse on mequip/resist/Plasma" 103 #6bd86be74033
+* "nothing on it, mouse on mequip/resist/Energy" 103 #8dc0a302306c
+* "nothing on it, mouse on mequip/resist/EMP" 103 #5bc85e10cdcc
+* "nothing on it, mouse on mequip/resist/Chemical" 103 #b9e8c63adb4e
+* "nothing on it, mouse on mequip/resist/Psionic" 103 #7d01b2508133
+* "armed" 122 #6a2e2dd73b22
+* "armed, mouse on mequip/frame" 123 #d2d0e135c0f5
+* "armed, mouse on mequip/close" 123 #92d77c7c38c7
+* "armed, mouse on shipPreview" 123 #d2d0e135c0f5
+* "armed, mouse on mequip/Shields" 125 #b1007a604cf5
+* "armed, mouse on mequip/Engines" 124 #66d8c19e18da
+* "armed, mouse on mequip/Reactor" 125 #f6f67fb57ec6
+* "armed, mouse on mequip/weapon0" 125 #abf4b4523a96
+* "armed, mouse on mequip/weapon1" 125 #2c1b3f5a8a8e
+* "armed, mouse on mequip/ammo1" 125 #81e27aae96d3
+* "armed, mouse on mequip/device0" 124 #f63896be1136
+* "armed, mouse on mequip/device1" 125 #47c291090797
+* "armed, mouse on mequip/device2" 124 #598258fd40e6
+* "armed, mouse on mequip/weapon2" 125 #0c284b6b616d
+* "armed, mouse on mequip/ammo2" 124 #45bc4be35c0b
+* "armed, mouse on mequip/weapon3" 124 #34d35ac71539
+* "armed, mouse on mequip/weapon4" 123 #493b91c757a8
+* "armed, mouse on mequip/weapon5" 123 #545df8095428
+* "armed, mouse on mequip/device3" 123 #6bd899a425b3
+* "armed, mouse on mequip/stat/HullPoints" 123 #fafd11321fa1
+* "armed, mouse on mequip/stat/Defense" 123 #485c8e1a750b
+* "armed, mouse on mequip/stat/MissileDefense" 123 #73da0a1f03c5
+* "armed, mouse on mequip/stat/Speed" 123 #80573846b97b
+* "armed, mouse on mequip/stat/WarpSpeed" 123 #3aa7bcb3c370
+* "armed, mouse on mequip/stat/TurnRate" 123 #748bb670f248
+* "armed, mouse on mequip/stat/ScanRange" 123 #c2c7ad0c4419
+* "armed, mouse on mequip/stat/Visibility" 123 #f5cb2aba4367
+* "armed, mouse on mequip/resist/Impact" 123 #6fcb5ad9dc46
+* "armed, mouse on mequip/resist/Explosive" 123 #45df5a3e5083
+* "armed, mouse on mequip/resist/Plasma" 123 #f3cc193c9ee2
+* "armed, mouse on mequip/resist/Energy" 123 #6c5c773b5328
+* "armed, mouse on mequip/resist/EMP" 123 #ae138c360ff7
+* "armed, mouse on mequip/resist/Chemical" 123 #68906360a1a3
+* "armed, mouse on mequip/resist/Psionic" 123 #ede738cc0ff2
+* "a weak hull" 122 #d293d666fa2a
+* "a weak hull, mouse on mequip/frame" 123 #4fa81c04aff0
+* "a weak hull, mouse on mequip/close" 123 #67676b3b64df
+* "a weak hull, mouse on shipPreview" 123 #4fa81c04aff0
+* "a weak hull, mouse on mequip/Shields" 125 #5400e92fcdfe
+* "a weak hull, mouse on mequip/Engines" 124 #900dba6ce008
+* "a weak hull, mouse on mequip/Reactor" 125 #04c0bd5298f5
+* "a weak hull, mouse on mequip/weapon0" 125 #0ac62f202e23
+* "a weak hull, mouse on mequip/weapon1" 125 #5e8d21253a55
+* "a weak hull, mouse on mequip/ammo1" 125 #c3dba05f7751
+* "a weak hull, mouse on mequip/device0" 124 #808279f2be6b
+* "a weak hull, mouse on mequip/device1" 125 #dcac1996783c
+* "a weak hull, mouse on mequip/device2" 124 #18298006c621
+* "a weak hull, mouse on mequip/weapon2" 125 #67be40fb83dc
+* "a weak hull, mouse on mequip/ammo2" 124 #c89861515250
+* "a weak hull, mouse on mequip/weapon3" 124 #ee73c68723f0
+* "a weak hull, mouse on mequip/weapon4" 123 #7b6890408364
+* "a weak hull, mouse on mequip/weapon5" 123 #f14aedbd2923
+* "a weak hull, mouse on mequip/device3" 123 #56f6198e24eb
+* "a weak hull, mouse on mequip/stat/HullPoints" 123 #e1704301c486
+* "a weak hull, mouse on mequip/stat/Defense" 123 #da0310017c9a
+* "a weak hull, mouse on mequip/stat/MissileDefense" 123 #d2eacef0080a
+* "a weak hull, mouse on mequip/stat/Speed" 123 #572ebe1897e9
+* "a weak hull, mouse on mequip/stat/WarpSpeed" 123 #f245b8fc4e5f
+* "a weak hull, mouse on mequip/stat/TurnRate" 123 #f5e9cd30ef19
+* "a weak hull, mouse on mequip/stat/ScanRange" 123 #aba760458a94
+* "a weak hull, mouse on mequip/stat/Visibility" 123 #e70f058f1796
+* "a weak hull, mouse on mequip/resist/Impact" 123 #6a86bee435ac
+* "a weak hull, mouse on mequip/resist/Explosive" 123 #e36ea934c3f5
+* "a weak hull, mouse on mequip/resist/Plasma" 123 #96268adc55aa
+* "a weak hull, mouse on mequip/resist/Energy" 123 #430929952717
+* "a weak hull, mouse on mequip/resist/EMP" 123 #47817758dd37
+* "a weak hull, mouse on mequip/resist/Chemical" 123 #6eb238187cd9
+* "a weak hull, mouse on mequip/resist/Psionic" 123 #ebf26ee1fa7a
+* "large numbers" 122 #8ed6e9994cf7
+* "large numbers, mouse on mequip/frame" 123 #3f9699ce5000
+* "large numbers, mouse on mequip/close" 123 #cf61f7192fb3
+* "large numbers, mouse on shipPreview" 123 #3f9699ce5000
+* "large numbers, mouse on mequip/Shields" 125 #51da7e34ad82
+* "large numbers, mouse on mequip/Engines" 124 #29186b60b397
+* "large numbers, mouse on mequip/Reactor" 125 #2fb79168da82
+* "large numbers, mouse on mequip/weapon0" 125 #d331e9b12885
+* "large numbers, mouse on mequip/weapon1" 125 #66f797e558b7
+* "large numbers, mouse on mequip/ammo1" 125 #7e18e049274a
+* "large numbers, mouse on mequip/device0" 124 #999cdb9957c6
+* "large numbers, mouse on mequip/device1" 125 #21e17d816166
+* "large numbers, mouse on mequip/device2" 124 #9559e0e0bb95
+* "large numbers, mouse on mequip/weapon2" 125 #c8130d9eaddc
+* "large numbers, mouse on mequip/ammo2" 124 #8e0e094b6445
+* "large numbers, mouse on mequip/weapon3" 124 #054086b0c73a
+* "large numbers, mouse on mequip/weapon4" 123 #c73c673dbb19
+* "large numbers, mouse on mequip/weapon5" 123 #9a129a5a1204
+* "large numbers, mouse on mequip/device3" 123 #bb1319722bb0
+* "large numbers, mouse on mequip/stat/HullPoints" 123 #dbc90213a9a6
+* "large numbers, mouse on mequip/stat/Defense" 123 #3006485469c2
+* "large numbers, mouse on mequip/stat/MissileDefense" 123 #38d15174f619
+* "large numbers, mouse on mequip/stat/Speed" 123 #46c0e9846453
+* "large numbers, mouse on mequip/stat/WarpSpeed" 123 #e14ef1099b41
+* "large numbers, mouse on mequip/stat/TurnRate" 123 #6f8f18c7bb8f
+* "large numbers, mouse on mequip/stat/ScanRange" 123 #b8ab0ef64142
+* "large numbers, mouse on mequip/stat/Visibility" 123 #4adc6112c480
+* "large numbers, mouse on mequip/resist/Impact" 123 #06e6e7953a8a
+* "large numbers, mouse on mequip/resist/Explosive" 123 #680dcf1f800b
+* "large numbers, mouse on mequip/resist/Plasma" 123 #b6dade29fbfc
+* "large numbers, mouse on mequip/resist/Energy" 123 #68cbb021cccd
+* "large numbers, mouse on mequip/resist/EMP" 123 #04ea64c463a0
+* "large numbers, mouse on mequip/resist/Chemical" 123 #ed2279ee11bc
+* "large numbers, mouse on mequip/resist/Psionic" 123 #606c445c1206
+* "below nothing" 122 #84218a3ff034
+* "below nothing, mouse on mequip/frame" 123 #8e68d03623ba
+* "below nothing, mouse on mequip/close" 123 #e80f5e3aa264
+* "below nothing, mouse on shipPreview" 123 #8e68d03623ba
+* "below nothing, mouse on mequip/Shields" 125 #96df4d9fb38d
+* "below nothing, mouse on mequip/Engines" 124 #f8a58a3e3359
+* "below nothing, mouse on mequip/Reactor" 125 #bcffdff8b71b
+* "below nothing, mouse on mequip/weapon0" 125 #403090933fd9
+* "below nothing, mouse on mequip/weapon1" 125 #409ae4133924
+* "below nothing, mouse on mequip/ammo1" 125 #7107b424cbe5
+* "below nothing, mouse on mequip/device0" 124 #6c549874adba
+* "below nothing, mouse on mequip/device1" 125 #a1c28dcd7717
+* "below nothing, mouse on mequip/device2" 124 #731250f0643b
+* "below nothing, mouse on mequip/weapon2" 125 #a2a3171e617b
+* "below nothing, mouse on mequip/ammo2" 124 #5f8fb004668c
+* "below nothing, mouse on mequip/weapon3" 124 #60730b1f5f31
+* "below nothing, mouse on mequip/weapon4" 123 #ea22a2ac98d4
+* "below nothing, mouse on mequip/weapon5" 123 #54df9fcb6777
+* "below nothing, mouse on mequip/device3" 123 #4cf8d02e4a2e
+* "below nothing, mouse on mequip/stat/HullPoints" 123 #3f75dc229387
+* "below nothing, mouse on mequip/stat/Defense" 123 #7ffdec7fbf9c
+* "below nothing, mouse on mequip/stat/MissileDefense" 123 #6e2d2ed4db3f
+* "below nothing, mouse on mequip/stat/Speed" 123 #6856eec43396
+* "below nothing, mouse on mequip/stat/WarpSpeed" 123 #1f6974661ed5
+* "below nothing, mouse on mequip/stat/TurnRate" 123 #b004ba63d4cb
+* "below nothing, mouse on mequip/stat/ScanRange" 123 #dc642be4f7d2
+* "below nothing, mouse on mequip/stat/Visibility" 123 #c7a1a494a93b
+* "below nothing, mouse on mequip/resist/Impact" 123 #b2c1f7e25451
+* "below nothing, mouse on mequip/resist/Explosive" 123 #21cf94b02587
+* "below nothing, mouse on mequip/resist/Plasma" 123 #f4a1c81a26e7
+* "below nothing, mouse on mequip/resist/Energy" 123 #6810c2edc9b7
+* "below nothing, mouse on mequip/resist/EMP" 123 #3ed4f311464f
+* "below nothing, mouse on mequip/resist/Chemical" 123 #8d5ed9a30c2d
+* "below nothing, mouse on mequip/resist/Psionic" 123 #2ff861be8164
+* "the ship is \"Another\"" 122 #0fd7bf51128b
+* "the ship is \"\"" 122 #dd90b02af19d
+== TheSameClicksAndDragsDoTheSame
+--
+- True
+- False
+- null
+- False
+- "a text of 43 #6696245b43e8"
+- []
+- []
+> "step 0 let go"
+  EnbOwnEquipment 216,108 593x318
+  frame Window 216,108 593x318 by 0.75
+  picture 51x18 #0c561ffdfe18 220,116 51x18
+  picture 18x18 #a37277aab3a5 784,116 18x18
+  picture 46x16 #d35617e6c875 222,137 46x16
+  picture 35x16 #c40208a1d29c 272,137 35x16
+  picture 41x16 #bc7f9dde2d8e 595,137 41x16
+  frame Info 316.5,151.5 272x204 by 0.75
+  scene 318.75,153.75 267.5x199.5 2500
+  model -309.2,-53.2 38.4x38.4 at 386,362 42x42
+  icon "icon_grey.tga" 386,362 42x42
+  icon "" 387.6,365.2 38.8x35.6
+  picture 14x16 #7fc892f367b5 400,359 14x16
+  model -309.2,-53.2 38.4x38.4 at 476,362 42x42
+  model 62.72,113.72 34.56x34.56 at 482.3,368.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 432,362 42x42
+  icon "icon_grey.tga" 432,362 42x42
+  icon "" 433.6,365.2 38.8x35.6
+  picture 17x16 #df39f3b85dd1 444,359 17x16
+  model -309.2,-53.2 38.4x38.4 at 224,152 42x42
+  icon "icon_red.tga" 224,152 42x42
+  icon "" 225.6,155.2 38.8x35.6
+  picture 9x16 #6971866fdc4a 240,149 9x16
+  model -309.2,-53.2 38.4x38.4 at 224,196 42x42
+  icon "icon_red.tga" 224,196 42x42
+  icon "" 225.6,199.2 38.8x35.6
+  picture 12x16 #0402173faf25 239,193 12x16
+  model -309.2,-53.2 38.4x38.4 at 268,196 42x42
+  icon "icon_red.tga" 268,196 42x42
+  icon "" 269.6,199.2 38.8x35.6
+  picture 12x16 #4f475fb87f2a 283,193 12x16
+  picture 16x16 #ad4a1722377b 281,224 16x16
+  model -309.2,-53.2 38.4x38.4 at 594,152 42x42
+  model 133.72,-91.28 34.56x34.56 at 600.3,158.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 594,196 42x42
+  icon "icon_grey.tga" 594,196 42x42
+  icon "" 595.6,199.2 38.8x35.6
+  picture 14x16 #0145fa54b8bd 608,193 14x16
+  model -309.2,-53.2 38.4x38.4 at 594,242 42x42
+  model 133.72,-13.28 34.56x34.56 at 600.3,248.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,242 42x42
+  icon "icon_red.tga" 224,242 42x42
+  icon "" 225.6,245.2 38.8x35.6
+  picture 14x16 #4d6d9dad935a 238,239 14x16
+  model -309.2,-53.2 38.4x38.4 at 268,242 42x42
+  model -309.2,-53.2 38.4x38.4 at 224,286 42x42
+  model -169.28,25.72 34.56x34.56 at 230.3,292.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,332 42x42
+  icon "im_blank.tga" 225.6,335.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 224,376 42x42
+  icon "im_blank.tga" 225.6,379.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 594,286 42x42
+  icon "im_blank.tga" 595.6,289.2 38.8x35.6 #000000
+  picture 39x16 #628a0e304d52 388,404 39x16
+  picture 41x16 #60969d912ee1 432,404 41x16
+  picture 41x16 #a2227c30e630 477,404 41x16
+  frame Info 645.5,136.5 156x282 by 0.75
+  picture 54x17 #7a3de3f24023 652,143 54x17
+  picture 65x16 #185b5430d2f2 652,159 65x16
+  picture 45x16 #9f10c1d1000f 750,159 45x16
+  picture 42x16 #b58c3f75367d 652,173 42x16
+  picture 21x16 #73dc281dabaf 774,173 21x16
+  picture 75x16 #2cb157a674b3 652,187 75x16
+  picture 22x16 #e22a784b7c7e 774,187 22x16
+  picture 34x16 #11c1c2b84e54 652,202 34x16
+  picture 22x16 #54c7e2fdccfe 774,202 22x16
+  picture 59x16 #314cfc5c7a02 652,216 59x16
+  picture 23x16 #73274f90f1a5 772,216 23x16
+  picture 49x16 #b6eaa4c502e4 652,230 49x16
+  picture 22x16 #3ac0663feb45 774,230 22x16
+  picture 58x16 #6ce2efb78c9f 652,244 58x16
+  picture 24x16 #8b5a82dd871b 772,244 24x16
+  picture 43x16 #10ceb9d220f0 652,259 43x16
+  picture 24x16 #5e2c532b9be3 772,259 24x16
+  picture 45x17 #f482d663d5f8 652,282 45x17
+  picture 36x16 #7af510cd2c2a 652,298 36x16
+  picture 22x16 #1c02490a55f6 774,298 22x16
+  picture 48x16 #cd6ec89c1084 652,312 48x16
+  picture 22x16 #b1619b9ce645 774,312 22x16
+  picture 39x16 #db24895589a8 652,326 39x16
+  picture 26x16 #e5e048658ee8 770,326 26x16
+  picture 37x16 #1857780e85f9 652,341 37x16
+  picture 23x16 #90c01bf4f959 772,341 23x16
+  picture 26x16 #393eb7c7105d 652,355 26x16
+  picture 23x16 #62fec13e1ea4 772,355 23x16
+  picture 47x16 #3e3fc2d942f2 652,369 47x16
+  picture 26x16 #7ffadad1359d 770,369 26x16
+  picture 38x16 #ee3745b15d55 652,383 38x16
+  picture 26x16 #fe3cf94385e9 770,383 26x16
+  place -1/0 216,108 593x318 ModernEquipment
+  place -2/0 783.5,115.5 18x18 ModernEquipment "Close"
+  place 2/0 316.5,151.5 272x204 ModernEquipment
+  place 1/0 386,362 42x42 ModernEquipment
+  place 1/1 476,362 42x42 ModernEquipment
+  place 1/2 432,362 42x42 ModernEquipment
+  place 1/3 224,152 42x42 ModernEquipment
+  place 1/4 224,196 42x42 ModernEquipment
+  place 1/65540 268,196 42x42 ModernEquipment
+  place 1/5 594,152 42x42 ModernEquipment
+  place 1/7 594,196 42x42 ModernEquipment
+  place 1/8 594,242 42x42 ModernEquipment
+  place 1/9 224,242 42x42 ModernEquipment
+  place 1/65545 268,242 42x42 ModernEquipment
+  place 1/10 224,286 42x42 ModernEquipment
+  place 3/4 224,332 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/5 224,376 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/9 594,286 42x42 ModernEquipment "a text of 27 #152cff7849ad"
+  place 4/0 651.5,159 144x14.25 ModernEquipment "Hull Strength"
+  place 4/1 651.5,173.25 144x14.25 ModernEquipment "a text of 60 #572e01a59b2c"
+  place 4/2 651.5,187.5 144x14.25 ModernEquipment "a text of 68 #4a16e352f07a"
+  place 4/3 651.5,201.75 144x14.25 ModernEquipment "a text of 58 #7f854837010c"
+  place 4/4 651.5,216 144x14.25 ModernEquipment "a text of 63 #f809740eeb96"
+  place 4/5 651.5,230.25 144x14.25 ModernEquipment "a text of 62 #6bd53648e53d"
+  place 4/6 651.5,244.5 144x14.25 ModernEquipment "a text of 68 #8db54865b028"
+  place 4/7 651.5,258.75 144x14.25 ModernEquipment "a text of 68 #23eeba5da001"
+  place 4/8 651.5,298.05 144x14.25 ModernEquipment "a text of 59 #579f16947e85"
+  place 4/9 651.5,312.3 144x14.25 ModernEquipment "a text of 62 #6c1b5f019d46"
+  place 4/10 651.5,326.55 144x14.25 ModernEquipment "a text of 61 #40748b039fe4"
+  place 4/11 651.5,340.8 144x14.25 ModernEquipment "a text of 61 #4273e978397f"
+  place 4/12 651.5,355.05 144x14.25 ModernEquipment "a text of 58 #72cbc72c7ea9"
+  place 4/13 651.5,369.3 144x14.25 ModernEquipment "a text of 63 #4fe7eabec387"
+  place 4/14 651.5,383.55 144x14.25 ModernEquipment "a text of 62 #bbea9dca507f"
+> "step 1 pressed"
+  =13
+  model -309.2,-53.2 38.4x38.4 at 476,362 42x42 colour 0.35 0.35 0.35
+  =31
+  icon "icon_red.tga" 268,242 42x42
+  icon "" 269.6,245.2 38.8x35.6
+  picture 14x16 #06187e30704a 282,239 14x16
+  picture 12x16 #3d85b3f02cf3 283,270 12x16
+  model -309.2,-53.2 38.4x38.4 at 224,286 42x42
+  model -169.28,25.72 34.56x34.56 at 230.3,292.3 29.4x29.4
+  model -309.2,-53.2 38.4x38.4 at 224,332 42x42
+  icon "im_blank.tga" 225.6,335.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 224,376 42x42
+  icon "im_blank.tga" 225.6,379.2 38.8x35.6 #000000
+  model -309.2,-53.2 38.4x38.4 at 594,286 42x42
+  icon "im_blank.tga" 595.6,289.2 38.8x35.6 #000000
+  picture 39x16 #628a0e304d52 388,404 39x16
+  picture 41x16 #60969d912ee1 432,404 41x16
+  picture 41x16 #a2227c30e630 477,404 41x16
+  frame Info 645.5,136.5 156x282 by 0.75
+  picture 54x17 #7a3de3f24023 652,143 54x17
+  picture 65x16 #185b5430d2f2 652,159 65x16
+  picture 45x16 #9f10c1d1000f 750,159 45x16
+  picture 42x16 #b58c3f75367d 652,173 42x16
+  picture 21x16 #73dc281dabaf 774,173 21x16
+  picture 75x16 #2cb157a674b3 652,187 75x16
+  picture 22x16 #e22a784b7c7e 774,187 22x16
+  picture 34x16 #11c1c2b84e54 652,202 34x16
+  picture 22x16 #54c7e2fdccfe 774,202 22x16
+  picture 59x16 #314cfc5c7a02 652,216 59x16
+  picture 23x16 #73274f90f1a5 772,216 23x16
+  picture 49x16 #b6eaa4c502e4 652,230 49x16
+  picture 22x16 #3ac0663feb45 774,230 22x16
+  picture 58x16 #6ce2efb78c9f 652,244 58x16
+  picture 24x16 #8b5a82dd871b 772,244 24x16
+  picture 43x16 #10ceb9d220f0 652,259 43x16
+  picture 24x16 #5e2c532b9be3 772,259 24x16
+  picture 45x17 #f482d663d5f8 652,282 45x17
+  picture 36x16 #7af510cd2c2a 652,298 36x16
+  picture 22x16 #1c02490a55f6 774,298 22x16
+  picture 48x16 #cd6ec89c1084 652,312 48x16
+  picture 22x16 #b1619b9ce645 774,312 22x16
+  picture 39x16 #db24895589a8 652,326 39x16
+  picture 26x16 #e5e048658ee8 770,326 26x16
+  picture 37x16 #1857780e85f9 652,341 37x16
+  picture 23x16 #90c01bf4f959 772,341 23x16
+  picture 26x16 #393eb7c7105d 652,355 26x16
+  picture 23x16 #62fec13e1ea4 772,355 23x16
+  picture 47x16 #3e3fc2d942f2 652,369 47x16
+  picture 26x16 #7ffadad1359d 770,369 26x16
+  picture 38x16 #ee3745b15d55 652,383 38x16
+  picture 26x16 #fe3cf94385e9 770,383 26x16
+  place -1/0 216,108 593x318 ModernEquipment
+  place -2/0 783.5,115.5 18x18 ModernEquipment "Close"
+  place 2/0 316.5,151.5 272x204 ModernEquipment
+  place 1/0 386,362 42x42 ModernEquipment
+  place 1/1 476,362 42x42 ModernEquipment
+  place 1/2 432,362 42x42 ModernEquipment
+  place 1/3 224,152 42x42 ModernEquipment
+  place 1/4 224,196 42x42 ModernEquipment
+  place 1/65540 268,196 42x42 ModernEquipment
+  place 1/5 594,152 42x42 ModernEquipment
+  place 1/7 594,196 42x42 ModernEquipment
+  place 1/8 594,242 42x42 ModernEquipment
+  place 1/9 224,242 42x42 ModernEquipment
+  place 1/65545 268,242 42x42 ModernEquipment
+  place 1/10 224,286 42x42 ModernEquipment
+  place 3/4 224,332 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/5 224,376 42x42 ModernEquipment "a text of 27 #52265b9fb1ff"
+  place 3/9 594,286 42x42 ModernEquipment "a text of 27 #152cff7849ad"
+  place 4/0 651.5,159 144x14.25 ModernEquipment "Hull Strength"
+  place 4/1 651.5,173.25 144x14.25 ModernEquipment "a text of 60 #572e01a59b2c"
+  place 4/2 651.5,187.5 144x14.25 ModernEquipment "a text of 68 #4a16e352f07a"
+  place 4/3 651.5,201.75 144x14.25 ModernEquipment "a text of 58 #7f854837010c"
+  place 4/4 651.5,216 144x14.25 ModernEquipment "a text of 63 #f809740eeb96"
+  place 4/5 651.5,230.25 144x14.25 ModernEquipment "a text of 62 #6bd53648e53d"
+  place 4/6 651.5,244.5 144x14.25 ModernEquipment "a text of 68 #8db54865b028"
+  place 4/7 651.5,258.75 144x14.25 ModernEquipment "a text of 68 #23eeba5da001"
+  place 4/8 651.5,298.05 144x14.25 ModernEquipment "a text of 59 #579f16947e85"
+  place 4/9 651.5,312.3 144x14.25 ModernEquipment "a text of 62 #6c1b5f019d46"
+  place 4/10 651.5,326.55 144x14.25 ModernEquipment "a text of 61 #40748b039fe4"
+  place 4/11 651.5,340.8 144x14.25 ModernEquipment "a text of 61 #4273e978397f"
+  place 4/12 651.5,355.05 144x14.25 ModernEquipment "a text of 58 #72cbc72c7ea9"
+  place 4/13 651.5,369.3 144x14.25 ModernEquipment "a text of 63 #4fe7eabec387"
+  place 4/14 651.5,383.55 144x14.25 ModernEquipment "a text of 62 #bbea9dca507f"
+- False
+- null
+- False
+- "a text of 41 #ab49433a60a7"
+- []
+- []
+> "step 1 let go"
+  =13
+  model -309.2,-53.2 38.4x38.4 at 476,362 42x42
+  =112
+> "step 2 pressed"
+  =15
+  model -309.2,-53.2 38.4x38.4 at 432,362 42x42 colour 0.35 0.35 0.35
+  =1
+  icon "" 433.6,365.2 38.8x35.6 light 0.35
+  =108
+- True
+- "throw away"
+- False
+- "a text of 41 #b538c0a5f90d"
+- []
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 2 let go" 126 #a0efc6ca78dd
+- null
+- False
+- "a text of 41 #8c4e368eeb82"
+- []
+- ["TextClick03.wav"]
+* "step 3 let go" 126 #a0efc6ca78dd
+- False
+- null
+- False
+- "a text of 46 #86ab43bb088a"
+- []
+- []
+* "step 4 let go" 126 #a0efc6ca78dd
+* "step 5 pressed" 126 #c516b7f4bccc
+- True
+- null
+- False
+- "a text of 49 #de2f49a02c00"
+- ["a text of 13 #1b16146853a8"]
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 5 let go" 126 #f9b05ede9d35
+* "step 6 pressed" 126 #652aa3597f5a
+- null
+- True
+- "a text of 41 #afae900cdaba"
+- []
+- []
+* "step 6 let go" 126 #f9b05ede9d35
+- False
+- null
+- False
+- "a text of 40 #c9fbe9cba734"
+- []
+- []
+* "step 7 let go" 126 #f9b05ede9d35
+* "step 8 pressed" 126 #1d328a78b777
+- False
+- null
+- False
+- "a text of 46 #3f33b0a48c08"
+- []
+- []
+* "step 8 let go" 126 #f9b05ede9d35
+* "step 9 pressed" 122 #daadeb66fc34
+- False
+- null
+- False
+- "a text of 39 #2b66514966ad"
+- []
+- []
+* "step 9 let go" 122 #90f4e02d9e95
+- null
+- False
+- "a text of 44 #0925106f2bbb"
+- []
+- []
+* "step 10 let go" 122 #90f4e02d9e95
+* "step 11 pressed" 118 #371b9fa03ec8
+- True
+- null
+- False
+- "a text of 48 #22739f8d4a77"
+- ["a text of 13 #cce2aad98bc2"]
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 11 let go" 118 #1ae9c0de6a34
+- True
+- "a text of 14 #be755113325b"
+- False
+- "a text of 45 #5e711129552d"
+- []
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 12 let go" 118 #1ae9c0de6a34
+* "step 13 pressed" 122 #7f6c99917a98
+- False
+- null
+- False
+- "a text of 54 #49f5b337852d"
+* "step 13 let go" 122 #104719780086
+* "step 14 pressed" 122 #d0cfde09562e
+* "step 14 let go" 122 #104719780086
+* "step 15 let go" 122 #104719780086
+* "step 16 let go" 122 #104719780086
+* "step 17 pressed" 122 #d001837bdfff
+* "step 17 let go" 122 #104719780086
+* "step 18 pressed" 122 #22e807f314a3
+* "step 18 let go" 122 #104719780086
+* "step 19 pressed" 122 #7f6c99917a98
+* "step 19 let go" 122 #104719780086
+* "step 20 pressed" 122 #aac4ffcff7a5
+* "step 20 let go" 122 #104719780086
+* "step 21 pressed" 122 #9997bc4c1b85
+* "step 21 let go" 122 #104719780086
+* "step 22 pressed" 122 #8e572a4836ea
+* "step 22 let go" 122 #104719780086
+* "step 23 let go" 122 #104719780086
+* "step 24 pressed" 122 #9997bc4c1b85
+* "step 24 let go" 122 #104719780086
+* "step 25 pressed" 122 #8e572a4836ea
+* "step 25 let go" 122 #104719780086
+* "step 26 pressed" 122 #14ce1646686b
+* "step 26 let go" 122 #8a3d1829aaa9
+* "step 27 pressed" 122 #14ce1646686b
+* "step 27 let go" 122 #8a3d1829aaa9
+* "step 28 pressed" 122 #ca688560aaff
+* "step 28 let go" 122 #8a3d1829aaa9
+* "step 29 pressed" 122 #465d8e8fb833
+* "step 29 let go" 122 #8a3d1829aaa9
+* "step 30 pressed" 122 #f487f3cb703d
+* "step 30 let go" 122 #8a3d1829aaa9
+* "step 31 pressed" 122 #14ce1646686b
+* "step 31 let go" 122 #8a3d1829aaa9
+* "step 32 let go" 122 #8a3d1829aaa9
+* "step 33 pressed" 122 #915bf61c5af9
+* "step 33 let go" 122 #8a3d1829aaa9
+* "step 34 let go" 122 #8a3d1829aaa9
+* "step 35 pressed" 122 #915bf61c5af9
+* "step 35 let go" 122 #8a3d1829aaa9
+* "step 36 pressed" 122 #81dbcf9bfafc
+* "step 36 let go" 122 #8a3d1829aaa9
+* "step 37 let go" 122 #8a3d1829aaa9
+* "step 38 pressed" 122 #f487f3cb703d
+* "step 38 let go" 122 #8a3d1829aaa9
+* "step 39 pressed" 122 #14ce1646686b
+* "step 39 let go" 122 #8a3d1829aaa9
+* "step 40 pressed" 122 #aa85b47fec81
+* "step 40 let go" 122 #8a3d1829aaa9
+* "step 41 pressed" 122 #915bf61c5af9
+* "step 41 let go" 122 #8a3d1829aaa9
+* "step 42 let go" 122 #8a3d1829aaa9
+* "step 43 pressed" 122 #14ce1646686b
+* "step 43 let go" 122 #8a3d1829aaa9
+* "step 44 pressed" 126 #10c8ec352336
+* "step 44 let go" 126 #84fd8af70c94
+* "step 45 pressed" 126 #9da6cff8db72
+* "step 45 let go" 126 #1124eeb71895
+* "step 46 pressed" 126 #d7490d60bbeb
+* "step 46 let go" 126 #1124eeb71895
+* "step 47 pressed" 126 #fef7c7ced008
+* "step 47 let go" 126 #1124eeb71895
+* "step 48 pressed" 126 #fef7c7ced008
+* "step 48 let go" 126 #1124eeb71895
+* "step 49 let go" 126 #1124eeb71895
+* "step 50 pressed" 126 #609c10b9b474
+* "step 50 let go" 126 #1124eeb71895
+* "step 51 pressed" 126 #7f23a7798783
+* "step 51 let go" 126 #1124eeb71895
+* "step 52 pressed" 126 #7f23a7798783
+* "step 52 let go" 126 #1124eeb71895
+* "step 53 let go" 126 #25edef4f65a2
+* "step 54 pressed" 122 #cc75858564ed
+* "step 54 let go" 122 #94cf626dfc21
+* "step 55 let go" 122 #94cf626dfc21
+* "step 56 pressed" 122 #f12be9f2e510
+* "step 56 let go" 122 #94cf626dfc21
+* "step 57 let go" 122 #94cf626dfc21
+* "step 58 pressed" 122 #9ef0eca0d44f
+* "step 58 let go" 122 #94cf626dfc21
+* "step 59 pressed" 122 #f12be9f2e510
+* "step 59 let go" 122 #94cf626dfc21
+* "step 60 let go" 122 #147831be09d1
+* "step 61 pressed" 122 #771cd43d9bf2
+* "step 61 let go" 122 #147831be09d1
+* "step 62 pressed" 122 #6092d86faf7d
+* "step 62 let go" 122 #147831be09d1
+* "step 63 let go" 122 #7abb2ab43fd0
+* "step 64 pressed" 122 #cc509b43fea4
+* "step 64 let go" 122 #7abb2ab43fd0
+* "step 65 pressed" 122 #567b072bd20c
+* "step 65 let go" 122 #7abb2ab43fd0
+* "step 66 let go" 122 #7abb2ab43fd0
+* "step 67 pressed" 122 #98a3722b6ac2
+* "step 67 let go" 122 #7abb2ab43fd0
+* "step 68 pressed" 122 #bd14eac4df07
+* "step 68 let go" 122 #7abb2ab43fd0
+* "step 69 pressed" 122 #cc509b43fea4
+* "step 69 let go" 122 #7abb2ab43fd0
+* "step 70 pressed" 122 #b9b2f76e20f5
+* "step 70 let go" 122 #7abb2ab43fd0
+* "step 71 pressed" 118 #b53fd7cd8aef
+* "step 71 let go" 118 #1ae9c0de6a34
+* "step 72 let go" 118 #1ae9c0de6a34
+* "step 73 pressed" 118 #01efa30d79cd
+* "step 73 let go" 118 #1ae9c0de6a34
+* "step 74 let go" 118 #1ae9c0de6a34
+* "step 76 pressed" 118 #371b9fa03ec8
+* "step 76 let go" 118 #1ae9c0de6a34
+* "step 77 pressed" 118 #4d3ef2f549ef
+* "step 77 let go" 118 #1ae9c0de6a34
+* "step 78 let go" 118 #1ae9c0de6a34
+* "step 79 pressed" 118 #8868c204d0d6
+* "step 79 let go" 118 #1ae9c0de6a34
+* "step 80 pressed" 118 #8a1becc3ea0f
+* "step 80 let go" 118 #1ae9c0de6a34
+* "step 81 pressed" 118 #8a1becc3ea0f
+* "step 81 let go" 118 #1ae9c0de6a34
+* "step 82 pressed" 118 #7f792bd75ffc
+* "step 82 let go" 118 #1ae9c0de6a34
+* "step 83 pressed" 118 #371b9fa03ec8
+* "step 83 let go" 118 #1ae9c0de6a34
+* "step 84 let go" 118 #1ae9c0de6a34
+* "step 85 pressed" 118 #36d6b405b8ac
+* "step 85 let go" 118 #1ae9c0de6a34
+* "step 86 let go" 118 #1ae9c0de6a34
+* "step 87 pressed" 122 #2712b5bf5b64
+* "step 87 let go" 122 #faca6a07f18e
+* "step 88 let go" 122 #faca6a07f18e
+* "step 89 pressed" 122 #05add043b37b
+* "step 89 let go" 122 #faca6a07f18e
+* "step 90 pressed" 122 #05add043b37b
+* "step 90 let go" 122 #faca6a07f18e
+* "step 91 pressed" 122 #040c6f57dcea
+* "step 91 let go" 122 #faca6a07f18e
+* "step 92 let go" 122 #faca6a07f18e
+* "step 93 pressed" 122 #040c6f57dcea
+* "step 93 let go" 122 #faca6a07f18e
+* "step 94 pressed" 122 #05add043b37b
+* "step 94 let go" 122 #faca6a07f18e
+* "step 95 pressed" 122 #9a9ce57fa8a1
+* "step 95 let go" 122 #68aff40be526
+* "step 96 pressed" 122 #d3d39079f94f
+* "step 96 let go" 122 #68aff40be526
+* "step 97 pressed" 122 #4ddee4d06887
+* "step 97 let go" 122 #68aff40be526
+* "step 98 pressed" 122 #ebab49623f38
+* "step 98 let go" 122 #68aff40be526
+* "step 99 pressed" 122 #06496da51c8c
+* "step 99 let go" 122 #68aff40be526
+* "step 100 let go" 122 #68aff40be526
+* "step 101 pressed" 122 #9a9ce57fa8a1
+* "step 101 let go" 122 #68aff40be526
+* "step 102 pressed" 122 #05f1a01aaf9e
+* "step 102 let go" 122 #68aff40be526
+* "step 103 let go" 122 #68aff40be526
+* "step 104 pressed" 122 #802499a08d82
+* "step 104 let go" 122 #68aff40be526
+* "step 105 pressed" 122 #3acd2594dcdb
+* "step 105 let go" 122 #68aff40be526
+* "step 106 let go" 122 #68aff40be526
+* "step 107 pressed" 122 #907fb723d0d1
+* "step 107 let go" 122 #68aff40be526
+* "step 108 pressed" 122 #d3d39079f94f
+* "step 108 let go" 122 #68aff40be526
+* "step 109 pressed" 122 #5413948a2ff2
+* "step 109 let go" 122 #68aff40be526
+* "step 110 pressed" 122 #ebab49623f38
+* "step 110 let go" 122 #68aff40be526
+* "step 111 let go" 122 #68aff40be526
+* "step 112 pressed" 122 #9a9ce57fa8a1
+* "step 112 let go" 122 #68aff40be526
+* "step 113 let go" 122 #68aff40be526
+* "step 114 pressed" 122 #05f1a01aaf9e
+* "step 114 let go" 122 #68aff40be526
+* "step 115 pressed" 122 #5413948a2ff2
+* "step 115 let go" 122 #68aff40be526
+* "step 116 pressed" 126 #ea6d1f224ea1
+* "step 116 let go" 126 #045d3a5e6409
+* "step 117 pressed" 126 #fd480b356df7
+* "step 117 let go" 126 #045d3a5e6409
+* "step 118 pressed" 126 #919854551c67
+* "step 118 let go" 126 #045d3a5e6409
+* "step 119 let go" 126 #045d3a5e6409
+* "step 120 pressed" 126 #928db0a0120f
+* "step 120 let go" 126 #045d3a5e6409
+* "step 121 let go" 122 #24334abd5c7a
+* "step 122 let go" 122 #24334abd5c7a
+* "step 123 pressed" 122 #4ef8f62b0328
+* "step 123 let go" 122 #24334abd5c7a
+* "step 124 pressed" 122 #a1192688d63a
+* "step 124 let go" 122 #24334abd5c7a
+* "step 125 pressed" 122 #4ef8f62b0328
+* "step 125 let go" 122 #24334abd5c7a
+* "step 126 pressed" 125 #01bcb3fa2911
+* "step 126 let go" 125 #87bc493b88d3
+* "step 127 let go" 125 #87bc493b88d3
+* "step 128 pressed" 125 #01bcb3fa2911
+* "step 128 let go" 125 #87bc493b88d3
+* "step 129 pressed" 125 #df32e4be9d0d
+* "step 129 let go" 125 #87bc493b88d3
+* "step 130 pressed" 125 #2bbe1df78247
+* "step 130 let go" 125 #87bc493b88d3
+* "step 131 let go" 125 #87bc493b88d3
+* "step 132 let go" 125 #87bc493b88d3
+* "step 133 let go" 125 #87bc493b88d3
+* "step 134 pressed" 125 #df32e4be9d0d
+* "step 134 let go" 125 #87bc493b88d3
+* "step 135 let go" 125 #87bc493b88d3
+* "step 136 pressed" 126 #27571f658c83
+* "step 136 let go" 126 #9b08049ee4e2
+* "step 137 pressed" 126 #7fcf0f26a33a
+* "step 137 let go" 126 #9b08049ee4e2
+* "step 138 pressed" 126 #5454651cc102
+* "step 138 let go" 126 #9b08049ee4e2
+* "step 139 pressed" 126 #00796eae2171
+* "step 139 let go" 126 #9b08049ee4e2
+* "step 140 let go" 126 #9b08049ee4e2
+* "step 141 let go" 126 #9b08049ee4e2
+* "step 142 let go" 126 #9b08049ee4e2
+* "step 143 let go" 126 #9b08049ee4e2
+* "step 144 pressed" 126 #00796eae2171
+* "step 144 let go" 126 #9b08049ee4e2
+* "step 145 pressed" 126 #92ccc03ec6ea
+* "step 145 let go" 126 #9b08049ee4e2
+* "step 146 pressed" 126 #7fcf0f26a33a
+* "step 146 let go" 126 #9b08049ee4e2
+* "step 147 pressed" 126 #cc6759626e42
+* "step 147 let go" 126 #9b08049ee4e2
+* "step 148 pressed" 126 #92ccc03ec6ea
+* "step 148 let go" 126 #9b08049ee4e2
+* "step 149 let go" 126 #9b08049ee4e2
+* "step 150 pressed" 126 #27571f658c83
+* "step 150 let go" 126 #9b08049ee4e2
+* "step 151 pressed" 126 #cc6759626e42
+* "step 151 let go" 126 #9b08049ee4e2
+* "step 152 pressed" 126 #5454651cc102
+* "step 152 let go" 126 #9b08049ee4e2
+* "step 153 pressed" 126 #5454651cc102
+* "step 153 let go" 126 #9b08049ee4e2
+* "step 154 let go" 126 #9b08049ee4e2
+* "step 155 let go" 126 #9b08049ee4e2
+* "step 156 pressed" 126 #c2716afd88ea
+* "step 156 let go" 126 #9b08049ee4e2
+* "step 157 let go" 126 #9b08049ee4e2
+* "step 158 pressed" 126 #c2716afd88ea
+* "step 158 let go" 126 #9b08049ee4e2
+* "step 159 pressed" 126 #363a11044f8b
+* "step 159 let go" 126 #9b08049ee4e2
+* "step 160 pressed" 126 #620085c2bfd3
+* "step 160 let go" 126 #9b08049ee4e2
+* "step 161 let go" 126 #9b08049ee4e2
+* "step 162 let go" 126 #9b08049ee4e2
+* "step 163 pressed" 126 #7fcf0f26a33a
+* "step 163 let go" 126 #9b08049ee4e2
+* "step 164 pressed" 126 #00796eae2171
+* "step 164 let go" 126 #9b08049ee4e2
+* "step 165 let go" 126 #9b08049ee4e2
+* "step 166 pressed" 126 #620085c2bfd3
+* "step 166 let go" 126 #9b08049ee4e2
+* "step 167 let go" 126 #9b08049ee4e2
+* "step 168 let go" 126 #9b08049ee4e2
+* "step 169 pressed" 126 #92ccc03ec6ea
+* "step 169 let go" 126 #9b08049ee4e2
+* "step 170 pressed" 126 #620085c2bfd3
+* "step 170 let go" 126 #9b08049ee4e2
+* "step 171 pressed" 126 #cc6759626e42
+* "step 171 let go" 126 #9b08049ee4e2
+* "step 172 let go" 126 #9b08049ee4e2
+* "step 173 let go" 126 #9b08049ee4e2
+* "step 174 pressed" 126 #86a08b1a78e8
+* "step 174 let go" 126 #9b08049ee4e2
+* "step 175 let go" 126 #9b08049ee4e2
+* "step 176 pressed" 126 #747fece1111a
+* "step 176 let go" 126 #9b08049ee4e2
+* "step 177 pressed" 126 #998e6590acd4
+* "step 177 let go" 126 #9b08049ee4e2
+* "step 178 pressed" 126 #363a11044f8b
+* "step 178 let go" 126 #9b08049ee4e2
+* "step 179 pressed" 126 #052de9adf86b
+* "step 179 let go" 126 #405c398ec4bb
+* "step 180 pressed" 126 #cb276626223f
+* "step 180 let go" 126 #405c398ec4bb
+* "step 181 let go" 126 #405c398ec4bb
+* "step 182 pressed" 126 #606dbea9cfe0
+* "step 182 let go" 126 #405c398ec4bb
+* "step 183 pressed" 126 #cb276626223f
+* "step 183 let go" 126 #405c398ec4bb
+* "step 184 pressed" 122 #739a01db342f
+* "step 184 let go" 122 #d7c6aa3f2531
+* "step 185 let go" 118 #1ae9c0de6a34
+* "step 186 pressed" 118 #8ab35efaeca3
+* "step 186 let go" 118 #1ae9c0de6a34
+* "step 187 pressed" 118 #8868c204d0d6
+* "step 187 let go" 118 #1ae9c0de6a34
+* "step 188 let go" 118 #1ae9c0de6a34
+* "step 189 let go" 118 #1ae9c0de6a34
+* "step 190 pressed" 118 #36d6b405b8ac
+* "step 190 let go" 118 #1ae9c0de6a34
+* "step 191 pressed" 118 #b53fd7cd8aef
+* "step 191 let go" 118 #1ae9c0de6a34
+* "step 192 let go" 118 #1ae9c0de6a34
+* "step 193 let go" 118 #1ae9c0de6a34
+* "step 194 let go" 122 #aa7179188357
+* "step 195 let go" 122 #aa7179188357
+* "step 196 pressed" 122 #587e6c35c326
+* "step 196 let go" 122 #aa7179188357
+* "step 197 pressed" 122 #7c2e08d7aa1f
+* "step 197 let go" 122 #aa7179188357
+* "step 198 pressed" 122 #30eb156cb1bf
+* "step 198 let go" 122 #aa7179188357
+* "step 199 let go" 122 #aa7179188357
+* "step 200 let go" 122 #aa7179188357
+* "step 201 let go" 122 #aa7179188357
+* "step 202 let go" 122 #aa7179188357
+* "step 203 pressed" 122 #b661db49867b
+* "step 203 let go" 122 #aa7179188357
+* "step 204 let go" 122 #aa7179188357
+* "step 205 pressed" 126 #8b08ab10e2e4
+* "step 205 let go" 126 #04062f476493
+* "step 206 pressed" 126 #f6653681a072
+* "step 206 let go" 126 #458fe890f097
+* "step 207 pressed" 126 #f2390fb23a13
+* "step 207 let go" 126 #a76000bcc1f7
+* "step 208 let go" 126 #a76000bcc1f7
+* "step 209 pressed" 126 #06f66962f54b
+* "step 209 let go" 126 #a76000bcc1f7
+* "step 210 pressed" 126 #72a6311f9df2
+* "step 210 let go" 126 #2521f4471771
+* "step 211 pressed" 126 #9a474d4b50bc
+* "step 211 let go" 126 #2521f4471771
+* "step 212 pressed" 126 #ebae8ffd4bd4
+* "step 212 let go" 126 #2521f4471771
+* "step 213 let go" 126 #2d4e717a8b31
+* "step 214 pressed" 126 #3ac427d13089
+* "step 214 let go" 126 #2d4e717a8b31
+* "step 215 pressed" 126 #e959da3b2f6c
+* "step 215 let go" 126 #2d4e717a8b31
+* "step 216 let go" 126 #2d4e717a8b31
+* "step 217 pressed" 126 #929114986f04
+* "step 217 let go" 126 #2d4e717a8b31
+* "step 218 pressed" 126 #3ac427d13089
+* "step 218 let go" 126 #2d4e717a8b31
+* "step 219 pressed" 126 #73b4204b15b8
+* "step 219 let go" 126 #2d4e717a8b31
+* "step 220 pressed" 126 #e959da3b2f6c
+* "step 220 let go" 126 #2d4e717a8b31
+* "step 221 pressed" 126 #e959da3b2f6c
+* "step 221 let go" 126 #2d4e717a8b31
+* "step 222 let go" 126 #2d4e717a8b31
+* "step 223 pressed" 126 #0a7901fb7339
+* "step 223 let go" 126 #2d4e717a8b31
+* "step 224 let go" 126 #2d4e717a8b31
+* "step 225 pressed" 126 #535626c4dd84
+* "step 225 let go" 126 #2d4e717a8b31
+* "step 226 pressed" 126 #929114986f04
+* "step 226 let go" 126 #2d4e717a8b31
+* "step 227 pressed" 126 #036eca034526
+* "step 227 let go" 126 #2d4e717a8b31
+* "step 228 pressed" 126 #3ac427d13089
+* "step 228 let go" 126 #2d4e717a8b31
+* "step 229 let go" 126 #2d4e717a8b31
+* "step 230 pressed" 126 #1fa25e3de517
+* "step 230 let go" 126 #2d4e717a8b31
+* "step 231 let go" 126 #2d4e717a8b31
+* "step 232 pressed" 126 #39d0649a24d5
+* "step 232 let go" 126 #2d4e717a8b31
+* "step 233 pressed" 126 #0a7901fb7339
+* "step 233 let go" 126 #2d4e717a8b31
+* "step 234 pressed" 126 #1fa25e3de517
+* "step 234 let go" 126 #2d4e717a8b31
+* "step 235 pressed" 126 #0a7901fb7339
+* "step 235 let go" 126 #2d4e717a8b31
+* "step 236 pressed" 126 #7f4449109180
+* "step 236 let go" 126 #9c568b8d39a2
+* "step 237 pressed" 126 #24be019089af
+* "step 237 let go" 126 #d22ade86c496
+* "step 238 pressed" 126 #1e94b8c9739f
+* "step 238 let go" 126 #d22ade86c496
+* "step 239 let go" 126 #93540cb9f34e
+* "step 240 pressed" 126 #2c3724254192
+* "step 240 let go" 126 #93540cb9f34e
+* "step 241 pressed" 126 #2c3724254192
+* "step 241 let go" 126 #93540cb9f34e
+* "step 242 let go" 126 #93540cb9f34e
+* "step 243 pressed" 126 #f0e08a821444
+* "step 243 let go" 126 #93540cb9f34e
+* "step 244 let go" 126 #93540cb9f34e
+* "step 245 pressed" 126 #dd1144637d70
+* "step 245 let go" 126 #93540cb9f34e
+* "step 246 let go" 126 #93540cb9f34e
+* "step 247 pressed" 126 #c2387cb70ea5
+* "step 247 let go" 126 #93540cb9f34e
+* "step 248 pressed" 126 #59048f64f316
+* "step 248 let go" 126 #93540cb9f34e
+* "step 249 pressed" 126 #ea38b218b6a2
+* "step 249 let go" 126 #93540cb9f34e
+- 1365 more #127df264054a
+== TheShipIsInNextsWindowAloneAndIsTurnedAndBroughtNearer
+--
+- True
+== WhatIsDraggedIsDarkAlone
+--
+- True
+--
+- True

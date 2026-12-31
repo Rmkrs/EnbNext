@@ -1,0 +1,247 @@
+== TheCirclesStandBesideTheRowsAsToday
+--
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 1011.908, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 1011.908, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 1011.908, Y 278.142, Width 30.109, Height 22.581)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 949.691, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 980.799, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 1011.908, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 949.691, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 980.799, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #a81f0a3bf200"
+- EnbUiRect(X 1011.908, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #a81f0a3bf200"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 949.691, Y 278.142, Width 30.109, Height 22.581)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #9fc30f05039d"
+- EnbUiRect(X 980.799, Y 278.142, Width 30.109, Height 22.581)
+- "a text of 24 #9fc30f05039d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #142fc8ad6558"
+- EnbUiRect(X 1011.908, Y 278.142, Width 30.109, Height 22.581)
+- "a text of 24 #142fc8ad6558"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 856.365, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 887.473, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 918.582, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #af2259d0bd60"
+- EnbUiRect(X 949.691, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #af2259d0bd60"
+- "a text of 13 #db5fdeb1680b"
+- "a text of 24 #b241f68b3e97"
+- EnbUiRect(X 980.799, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #b241f68b3e97"
+- "a text of 13 #9683c9988f28"
+- "a text of 24 #759db4f04d45"
+- EnbUiRect(X 1011.908, Y 393.197, Width 30.109, Height 22.581)
+- "a text of 24 #759db4f04d45"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 856.365, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 887.473, Y 354.846, Width 30.109, Height 22.581)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- 808 more #c78b3ef7ebb8
+--
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 505.954, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 505.954, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 505.954, Y 185.428, Width 15.054, Height 15.054)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 474.845, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 490.4, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 505.954, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 474.845, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 490.4, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #a81f0a3bf200"
+- EnbUiRect(X 505.954, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #a81f0a3bf200"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 474.845, Y 185.428, Width 15.054, Height 15.054)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #9fc30f05039d"
+- EnbUiRect(X 490.4, Y 185.428, Width 15.054, Height 15.054)
+- "a text of 24 #9fc30f05039d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #142fc8ad6558"
+- EnbUiRect(X 505.954, Y 185.428, Width 15.054, Height 15.054)
+- "a text of 24 #142fc8ad6558"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 428.182, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 443.737, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 459.291, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #af2259d0bd60"
+- EnbUiRect(X 474.845, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #af2259d0bd60"
+- "a text of 13 #db5fdeb1680b"
+- "a text of 24 #b241f68b3e97"
+- EnbUiRect(X 490.4, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #b241f68b3e97"
+- "a text of 13 #9683c9988f28"
+- "a text of 24 #759db4f04d45"
+- EnbUiRect(X 505.954, Y 262.131, Width 15.054, Height 15.054)
+- "a text of 24 #759db4f04d45"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 428.182, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 443.737, Y 236.564, Width 15.054, Height 15.054)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- 808 more #25093e80d6ff
+--
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 809.526, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 809.526, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 809.526, Y 296.685, Width 24.087, Height 24.087)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 759.753, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 784.639, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 809.526, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 759.753, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 784.639, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #a81f0a3bf200"
+- EnbUiRect(X 809.526, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #a81f0a3bf200"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #08039f55814d"
+- EnbUiRect(X 759.753, Y 296.685, Width 24.087, Height 24.087)
+- "a text of 24 #08039f55814d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #9fc30f05039d"
+- EnbUiRect(X 784.639, Y 296.685, Width 24.087, Height 24.087)
+- "a text of 24 #9fc30f05039d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #142fc8ad6558"
+- EnbUiRect(X 809.526, Y 296.685, Width 24.087, Height 24.087)
+- "a text of 24 #142fc8ad6558"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #ff4b8874562d"
+- EnbUiRect(X 685.092, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #ff4b8874562d"
+- "a text of 13 #5708059651a5"
+- "a text of 24 #320a0f6c624a"
+- EnbUiRect(X 709.979, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #320a0f6c624a"
+- "About thing 4"
+- "a text of 24 #300b37ae333d"
+- EnbUiRect(X 734.866, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #300b37ae333d"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #af2259d0bd60"
+- EnbUiRect(X 759.753, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #af2259d0bd60"
+- "a text of 13 #db5fdeb1680b"
+- "a text of 24 #b241f68b3e97"
+- EnbUiRect(X 784.639, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #b241f68b3e97"
+- "a text of 13 #9683c9988f28"
+- "a text of 24 #759db4f04d45"
+- EnbUiRect(X 809.526, Y 419.41, Width 24.087, Height 24.087)
+- "a text of 24 #759db4f04d45"
+- "Right-click to choose a shortcut slot."
+- "a text of 24 #434c6e49f18b"
+- EnbUiRect(X 685.092, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #434c6e49f18b"
+- "a text of 12 #b035d1622f23"
+- "a text of 24 #da959124b63f"
+- EnbUiRect(X 709.979, Y 378.502, Width 24.087, Height 24.087)
+- "a text of 24 #da959124b63f"
+- "a text of 12 #b035d1622f23"
+- 808 more #075a8c1d332a

@@ -1,21 +1,9 @@
-using System.Text;
-
 namespace EnbNext.Assets;
 
 /// <summary>00919300's metadata projection for a single00919A50 package
 /// provider. Thumbnail pixel storage is not synthesized by this metadata owner.</summary>
 public static class EnbCurrentRetailTextureThumbnailGenerator
 {
-    public static EnbCurrentRetailTextureThumbnail? Create(EnbCurrentRetailMixSource package,string name,
-        uint sourceStamp,Func<sbyte,int> convertHashCharacter)
-    {
-        ArgumentNullException.ThrowIfNull(package);
-        return Create(name,sourceName=>
-        {
-            uint hash=EnbCurrentRetailMixSource.ComputeNameHash(Encoding.Latin1.GetBytes(sourceName),convertHashCharacter);
-            return package.TryReadResource(hash,out var bytes)?new EnbCurrentRetailThumbnailSource(bytes,sourceStamp):null;
-        });
-    }
 
     public static EnbCurrentRetailTextureThumbnail? Create(string name,
         Func<string,EnbCurrentRetailThumbnailSource?> readSource)
@@ -24,7 +12,7 @@ public static class EnbCurrentRetailTextureThumbnailGenerator
         ArgumentNullException.ThrowIfNull(readSource);
         int terminator=name.IndexOf('\0');
         if(terminator>=0)name=name[..terminator];
-        if(name.Any(character=>character>255))throw new ArgumentException("The native source name is a byte string.",nameof(name));
+        foreach(char character in name)if(character>255)throw new ArgumentException("The native source name is a byte string.",nameof(name));
         if(name.Length<3)throw new ArgumentException("A native source name requires its three-byte suffix.",nameof(name));
         string ddsName=name[..^3]+"dds";
         var dds=readSource(ddsName);
@@ -70,5 +58,4 @@ public static class EnbCurrentRetailTextureThumbnailGenerator
 
 public sealed record EnbCurrentRetailThumbnailSource(ReadOnlyMemory<byte> Bytes,uint SourceStamp)
 {
-    public EnbMixResourceLocation? ResourceLocation { get; init; }
 }

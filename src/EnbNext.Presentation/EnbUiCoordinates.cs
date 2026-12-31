@@ -6,23 +6,13 @@ public readonly record struct EnbUiSize(double Width, double Height)
     public bool Equals(EnbUiSize other) => Width == other.Width && Height == other.Height;
     public override int GetHashCode() => HashCode.Combine(Width,Height);
 }
-public readonly record struct EnbUiPoint(double X, double Y)
-{
-    public static EnbUiPoint operator +(EnbUiPoint a,EnbUiPoint b)=>new(a.X+b.X,a.Y+b.Y);
-    public static EnbUiPoint operator -(EnbUiPoint a,EnbUiPoint b)=>new(a.X-b.X,a.Y-b.Y);
-}
+public readonly record struct EnbUiPoint(double X, double Y);
 public readonly record struct EnbUiRect(double X, double Y, double Width, double Height)
 {
-    public EnbUiRect(EnbUiPoint topLeft, EnbUiPoint bottomRight)
-        : this(topLeft.X, topLeft.Y, bottomRight.X-topLeft.X, bottomRight.Y-topLeft.Y) { }
     public bool Equals(EnbUiRect other) => X == other.X && Y == other.Y && Width == other.Width && Height == other.Height;
     public override int GetHashCode() => HashCode.Combine(X,Y,Width,Height);
     public bool Intersects(EnbUiRect other) => other.X < Right && X < other.Right && other.Y < Bottom && Y < other.Bottom;
     public bool Contains(EnbUiPoint point) => point.X >= X && point.X <= Right && point.Y >= Y && point.Y <= Bottom;
-    public EnbUiRect Translate(EnbUiPoint offset)=>Translate(offset.X,offset.Y);
-    public EnbUiRect Translate(double dx, double dy) => new(X+dx,Y+dy,Width,Height);
-    public EnbUiRect Inflate(double x, double y) => new(X-x,Y-y,Math.Max(0,Width+2*x),Math.Max(0,Height+2*y));
-    public EnbUiRect Deflate(double value) => Inflate(-value,-value);
     public EnbUiPoint TopLeft => new(X,Y);
     public EnbUiPoint BottomRight => new(Right,Bottom);
     public EnbUiRect Intersect(EnbUiRect other)

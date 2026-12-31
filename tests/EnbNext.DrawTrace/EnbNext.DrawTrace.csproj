@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Golden draw traces: plain data, no project or package reference, so both the old
+       renderer's recorder and the walled project's tests read and write the same files. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>EnbNext.DrawTrace</RootNamespace>
+  </PropertyGroup>
+</Project>

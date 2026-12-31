@@ -21,17 +21,22 @@ internal sealed class SavedGroupStore(string path)
     public void Save(SavedLoginGroup group)
     {
         if (LoginGroupRules.Validate(group) is {} error) throw new InvalidDataException(error);
+        using var alone = EnbNext.Installation.EnbWholeFile.Alone(path);
+        Load(); // another client of the player can have written it
         var next = Groups.Where(g => g.Id != group.Id && !(SavedAccountStore.Same(g.Server, group.Server) && SavedAccountStore.Same(g.Name, group.Name)))
             .Append(group with { Name = group.Name.Trim() }).ToArray();
         Write(next);
     }
-    public void Delete(Guid id)=>Write(Groups.Where(g=>g.Id!=id).ToArray());
+    public void Delete(Guid id)
+    {
+        using var alone = EnbNext.Installation.EnbWholeFile.Alone(path);
+        Load();
+        Write(Groups.Where(g=>g.Id!=id).ToArray());
+    }
     private void Write(SavedLoginGroup[] next)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-        string temporary = path+"."+Guid.NewGuid().ToString("N")+".tmp";
-        try { File.WriteAllText(temporary, JsonSerializer.Serialize(next)); File.Move(temporary,path,true); Groups=next; }
-        finally { if(File.Exists(temporary))File.Delete(temporary); }
+        EnbNext.Installation.EnbWholeFile.Write(path, JsonSerializer.Serialize(next));
+        Groups=next;
     }
     public static string DisplayPath(string preferencesPath, Guid group, Guid member) =>
         Path.Combine(Path.GetDirectoryName(preferencesPath)!, "groups", group.ToString("N"), member.ToString("N")+".json");

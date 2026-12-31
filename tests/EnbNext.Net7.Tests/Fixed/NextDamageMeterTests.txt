@@ -1,0 +1,511 @@
+== ItLooksAsTodays
+--
+- EnbUiRect(X 16, Y 308, Width 210, Height 72)
+> "empty"
+  EnbOwnDamageMeter 16,308 210x72
+  frame Window 16,308 210x72 by 0.75
+  picture 133x29 #8cef4765c414 20,316 88.667x19.333
+  picture 44x27 #2f59b0cd1724 192,316.667 29.333x18
+  picture 166x23 #340ea77b716d 21.333,336 110.667x15.333
+  picture 33x27 #8dd643d38b5d 22.667,355.333 22x18
+  picture 19x27 #430413986b81 151.333,355.333 12.667x18
+  picture 36x27 #336e7d6b17bf 196,355.333 24x18
+  place 1/0 16,308 210x72 DamageMeter
+  place -1/0 16,308 210x42 DamageMeter
+  place 2/0 21,354 200x19 DamageMeter
+- EnbUiRect(X 16, Y 308, Width 210, Height 42)
+- EnbUiRect(X 21, Y 354, Width 200, Height 19)
+- 2
+- ("empty", 6)
+- EnbUiRect(X 20, Y 316, Width 88.667, Height 19.333)
+- EnbUiRect(X 192, Y 316.667, Width 29.333, Height 18)
+- EnbUiRect(X 21.333, Y 336, Width 110.667, Height 15.333)
+- EnbUiRect(X 22.667, Y 355.333, Width 22, Height 18)
+- EnbUiRect(X 151.333, Y 355.333, Width 12.667, Height 18)
+- EnbUiRect(X 196, Y 355.333, Width 24, Height 18)
+- EnbUiRect(X 16, Y 308, Width 210, Height 72)
+> "one"
+  =3
+  picture 43x27 #f083d4e3fb3b 193.333,316.667 28.667x18
+  =1
+  picture 1x1 #8c3102c03b35 21,355 200x17
+  picture 33x27 #8dd643d38b5d 22.667,355.333 22x18
+  picture 42x27 #24c41b97f030 136,355.333 28x18
+  picture 53x27 #5b5d158a19a3 184,355.333 35.333x18
+  place 1/0 16,308 210x72 DamageMeter
+  place -1/0 16,308 210x42 DamageMeter
+  place 2/0 21,354 200x19 DamageMeter
+- EnbUiRect(X 16, Y 308, Width 210, Height 42)
+- EnbUiRect(X 21, Y 354, Width 200, Height 19)
+- 2
+- ("one", 7)
+- EnbUiRect(X 20, Y 316, Width 88.667, Height 19.333)
+- EnbUiRect(X 193.333, Y 316.667, Width 28.667, Height 18)
+- EnbUiRect(X 21.333, Y 336, Width 110.667, Height 15.333)
+- EnbUiRect(X 21, Y 355, Width 200, Height 17)
+- EnbUiRect(X 22.667, Y 355.333, Width 22, Height 18)
+- EnbUiRect(X 136, Y 355.333, Width 28, Height 18)
+- EnbUiRect(X 184, Y 355.333, Width 35.333, Height 18)
+- EnbUiRect(X 16, Y 308, Width 305, Height 151)
+> "crew"
+  EnbOwnDamageMeter 16,308 305x151
+  frame Window 16,308 305x151 by 0.75
+  =1
+  picture 44x27 #4dd226b26308 287.333,316.667 29.333x18
+  =1
+  picture 1x1 #8c3102c03b35 21,355 111.362x17
+  =1
+  picture 42x27 #24c41b97f030 231.333,355.333 28x18
+  picture 62x27 #baa70486a47a 273.333,355.333 41.333x18
+  picture 42x27 #1bf3bc172fbf 22.667,374 28x18
+  picture 45x27 #4193cee91508 229.333,374 30x18
+  picture 62x27 #185cbc276d5e 273.333,374 41.333x18
+  picture 1x1 #8c3102c03b35 21,393 77.632x17
+  picture 279x27 #61cf6b56a50b 22.667,393.333 186x18
+  picture 41x27 #d469372e77e7 232,393.333 27.333x18
+  picture 62x27 #0ecb3e18428b 273.333,393.333 41.333x18
+  picture 1x1 #8c3102c03b35 21,412 295x17
+  picture 29x27 #61192ebceaf1 22.667,412 19.333x18
+  picture 45x27 #c7a043dc1111 229.333,412 30x18
+  picture 62x27 #f70ff6e5ccd9 273.333,412 41.333x18
+  picture 1x1 #46234fd4d29b 23,430.667 291x1.333
+  picture 49x27 #64b01f208dbb 22.667,434 32.667x18
+  picture 44x27 #9668f19fda7d 230,434 29.333x18
+  picture 58x27 #a017bb773f11 276,434 38.667x18
+  place 1/0 16,308 305x151 DamageMeter
+  place -1/0 16,308 305x42 DamageMeter
+  place 2/0 21,354 295x19 DamageMeter
+  place 2/1 21,373 295x19 DamageMeter
+  place 2/2 21,392 295x19 DamageMeter
+  place 2/3 21,411 295x19 DamageMeter
+  place 2/4 21,433 295x19 DamageMeter
+- EnbUiRect(X 16, Y 308, Width 305, Height 42)
+- EnbUiRect(X 21, Y 354, Width 295, Height 19)
+- EnbUiRect(X 21, Y 373, Width 295, Height 19)
+- EnbUiRect(X 21, Y 392, Width 295, Height 19)
+- EnbUiRect(X 21, Y 411, Width 295, Height 19)
+- EnbUiRect(X 21, Y 433, Width 295, Height 19)
+- 6
+- ("crew", 22)
+- EnbUiRect(X 20, Y 316, Width 88.667, Height 19.333)
+- EnbUiRect(X 287.333, Y 316.667, Width 29.333, Height 18)
+- EnbUiRect(X 21.333, Y 336, Width 110.667, Height 15.333)
+- EnbUiRect(X 21, Y 355, Width 111.362, Height 17)
+- EnbUiRect(X 22.667, Y 355.333, Width 22, Height 18)
+- EnbUiRect(X 231.333, Y 355.333, Width 28, Height 18)
+- EnbUiRect(X 273.333, Y 355.333, Width 41.333, Height 18)
+- EnbUiRect(X 22.667, Y 374, Width 28, Height 18)
+- EnbUiRect(X 229.333, Y 374, Width 30, Height 18)
+- EnbUiRect(X 273.333, Y 374, Width 41.333, Height 18)
+- EnbUiRect(X 21, Y 393, Width 77.632, Height 17)
+- EnbUiRect(X 22.667, Y 393.333, Width 186, Height 18)
+- EnbUiRect(X 232, Y 393.333, Width 27.333, Height 18)
+- EnbUiRect(X 273.333, Y 393.333, Width 41.333, Height 18)
+- EnbUiRect(X 21, Y 412, Width 295, Height 17)
+- EnbUiRect(X 22.667, Y 412, Width 19.333, Height 18)
+- EnbUiRect(X 229.333, Y 412, Width 30, Height 18)
+- EnbUiRect(X 273.333, Y 412, Width 41.333, Height 18)
+- EnbUiRect(X 23, Y 430.667, Width 291, Height 1.333)
+- EnbUiRect(X 22.667, Y 434, Width 32.667, Height 18)
+- EnbUiRect(X 230, Y 434, Width 29.333, Height 18)
+- EnbUiRect(X 276, Y 434, Width 38.667, Height 18)
+- ["Show damage taken", "Show the whole session", "Show the current target only", "", "Reset"]
+- EnbUiRect(X 16, Y 308, Width 305, Height 151)
+> "taken"
+  =2
+  picture 138x29 #cffa2af1f595 20,316 92x19.333
+  =2
+  picture 1x1 #8c3102c03b35 21,355 295x17
+  =1
+  picture 29x27 #dbeb87dd5443 240,355.333 19.333x18
+  picture 41x27 #4733f2e794c2 287.333,355.333 27.333x18
+  =1
+  picture 19x27 #430413986b81 246.667,374 12.667x18
+  picture 36x27 #336e7d6b17bf 290.667,374 24x18
+  picture 279x27 #61cf6b56a50b 22.667,393.333 186x18
+  picture 19x27 #430413986b81 246.667,393.333 12.667x18
+  picture 36x27 #336e7d6b17bf 290.667,393.333 24x18
+  picture 29x27 #61192ebceaf1 22.667,412 19.333x18
+  picture 19x27 #430413986b81 246.667,412 12.667x18
+  picture 36x27 #336e7d6b17bf 290.667,412 24x18
+  picture 1x1 #46234fd4d29b 23,430.667 291x1.333
+  picture 49x27 #64b01f208dbb 22.667,434 32.667x18
+  picture 29x27 #dbeb87dd5443 240,434 19.333x18
+  picture 41x27 #4733f2e794c2 287.333,434 27.333x18
+  place 1/0 16,308 305x151 DamageMeter
+  place -1/0 16,308 305x42 DamageMeter
+  place 2/0 21,354 295x19 DamageMeter
+  place 2/1 21,373 295x19 DamageMeter
+  place 2/2 21,392 295x19 DamageMeter
+  place 2/3 21,411 295x19 DamageMeter
+  place 2/4 21,433 295x19 DamageMeter
+- EnbUiRect(X 16, Y 308, Width 305, Height 42)
+- EnbUiRect(X 21, Y 354, Width 295, Height 19)
+- EnbUiRect(X 21, Y 373, Width 295, Height 19)
+- EnbUiRect(X 21, Y 392, Width 295, Height 19)
+- EnbUiRect(X 21, Y 411, Width 295, Height 19)
+- EnbUiRect(X 21, Y 433, Width 295, Height 19)
+- 6
+- ("taken", 20)
+- EnbUiRect(X 20, Y 316, Width 92, Height 19.333)
+- EnbUiRect(X 287.333, Y 316.667, Width 29.333, Height 18)
+- EnbUiRect(X 21.333, Y 336, Width 110.667, Height 15.333)
+- EnbUiRect(X 21, Y 355, Width 295, Height 17)
+- EnbUiRect(X 22.667, Y 355.333, Width 22, Height 18)
+- EnbUiRect(X 240, Y 355.333, Width 19.333, Height 18)
+- EnbUiRect(X 287.333, Y 355.333, Width 27.333, Height 18)
+- EnbUiRect(X 22.667, Y 374, Width 28, Height 18)
+- EnbUiRect(X 246.667, Y 374, Width 12.667, Height 18)
+- EnbUiRect(X 290.667, Y 374, Width 24, Height 18)
+- EnbUiRect(X 22.667, Y 393.333, Width 186, Height 18)
+- EnbUiRect(X 246.667, Y 393.333, Width 12.667, Height 18)
+- EnbUiRect(X 290.667, Y 393.333, Width 24, Height 18)
+- EnbUiRect(X 22.667, Y 412, Width 19.333, Height 18)
+- EnbUiRect(X 246.667, Y 412, Width 12.667, Height 18)
+- EnbUiRect(X 290.667, Y 412, Width 24, Height 18)
+* "session" 31 #b5fb1e9c7016
+* "target" 31 #0d82c707e8fa
+* "kinds of 0" 45 #d1cc7f937039
+* "kinds of 1" 37 #e2604657d4eb
+* "kinds of 2" 49 #22e3a16adc7d
+* "kinds of 3" 57 #ddde9fd7957c
+* "kinds of 4" 57 #a11ca6d06cf6
+* "moved" 31 #0a760e14402d
+* "from the beginning" 28 #0a47834e2fa7
+- 400 more #08877650a7ea
+--
+- EnbUiRect(X 24, Y 377, Width 213, Height 72.042)
+> "empty"
+  EnbOwnDamageMeter 24,377 213x72.042
+  frame Window 24,377 213x72.042 by 0.75
+  picture 90x20 #a2cb40a73cd2 28,385 90x20
+  picture 30x19 #48a3f2583ffa 203,385 30x19
+  picture 114x18 #be818cc3161a 28,404 114x18
+  picture 23x19 #31b5ca25951e 30,424 23x19
+  picture 13x19 #5cda05a875f0 162,424 13x19
+  picture 25x19 #3d9611f5e517 206,424 25x19
+  place 1/0 24,377 213x72.042 DamageMeter
+  place -1/0 24,377 213x42 DamageMeter
+  place 2/0 28.979,423.042 203.042x19 DamageMeter
+- EnbUiRect(X 24, Y 377, Width 213, Height 42)
+- EnbUiRect(X 28.979, Y 423.042, Width 203.042, Height 19)
+- 2
+- ("empty", 6)
+- EnbUiRect(X 28, Y 385, Width 90, Height 20)
+- EnbUiRect(X 203, Y 385, Width 30, Height 19)
+- EnbUiRect(X 28, Y 404, Width 114, Height 18)
+- EnbUiRect(X 30, Y 424, Width 23, Height 19)
+- EnbUiRect(X 162, Y 424, Width 13, Height 19)
+- EnbUiRect(X 206, Y 424, Width 25, Height 19)
+- EnbUiRect(X 24, Y 377, Width 213, Height 72.042)
+> "one"
+  =3
+  picture 30x19 #e97b77194e3f 203,385 30x19
+  =1
+  picture 1x1 #8c3102c03b35 28.979,424.053 203.042x16.979
+  picture 23x19 #31b5ca25951e 30,424 23x19
+  picture 29x19 #ddea441e831a 146,424 29x19
+  picture 36x19 #05189329fb14 195,424 36x19
+  place 1/0 24,377 213x72.042 DamageMeter
+  place -1/0 24,377 213x42 DamageMeter
+  place 2/0 28.979,423.042 203.042x19 DamageMeter
+- EnbUiRect(X 24, Y 377, Width 213, Height 42)
+- EnbUiRect(X 28.979, Y 423.042, Width 203.042, Height 19)
+- 2
+- ("one", 7)
+- EnbUiRect(X 28, Y 385, Width 90, Height 20)
+- EnbUiRect(X 203, Y 385, Width 30, Height 19)
+- EnbUiRect(X 28, Y 404, Width 114, Height 18)
+- EnbUiRect(X 28.979, Y 424.053, Width 203.042, Height 16.979)
+- EnbUiRect(X 30, Y 424, Width 23, Height 19)
+- EnbUiRect(X 146, Y 424, Width 29, Height 19)
+- EnbUiRect(X 195, Y 424, Width 36, Height 19)
+- EnbUiRect(X 24, Y 377, Width 308, Height 151.074)
+> "crew"
+  EnbOwnDamageMeter 24,377 308x151.074
+  frame Window 24,377 308x151.074 by 0.75
+  =1
+  picture 30x19 #bcb5fd120045 298,385 30x19
+  =1
+  picture 1x1 #8c3102c03b35 28.979,424.053 112.511x16.979
+  =1
+  picture 29x19 #ddea441e831a 241,424 29x19
+  picture 42x19 #ea53942187a0 284,424 42x19
+  picture 29x19 #e1760e3140d1 30,443 29x19
+  picture 31x19 #d53107c193a8 239,443 31x19
+  picture 43x19 #9d203c268ecd 283,443 43x19
+  picture 1x1 #8c3102c03b35 28.979,462.053 78.432x16.979
+  picture 189x19 #814ce1924579 30,462 189x19
+  picture 29x19 #15b6dbc2ea67 241,462 29x19
+  picture 42x19 #2bd343004b38 284,462 42x19
+  picture 1x1 #8c3102c03b35 28.979,481.053 298.042x16.979
+  picture 20x19 #8d1e1c299643 30,481 20x19
+  picture 31x19 #2c728d8b5b4e 239,481 31x19
+  picture 42x19 #c745dca4a180 284,481 42x19
+  picture 1x1 #46234fd4d29b 31,500 294x1
+  picture 34x19 #abc9cc7ba4f4 30,503 34x19
+  picture 30x19 #f6353b03a4cb 240,503 30x19
+  picture 40x19 #1d7235158d2e 286,503 40x19
+  place 1/0 24,377 308x151.074 DamageMeter
+  place -1/0 24,377 308x42 DamageMeter
+  place 2/0 28.979,423.042 298.042x19 DamageMeter
+  place 2/1 28.979,442.042 298.042x19 DamageMeter
+  place 2/2 28.979,461.042 298.042x19 DamageMeter
+  place 2/3 28.979,480.042 298.042x19 DamageMeter
+  place 2/4 28.979,502.074 298.042x19 DamageMeter
+- EnbUiRect(X 24, Y 377, Width 308, Height 42)
+- EnbUiRect(X 28.979, Y 423.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 442.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 461.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 480.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 502.074, Width 298.042, Height 19)
+- 6
+- ("crew", 22)
+- EnbUiRect(X 28, Y 385, Width 90, Height 20)
+- EnbUiRect(X 298, Y 385, Width 30, Height 19)
+- EnbUiRect(X 28, Y 404, Width 114, Height 18)
+- EnbUiRect(X 28.979, Y 424.053, Width 112.511, Height 16.979)
+- EnbUiRect(X 30, Y 424, Width 23, Height 19)
+- EnbUiRect(X 241, Y 424, Width 29, Height 19)
+- EnbUiRect(X 284, Y 424, Width 42, Height 19)
+- EnbUiRect(X 30, Y 443, Width 29, Height 19)
+- EnbUiRect(X 239, Y 443, Width 31, Height 19)
+- EnbUiRect(X 283, Y 443, Width 43, Height 19)
+- EnbUiRect(X 28.979, Y 462.053, Width 78.432, Height 16.979)
+- EnbUiRect(X 30, Y 462, Width 189, Height 19)
+- EnbUiRect(X 241, Y 462, Width 29, Height 19)
+- EnbUiRect(X 284, Y 462, Width 42, Height 19)
+- EnbUiRect(X 28.979, Y 481.053, Width 298.042, Height 16.979)
+- EnbUiRect(X 30, Y 481, Width 20, Height 19)
+- EnbUiRect(X 239, Y 481, Width 31, Height 19)
+- EnbUiRect(X 284, Y 481, Width 42, Height 19)
+- EnbUiRect(X 31, Y 500, Width 294, Height 1)
+- EnbUiRect(X 30, Y 503, Width 34, Height 19)
+- EnbUiRect(X 240, Y 503, Width 30, Height 19)
+- EnbUiRect(X 286, Y 503, Width 40, Height 19)
+- ["Show damage taken", "Show the whole session", "Show the current target only", "", "Reset"]
+- EnbUiRect(X 24, Y 377, Width 308, Height 151.074)
+> "taken"
+  =2
+  picture 94x20 #f00d7b28c103 28,385 94x20
+  =2
+  picture 1x1 #8c3102c03b35 28.979,424.053 298.042x16.979
+  =1
+  picture 20x19 #8e7e4ef00254 250,424 20x19
+  picture 29x19 #de10ca2f7fb2 297,424 29x19
+  =1
+  picture 13x19 #5cda05a875f0 257,443 13x19
+  picture 25x19 #3d9611f5e517 301,443 25x19
+  picture 189x19 #814ce1924579 30,462 189x19
+  picture 13x19 #5cda05a875f0 257,462 13x19
+  picture 25x19 #3d9611f5e517 301,462 25x19
+  picture 20x19 #8d1e1c299643 30,481 20x19
+  picture 13x19 #5cda05a875f0 257,481 13x19
+  picture 25x19 #3d9611f5e517 301,481 25x19
+  picture 1x1 #46234fd4d29b 31,500 294x1
+  picture 34x19 #abc9cc7ba4f4 30,503 34x19
+  picture 20x19 #8e7e4ef00254 250,503 20x19
+  picture 29x19 #de10ca2f7fb2 297,503 29x19
+  place 1/0 24,377 308x151.074 DamageMeter
+  place -1/0 24,377 308x42 DamageMeter
+  place 2/0 28.979,423.042 298.042x19 DamageMeter
+  place 2/1 28.979,442.042 298.042x19 DamageMeter
+  place 2/2 28.979,461.042 298.042x19 DamageMeter
+  place 2/3 28.979,480.042 298.042x19 DamageMeter
+  place 2/4 28.979,502.074 298.042x19 DamageMeter
+- EnbUiRect(X 24, Y 377, Width 308, Height 42)
+- EnbUiRect(X 28.979, Y 423.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 442.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 461.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 480.042, Width 298.042, Height 19)
+- EnbUiRect(X 28.979, Y 502.074, Width 298.042, Height 19)
+- 6
+- ("taken", 20)
+- EnbUiRect(X 28, Y 385, Width 94, Height 20)
+- EnbUiRect(X 298, Y 385, Width 30, Height 19)
+- EnbUiRect(X 28, Y 404, Width 114, Height 18)
+- EnbUiRect(X 28.979, Y 424.053, Width 298.042, Height 16.979)
+- EnbUiRect(X 30, Y 424, Width 23, Height 19)
+- EnbUiRect(X 250, Y 424, Width 20, Height 19)
+- EnbUiRect(X 297, Y 424, Width 29, Height 19)
+- EnbUiRect(X 30, Y 443, Width 29, Height 19)
+- EnbUiRect(X 257, Y 443, Width 13, Height 19)
+- EnbUiRect(X 301, Y 443, Width 25, Height 19)
+- EnbUiRect(X 30, Y 462, Width 189, Height 19)
+- EnbUiRect(X 257, Y 462, Width 13, Height 19)
+- EnbUiRect(X 301, Y 462, Width 25, Height 19)
+- EnbUiRect(X 30, Y 481, Width 20, Height 19)
+- EnbUiRect(X 257, Y 481, Width 13, Height 19)
+- EnbUiRect(X 301, Y 481, Width 25, Height 19)
+* "session" 31 #e383c4c48d15
+* "target" 31 #92c6574779dc
+* "kinds of 0" 45 #59dc68e024b5
+* "kinds of 1" 37 #188cb3c2ec91
+* "kinds of 2" 49 #f2e2185aa81c
+* "kinds of 3" 57 #bea7a4f2b817
+* "kinds of 4" 57 #1b40debc41d4
+* "moved" 31 #7921bd7eed00
+* "from the beginning" 28 #6fc86686d0e5
+- 400 more #047ce3ac493f
+--
+- EnbUiRect(X 35, Y 408, Width 247, Height 81)
+> "empty"
+  EnbOwnDamageMeter 35,408 247x81
+  frame Window 35,408 247x81 by 0.75
+  icon "" 41,416 64x64 #FFFF00 in 41,416 64x19
+  icon "" 105,397 64x64 #FFFF00 in 105,416 3x19
+  icon "" 180,416 64x64 #FFFF00 in 180,416 37x19
+  icon "" 259,416 32x32 #FFFF00 in 259,416 17x19
+  icon "" 41,439 32x32 #FFFFFF in 41,439 22x19
+  icon "" 208,439 32x32 #FFFFFF in 208,439 9x19
+  icon "" 250,439 32x32 #FFFFFF in 250,439 26x19
+  icon "" 41,462 64x64 #B2B2B2 in 41,462 60x19
+  place 1/0 35,408 247x81 DamageMeter
+  place 3/0 41,414 122.2x23 DamageMeter
+  place 4/0 163.2,414 54.05x23 DamageMeter
+  place 5/0 221.95,414 54.05x23 DamageMeter
+  place 2/0 41,437 235x23 DamageMeter
+- EnbUiRect(X 41, Y 414, Width 122.2, Height 23)
+- EnbUiRect(X 163.2, Y 414, Width 54.05, Height 23)
+- EnbUiRect(X 221.95, Y 414, Width 54.05, Height 23)
+- EnbUiRect(X 41, Y 437, Width 235, Height 23)
+- 4
+- EnbUiRect(X 35, Y 408, Width 247, Height 81)
+> "one"
+  =7
+  icon "" 186,439 32x32 #FFFFFF in 186,439 31x19
+  icon "" 232,439 64x64 #FFFFFF in 232,439 44x19
+  =6
+- EnbUiRect(X 41, Y 414, Width 122.2, Height 23)
+- EnbUiRect(X 163.2, Y 414, Width 54.05, Height 23)
+- EnbUiRect(X 221.95, Y 414, Width 54.05, Height 23)
+- EnbUiRect(X 41, Y 437, Width 235, Height 23)
+- 4
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+> "crew"
+  EnbOwnDamageMeter 35,408 403x173
+  frame Window 35,408 403x173 by 0.75
+  =2
+  icon "" 297,416 64x64 #FFFF00 in 297,416 37x19
+  icon "" 415,416 32x32 #FFFF00 in 415,416 17x19
+  =1
+  icon "" 303,439 32x32 #FFFFFF in 303,439 31x19
+  icon "" 384,439 64x64 #FFFFFF in 384,439 48x19
+  icon "" 41,462 64x64 #FFFFFF in 41,462 27x19
+  icon "" 303,462 32x32 #FFFFFF in 303,462 31x19
+  icon "" 384,462 64x64 #FFFFFF in 384,462 48x19
+  icon "" 41,485 128x128 #FFFFFF in 41,485 128x19
+  icon "" 169,466 128x128 #FFFFFF in 169,485 113x19
+  icon "" 303,485 32x32 #FFFFFF in 303,485 31x19
+  icon "" 384,485 64x64 #FFFFFF in 384,485 48x19
+  icon "" 41,508 32x32 #FFFFFF in 41,508 18x19
+  icon "" 303,508 32x32 #FFFFFF in 303,508 31x19
+  icon "" 384,508 64x64 #FFFFFF in 384,508 48x19
+  icon "" 41,531 64x64 #FFFFFF in 41,531 34x19
+  icon "" 303,531 32x32 #FFFFFF in 303,531 31x19
+  icon "" 384,531 64x64 #FFFFFF in 384,531 48x19
+  icon "" 41,554 64x64 #B2B2B2 in 41,554 60x19
+  place 1/0 35,408 403x173 DamageMeter
+  place 3/0 41,414 203.32x23 DamageMeter
+  place 4/0 244.32,414 89.93x23 DamageMeter
+  place 5/0 342.07,414 89.93x23 DamageMeter
+  place 2/0 41,437 391x23 DamageMeter
+  place 2/1 41,460 391x23 DamageMeter
+  place 2/2 41,483 391x23 DamageMeter
+  place 2/3 41,506 391x23 DamageMeter
+  place 2/4 41,529 391x23 DamageMeter
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+> "taken"
+  =4
+  icon "" 293,416 64x64 #FFFF00 in 293,416 41x19
+  =2
+  icon "" 316,439 32x32 #FFFFFF in 316,439 18x19
+  icon "" 397,439 64x64 #FFFFFF in 397,439 35x19
+  =1
+  icon "" 325,462 32x32 #FFFFFF in 325,462 9x19
+  icon "" 406,462 64x64 #FFFFFF in 406,462 26x19
+  =2
+  icon "" 325,485 32x32 #FFFFFF in 325,485 9x19
+  icon "" 406,485 64x64 #FFFFFF in 406,485 26x19
+  =1
+  icon "" 325,508 32x32 #FFFFFF in 325,508 9x19
+  icon "" 406,508 64x64 #FFFFFF in 406,508 26x19
+  =1
+  icon "" 316,531 32x32 #FFFFFF in 316,531 18x19
+  icon "" 397,531 64x64 #FFFFFF in 397,531 35x19
+  =10
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+* "session" 31 #ace608ca3ce5
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+* "target" 31 #695d009c19d6
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+* "kinds of 0" 46 #39baf7205fcd
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- (0, EnbRgb(R 1, G 1, B 0))
+- (1, EnbRgb(R 1, G 1, B 0))
+- (2, EnbRgb(R 1, G 0, B 1))
+- (3, EnbRgb(R 1, G 1, B 0))
+- (4, EnbRgb(R 0.784, G 0.784, B 1))
+- (5, EnbRgb(R 0, G 1, B 0))
+- (6, EnbRgb(R 1, G 1, B 0))
+- EnbUiRect(X 35, Y 408, Width 403, Height 173)
+* "kinds of 1" 38 #110ee65b2e66
+- EnbUiRect(X 41, Y 414, Width 203.32, Height 23)
+- EnbUiRect(X 244.32, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 342.07, Y 414, Width 89.93, Height 23)
+- EnbUiRect(X 41, Y 437, Width 391, Height 23)
+- EnbUiRect(X 41, Y 460, Width 391, Height 23)
+- EnbUiRect(X 41, Y 483, Width 391, Height 23)
+- EnbUiRect(X 41, Y 506, Width 391, Height 23)
+- EnbUiRect(X 41, Y 529, Width 391, Height 23)
+- 8
+- (0, EnbRgb(R 1, G 1, B 0))
+* "kinds of 2" 51 #ac08016dad7f
+* "kinds of 3" 57 #ba033d6254f5
+* "kinds of 4" 57 #cc1f055e46e8
+* "from the beginning" 31 #46df1a2f9f5b
+- 68 more #2e4594d8b2fc

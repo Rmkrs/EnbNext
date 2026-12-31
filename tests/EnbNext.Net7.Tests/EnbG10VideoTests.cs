@@ -105,5 +105,20 @@ public sealed class EnbG10VideoTests
         Assert.Equal(34f/256,last.Uv.Z);Assert.Equal(91f/256,last.Uv.W);Assert.Equal(1,last.Destination.Z);Assert.Equal(1,last.Destination.W);
         byte[] source=Enumerable.Range(0,800*600*2).Select(x=>(byte)x).ToArray();byte[] tile=EnbRetailVideoTiles.Rgb565(last,source,800);
         Assert.Equal(source.AsSpan((510*800+765)*2,70).ToArray(),tile[..70]);Assert.All(tile[70..512],b=>Assert.Equal(0,b));
+        // The next frame is written into the same array, as a fresh one would read.
+        byte[] next=source.Select(b=>(byte)(b^0x5A)).ToArray();
+        EnbRetailVideoTiles.CopyRgb565(last,next,800,tile);
+        Assert.Equal(EnbRetailVideoTiles.Rgb565(last,next,800),tile);
+    }
+    [Fact]
+    public void WaitingFrameKeepsThePictureRevisionOfAReusedBuffer()
+    {
+        // Decoders write later pictures into buffers they published before: a waiting frame names the picture it shows.
+        byte[] pixels = new byte[8];
+        var decoder = new Decoder(Frame(2, pixels) with { PixelRevision = 7 }, Frame(2), Frame(3, pixels) with { PixelRevision = 9 });
+        using var runtime = new EnbRetailVideoRuntime([new("one")], _ => decoder, _ => []);
+        runtime.Tick(0); Assert.Equal(7ul, runtime.Frame!.PixelRevision);
+        runtime.Tick(1); Assert.Same(pixels, runtime.Frame!.Rgb565); Assert.Equal(7ul, runtime.Frame!.PixelRevision);
+        runtime.Tick(2); Assert.Same(pixels, runtime.Frame!.Rgb565); Assert.Equal(9ul, runtime.Frame!.PixelRevision);
     }
 }

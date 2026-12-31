@@ -3,7 +3,7 @@ namespace EnbNext.Engine;
 /// <summary>Retail0084AA10/0084AAD0 bounded editor; OS text translation is a host boundary.</summary>
 public enum EnbRetailEditorCharacterClass { Printable, Digits, Letters }
 
-public sealed partial class EnbRetailTextEditor(int maxLength, bool multiline = false) : IDisposable
+public sealed class EnbRetailTextEditor(int maxLength, bool multiline = false) : IDisposable
 {
     private char[] _buffer = new char[checked(maxLength + 2)];
     private string? _text = "";
@@ -22,23 +22,14 @@ public sealed partial class EnbRetailTextEditor(int maxLength, bool multiline = 
             Text = retained;
         }
     }
-    internal int StoredLength => _length;
     public bool Multiline { get; } = multiline;
     public EnbRetailEditorCharacterClass CharacterClass { get; set; }
     public bool InsertMode { get; set; } = true;
     private bool focused;
-    private EnbSingleLineInputOwner? singleLineOwner;
     public bool IsFocused
     {
         get=>focused;
-        set { if(singleLineOwner is {} owner)owner.SetFocus(this,value);else focused=value; }
-    }
-    internal void SetFocusStorage(bool value)=>focused=value;
-    internal void BindSingleLineOwner(EnbSingleLineInputOwner owner)
-    {
-        if(singleLineOwner==owner)return;
-        bool active=focused;singleLineOwner?.SetFocus(this,false);singleLineOwner=owner;
-        if(active)owner.SetFocus(this,true);
+        set { focused=value; }
     }
     public bool Entered { get; set; }
     public string Text
@@ -61,40 +52,7 @@ public sealed partial class EnbRetailTextEditor(int maxLength, bool multiline = 
         return end - start;
     }
     private void Changed() { _text = null; Entered = true; }
-
-    //0084B020: bulk insertion bypasses keyboard character classification.
-    public bool InsertBulk(string value)
-    {
-        int terminator = value.IndexOf('\0');
-        int count = terminator < 0 ? value.Length : terminator;
-        if (count == 0) return false;
-        if (InsertMode)
-        {
-            count = Math.Min(count, MaxLength - _length);
-            if (count == 0) return false;
-            Array.Copy(_buffer, _caret, _buffer, _caret + count, StringLength(_caret) + 1);
-            value.AsSpan(0, count).CopyTo(_buffer.AsSpan(_caret));
-            _caret += count; _length += count; Changed();
-            return true;
-        }
-        for (int i = 0; i < count; i++)
-        {
-            if (_length >= MaxLength)
-            { _buffer[_caret] = '\0'; Changed(); return false; }
-            _buffer[_caret++] = value[i];
-            //0084B12F..137 compares the advanced caret with retained length.
-            if (_caret >= _length) { _length++; _buffer[_caret] = '\0'; }
-        }
-        Changed(); return true;
-    }
-
-    //0084B270 forces insertion without changing the retained editing mode.
-    public void Insert(string value)
-    {
-        bool mode = InsertMode; InsertMode = true;
-        try { InsertBulk(value); }
-        finally { InsertMode = mode; }
-    }
+    public void Dispose() => IsFocused = false;
 
     public bool Key(ushort key, ushort modifiers = 0, char translated = '\0')
     {

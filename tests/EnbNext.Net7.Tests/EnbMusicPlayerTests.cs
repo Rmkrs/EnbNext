@@ -51,6 +51,26 @@ public sealed class EnbMusicPlayerTests
     }
 
     [Fact]
+    public void ARefilledPlaylistReusesEachThemesComponentAndAllocatesNothing()
+    {
+        var catalog = Catalog();
+        Func<int, int, int> last = static (low, high) => high;
+        var into = new List<EnbRetailMusicTheme>(8);
+        catalog.FillPlaylist(into, "Wander", null, 0, 50, null, last);
+        var first = into[0];
+        Assert.Equal(0, first.Id);
+        Assert.Equal("TerranWander01-2.mp3", Assert.Single(first.Components).ResourceName);
+        into.Clear();
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        catalog.FillPlaylist(into, "Wander", null, 0, 50, null, last);
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.Same(first, into[0]);
+        Assert.Equal(0, allocated);
+        // Each component of a theme has its own kept form.
+        Assert.NotSame(first, EnbRetailMusicCatalog.SelectComponent(catalog.Themes[0], static (low, _) => low));
+    }
+
+    [Fact]
     public void ThePlaylistFollowsTheChosenRaces()
     {
         var catalog = Catalog();

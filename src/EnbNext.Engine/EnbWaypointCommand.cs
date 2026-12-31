@@ -13,7 +13,10 @@ public static class EnbWaypointCommand
     }
 
     /// <summary>Runs the command and returns the line to show in chat.</summary>
-    public static string Execute(string text, EnbWaypointBook book, uint? currentSector, Net7GalaxyMapData? galaxy)
+    public static string Execute(string text, EnbWaypointBook book, uint? currentSector, Net7GalaxyMapData? galaxy) => Execute(text, book, currentSector, galaxy?.Sectors.Select(s => (s.SectorHashId, s.Name)).ToArray() ?? []);
+
+    /// <summary>The same with the sectors that are known, each with its id.</summary>
+    public static string Execute(string text, EnbWaypointBook book, uint? currentSector, (uint Id, string Name)[] sectors)
     {
         string arguments = text.TrimStart()[4..];
         if (arguments.Trim().Length == 0)
@@ -26,19 +29,18 @@ public static class EnbWaypointCommand
         {
             if (currentSector is not uint current) return "No current sector; give a sector name.";
             sector = current;
-            sectorName = galaxy?.Sectors.FirstOrDefault(s => s.SectorHashId == current)?.Name ?? "this sector";
+            sectorName = sectors.FirstOrDefault(s => s.Id == current).Name ?? "this sector";
         }
         else
         {
-            var sectors = galaxy?.Sectors ?? [];
             var match = sectors.Where(s => s.Name.Equals(command.Sector, StringComparison.OrdinalIgnoreCase)).ToArray();
             if (match.Length == 0) match = sectors.Where(s => s.Name.StartsWith(command.Sector, StringComparison.OrdinalIgnoreCase)).ToArray();
             if (match.Length == 0) match = sectors.Where(s => s.Name.Contains(command.Sector, StringComparison.OrdinalIgnoreCase)).ToArray();
-            match = match.DistinctBy(s => s.SectorHashId).ToArray();
+            match = match.DistinctBy(s => s.Id).ToArray();
             if (match.Length == 0) return $"Unknown sector \"{command.Sector}\".";
             if (match.Length > 1)
                 return $"\"{command.Sector}\" matches {string.Join(", ", match.Take(5).Select(s => s.Name))}{(match.Length > 5 ? ", ..." : "")}.";
-            sector = match[0].SectorHashId; sectorName = match[0].Name;
+            sector = match[0].Id; sectorName = match[0].Name;
         }
         var waypoint = new EnbWaypoint(sector, sectorName, command.Kilometres * EnbWayCommand.WorldUnitsPerKilometre, command.Label);
         book.SetActive(waypoint);

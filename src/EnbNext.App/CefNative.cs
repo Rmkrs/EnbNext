@@ -7,7 +7,7 @@ internal static class CefNative
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] internal delegate nint Resolve([MarshalAs(UnmanagedType.LPUTF8Str)] string name);
     [StructLayout(LayoutKind.Sequential)] internal struct Frame {internal uint Texture;internal int Width,Height;internal ulong Serial;}
     [StructLayout(LayoutKind.Sequential)] internal struct Rect {internal int X,Y,Width,Height;}
-    [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern int enb_cef_initialize([MarshalAs(UnmanagedType.LPUTF8Str)]string helper,[MarshalAs(UnmanagedType.LPUTF8Str)]string resources,[MarshalAs(UnmanagedType.LPUTF8Str)]string cache);
+    [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern int enb_cef_initialize([MarshalAs(UnmanagedType.LPUTF8Str)]string helper,[MarshalAs(UnmanagedType.LPUTF8Str)]string resources,[MarshalAs(UnmanagedType.LPUTF8Str)]string cache,[MarshalAs(UnmanagedType.LPUTF8Str)]string switches);
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_pump();
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_shutdown();
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern nint enb_cef_create([MarshalAs(UnmanagedType.LPUTF8Str)]string url,[MarshalAs(UnmanagedType.LPUTF8Str)]string profile,Event callback,nint tag,Resolve resolve,nint parent,int silent);

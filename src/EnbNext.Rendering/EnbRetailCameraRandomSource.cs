@@ -17,7 +17,7 @@ public sealed class EnbRetailCameraRandomSource
         if (min == max) return min;
         if (min > max) (min, max) = (max, min);
         uint range = unchecked((uint)(max - min));
-        uint mask = uint.MaxValue >> BitOperations.LeadingZeroCount(range);
+        uint mask = uint.MaxValue >> EnbNext.EnbPortableBits.LeadingZeroCount(range);
         uint value;
         do value = _word() & mask; while (value > range);
         return unchecked(min + (int)value);

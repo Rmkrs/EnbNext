@@ -27,9 +27,6 @@ public sealed class EnbOpenGlScannerFramebuffer
     private Scissor? _scissor;
     public int StorageAllocationCount {get;private set;}
 
-    public int Begin(EnbGlApi gl, int destination, int x, int y, int width, int height)
-        => BeginCore(gl,destination,x,y,width,height,true);
-
     // A full scene clears its color itself; do not copy pixels that it replaces.
     public int BeginScene(EnbGlApi gl,int destination,int width,int height,bool highDynamicRange=false)
         => BeginCore(gl,destination,0,0,width,height,false,highDynamicRange);
@@ -93,26 +90,6 @@ public sealed class EnbOpenGlScannerFramebuffer
         gl.BindFramebuffer(Framebuffer, destination);
     }
 
-    public int BeginPlaced(EnbGlApi gl,int destination,int x,int y,int width,int height,int viewportWidth,int viewportHeight,EnbNext.Presentation.EnbUiPlacement placement)
-    {
-        if(placement.IsIdentity)return Begin(gl,destination,x,y,width,height);
-        int target=BeginCore(gl,destination,x,y,width,height,false);
-        var r=placement.Apply(new EnbNext.Presentation.EnbUiRect(x,viewportHeight-y-height,width,height),new(viewportWidth,viewportHeight));
-        gl.BindFramebuffer(ReadFramebuffer,destination);gl.BindFramebuffer(DrawFramebuffer,target);
-        _blit!((int)Math.Round(r.Left),viewportHeight-(int)Math.Round(r.Bottom),(int)Math.Round(r.Right),viewportHeight-(int)Math.Round(r.Top),0,0,width,height,0x4000,0x2600);
-        gl.BindFramebuffer(Framebuffer,target);return target;
-    }
-
-    // Composite an existing model surface through its enclosing UI placement.
-    public void EndPlaced(EnbGlApi gl,int destination,int x,int y,int viewportWidth,int viewportHeight,EnbNext.Presentation.EnbUiPlacement placement)
-    {
-        if(placement.IsIdentity){End(gl,destination,x,y);return;}
-        var r=placement.Apply(new EnbNext.Presentation.EnbUiRect(x,viewportHeight-y-_height,_width,_height),new(viewportWidth,viewportHeight));
-        gl.Disable(0x0C11);gl.BindFramebuffer(ReadFramebuffer,_framebuffer);gl.BindFramebuffer(DrawFramebuffer,destination);
-        _blit!(0,0,_width,_height,(int)Math.Round(r.Left),viewportHeight-(int)Math.Round(r.Bottom),(int)Math.Round(r.Right),viewportHeight-(int)Math.Round(r.Top),0x4000,0x2600);
-        gl.BindFramebuffer(Framebuffer,destination);
-    }
-
     public void Deinitialize(EnbGlApi? gl)
     {
         if (gl is not null && _color != 0) Load<Delete>(gl, "glDeleteRenderbuffers")(1, ref _color);
@@ -128,6 +105,6 @@ public sealed class EnbOpenGlScannerFramebuffer
     {
         IntPtr p = gl.GetProcAddress(name);
         if (p == IntPtr.Zero) throw new NotSupportedException($"Scanner GPU composition requires {name}.");
-        return Marshal.GetDelegateForFunctionPointer<T>(p);
+        return gl.Procedure<T>(name);
     }
 }

@@ -66,6 +66,6 @@ public sealed class CombatMeterTests
     {
         var hits=Enumerable.Range(1,128).Select(i=>new EnbCombatHit(i,long.MaxValue,uint.MaxValue,uint.MaxValue,uint.MaxValue,ulong.MaxValue,ulong.MaxValue,uint.MaxValue,float.MaxValue,uint.MaxValue)).ToArray();
         var message=new MultiboxMessage(MultiboxPeer.Version,"combat",Pilot,Guid.Empty,"",null){Combat=new(Journal,hits,long.MaxValue,true)};
-        using var stream=new MemoryStream();await MultiboxPeer.WriteAsync(stream,message,default);Assert.True(stream.Length<=MultiboxPeer.MaximumMessage+4);stream.Position=0;var read=await MultiboxPeer.ReadAsync(stream,default);Assert.Equal(hits,read.Combat!.Hits);
+        using var stream=new MemoryStream();await MultiboxPeer.WriteAsync(stream,message,default);Assert.True(stream.Length<=MultiboxPeer.MaximumMessage+4);stream.Position=0;var read=await MultiboxPeer.ReadAsync(stream,default);Assert.Equal(hits,read.Combat!.Value.Hits);
     }
 }

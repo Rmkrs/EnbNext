@@ -1,4 +1,3 @@
-using System.Buffers.Binary;
 using System.Numerics;
 
 namespace EnbNext.Assets;
@@ -8,10 +7,6 @@ namespace EnbNext.Assets;
 /// adjusted before interpolation, rather than tinting the final fragment.</summary>
 public static class EnbCurrentRetailHsvRuntime
 {
-    public static EnbCurrentRetailParticleColorProperty ShiftParticleColor(
-        EnbCurrentRetailParticleColorProperty color, Vector3 shift)
-        => new(ShiftRgb(color.Random, shift), Array.AsReadOnly(color.Keys.Select(key =>
-            key with { RuntimeRgb = ShiftRgb(key.NormalizedRgb, shift) }).ToArray())) {BeforeRuntimeSetter=color};
 
     public static Vector3 ShiftRgb(Vector3 rgb, Vector3 shift)
     {
@@ -66,65 +61,36 @@ public static class EnbCurrentRetailHsvRuntime
         };
     }
 
-    /// <summary>0094AC00 -> 009A0D30, same-format DDS mip branch. Adjust RGB565
-    /// endpoints, retaining every selector and DXT5 alpha block. Recoloring
-    /// decoded pixels would change the native interpolation/quantization order.</summary>
-    public static bool TryRecolorDds(ReadOnlySpan<byte> source, Vector3 shift, out byte[] recolored)
+    /// <summary>One shift applied to many RGB565 words, as in a texture's block endpoints: each distinct word is
+    /// shifted once and its result reused, which gives exactly what shifting every word gives.</summary>
+    // Its tables are native, taken for the conversion and freed when it ends; an inactive shift takes none.
+    internal readonly unsafe ref struct Rgb565Shift
     {
-        recolored = [];
-        if (source.Length < 128) return false;
-        uint fourCc = BinaryPrimitives.ReadUInt32LittleEndian(source.Slice(84, 4));
-        bool dxt1 = fourCc == 0x31545844;
-        EnbDdsTexture decoded;
-        if (dxt1 ? !EnbDdsTexture.TryDecodeDxt1(source, out decoded) :
-            !EnbDdsTexture.TryDecodeDxt5(source, out decoded)) return false;
-        recolored = source.ToArray();
-        if (!ChangesDdsColor(shift)) return true;
-        int offset = 128, blockSize = dxt1 ? 8 : 16;
-        foreach (var mip in decoded.MipLevels)
+        private readonly Vector3 _shift;
+        private readonly ushort* _shifted;
+        private readonly ulong* _known;
+        internal Rgb565Shift(Vector3 shift,bool active=true)
         {
-            int count = ((mip.Width + 3) / 4) * ((mip.Height + 3) / 4);
-            for (int i = 0; i < count; i++, offset += blockSize)
-            {
-                int colors = offset + (dxt1 ? 0 : 8);
-                for (int endpoint = 0; endpoint < 2; endpoint++)
-                {
-                    var target = recolored.AsSpan(colors + endpoint * 2, 2);
-                    ushort packed = BinaryPrimitives.ReadUInt16LittleEndian(target);
-                    BinaryPrimitives.WriteUInt16LittleEndian(target, ShiftRgb565(packed, shift));
-                }
-            }
+            _shift = shift;
+            if (!active) return;
+            _shifted = (ushort*)System.Runtime.InteropServices.NativeMemory.Alloc(65536, sizeof(ushort));
+            _known = (ulong*)System.Runtime.InteropServices.NativeMemory.AllocZeroed(1024, sizeof(ulong));
         }
-        return true;
-    }
-
-    /// <summary>009A0D30's source20/destination21 equal-dimension branch.
-    /// Every block receives opaque DXT2 alpha and the original selector word;
-    /// nonzero HSV changes its two endpoints before their565 packing.</summary>
-    public static bool TryConvertDxt1ToDxt2(ReadOnlySpan<byte> source,Vector3 shift,out byte[] converted)
-    {
-        converted=[];
-        if(!EnbDdsTexture.TryDecodeDxt1(source,out var decoded))return false;
-        long blockCount=decoded.MipLevels.Sum(mip=>(long)((mip.Width+3)/4)*((mip.Height+3)/4));
-        if(blockCount>(int.MaxValue-128)/16)return false;
-        converted=new byte[128+(int)blockCount*16];
-        source[..128].CopyTo(converted);
-        BinaryPrimitives.WriteUInt32LittleEndian(converted.AsSpan(84),0x32545844);
-        int inputOffset=128,outputOffset=128;
-        bool changes=ChangesDdsColor(shift);
-        for(long block=0;block<blockCount;block++,inputOffset+=8,outputOffset+=16)
+        internal ushort Apply(ushort packed)
         {
-            var output=converted.AsSpan(outputOffset,16);
-            BinaryPrimitives.WriteUInt64LittleEndian(output,ulong.MaxValue);
-            source.Slice(inputOffset,8).CopyTo(output[8..]);
-            if(changes)
-                for(int endpoint=0;endpoint<2;endpoint++)
-                {
-                    var word=output.Slice(8+endpoint*2,2);
-                    BinaryPrimitives.WriteUInt16LittleEndian(word,ShiftRgb565(BinaryPrimitives.ReadUInt16LittleEndian(word),shift));
-                }
+            ref ulong known = ref _known[packed >> 6];
+            ulong bit = 1UL << (packed & 63);
+            if ((known & bit) != 0) return _shifted[packed];
+            ushort shifted = ShiftRgb565(packed, _shift);
+            _shifted[packed] = shifted;
+            known |= bit;
+            return shifted;
         }
-        return true;
+        public void Dispose()
+        {
+            System.Runtime.InteropServices.NativeMemory.Free(_shifted);
+            System.Runtime.InteropServices.NativeMemory.Free(_known);
+        }
     }
 
     internal static ushort ShiftRgb565(ushort packed, Vector3 shift)
@@ -149,46 +115,6 @@ public static class EnbCurrentRetailHsvRuntime
         else if (product < 0 && product < exact) product = MathF.BitIncrement(product);
         return !float.IsFinite(product) || product < -2147483648d || product >= 2147483648d
             ? int.MinValue : (int)product;
-    }
-
-    /// <summary>0048FFB0 uses the authored3B808081 reciprocal, not division.</summary>
-    public static Vector4 UnpackMeshColor(uint color)
-    {
-        float reciprocal=BitConverter.UInt32BitsToSingle(0x3b808081);
-        return new(((color>>16)&255)*reciprocal,((color>>8)&255)*reciprocal,
-            (color&255)*reciprocal,(color>>24)*reciprocal);
-    }
-
-    /// <summary>00490070 followed by0048D38F..0048D3D2 at PC24 and RC
-    /// truncate. The dispatch flag comes from CPUID.1:EDX bit15 at009D6296.</summary>
-    public static uint PackMeshColor(Vector4 color,bool conditionalMoveClamp)
-    {
-        float Clamp(float value)
-        {
-            if(!conditionalMoveClamp)return LessOrUnordered(value,0)?0:value>1?1:value;
-            uint bits=BitConverter.SingleToUInt32Bits(value);
-            if((bits&0x80000000)!=0)bits=0;
-            return BitConverter.UInt32BitsToSingle(Math.Min(bits,0x3f800000u));
-        }
-        return unchecked((uint)(TruncateColorByte(Clamp(color.W))<<24|TruncateColorByte(Clamp(color.X))<<16|
-            TruncateColorByte(Clamp(color.Y))<<8|TruncateColorByte(Clamp(color.Z))));
-    }
-
-    public static uint ShiftMeshColor(uint color,Vector3 shift,bool conditionalMoveClamp)
-    {
-        var normalized=UnpackMeshColor(color);
-        var changed=ShiftRgb(new(normalized.X,normalized.Y,normalized.Z),shift);
-        return PackMeshColor(new(changed,normalized.W),conditionalMoveClamp);
-    }
-
-    internal static uint ShiftArgb8(uint color, Vector3 shift)
-    {
-        if (!ChangesDdsColor(shift)) return color;
-        var rgb = new Vector3((color >> 16) & 255, (color >> 8) & 255, color & 255) * (1f / 255f);
-        var changed = ShiftRgb(rgb, shift);
-        float alpha = (color >> 24) * (1f / 255f);
-        return unchecked((uint)(TruncateColorByte(alpha) << 24 | TruncateColorByte(changed.X) << 16 |
-            TruncateColorByte(changed.Y) << 8 | TruncateColorByte(changed.Z)));
     }
 
     private static bool LessOrUnordered(float left, float right)

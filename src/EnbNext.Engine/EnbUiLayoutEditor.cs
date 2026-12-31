@@ -1,7 +1,27 @@
 using EnbNext.Presentation;
 namespace EnbNext.Engine;
 
-internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
+/// <summary>What the editor of the layout asks of the client it is in: (<see cref="EnbWorldLayout"/>) or the ported one (<see cref="EnbOwnLayoutEditor"/>).</summary>
+internal interface IEnbLayoutEdited
+{
+    EnbUiLayoutProfiles Layout {get;}
+    bool ModernUi {get;}
+    /// <summary>Tooltips stand in a place of their own (Quality of Life).</summary>
+    bool HasFixedTooltip {get;}
+    /// <summary>The windows of the Modern UI that the layout has are offered too (any group can be scaled); the earlier client does not.</summary>
+    bool ScalesWindows {get;}
+    /// <summary>The parts that are open now, when the editor opens.</summary>
+    void Open(Action<EnbUiGroup> found);
+    /// <summary>Where each part lies before the layout moves it.</summary>
+    void Look(Action<EnbUiGroup,EnbUiRect> found);
+    void Click();
+    void AskDelete(string profile);
+    void DeleteInput(EnbUiPoint point,ushort code,ushort modifiers,bool down);
+    void RetireDelete();
+    void CloseDelete();
+}
+
+internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
 {
     private readonly List<KeyValuePair<EnbUiGroup,EnbUiRect>> bounds=[];
     private EnbUiPoint grab;
@@ -12,7 +32,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     internal bool Managing {get;private set;}
     internal bool ConfirmDelete {get;private set;}
     // The fixed tooltip area (Quality of Life option) is an element only while that option is on.
-    internal ReadOnlySpan<EnbUiGroup> Elements{get{bool tip=ui.FixedTooltip.Enabled;return Layout.Docked?(ui.ModernUi?(tip?DockedModernTip:DockedModern):tip?DockedTip:DockedSpace):ui.ModernUi?(tip?ModernTip:ModernSpace):(tip?RetailTip:RetailSpace);}}
+    internal ReadOnlySpan<EnbUiGroup> Elements{get{bool tip=of.HasFixedTooltip;if(of.ModernUi&&of.ScalesWindows)return Layout.Docked?(tip?DockedAllTip:DockedAll):tip?ModernAllTip:ModernAll;return Layout.Docked?(of.ModernUi?(tip?DockedModernTip:DockedModern):tip?DockedTip:DockedSpace):of.ModernUi?(tip?ModernTip:ModernSpace):(tip?RetailTip:RetailSpace);}}
     private static readonly EnbUiGroup[] DockedSpace=[EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Friends,EnbUiGroup.Guild,EnbUiGroup.GroupFinder,EnbUiGroup.Target,EnbUiGroup.Cargo,EnbUiGroup.Equipment,EnbUiGroup.Character,EnbUiGroup.Vault,EnbUiGroup.Utility,EnbUiGroup.Options,EnbUiGroup.Map,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter],RetailSpace=[EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Target,EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Friends,EnbUiGroup.Guild,EnbUiGroup.GroupFinder,EnbUiGroup.Utility,EnbUiGroup.Cargo,EnbUiGroup.Equipment,EnbUiGroup.Character,EnbUiGroup.Loot,EnbUiGroup.Options,EnbUiGroup.Map,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter];
     // Modern UI swaps the retail target panel and target portrait for its player and target frames.
     // Only the fixed elements: the Modern UI windows (inventory, equipment, skills, missions, factions, commands, friends,
@@ -22,15 +42,17 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     // Docked with Modern UI: what its station HUD shows (EnbModernHud.Station: micro menu, experience and group) and its
     // none of the retail station panels and none of the freely dragged windows (the chat windows among them).
     private static readonly EnbUiGroup[] DockedModern=[EnbUiGroup.ModernGroup,EnbUiGroup.CombatXp,EnbUiGroup.ExploreXp,EnbUiGroup.TradeXp,EnbUiGroup.Utility],DockedModernTip=[..DockedModern,EnbUiGroup.Tooltip];
+    /// <summary>The windows of the Modern UI that can be scaled.</summary>
+    internal static readonly EnbUiGroup[] Windows=[EnbUiGroup.ModernSkills,EnbUiGroup.ModernInventory,EnbUiGroup.ModernEquipment,EnbUiGroup.ModernMissions,EnbUiGroup.ModernFactions,EnbUiGroup.ModernCommands];
+    private static readonly EnbUiGroup[] ModernAll=[..ModernSpace,..Windows],ModernAllTip=[..ModernAll,EnbUiGroup.Tooltip],DockedAll=[..DockedModern,..Windows],DockedAllTip=[..DockedAll,EnbUiGroup.Tooltip];
     /// <summary>Whether the current element list holds a group: only those get a layout preview.</summary>
     internal bool Lists(EnbUiGroup group){foreach(var listed in Elements)if(listed==group)return true;return false;}
     internal int ProfileScroll {get;private set;}
     internal string Name {get;private set;}="";
     internal int Naming {get;private set;}
     internal string Message {get;private set;}="";
-    internal EnbUiLayoutProfiles Layout=>ui.Layout;
+    internal EnbUiLayoutProfiles Layout=>of.Layout;
     internal IReadOnlyList<KeyValuePair<EnbUiGroup,EnbUiRect>> Groups=>bounds;
-    internal EnbUiRect Entry=>ui.Options.LayoutEntry;
     internal EnbUiPoint Pointer {get;private set;}
     internal bool Pressed {get;private set;}
     internal double Unit {get;set;}=1;
@@ -55,7 +77,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     }
     internal EnbUiRect ProfileRow(int row){var p=Action(0);double h=34*Unit;return new(p.X,Math.Clamp(p.Bottom,0,Math.Max(0,Layout.Size.Height-ProfileRows*h))+row*h,p.Width,h);}
     /// <summary>Three columns when the element list is longer than the retail lists (Modern UI's separately placed parts).</summary>
-    internal int ElementColumns=>ui.ModernUi&&!Layout.Docked?3:2;
+    internal int ElementColumns=>of.ModernUi&&!Layout.Docked?3:2;
     internal EnbUiRect ElementRow(int row)
     {
         if(ElementColumns==3){var q=PanelsWindow;double v=Unit,cw=(q.Width-72*v)/3;return new(q.X+24*v+(row%3)*(cw+12*v),q.Y+54*v+(row/3)*44*v,cw,34*v);}
@@ -65,17 +87,17 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     internal static readonly (EnbUiGroup Group,string Key,string Label,string Tip)[] PanelOptions=
     [
         (EnbUiGroup.ModernGroup,"ModernGroup/NameBeside","Name beside the bars","Show each member's name in the row with the bars, left of them, instead of on its own line above them."),
-        (EnbUiGroup.ActionBar,EnbModernHud.BarOneRowOption,"One row of twelve","All twelve slots side by side.\nWith no choice, screens narrower than 16:9 get two rows."),
-        (EnbUiGroup.ActionBar,EnbModernHud.BarTwoRowsOption,"Two rows of six","Slots 1-6 above A1-A6: half as wide, one row higher.\nWith no choice, screens narrower than 16:9 get two rows."),
-        (EnbUiGroup.Utility,EnbModernHud.MicroLinesOption+"1","One line","The buttons in one line.\nWith no choice: one line, two on screens narrower than 16:9."),
-        (EnbUiGroup.Utility,EnbModernHud.MicroLinesOption+"2","Two lines","The buttons in two lines: half as long."),
-        (EnbUiGroup.Utility,EnbModernHud.MicroLinesOption+"3","Three lines","The buttons in three lines."),
-        (EnbUiGroup.Utility,EnbModernHud.MicroLinesOption+"4","Four lines","The buttons in four lines."),
-        (EnbUiGroup.TargetFrame,EnbModernHud.VerbSizeOption+"125","Buttons 125%","The target's action buttons (harvest, trade, dock...) a quarter bigger.\nWith no choice: normal size."),
-        (EnbUiGroup.TargetFrame,EnbModernHud.VerbSizeOption+"150","Buttons 150%","The target's action buttons half again as big.\nWith no choice: normal size."),
-        (EnbUiGroup.TargetFrame,EnbModernHud.VerbSizeOption+"175","Buttons 175%","The target's action buttons three quarters bigger.\nWith no choice: normal size."),
-        (EnbUiGroup.TargetFrame,EnbModernHud.VerbSizeOption+"200","Buttons 200%","The target's action buttons twice as big.\nWith no choice: normal size."),
-        (EnbUiGroup.Utility,EnbModernHud.MicroVerticalOption,"Upright","The lines stand upright: columns instead of rows."),
+        (EnbUiGroup.ActionBar,EnbModernMeasures.BarOneRowOption,"One row of twelve","All twelve slots side by side.\nWith no choice, screens narrower than 16:9 get two rows."),
+        (EnbUiGroup.ActionBar,EnbModernMeasures.BarTwoRowsOption,"Two rows of six","Slots 1-6 above A1-A6: half as wide, one row higher.\nWith no choice, screens narrower than 16:9 get two rows."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"1","One line","The buttons in one line.\nWith no choice: one line, two on screens narrower than 16:9."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"2","Two lines","The buttons in two lines: half as long."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"3","Three lines","The buttons in three lines."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"4","Four lines","The buttons in four lines."),
+        (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"125","Buttons 125%","The target's action buttons (harvest, trade, dock...) a quarter bigger.\nWith no choice: normal size."),
+        (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"150","Buttons 150%","The target's action buttons half again as big.\nWith no choice: normal size."),
+        (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"175","Buttons 175%","The target's action buttons three quarters bigger.\nWith no choice: normal size."),
+        (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"200","Buttons 200%","The target's action buttons twice as big.\nWith no choice: normal size."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroVerticalOption,"Upright","The lines stand upright: columns instead of rows."),
     ];
     internal static bool HasOptions(EnbUiGroup group){foreach(var o in PanelOptions)if(o.Group==group)return true;return false;}
     /// <summary>The panel whose options are listed under its scale bar, if any.</summary>
@@ -95,7 +117,10 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     internal EnbUiRect ScaleBar(EnbUiGroup group)
     {
         if(!TryBounds(group,out var r))return default;r=Layout.Apply(group,r);double u=Unit,w=164*u+OptionsWidth(group);
-        return new(Math.Clamp(r.Center.X-w/2,0,Math.Max(0,Layout.Size.Width-w)),Math.Clamp(r.Top,0,Math.Max(0,Layout.Size.Height-28*u)),w,28*u);
+        var bar=new EnbUiRect(Math.Clamp(r.Center.X-w/2,0,Math.Max(0,Layout.Size.Width-w)),Math.Clamp(r.Top,0,Math.Max(0,Layout.Size.Height-28*u)),w,28*u);
+        // Under the editor's own bar it cannot be reached: then it stands below that, as long as that is still on its part.
+        var tools=Toolbar;
+        return bar.Bottom>tools.Y&&bar.Y<tools.Bottom&&bar.Right>tools.X&&bar.X<tools.Right&&tools.Bottom+bar.Height<=Math.Min(r.Bottom,Layout.Size.Height)?bar with {Y=tools.Bottom}:bar;
     }
     internal EnbUiRect ScaleAction(EnbUiGroup group,bool plus){var r=ScaleBar(group);double w=28*Unit;return new(plus?r.Right-OptionsWidth(group)-60*Unit:r.X,r.Y,w,w);}
     internal EnbUiRect ResetAction(EnbUiGroup group){var r=ScaleBar(group);return new(r.Right-OptionsWidth(group)-28*Unit,r.Y,28*Unit,28*Unit);}
@@ -104,48 +129,26 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     internal string ProfileName(int index)=>index==0?"Default (locked)":Layout.Document.Profiles[index-1].Name;
     internal void Begin(){Layout.Begin();
         // Modern UI has no retail cockpit, buff box, scanner or target portrait: no previews or outlines for them.
-        if(ui.ModernUi)foreach(var retail in new[]{EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Target})if(Layout.Visible(retail))Layout.Toggle(retail);foreach(var draw in ui.Inventory.Presentation)if(draw.LayoutGroup!=EnbUiGroup.None&&!Layout.Visible(draw.LayoutGroup))Layout.Toggle(draw.LayoutGroup);if(ui.Map.IsOpen&&!Layout.Visible(EnbUiGroup.Map))Layout.Toggle(EnbUiGroup.Map);
+        if(of.ModernUi)foreach(var retail in new[]{EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Target})if(Layout.Visible(retail))Layout.Toggle(retail);of.Open(group=>{if(group!=EnbUiGroup.None&&!Layout.Visible(group))Layout.Toggle(group);});
         // What edit mode does not list (in Modern UI the freely dragged windows) has no preview, outline or scale bar.
         foreach(var group in Enum.GetValues<EnbUiGroup>())if(group!=EnbUiGroup.None&&Layout.Visible(group)&&!Elements.Contains(group))Layout.Toggle(group);
         Selected=EnbUiGroup.None;Naming=0;Dropdown=false;Managing=false;ConfirmDelete=false;Message=Layout.Error??"";}
     internal void Cancel(){if(ConfirmDelete)AnswerDelete(false);CancelDrag();Layout.Cancel();Naming=0;Dropdown=false;Managing=false;OptionsOpen=EnbUiGroup.None;}
-    internal void CancelDrag(){if(ConfirmDelete)ui.Options.RetireLayoutDeleteInput();Dragging=false;draggingTool=-1;Pressed=false;BypassSnap=false;}
+    internal void CancelDrag(){if(ConfirmDelete)of.RetireDelete();Dragging=false;draggingTool=-1;Pressed=false;BypassSnap=false;}
     internal void Refresh()
     {
-        bounds.Clear();
-        if(ui.DamagePanel is {} meter)Add(EnbUiGroup.DamageMeter,meter.Bounds);
-        if(ui.FixedTooltip.Enabled)Add(EnbUiGroup.Tooltip,EnbFixedTooltip.DefaultArea(Layout.Size));
-        if(ui.MultiboxPanel is {} multibox)Add(EnbUiGroup.Multibox,multibox.Bounds);
-        if(ui.ModernHud is {} modern)
-        {
-            // Docked, the Modern HUD keeps the micro menu, experience and group; in space it also has the frames and bars.
-            if(!Layout.Docked)
-            {
-                Add(EnbUiGroup.PlayerFrame,modern.PlayerBounds);Add(EnbUiGroup.TargetFrame,modern.TargetBounds);Add(EnbUiGroup.ActionBar,modern.ActionBarBounds);
-                Add(EnbUiGroup.Engine,modern.EngineLayoutBounds);Add(EnbUiGroup.TargetButtons,modern.TargetButtonsBounds);
-            }
-            Add(EnbUiGroup.CombatXp,modern.XpBounds(0));Add(EnbUiGroup.ExploreXp,modern.XpBounds(1));Add(EnbUiGroup.TradeXp,modern.XpBounds(2));
-            Add(EnbUiGroup.Utility,modern.MicroBounds);Add(EnbUiGroup.ModernGroup,modern.GroupBounds);
-        }
-        else if(!Layout.Docked)
-        {
-            Add(EnbUiGroup.Cockpit,ui.Cockpit.LayoutBounds(false));Add(EnbUiGroup.Buffs,ui.Cockpit.LayoutBounds(true));
-            if(ui.Scanner.IsVisible)Add(EnbUiGroup.Scanner,ui.Scanner.LayoutBounds);
-        }
-        foreach(var h in ui.Chat.Hits.Values)if(h.IsVisible&&h.IsHitTestVisible&&h.Group!=EnbUiGroup.ModernChat)Add(h.Group,h.Bounds);
-        foreach(var d in ui.Options.Presentation)if(d.LayoutGroup!=EnbUiGroup.None)Add(d.LayoutGroup,d.Bounds);
-        if(ui.Map.IsOpen||ui.Map.LayoutPreview)Add(EnbUiGroup.Map,ui.Map.LayoutBounds);
-        foreach(var d in ui.Inventory.Presentation)if(d.LayoutGroup!=EnbUiGroup.None)Add(d.LayoutGroup,d.Bounds);
+        bounds.Clear();of.Look(_add??=Add);
     }
+    private Action<EnbUiGroup,EnbUiRect>? _add;
     private void Add(EnbUiGroup group,EnbUiRect r)
     {if(!Layout.Visible(group)||r.Width<=0||r.Height<=0)return;int i=bounds.FindIndex(p=>p.Key==group);if(i<0)bounds.Add(new(group,r));else bounds[i]=new(group,bounds[i].Value.Union(r));}
     internal void Press(EnbUiPoint point)
     {
-        Pointer=point;Pressed=true;if(ConfirmDelete){ui.Options.LayoutDeleteInput(point,1,0,true);return;}
+        Pointer=point;Pressed=true;if(ConfirmDelete){of.DeleteInput(point,1,0,true);return;}
         if(Dropdown)
         {
             for(int row=0;row<ProfileRows;row++)if(ProfileRow(row).Contains(point))
-            {int i=row+ProfileScroll;Layout.Select(i==0?Guid.Empty:Layout.Document.Profiles[i-1].Id);ui.Options.LayoutClickSound();Dropdown=false;Naming=0;ConfirmDelete=false;Message="";return;}
+            {int i=row+ProfileScroll;Layout.Select(i==0?Guid.Empty:Layout.Document.Profiles[i-1].Id);of.Click();Dropdown=false;Naming=0;ConfirmDelete=false;Message="";return;}
             if(Action(0).Contains(point)){Dropdown=false;return;}
             Dropdown=false;
         }
@@ -153,7 +156,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
         if(tool>=0&&tool<3)BringForward(tool);
         for(int id=0;id<=20;id++)if(ActiveAction(id)&&ActionTool(id)==tool&&Action(id).Contains(point)){Activate(id);return;}
         if(Managing)return;
-        if(tool==1)for(int row=0;row<Elements.Length;row++)if(ElementRow(row).Contains(point)){Layout.Toggle(Elements[row]);ui.Options.LayoutClickSound();return;}
+        if(tool==1)for(int row=0;row<Elements.Length;row++)if(ElementRow(row).Contains(point)){Layout.Toggle(Elements[row]);of.Click();return;}
         if(tool>=0)
         {
             var rect=ToolRect(tool);
@@ -165,7 +168,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
         {
             foreach(var (key,_,_,row) in OptionRows())if(row.Contains(point))
             {
-                ui.Options.LayoutClickSound();Layout.SetOption(key,!Layout.Option(key));Message="";
+                of.Click();Layout.SetOption(key,!Layout.Option(key));Message="";
                 return;
             }
             if(!OptionsAction(OptionsOpen).Contains(point))OptionsOpen=EnbUiGroup.None;
@@ -173,10 +176,10 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
         foreach(var pair in bounds.AsEnumerable().Reverse())if(ScaleBar(pair.Key).Contains(point))
         {
             Selected=pair.Key;
-            if(HasOptions(pair.Key)&&OptionsAction(pair.Key).Contains(point)){ui.Options.LayoutClickSound();OptionsOpen=OptionsOpen==pair.Key?EnbUiGroup.None:pair.Key;}
-            else if(ScaleAction(pair.Key,false).Contains(point)){ui.Options.LayoutClickSound();Scale(-.1);}
-            else if(ScaleAction(pair.Key,true).Contains(point)){ui.Options.LayoutClickSound();Scale(.1);}
-            else if(ResetAction(pair.Key).Contains(point)){if(!Layout.Locked){ui.Options.LayoutClickSound();Layout.Set(Selected,EnbUiPlacement.Identity);Message="";}}
+            if(HasOptions(pair.Key)&&OptionsAction(pair.Key).Contains(point)){of.Click();OptionsOpen=OptionsOpen==pair.Key?EnbUiGroup.None:pair.Key;}
+            else if(ScaleAction(pair.Key,false).Contains(point)){of.Click();Scale(-.1);}
+            else if(ScaleAction(pair.Key,true).Contains(point)){of.Click();Scale(.1);}
+            else if(ResetAction(pair.Key).Contains(point)){if(!Layout.Locked){of.Click();Layout.Set(Selected,EnbUiPlacement.Identity);Message="";}}
             else BeginDrag(point);
             return;
         }
@@ -194,7 +197,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     }
     private void Activate(int id)
     {
-        Message="";if(id!=11)ConfirmDelete=false;ui.Options.LayoutClickSound();
+        Message="";if(id!=11)ConfirmDelete=false;of.Click();
         switch(id)
         {
             case 0:Dropdown=!Dropdown;ProfileScroll=0;break;
@@ -204,7 +207,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
             case 4:if(Naming!=0){AcceptName();if(Naming!=0)break;}if(Layout.Save()){Naming=0;CancelDrag();}else Message=Layout.Error??"Save failed.";break;
             case 5:Cancel();break;
             case 10:Managing=true;Naming=0;ConfirmDelete=false;break;
-            case 11:if(!Layout.Locked){Naming=0;ConfirmDelete=true;ui.Options.ShowLayoutDelete(Layout.Selected!.Name);}break;
+            case 11:if(!Layout.Locked){Naming=0;ConfirmDelete=true;of.AskDelete(Layout.Selected!.Name);}break;
             case 12:if(Naming!=0){AcceptName();if(Naming!=0)break;}Managing=false;Naming=0;ConfirmDelete=false;Dropdown=false;break;
             case 9:AcceptName();break;
             case 13:PanelsOpen=!PanelsOpen;if(PanelsOpen)BringForward(1);break;
@@ -218,8 +221,8 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
         }
     }
     internal bool ActiveAction(int id)=>!ConfirmDelete&&!(Layout.Locked&&id is 3 or 11)&&(Managing?id is 0 or 1 or 2 or 3 or 11 or 12||(Naming!=0&&id is 8 or 9):id is 0 or 4 or 5 or 10 or 13 or 14||(GridToolsOpen&&id is 15 or 16 or 17 or 18 or 20)||(PanelsOpen&&id==19));
-    internal void AnswerDelete(bool yes){if(yes&&!Layout.Locked)Layout.Delete();ConfirmDelete=false;ui.Options.CloseLayoutDelete();Message="";}
-    internal void Release(EnbUiPoint point){if(ConfirmDelete)ui.Options.LayoutDeleteInput(point,1,0x1000,false);CancelDrag();}
+    internal void AnswerDelete(bool yes){if(yes&&!Layout.Locked)Layout.Delete();ConfirmDelete=false;of.CloseDelete();Message="";}
+    internal void Release(EnbUiPoint point){if(ConfirmDelete)of.DeleteInput(point,1,0x1000,false);CancelDrag();}
     internal void Escape(){if(ConfirmDelete){AnswerDelete(false);return;}if(Managing){Managing=false;Naming=0;ConfirmDelete=false;Dropdown=false;}else if(Dropdown)Dropdown=false;else Cancel();}
     private string UniqueName(string prefix)
     {string name=prefix;for(int i=2;Layout.Document.Profiles.Any(p=>p.Name.Equals(name,StringComparison.OrdinalIgnoreCase));i++)name=prefix+" "+i;return name;}
@@ -233,7 +236,7 @@ internal sealed partial class EnbUiLayoutEditor(EnbWorldUi ui)
     internal void ClearName()=>Name="";
     internal void Move(EnbUiPoint point)
     {
-        Pointer=point;if(ConfirmDelete){ui.Options.LayoutDeleteInput(point,0,0,Pressed);return;}if(!Dragging)return;
+        Pointer=point;if(ConfirmDelete){of.DeleteInput(point,0,0,Pressed);return;}if(!Dragging)return;
         if(draggingTool>=0){toolPositions[draggingTool]=new(toolGrab.X+point.X-grab.X,toolGrab.Y+point.Y-grab.Y);return;}
         var moved=original with {X=original.X+(point.X-grab.X)/Layout.Size.Width,Y=original.Y+(point.Y-grab.Y)/Layout.Size.Height};
         if(SnapToGrid&&!BypassSnap&&TryBounds(Selected,out var r))moved=SnapPlacement(moved,r,Layout.Size,GridSpacing/DisplayScale);

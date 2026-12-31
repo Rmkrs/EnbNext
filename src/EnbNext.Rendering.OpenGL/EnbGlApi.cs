@@ -20,7 +20,6 @@ public sealed unsafe class EnbGlApi
     internal EnbOpenGlFrameQueue.Queue? FrameQueue;
     internal int SupersamplingFramebuffer;
     private int drawFramebuffer;
-    public bool SceneAnisotropicFiltering { get; set; }
     private int anisotropyLimit;
     public int MaximumSupportedAnisotropy
     {
@@ -29,7 +28,7 @@ public sealed unsafe class EnbGlApi
             if(anisotropyLimit==0)
             {
                 anisotropyLimit=1;
-                if(EnbOpenGlStage0TextureBackend.SupportsAnisotropicFiltering(ContextInfo.Extensions))
+                if(EnbOpenGlAnisotropy.SupportsAnisotropicFiltering(ContextInfo.Extensions))
                 {GetIntegerv(0x84FF,out int limit);anisotropyLimit=Math.Max(1,limit);}
             }
             return anisotropyLimit;
@@ -37,12 +36,40 @@ public sealed unsafe class EnbGlApi
     }
     public bool HighDynamicRange { get; set; }
     public sealed record GlContextInfo(EnbGlVersion Version,HashSet<string> Extensions);
+    // Every extension name a consumer of ContextInfo.Extensions asks about.
+    private static readonly string[] QueriedExtensions=["GL_OES_vertex_array_object","GL_OES_element_index_uint",
+        "GL_EXT_color_buffer_half_float","GL_EXT_color_buffer_float","GL_ARB_buffer_storage","GL_EXT_buffer_storage",
+        "GL_EXT_texture_filter_anisotropic","GL_ARB_texture_filter_anisotropic","GL_EXT_texture_compression_s3tc",
+        "GL_EXT_texture_compression_dxt1","GL_ANGLE_texture_compression_dxt3","GL_ANGLE_texture_compression_dxt5"];
+    private static void KeepQueriedExtension(ReadOnlySpan<byte> name,HashSet<string> kept)
+    {
+        foreach(string queried in QueriedExtensions)
+            if(name.Length==queried.Length && System.Text.Ascii.Equals(name,queried)){kept.Add(queried);return;}
+    }
     private readonly Func<string,nint> resolver;
     public GlContextInfo ContextInfo { get; }
     public string? Version { get; }
     public string? Renderer { get; }
     public string? Vendor { get; }
     public nint GetProcAddress(string name)=>resolver(name);
+    private Dictionary<(Type Type,string Name),Delegate>? procedures;
+    /// <summary>The managed callable for an entry point of this context, made once per signature and name and
+    /// shared by every renderer and backend on the context instead of each converting its own.</summary>
+    public T Procedure<T>(string name) where T:Delegate
+    {
+        var table=procedures;
+        if(table is null)Interlocked.CompareExchange(ref procedures,new(),null);
+        table=procedures!;
+        lock(table)
+        {
+            if(table.TryGetValue((typeof(T),name),out var known))return (T)known;
+            nint address=resolver(name);
+            if(address==0)throw new NotSupportedException($"OpenGL context did not expose required procedure {name}.");
+            var created=Marshal.GetDelegateForFunctionPointer<T>(address);
+            table.Add((typeof(T),name),created);
+            return created;
+        }
+    }
     public EnbGlApi(EnbGlVersion version,Func<string,nint> getProcAddress)
     {
         resolver=getProcAddress;
@@ -58,8 +85,6 @@ public sealed unsafe class EnbGlApi
         if(pClear==null)throw new NotSupportedException("Missing public GL entry point glClear.");
         pViewport=(delegate* unmanaged<int,int,int,int,void>)getProcAddress("glViewport");
         if(pViewport==null)throw new NotSupportedException("Missing public GL entry point glViewport.");
-        pFinish=(delegate* unmanaged<void>)getProcAddress("glFinish");
-        if(pFinish==null)throw new NotSupportedException("Missing public GL entry point glFinish.");
         pBindFramebuffer=(delegate* unmanaged<int,int,void>)getProcAddress("glBindFramebuffer");
         if(pBindFramebuffer==null)throw new NotSupportedException("Missing public GL entry point glBindFramebuffer.");
         pCheckFramebufferStatus=(delegate* unmanaged<int,int>)getProcAddress("glCheckFramebufferStatus");
@@ -122,6 +147,36 @@ public sealed unsafe class EnbGlApi
         if(pEnable==null)throw new NotSupportedException("Missing public GL entry point glEnable.");
         pDisable=(delegate* unmanaged<int,void>)getProcAddress("glDisable");
         if(pDisable==null)throw new NotSupportedException("Missing public GL entry point glDisable.");
+        pBlendFunc=(delegate* unmanaged<int,int,void>)getProcAddress("glBlendFunc");
+        pUniform4f=(delegate* unmanaged<int,float,float,float,float,void>)getProcAddress("glUniform4f");
+        pUniform4fv=(delegate* unmanaged<int,int,float*,void>)getProcAddress("glUniform4fv");
+        pTexImage2D=(delegate* unmanaged<int,int,int,int,int,int,int,int,void*,void>)getProcAddress("glTexImage2D");
+        pCompressedTexImage2D=(delegate* unmanaged<int,int,int,int,int,int,int,void*,void>)getProcAddress("glCompressedTexImage2D");
+        pGenFramebuffers=(delegate* unmanaged<int,int*,void>)getProcAddress("glGenFramebuffers");
+        pDeleteFramebuffers=(delegate* unmanaged<int,int*,void>)getProcAddress("glDeleteFramebuffers");
+        pFramebufferTexture2D=(delegate* unmanaged<int,int,int,int,int,void>)getProcAddress("glFramebufferTexture2D");
+        pTexParameteri=(delegate* unmanaged<int,int,int,void>)getProcAddress("glTexParameteri");
+        pTexParameterf=(delegate* unmanaged<int,int,float,void>)getProcAddress("glTexParameterf");
+        pBufferSubData=(delegate* unmanaged<int,IntPtr,IntPtr,IntPtr,void>)getProcAddress("glBufferSubData");
+        // Core since GL 3.0 and GLES 3.0; an older driver may still answer the name with a stub.
+        pMapBufferRange=version.Major>=3?(delegate* unmanaged<int,IntPtr,IntPtr,int,void*>)getProcAddress("glMapBufferRange"):null;
+        pUnmapBuffer=version.Major>=3?(delegate* unmanaged<int,byte>)getProcAddress("glUnmapBuffer"):null;
+        pTexSubImage2D=(delegate* unmanaged<int,int,int,int,int,int,int,int,void*,void>)getProcAddress("glTexSubImage2D");
+        pDisableVertexAttribArray=(delegate* unmanaged<int,void>)getProcAddress("glDisableVertexAttribArray");
+        pVertexAttrib4f=(delegate* unmanaged<int,float,float,float,float,void>)getProcAddress("glVertexAttrib4f");
+        pStencilFunc=(delegate* unmanaged<int,int,uint,void>)getProcAddress("glStencilFunc");
+        pStencilOp=(delegate* unmanaged<int,int,int,void>)getProcAddress("glStencilOp");
+        pStencilMask=(delegate* unmanaged<uint,void>)getProcAddress("glStencilMask");
+        pClearStencil=(delegate* unmanaged<int,void>)getProcAddress("glClearStencil");
+        pPolygonOffset=(delegate* unmanaged<float,float,void>)getProcAddress("glPolygonOffset");
+        pColorMask=(delegate* unmanaged<byte,byte,byte,byte,void>)getProcAddress("glColorMask");
+        pScissor=(delegate* unmanaged<int,int,int,int,void>)getProcAddress("glScissor");
+        pFrontFace=(delegate* unmanaged<int,void>)getProcAddress("glFrontFace");
+        pDepthRangeFloat=(delegate* unmanaged<float,float,void>)getProcAddress("glDepthRangef");
+        pDepthRangeDouble=(delegate* unmanaged<double,double,void>)getProcAddress("glDepthRange");
+        pReadPixels=(delegate* unmanaged<int,int,int,int,int,int,void*,void>)getProcAddress("glReadPixels");
+        pPixelStorei=(delegate* unmanaged<int,int,void>)getProcAddress("glPixelStorei");
+        pCullFace=(delegate* unmanaged<int,void>)getProcAddress("glCullFace");
         pDeleteBuffers=(delegate* unmanaged<int,int*,void>)getProcAddress("glDeleteBuffers");
         if(pDeleteBuffers==null)throw new NotSupportedException("Missing public GL entry point glDeleteBuffers.");
         pDeleteProgram=(delegate* unmanaged<int,void>)getProcAddress("glDeleteProgram");
@@ -138,14 +193,21 @@ public sealed unsafe class EnbGlApi
         pGetStringiNative=(delegate* unmanaged<int,int,IntPtr>)getProcAddress("glGetStringi");
         pGetError=(delegate* unmanaged<int>)getProcAddress("glGetError");
         if(pGetError==null)throw new NotSupportedException("Missing public GL entry point glGetError.");
+        // The driver's extension names are scanned in place; only the names a
+        // consumer queries are kept, as fixed capability entries.
         var extensions=new HashSet<string>(StringComparer.Ordinal);
-        string? all=GetString(0x1F03);
-        if(all!=null)foreach(string e in all.Split(' ',StringSplitOptions.RemoveEmptyEntries))extensions.Add(e);
+        IntPtr all=GetStringNative(0x1F03);
+        if(all!=IntPtr.Zero)
+        {
+            var names=System.Runtime.InteropServices.MemoryMarshal.CreateReadOnlySpanFromNullTerminated((byte*)all);
+            foreach(var range in names.Split((byte)' '))KeepQueriedExtension(names[range],extensions);
+        }
         else
         {
             GetError(); // Core GL rejects the legacy extension string query.
             GetIntegerv(0x821D,out int count);
-            for(int i=0;i<count;i++)if(Marshal.PtrToStringAnsi(GetStringiNative(0x1F03,i)) is {} e)extensions.Add(e);
+            for(int i=0;i<count;i++)if(GetStringiNative(0x1F03,i) is var name && name!=IntPtr.Zero)
+                KeepQueriedExtension(System.Runtime.InteropServices.MemoryMarshal.CreateReadOnlySpanFromNullTerminated((byte*)name),extensions);
         }
         ContextInfo=new(version,extensions);
         if(version.Major<3 && !extensions.Contains("GL_OES_vertex_array_object"))
@@ -169,9 +231,9 @@ public sealed unsafe class EnbGlApi
     private readonly delegate* unmanaged<int,void> pClear;
     public void Clear(int bits) { pClear(bits); }
     private readonly delegate* unmanaged<int,int,int,int,void> pViewport;
-    public void Viewport(int x, int y, int width, int height) { int scale=SupersamplingFramebuffer!=0 && drawFramebuffer==SupersamplingFramebuffer?2:1;pViewport(x*scale,y*scale,width*scale,height*scale); }
-    private readonly delegate* unmanaged<void> pFinish;
-    public void Finish() { pFinish(); }
+    /// <summary>The samples a pixel of the draw framebuffer has on each side: 2 while the scene is supersampled, else 1.</summary>
+    public int DrawScale => SupersamplingFramebuffer!=0 && drawFramebuffer==SupersamplingFramebuffer?2:1;
+    public void Viewport(int x, int y, int width, int height) { int scale=DrawScale;pViewport(x*scale,y*scale,width*scale,height*scale); }
     private readonly delegate* unmanaged<int,int,void> pBindFramebuffer;
     public void BindFramebuffer(int target, int fb) { pBindFramebuffer(target,fb);if(target is 0x8D40 or 0x8CA9)drawFramebuffer=fb; }
     private readonly delegate* unmanaged<int,int> pCheckFramebufferStatus;
@@ -225,7 +287,6 @@ public sealed unsafe class EnbGlApi
     private readonly delegate* unmanaged<int,IntPtr,int> pGetUniformLocation;
     public int GetUniformLocation(int program, IntPtr name) { return pGetUniformLocation(program,name); }
     private readonly delegate* unmanaged<int,float,void> pUniform1f;
-    public void Uniform1f(int location, float falue) { pUniform1f(location,falue); }
     private readonly delegate* unmanaged<int,int,void> pUniform1i;
     public void Uniform1i(int location, int value) { pUniform1i(location,value); }
     private readonly delegate* unmanaged<int,int,byte,void*,void> pUniformMatrix4fv;
@@ -234,6 +295,72 @@ public sealed unsafe class EnbGlApi
     public void Enable(int what) { pEnable(what); }
     private readonly delegate* unmanaged<int,void> pDisable;
     public void Disable(int what) { pDisable(what); }
+    private readonly delegate* unmanaged<int,IntPtr,IntPtr,IntPtr,void> pBufferSubData;
+    public void BufferSubData(int target, IntPtr offset, IntPtr size, IntPtr data) { if(pBufferSubData==null)throw new NotSupportedException("glBufferSubData is unavailable."); pBufferSubData(target,offset,size,data); }
+    private readonly delegate* unmanaged<int,int,int,int,int,int,int,int,void*,void> pTexImage2D;
+    public void TexImage2D(int target, int level, int internalFormat, int width, int height, int border, int format, int type, void* pixels) { if(pTexImage2D==null)throw new NotSupportedException("glTexImage2D is unavailable."); pTexImage2D(target,level,internalFormat,width,height,border,format,type,pixels); }
+    private readonly delegate* unmanaged<int,int*,void> pGenFramebuffers;
+    private readonly delegate* unmanaged<int,int*,void> pDeleteFramebuffers;
+    private readonly delegate* unmanaged<int,int,int,int,int,void> pFramebufferTexture2D;
+    /// <summary>glGenFramebuffers(1): one framebuffer object name.</summary>
+    public int GenFramebuffer() { if(pGenFramebuffers==null)throw new NotSupportedException("glGenFramebuffers is unavailable."); int id; pGenFramebuffers(1,&id); return id; }
+    /// <summary>glDeleteFramebuffers(1, name).</summary>
+    public void DeleteFramebuffer(int id) { if(pDeleteFramebuffers==null)throw new NotSupportedException("glDeleteFramebuffers is unavailable."); pDeleteFramebuffers(1,&id); }
+    /// <summary>glFramebufferTexture2D.</summary>
+    public void FramebufferTexture2D(int target, int attachment, int textureTarget, int texture, int level) { if(pFramebufferTexture2D==null)throw new NotSupportedException("glFramebufferTexture2D is unavailable."); pFramebufferTexture2D(target,attachment,textureTarget,texture,level); }
+    /// <summary>The draw framebuffer BindFramebuffer last bound (GL_FRAMEBUFFER or GL_DRAW_FRAMEBUFFER).</summary>
+    public int DrawFramebuffer => drawFramebuffer;
+    private readonly delegate* unmanaged<int,int,int,int,int,int,int,void*,void> pCompressedTexImage2D;
+    public void CompressedTexImage2D(int target, int level, int internalFormat, int width, int height, int border, int imageSize, void* data) { if(pCompressedTexImage2D==null)throw new NotSupportedException("glCompressedTexImage2D is unavailable."); pCompressedTexImage2D(target,level,internalFormat,width,height,border,imageSize,data); }
+    private readonly delegate* unmanaged<int,int,int,void> pTexParameteri;
+    public void TexParameteri(int target, int name, int value) { if(pTexParameteri==null)throw new NotSupportedException("glTexParameteri is unavailable."); pTexParameteri(target,name,value); }
+    private readonly delegate* unmanaged<int,int,float,void> pTexParameterf;
+    public void TexParameterf(int target, int name, float value) { if(pTexParameterf==null)throw new NotSupportedException("glTexParameterf is unavailable."); pTexParameterf(target,name,value); }
+    private readonly delegate* unmanaged<int,int,float*,void> pUniform4fv;
+    public void Uniform4fv(int location, int count, float* values) { if(pUniform4fv==null)throw new NotSupportedException("glUniform4fv is unavailable."); pUniform4fv(location,count,values); }
+    private readonly delegate* unmanaged<int,float,float,float,float,void> pUniform4f;
+    private readonly delegate* unmanaged<int,int,void> pBlendFunc;
+    public void BlendFunc(int source, int destination) { if(pBlendFunc==null)throw new NotSupportedException("glBlendFunc is unavailable."); pBlendFunc(source,destination); }
+    private readonly delegate* unmanaged<int,void> pCullFace;
+    public void CullFace(int mode) { if(pCullFace==null)throw new NotSupportedException("glCullFace is unavailable."); pCullFace(mode); }
+    private readonly delegate* unmanaged<int,int,int,int,int,int,int,int,void*,void> pTexSubImage2D;
+    public void TexSubImage2D(int target, int level, int x, int y, int width, int height, int format, int type, void* pixels) { if(pTexSubImage2D==null)throw new NotSupportedException("glTexSubImage2D is unavailable."); pTexSubImage2D(target,level,x,y,width,height,format,type,pixels); }
+    private readonly delegate* unmanaged<int,void> pDisableVertexAttribArray;
+    public void DisableVertexAttribArray(int index) { if(pDisableVertexAttribArray==null)throw new NotSupportedException("glDisableVertexAttribArray is unavailable."); pDisableVertexAttribArray(index); }
+    private readonly delegate* unmanaged<int,float,float,float,float,void> pVertexAttrib4f;
+    public void VertexAttrib4f(int index, float x, float y, float z, float w) { if(pVertexAttrib4f==null)throw new NotSupportedException("glVertexAttrib4f is unavailable."); pVertexAttrib4f(index,x,y,z,w); }
+    private readonly delegate* unmanaged<int,int,uint,void> pStencilFunc;
+    public void StencilFunc(int function, int reference, uint mask) { if(pStencilFunc==null)throw new NotSupportedException("glStencilFunc is unavailable."); pStencilFunc(function,reference,mask); }
+    private readonly delegate* unmanaged<int,int,int,void> pStencilOp;
+    public void StencilOp(int fail, int depthFail, int pass) { if(pStencilOp==null)throw new NotSupportedException("glStencilOp is unavailable."); pStencilOp(fail,depthFail,pass); }
+    private readonly delegate* unmanaged<uint,void> pStencilMask;
+    public void StencilMask(uint mask) { if(pStencilMask==null)throw new NotSupportedException("glStencilMask is unavailable."); pStencilMask(mask); }
+    private readonly delegate* unmanaged<int,void> pClearStencil;
+    public void ClearStencil(int value) { if(pClearStencil==null)throw new NotSupportedException("glClearStencil is unavailable."); pClearStencil(value); }
+    private readonly delegate* unmanaged<float,float,void> pPolygonOffset;
+    public void PolygonOffset(float factor, float units) { if(pPolygonOffset==null)throw new NotSupportedException("glPolygonOffset is unavailable."); pPolygonOffset(factor,units); }
+    private readonly delegate* unmanaged<byte,byte,byte,byte,void> pColorMask;
+    public void ColorMask(bool r, bool g, bool b, bool a) { if(pColorMask==null)throw new NotSupportedException("glColorMask is unavailable."); pColorMask(r?(byte)1:(byte)0,g?(byte)1:(byte)0,b?(byte)1:(byte)0,a?(byte)1:(byte)0); }
+    private readonly delegate* unmanaged<int,int,int,int,void> pScissor;
+    /// <summary>glScissor in the pixels Viewport takes.</summary>
+    public void Scissor(int x, int y, int width, int height) { if(pScissor==null)throw new NotSupportedException("glScissor is unavailable."); int scale=DrawScale;pScissor(x*scale,y*scale,width*scale,height*scale); }
+    private readonly delegate* unmanaged<int,void> pFrontFace;
+    public void FrontFace(int mode) { if(pFrontFace==null)throw new NotSupportedException("glFrontFace is unavailable."); pFrontFace(mode); }
+    private readonly delegate* unmanaged<float,float,void> pDepthRangeFloat;
+    private readonly delegate* unmanaged<double,double,void> pDepthRangeDouble;
+    // As ClearDepth: GLES has only the float form, and a desktop name there may be a stub.
+    public void DepthRange(float near, float far)
+    {
+        if(pDepthRangeFloat!=null)pDepthRangeFloat(near,far);
+        else if(pDepthRangeDouble!=null)pDepthRangeDouble(near,far);
+        else throw new NotSupportedException("No depth range entry point.");
+    }
+    private readonly delegate* unmanaged<int,int,int,int,int,int,void*,void> pReadPixels;
+    public void ReadPixels(int x, int y, int width, int height, int format, int type, void* pixels) { if(pReadPixels==null)throw new NotSupportedException("glReadPixels is unavailable."); pReadPixels(x,y,width,height,format,type,pixels); }
+    private readonly delegate* unmanaged<int,int,void> pPixelStorei;
+    public void PixelStorei(int name, int value) { if(pPixelStorei==null)throw new NotSupportedException("glPixelStorei is unavailable."); pPixelStorei(name,value); }
+    private readonly delegate* unmanaged<int,IntPtr,IntPtr,int,void*> pMapBufferRange;
+    private readonly delegate* unmanaged<int,byte> pUnmapBuffer;
     private readonly delegate* unmanaged<int,int*,void> pDeleteBuffers;
     public void DeleteBuffers(int count, int* buffers) { pDeleteBuffers(count,buffers); }
     private readonly delegate* unmanaged<int,void> pDeleteProgram;
@@ -254,7 +381,6 @@ public sealed unsafe class EnbGlApi
     private readonly delegate* unmanaged<int,IntPtr> pGetStringNative;
     public IntPtr GetStringNative(int v) { return pGetStringNative(v); }
     private readonly delegate* unmanaged<int,int,IntPtr> pGetStringiNative;
-    public bool IsGetStringiNativeAvailable=>pGetStringiNative!=null;
     public IntPtr GetStringiNative(int v, int v1) { if(pGetStringiNative==null)throw new NotSupportedException("glGetStringi is unavailable."); return pGetStringiNative(v,v1); }
     private readonly delegate* unmanaged<int> pGetError;
     public int GetError() { return pGetError(); }
@@ -273,20 +399,34 @@ public sealed unsafe class EnbGlApi
     public void DeleteBuffer(int id)=>DeleteBuffers(1,&id);
     public void DeleteTexture(int id)=>DeleteTextures(1,&id);
     public void DeleteVertexArray(int id)=>DeleteVertexArrays(1,&id);
+    // A name is encoded with its terminator into stack storage (a long one into its own array).
+    private static Span<byte> Terminated(string name,Span<byte> stack)
+    {
+        int max=Encoding.UTF8.GetMaxByteCount(name.Length)+1;
+        Span<byte> bytes=max<=stack.Length?stack:new byte[max];
+        int length=Encoding.UTF8.GetBytes(name,bytes);bytes[length]=0;
+        return bytes;
+    }
     public void BindAttribLocationString(int program,int index,string name)
     {
-        byte[] bytes=Encoding.UTF8.GetBytes(name+"\0");
+        var bytes=Terminated(name,stackalloc byte[256]);
         fixed(byte* p=bytes)BindAttribLocation(program,index,(nint)p);
     }
     public int GetUniformLocationString(int program,string name)
     {
-        byte[] bytes=Encoding.UTF8.GetBytes(name+"\0");
+        var bytes=Terminated(name,stackalloc byte[256]);
         fixed(byte* p=bytes)return GetUniformLocation(program,(nint)p);
     }
     public string? CompileShaderAndGetError(int shader,string source)
     {
-        byte[] bytes=Encoding.UTF8.GetBytes(source);int length=bytes.Length;
-        fixed(byte* p=bytes){nint address=(nint)p;ShaderSource(shader,1,(nint)(&address),(nint)(&length));}
+        // The source is encoded into borrowed scratch, handed back once the driver has copied it.
+        byte[] bytes=System.Buffers.ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetMaxByteCount(source.Length));
+        try
+        {
+            int length=Encoding.UTF8.GetBytes(source,bytes);
+            fixed(byte* p=bytes){nint address=(nint)p;ShaderSource(shader,1,(nint)(&address),(nint)(&length));}
+        }
+        finally{System.Buffers.ArrayPool<byte>.Shared.Return(bytes);}
         CompileShader(shader);
         int status;GetShaderiv(shader,0x8B81,&status);
         if(status!=0)return null;

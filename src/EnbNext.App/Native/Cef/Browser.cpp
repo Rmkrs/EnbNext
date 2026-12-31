@@ -8,10 +8,12 @@
 #include "include/capi/cef_load_handler_capi.h"
 #include "include/capi/cef_request_handler_capi.h"
 #include "include/capi/cef_context_menu_handler_capi.h"
+#include "include/capi/cef_display_handler_capi.h"
 #include "include/capi/cef_browser_process_handler_capi.h"
 #include "include/capi/cef_command_line_capi.h"
+#include "include/capi/cef_jsdialog_handler_capi.h"
 namespace {
-struct Runtime {std::atomic<int64_t> due{0};std::string root;std::map<std::string,cef_request_context_t*> profiles;~Runtime(){for(auto& item:profiles)Drop(item.second);}};
+struct Runtime {std::atomic<int64_t> due{0};std::string root,switches;std::map<std::string,cef_request_context_t*> profiles;~Runtime(){for(auto& item:profiles)Drop(item.second);}};
 std::shared_ptr<Runtime> runtime;
 int64_t Now(){return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 struct Page {
@@ -28,7 +30,7 @@ cef_render_handler_t* Render(PageHandle p){
  a.get_screen_info=[](cef_render_handler_t* s,cef_browser_t* b,cef_screen_info_t* i)->int{Received<cef_browser_t> received{b};auto& p=Handler<cef_render_handler_t,Page>::Get(s);i->device_scale_factor=p.scale;i->depth=32;i->depth_per_component=8;i->rect=i->available_rect={0,0,p.width,p.height};return 1;};
  a.on_popup_show=[](cef_render_handler_t* s,cef_browser_t* b,int show){Received<cef_browser_t> received{b};Handler<cef_render_handler_t,Page>::Get(s).popup=show!=0;};
  a.on_popup_size=[](cef_render_handler_t* s,cef_browser_t* b,const cef_rect_t* r){Received<cef_browser_t> received{b};Handler<cef_render_handler_t,Page>::Get(s).popupRect=*r;};
- a.on_paint=[](cef_render_handler_t* s,cef_browser_t* b,cef_paint_element_type_t,size_t,const cef_rect_t*,const void*,int,int){Received<cef_browser_t> received{b};Handler<cef_render_handler_t,Page>::Get(s).Emit(2,"CEF did not provide accelerated painting");};
+ a.on_paint=[](cef_render_handler_t* s,cef_browser_t* b,cef_paint_element_type_t type,size_t,const cef_rect_t*,const void* pixels,int width,int height){Received<cef_browser_t> received{b};auto& p=Handler<cef_render_handler_t,Page>::Get(s);if(p.closing)return;try{if(!p.transfer)p.transfer=MakeTransfer(p.resolve);p.transfer->Paint(p.frames[type==PET_POPUP?1:0],pixels,width,height);}catch(const std::exception& e){p.Emit(2,e.what());}};
  a.on_accelerated_paint=[](cef_render_handler_t* s,cef_browser_t* b,cef_paint_element_type_t type,size_t,const cef_rect_t*,const cef_accelerated_paint_info_t* info){Received<cef_browser_t> received{b};auto& p=Handler<cef_render_handler_t,Page>::Get(s);if(p.closing)return;try{if(!p.transfer)p.transfer=MakeTransfer(p.resolve);p.transfer->Copy(p.frames[type==PET_POPUP?1:0],*info);}catch(const std::exception& e){p.Emit(2,e.what());}};
  return &h->api;
 }
@@ -50,7 +52,23 @@ cef_request_handler_t* Request(PageHandle p){auto h=new Handler<cef_request_hand
  h->api.on_render_process_terminated=[](cef_request_handler_t* s,cef_browser_t* b,cef_termination_status_t,int,const cef_string_t*){Received<cef_browser_t> received{b};Handler<cef_request_handler_t,Page>::Get(s).Emit(2,"The browser renderer stopped.");};
  h->api.on_before_browse=[](cef_request_handler_t* s,cef_browser_t* b,cef_frame_t* f,cef_request_t* r,int,int)->int{Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};Received<cef_request_t> request{r};auto u=r->get_url(r);auto text=Utf8(u);cef_string_userfree_free(u);auto& p=Handler<cef_request_handler_t,Page>::Get(s);int cancel=p.Emit(4,text.c_str());if(!cancel&&f->is_main(f))p.loadFailed=false;return cancel;};return &h->api;
 }
+// The pointer the page wants: its type (cef_cursor_type_t) as event 6. The window shows it.
+cef_display_handler_t* Display(PageHandle p){auto h=new Handler<cef_display_handler_t,Page>(p);
+ h->api.on_cursor_change=[](cef_display_handler_t* s,cef_browser_t* b,cef_cursor_handle_t,cef_cursor_type_t type,const cef_cursor_info_t*)->int{Received<cef_browser_t> received{b};auto text=std::to_string(static_cast<int>(type));Handler<cef_display_handler_t,Page>::Get(s).Emit(6,text.c_str());return 1;};
+ // The errors of the page's scripts as event 7, for the log; nothing of the console goes anywhere else.
+ h->api.on_console_message=[](cef_display_handler_t* s,cef_browser_t* b,cef_log_severity_t level,const cef_string_t* message,const cef_string_t*,int)->int{Received<cef_browser_t> received{b};if(level>=LOGSEVERITY_ERROR){auto text=Utf8(message);Handler<cef_display_handler_t,Page>::Get(s).Emit(7,text.c_str());}return 1;};return &h->api;
+}
+// No page opens a window of the system: without this CEF shows alert, confirm and prompt in one of Windows' own, over the game.
+// The script goes on as if they had been closed, and a page may always be left.
+cef_jsdialog_handler_t* Dialogs(PageHandle p){auto h=new Handler<cef_jsdialog_handler_t,Page>(p);
+ h->api.on_jsdialog=[](cef_jsdialog_handler_t*,cef_browser_t* b,const cef_string_t*,cef_jsdialog_type_t,const cef_string_t*,const cef_string_t*,cef_jsdialog_callback_t* c,int* suppress)->int{Received<cef_browser_t> received{b};Received<cef_jsdialog_callback_t> callback{c};*suppress=1;return 0;};
+ h->api.on_before_unload_dialog=[](cef_jsdialog_handler_t*,cef_browser_t* b,const cef_string_t*,int,cef_jsdialog_callback_t* c)->int{Received<cef_browser_t> received{b};Received<cef_jsdialog_callback_t> callback{c};c->cont(c,1,nullptr);return 1;};
+ h->api.on_reset_dialog_state=[](cef_jsdialog_handler_t*,cef_browser_t* b){Received<cef_browser_t> received{b};};
+ h->api.on_dialog_closed=[](cef_jsdialog_handler_t*,cef_browser_t* b){Received<cef_browser_t> received{b};};return &h->api;
+}
 cef_client_t* Client(PageHandle p){auto h=new Handler<cef_client_t,Page>(p);
+ h->api.get_display_handler=[](cef_client_t* s){return Display(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);};
+ h->api.get_jsdialog_handler=[](cef_client_t* s){return Dialogs(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);};
  h->api.get_render_handler=[](cef_client_t* s){return Render(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);};
  h->api.get_life_span_handler=[](cef_client_t* s){return Life(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);};
  h->api.get_load_handler=[](cef_client_t* s){return Load(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);};
@@ -58,10 +76,18 @@ cef_client_t* Client(PageHandle p){auto h=new Handler<cef_client_t,Page>(p);
  h->api.get_context_menu_handler=[](cef_client_t* s){auto m=new Handler<cef_context_menu_handler_t,Page>(reinterpret_cast<Handler<cef_client_t,Page>*>(s)->owner);m->api.on_before_context_menu=[](cef_context_menu_handler_t*,cef_browser_t* b,cef_frame_t* f,cef_context_menu_params_t* p,cef_menu_model_t* model){Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};Received<cef_context_menu_params_t> params{p};Received<cef_menu_model_t> menu{model};model->clear(model);};return &m->api;};return &h->api;
 }
 cef_app_t* App(){auto h=new Handler<cef_app_t,Runtime>(runtime);
+ // Chromium's own errands are switched off (EnbCefSwitches.cs): a name or name=value in each line. The list of features is
+ // added to one that is there already. The other processes get theirs from this one.
+ h->api.on_before_command_line_processing=[](cef_app_t* s,const cef_string_t* type,cef_command_line_t* line){Received<cef_command_line_t> received{line};if(type&&type->length)return;
+  const auto& all=Handler<cef_app_t,Runtime>::Get(s).switches;
+  for(size_t at=0;at<all.size();){auto end=all.find('\n',at);if(end==std::string::npos)end=all.size();auto one=all.substr(at,end-at);at=end+1;if(one.empty())continue;
+   auto equals=one.find('=');Text name(one.substr(0,equals).c_str());if(equals==std::string::npos){line->append_switch(line,&name.value);continue;}
+   auto text=one.substr(equals+1);if(line->has_switch(line,&name.value)){auto there=line->get_switch_value(line,&name.value);if(there){auto before=Utf8(there);cef_string_userfree_free(there);if(!before.empty())text=before+","+text;}line->remove_switch(line,&name.value);}
+   Text value(text.c_str());line->append_switch_with_value(line,&name.value,&value.value);}};
  h->api.get_browser_process_handler=[](cef_app_t* s){auto b=new Handler<cef_browser_process_handler_t,Runtime>(reinterpret_cast<Handler<cef_app_t,Runtime>*>(s)->owner);b->api.on_schedule_message_pump_work=[](cef_browser_process_handler_t* s,int64_t delay){Handler<cef_browser_process_handler_t,Runtime>::Get(s).due=Now()+std::max<int64_t>(delay,0);};return &b->api;};return &h->api;
 }
 }
-ENB_EXPORT int enb_cef_initialize(const char* helper,const char* resources,const char* cache){
+ENB_EXPORT int enb_cef_initialize(const char* helper,const char* resources,const char* cache,const char* switches){
  if(runtime)return 1;
  if(strcmp(cef_api_hash(15000,0),CEF_API_HASH_PLATFORM)!=0)return 0;
  cef_main_args_t args{};
@@ -83,7 +109,7 @@ ENB_EXPORT int enb_cef_initialize(const char* helper,const char* resources,const
  Text path(helper),root(resources),profile(cache);
  settings.browser_subprocess_path=path.value;
  settings.resources_dir_path=root.value;settings.root_cache_path=profile.value;
- runtime=std::make_shared<Runtime>();runtime->root=cache;auto app=App();int ok=cef_initialize(&args,&settings,app,nullptr);if(!ok)runtime.reset();return ok;
+ runtime=std::make_shared<Runtime>();runtime->root=cache;runtime->switches=switches?switches:"";auto app=App();int ok=cef_initialize(&args,&settings,app,nullptr);if(!ok)runtime.reset();return ok;
 }
 ENB_EXPORT void enb_cef_pump(){if(!runtime)return;auto scheduled=runtime->due.load();if(scheduled<=Now()&&runtime->due.compare_exchange_strong(scheduled,INT64_MAX)){cef_do_message_loop_work();
  // CEF tests/shared/browser/main_message_loop_external_pump.cc bounds idle
@@ -91,10 +117,12 @@ ENB_EXPORT void enb_cef_pump(){if(!runtime)return;auto scheduled=runtime->due.lo
  auto due=runtime->due.load();auto latest=Now()+1000/30;while(due>latest&&!runtime->due.compare_exchange_weak(due,latest)){}}}
 ENB_EXPORT void enb_cef_shutdown(){if(runtime){for(auto& item:runtime->profiles)Drop(item.second);runtime->profiles.clear();cef_shutdown();runtime.reset();}}
 ENB_EXPORT void* enb_cef_create(const char* url,const char* profile,Event event,void* tag,Resolve resolver,void* parent,int silent){
- try{auto p=std::make_shared<Page>(event,tag,resolver);p->silent=silent!=0;auto client=Client(p);cef_window_info_t window{};window.size=sizeof(window);window.windowless_rendering_enabled=1;window.shared_texture_enabled=1;
+ try{auto p=std::make_shared<Page>(event,tag,resolver);p->silent=silent!=0;auto client=Client(p);cef_window_info_t window{};window.size=sizeof(window);window.windowless_rendering_enabled=1;
 #ifdef _WIN32
- window.parent_window=static_cast<HWND>(parent);
+ window.shared_texture_enabled=1;window.parent_window=static_cast<HWND>(parent);
 #else
+ // The page's picture comes through the memory: a texture of the browser's process cannot be read on every driver (NVIDIA's
+ // takes it for one of another kind), and with two cards it lies on the other one.
  window.parent_window=reinterpret_cast<uintptr_t>(parent);
 #endif
  cef_browser_settings_t settings{};settings.size=sizeof(settings);settings.windowless_frame_rate=60;settings.background_color=0xff000000;Text address(url);
@@ -117,4 +145,4 @@ ENB_EXPORT void enb_cef_release(void* handle){delete static_cast<PageHandle*>(ha
 
 ENB_EXPORT void enb_cef_ime(void* handle,const char* utf8,int start,int length,int commit){auto& p=**static_cast<PageHandle*>(handle);if(!p.browser||p.closing)return;auto h=p.browser->get_host(p.browser);Text text(utf8);cef_range_t unchanged{UINT32_MAX,UINT32_MAX};if(commit)h->ime_commit_text(h,&text.value,&unchanged,0);else if(text.value.length==0)h->ime_cancel_composition(h);else{cef_range_t selected{static_cast<uint32_t>(start),static_cast<uint32_t>(start+length)};h->ime_set_composition(h,&text.value,0,nullptr,&unchanged,&selected);}Drop(h);}
 
-ENB_EXPORT void enb_cef_release_gpu(void* handle,int lost){auto& p=**static_cast<PageHandle*>(handle);for(auto& f:p.frames){if(!lost&&p.transfer)p.transfer->Release(f);else f={};}p.transfer.reset();if(p.browser&&!p.closing){auto h=p.browser->get_host(p.browser);h->invalidate(h,PET_VIEW);if(p.popup)h->invalidate(h,PET_POPUP);Drop(h);}}
+ENB_EXPORT void enb_cef_release_gpu(void* handle,int lost){auto& p=**static_cast<PageHandle*>(handle);for(auto& f:p.frames){if(!lost&&p.transfer)p.transfer->Release(f);else f={};}if(lost&&p.transfer)p.transfer->Lose();p.transfer.reset();if(p.browser&&!p.closing){auto h=p.browser->get_host(p.browser);h->invalidate(h,PET_VIEW);if(p.popup)h->invalidate(h,PET_POPUP);Drop(h);}}

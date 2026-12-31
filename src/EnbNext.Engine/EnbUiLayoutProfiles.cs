@@ -1,6 +1,5 @@
 using System.Text.Json;
 using EnbNext.Assets;
-using EnbNext.Presentation;
 
 namespace EnbNext.Engine;
 
@@ -20,30 +19,54 @@ internal sealed class EnbUiLayoutDocument
     /// <summary>Next panel layout options chosen in edit mode (EnbUiLayoutEditor.PanelOptions keys). They hold for every
     /// profile, Default included, so a display choice needs no profile of its own.</summary>
     public List<string> Options {get;set;}=[];
-    internal EnbUiLayoutDocument Copy()=>new(){Selected=Selected,Profiles=Profiles.Select(p=>p.Copy()).ToList(),Options=new(Options)};
+    internal EnbUiLayoutDocument Copy()
+    {
+        var profiles=new List<EnbUiLayoutProfile>(Profiles.Count);
+        foreach(var p in Profiles)profiles.Add(p.Copy());
+        return new(){Selected=Selected,Profiles=profiles,Options=new(Options)};
+    }
+}
+
+/// <summary>The file of the layouts, for the ported client: read as it is now, and written value by value, a profile by its Id, so that what another client or a newer one has put there stays.</summary>
+internal interface IEnbLayoutStore
+{
+    /// <summary>What is there, and from now on what a change is counted from; null: somebody holds it.</summary>
+    EnbUiLayoutDocument? Read();
+    /// <summary>What is there now, which changes nothing.</summary>
+    EnbUiLayoutDocument? Look();
+    /// <summary>False: it could not be written now, and the file is as it was.</summary>
+    bool Write(EnbUiLayoutDocument now);
 }
 
 // Owns one committed document and, only while editing, one transactional draft.
 // Guid.Empty is the built-in Default, which is never stored as an editable row.
 internal sealed class EnbUiLayoutProfiles
 {
+    private static readonly System.Text.Json.JsonSerializerOptions Indented=new(){WriteIndented=true};
+    // The groups an opened editor shows.
+    private static readonly EnbUiGroup[] EditedGroups=[EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Target,EnbUiGroup.Utility,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter,EnbUiGroup.PlayerFrame,EnbUiGroup.TargetFrame,EnbUiGroup.ActionBar,EnbUiGroup.Engine,EnbUiGroup.CombatXp,EnbUiGroup.ExploreXp,EnbUiGroup.TradeXp,EnbUiGroup.TargetButtons,EnbUiGroup.Tooltip,EnbUiGroup.ModernChat,EnbUiGroup.ModernGroup];
+    private static EnbUiLayoutProfile? Find(List<EnbUiLayoutProfile> profiles,Guid id)
+    {foreach(var p in profiles)if(p.Id==id)return p;return null;}
+    private static int IndexOf(List<EnbUiLayoutProfile> profiles,Guid id)
+    {for(int i=0;i<profiles.Count;i++)if(profiles[i].Id==id)return i;return -1;}
     private string? path;
     private EnbCharacterInterfaceSettings? character;
+    private Action<Guid>? keepSelected;
+    private IEnbLayoutStore? store;
     private EnbUiLayoutDocument committed=new();
     private EnbUiLayoutDocument? draft;
     private readonly EnbUiPlacement[] placements=new EnbUiPlacement[Enum.GetValues<EnbUiGroup>().Length];
     private ulong visibleGroups;
     internal bool Visible(EnbUiGroup group)=>!Editing||group==EnbUiGroup.None||(visibleGroups&(1ul<<(int)group))!=0;
     internal void Toggle(EnbUiGroup group){RequireEdit();visibleGroups^=1ul<<(int)group;}
-    internal bool Preview(EnbUiGroup group)=>Editing&&Visible(group)&&(Listed?.Invoke(group)??true);
+    internal bool Preview(EnbUiGroup group)=>Editing&&Visible(group);
     /// <summary>Whether the editor's current element list holds a group (classic or Modern, docked or in space).</summary>
-    internal Func<EnbUiGroup,bool>? Listed {get;set;}
     internal bool Editing=>draft is not null;
     internal bool Docked {get;private set;}
     internal EnbUiSize Size {get;private set;}
     internal string? Error {get;private set;}
     internal EnbUiLayoutDocument Document=>draft??committed;
-    internal EnbUiLayoutProfile? Selected {get{var d=Document;foreach(var p in d.Profiles)if(p.Id==d.Selected)return p;return null;}}
+    internal EnbUiLayoutProfile? Selected {get{var d=Document;return Find(d.Profiles,d.Selected);}}
     internal bool Locked=>Selected is null;
     internal EnbUiLayoutProfiles(string? path)
     {
@@ -63,13 +86,43 @@ internal sealed class EnbUiLayoutProfiles
     internal void OpenStore(string source, EnbCharacterInterfaceSettings? settings = null)
     {
         if(Editing)throw new InvalidOperationException("Cannot change profile storage during editing.");
-        var loaded=new EnbUiLayoutProfiles(source);path=source;committed=loaded.committed;Error=loaded.Error;character=settings;
+        var loaded=new EnbUiLayoutProfiles(source);path=source;committed=loaded.committed;Error=loaded.Error;character=settings;keepSelected=null;store=null;
         if(character is not null) committed.Selected=character.LayoutProfile;
         NormalizeSelection(committed);if(character is not null)character.LayoutProfile=committed.Selected;Refresh();
     }
-    /// <summary>The profiles and this character's choice were replaced on disk (shared settings): read them again, unless editing.</summary>
-    internal void Reload(){if(!Editing&&path is not null)OpenStore(path,character);}
-    internal static string DefaultPath=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"EnbNext","ui-layouts.json");
+    /// <summary>The same for the ported client: which profile the character has is in a file that somebody else writes, <paramref name="keep"/>. One that is not there is Default, and that is not written: the profile may only be unreadable now.</summary>
+    internal void OpenStore(IEnbLayoutStore source, Guid selected, Action<Guid> keep)
+    {
+        if(Editing)throw new InvalidOperationException("Cannot change profile storage during editing.");
+        (store,keepSelected,character,path)=(source,keep,null,null);
+        committed=ReadStore(selected);Refresh();
+    }
+    // What is there and holds; a profile that is none is left out here, and stays in the file.
+    private EnbUiLayoutDocument ReadStore(Guid selected)
+    {
+        Error=null;
+        if(store!.Read() is not {} there){there=committed.Copy();there.Selected=selected;NormalizeSelection(there);return there;} // held: as it was, until it can be read
+        inFile=there.Selected;
+        try{Validate(there);}
+        catch(InvalidDataException e){Error="Could not load UI profiles: "+e.Message;there=new();}
+        there.Selected=selected;NormalizeSelection(there);return there;
+    }
+    // The choice is the character's and stands in his file; what stands in this one is not touched.
+    private Guid inFile;
+    private bool SaveToStore()
+    {
+        try{Validate(draft!);}catch(InvalidDataException e){Error="Could not save UI profiles: "+e.Message;return false;}
+        // Two profiles of one name would make the whole file unreadable for every client.
+        if(store!.Look() is {} now)
+            foreach(var other in now.Profiles??[])
+                if(Find(draft!.Profiles,other.Id) is null&&Find(committed.Profiles,other.Id) is null)
+                    foreach(var own in draft.Profiles)
+                        if(own.Name.Equals(other.Name,StringComparison.OrdinalIgnoreCase)){Error="Another client has made a profile \""+own.Name+"\" meanwhile. Give this one another name.";return false;}
+        var saving=draft!.Copy();saving.Selected=inFile;
+        if(!store!.Write(saving)){Error="Could not save UI profiles: the file is held by another program. Try again.";return false;}
+        var chosen=draft.Selected;keepSelected!(chosen);
+        committed=ReadStore(chosen);draft=null;Refresh();return true;
+    }
     internal void SetContext(bool docked,EnbUiSize size){Size=size;if(Docked==docked)return;Docked=docked;Refresh();}
     // The Modern UI chat windows place themselves (moved and sized where they stand), so the layout moves none of them.
     internal EnbUiPlacement Placement(EnbUiGroup group)=>group==EnbUiGroup.ModernChat?EnbUiPlacement.Identity:placements[(int)group];
@@ -82,26 +135,29 @@ internal sealed class EnbUiLayoutProfiles
     /// turning one on turns the others off; turning it off leaves the panel's own default.</summary>
     internal void SetOption(string key,bool on)
     {
-        RequireEdit();draft!.Options.Remove(key);
-        int split=key.IndexOf('=');if(on&&split>0){string family=key[..(split+1)];draft.Options.RemoveAll(o=>o.StartsWith(family,StringComparison.Ordinal));}
+        RequireEdit();draft!.Options.Remove(key);Revision++;
+        int split=key.IndexOf('=');
+        if(on&&split>0)
+            for(int i=draft.Options.Count-1;i>=0;i--)
+                if(draft.Options[i].AsSpan().StartsWith(key.AsSpan(0,split+1),StringComparison.Ordinal))draft.Options.RemoveAt(i);
         if(on)draft.Options.Add(key);
     }
     internal EnbUiRect Apply(EnbUiGroup group,EnbUiRect rect)=>Placement(group).Apply(rect,Size);
-    internal EnbUiPoint Inverse(EnbUiGroup group,EnbUiPoint point)=>Placement(group).Inverse(point,Size);
     internal void Begin()
     {
         if(Editing)return;
-        try{if(EnbNext.Installation.EnbPathCase.FileExists(path)){var latest=JsonSerializer.Deserialize<EnbUiLayoutDocument>(File.ReadAllText(EnbNext.Installation.EnbPathCase.Resolve(path)))??throw new InvalidDataException("Empty layout file.");Validate(latest);latest.Selected=committed.Selected;NormalizeSelection(latest);committed=latest;Error=null;}}
+        if(store is not null)committed=ReadStore(committed.Selected);
+        else try{if(EnbNext.Installation.EnbPathCase.FileExists(path)){var latest=JsonSerializer.Deserialize<EnbUiLayoutDocument>(File.ReadAllText(EnbNext.Installation.EnbPathCase.Resolve(path)))??throw new InvalidDataException("Empty layout file.");Validate(latest);latest.Selected=committed.Selected;NormalizeSelection(latest);committed=latest;Error=null;}}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException){Error="Could not load UI profiles: "+e.Message;}
-        draft=committed.Copy();visibleGroups=0;foreach(var group in new[]{EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Target,EnbUiGroup.Utility,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter,EnbUiGroup.PlayerFrame,EnbUiGroup.TargetFrame,EnbUiGroup.ActionBar,EnbUiGroup.Engine,EnbUiGroup.CombatXp,EnbUiGroup.ExploreXp,EnbUiGroup.TradeXp,EnbUiGroup.TargetButtons,EnbUiGroup.Tooltip,EnbUiGroup.ModernChat,EnbUiGroup.ModernGroup})visibleGroups|=1ul<<(int)group;Refresh();
+        draft=committed.Copy();visibleGroups=0;foreach(var group in EditedGroups)visibleGroups|=1ul<<(int)group;Refresh();
     }
     internal void Cancel(){draft=null;Error=null;Refresh();}
     internal void Select(Guid id)
-    {RequireEdit();if(id!=Guid.Empty&&!draft!.Profiles.Any(p=>p.Id==id))throw new ArgumentException("Unknown profile.");draft!.Selected=id;Refresh();}
+    {RequireEdit();if(id!=Guid.Empty&&Find(draft!.Profiles,id) is null)throw new ArgumentException("Unknown profile.");draft!.Selected=id;Refresh();}
     internal void Create(string name,bool duplicate)
     {
         RequireEdit();name=ValidateName(name);
-        if(Document.Profiles.Any(p=>p.Name.Equals(name,StringComparison.OrdinalIgnoreCase)))throw new ArgumentException("That profile name is already used.");
+        foreach(var used in Document.Profiles)if(used.Name.Equals(name,StringComparison.OrdinalIgnoreCase))throw new ArgumentException("That profile name is already used.");
         var p=duplicate&&Selected is {} source?source.Copy(true):new EnbUiLayoutProfile();p.Name=name;
         draft!.Profiles.Add(p);draft.Selected=p.Id;Refresh();
     }
@@ -119,41 +175,38 @@ internal sealed class EnbUiLayoutProfiles
     }
     internal bool Save()
     {
-        RequireEdit();if(path is null){Error="No UI profile store is configured.";return false;}string? temporary=null;
+        RequireEdit();if(store is not null)return SaveToStore();if(path is null){Error="No UI profile store is configured.";return false;}
         try
         {
             Validate(draft!);Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
             using var writeLock=new FileStream(path+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
             var latest=EnbNext.Installation.EnbPathCase.FileExists(path)?JsonSerializer.Deserialize<EnbUiLayoutDocument>(File.ReadAllText(EnbNext.Installation.EnbPathCase.Resolve(path)))??throw new InvalidDataException("Empty layout file."):new EnbUiLayoutDocument();
             Validate(latest);var saving=Merge(latest);
-            temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
-            using(var stream=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
-            {var stored=saving.Copy(); if(character is not null)stored.Selected=Guid.Empty;
-                JsonSerializer.Serialize(stream,stored,new JsonSerializerOptions{WriteIndented=true});stream.Flush(true);}
-            File.Move(temporary,EnbNext.Installation.EnbPathCase.Resolve(path),true);temporary=null;
+            // A character-scoped selection is not persisted; the merged document is written with it cleared, not copied.
+            var selected=saving.Selected; if(character is not null)saving.Selected=Guid.Empty;
+            try{EnbNext.Installation.EnbWholeFile.Write(path,JsonSerializer.Serialize(saving,Indented));}finally{saving.Selected=selected;}
             character?.Save(character.RoutePlanner,character.AutoPilot,saving.Selected);
             committed=saving;draft=null;Error=null;Refresh();return true;
         }
         catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException or JsonException)
         {Error="Could not save UI profiles: "+e.Message;return false;}
-        finally{if(temporary is not null)try{File.Delete(temporary);}catch(IOException){}catch(UnauthorizedAccessException){}}
     }
     private EnbUiLayoutDocument Merge(EnbUiLayoutDocument latest)
     {
         var result=latest.Copy();result.Selected=draft!.Selected;result.Options=new(draft.Options);
         foreach(var removed in committed.Profiles)
         {
-            if(draft.Profiles.Any(p=>p.Id==removed.Id))continue;
-            int index=result.Profiles.FindIndex(p=>p.Id==removed.Id);
+            if(Find(draft.Profiles,removed.Id) is not null)continue;
+            int index=IndexOf(result.Profiles,removed.Id);
             if(index<0)continue;
             if(!Same(result.Profiles[index],removed))throw new InvalidDataException("Profile '"+removed.Name+"' changed in another client. Cancel and reopen before deleting it.");
             result.Profiles.RemoveAt(index);
         }
         foreach(var edited in draft.Profiles)
         {
-            var before=committed.Profiles.FirstOrDefault(p=>p.Id==edited.Id);
+            var before=Find(committed.Profiles,edited.Id);
             if(before is not null&&Same(before,edited))continue;
-            int index=result.Profiles.FindIndex(p=>p.Id==edited.Id);
+            int index=IndexOf(result.Profiles,edited.Id);
             if(index>=0&&before is not null&&!Same(result.Profiles[index],before)&&!Same(result.Profiles[index],edited))
                 throw new InvalidDataException("Profile '"+edited.Name+"' changed in another client. Cancel and reopen Edit UI before changing that profile.");
             if(index<0&&before is not null)throw new InvalidDataException("Profile '"+edited.Name+"' was deleted in another client. Cancel and reopen before changing it.");
@@ -162,29 +215,43 @@ internal sealed class EnbUiLayoutProfiles
         Validate(result);return result;
     }
     private static bool Same(EnbUiLayoutProfile a,EnbUiLayoutProfile b)=>a.Name==b.Name&&Same(a.Docked,b.Docked)&&Same(a.Space,b.Space);
-    private static bool Same(Dictionary<EnbUiGroup,EnbUiPlacement> a,Dictionary<EnbUiGroup,EnbUiPlacement> b)=>a.Count==b.Count&&a.All(p=>b.TryGetValue(p.Key,out var value)&&value==p.Value);
+    private static bool Same(Dictionary<EnbUiGroup,EnbUiPlacement> a,Dictionary<EnbUiGroup,EnbUiPlacement> b)
+    {
+        if(a.Count!=b.Count)return false;
+        foreach(var p in a)if(!b.TryGetValue(p.Key,out var value)||value!=p.Value)return false;
+        return true;
+    }
+    /// <summary>Another number with everything that may stand elsewhere now, or otherwise.</summary>
+    internal int Revision {get;private set;}
     private void Refresh()
     {
+        Revision++;
         Array.Fill(placements,EnbUiPlacement.Identity);
         if(Selected is {} p)foreach(var pair in Docked?p.Docked:p.Space)placements[(int)pair.Key]=pair.Value;
     }
     private void RequireEdit(){if(!Editing)throw new InvalidOperationException("Edit mode is closed.");}
     private string ValidateName(string name)
     {
-        name=name.Trim();if(name.Length==0||name.Length>80||name.Any(char.IsControl)||name.Equals("Default",StringComparison.OrdinalIgnoreCase))throw new ArgumentException("Use a name of 1–80 characters other than Default.");
-        if(Document.Profiles.Any(p=>p.Id!=Document.Selected&&p.Name.Equals(name,StringComparison.OrdinalIgnoreCase)))throw new ArgumentException("That profile name is already used.");return name;
+        name=name.Trim();if(name.Length==0||name.Length>80||HasControl(name)||name.Equals("Default",StringComparison.OrdinalIgnoreCase))throw new ArgumentException("Use a name of 1–80 characters other than Default.");
+        foreach(var p in Document.Profiles)if(p.Id!=Document.Selected&&p.Name.Equals(name,StringComparison.OrdinalIgnoreCase))throw new ArgumentException("That profile name is already used.");
+        return name;
     }
     private static void NormalizeSelection(EnbUiLayoutDocument d)
-    { if(d.Selected!=Guid.Empty&&!d.Profiles.Any(p=>p.Id==d.Selected))d.Selected=Guid.Empty; }
+    { if(d.Selected!=Guid.Empty&&Find(d.Profiles,d.Selected) is null)d.Selected=Guid.Empty; }
+    private static bool HasControl(string text){foreach(char c in text)if(char.IsControl(c))return true;return false;}
     private static void Validate(EnbUiLayoutDocument d)
     {
         if(d.Version!=1||d.Profiles is null)throw new InvalidDataException("Unsupported layout file.");
-        d.Options=d.Options?.Where(o=>!string.IsNullOrWhiteSpace(o)).Distinct(StringComparer.Ordinal).ToList()??[];
+        // Blank and repeated options go, in place.
+        d.Options??=[];
+        for(int i=d.Options.Count-1;i>=0;i--)
+            if(string.IsNullOrWhiteSpace(d.Options[i])||d.Options.IndexOf(d.Options[i])<i)d.Options.RemoveAt(i);
         var ids=new HashSet<Guid>();var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase){"Default"};
         foreach(var p in d.Profiles)
         {
-            if(p is null||p.Id==Guid.Empty||!ids.Add(p.Id)||string.IsNullOrWhiteSpace(p.Name)||p.Name.Length>80||p.Name.Any(char.IsControl)||!names.Add(p.Name)||p.Docked is null||p.Space is null)throw new InvalidDataException("Invalid layout profile.");
-            foreach(var pair in p.Docked.Concat(p.Space))if(pair.Key==EnbUiGroup.None||!Enum.IsDefined(pair.Key)||!pair.Value.IsValid)throw new InvalidDataException("Invalid group placement.");
+            if(p is null||p.Id==Guid.Empty||!ids.Add(p.Id)||string.IsNullOrWhiteSpace(p.Name)||p.Name.Length>80||HasControl(p.Name)||!names.Add(p.Name)||p.Docked is null||p.Space is null)throw new InvalidDataException("Invalid layout profile.");
+            foreach(var pair in p.Docked)if(pair.Key==EnbUiGroup.None||!Enum.IsDefined(pair.Key)||!pair.Value.IsValid)throw new InvalidDataException("Invalid group placement.");
+            foreach(var pair in p.Space)if(pair.Key==EnbUiGroup.None||!Enum.IsDefined(pair.Key)||!pair.Value.IsValid)throw new InvalidDataException("Invalid group placement.");
         }
         NormalizeSelection(d);
     }

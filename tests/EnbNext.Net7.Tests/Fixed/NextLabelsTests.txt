@@ -1,0 +1,332 @@
+== AWreckIsNotSeen
+--
+- False
+- False
+- False
+- "a text of 12 #aeaea21274a1"
+- ""
+- ""
+- "Glenn"
+- "[Progen]"
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.1, Y 0.2, Z 0.3, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 13 #c58c73c2166a"
+- ""
+- ""
+- "Tester"
+- ""
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- 1
+- 2
+- 4
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- "there"
+- ("there", False)
+- False
+- False
+- False
+- "a text of 11 #97b245287fbe"
+- ""
+- ""
+- "Glenn"
+- "[Progen]"
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.1, Y 0.2, Z 0.3, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 12 #5e1e1c738531"
+- ""
+- ""
+- "Tester"
+- ""
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- 1
+- 2
+- 4
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- False
+- "away"
+- ("away", False)
+- False
+- False
+- False
+- "a text of 18 #a05088378b3b"
+- 44 more #10c1f0463694
+== IconsAndTheStripGoAsToday
+--
+- False
+- "a text of 20 #7b3dafad1a30"
+- "0.10k"
+- ""
+- "a text of 14 #ca5b20070edd"
+- ""
+- Vector4(X 0.7, Y 0, Z 0, W 1)
+- Vector4(X 0.7, Y 0, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 16 #15d1399cf803"
+- "0.10k"
+- ""
+- "a text of 9 #62100b6efb41"
+- ""
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 3
+- False
+- "a text of 15 #e0186cd04cdf"
+- "a text of 11 #545125fbffa3"
+- ""
+- "a text of 9 #c499bf18b64b"
+- "[Progen]"
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.1, Y 0.2, Z 0.3, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 16 #9d7e1dcc492c"
+- "0.10k (50%)"
+- ""
+- "Tester"
+- ""
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 22 #4ac81c32f71b"
+- "0.10k"
+- ""
+- "Jupiter Gate"
+- ""
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 17 #9ea4ef5afb0e"
+- "0.10k"
+- ""
+- "Jupiter"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 18 #0388d1a3b489"
+- "0.10k"
+- ""
+- "Asteroid"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 15 #8a82bffbaf60"
+- "a text of 5 #7315e8e69966"
+- 794 more #87bb12853ec9
+== TheLabelsAreAsToday
+--
+- False
+- "a text of 25 #9445b053b077"
+- "0.10k"
+- ""
+- "a text of 14 #ca5b20070edd"
+- ""
+- Vector4(X 0.7, Y 0, Z 0, W 1)
+- Vector4(X 0.7, Y 0, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 21 #43b0029c7dd5"
+- "0.10k"
+- ""
+- "a text of 9 #62100b6efb41"
+- ""
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 3
+- False
+- "a text of 20 #0754dba6672a"
+- "a text of 11 #545125fbffa3"
+- ""
+- "a text of 9 #c499bf18b64b"
+- "[Progen]"
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.1, Y 0.2, Z 0.3, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 21 #1d8cde3c0ede"
+- "0.10k (50%)"
+- ""
+- "Tester"
+- ""
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 27 #e04f95dddb11"
+- "0.10k"
+- ""
+- "Jupiter Gate"
+- ""
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 22 #db077ab587ca"
+- "0.10k"
+- ""
+- "Jupiter"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 23 #5b488ce6ef35"
+- "0.10k"
+- ""
+- "Asteroid"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 20 #3b5d223644da"
+- "a text of 5 #7315e8e69966"
+- 19408 more #7cdc3f1aa91c
+== WhoSpeaksHasDots
+--
+- False
+- "a text of 18 #0ce890f86fa0"
+- "0.10k"
+- ""
+- "12  \"....................\""
+- ""
+- Vector4(X 0.2, Y 0.7, Z 0.9, W 1)
+- Vector4(X 0.7, Y 0, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 14 #5bfdae669024"
+- "0.10k"
+- ""
+- "a text of 9 #62100b6efb41"
+- ""
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- Vector4(X 0, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 3
+- False
+- "a text of 13 #671f1950abe4"
+- "a text of 11 #545125fbffa3"
+- ""
+- "a text of 9 #c499bf18b64b"
+- "[Progen]"
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.1, Y 0.2, Z 0.3, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 14 #fea87e184958"
+- "0.10k (50%)"
+- ""
+- "Tester"
+- ""
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- Vector4(X 0.21, Y 0.21, Z 1, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 20 #03f2d94acd69"
+- "0.10k"
+- ""
+- "Jupiter Gate"
+- ""
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- Vector4(X 0.7, Y 0.7, Z 0, W 1)
+- 1
+- 1
+- 4
+- False
+- "a text of 15 #7843c91b5216"
+- "0.10k"
+- ""
+- "Jupiter"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 3
+- False
+- "a text of 16 #a48d1959b0c9"
+- "0.10k"
+- ""
+- "Asteroid"
+- ""
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- Vector4(X 0.43, Y 0.65, Z 0.69, W 1)
+- 1
+- 2
+- 4
+- False
+- "a text of 13 #40cd58eaf1bc"
+- "a text of 5 #7315e8e69966"
+- 217 more #a79e58154b77

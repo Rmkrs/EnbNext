@@ -15,15 +15,11 @@ public sealed class GroupLaunchTests
     }
     [Fact]public void SequenceWaitsForReadinessAndPausesOnFailure()
     {
-        using var session=new GroupLaunchSession(Group());Assert.Equal(0,session.Next);Assert.True(session.Begin(0));Assert.Equal(1,session.Next);
-        Assert.False(session.Begin(0));session.Report(0,"Online");Assert.Equal(1,session.Next);Assert.True(session.Begin(1));
-        session.Report(1,"Failed","Rejected");Assert.Equal(-1,session.Next);session.Report(1,"Offline");Assert.Equal("Failed",session.Members[1].State);
-        session.Continue();Assert.True(session.Begin(1));session.Report(1,"Online");Assert.Equal(2,session.Next);
-        session.Report(1,"Offline");Assert.True(session.Paused);session.Stop();session.Continue();Assert.Equal(2,session.Next);
-    }
-    [Fact]public void StopPreventsQueuedLaunches()
-    {
-        using var session=new GroupLaunchSession(Group());session.Stop();Assert.Equal(-1,session.Next);session.Continue();Assert.Equal(0,session.Next);
+        using var session=new GroupLaunchSession(Group());Assert.True(session.Begin(0));
+        Assert.False(session.Begin(0));session.Report(0,"Online");Assert.False(session.Paused);Assert.True(session.Begin(1));
+        session.Report(1,"Failed","Rejected");Assert.True(session.Paused);session.Report(1,"Offline");Assert.Equal("Failed",session.Members[1].State);
+        session.Continue();Assert.True(session.Begin(1));session.Report(1,"Online");Assert.False(session.Paused);
+        session.Report(1,"Offline");Assert.True(session.Paused);session.Stop();session.Continue();Assert.False(session.Paused||session.Stopped);
     }
     [Fact]public void GroupRoundTripAndRenamePreserveIdentityAndDisplayPath()
     {
@@ -82,7 +78,7 @@ public sealed class GroupLaunchTests
         var info=new System.Diagnostics.ProcessStartInfo(OperatingSystem.IsWindows()?Environment.GetEnvironmentVariable("ComSpec")??"cmd.exe":"/bin/sh"){UseShellExecute=false,CreateNoWindow=true};
         if(OperatingSystem.IsWindows()){info.ArgumentList.Add("/d");info.ArgumentList.Add("/c");}else info.ArgumentList.Add("-c");
         info.ArgumentList.Add("exit 0");var process=System.Diagnostics.Process.Start(info)!;session.Attach(1,process);
-        await process.WaitForExitAsync();session.Tick();Assert.Equal("Offline",session.Members[1].State);Assert.Equal(-1,session.Next);
+        await process.WaitForExitAsync();session.Tick();Assert.Equal("Offline",session.Members[1].State);Assert.True(session.Paused);
         Assert.True(session.Begin(1));Assert.False(session.Begin(1));
     }
 

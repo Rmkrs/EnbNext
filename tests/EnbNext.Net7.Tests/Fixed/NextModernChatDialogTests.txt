@@ -1,0 +1,2942 @@
+== AListIsAsToday
+--
+> "asks"
+  EnbOwnChatDialog 214,105.333 255x220
+  frame Window 214,105.333 255x220 by 0.75
+  picture 153x24 #2ec332e6481f 219.333,114.667 102x16
+  picture 27x27 #4b29d4a3a0be 443.333,112.667 18x18
+  frame Info 221.5,133.833 240x160 by 0.75
+  picture 247x22 #504c7ab01f1e 225.333,135.333 164.667x14.667
+  picture 56x27 #c9450122445e 221.333,300 37.333x18 opacity 0.55
+  picture 34x22 #afbceab0a27b 228.667,302 22.667x14.667
+  picture 72x27 #cda11f9850b0 261.333,300 48x18 opacity 0.55
+  picture 51x22 #27cc63d07b2d 268.667,302 34x14.667
+  picture 56x27 #c9450122445e 312.667,300 37.333x18 opacity 0.55
+  picture 34x22 #acaf08485945 320,302 22.667x14.667
+  picture 58x27 #e0f4c6e48c70 352.667,300 38.667x18 opacity 0.55
+  picture 37x22 #67f98a416835 360,302 24.667x14.667
+  picture 87x27 #30f50335cd71 394.667,300 58x18 opacity 0.55
+  picture 66x22 #a773b3f8ef01 401.333,302 44x14.667
+  place 1/0 214,105.333 255x220 None
+  place -2/0 443.333,112.667 18x18 None "Close"
+  place 3/2 221.333,300 37.333x18 None
+  place 3/3 261.333,300 48x18 None
+  place 3/4 312.667,300 37.333x18 None
+  place 3/5 352.667,300 38.667x18 None
+  place 3/6 394.667,300 58x18 None
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 214, Y 105.333, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 443.333, Y 112.667, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 221.333, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 261.333, Y 300, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 312.667, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 352.667, Y 300, Width 38.667, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 394.667, Y 300, Width 58, Height 18)
+- ["27 99|-|"]
+> "step 0: mouse on chatdialog/mprivatemembers/BUTTON04"
+  =23
+  mouse on 3/5
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 214, Y 105.333, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 443.333, Y 112.667, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 221.333, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 261.333, Y 300, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 312.667, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 352.667, Y 300, Width 38.667, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 394.667, Y 300, Width 58, Height 18)
+> "step 0: click chatdialog/mprivatemembers/BUTTON04"
+  =23
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 214, Y 105.333, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 443.333, Y 112.667, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 221.333, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 261.333, Y 300, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 312.667, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 352.667, Y 300, Width 38.667, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 394.667, Y 300, Width 58, Height 18)
+- []
+> "step 1: mouse on chatdialog/block"
+  =23
+  mouse on 1/0
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 214, Y 105.333, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 443.333, Y 112.667, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 221.333, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 261.333, Y 300, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 312.667, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 352.667, Y 300, Width 38.667, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 394.667, Y 300, Width 58, Height 18)
+* "step 1: click chatdialog/block" 23 #70a4a0207314
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 214, Y 105.333, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 443.333, Y 112.667, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 221.333, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 261.333, Y 300, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 312.667, Y 300, Width 37.333, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 352.667, Y 300, Width 38.667, Height 18)
+* "step 2: " 24 #1b0b6cea26d0
+* "step 3: " 24 #b446cbe46d7e
+* "step 4: mouse on chatdialog/mprivatemembers/BUTTON05" 24 #02407897a034
+* "step 4: click chatdialog/mprivatemembers/BUTTON05" 23 #70a4a0207314
+* "step 5: wheel chatdialog/block" 24 #1724c2cc8c64
+* "step 6: list" 48 #f664fa2621e5
+* "step 7: list" 52 #559e31287f8d
+* "step 8: list" 28 #a9ade91ce448
+* "step 9: mouse on chatdialog/mprivatemembers/BUTTON01" 28 #d5c8168d3db2
+* "step 9: click chatdialog/mprivatemembers/BUTTON01" 27 #e44a19a39b8f
+* "step 10: wheel chatdialog/block" 28 #a9ade91ce448
+* "step 11: " 28 #24ad5b8de02f
+* "step 12: list" 52 #b79195cd08ba
+* "step 13: mouse on chatdialog/mprivatemembers/scrolltrack" 52 #fdf01eb68e90
+* "step 13: click chatdialog/mprivatemembers/scrolltrack" 51 #51ca314ec758
+* "step 14: mouse on chatdialog/mprivatemembers/BUTTON03" 52 #e48b490285cb
+* "step 14: click chatdialog/mprivatemembers/BUTTON03" 51 #51ca314ec758
+* "step 15: mouse on chatdialog/mprivatemembers/row/9" 53 #0761fd516c29
+* "step 15: click chatdialog/mprivatemembers/row/9" 53 #3963878e070b
+* "step 16: " 54 #b9798b3bec3e
+* "step 17: mouse on chatdialog/mprivatemembers/row/15" 55 #6a532087c421
+* "step 17: click chatdialog/mprivatemembers/row/15" 53 #ddedd9e30971
+* "step 18: " 55 #e4cbe351690d
+* "step 19: " 54 #8c88d4710e7e
+* "step 20: wheel chatdialog/mprivatemembers/BUTTON02" 54 #ba54a0f1a6ac
+* "step 21: mouse on chatdialog/mprivatemembers/BUTTON02" 54 #ba54a0f1a6ac
+* "step 21: click chatdialog/mprivatemembers/BUTTON02" 53 #ddedd9e30971
+* "step 22: list" 51 #5fcb60b90f43
+* "step 23: list" 51 #e70048de0dfc
+* "step 24: wheel chatdialog/mprivatemembers/BUTTON01" 52 #8516f1c0ff4e
+* "step 25: wheel chatdialog/mprivatemembers/row/12" 53 #84341ca9958b
+* "step 26: mouse on chatdialog/mprivatemembers/BUTTON04" 52 #070b0054b903
+* "step 26: click chatdialog/mprivatemembers/BUTTON04" 51 #53770059c60b
+* "step 27: list" 51 #d58ce51f3360
+* "step 28: list" 51 #f606201fa956
+* "step 29: " 53 #5bb05af62800
+* "step 30: mouse on chatdialog/mprivatemembers/row/5" 53 #5bb05af62800
+* "step 30: click chatdialog/mprivatemembers/row/5" 53 #cb4ed0c3cdac
+* "step 31: wheel chatdialog/mprivatemembers/row/6" 55 #82fb91f36710
+* "step 32: " 54 #fbaabd2c0884
+* "step 33: mouse on chatdialog/mprivatemembers/BUTTON01" 54 #bb0212e2f3ea
+* "step 33: click chatdialog/mprivatemembers/BUTTON01" 53 #cb4ed0c3cdac
+* "step 34: wheel chatdialog/mprivatemembers/BUTTON03" 54 #c045f6bd04aa
+* "step 35: drag chatdialog/mprivatemembers/scrollthumb" 53 #1abf0ddb581b
+* "step 35: drag chatdialog/mprivatemembers/scrollthumb" 53 #431becaeef81
+* "step 35: drag chatdialog/mprivatemembers/scrollthumb" 53 #cb4ed0c3cdac
+* "step 36: mouse on chatdialog/mprivatemembers/row/8" 55 #a71a8e9508f6
+* "step 36: click chatdialog/mprivatemembers/row/8" 53 #cb4ed0c3cdac
+* "step 37: mouse on chatdialog/mprivatemembers/row/8" 55 #a71a8e9508f6
+* "step 37: click chatdialog/mprivatemembers/row/8" 53 #8a7c2fd17d7b
+* "step 38: mouse on chatdialog/mprivatemembers/BUTTON03" 54 #733e4a1d918b
+* "step 38: click chatdialog/mprivatemembers/BUTTON03" 53 #8a7c2fd17d7b
+* "step 39: mouse on chatdialog/mprivatemembers/row/10" 55 #0de2f5e3e89d
+* "step 39: click chatdialog/mprivatemembers/row/10" 53 #3d7f81ef7833
+* "step 40: mouse on chatdialog/mprivatemembers/row/5" 55 #ac5143d4104e
+* "step 40: click chatdialog/mprivatemembers/row/5" 53 #cb4ed0c3cdac
+* "step 41: " 54 #dea7f92aa52f
+* "step 42: mouse on chatdialog/mprivatemembers/row/8" 55 #a71a8e9508f6
+* "step 42: click chatdialog/mprivatemembers/row/8" 53 #8a7c2fd17d7b
+* "step 43: mouse on chatdialog/mprivatemembers/row/5" 55 #087153eebfef
+* "step 43: click chatdialog/mprivatemembers/row/5" 53 #cb4ed0c3cdac
+* "step 44: " 54 #0185137abbc2
+* "step 45: wheel chatdialog/mprivatemembers/BUTTON02" 54 #0185137abbc2
+* "step 46: mouse on chatdialog/mprivatemembers/row/4" 55 #bc3230a2fc16
+* "step 46: click chatdialog/mprivatemembers/row/4" 53 #83093f96100f
+* "step 47: mouse on chatdialog/mprivatemembers/scrollthumb" 54 #724bb9addaf0
+* "step 47: click chatdialog/mprivatemembers/scrollthumb" 53 #83093f96100f
+* "step 48: mouse on chatdialog/mprivatemembers/row/2" 55 #729783052cf8
+* "step 48: click chatdialog/mprivatemembers/row/2" 53 #7424b2303966
+* "step 49: mouse on chatdialog/mprivatemembers/row/9" 55 #1e28b1e7624b
+* "step 49: click chatdialog/mprivatemembers/row/9" 53 #5c5a11eac06f
+* "step 50: " 54 #e1095fe36b44
+* "step 51: wheel chatdialog/mprivatemembers/BUTTON05" 54 #584c43100435
+* "step 52: wheel chatdialog/mprivatemembers/row/8" 55 #27b34ebdce46
+* "step 53: list" 33 #aeab8a0fb79a
+* "step 54: mouse on chatdialog/mprivatemembers/BUTTON02" 33 #1a30529b9e43
+* "step 54: click chatdialog/mprivatemembers/BUTTON02" 32 #82b7f73652f7
+* "step 55: mouse on chatdialog/mprivatemembers/BUTTON03" 33 #aa85647e83f8
+* "step 55: click chatdialog/mprivatemembers/BUTTON03" 32 #82b7f73652f7
+* "step 56: list" 37 #8167e8798978
+* "step 57: " 39 #76b7c9436f40
+* "step 58: mouse on chatdialog/mprivatemembers/row/5" 39 #b1b462a902be
+* "step 58: click chatdialog/mprivatemembers/row/5" 39 #9e2bc0a7a394
+* "step 59: " 40 #177a8d0e18fe
+* "step 60: mouse on chatdialog/mprivatemembers/BUTTON04" 40 #181b9b618f46
+* "step 60: click chatdialog/mprivatemembers/BUTTON04" 39 #9e2bc0a7a394
+* "step 61: wheel chatdialog/mprivatemembers/BUTTON03" 40 #177a8d0e18fe
+* "step 62: mouse on chatdialog/mprivatemembers/row/2" 41 #3a936a500064
+* "step 62: click chatdialog/mprivatemembers/row/2" 39 #b428b956c268
+* "step 63: " 40 #2b07a3f38208
+* "step 64: " 41 #341bd13e2e9a
+* "step 65: mouse on chatdialog/mprivatemembers/row/0" 41 #f6764b8f0b46
+* "step 65: click chatdialog/mprivatemembers/row/0" 39 #e3067fcb1d34
+* "step 66: list" 34 #3b9627edf817
+* "step 67: mouse on chatdialog/mprivatemembers/row/2" 36 #b3a107a3e752
+* "step 67: click chatdialog/mprivatemembers/row/2" 36 #07a13f1fe83b
+* "step 68: wheel chatdialog/mprivatemembers/row/2" 37 #50d8cba273bc
+* "step 69: mouse on chatdialog/mprivatemembers/row/1" 38 #7e2921894b33
+* "step 69: click chatdialog/mprivatemembers/row/1" 36 #89c2d4652f00
+* "step 70: list" 42 #3855d5b87936
+* "step 71: mouse on chatdialog/mprivatemembers/row/0" 44 #5f43d549e109
+* "step 71: click chatdialog/mprivatemembers/row/0" 44 #769ec3f51084
+* "step 72: mouse on chatdialog/mprivatemembers/row/1" 46 #0107b121b673
+* "step 72: click chatdialog/mprivatemembers/row/1" 44 #cebecaaa457d
+* "step 73: " 45 #314306b7f0c5
+* "step 74: mouse on chatdialog/mprivatemembers/BUTTON01" 45 #a28cb5cfa027
+* "step 74: click chatdialog/mprivatemembers/BUTTON01" 44 #cebecaaa457d
+* "step 75: mouse on chatdialog/mprivatemembers/BUTTON04" 45 #1bacc1670262
+* "step 75: click chatdialog/mprivatemembers/BUTTON04" 44 #cebecaaa457d
+* "step 76: mouse on chatdialog/mprivatemembers/row/4" 46 #b462153f20d4
+* "step 76: click chatdialog/mprivatemembers/row/4" 44 #7cf0af5a5432
+* "step 77: mouse on chatdialog/mprivatemembers/row/4" 45 #6faba82f34c0
+* "step 77: click chatdialog/mprivatemembers/row/4" 44 #7cf0af5a5432
+* "step 78: mouse on chatdialog/mprivatemembers/row/2" 46 #d62daa619b57
+* "step 78: click chatdialog/mprivatemembers/row/2" 44 #3f39f8a40911
+* "step 79: list" 47 #604c0d7e2563
+* "step 80: mouse on chatdialog/mprivatemembers/row/7" 49 #44a2ab0b826c
+* "step 80: click chatdialog/mprivatemembers/row/7" 49 #a4407d0ae1c8
+* "step 81: wheel chatdialog/mprivatemembers/row/9" 51 #8a171dfa6ffd
+* "step 82: list" 53 #72ce52465362
+* "step 83: mouse on chatdialog/mprivatemembers/scrollthumb" 52 #c3eae70ad344
+* "step 83: click chatdialog/mprivatemembers/scrollthumb" 51 #93d21a0b682c
+* "step 84: mouse on chatdialog/mprivatemembers/BUTTON02" 52 #1cc2ae6abc18
+* "step 84: click chatdialog/mprivatemembers/BUTTON02" 51 #93d21a0b682c
+* "step 85: wheel chatdialog/mprivatemembers/row/1" 52 #e3200cc1aad0
+* "step 86: mouse on chatdialog/mprivatemembers/row/8" 53 #5594ad754a3b
+* "step 86: click chatdialog/mprivatemembers/row/8" 53 #2d04fcbd6d29
+* "step 87: list" 51 #452a4c8ce0f7
+* "step 88: mouse on chatdialog/mprivatemembers/row/10" 53 #210a20f9bd2c
+* "step 88: click chatdialog/mprivatemembers/row/10" 53 #db40f0cfbcc0
+* "step 89: wheel chatdialog/mprivatemembers/row/7" 55 #dcebf6875c2d
+* "step 90: wheel chatdialog/mprivatemembers/BUTTON04" 54 #743516d5c636
+* "step 91: mouse on chatdialog/mprivatemembers/row/5" 55 #43b1597b7e10
+* "step 91: click chatdialog/mprivatemembers/row/5" 53 #dffe0137ca83
+* "step 92: " 54 #263ccf9989a4
+* "step 93: " 54 #c9a78939dac1
+* "step 94: mouse on chatdialog/mprivatemembers/row/12" 55 #86bb37fc41d6
+* "step 94: click chatdialog/mprivatemembers/row/12" 53 #609d6fd7ebdd
+* "step 95: wheel chatdialog/mprivatemembers/row/6" 55 #e46e24b328c5
+* "step 96: mouse on chatdialog/mprivatemembers/row/10" 55 #25cabbf29ad6
+* "step 96: click chatdialog/mprivatemembers/row/10" 53 #5bacea56b5f8
+* "step 97: mouse on chatdialog/mclose" 54 #342a8514dce9
+* "asks" 24 #1b0b6cea26d0
+* "step 97: click chatdialog/mclose" 24 #1b0b6cea26d0
+* "step 98: mouse on chatdialog/block" 24 #1724c2cc8c64
+* "step 98: click chatdialog/block" 23 #70a4a0207314
+* "step 99: list" 51 #5eadc4869ad3
+* "step 100: mouse on chatdialog/mprivatemembers/row/8" 53 #2a450c24ac1c
+* "step 100: click chatdialog/mprivatemembers/row/8" 53 #56f65bf3b01a
+* "step 101: mouse on chatdialog/mprivatemembers/BUTTON04" 54 #bbcda94d2175
+* "step 101: click chatdialog/mprivatemembers/BUTTON04" 53 #56f65bf3b01a
+* "step 102: mouse on chatdialog/mprivatemembers/row/8" 54 #9bd4466810b7
+* "step 102: click chatdialog/mprivatemembers/row/8" 53 #56f65bf3b01a
+* "step 103: wheel chatdialog/mprivatemembers/scrollthumb" 54 #e2bf99bdb16a
+* "step 104: wheel chatdialog/mprivatemembers/row/0" 54 #d8898f4a5e37
+* "step 105: mouse on chatdialog/mprivatemembers/row/6" 55 #9aace3d6a233
+* "step 105: click chatdialog/mprivatemembers/row/6" 53 #f66b72c612bb
+* "step 106: " 55 #70d70de84f82
+* "step 107: mouse on chatdialog/mprivatemembers/BUTTON02" 54 #9641b83fc6da
+* "step 107: click chatdialog/mprivatemembers/BUTTON02" 53 #f66b72c612bb
+* "step 108: mouse on chatdialog/mprivatemembers/row/3" 55 #fdeb710b8521
+* "step 108: click chatdialog/mprivatemembers/row/3" 53 #df3127ff1aa5
+* "step 109: mouse on chatdialog/mprivatemembers/row/1" 55 #309fcd28bafa
+* "step 109: click chatdialog/mprivatemembers/row/1" 53 #ef6118639212
+* "step 110: " 54 #2390360a09ec
+* "step 111: mouse on chatdialog/mprivatemembers/row/7" 55 #149b85f89762
+* "step 111: click chatdialog/mprivatemembers/row/7" 53 #f75f86c80a31
+* "step 112: drag chatdialog/mprivatemembers/scrollthumb" 51 #6ace200b9fb7
+* "step 112: drag chatdialog/mprivatemembers/scrollthumb" 51 #e81d1682b675
+* "step 113: mouse on chatdialog/mprivatemembers/scrollthumb" 52 #8ad3a81c0225
+* "step 113: click chatdialog/mprivatemembers/scrollthumb" 51 #e81d1682b675
+* "step 114: " 53 #5c6b896669cf
+* "step 115: wheel chatdialog/mprivatemembers/BUTTON04" 52 #e4544f23bfaf
+* "step 116: mouse on chatdialog/mprivatemembers/row/18" 53 #75555f2834d8
+* "step 116: click chatdialog/mprivatemembers/row/18" 53 #40af5f287284
+* "step 117: mouse on chatdialog/mprivatemembers/row/16" 55 #1dbbcd6b1979
+* "step 117: click chatdialog/mprivatemembers/row/16" 53 #dfbb09f670de
+* "step 118: mouse on chatdialog/mprivatemembers/row/10" 55 #017e9e9f5197
+* "step 118: click chatdialog/mprivatemembers/row/10" 53 #34a460897cce
+* "step 119: list" 32 #c5dbb37db811
+* "step 120: " 33 #8ecfd6cca991
+* "step 121: " 33 #8ecfd6cca991
+* "step 122: list" 52 #21b91362a1d6
+* "step 123: mouse on chatdialog/mprivatemembers/BUTTON05" 52 #1dd582018ca2
+* "step 123: click chatdialog/mprivatemembers/BUTTON05" 51 #c1433ed15bb0
+* "step 124: list" 51 #99bf1472e06a
+* "step 125: " 52 #5e9fdc529f61
+* "step 126: drag chatdialog/mprivatemembers/scrollthumb" 51 #51b3d857b76d
+* "step 126: drag chatdialog/mprivatemembers/scrollthumb" 51 #a94dddbf96b3
+* "step 126: drag chatdialog/mprivatemembers/scrollthumb" 51 #bf7d365ddb5d
+* "step 126: drag chatdialog/mprivatemembers/scrollthumb" 51 #5f3f9b17a0b0
+* "step 127: mouse on chatdialog/mprivatemembers/BUTTON03" 52 #18478a950419
+* "step 127: click chatdialog/mprivatemembers/BUTTON03" 51 #5f3f9b17a0b0
+* "step 128: mouse on chatdialog/mprivatemembers/row/20" 53 #47b57bbd913b
+* "step 128: click chatdialog/mprivatemembers/row/20" 51 #5f3f9b17a0b0
+* "step 129: mouse on chatdialog/mprivatemembers/row/24" 53 #c64825eb2c62
+* "step 129: click chatdialog/mprivatemembers/row/24" 53 #6ffde9dec991
+* "step 130: wheel chatdialog/mprivatemembers/BUTTON05" 54 #964abfa49e30
+* "step 131: " 54 #3351a2929ae4
+* "step 132: list" 52 #cf293781720d
+* "step 133: wheel chatdialog/block" 52 #09970cdced9a
+* "step 134: mouse on chatdialog/mprivatemembers/BUTTON05" 52 #e310e6286b89
+* "step 134: click chatdialog/mprivatemembers/BUTTON05" 51 #b89923a2d2a8
+* "step 135: list" 47 #9a1a33c885b1
+* "step 136: mouse on chatdialog/mprivatemembers/row/7" 49 #33a85b104109
+* "step 136: click chatdialog/mprivatemembers/row/7" 49 #12694b70158e
+* "step 137: mouse on chatdialog/mprivatemembers/row/1" 51 #54005d7a301e
+* "step 137: click chatdialog/mprivatemembers/row/1" 49 #6f6e71605f94
+* "step 138: mouse on chatdialog/mprivatemembers/row/1" 50 #4799a66c6fd8
+* "step 138: click chatdialog/mprivatemembers/row/1" 49 #6f6e71605f94
+* "step 139: mouse on chatdialog/mprivatemembers/row/8" 51 #882a3cea8918
+* "step 139: click chatdialog/mprivatemembers/row/8" 49 #c086883a0dcf
+* "step 140: wheel chatdialog/mprivatemembers/row/9" 51 #2d6d8d05948b
+* "step 141: list" 25 #5da6d1e12d15
+* "step 142: mouse on chatdialog/mprivatemembers/BUTTON04" 25 #14b3886969f7
+* "step 142: click chatdialog/mprivatemembers/BUTTON04" 24 #271f832409d0
+* "step 143: wheel chatdialog/block" 25 #5c6dadff2a96
+* "step 144: " 25 #36eb4576d2f7
+* "step 145: mouse on chatdialog/mprivatemembers/row/0" 26 #c8828fc56183
+* "step 145: click chatdialog/mprivatemembers/row/0" 26 #96427182c5c8
+* "step 146: wheel chatdialog/mprivatemembers/BUTTON05" 27 #dd5f1df8ae64
+* "step 147: wheel chatdialog/mprivatemembers/BUTTON04" 27 #de8d027d201c
+* "step 148: " 27 #04f8a81d63cb
+* "step 149: wheel chatdialog/mprivatemembers/BUTTON05" 27 #dd5f1df8ae64
+* "step 150: " 27 #ced07280810d
+* "step 151: mouse on chatdialog/block" 27 #5d37b6e51231
+* "step 151: click chatdialog/block" 26 #96427182c5c8
+* "step 152: " 27 #77de0bdbb96e
+* "step 153: mouse on chatdialog/mprivatemembers/BUTTON04" 27 #de8d027d201c
+* "step 153: click chatdialog/mprivatemembers/BUTTON04" 26 #96427182c5c8
+* "step 154: wheel chatdialog/mprivatemembers/BUTTON04" 27 #de8d027d201c
+* "step 155: mouse on chatdialog/block" 27 #5d37b6e51231
+* "step 155: click chatdialog/block" 26 #96427182c5c8
+* "step 156: drag chatdialog/block" 26 #68689e9ff657
+* "step 156: drag chatdialog/block" 26 #b3a71bfec4be
+* "step 156: drag chatdialog/block" 26 #ed806598162a
+* "step 156: drag chatdialog/block" 27 #3a3ca3c588f2
+* "step 157: list" 43 #8d818e2b6a26
+* "step 158: mouse on chatdialog/mprivatemembers/BUTTON02" 43 #e48ab5e26bd8
+* "step 158: click chatdialog/mprivatemembers/BUTTON02" 42 #e6c36b9daf21
+* "step 159: mouse on chatdialog/mprivatemembers/row/4" 44 #c3fa9d309d6f
+* "step 159: click chatdialog/mprivatemembers/row/4" 44 #520558149ff0
+* "step 160: mouse on chatdialog/mprivatemembers/row/0" 46 #4660d9db2f74
+* "step 160: click chatdialog/mprivatemembers/row/0" 44 #b610c247fe0d
+* "step 161: list" 32 #878a53873999
+* "step 162: mouse on chatdialog/mprivatemembers/BUTTON01" 33 #24fbe474c1ff
+* "step 162: click chatdialog/mprivatemembers/BUTTON01" 32 #878a53873999
+* "step 163: " 33 #99621434d873
+* "step 164: " 33 #24fbe474c1ff
+* "step 165: " 33 #24fbe474c1ff
+* "step 166: " 33 #fdc8be41bc5a
+* "step 167: " 33 #ccda11326815
+* "step 168: wheel chatdialog/mprivatemembers/row/1" 34 #f433960e5d6f
+* "step 169: wheel chatdialog/mclose" 33 #fdc8be41bc5a
+* "step 170: wheel chatdialog/mclose" 33 #fdc8be41bc5a
+* "step 171: mouse on chatdialog/mprivatemembers/row/1" 34 #f433960e5d6f
+* "step 171: click chatdialog/mprivatemembers/row/1" 34 #63fe3f658520
+* "step 172: " 35 #19c43d300f94
+* "step 173: wheel chatdialog/mprivatemembers/row/2" 36 #c9aa6d218ea6
+* "step 174: list" 44 #6c894a72d9fb
+* "step 175: wheel chatdialog/mprivatemembers/BUTTON04" 43 #99f5b94f2299
+* "step 176: mouse on chatdialog/block" 43 #d118bf46b548
+* "step 176: click chatdialog/block" 42 #79f15b07313f
+* "step 177: mouse on chatdialog/mprivatemembers/row/1" 44 #96303776d6b7
+* "step 177: click chatdialog/mprivatemembers/row/1" 44 #c31e6de5ea2a
+* "step 178: mouse on chatdialog/mprivatemembers/BUTTON03" 45 #b3a640f047ed
+* "step 178: click chatdialog/mprivatemembers/BUTTON03" 44 #c31e6de5ea2a
+* "step 179: wheel chatdialog/mprivatemembers/BUTTON02" 45 #fd4f0358f5b8
+* "step 180: wheel chatdialog/mprivatemembers/BUTTON03" 45 #b3a640f047ed
+* "step 181: mouse on chatdialog/mprivatemembers/row/7" 46 #c5d09e154ebd
+* "step 181: click chatdialog/mprivatemembers/row/7" 44 #cc540ac99e68
+* "step 182: list" 51 #3edbc188d536
+* "step 183: wheel chatdialog/mprivatemembers/BUTTON02" 52 #fb054456f082
+* "step 184: mouse on chatdialog/mprivatemembers/row/9" 53 #0df2a7b23339
+* "step 184: click chatdialog/mprivatemembers/row/9" 51 #3edbc188d536
+* "step 185: " 53 #ec1e2b8e77bf
+* "step 186: " 53 #23b82cfa4e04
+* "step 187: list" 53 #d46a380426b5
+* "step 188: " 52 #14b3767a182e
+* "step 189: mouse on chatdialog/mprivatemembers/row/7" 53 #54ff6a37732c
+* "step 189: click chatdialog/mprivatemembers/row/7" 53 #9f481f0c53a6
+* "step 190: mouse on chatdialog/mprivatemembers/row/7" 54 #c7525cbe803f
+* "step 190: click chatdialog/mprivatemembers/row/7" 53 #9f481f0c53a6
+* "step 191: wheel chatdialog/mprivatemembers/BUTTON01" 54 #98f404bf5441
+* "step 192: wheel chatdialog/mprivatemembers/scrolltrack" 54 #c7349362abff
+* "step 193: wheel chatdialog/mclose" 54 #a365d8ffecd9
+* "step 194: " 54 #98f404bf5441
+* "step 195: " 54 #a365d8ffecd9
+* "step 196: mouse on chatdialog/mprivatemembers/BUTTON01" 54 #98f404bf5441
+* "step 196: click chatdialog/mprivatemembers/BUTTON01" 53 #9f481f0c53a6
+* "step 197: mouse on chatdialog/mprivatemembers/row/7" 54 #c7525cbe803f
+* "step 197: click chatdialog/mprivatemembers/row/7" 53 #9f481f0c53a6
+* "step 198: " 54 #98f404bf5441
+* "step 199: " 55 #6966f3f5e020
+* "step 200: list" 36 #4908f9cf088b
+* "step 201: wheel chatdialog/mprivatemembers/row/0" 36 #93ca02939d97
+* "step 202: mouse on chatdialog/mprivatemembers/BUTTON02" 35 #e79f1075b82b
+* "step 202: click chatdialog/mprivatemembers/BUTTON02" 34 #b5dd10b647e4
+* "step 203: mouse on chatdialog/mprivatemembers/BUTTON01" 35 #f854612cab70
+* "step 203: click chatdialog/mprivatemembers/BUTTON01" 34 #b5dd10b647e4
+* "step 204: mouse on chatdialog/mprivatemembers/row/4" 36 #3714ab764be3
+* "step 204: click chatdialog/mprivatemembers/row/4" 36 #5652c83018e4
+* "step 205: wheel chatdialog/mprivatemembers/row/1" 38 #84af063e1a32
+* "step 206: mouse on chatdialog/mprivatemembers/BUTTON02" 37 #8a7850dfa9f5
+* "step 206: click chatdialog/mprivatemembers/BUTTON02" 36 #5652c83018e4
+* "step 207: " 37 #d961dd2acc26
+* "step 208: " 37 #8a7850dfa9f5
+* "step 209: mouse on chatdialog/mprivatemembers/BUTTON03" 37 #3561f07e5d96
+* "step 209: click chatdialog/mprivatemembers/BUTTON03" 36 #5652c83018e4
+* "step 210: mouse on chatdialog/mprivatemembers/row/4" 37 #a97c2da53536
+* "step 210: click chatdialog/mprivatemembers/row/4" 36 #5652c83018e4
+* "step 211: mouse on chatdialog/mprivatemembers/BUTTON04" 37 #32cc711c2b6c
+* "step 211: click chatdialog/mprivatemembers/BUTTON04" 36 #5652c83018e4
+* "step 212: list" 44 #88bc5ee63bfd
+* "step 213: mouse on chatdialog/mprivatemembers/BUTTON01" 45 #76af722f02b4
+* "step 213: click chatdialog/mprivatemembers/BUTTON01" 44 #88bc5ee63bfd
+* "step 214: mouse on chatdialog/mprivatemembers/row/7" 46 #f11850a0ee88
+* "step 214: click chatdialog/mprivatemembers/row/7" 46 #2f8d6669feed
+* "step 215: wheel chatdialog/mprivatemembers/row/8" 48 #ee7b404d2b68
+* "step 216: mouse on chatdialog/mprivatemembers/row/1" 48 #f5c7b81e1d27
+* "step 216: click chatdialog/mprivatemembers/row/1" 46 #403f21e0551f
+* "step 217: mouse on chatdialog/mprivatemembers/row/0" 48 #f219e0d017d8
+* "step 217: click chatdialog/mprivatemembers/row/0" 46 #c81cf9d1fb8e
+* "step 218: " 47 #fa1ce03bd247
+* "step 219: mouse on chatdialog/block" 47 #a6b75c51111a
+* "step 219: click chatdialog/block" 46 #c81cf9d1fb8e
+* "step 220: " 48 #574d5b37d330
+* "step 221: " 47 #0fcd990afa35
+* "step 222: mouse on chatdialog/mprivatemembers/BUTTON01" 47 #863739a258fc
+* "step 222: click chatdialog/mprivatemembers/BUTTON01" 46 #c81cf9d1fb8e
+* "step 223: " 47 #0fcd990afa35
+* "step 224: mouse on chatdialog/mprivatemembers/BUTTON02" 47 #0fcd990afa35
+* "step 224: click chatdialog/mprivatemembers/BUTTON02" 46 #c81cf9d1fb8e
+* "step 225: mouse on chatdialog/mprivatemembers/BUTTON02" 47 #0fcd990afa35
+* "step 225: click chatdialog/mprivatemembers/BUTTON02" 46 #c81cf9d1fb8e
+* "step 226: wheel chatdialog/mprivatemembers/row/7" 48 #bbc9a29d0159
+* "step 227: mouse on chatdialog/block" 47 #a6b75c51111a
+* "step 227: click chatdialog/block" 46 #c81cf9d1fb8e
+* "step 228: wheel chatdialog/mprivatemembers/row/6" 48 #710dea3144f2
+* "step 229: mouse on chatdialog/mprivatemembers/row/3" 48 #c0a1dd911077
+* "step 229: click chatdialog/mprivatemembers/row/3" 46 #360f0008961a
+* "step 230: mouse on chatdialog/mprivatemembers/row/7" 48 #3b33236417f8
+* "step 230: click chatdialog/mprivatemembers/row/7" 46 #2f8d6669feed
+* "step 231: " 48 #fa3d204c7d1e
+* "step 232: mouse on chatdialog/mprivatemembers/row/4" 48 #7259ddfe24fe
+* "step 232: click chatdialog/mprivatemembers/row/4" 46 #2f8d6669feed
+* "step 233: mouse on chatdialog/mprivatemembers/BUTTON05" 47 #2e78e21c8c3c
+* "step 233: click chatdialog/mprivatemembers/BUTTON05" 46 #2f8d6669feed
+* "step 234: mouse on chatdialog/mclose" 47 #65404cbcda5e
+* "asks" 24 #2fa2a1dbae34
+* "step 234: click chatdialog/mclose" 24 #2fa2a1dbae34
+* "step 235: mouse on chatdialog/mprivatemembers/BUTTON01" 24 #bb60d42484de
+* "step 235: click chatdialog/mprivatemembers/BUTTON01" 23 #8f6ab533203c
+* "step 236: " 24 #2fa2a1dbae34
+* "step 237: wheel chatdialog/block" 24 #29785f448feb
+* "step 238: " 24 #81851b55eda9
+* "step 239: wheel chatdialog/mclose" 24 #2fa2a1dbae34
+* "step 240: mouse on chatdialog/mprivatemembers/BUTTON04" 24 #81851b55eda9
+* "step 240: click chatdialog/mprivatemembers/BUTTON04" 23 #8f6ab533203c
+* "step 241: drag chatdialog/block" 23 #3b9b0d9672bf
+* "step 241: drag chatdialog/block" 24 #844852097674
+* "step 242: wheel chatdialog/mclose" 24 #df64ff359b24
+* "step 243: wheel chatdialog/mprivatemembers/BUTTON05" 24 #5069fa0018e1
+* "step 244: " 24 #34ceaa86d3be
+* "step 245: list" 38 #9793a4f23319
+* "step 246: wheel chatdialog/mprivatemembers/BUTTON02" 38 #540371830e00
+* "step 247: list" 52 #d4a7923b6d5a
+* "step 248: " 52 #6f7c24f76109
+* "step 249: wheel chatdialog/mprivatemembers/BUTTON01" 52 #0b2a03f9e81c
+- 12341 more #955cad09ee0e
+--
+> "asks"
+  EnbOwnChatDialog 278.4,148 262x220
+  frame Window 278.4,148 262x220 by 0.75
+  picture 105x21 #685b08986b1c 283.2,156.8 84x16.8
+  picture 22x22 #ec192853a134 515.2,155.2 17.6x17.6
+  frame Info 285.9,176.5 247x160 by 0.75
+  picture 229x20 #76de389f2143 289.6,177.6 183.2x16
+  picture 88x22 #96bf900e4293 285.6,342.4 70.4x17.6
+  picture 71x20 #1d22c0aa50ff 292.8,344 56.8x16
+  picture 112x22 #f90a8aa3d407 359.2,342.4 89.6x17.6 opacity 0.55
+  picture 96x20 #da4d302ba9b6 365.6,344 76.8x16
+  picture 101x22 #89e2922c09c1 452,342.4 80.8x17.6 opacity 0.55
+  picture 85x20 #90cc84e674bf 458.4,344 68x16
+  place 1/0 278.4,148 262x220 None
+  place -2/0 515.2,155.2 17.6x17.6 None "Close"
+  place 3/2 285.6,342.4 70.4x17.6 None
+  place 3/3 359.2,342.4 89.6x17.6 None
+  place 3/4 452,342.4 80.8x17.6 None
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 278.4, Y 148, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 515.2, Y 155.2, Width 17.6, Height 17.6)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 285.6, Y 342.4, Width 70.4, Height 17.6)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 359.2, Y 342.4, Width 89.6, Height 17.6)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 452, Y 342.4, Width 80.8, Height 17.6)
+- ["23 -|-|"]
+> "step 0: "
+  =10
+  picture 101x22 #89e2922c09c1 452,342.4 80.8x17.6
+  picture 85x20 #d4d74c17b4e8 458.4,344 68x16
+  =5
+  mouse on 3/3
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 278.4, Y 148, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 515.2, Y 155.2, Width 17.6, Height 17.6)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 285.6, Y 342.4, Width 70.4, Height 17.6)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 359.2, Y 342.4, Width 89.6, Height 17.6)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 452, Y 342.4, Width 80.8, Height 17.6)
+- []
+> "step 1: mouse on chatdialog/block"
+  =10
+  picture 101x22 #89e2922c09c1 452,342.4 80.8x17.6 opacity 0.55
+  picture 85x20 #90cc84e674bf 458.4,344 68x16
+  =5
+  mouse on 1/0
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 278.4, Y 148, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 515.2, Y 155.2, Width 17.6, Height 17.6)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 285.6, Y 342.4, Width 70.4, Height 17.6)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 359.2, Y 342.4, Width 89.6, Height 17.6)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 452, Y 342.4, Width 80.8, Height 17.6)
+> "step 1: click chatdialog/block"
+  =17
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 278.4, Y 148, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 515.2, Y 155.2, Width 17.6, Height 17.6)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 285.6, Y 342.4, Width 70.4, Height 17.6)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 359.2, Y 342.4, Width 89.6, Height 17.6)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 452, Y 342.4, Width 80.8, Height 17.6)
+- []
+* "step 2: list" 38 #d97351c2574d
+- 2
+- 21
+- "chatdialog/block"
+- EnbUiRect(X 278.4, Y 148, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 515.2, Y 155.2, Width 17.6, Height 17.6)
+- "a text of 24 #c761cc561261"
+- EnbUiRect(X 285.9, Y 176.8, Width 247, Height 16)
+- "a text of 24 #471da4b83300"
+- EnbUiRect(X 285.9, Y 192.8, Width 247, Height 16)
+- "a text of 24 #7c96882a1f64"
+- EnbUiRect(X 285.9, Y 208.8, Width 247, Height 16)
+- "a text of 24 #f04ff40ddaea"
+- EnbUiRect(X 285.9, Y 224.8, Width 247, Height 16)
+- "a text of 24 #f2a385f894ae"
+- EnbUiRect(X 285.9, Y 240.8, Width 247, Height 16)
+- "a text of 24 #0d0115597b0a"
+- EnbUiRect(X 285.9, Y 256.8, Width 247, Height 16)
+- "a text of 24 #e9a866683919"
+- EnbUiRect(X 285.9, Y 272.8, Width 247, Height 16)
+- "a text of 24 #79de7b496e11"
+- EnbUiRect(X 285.9, Y 288.8, Width 247, Height 16)
+- "a text of 24 #e61504d56cf0"
+- EnbUiRect(X 285.9, Y 304.8, Width 247, Height 16)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 285.6, Y 342.4, Width 70.4, Height 17.6)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 359.2, Y 342.4, Width 89.6, Height 17.6)
+- "a text of 27 #6be3c4e325e0"
+* "step 3: mouse on chatdialog/mignore/row/1" 40 #04cd74a3e347
+* "step 3: click chatdialog/mignore/row/1" 40 #ac0d697367c3
+* "step 4: mouse on chatdialog/mignore/row/5" 42 #d1835750f0d7
+* "step 4: click chatdialog/mignore/row/5" 40 #ef9e6a8a0481
+* "step 5: " 42 #192478899a7a
+* "step 6: mouse on chatdialog/mignore/row/6" 42 #192478899a7a
+* "step 6: click chatdialog/mignore/row/6" 40 #ef9e6a8a0481
+* "step 7: mouse on chatdialog/mignore/row/2" 42 #0b51b9d6e67e
+* "step 7: click chatdialog/mignore/row/2" 40 #1a3819bbe098
+* "step 8: " 41 #a42c6c279a75
+* "step 9: " 42 #6fb7cb76be79
+* "step 10: " 42 #faaa76d3cbe9
+* "step 11: " 41 #a42c6c279a75
+* "step 12: list" 39 #cd53a2bd0732
+* "step 13: mouse on chatdialog/mignore/row/7" 40 #f818c05b4d1c
+* "step 13: click chatdialog/mignore/row/7" 40 #d13272efcea5
+* "step 14: " 42 #7397af99d7e1
+* "step 15: mouse on chatdialog/mignore/row/8" 42 #51d51dd22bfb
+* "step 15: click chatdialog/mignore/row/8" 40 #10813b1ef881
+* "step 16: " 42 #59a47ecc744d
+* "step 17: mouse on chatdialog/mignore/BUTTON02" 41 #074e1db50b35
+* "step 17: click chatdialog/mignore/BUTTON02" 40 #10813b1ef881
+* "step 18: mouse on chatdialog/mignore/row/8" 41 #8d2ad1ea6fd7
+* "step 18: click chatdialog/mignore/row/8" 40 #10813b1ef881
+* "step 19: mouse on chatdialog/mignore/row/1" 42 #d49e65ca7a21
+* "step 19: click chatdialog/mignore/row/1" 40 #02a928f8e60c
+* "step 20: " 42 #b0583e00edf4
+* "step 21: wheel chatdialog/mignore/BUTTON03" 41 #bfd8d1af6158
+* "step 22: list" 39 #529745f1eebf
+* "step 23: " 39 #a0c201d5b195
+* "step 24: wheel chatdialog/mignore/row/1" 40 #49d7fede2400
+* "step 25: mouse on chatdialog/mignore/row/1" 40 #49d7fede2400
+* "step 25: click chatdialog/mignore/row/1" 40 #b1e18273e1a7
+* "step 26: wheel chatdialog/mignore/row/5" 42 #ea145f96987c
+* "step 27: " 41 #2010425f4044
+* "step 28: " 42 #43b26af3ce18
+* "step 29: wheel chatdialog/mignore/row/6" 42 #8603de698699
+* "step 30: " 42 #6a7cb1c99430
+* "step 31: wheel chatdialog/mignore/BUTTON01" 41 #59c5f21e6b42
+* "step 32: wheel chatdialog/mclose" 41 #2010425f4044
+* "step 33: " 41 #602c1dcbe573
+* "step 34: mouse on chatdialog/mignore/row/7" 42 #78e631b72b98
+* "step 34: click chatdialog/mignore/row/7" 40 #686d33f9602e
+* "step 35: mouse on chatdialog/mignore/BUTTON02" 41 #d3c7851a2e6c
+* "step 35: click chatdialog/mignore/BUTTON02" 40 #686d33f9602e
+* "step 36: mouse on chatdialog/mignore/row/4" 42 #ea182526483e
+* "step 36: click chatdialog/mignore/row/4" 40 #637e13b546a7
+* "step 37: mouse on chatdialog/mignore/row/6" 42 #a65a0645f60f
+* "step 37: click chatdialog/mignore/row/6" 40 #65d6ccd84b7f
+* "step 38: mouse on chatdialog/mignore/BUTTON03" 41 #f9175e672af1
+* "step 38: click chatdialog/mignore/BUTTON03" 40 #65d6ccd84b7f
+* "step 39: mouse on chatdialog/mignore/row/0" 42 #3f14da881346
+* "step 39: click chatdialog/mignore/row/0" 40 #d5c65c18b3c6
+* "step 40: " 42 #45da6c1070cc
+* "step 41: " 42 #6bf826908d3c
+* "step 42: wheel chatdialog/mignore/row/3" 42 #a97973c5026d
+* "step 43: " 42 #aeff4782276e
+* "step 44: mouse on chatdialog/mignore/row/4" 42 #690cdb454b70
+* "step 44: click chatdialog/mignore/row/4" 40 #d5c65c18b3c6
+* "step 45: mouse on chatdialog/mignore/row/0" 41 #7e37931a14c3
+* "step 45: click chatdialog/mignore/row/0" 40 #d5c65c18b3c6
+* "step 46: " 42 #91f9fee58f0c
+* "step 47: wheel chatdialog/mignore/row/5" 42 #aeff4782276e
+* "step 48: mouse on chatdialog/mignore/row/2" 42 #6bf826908d3c
+* "step 48: click chatdialog/mignore/row/2" 40 #d5c65c18b3c6
+* "step 49: mouse on chatdialog/mignore/row/7" 42 #45da6c1070cc
+* "step 49: click chatdialog/mignore/row/7" 40 #686d33f9602e
+* "step 50: mouse on chatdialog/block" 41 #7be50c496bc9
+* "step 50: click chatdialog/block" 40 #686d33f9602e
+* "step 51: wheel chatdialog/mignore/row/5" 42 #66e9258f70e0
+* "step 52: " 42 #66e9258f70e0
+* "step 53: mouse on chatdialog/mignore/row/0" 42 #8f40b09b906c
+* "step 53: click chatdialog/mignore/row/0" 40 #d5c65c18b3c6
+* "step 54: " 42 #88f59bdbaa1b
+* "step 55: " 42 #aeff4782276e
+* "step 56: list" 47 #535d8314a1f3
+* "step 57: wheel chatdialog/mignore/BUTTON02" 46 #94f96002014b
+* "step 58: mouse on chatdialog/mignore/BUTTON01" 46 #cfe0aaa90897
+* "step 58: click chatdialog/mignore/BUTTON01" 54 #de235da3b58f
+* "step 59: mouse on chatdialog/mignore/row/9" 56 #b1e0ff36d16f
+* "step 59: click chatdialog/mignore/row/9" 54 #de235da3b58f
+* "step 60: wheel chatdialog/mignore/row/0" 55 #5cfc90f7fc1b
+* "step 61: list" 47 #9b0a5ad5f7ec
+* "step 62: mouse on chatdialog/mignore/BUTTON01" 46 #65200b55f586
+* "step 62: click chatdialog/mignore/BUTTON01" 45 #e47f800490af
+* "step 63: list" 54 #f40883599516
+* "step 64: " 56 #b0e515849840
+* "step 65: wheel chatdialog/mignore/row/5" 56 #60e5b75216a6
+* "step 66: list" 56 #2308eea2350f
+* "step 67: " 55 #bdc46fc9136d
+* "step 68: wheel chatdialog/mignore/BUTTON01" 55 #ee02dea3a4ec
+* "step 69: list" 55 #0766321e0906
+* "step 70: " 55 #114515cc2a22
+* "step 71: mouse on chatdialog/mignore/row/12" 56 #17b3dd48a431
+* "step 71: click chatdialog/mignore/row/12" 56 #1ebc784bd74b
+* "step 72: list" 54 #ed6c8c517e6f
+* "step 73: mouse on chatdialog/mignore/cancel" 55 #440b28c0388b
+* "step 73: click chatdialog/mignore/cancel" 45 #17be5b761055
+* "step 74: mouse on chatdialog/mignore/row/6" 47 #a5cc599c32a2
+* "step 74: click chatdialog/mignore/row/6" 47 #d1add7b08074
+* "step 75: mouse on chatdialog/mignore/BUTTON03" 48 #808291252a64
+* "step 75: click chatdialog/mignore/BUTTON03" 47 #d1add7b08074
+* "step 76: " 48 #099ee50e62cd
+* "step 77: mouse on chatdialog/mignore/row/6" 48 #3cfc44a6bf91
+* "step 77: click chatdialog/mignore/row/6" 47 #d1add7b08074
+* "step 78: mouse on chatdialog/mignore/row/3" 49 #313205a907f9
+* "step 78: click chatdialog/mignore/row/3" 47 #6b0b7fe2c7aa
+* "step 79: mouse on chatdialog/mignore/row/7" 49 #a31c2adc965a
+* "step 79: click chatdialog/mignore/row/7" 47 #a215427dc59d
+* "step 80: mouse on chatdialog/mignore/BUTTON03" 48 #eb1ad0bc77a7
+* "step 80: click chatdialog/mignore/BUTTON03" 47 #a215427dc59d
+* "step 81: list" 45 #f9caf2623527
+* "step 82: list" 45 #f7a5da7d5ba1
+* "step 83: mouse on chatdialog/mignore/row/3" 47 #555824b6acae
+* "step 83: click chatdialog/mignore/row/3" 47 #1eada2f77e22
+* "step 84: mouse on chatdialog/mignore/BUTTON01" 48 #a300969c767f
+* "step 84: click chatdialog/mignore/BUTTON01" 56 #9c330133a0a7
+* "step 85: " 58 #985c31298162
+* "step 86: wheel chatdialog/mignore/row/6" 58 #2437e4fcf4ce
+* "step 87: wheel chatdialog/mclose" 57 #3e1c6b95f0be
+* "step 88: wheel chatdialog/mignore/row/5" 58 #fdbd5681bd1b
+* "step 89: mouse on chatdialog/mignore/BUTTON03" 57 #5f75ad8f8d7a
+* "step 89: click chatdialog/mignore/BUTTON03" 56 #3f202fc96cf7
+* "step 90: mouse on chatdialog/mignore/scrolltrack" 57 #4a2e6a51b497
+* "step 90: click chatdialog/mignore/scrolltrack" 54 #420dec04a430
+* "step 91: wheel chatdialog/mignore/row/12" 56 #b149ba08f3c6
+* "step 92: mouse on chatdialog/mignore/row/14" 56 #482a0449d75c
+* "step 92: click chatdialog/mignore/row/14" 56 #47caac90f5d4
+* "step 93: mouse on chatdialog/mignore/scrollthumb" 57 #1c2b19cbf006
+* "step 93: click chatdialog/mignore/scrollthumb" 56 #47caac90f5d4
+* "step 94: list" 37 #e2a9b5721f43
+* "step 95: " 38 #0ab1909bfc7e
+* "step 96: mouse on chatdialog/mignore/BUTTON03" 38 #2e5b98ff57f1
+* "step 96: click chatdialog/mignore/BUTTON03" 37 #e2a9b5721f43
+* "step 97: wheel chatdialog/mignore/input" 38 #65e62afffdd4
+* "step 98: " 38 #e29b7783cb30
+* "step 99: wheel chatdialog/mignore/BUTTON03" 38 #2e5b98ff57f1
+* "step 100: wheel chatdialog/mignore/row/3" 39 #0bac6bb0892b
+* "step 101: wheel chatdialog/mignore/confirm" 38 #08e421347a3f
+* "step 102: " 38 #07e64642dd86
+* "step 103: " 39 #0bac6bb0892b
+* "step 104: wheel chatdialog/mignore/row/4" 39 #63ed232df304
+* "step 105: wheel chatdialog/mignore/row/2" 39 #fb0e811ee358
+* "step 106: " 39 #0bac6bb0892b
+* "step 107: wheel chatdialog/mignore/row/2" 39 #fb0e811ee358
+* "step 108: list" 56 #8138884110f1
+* "step 109: wheel chatdialog/mignore/row/0" 56 #c5282d880b9c
+* "step 110: mouse on chatdialog/mignore/row/8" 56 #35cbe2b914f5
+* "step 110: click chatdialog/mignore/row/8" 56 #a6e748a25fe0
+* "step 111: " 58 #0bf3ceaf23d8
+* "step 112: mouse on chatdialog/mignore/scrollthumb" 57 #206897b8472f
+* "step 112: click chatdialog/mignore/scrollthumb" 56 #3ca72d4cdfca
+* "step 113: wheel chatdialog/mignore/row/0" 58 #8dbe5b04ce70
+* "step 114: " 58 #da138c90b157
+* "step 115: mouse on chatdialog/mignore/row/5" 58 #4ae1393a7bfa
+* "step 115: click chatdialog/mignore/row/5" 56 #4dac6aeb00b6
+* "step 116: wheel chatdialog/mignore/row/7" 58 #deb2b341cfc2
+* "step 117: " 58 #15d4604d15c0
+* "step 118: " 58 #07b270457f84
+* "step 119: " 57 #fa5770ba8d19
+* "step 120: list" 43 #47fbc9385f6c
+* "step 121: wheel chatdialog/mignore/cancel" 43 #74420eb381c8
+* "step 122: wheel chatdialog/mignore/row/4" 44 #4e7b7ac50831
+* "step 123: " 43 #59d7fe715a5f
+* "step 124: mouse on chatdialog/mignore/BUTTON03" 43 #c9f683182a7f
+* "step 124: click chatdialog/mignore/BUTTON03" 42 #c21097fba885
+* "step 125: mouse on chatdialog/mignore/row/5" 44 #7214b1db53e9
+* "step 125: click chatdialog/mignore/row/5" 44 #0e836e14f529
+* "step 126: " 46 #f3056a2cb662
+* "step 127: " 46 #ca58fffee562
+* "step 128: wheel chatdialog/mclose" 45 #b19f5165d47c
+* "step 129: wheel chatdialog/mignore/row/4" 46 #ca58fffee562
+* "step 130: mouse on chatdialog/mignore/input" 45 #5b8c458b5943
+* "step 130: click chatdialog/mignore/input" 44 #0e836e14f529
+* "step 131: list" 54 #a0bd4f1ecb78
+* "step 132: mouse on chatdialog/mignore/BUTTON03" 55 #a212a0038279
+* "step 132: click chatdialog/mignore/BUTTON03" 54 #a0bd4f1ecb78
+* "step 133: mouse on chatdialog/mignore/row/4" 56 #b3511575b1ed
+* "step 133: click chatdialog/mignore/row/4" 56 #dc16e3f8a190
+* "step 134: " 57 #85b96172e0e2
+* "step 135: mouse on chatdialog/mignore/input" 57 #a40faf27b0ce
+* "step 135: click chatdialog/mignore/input" 56 #dc16e3f8a190
+* "step 136: wheel chatdialog/mignore/BUTTON02" 57 #22e05a73a32e
+* "step 137: mouse on chatdialog/mignore/row/7" 58 #5f82964c083e
+* "step 137: click chatdialog/mignore/row/7" 56 #ca1cba99b904
+* "step 138: wheel chatdialog/mignore/row/8" 58 #d96f2e32c505
+* "step 139: wheel chatdialog/mignore/row/3" 58 #a9d08944faf9
+* "step 140: wheel chatdialog/mignore/row/7" 57 #343dd3e8e8f0
+* "step 141: mouse on chatdialog/mignore/input" 57 #609fb6b636d8
+* "step 141: click chatdialog/mignore/input" 56 #13a3774f241e
+* "step 142: wheel chatdialog/mignore/row/2" 57 #b78b6bc1d2d4
+* "step 143: wheel chatdialog/mclose" 57 #fb9c497b6a54
+* "step 144: " 58 #2655b506af71
+* "step 145: wheel chatdialog/mignore/row/8" 58 #fdddc506918c
+* "step 146: wheel chatdialog/mignore/row/9" 58 #b17a9deded93
+* "step 147: list" 31 #4a72c5716f16
+* "step 148: list" 56 #a1b7168fad10
+* "step 149: mouse on chatdialog/mignore/confirm" 55 #65adfac18dd9
+* "step 149: click chatdialog/mignore/confirm" 54 #c538cf7b43e6
+* "step 150: mouse on chatdialog/mignore/BUTTON01" 55 #98aaa681c7b4
+* "step 150: click chatdialog/mignore/BUTTON01" 54 #c538cf7b43e6
+* "step 151: mouse on chatdialog/mignore/row/0" 56 #1b206e959fe6
+* "step 151: click chatdialog/mignore/row/0" 56 #8a9900015052
+* "step 152: " 58 #fcc446c75b08
+* "step 153: list" 43 #316500c41259
+* "step 154: mouse on chatdialog/mignore/input" 43 #9f72287ad6cf
+* "step 154: click chatdialog/mignore/input" 42 #46754b845158
+* "step 155: wheel chatdialog/mignore/cancel" 43 #631af9ffd6c7
+* "step 156: wheel chatdialog/mignore/input" 43 #9f72287ad6cf
+* "step 157: " 43 #1aa39816bfa8
+* "step 158: mouse on chatdialog/mignore/row/4" 44 #25c002f12ca8
+* "step 158: click chatdialog/mignore/row/4" 44 #b6a77882b403
+* "step 159: " 46 #a5bbbbcead18
+* "step 160: mouse on chatdialog/mignore/input" 45 #b1b448142a0d
+* "step 160: click chatdialog/mignore/input" 44 #b6a77882b403
+* "step 161: mouse on chatdialog/mignore/cancel" 45 #b34f22186819
+* "step 161: click chatdialog/mignore/cancel" 35 #c3db4e3699b8
+* "step 162: " 37 #5334e6917180
+* "step 163: wheel chatdialog/mignore/row/2" 37 #2a23e9e1ec73
+* "step 164: mouse on chatdialog/mignore/BUTTON02" 36 #080117754659
+* "step 164: click chatdialog/mignore/BUTTON02" 35 #c3db4e3699b8
+* "step 165: list" 45 #705ec55d947c
+* "step 166: wheel chatdialog/mignore/row/9" 47 #f187cce5cf87
+* "step 167: list" 39 #d1c4e408980b
+* "step 168: mouse on chatdialog/mignore/row/6" 40 #928f9be773d2
+* "step 168: click chatdialog/mignore/row/6" 40 #afc9df0abd5f
+* "step 169: mouse on chatdialog/mignore/BUTTON01" 41 #f2152c8b096a
+* "step 169: click chatdialog/mignore/BUTTON01" 49 #2ac0acc68378
+* "step 170: mouse on chatdialog/mignore/row/1" 51 #44334ab41a0e
+* "step 170: click chatdialog/mignore/row/1" 49 #5eb6f005b31a
+* "step 171: mouse on chatdialog/mignore/row/1" 50 #4a5917fa89d2
+* "step 171: click chatdialog/mignore/row/1" 49 #5eb6f005b31a
+* "step 172: mouse on chatdialog/mignore/cancel" 50 #e7483fa61e60
+* "step 172: click chatdialog/mignore/cancel" 40 #9e14d778b939
+* "step 173: mouse on chatdialog/mignore/BUTTON03" 41 #13dce2884343
+* "step 173: click chatdialog/mignore/BUTTON03" 40 #9e14d778b939
+* "step 174: list" 45 #060c168f4e11
+* "step 175: mouse on chatdialog/mignore/row/1" 47 #1f08b004ac62
+* "step 175: click chatdialog/mignore/row/1" 47 #3faa1180170c
+* "step 176: mouse on chatdialog/mignore/row/5" 49 #769545eb7639
+* "step 176: click chatdialog/mignore/row/5" 47 #0af1e272063a
+* "step 177: mouse on chatdialog/mignore/scrolltrack" 48 #9aea921310c6
+* "step 177: click chatdialog/mignore/scrolltrack" 45 #23a988b899a4
+* "step 178: list" 23 #0dc69019696b
+* "step 179: wheel chatdialog/mclose" 24 #b1fa1b398e1e
+* "step 180: mouse on chatdialog/mignore/row/2" 25 #df339deb47a5
+* "step 180: click chatdialog/mignore/row/2" 25 #47c5dcf8dd2c
+* "step 181: mouse on chatdialog/mignore/BUTTON03" 26 #a2b7369040ed
+* "step 181: click chatdialog/mignore/BUTTON03" 25 #47c5dcf8dd2c
+* "step 182: mouse on chatdialog/mignore/row/1" 27 #4b4dcbf50b03
+* "step 182: click chatdialog/mignore/row/1" 25 #219bbeff0964
+* "step 183: " 27 #e70dfd87ca7c
+* "step 184: wheel chatdialog/mignore/row/2" 27 #02adb746d674
+* "step 185: wheel chatdialog/mignore/BUTTON02" 26 #41d645f6946d
+* "step 186: mouse on chatdialog/mignore/BUTTON02" 26 #41d645f6946d
+* "step 186: click chatdialog/mignore/BUTTON02" 25 #286af8324f28
+* "step 187: " 26 #41d645f6946d
+* "step 188: " 26 #b9817424ed87
+* "step 189: drag chatdialog/block" 25 #0c42756fa004
+* "step 189: drag chatdialog/block" 25 #e148a66f5a5d
+* "step 189: drag chatdialog/block" 26 #d87e6923be93
+* "step 190: list" 18 #06331e30a152
+* "step 191: mouse on chatdialog/mclose" 18 #d9dcb865ad79
+* "asks" 18 #f6389933d3bc
+* "step 191: click chatdialog/mclose" 18 #f6389933d3bc
+* "step 192: list" 42 #756d93f3e381
+* "step 193: wheel chatdialog/mignore/row/9" 43 #9f67c75088ca
+* "step 194: mouse on chatdialog/mignore/BUTTON01" 42 #54172957b334
+* "step 194: click chatdialog/mignore/BUTTON01" 50 #93e225ccb83b
+* "step 195: wheel chatdialog/mignore/row/8" 52 #cd22469b542b
+* "step 196: wheel chatdialog/mignore/confirm" 51 #38f76b094511
+* "step 197: " 52 #5c7abcf90efa
+* "step 198: mouse on chatdialog/mignore/BUTTON03" 51 #5cf7c3484f46
+* "step 198: click chatdialog/mignore/BUTTON03" 50 #93e225ccb83b
+* "step 199: " 51 #be5f88d3fe63
+* "step 200: " 52 #ca2669aa1223
+* "step 201: mouse on chatdialog/mignore/row/1" 52 #4adc5fe48b1b
+* "step 201: click chatdialog/mignore/row/1" 52 #72e0a82e872d
+* "step 202: list" 32 #116e81cda809
+* "step 203: " 33 #2a6912bcfeee
+* "step 204: mouse on chatdialog/mignore/BUTTON03" 33 #b2a980db8f1c
+* "step 204: click chatdialog/mignore/BUTTON03" 32 #116e81cda809
+* "step 205: " 33 #2a6912bcfeee
+* "step 206: wheel chatdialog/mignore/confirm" 33 #20df2028b601
+* "step 207: wheel chatdialog/mclose" 33 #2a6912bcfeee
+* "step 208: mouse on chatdialog/mignore/BUTTON03" 33 #b2a980db8f1c
+* "step 208: click chatdialog/mignore/BUTTON03" 32 #116e81cda809
+* "step 209: " 33 #2a6912bcfeee
+* "step 210: " 33 #a80863f987d3
+* "step 211: list" 55 #9c58d7605a71
+* "step 212: " 56 #0ac9baad1725
+* "step 213: mouse on chatdialog/mignore/scrollthumb" 55 #0ea149f8e053
+* "step 213: click chatdialog/mignore/scrollthumb" 54 #75875b611d77
+* "step 214: wheel chatdialog/mignore/row/5" 56 #310eea8b73f8
+* "step 215: mouse on chatdialog/mignore/row/2" 56 #e3d5b0e76a06
+* "step 215: click chatdialog/mignore/row/2" 56 #50e6aaf15e63
+* "step 216: " 57 #73a29db909d7
+* "step 217: " 58 #dacd40e9aa4b
+* "step 218: mouse on chatdialog/mignore/BUTTON02" 57 #8a532670fc28
+* "step 218: click chatdialog/mignore/BUTTON02" 56 #50e6aaf15e63
+* "step 219: drag chatdialog/mignore/scrollthumb" 54 #a9a7078ef450
+* "step 219: drag chatdialog/mignore/scrollthumb" 56 #5011d34c66aa
+* "step 219: drag chatdialog/mignore/scrollthumb" 54 #a9a7078ef450
+* "step 219: drag chatdialog/mignore/scrollthumb" 56 #5011d34c66aa
+* "step 219: drag chatdialog/mignore/scrollthumb" 56 #7da44cb1a12e
+* "step 220: " 57 #913f707585b5
+* "step 221: mouse on chatdialog/mignore/row/3" 58 #e2bf857298fc
+* "step 221: click chatdialog/mignore/row/3" 56 #81fad2215179
+* "step 222: mouse on chatdialog/mignore/row/1" 58 #55068a35c89c
+* "step 222: click chatdialog/mignore/row/1" 56 #6f031e31df30
+* "step 223: mouse on chatdialog/mignore/scrolltrack" 57 #bbae6dd0d77e
+* "step 223: click chatdialog/mignore/scrolltrack" 54 #b98ce92ed19b
+* "step 224: drag chatdialog/mignore/scrollthumb" 54 #a9a7078ef450
+* "step 224: drag chatdialog/mignore/scrollthumb" 54 #a9a7078ef450
+* "step 224: drag chatdialog/mignore/scrollthumb" 56 #b14d2e127f6d
+* "step 224: drag chatdialog/mignore/scrollthumb" 56 #8d476add2f56
+* "step 225: " 57 #93f5a41fba5c
+* "step 226: " 57 #aac1ee25f1f5
+* "step 227: mouse on chatdialog/mignore/row/7" 58 #e010abaec31a
+* "step 227: click chatdialog/mignore/row/7" 56 #59d05cdb532a
+* "step 228: mouse on chatdialog/mignore/row/5" 58 #90ba9dd3992f
+* "step 228: click chatdialog/mignore/row/5" 56 #1b82047b83c4
+* "step 229: mouse on chatdialog/mignore/row/1" 58 #c2d78dc80e3f
+* "step 229: click chatdialog/mignore/row/1" 56 #6f031e31df30
+* "step 230: mouse on chatdialog/mignore/row/3" 58 #55aa92cde916
+* "step 230: click chatdialog/mignore/row/3" 56 #81fad2215179
+* "step 231: mouse on chatdialog/mignore/scrollthumb" 57 #1521b8617f54
+* "step 231: click chatdialog/mignore/scrollthumb" 56 #81fad2215179
+* "step 232: wheel chatdialog/mignore/BUTTON01" 57 #2dbd918eab72
+* "step 233: wheel chatdialog/mignore/BUTTON02" 57 #aaefea5d9c1f
+* "step 234: mouse on chatdialog/mignore/row/4" 58 #66ed7e3576d9
+* "step 234: click chatdialog/mignore/row/4" 56 #da4c8520c9b4
+* "step 235: list" 54 #374e91a11f29
+* "step 236: " 56 #8475180b9a30
+* "step 237: " 56 #19775b944f2f
+* "step 238: wheel chatdialog/mignore/row/3" 56 #3feb10a06407
+* "step 239: mouse on chatdialog/mignore/BUTTON03" 55 #a95b0a6f9cb8
+* "step 239: click chatdialog/mignore/BUTTON03" 54 #374e91a11f29
+* "step 240: mouse on chatdialog/mignore/row/9" 56 #593b3c3134a1
+* "step 240: click chatdialog/mignore/row/9" 54 #374e91a11f29
+* "step 241: wheel chatdialog/mignore/row/7" 56 #afefd79aaaf8
+* "step 242: mouse on chatdialog/mignore/scrollthumb" 55 #2bc47d5da2a3
+* "step 242: click chatdialog/mignore/scrollthumb" 54 #374e91a11f29
+* "step 243: " 56 #19775b944f2f
+* "step 244: list" 44 #ae796676179b
+* "step 245: mouse on chatdialog/mignore/row/3" 44 #d95157ce94e1
+* "step 245: click chatdialog/mignore/row/3" 44 #deb0d66c5185
+* "step 246: mouse on chatdialog/mignore/row/1" 46 #a3d2069dc106
+* "step 246: click chatdialog/mignore/row/1" 44 #95aeef9d61dd
+* "step 247: mouse on chatdialog/mignore/row/2" 46 #35ff5711a31b
+* "step 247: click chatdialog/mignore/row/2" 44 #cb6ce59e35c6
+* "step 248: mouse on chatdialog/mignore/row/2" 45 #d1c8d46ba2ae
+* "step 248: click chatdialog/mignore/row/2" 44 #cb6ce59e35c6
+* "step 249: list" 54 #6e1eced13174
+- 12407 more #e15cec58da61
+--
+> "asks"
+  EnbOwnChatDialog 381,213 262x220
+  frame Window 381,213 262x220 by 0.75
+  picture 85x18 #11af2df28183 386,221 85x18
+  picture 18x18 #a37277aab3a5 618,220 18x18
+  frame Info 388.5,241.5 247x160 by 0.75
+  picture 185x17 #fb74d72917ec 392,242 185x17
+  picture 70x18 #edefa5f405f6 388,408 70x18
+  picture 58x17 #c2e06064cc24 394,409 58x17
+  picture 90x18 #1203e71b2ef2 462,408 90x18 opacity 0.55
+  picture 78x17 #09ec54cc3d88 468,409 78x17
+  picture 81x18 #b15ff13765f9 554,408 81x18 opacity 0.55
+  picture 69x17 #f656159da896 560,409 69x17
+  place 1/0 381,213 262x220 None
+  place -2/0 618,220 18x18 None "Close"
+  place 3/2 388,408 70x18 None
+  place 3/3 462,408 90x18 None
+  place 3/4 554,408 81x18 None
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- ["23 -|-|"]
+> "step 0: "
+  =3
+  picture 18x18 #5dfd57c120c0 618,220 18x18
+  =6
+  picture 81x18 #b15ff13765f9 554,408 81x18
+  picture 69x17 #05aae6ec3427 560,409 69x17
+  =5
+  mouse on -2/0 "Close"
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- []
+> "step 1: list"
+  =5
+  picture 117x17 #516b250f7eb8 392,242 117x17
+  =4
+  picture 81x18 #b15ff13765f9 554,408 81x18 opacity 0.55
+  picture 69x17 #f656159da896 560,409 69x17
+  =6
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- []
+> "step 2: "
+  =18
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- []
+* "step 3: " 18 #858fe727c031
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- []
+* "step 4: drag chatdialog/block" 17 #cf67ef630c22
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 762, Y 151, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 998, Y 158, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 770, Y 346, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 842, Y 346, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 936, Y 346, Width 81, Height 18)
+* "step 4: drag chatdialog/block" 18 #c396a2c94ebc
+- 2
+- 9
+- "chatdialog/block"
+* "step 5: mouse on chatdialog/mignore/BUTTON03" 18 #68bc253710d2
+* "step 5: click chatdialog/mignore/BUTTON03" 17 #cf67ef630c22
+* "step 6: drag chatdialog/block" 17 #0cfef5fc2756
+* "step 6: drag chatdialog/block" 18 #95a7c9c62b6a
+* "step 7: " 18 #f6cabdf758bc
+* "step 8: wheel chatdialog/mignore/BUTTON02" 18 #8512c73677c6
+* "step 9: mouse on chatdialog/block" 18 #95a7c9c62b6a
+* "step 9: click chatdialog/block" 17 #0cfef5fc2756
+* "step 10: mouse on chatdialog/mignore/BUTTON03" 18 #442ec4a3d17a
+* "step 10: click chatdialog/mignore/BUTTON03" 17 #0cfef5fc2756
+* "step 11: list" 31 #28b7061e1060
+* "step 12: wheel chatdialog/block" 32 #70d6624dbc48
+* "step 13: mouse on chatdialog/mignore/row/1" 33 #c442c35ba7ee
+* "step 13: click chatdialog/mignore/row/1" 33 #49707f77a824
+* "step 14: list" 21 #796ee1c0ffdd
+* "step 15: mouse on chatdialog/mignore/BUTTON03" 22 #26579736e4a7
+* "step 15: click chatdialog/mignore/BUTTON03" 21 #192dbc214703
+* "step 16: mouse on chatdialog/mignore/row/1" 23 #2fdae5081c0f
+* "step 16: click chatdialog/mignore/row/1" 23 #94e9735a3f29
+* "step 17: wheel chatdialog/block" 24 #eeb121eb90b4
+* "step 18: mouse on chatdialog/mclose" 24 #f85c6d132e8a
+* "asks" 18 #d93c635a3d37
+* "step 18: click chatdialog/mclose" 18 #d93c635a3d37
+* "step 19: mouse on chatdialog/mignore/BUTTON02" 18 #c81e204b5e4f
+* "step 19: click chatdialog/mignore/BUTTON02" 17 #01eacecce19c
+* "step 20: mouse on chatdialog/mignore/BUTTON03" 18 #d333776549a8
+* "step 20: click chatdialog/mignore/BUTTON03" 17 #01eacecce19c
+* "step 21: " 18 #c81e204b5e4f
+* "step 22: " 18 #6d9a9d893760
+* "step 23: mouse on chatdialog/mclose" 18 #d93c635a3d37
+* "asks" 18 #d93c635a3d37
+* "step 23: click chatdialog/mclose" 18 #d93c635a3d37
+* "step 24: " 18 #d93c635a3d37
+* "step 25: mouse on chatdialog/mignore/BUTTON03" 18 #d333776549a8
+* "step 25: click chatdialog/mignore/BUTTON03" 17 #01eacecce19c
+* "step 26: mouse on chatdialog/mignore/BUTTON01" 18 #6d9a9d893760
+* "step 26: click chatdialog/mignore/BUTTON01" 26 #7d0a31b870b8
+* "step 27: " 27 #2e158387c72f
+* "step 28: mouse on chatdialog/mignore/BUTTON01" 27 #2e158387c72f
+* "step 28: click chatdialog/mignore/BUTTON01" 26 #6811dad082d6
+* "step 29: drag chatdialog/block" 26 #c2b8977fc73c
+* "step 29: drag chatdialog/block" 27 #f3a0c0110187
+* "step 30: wheel chatdialog/mclose" 27 #94a238f28c20
+* "step 31: " 27 #94a238f28c20
+* "step 32: " 27 #181351ad9600
+* "step 33: list" 31 #cf3c8cc455e3
+* "step 34: list" 48 #f9ac6e23bfa4
+* "step 35: mouse on chatdialog/mclose" 48 #1d73e163f41b
+* "asks" 18 #183ad2aa694f
+* "step 35: click chatdialog/mclose" 18 #183ad2aa694f
+* "step 36: mouse on chatdialog/block" 18 #183ad2aa694f
+* "step 36: click chatdialog/block" 17 #cb8f155916ae
+* "step 37: mouse on chatdialog/mignore/BUTTON03" 18 #dcb7441b85c3
+* "step 37: click chatdialog/mignore/BUTTON03" 17 #cb8f155916ae
+* "step 38: mouse on chatdialog/mignore/BUTTON03" 18 #dcb7441b85c3
+* "step 38: click chatdialog/mignore/BUTTON03" 17 #cb8f155916ae
+* "step 39: wheel chatdialog/mignore/BUTTON02" 18 #a03c20c8b3f5
+* "step 40: " 18 #dde401e9b53e
+* "step 41: mouse on chatdialog/block" 18 #183ad2aa694f
+* "step 41: click chatdialog/block" 17 #cb8f155916ae
+* "step 42: list" 45 #5ce2940887fc
+* "step 43: mouse on chatdialog/mignore/row/7" 47 #c18e2d3b3705
+* "step 43: click chatdialog/mignore/row/7" 47 #8e2150d4886a
+* "step 44: wheel chatdialog/mignore/row/8" 49 #648709b29585
+* "step 45: mouse on chatdialog/mignore/row/1" 49 #37fcaa17c0e2
+* "step 45: click chatdialog/mignore/row/1" 47 #43d802ce8047
+* "step 46: wheel chatdialog/mclose" 48 #8e3fee05eb2b
+* "step 47: wheel chatdialog/mignore/row/1" 48 #831dc7be2246
+* "step 48: " 49 #a6705e1b5106
+* "step 49: " 48 #8e3fee05eb2b
+* "step 50: mouse on chatdialog/mignore/BUTTON01" 48 #3ee2618f9ddc
+* "step 50: click chatdialog/mignore/BUTTON01" 56 #9c93fa3ac148
+* "step 51: wheel chatdialog/mignore/row/1" 57 #bc5231778a6b
+* "step 52: " 57 #bc5231778a6b
+* "step 53: mouse on chatdialog/mignore/row/2" 58 #499ef6e9677b
+* "step 53: click chatdialog/mignore/row/2" 56 #02f5d70e5904
+* "step 54: mouse on chatdialog/mignore/cancel" 57 #00423a78e2eb
+* "step 54: click chatdialog/mignore/cancel" 47 #0cc955eb61ad
+* "step 55: drag chatdialog/mignore/scrollthumb" 47 #87d027186060
+* "step 55: drag chatdialog/mignore/scrollthumb" 47 #43d802ce8047
+* "step 56: wheel chatdialog/mignore/scrollthumb" 48 #9ccc71b49eb3
+* "step 57: wheel chatdialog/mignore/row/1" 48 #47f70ab7ecd0
+* "step 58: mouse on chatdialog/mignore/BUTTON01" 48 #3182651168a7
+* "step 58: click chatdialog/mignore/BUTTON01" 56 #02f5d70e5904
+* "step 59: mouse on chatdialog/mignore/BUTTON02" 57 #026abd59ce02
+* "step 59: click chatdialog/mignore/BUTTON02" 56 #02f5d70e5904
+* "step 60: mouse on chatdialog/mignore/scrollthumb" 57 #f1c3c764295f
+* "step 60: click chatdialog/mignore/scrollthumb" 56 #02f5d70e5904
+* "step 61: wheel chatdialog/mignore/row/4" 58 #d057cc68d694
+* "step 62: mouse on chatdialog/mignore/scrollthumb" 57 #7fac39ebc124
+* "step 62: click chatdialog/mignore/scrollthumb" 56 #9c93fa3ac148
+* "step 63: " 57 #a01af42e1560
+* "step 64: mouse on chatdialog/mignore/BUTTON02" 57 #8623a96345eb
+* "step 64: click chatdialog/mignore/BUTTON02" 56 #9c93fa3ac148
+* "step 65: drag chatdialog/mignore/scrollthumb" 56 #8675ddeacdba
+* "step 65: drag chatdialog/mignore/scrollthumb" 56 #9c93fa3ac148
+* "step 66: wheel chatdialog/mignore/cancel" 57 #7772898e7692
+* "step 67: " 57 #19f659169595
+* "step 68: wheel chatdialog/mignore/BUTTON03" 57 #19f659169595
+* "step 69: wheel chatdialog/mignore/BUTTON03" 57 #19f659169595
+* "step 70: mouse on chatdialog/mignore/input" 57 #7f3b8b23246e
+* "step 70: click chatdialog/mignore/input" 56 #1bd5edcd1566
+* "step 71: mouse on chatdialog/mclose" 57 #6eaa441e9433
+* "asks" 17 #cb8f155916ae
+* "step 71: click chatdialog/mclose" 17 #cb8f155916ae
+* "step 72: " 18 #a03c20c8b3f5
+* "step 73: wheel chatdialog/mignore/BUTTON01" 18 #fbf7bf9c88f6
+* "step 74: mouse on chatdialog/mignore/BUTTON03" 18 #dcb7441b85c3
+* "step 74: click chatdialog/mignore/BUTTON03" 17 #cb8f155916ae
+* "step 75: mouse on chatdialog/mignore/BUTTON02" 18 #a03c20c8b3f5
+* "step 75: click chatdialog/mignore/BUTTON02" 17 #cb8f155916ae
+* "step 76: wheel chatdialog/mignore/BUTTON01" 18 #fbf7bf9c88f6
+* "step 77: mouse on chatdialog/mignore/BUTTON03" 18 #dcb7441b85c3
+* "step 77: click chatdialog/mignore/BUTTON03" 17 #cb8f155916ae
+* "step 78: " 18 #dde401e9b53e
+* "step 79: mouse on chatdialog/mignore/BUTTON01" 18 #fbf7bf9c88f6
+* "step 79: click chatdialog/mignore/BUTTON01" 26 #c2b8977fc73c
+* "step 80: wheel chatdialog/mignore/input" 27 #181351ad9600
+* "step 81: mouse on chatdialog/mignore/BUTTON03" 27 #ab2ae0f85eba
+* "step 81: click chatdialog/mignore/BUTTON03" 26 #c2b8977fc73c
+* "step 82: " 27 #181351ad9600
+* "step 83: mouse on chatdialog/block" 27 #f3a0c0110187
+* "step 83: click chatdialog/block" 26 #c2b8977fc73c
+* "step 84: mouse on chatdialog/mignore/BUTTON02" 27 #bd362f440e0c
+* "step 84: click chatdialog/mignore/BUTTON02" 26 #f34ac58356e3
+* "step 85: mouse on chatdialog/mignore/BUTTON02" 27 #bd362f440e0c
+* "step 85: click chatdialog/mignore/BUTTON02" 26 #c2b8977fc73c
+* "step 86: list" 54 #02e9ce15d2e6
+* "step 87: mouse on chatdialog/mignore/scrollthumb" 55 #46b6f188f712
+* "step 87: click chatdialog/mignore/scrollthumb" 54 #02e9ce15d2e6
+* "step 88: mouse on chatdialog/mignore/scrollthumb" 55 #46b6f188f712
+* "step 88: click chatdialog/mignore/scrollthumb" 54 #02e9ce15d2e6
+* "step 89: mouse on chatdialog/mignore/scrollthumb" 55 #46b6f188f712
+* "step 89: click chatdialog/mignore/scrollthumb" 54 #02e9ce15d2e6
+* "step 90: mouse on chatdialog/mignore/row/9" 56 #298acc7cc2ed
+* "step 90: click chatdialog/mignore/row/9" 56 #789857c5f8f2
+* "step 91: " 58 #79e765cbc121
+* "step 92: mouse on chatdialog/mignore/row/2" 58 #c8f6211cb19c
+* "step 92: click chatdialog/mignore/row/2" 56 #789857c5f8f2
+* "step 93: mouse on chatdialog/mclose" 57 #6e11654e805e
+* "asks" 18 #dde401e9b53e
+* "step 93: click chatdialog/mclose" 18 #dde401e9b53e
+* "step 94: mouse on chatdialog/block" 18 #183ad2aa694f
+* "step 94: click chatdialog/block" 17 #cb8f155916ae
+* "step 95: list" 45 #1027a7086c50
+* "step 96: wheel chatdialog/mignore/row/5" 47 #268ff08a0e42
+* "step 97: mouse on chatdialog/mignore/scrollthumb" 46 #3c501790a95b
+* "step 97: click chatdialog/mignore/scrollthumb" 45 #1027a7086c50
+* "step 98: mouse on chatdialog/mignore/row/8" 47 #c8a5b5f0710f
+* "step 98: click chatdialog/mignore/row/8" 47 #39acf4b41d75
+* "step 99: " 48 #c8aaadd06346
+* "step 100: mouse on chatdialog/mignore/row/6" 49 #664b6da61cb4
+* "step 100: click chatdialog/mignore/row/6" 47 #36baa5bb3b0d
+* "step 101: drag chatdialog/mignore/scrollthumb" 45 #a5dc064da9dc
+* "step 101: drag chatdialog/mignore/scrollthumb" 47 #3b5285624adb
+* "step 101: drag chatdialog/mignore/scrollthumb" 45 #b5d2ecf52412
+* "step 101: drag chatdialog/mignore/scrollthumb" 45 #7b0843aaa32e
+* "step 101: drag chatdialog/mignore/scrollthumb" 45 #46fc1d4fa639
+* "step 102: drag chatdialog/mignore/scrollthumb" 47 #3b5285624adb
+* "step 102: drag chatdialog/mignore/scrollthumb" 47 #3b5285624adb
+* "step 102: drag chatdialog/mignore/scrollthumb" 47 #36baa5bb3b0d
+* "step 103: " 49 #a333f03e9b27
+* "step 104: " 48 #c5ef277ba56f
+* "step 105: wheel chatdialog/mignore/row/3" 48 #60b84f9b2934
+* "step 106: " 48 #7884a863a925
+* "step 107: drag chatdialog/mignore/scrollthumb" 47 #3b5285624adb
+* "step 107: drag chatdialog/mignore/scrollthumb" 47 #3b5285624adb
+* "step 107: drag chatdialog/mignore/scrollthumb" 47 #36baa5bb3b0d
+* "step 108: mouse on chatdialog/mignore/row/9" 49 #332a4d578b2c
+* "step 108: click chatdialog/mignore/row/9" 47 #f865789fd67b
+* "step 109: " 49 #d9d8f0695e28
+* "step 110: wheel chatdialog/mignore/BUTTON01" 48 #9ab6843b5e58
+* "step 111: mouse on chatdialog/mignore/row/8" 49 #6f7fa4a03deb
+* "step 111: click chatdialog/mignore/row/8" 47 #36baa5bb3b0d
+* "step 112: " 48 #7d4feed5b812
+* "step 113: wheel chatdialog/mclose" 48 #c8aaadd06346
+* "step 114: wheel chatdialog/mignore/row/3" 49 #7353e1983de5
+* "step 115: " 49 #b2d02418fb50
+* "step 116: " 48 #c8aaadd06346
+* "step 117: mouse on chatdialog/mignore/row/9" 49 #332a4d578b2c
+* "step 117: click chatdialog/mignore/row/9" 47 #f865789fd67b
+* "step 118: " 48 #af6be76abb73
+* "step 119: mouse on chatdialog/mignore/row/6" 49 #7673924c0322
+* "step 119: click chatdialog/mignore/row/6" 47 #71889aff3c2f
+* "step 120: list" 45 #bdc931e8aaf8
+* "step 121: mouse on chatdialog/mignore/row/4" 47 #2fe7442fa870
+* "step 121: click chatdialog/mignore/row/4" 47 #d82388181358
+* "step 122: list" 36 #3a841d9cef0c
+* "step 123: wheel chatdialog/mclose" 37 #db12e356b594
+* "step 124: " 38 #e2d55ec1c534
+* "step 125: wheel chatdialog/mignore/row/1" 38 #62d93281973f
+* "step 126: wheel chatdialog/mignore/BUTTON01" 37 #c59c83e9a92d
+* "step 127: mouse on chatdialog/mignore/row/3" 38 #be7e0f4abc45
+* "step 127: click chatdialog/mignore/row/3" 38 #50bba9db2faa
+* "step 128: wheel chatdialog/mignore/row/0" 40 #6b7d2771acdd
+* "step 129: mouse on chatdialog/mignore/row/6" 40 #c5da174d4be9
+* "step 129: click chatdialog/mignore/row/6" 38 #50bba9db2faa
+* "step 130: mouse on chatdialog/mignore/row/6" 40 #c5da174d4be9
+* "step 130: click chatdialog/mignore/row/6" 38 #35c5393b9698
+* "step 131: " 40 #8ead3bed8509
+* "step 132: mouse on chatdialog/mignore/row/7" 40 #14b74dc6b651
+* "step 132: click chatdialog/mignore/row/7" 38 #af5cadb5130a
+* "step 133: mouse on chatdialog/mignore/row/0" 40 #ce9ad6b3a0d4
+* "step 133: click chatdialog/mignore/row/0" 38 #4c2bca7df864
+* "step 134: " 40 #d940b09fe783
+* "step 135: mouse on chatdialog/mignore/row/5" 40 #db0a3f0d7d94
+* "step 135: click chatdialog/mignore/row/5" 38 #126e8b55f88a
+* "step 136: " 39 #f7982caca80b
+* "step 137: mouse on chatdialog/mignore/row/3" 40 #644519d478bc
+* "step 137: click chatdialog/mignore/row/3" 38 #50bba9db2faa
+* "step 138: list" 45 #c0aa568e14ef
+* "step 139: mouse on chatdialog/mignore/row/2" 47 #0d4da412d93b
+* "step 139: click chatdialog/mignore/row/2" 47 #38cb7782b73d
+* "step 140: list" 45 #09212d05bd60
+* "step 141: mouse on chatdialog/mignore/row/9" 47 #d7ba9915de4e
+* "step 141: click chatdialog/mignore/row/9" 47 #bab83027a39b
+* "step 142: mouse on chatdialog/mignore/BUTTON03" 48 #1f57a683c201
+* "step 142: click chatdialog/mignore/BUTTON03" 47 #bab83027a39b
+* "step 143: mouse on chatdialog/mignore/row/7" 49 #e6b41e04d9f1
+* "step 143: click chatdialog/mignore/row/7" 47 #f5e6104e1b5c
+* "step 144: mouse on chatdialog/mclose" 48 #e0c08c4940f7
+* "asks" 18 #dde401e9b53e
+* "step 144: click chatdialog/mclose" 18 #dde401e9b53e
+* "step 145: " 18 #dde401e9b53e
+* "step 146: mouse on chatdialog/mignore/BUTTON01" 18 #fbf7bf9c88f6
+* "step 146: click chatdialog/mignore/BUTTON01" 26 #c2b8977fc73c
+* "step 147: " 27 #94a238f28c20
+* "step 148: mouse on chatdialog/mignore/confirm" 27 #9bb536db5d1d
+* "step 148: click chatdialog/mignore/confirm" 17 #cb8f155916ae
+* "step 149: mouse on chatdialog/mignore/BUTTON02" 18 #a03c20c8b3f5
+* "step 149: click chatdialog/mignore/BUTTON02" 17 #cb8f155916ae
+* "step 150: list" 45 #1682bfd24661
+* "step 151: mouse on chatdialog/block" 46 #41e28c87d994
+* "step 151: click chatdialog/block" 45 #1682bfd24661
+* "step 152: " 47 #14217c55a6d4
+* "step 153: list" 27 #b27babc22d67
+* "step 154: mouse on chatdialog/mignore/row/3" 28 #569564abcd61
+* "step 154: click chatdialog/mignore/row/3" 26 #8bf70f7bf7ad
+* "step 155: wheel chatdialog/mignore/row/3" 28 #569564abcd61
+* "step 156: mouse on chatdialog/mignore/BUTTON01" 27 #04a9da4f1b3e
+* "step 156: click chatdialog/mignore/BUTTON01" 35 #45f846d90287
+* "step 157: wheel chatdialog/mignore/row/3" 37 #42a6ea700ab0
+* "step 158: wheel chatdialog/mignore/confirm" 36 #c5b383c3c12e
+* "step 159: mouse on chatdialog/mignore/row/1" 37 #79110fc31573
+* "step 159: click chatdialog/mignore/row/1" 37 #be0564f022e9
+* "step 160: " 38 #9337018493c0
+* "step 161: wheel chatdialog/mignore/BUTTON02" 38 #a038e861bec9
+* "step 162: " 38 #b98bcfb403d8
+* "step 163: mouse on chatdialog/mignore/row/2" 39 #1a65dc30c221
+* "step 163: click chatdialog/mignore/row/2" 37 #15b2a9066f26
+* "step 164: " 39 #918bc1ac0202
+* "step 165: mouse on chatdialog/mignore/row/2" 38 #6cdc23289d2d
+* "step 165: click chatdialog/mignore/row/2" 37 #15b2a9066f26
+* "step 166: mouse on chatdialog/mignore/cancel" 38 #a75215ff7475
+* "step 166: click chatdialog/mignore/cancel" 28 #df20923cdb6f
+* "step 167: " 29 #234b99d2bc5c
+* "step 168: " 29 #cc4d821cc2ee
+* "step 169: wheel chatdialog/mignore/BUTTON03" 29 #5ce7c22cd5a2
+* "step 170: " 29 #b325dd02137b
+* "step 171: wheel chatdialog/mignore/BUTTON01" 29 #775026e571cd
+* "step 172: wheel chatdialog/mignore/BUTTON03" 29 #5ce7c22cd5a2
+* "step 173: mouse on chatdialog/mignore/BUTTON02" 29 #b325dd02137b
+* "step 173: click chatdialog/mignore/BUTTON02" 28 #df20923cdb6f
+* "step 174: mouse on chatdialog/mignore/BUTTON03" 29 #5ce7c22cd5a2
+* "step 174: click chatdialog/mignore/BUTTON03" 28 #df20923cdb6f
+* "step 175: drag chatdialog/block" 28 #eab35e31b32e
+* "step 175: drag chatdialog/block" 28 #15c97fdef379
+* "step 175: drag chatdialog/block" 28 #0d6007a89c39
+* "step 175: drag chatdialog/block" 29 #9894c1849359
+* "step 176: list" 27 #61ebe86bf54c
+* "step 177: " 27 #65578f24a77c
+* "step 178: mouse on chatdialog/mignore/BUTTON01" 27 #65578f24a77c
+* "step 178: click chatdialog/mignore/BUTTON01" 35 #20dd4a8fc1cb
+* "step 179: mouse on chatdialog/mignore/cancel" 36 #58b1495fdac9
+* "step 179: click chatdialog/mignore/cancel" 35 #20dd4a8fc1cb
+* "step 180: " 36 #82156e9dbd09
+* "step 181: list" 55 #3ceacce0cc13
+* "step 182: mouse on chatdialog/mignore/confirm" 55 #a6acfb1fb8cb
+* "step 182: click chatdialog/mignore/confirm" 45 #64467f350de1
+* "step 183: mouse on chatdialog/mignore/row/1" 47 #a9706ee1e8e2
+* "step 183: click chatdialog/mignore/row/1" 47 #3e75d5a0f909
+* "step 184: list" 45 #20ef8bf4704f
+* "step 185: wheel chatdialog/mignore/scrollthumb" 46 #0b41f7e19cc4
+* "step 186: mouse on chatdialog/mignore/BUTTON03" 46 #c1cf933eb3f6
+* "step 186: click chatdialog/mignore/BUTTON03" 45 #20ef8bf4704f
+* "step 187: mouse on chatdialog/mignore/row/3" 47 #5447b8db1a98
+* "step 187: click chatdialog/mignore/row/3" 47 #054be6d64762
+* "step 188: mouse on chatdialog/mignore/BUTTON02" 48 #9064eda6d436
+* "step 188: click chatdialog/mignore/BUTTON02" 47 #054be6d64762
+* "step 189: wheel chatdialog/mignore/row/5" 49 #aa7b6053bdba
+* "step 190: mouse on chatdialog/mignore/row/5" 49 #aa7b6053bdba
+* "step 190: click chatdialog/mignore/row/5" 47 #8547bed24a9f
+* "step 191: mouse on chatdialog/mignore/scrollthumb" 48 #c1626a7418fe
+* "step 191: click chatdialog/mignore/scrollthumb" 47 #8547bed24a9f
+* "step 192: mouse on chatdialog/mignore/row/10" 49 #bd1c3eb2be51
+* "step 192: click chatdialog/mignore/row/10" 47 #6dc7e63c050c
+* "step 193: wheel chatdialog/mignore/scrollthumb" 48 #9e9644eb9641
+* "step 194: mouse on chatdialog/mignore/BUTTON03" 48 #ef0cea9df922
+* "step 194: click chatdialog/mignore/BUTTON03" 47 #6dc7e63c050c
+* "step 195: wheel chatdialog/mignore/row/7" 49 #858bd5be9e7b
+* "step 196: " 49 #ce56e4d09e2e
+* "step 197: mouse on chatdialog/mignore/scrollthumb" 48 #720e6c64f601
+* "step 197: click chatdialog/mignore/scrollthumb" 47 #fddf30e29379
+* "step 198: mouse on chatdialog/mignore/BUTTON01" 48 #34fe339f7e0a
+* "step 198: click chatdialog/mignore/BUTTON01" 56 #217d9f99f273
+* "step 199: wheel chatdialog/mignore/input" 57 #a4cd9720701a
+* "step 200: wheel chatdialog/mignore/row/5" 58 #cbf4924cec02
+* "step 201: " 57 #237581416c8e
+* "step 202: mouse on chatdialog/mignore/scrollthumb" 57 #383a68cc9fd9
+* "step 202: click chatdialog/mignore/scrollthumb" 56 #2c763568cfba
+* "step 203: " 58 #044713ce9ac0
+* "step 204: wheel chatdialog/mignore/row/10" 57 #fae9796f0df6
+* "step 205: wheel chatdialog/mignore/row/7" 58 #8f202ba0772e
+* "step 206: list" 33 #bc170acc0829
+* "step 207: wheel chatdialog/mignore/row/1" 34 #a7351b8b3d65
+* "step 208: wheel chatdialog/mignore/row/2" 34 #e9baa03d4954
+* "step 209: mouse on chatdialog/mignore/BUTTON02" 33 #584bc8e30f62
+* "step 209: click chatdialog/mignore/BUTTON02" 32 #7a7f72a7a5fe
+* "step 210: mouse on chatdialog/mignore/row/2" 34 #e9baa03d4954
+* "step 210: click chatdialog/mignore/row/2" 34 #3b66840bd82f
+* "step 211: " 35 #77570ad4142e
+* "step 212: mouse on chatdialog/mignore/BUTTON02" 35 #64f4fe5b9f97
+* "step 212: click chatdialog/mignore/BUTTON02" 34 #1f8b8037be63
+* "step 213: drag chatdialog/block" 34 #a0087ffe473b
+* "step 213: drag chatdialog/block" 34 #47a417aeffbe
+* "step 213: drag chatdialog/block" 34 #3154b17a0210
+* "step 213: drag chatdialog/block" 34 #5b19639bb0a6
+* "step 213: drag chatdialog/block" 35 #f2938906f387
+* "step 214: " 35 #4143860014bf
+* "step 215: " 35 #332a54d7eedd
+* "step 216: wheel chatdialog/mignore/cancel" 35 #a20fbe952fa6
+* "step 217: wheel chatdialog/mignore/row/2" 35 #deb186e1690e
+* "step 218: " 35 #4143860014bf
+* "step 219: mouse on chatdialog/mignore/BUTTON02" 35 #2efbb66bc270
+* "step 219: click chatdialog/mignore/BUTTON02" 34 #5b19639bb0a6
+* "step 220: " 35 #4143860014bf
+* "step 221: " 35 #332a54d7eedd
+* "step 222: mouse on chatdialog/mignore/input" 35 #332a54d7eedd
+* "step 222: click chatdialog/mignore/input" 34 #5b19639bb0a6
+* "step 223: mouse on chatdialog/mignore/cancel" 35 #a20fbe952fa6
+* "step 223: click chatdialog/mignore/cancel" 25 #02c1d839fc3d
+* "step 224: mouse on chatdialog/mignore/row/1" 27 #e8db4d13d19b
+* "step 224: click chatdialog/mignore/row/1" 25 #73e6596d2552
+* "step 225: mouse on chatdialog/mignore/BUTTON01" 26 #7fe05fed0e76
+* "step 225: click chatdialog/mignore/BUTTON01" 34 #64b01a6f7bea
+* "step 226: list" 27 #bf5c679c43b7
+* "step 227: list" 27 #939ed2596695
+* "step 228: wheel chatdialog/mignore/BUTTON03" 28 #5cca77da8182
+* "step 229: wheel chatdialog/mignore/BUTTON02" 28 #27bf9e1f9344
+* "step 230: " 29 #0c8c9dbb3a88
+* "step 231: " 29 #0c8c9dbb3a88
+* "step 232: wheel chatdialog/mignore/BUTTON03" 28 #5cca77da8182
+* "step 233: " 28 #27bf9e1f9344
+* "step 234: mouse on chatdialog/block" 28 #242c18e35eee
+* "step 234: click chatdialog/block" 27 #939ed2596695
+* "step 235: " 28 #14314ed10d2b
+* "step 236: mouse on chatdialog/mignore/row/0" 29 #0c8c9dbb3a88
+* "step 236: click chatdialog/mignore/row/0" 29 #c0f5e2eefc9f
+* "step 237: " 30 #47b5c1da7372
+* "step 238: wheel chatdialog/mignore/row/0" 30 #f5feae6b8295
+* "step 239: list" 56 #1f2432928d06
+* "step 240: " 55 #87208900a9d5
+* "step 241: mouse on chatdialog/mignore/row/0" 56 #1f2432928d06
+* "step 241: click chatdialog/mignore/row/0" 56 #a9301e3e41bd
+* "step 242: wheel chatdialog/mignore/row/4" 58 #0a0ec9d3485f
+* "step 243: mouse on chatdialog/mignore/row/0" 57 #4533359e5866
+* "step 243: click chatdialog/mignore/row/0" 56 #a9301e3e41bd
+* "step 244: list" 54 #05b7f9694eef
+* "step 245: wheel chatdialog/block" 55 #b4b547a0f3f4
+* "step 246: mouse on chatdialog/mignore/input" 55 #d158a12b6dad
+* "step 246: click chatdialog/mignore/input" 54 #36b177d2c513
+* "step 247: mouse on chatdialog/mignore/row/9" 56 #cb686121bff8
+* "step 247: click chatdialog/mignore/row/9" 56 #a70777703159
+* "step 248: " 58 #7e2266e88907
+* "step 249: mouse on chatdialog/mignore/row/8" 58 #70d865e77795
+* "step 249: click chatdialog/mignore/row/8" 56 #31d976b24f49
+- 10727 more #de4c0ade21f3
+--
+> "asks"
+  EnbOwnChatDialog 384,213 255x220
+  frame Window 384,213 255x220 by 0.75
+  picture 104x18 #a456f8ce3e12 388,221 104x18
+  picture 18x18 #a37277aab3a5 614,220 18x18
+  frame Info 391.5,241.5 240x160 by 0.75
+  picture 167x17 #90cb74df4f0b 394,242 167x17
+  picture 37x18 #37f689deaf19 392,408 37x18 opacity 0.55
+  picture 25x17 #32e06e952209 398,409 25x17
+  picture 48x18 #b751229d9dd2 432,408 48x18 opacity 0.55
+  picture 36x17 #5c29ba966a27 438,409 36x17
+  picture 37x18 #37f689deaf19 482,408 37x18 opacity 0.55
+  picture 25x17 #5808781cc3fb 488,409 25x17
+  picture 39x18 #31c605d9f8e4 522,408 39x18 opacity 0.55
+  picture 27x17 #489a12268a16 528,409 27x17
+  picture 58x18 #749a81dd4c7d 564,408 58x18 opacity 0.55
+  picture 46x17 #f8864b0a3b50 570,409 46x17
+  place 1/0 384,213 255x220 None
+  place -2/0 614,220 18x18 None "Close"
+  place 3/2 392,408 37x18 None
+  place 3/3 432,408 48x18 None
+  place 3/4 482,408 37x18 None
+  place 3/5 522,408 39x18 None
+  place 3/6 564,408 58x18 None
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+- ["27 99|-|"]
+> "step 0: wheel chatdialog/mprivatemembers/BUTTON01"
+  =23
+  mouse on 3/2
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+- []
+> "step 1: "
+  =3
+  picture 18x18 #5dfd57c120c0 614,220 18x18
+  =19
+  mouse on -2/0 "Close"
+- 2
+- 13
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+- []
+> "step 2: list"
+  =5
+  picture 24x17 #ab0263b7c8d3 394,243 24x17
+  picture 1x1 #f8de494d620f 393,258 237x16
+  picture 25x17 #1047f099cc8d 394,259 25x17
+  picture 28x17 #57fa92b1a971 394,275 28x17
+  picture 37x18 #37f689deaf19 392,408 37x18 opacity 0.55
+  picture 25x17 #32e06e952209 398,409 25x17
+  picture 48x18 #b751229d9dd2 432,408 48x18 opacity 0.55
+  picture 36x17 #5c29ba966a27 438,409 36x17
+  picture 37x18 #37f689deaf19 482,408 37x18 opacity 0.55
+  picture 25x17 #5808781cc3fb 488,409 25x17
+  picture 39x18 #31c605d9f8e4 522,408 39x18 opacity 0.55
+  picture 27x17 #489a12268a16 528,409 27x17
+  picture 58x18 #749a81dd4c7d 564,408 58x18 opacity 0.55
+  picture 46x17 #f8864b0a3b50 570,409 46x17
+  place 1/0 384,213 255x220 None
+  place -2/0 614,220 18x18 None "Close"
+  place 2/0 391.5,242 240x16 None
+  place 2/1 391.5,258 240x16 None
+  place 2/2 391.5,274 240x16 None
+  place 3/2 392,408 37x18 None
+  place 3/3 432,408 48x18 None
+  place 3/4 482,408 37x18 None
+  place 3/5 522,408 39x18 None
+  place 3/6 564,408 58x18 None
+  mouse on -2/0 "Close"
+- 2
+- 16
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 32 #3dbc9168243b"
+- EnbUiRect(X 391.5, Y 242, Width 240, Height 16)
+- "a text of 32 #7a8a3ad8ab7c"
+- EnbUiRect(X 391.5, Y 258, Width 240, Height 16)
+- "a text of 32 #e96eec3c2911"
+- EnbUiRect(X 391.5, Y 274, Width 240, Height 16)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+- []
+* "step 3: mouse on chatdialog/mprivatemembers/BUTTON04" 30 #9d127e32c387
+- 2
+- 16
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+* "step 3: click chatdialog/mprivatemembers/BUTTON04" 29 #a613e5a5c86f
+* "step 4: mouse on chatdialog/mprivatemembers/BUTTON01" 30 #b007af835e44
+* "step 4: click chatdialog/mprivatemembers/BUTTON01" 29 #a613e5a5c86f
+* "step 5: mouse on chatdialog/mprivatemembers/BUTTON04" 30 #9d127e32c387
+* "step 5: click chatdialog/mprivatemembers/BUTTON04" 29 #a613e5a5c86f
+* "step 6: mouse on chatdialog/mprivatemembers/BUTTON03" 30 #a6560de4908e
+* "step 6: click chatdialog/mprivatemembers/BUTTON03" 29 #a613e5a5c86f
+* "step 7: wheel chatdialog/mprivatemembers/BUTTON01" 30 #b007af835e44
+* "step 8: mouse on chatdialog/mprivatemembers/row/1" 31 #6d5cb345ae10
+* "step 8: click chatdialog/mprivatemembers/row/1" 31 #e71d9ba13f93
+* "step 9: mouse on chatdialog/block" 32 #c7345ae8e7fc
+* "step 9: click chatdialog/block" 31 #e71d9ba13f93
+* "step 10: list" 42 #446af1f894da
+* "step 11: wheel chatdialog/mclose" 43 #b719c6ab3678
+* "step 12: wheel chatdialog/mprivatemembers/row/7" 44 #8524cf8b4d33
+* "step 13: mouse on chatdialog/mprivatemembers/BUTTON04" 43 #a380adc8c058
+* "step 13: click chatdialog/mprivatemembers/BUTTON04" 42 #446af1f894da
+* "step 14: mouse on chatdialog/mprivatemembers/row/5" 44 #9aea221b99e2
+* "step 14: click chatdialog/mprivatemembers/row/5" 44 #a53a5fb21592
+* "step 15: mouse on chatdialog/mprivatemembers/BUTTON02" 45 #f73507fbdf39
+* "step 15: click chatdialog/mprivatemembers/BUTTON02" 44 #a53a5fb21592
+* "step 16: mouse on chatdialog/mprivatemembers/BUTTON03" 45 #916dc38a4cfb
+* "step 16: click chatdialog/mprivatemembers/BUTTON03" 44 #a53a5fb21592
+* "step 17: list" 51 #697ccb7085a0
+* "step 18: list" 34 #8c400b7d67e6
+* "step 19: " 35 #f655891fd7ee
+* "step 20: wheel chatdialog/mprivatemembers/row/3" 36 #f5d5754b7b22
+* "step 21: wheel chatdialog/mprivatemembers/BUTTON01" 35 #39be91e1e625
+* "step 22: " 35 #c952d427a4b2
+* "step 23: mouse on chatdialog/block" 35 #16b1e6c5bfe4
+* "step 23: click chatdialog/block" 34 #8c400b7d67e6
+* "step 24: " 36 #42df684a2bf1
+* "step 25: mouse on chatdialog/mprivatemembers/row/4" 36 #79fd416144d0
+* "step 25: click chatdialog/mprivatemembers/row/4" 36 #579cf195c348
+* "step 26: mouse on chatdialog/mprivatemembers/row/2" 38 #b35728c09a7e
+* "step 26: click chatdialog/mprivatemembers/row/2" 36 #80297a7691d7
+* "step 27: " 37 #527b06bc50d7
+* "step 28: mouse on chatdialog/mprivatemembers/row/4" 38 #0bbbee20bdf0
+* "step 28: click chatdialog/mprivatemembers/row/4" 36 #579cf195c348
+* "step 29: mouse on chatdialog/mprivatemembers/row/1" 38 #2ac46fd6ea4d
+* "step 29: click chatdialog/mprivatemembers/row/1" 36 #7088a83d5c8f
+* "step 30: mouse on chatdialog/mprivatemembers/BUTTON03" 37 #f85c2b08cbd7
+* "step 30: click chatdialog/mprivatemembers/BUTTON03" 36 #7088a83d5c8f
+* "step 31: mouse on chatdialog/mprivatemembers/row/4" 38 #b9017bdea9d0
+* "step 31: click chatdialog/mprivatemembers/row/4" 36 #579cf195c348
+* "step 32: list" 47 #c61b2af24eb0
+* "step 33: wheel chatdialog/mprivatemembers/row/0" 49 #322b5cdeb795
+* "step 34: mouse on chatdialog/mprivatemembers/row/5" 49 #12fbaf4e928f
+* "step 34: click chatdialog/mprivatemembers/row/5" 49 #0465f1ee59a6
+* "step 35: mouse on chatdialog/mprivatemembers/row/6" 51 #379fa4af4c2d
+* "step 35: click chatdialog/mprivatemembers/row/6" 49 #1504930a740e
+* "step 36: mouse on chatdialog/mprivatemembers/BUTTON01" 50 #06c3022ff8ce
+* "step 36: click chatdialog/mprivatemembers/BUTTON01" 49 #1504930a740e
+* "step 37: " 51 #d26fb0648e8e
+* "step 38: " 50 #ef0b8f7a9c33
+* "step 39: wheel chatdialog/mprivatemembers/row/3" 51 #7f9549270fcd
+* "step 40: " 50 #df2ad8d7f0ca
+* "step 41: " 51 #dc86e09d948f
+* "step 42: " 50 #06c3022ff8ce
+* "step 43: drag chatdialog/block" 49 #0458203dfa9a
+* "step 43: drag chatdialog/block" 50 #e85dcf8fb77a
+* "step 44: mouse on chatdialog/mprivatemembers/BUTTON05" 50 #06c5ceb44b8c
+* "step 44: click chatdialog/mprivatemembers/BUTTON05" 49 #0458203dfa9a
+* "step 45: list" 47 #840e4cd1d48b
+* "step 46: mouse on chatdialog/mprivatemembers/row/2" 49 #523d7c8f60ad
+* "step 46: click chatdialog/mprivatemembers/row/2" 49 #ef197743d4cb
+* "step 47: mouse on chatdialog/mprivatemembers/row/2" 50 #c127ea489405
+* "step 47: click chatdialog/mprivatemembers/row/2" 49 #ef197743d4cb
+* "step 48: mouse on chatdialog/mprivatemembers/row/0" 51 #d5542a287348
+* "step 48: click chatdialog/mprivatemembers/row/0" 49 #4b4253627bcb
+* "step 49: mouse on chatdialog/mprivatemembers/BUTTON05" 50 #07341b1cf10e
+* "step 49: click chatdialog/mprivatemembers/BUTTON05" 49 #4b4253627bcb
+* "step 50: list" 51 #389e005f4d63
+* "step 51: wheel chatdialog/mprivatemembers/BUTTON01" 52 #ed8fcebf6351
+* "step 52: " 52 #e4152ac247a3
+* "step 53: mouse on chatdialog/mclose" 52 #0efa5cf1c06e
+* "asks" 24 #2d1d13db3a13
+* "step 53: click chatdialog/mclose" 24 #2d1d13db3a13
+* "step 54: " 24 #88d3c2386b19
+* "step 55: mouse on chatdialog/mprivatemembers/BUTTON01" 24 #cb9cd54fd4a6
+* "step 55: click chatdialog/mprivatemembers/BUTTON01" 23 #d6d7a4bd9dff
+* "step 56: mouse on chatdialog/mprivatemembers/BUTTON01" 24 #cb9cd54fd4a6
+* "step 56: click chatdialog/mprivatemembers/BUTTON01" 23 #d6d7a4bd9dff
+* "step 57: wheel chatdialog/block" 24 #30a3d4cb091c
+* "step 58: mouse on chatdialog/mprivatemembers/BUTTON03" 24 #60927b197f32
+* "step 58: click chatdialog/mprivatemembers/BUTTON03" 23 #d6d7a4bd9dff
+* "step 59: mouse on chatdialog/mprivatemembers/BUTTON02" 24 #04390e32bc8a
+* "step 59: click chatdialog/mprivatemembers/BUTTON02" 23 #d6d7a4bd9dff
+* "step 60: wheel chatdialog/mprivatemembers/BUTTON04" 24 #88d3c2386b19
+* "step 61: mouse on chatdialog/block" 24 #30a3d4cb091c
+* "step 61: click chatdialog/block" 23 #d6d7a4bd9dff
+* "step 62: mouse on chatdialog/mprivatemembers/BUTTON04" 24 #88d3c2386b19
+* "step 62: click chatdialog/mprivatemembers/BUTTON04" 23 #d6d7a4bd9dff
+* "step 63: " 24 #04390e32bc8a
+* "step 64: " 24 #cb9cd54fd4a6
+* "step 65: list" 52 #5a191ea53143
+* "step 66: wheel chatdialog/mprivatemembers/BUTTON04" 52 #920ad6974780
+* "step 67: " 52 #8e5d79e5f997
+* "step 68: " 53 #e2990b4c7144
+* "step 69: wheel chatdialog/mprivatemembers/scrollthumb" 52 #7e61faaaa093
+* "step 70: " 53 #709efce9ef87
+* "step 71: mouse on chatdialog/mprivatemembers/row/1" 53 #ab1b3a845d29
+* "step 71: click chatdialog/mprivatemembers/row/1" 53 #831c9d69e433
+* "step 72: mouse on chatdialog/mprivatemembers/BUTTON03" 54 #21e52d25a39c
+* "step 72: click chatdialog/mprivatemembers/BUTTON03" 53 #831c9d69e433
+* "step 73: wheel chatdialog/mprivatemembers/scrollthumb" 54 #9cffb08818a8
+* "step 74: list" 33 #0acc7e7bb211
+* "step 75: wheel chatdialog/block" 33 #678f33f4c39c
+* "step 76: " 34 #3eda50ce281e
+* "step 77: wheel chatdialog/mprivatemembers/row/3" 34 #ac153957fb35
+* "step 78: mouse on chatdialog/mprivatemembers/row/0" 34 #c994f4a28ba0
+* "step 78: click chatdialog/mprivatemembers/row/0" 34 #ab55064b1439
+* "step 79: list" 34 #da8da04b0bf7
+* "step 80: " 35 #6d21a567c180
+* "step 81: " 35 #81e65fb4386b
+* "step 82: wheel chatdialog/mprivatemembers/row/2" 36 #9cdf03f380b9
+* "step 83: list" 39 #16ef0db8cb53
+* "step 84: wheel chatdialog/mprivatemembers/BUTTON02" 38 #15b495b30751
+* "step 85: mouse on chatdialog/mprivatemembers/BUTTON02" 38 #15b495b30751
+* "step 85: click chatdialog/mprivatemembers/BUTTON02" 37 #b640368e209d
+* "step 86: " 38 #bd485872250b
+* "step 87: " 38 #bd485872250b
+* "step 88: list" 52 #7df5e4067577
+* "step 89: wheel chatdialog/mprivatemembers/row/1" 52 #db1e8852c4c3
+* "step 90: mouse on chatdialog/mprivatemembers/row/6" 53 #7607d7c813a9
+* "step 90: click chatdialog/mprivatemembers/row/6" 53 #a6c2685b5496
+* "step 91: mouse on chatdialog/mprivatemembers/row/10" 55 #8c88d563020d
+* "step 91: click chatdialog/mprivatemembers/row/10" 53 #c5014da42ade
+* "step 92: mouse on chatdialog/mprivatemembers/row/6" 55 #888af0d5e6a5
+* "step 92: click chatdialog/mprivatemembers/row/6" 53 #a6c2685b5496
+* "step 93: mouse on chatdialog/mprivatemembers/row/3" 55 #0fe1f653ebcc
+* "step 93: click chatdialog/mprivatemembers/row/3" 53 #1d25d2447548
+* "step 94: mouse on chatdialog/mprivatemembers/scrollthumb" 54 #7ed5c54f58ac
+* "step 94: click chatdialog/mprivatemembers/scrollthumb" 53 #1d25d2447548
+* "step 95: mouse on chatdialog/mprivatemembers/row/5" 55 #f5fa69640894
+* "step 95: click chatdialog/mprivatemembers/row/5" 53 #c297224591ab
+* "step 96: wheel chatdialog/mprivatemembers/BUTTON04" 54 #b3ddf39665eb
+* "step 97: mouse on chatdialog/mprivatemembers/row/5" 54 #23326072fb1e
+* "step 97: click chatdialog/mprivatemembers/row/5" 53 #c297224591ab
+* "step 98: wheel chatdialog/mprivatemembers/row/7" 55 #c40350eb892b
+* "step 99: mouse on chatdialog/mprivatemembers/row/8" 55 #8d730f331359
+* "step 99: click chatdialog/mprivatemembers/row/8" 53 #7214a6e3daf8
+* "step 100: mouse on chatdialog/mprivatemembers/row/13" 55 #b5630fa22482
+* "step 100: click chatdialog/mprivatemembers/row/13" 53 #94deeb3065c1
+* "step 101: mouse on chatdialog/mprivatemembers/BUTTON01" 54 #ee94b2469205
+* "step 101: click chatdialog/mprivatemembers/BUTTON01" 53 #94deeb3065c1
+* "step 102: list" 42 #6a2b7e9aa2fe
+* "step 103: mouse on chatdialog/mprivatemembers/BUTTON05" 43 #0af1a7ace065
+* "step 103: click chatdialog/mprivatemembers/BUTTON05" 42 #6a2b7e9aa2fe
+* "step 104: mouse on chatdialog/mprivatemembers/BUTTON03" 43 #fac97d3d8fd8
+* "step 104: click chatdialog/mprivatemembers/BUTTON03" 42 #6a2b7e9aa2fe
+* "step 105: " 43 #faba92967572
+* "step 106: mouse on chatdialog/mprivatemembers/BUTTON05" 43 #0af1a7ace065
+* "step 106: click chatdialog/mprivatemembers/BUTTON05" 42 #6a2b7e9aa2fe
+* "step 107: mouse on chatdialog/mprivatemembers/BUTTON04" 43 #403a3199a775
+* "step 107: click chatdialog/mprivatemembers/BUTTON04" 42 #6a2b7e9aa2fe
+* "step 108: " 44 #b2dab2675356
+* "step 109: wheel chatdialog/mprivatemembers/row/4" 44 #ffda2a823dd2
+* "step 110: mouse on chatdialog/mprivatemembers/BUTTON03" 43 #fac97d3d8fd8
+* "step 110: click chatdialog/mprivatemembers/BUTTON03" 42 #6a2b7e9aa2fe
+* "step 111: wheel chatdialog/mprivatemembers/row/2" 44 #b2dab2675356
+* "step 112: wheel chatdialog/mprivatemembers/BUTTON05" 43 #0af1a7ace065
+* "step 113: mouse on chatdialog/mprivatemembers/row/3" 44 #44015d1a62f6
+* "step 113: click chatdialog/mprivatemembers/row/3" 44 #26aa249da788
+* "step 114: wheel chatdialog/mprivatemembers/row/1" 46 #7d35d00a81c9
+* "step 115: wheel chatdialog/mprivatemembers/row/6" 46 #f037d5281361
+* "step 116: wheel chatdialog/mprivatemembers/BUTTON03" 45 #654f739bfa15
+* "step 117: wheel chatdialog/mprivatemembers/row/5" 46 #19608fe8e9ef
+* "step 118: mouse on chatdialog/mprivatemembers/row/1" 46 #7d35d00a81c9
+* "step 118: click chatdialog/mprivatemembers/row/1" 44 #26aa249da788
+* "step 119: wheel chatdialog/mclose" 45 #c8386554e64d
+* "step 120: mouse on chatdialog/mprivatemembers/row/3" 45 #71ddb5b8abcf
+* "step 120: click chatdialog/mprivatemembers/row/3" 44 #26aa249da788
+* "step 121: mouse on chatdialog/mprivatemembers/BUTTON04" 45 #719f11e955eb
+* "step 121: click chatdialog/mprivatemembers/BUTTON04" 44 #26aa249da788
+* "step 122: wheel chatdialog/mprivatemembers/row/7" 46 #9615b920fb37
+* "step 123: " 46 #298bb423eb60
+* "step 124: " 45 #719f11e955eb
+* "step 125: " 46 #7d35d00a81c9
+* "step 126: mouse on chatdialog/mprivatemembers/row/6" 46 #f037d5281361
+* "step 126: click chatdialog/mprivatemembers/row/6" 44 #b856c942f93b
+* "step 127: list" 51 #bf34dc23c32e
+* "step 128: " 52 #6bf667346624
+* "step 129: mouse on chatdialog/mprivatemembers/row/1" 53 #490ad88c2e89
+* "step 129: click chatdialog/mprivatemembers/row/1" 53 #1416497c7b73
+* "step 130: " 54 #82397c317d13
+* "step 131: mouse on chatdialog/mprivatemembers/scrollthumb" 54 #b2a50bc26ecf
+* "step 131: click chatdialog/mprivatemembers/scrollthumb" 53 #1416497c7b73
+* "step 132: wheel chatdialog/mprivatemembers/BUTTON02" 54 #d7a5da265a1f
+* "step 133: " 55 #fc109386c6a7
+* "step 134: wheel chatdialog/mclose" 54 #35f78cce189f
+* "step 135: mouse on chatdialog/mprivatemembers/row/9" 55 #052e92cea71a
+* "step 135: click chatdialog/mprivatemembers/row/9" 53 #be1c15d344e9
+* "step 136: " 54 #754e9074685a
+* "step 137: list" 52 #04f66758903d
+* "step 138: wheel chatdialog/mprivatemembers/scrollthumb" 52 #84756e75b438
+* "step 139: mouse on chatdialog/mprivatemembers/row/0" 53 #de409e9581fc
+* "step 139: click chatdialog/mprivatemembers/row/0" 53 #7f05bb207272
+* "step 140: list" 23 #9bcf0a13f912
+* "step 141: mouse on chatdialog/mprivatemembers/BUTTON03" 24 #424f94a01231
+* "step 141: click chatdialog/mprivatemembers/BUTTON03" 23 #9bcf0a13f912
+* "step 142: " 24 #7800a9852509
+* "step 143: list" 45 #fb8657787b7d
+* "step 144: mouse on chatdialog/mprivatemembers/row/6" 46 #d1ef97b9af92
+* "step 144: click chatdialog/mprivatemembers/row/6" 46 #6150b5b3bcdd
+* "step 145: list" 44 #94b612edcfba
+* "step 146: wheel chatdialog/mprivatemembers/BUTTON02" 45 #0096a500c999
+* "step 147: list" 52 #a732502fa3fd
+* "step 148: mouse on chatdialog/mprivatemembers/BUTTON05" 52 #04270b547308
+* "step 148: click chatdialog/mprivatemembers/BUTTON05" 51 #157bcffa6ff0
+* "step 149: mouse on chatdialog/mprivatemembers/row/8" 53 #6b829386ec21
+* "step 149: click chatdialog/mprivatemembers/row/8" 53 #5de63626b96c
+* "step 150: mouse on chatdialog/mprivatemembers/scrollthumb" 54 #b5f8db0b67cd
+* "step 150: click chatdialog/mprivatemembers/scrollthumb" 53 #5de63626b96c
+* "step 151: wheel chatdialog/mprivatemembers/BUTTON01" 54 #9c5f4af8a998
+* "step 152: mouse on chatdialog/mprivatemembers/row/3" 55 #ba47ed319864
+* "step 152: click chatdialog/mprivatemembers/row/3" 53 #6c71d2ba38e0
+* "step 153: " 54 #bdec2e9bc07e
+* "step 154: " 55 #20d25abbd392
+* "step 155: wheel chatdialog/mprivatemembers/row/6" 55 #d8179faadd9b
+* "step 156: mouse on chatdialog/mprivatemembers/row/8" 55 #bb957657dfb2
+* "step 156: click chatdialog/mprivatemembers/row/8" 53 #5de63626b96c
+* "step 157: " 54 #f21b79e16a7b
+* "step 158: " 55 #49049a6d5edf
+* "step 159: list" 53 #2a0b288d6c65
+* "step 160: wheel chatdialog/mprivatemembers/row/5" 53 #16a3c6acc819
+* "step 161: " 53 #90e50740ad22
+* "step 162: " 53 #90e50740ad22
+* "step 163: mouse on chatdialog/mprivatemembers/row/9" 53 #90e50740ad22
+* "step 163: click chatdialog/mprivatemembers/row/9" 51 #750d45c2c753
+* "step 164: mouse on chatdialog/mprivatemembers/scrollthumb" 52 #1e2ff03012a7
+* "step 164: click chatdialog/mprivatemembers/scrollthumb" 51 #750d45c2c753
+* "step 165: mouse on chatdialog/mprivatemembers/scrollthumb" 52 #1e2ff03012a7
+* "step 165: click chatdialog/mprivatemembers/scrollthumb" 51 #750d45c2c753
+* "step 166: drag chatdialog/mprivatemembers/scrollthumb" 51 #53204316201b
+* "step 166: drag chatdialog/mprivatemembers/scrollthumb" 51 #750d45c2c753
+* "step 167: " 53 #ddaa4084d0e3
+* "step 168: " 52 #2201192a0d9d
+* "step 169: wheel chatdialog/mprivatemembers/BUTTON02" 52 #c3a31d7237db
+* "step 170: mouse on chatdialog/mprivatemembers/BUTTON05" 52 #2367a445d388
+* "step 170: click chatdialog/mprivatemembers/BUTTON05" 51 #750d45c2c753
+* "step 171: mouse on chatdialog/mprivatemembers/row/9" 53 #90e50740ad22
+* "step 171: click chatdialog/mprivatemembers/row/9" 53 #9f3963477ee8
+* "step 172: " 55 #6c99021004f5
+* "step 173: mouse on chatdialog/mprivatemembers/BUTTON04" 54 #1e8dcd0589f5
+* "step 173: click chatdialog/mprivatemembers/BUTTON04" 53 #9f3963477ee8
+* "step 174: mouse on chatdialog/mprivatemembers/row/10" 55 #699ced93c627
+* "step 174: click chatdialog/mprivatemembers/row/10" 53 #9f3963477ee8
+* "step 175: mouse on chatdialog/mprivatemembers/row/10" 55 #699ced93c627
+* "step 175: click chatdialog/mprivatemembers/row/10" 53 #721b27c0677b
+* "step 176: wheel chatdialog/mprivatemembers/BUTTON04" 54 #fed385c73507
+* "step 177: wheel chatdialog/mprivatemembers/BUTTON03" 54 #3dde0bf50030
+* "step 178: mouse on chatdialog/mprivatemembers/BUTTON04" 54 #fed385c73507
+* "step 178: click chatdialog/mprivatemembers/BUTTON04" 53 #721b27c0677b
+* "step 179: mouse on chatdialog/mprivatemembers/row/4" 55 #0fef89f00902
+* "step 179: click chatdialog/mprivatemembers/row/4" 53 #327d3482b93e
+* "step 180: " 54 #a8ce217d85b2
+* "step 181: " 55 #46d418be8c09
+* "step 182: mouse on chatdialog/mprivatemembers/row/7" 55 #508d6bbcc5d1
+* "step 182: click chatdialog/mprivatemembers/row/7" 53 #88e00c4347cd
+* "step 183: list" 23 #9bcf0a13f912
+* "step 184: wheel chatdialog/block" 24 #64657a8a62fe
+* "step 185: mouse on chatdialog/mprivatemembers/BUTTON03" 24 #424f94a01231
+* "step 185: click chatdialog/mprivatemembers/BUTTON03" 23 #9bcf0a13f912
+* "step 186: mouse on chatdialog/block" 24 #64657a8a62fe
+* "step 186: click chatdialog/block" 23 #9bcf0a13f912
+* "step 187: wheel chatdialog/mprivatemembers/BUTTON03" 24 #424f94a01231
+* "step 188: wheel chatdialog/mprivatemembers/BUTTON01" 24 #0a4dd8ca0e9f
+* "step 189: wheel chatdialog/mclose" 24 #fe7f2de0d464
+* "step 190: list" 30 #e0f2fb5168a9
+* "step 191: wheel chatdialog/mprivatemembers/BUTTON04" 30 #1b1011d653e9
+* "step 192: mouse on chatdialog/mprivatemembers/BUTTON01" 30 #2a721cc6d00c
+* "step 192: click chatdialog/mprivatemembers/BUTTON01" 29 #a3c4e5fb4df0
+* "step 193: mouse on chatdialog/mprivatemembers/BUTTON03" 30 #d788ddf2182a
+* "step 193: click chatdialog/mprivatemembers/BUTTON03" 29 #a3c4e5fb4df0
+* "step 194: mouse on chatdialog/mprivatemembers/BUTTON05" 30 #a1e9217d609b
+* "step 194: click chatdialog/mprivatemembers/BUTTON05" 29 #a3c4e5fb4df0
+* "step 195: mouse on chatdialog/mprivatemembers/row/0" 31 #1c28cd5149b1
+* "step 195: click chatdialog/mprivatemembers/row/0" 29 #a3c4e5fb4df0
+* "step 196: list" 51 #fece2f356018
+* "step 197: " 53 #167c7ba84bde
+* "step 198: " 53 #3fc29d943fad
+* "step 199: list" 30 #53926123572a
+* "step 200: mouse on chatdialog/mprivatemembers/row/2" 31 #ad00420f0da5
+* "step 200: click chatdialog/mprivatemembers/row/2" 31 #b13e00539c8e
+* "step 201: mouse on chatdialog/mprivatemembers/BUTTON02" 32 #3572bd3ac1dc
+* "step 201: click chatdialog/mprivatemembers/BUTTON02" 31 #b13e00539c8e
+* "step 202: wheel chatdialog/mprivatemembers/BUTTON04" 32 #b9fc3a398437
+* "step 203: wheel chatdialog/mprivatemembers/BUTTON03" 32 #668aecd2b919
+* "step 204: wheel chatdialog/mprivatemembers/BUTTON04" 32 #b9fc3a398437
+* "step 205: list" 52 #7df5e4067577
+* "step 206: mouse on chatdialog/mprivatemembers/row/8" 53 #a71bce685c48
+* "step 206: click chatdialog/mprivatemembers/row/8" 53 #fe93b9616695
+* "step 207: " 54 #2c0f921f7a97
+* "step 208: list" 30 #0a6afde45fcc
+* "step 209: wheel chatdialog/mprivatemembers/row/0" 31 #bbc524ca5bb6
+* "step 210: " 30 #38c6c6980225
+* "step 211: " 30 #123564c88f13
+* "step 212: " 30 #0a6afde45fcc
+* "step 213: " 30 #38c6c6980225
+* "step 214: mouse on chatdialog/mprivatemembers/BUTTON04" 30 #257ee7d1c457
+* "step 214: click chatdialog/mprivatemembers/BUTTON04" 29 #9133a21e6560
+* "step 215: " 30 #257ee7d1c457
+* "step 216: wheel chatdialog/mprivatemembers/BUTTON02" 30 #38c6c6980225
+* "step 217: wheel chatdialog/mclose" 30 #0a6afde45fcc
+* "step 218: list" 24 #fe7f2de0d464
+* "step 219: mouse on chatdialog/mprivatemembers/BUTTON05" 24 #c90adf27f9f1
+* "step 219: click chatdialog/mprivatemembers/BUTTON05" 23 #9bcf0a13f912
+* "step 220: wheel chatdialog/mprivatemembers/BUTTON03" 24 #424f94a01231
+* "step 221: mouse on chatdialog/mprivatemembers/BUTTON01" 24 #0a4dd8ca0e9f
+* "step 221: click chatdialog/mprivatemembers/BUTTON01" 23 #9bcf0a13f912
+* "step 222: " 24 #3551ac4eb596
+* "step 223: wheel chatdialog/block" 24 #64657a8a62fe
+* "step 224: wheel chatdialog/mprivatemembers/BUTTON03" 24 #424f94a01231
+* "step 225: wheel chatdialog/mprivatemembers/BUTTON01" 24 #0a4dd8ca0e9f
+* "step 226: " 24 #7800a9852509
+* "step 227: list" 52 #63034b8a866c
+* "step 228: mouse on chatdialog/block" 52 #16e2729a5ba6
+* "step 228: click chatdialog/block" 51 #fc4e759f9386
+* "step 229: " 53 #12e948f92b75
+* "step 230: wheel chatdialog/mprivatemembers/BUTTON03" 52 #d1207bd6da88
+* "step 231: " 52 #63034b8a866c
+* "step 232: " 53 #c8ca7649c26e
+* "step 233: list" 34 #eff11fa4756b
+* "step 234: mouse on chatdialog/mprivatemembers/BUTTON01" 33 #144445921e74
+* "step 234: click chatdialog/mprivatemembers/BUTTON01" 32 #9c66007af30e
+* "step 235: " 33 #c8647bf30bec
+* "step 236: wheel chatdialog/mprivatemembers/BUTTON02" 33 #0cb55deb0f3b
+* "step 237: mouse on chatdialog/mprivatemembers/BUTTON04" 33 #c135974a8fec
+* "step 237: click chatdialog/mprivatemembers/BUTTON04" 32 #9c66007af30e
+* "step 238: mouse on chatdialog/mprivatemembers/row/3" 34 #eff11fa4756b
+* "step 238: click chatdialog/mprivatemembers/row/3" 34 #d9af6a8e690b
+* "step 239: list" 24 #5f376a04efba
+* "step 240: mouse on chatdialog/mprivatemembers/BUTTON04" 25 #f6a2be3531f5
+* "step 240: click chatdialog/mprivatemembers/BUTTON04" 24 #5f376a04efba
+* "step 241: mouse on chatdialog/mprivatemembers/BUTTON04" 25 #f6a2be3531f5
+* "step 241: click chatdialog/mprivatemembers/BUTTON04" 24 #5f376a04efba
+* "step 242: " 25 #141ac7c9bd49
+* "step 243: " 25 #f6a2be3531f5
+* "step 244: list" 28 #d30a60166524
+* "step 245: wheel chatdialog/mprivatemembers/row/0" 29 #e4f0cd092981
+* "step 246: wheel chatdialog/mprivatemembers/BUTTON03" 28 #f60907e7382c
+* "step 247: list" 52 #6558babd2186
+* "step 248: " 52 #a1741f84119a
+* "step 249: list" 52 #9c17bcd2ebe6
+- 10911 more #ee6d4fcb034a
+== ANameIsTypedIntoTheClientsLine
+--
+- ["23 -|-|"]
+> "a line, enter"
+  EnbOwnChatDialog 381,201 262x244
+  frame Window 381,201 262x244 by 0.75
+  picture 85x18 #11af2df28183 386,209 85x18
+  picture 18x18 #a37277aab3a5 618,208 18x18
+  frame Info 388.5,229.5 247x160 by 0.75
+  picture 185x17 #fb74d72917ec 392,230 185x17
+  picture 70x18 #edefa5f405f6 388,396 70x18
+  picture 58x17 #c2e06064cc24 394,397 58x17
+  picture 90x18 #1203e71b2ef2 462,396 90x18 opacity 0.55
+  picture 78x17 #09ec54cc3d88 468,397 78x17
+  picture 81x18 #b15ff13765f9 554,396 81x18 opacity 0.55
+  picture 69x17 #f656159da896 560,397 69x17
+  frame Info 388.5,419.5 135x18 by 0.75
+  picture 1x1 #ad95131bc0b7 394,422 1x12 #46A0D2
+  picture 56x18 #efc8dad85eb2 526,420 56x18
+  picture 44x17 #af4ce118e843 532,421 44x17
+  picture 50x18 #11f520febc2f 586,420 50x18
+  picture 38x17 #df6567194bea 592,421 38x17
+  place 1/0 381,201 262x244 None
+  place -2/0 618,208 18x18 None "Close"
+  place 3/2 388,396 70x18 None
+  place 3/3 462,396 90x18 None
+  place 3/4 554,396 81x18 None
+  place 5/0 388.5,419.5 135x18 None
+  place 4/3 526,420 56x18 None
+  place 4/1 586,420 50x18 None
+- 3
+- 14
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 201, Width 262, Height 244)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 208, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 396, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 396, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 396, Width 81, Height 18)
+- "chatdialog/mignore/input"
+- EnbUiRect(X 388.5, Y 419.5, Width 135, Height 18)
+- "chatdialog/mignore/confirm"
+- EnbUiRect(X 526, Y 420, Width 56, Height 18)
+- "chatdialog/mignore/cancel"
+- EnbUiRect(X 586, Y 420, Width 50, Height 18)
+> "typed, enter"
+  =13
+  picture 123x17 #31d3f7ee91ca 392,421 123x17
+  picture 1x1 #ad95131bc0b7 511,422 1x12 #46A0D2
+  picture 56x18 #efc8dad85eb2 526,420 56x18
+  picture 44x17 #af4ce118e843 532,421 44x17
+  picture 50x18 #11f520febc2f 586,420 50x18
+  picture 38x17 #df6567194bea 592,421 38x17
+  place 1/0 381,201 262x244 None
+  place -2/0 618,208 18x18 None "Close"
+  place 3/2 388,396 70x18 None
+  place 3/3 462,396 90x18 None
+  place 3/4 554,396 81x18 None
+  place 5/0 388.5,419.5 135x18 None
+  place 4/3 526,420 56x18 None
+  place 4/1 586,420 50x18 None
+- 3
+- 15
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 201, Width 262, Height 244)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 208, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 396, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 396, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 396, Width 81, Height 18)
+- "chatdialog/mignore/input"
+- EnbUiRect(X 388.5, Y 419.5, Width 135, Height 18)
+- "chatdialog/mignore/confirm"
+- EnbUiRect(X 526, Y 420, Width 56, Height 18)
+- "chatdialog/mignore/cancel"
+- EnbUiRect(X 586, Y 420, Width 50, Height 18)
+> "the line is pressed, enter"
+  =27
+- 3
+- 15
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 201, Width 262, Height 244)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 208, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 396, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 396, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 396, Width 81, Height 18)
+- "chatdialog/mignore/input"
+- EnbUiRect(X 388.5, Y 419.5, Width 135, Height 18)
+- "chatdialog/mignore/confirm"
+- EnbUiRect(X 526, Y 420, Width 56, Height 18)
+- "chatdialog/mignore/cancel"
+- EnbUiRect(X 586, Y 420, Width 50, Height 18)
+> "after enter"
+  EnbOwnChatDialog 381,213 262x220
+  frame Window 381,213 262x220 by 0.75
+  picture 85x18 #11af2df28183 386,221 85x18
+  picture 18x18 #a37277aab3a5 618,220 18x18
+  frame Info 388.5,241.5 247x160 by 0.75
+  picture 185x17 #fb74d72917ec 392,242 185x17
+  picture 70x18 #edefa5f405f6 388,408 70x18
+  picture 58x17 #c2e06064cc24 394,409 58x17
+  picture 90x18 #1203e71b2ef2 462,408 90x18 opacity 0.55
+  picture 78x17 #09ec54cc3d88 468,409 78x17
+  picture 81x18 #b15ff13765f9 554,408 81x18 opacity 0.55
+  picture 69x17 #f656159da896 560,409 69x17
+  place 1/0 381,213 262x220 None
+  place -2/0 618,220 18x18 None "Close"
+  place 3/2 388,408 70x18 None
+  place 3/3 462,408 90x18 None
+  place 3/4 554,408 81x18 None
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 213, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 220, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 408, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 408, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 408, Width 81, Height 18)
+- ["a text of 25 #5fd429c5f098"]
+* "a line, escape" 26 #9c7957fe4822
+- 3
+- 14
+- "chatdialog/block"
+- EnbUiRect(X 381, Y 201, Width 262, Height 244)
+- "chatdialog/mclose"
+- EnbUiRect(X 618, Y 208, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 388, Y 396, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 462, Y 396, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 554, Y 396, Width 81, Height 18)
+* "typed, escape" 27 #fc681e0cbbb0
+* "the line is pressed, escape" 27 #fc681e0cbbb0
+* "after escape" 17 #072a684b8bec
+* "a line, confirm" 26 #9c7957fe4822
+* "typed, confirm" 27 #fc681e0cbbb0
+* "the line is pressed, confirm" 27 #fc681e0cbbb0
+* "after confirm" 17 #072a684b8bec
+* "a line, cancel" 26 #9c7957fe4822
+* "typed, cancel" 27 #fc681e0cbbb0
+* "the line is pressed, cancel" 27 #fc681e0cbbb0
+* "after cancel" 17 #072a684b8bec
+- 189 more #f4d9b1869fc4
+== AnotherPageComesInOneFrame
+--
+> "which"
+  EnbOwnChatDialog 362,285 300x76
+  frame Window 362,285 300x76 by 0.75
+  picture 98x18 #bb55efa4a42b 366,293 98x18
+  picture 18x18 #a37277aab3a5 636,292 18x18
+  picture 171x17 #e2bd08646f68 366,314 171x17
+  picture 68x18 #7c2737826183 586,336 68x18
+  picture 28x17 #7b8e8cd8cd71 606,337 28x17
+  picture 68x18 #7c2737826183 516,336 68x18
+  picture 44x17 #326f80d3ca66 528,337 44x17
+  place 1/0 362,285 300x76 None
+  place -2/0 636,292 18x18 None "Close"
+  place 3/4 586,336 68x18 None
+  place 3/2 516,336 68x18 None
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 285, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 292, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 336, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 336, Width 68, Height 18)
+> "no channel"
+  EnbOwnChatDialog 362,277 300x92
+  frame Window 362,277 300x92 by 0.75
+  picture 68x18 #713a9b9b4b03 366,285 68x18
+  picture 18x18 #a37277aab3a5 636,284 18x18
+  picture 260x17 #2a6c5adf73e9 366,306 260x17
+  picture 88x17 #2fbfd2f8c762 366,322 88x17
+  picture 68x18 #7c2737826183 586,344 68x18
+  picture 26x17 #ce08bcb15e47 608,345 26x17
+  picture 68x18 #7c2737826183 516,344 68x18
+  picture 38x17 #df6567194bea 530,345 38x17
+  place 1/0 362,277 300x92 None
+  place -2/0 636,284 18x18 None "Close"
+  place 3/4 586,344 68x18 None
+  place 3/2 516,344 68x18 None
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+== ThePlaceIsKeptInTheFileOfToday
+--
+- "DialogX"
+- 0.379
+- "DialogY"
+- 0.508
+> "opened again"
+  EnbOwnChatDialog 257,280 262x220
+  frame Window 257,280 262x220 by 0.75
+  picture 85x18 #11af2df28183 262,288 85x18
+  picture 18x18 #a37277aab3a5 494,288 18x18
+  frame Info 264.5,308.5 247x160 by 0.75
+  picture 185x17 #fb74d72917ec 268,309 185x17
+  picture 70x18 #edefa5f405f6 264,474 70x18
+  picture 58x17 #c2e06064cc24 270,476 58x17
+  picture 90x18 #1203e71b2ef2 338,474 90x18 opacity 0.55
+  picture 78x17 #09ec54cc3d88 344,476 78x17
+  picture 81x18 #b15ff13765f9 430,474 81x18 opacity 0.55
+  picture 69x17 #f656159da896 436,476 69x17
+  place 1/0 257,280 262x220 None
+  place -2/0 494,288 18x18 None "Close"
+  place 3/2 264,474 70x18 None
+  place 3/3 338,474 90x18 None
+  place 3/4 430,474 81x18 None
+- 2
+- 9
+- "chatdialog/block"
+- EnbUiRect(X 257, Y 280, Width 262, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 494, Y 288, Width 18, Height 18)
+- "a text of 27 #e8627eddaa3f"
+- EnbUiRect(X 264, Y 474, Width 70, Height 18)
+- "a text of 27 #ea206d11f5c5"
+- EnbUiRect(X 338, Y 474, Width 90, Height 18)
+- "a text of 27 #6be3c4e325e0"
+- EnbUiRect(X 430, Y 474, Width 81, Height 18)
+== ThePrivateChannelIsAsToday
+--
+> "no channel"
+  EnbOwnChatDialog 259.2,212 300x92
+  frame Window 259.2,212 300x92 by 0.75
+  picture 84x21 #82b20ca60433 264,220.8 67.2x16.8
+  picture 22x22 #ec192853a134 533.6,219.2 17.6x17.6
+  picture 323x20 #c8f464d4cbfa 264,241.6 258.4x16
+  picture 109x20 #5c5faa429977 264,257.6 87.2x16
+  picture 85x22 #2b8dd606eba6 484,278.4 68x17.6
+  picture 31x20 #a9f8f660aba0 505.6,280 24.8x16
+  picture 85x22 #2b8dd606eba6 412.8,278.4 68x17.6
+  picture 46x20 #0d47366d850e 428,280 36.8x16
+  place 1/0 259.2,212 300x92 None
+  place -2/0 533.6,219.2 17.6x17.6 None "Close"
+  place 3/4 484,278.4 68x17.6 None
+  place 3/2 412.8,278.4 68x17.6 None
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 212, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 219.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 278.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 278.4, Width 68, Height 17.6)
+> "no channel, mouse on 1/0"
+  =14
+  mouse on 1/0
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 212, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 219.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 278.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 278.4, Width 68, Height 17.6)
+> "no channel, mouse on -2/0"
+  =3
+  picture 22x22 #c900a71fce21 533.6,219.2 17.6x17.6
+  =10
+  mouse on -2/0 "Close"
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 212, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 219.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 278.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 278.4, Width 68, Height 17.6)
+> "no channel, mouse on 3/4"
+  =3
+  picture 22x22 #ec192853a134 533.6,219.2 17.6x17.6
+  =2
+  picture 85x22 #f38a6b81d3da 484,278.4 68x17.6
+  picture 31x20 #d77d70354392 505.6,280 24.8x16
+  =6
+  mouse on 3/4
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 212, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 219.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 278.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 278.4, Width 68, Height 17.6)
+* "no channel, mouse on 3/2" 15 #efbee1d3357f
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 212, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 219.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 278.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 278.4, Width 68, Height 17.6)
+- []
+* "which" 13 #633314d4206f
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 220, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 227.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 270.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 270.4, Width 68, Height 17.6)
+* "which, mouse on 1/0" 14 #b9b55d2deddf
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 220, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 227.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 270.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 412.8, Y 270.4, Width 68, Height 17.6)
+* "which, mouse on -2/0" 14 #5dfe239826bc
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 259.2, Y 220, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 533.6, Y 227.2, Width 17.6, Height 17.6)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 484, Y 270.4, Width 68, Height 17.6)
+- "a text of 28 #57dc9f4a442d"
+* "which, mouse on 3/4" 14 #c1f5f4e44de1
+* "which, mouse on 3/2" 14 #1c4723f2fafe
+* "join" 16 #39427ca2291b
+* "join, mouse on 1/0" 17 #dc90170e184b
+* "join, mouse on -2/0" 17 #843c84eb0a39
+* "join, mouse on 3/4" 17 #7ac8d6a771bd
+* "join, mouse on 3/3" 17 #66dd70b09ebc
+* "join, mouse on 5/0" 17 #f39f0be321cf
+* "back from joining" 13 #633314d4206f
+* "back from joining, mouse on 1/0" 14 #b9b55d2deddf
+* "back from joining, mouse on -2/0" 14 #5dfe239826bc
+* "back from joining, mouse on 3/4" 14 #c1f5f4e44de1
+* "back from joining, mouse on 3/2" 14 #1c4723f2fafe
+* "join again" 16 #39427ca2291b
+* "join again, mouse on 1/0" 17 #dc90170e184b
+* "join again, mouse on -2/0" 17 #843c84eb0a39
+* "join again, mouse on 3/4" 17 #7ac8d6a771bd
+* "join again, mouse on 3/3" 17 #66dd70b09ebc
+* "join again, mouse on 5/0" 17 #f39f0be321cf
+* "a number" 18 #af5559f1343a
+* "the line that is typed in is pressed" 17 #8722c43d0289
+* "no such channel" 17 #73e115616f8d
+* "no such channel, mouse on 1/0" 18 #675212909ace
+* "no such channel, mouse on -2/0" 18 #c297d801cd02
+* "no such channel, mouse on 3/4" 18 #6ae671b37a72
+* "no such channel, mouse on 3/3" 18 #5c645a4146c5
+* "no such channel, mouse on 5/0" 18 #a2282e23c777
+* "password 0" 17 #7e62d89d0d53
+* "password 0, mouse on 1/0" 18 #7cd00511362b
+* "password 0, mouse on -2/0" 18 #92ae3e60ae66
+* "password 0, mouse on 3/5" 18 #aba90ed15719
+* "password 0, mouse on 3/4" 18 #bc45a78556c3
+* "password 0, mouse on 5/0" 18 #c73315fc6f7b
+* "stars" 19 #46b88e5bff97
+* "caret back" 19 #c28afed64c82
+* "one less, the caret where it was" 19 #94b8a842521a
+* "no more than eight" 19 #3f573d17c1a4
+* "password 1" 18 #b1f20db8a354
+* "password 1, mouse on 1/0" 19 #88c5443b9e47
+* "password 1, mouse on -2/0" 19 #127aeb47bfde
+* "password 1, mouse on 3/5" 19 #2676e638276b
+* "password 1, mouse on 3/4" 19 #8ed2cc7cad81
+* "password 1, mouse on 5/0" 19 #bc4e6935f1c8
+* "stars" 20 #692b5fe4059d
+* "caret back" 20 #80fb48ac3a5f
+* "one less, the caret where it was" 20 #bccd73dcb689
+* "no more than eight" 20 #600b707b187c
+* "back from the password" 16 #39427ca2291b
+* "back from the password, mouse on 1/0" 17 #dc90170e184b
+* "back from the password, mouse on -2/0" 17 #843c84eb0a39
+* "back from the password, mouse on 3/4" 17 #7ac8d6a771bd
+* "back from the password, mouse on 3/3" 17 #66dd70b09ebc
+* "back from the password, mouse on 5/0" 17 #f39f0be321cf
+* "created" 14 #96021a259217
+* "created, mouse on 1/0" 15 #ea9d8c45447c
+* "created, mouse on -2/0" 15 #dd4ea5c069cb
+* "created, mouse on 3/4" 15 #fb6f5e8d56b8
+* "created, mouse on 3/2" 15 #cee9e3fdebeb
+* "new password" 19 #25b0f03a562f
+* "new password, mouse on 1/0" 20 #e99af7b51298
+* "new password, mouse on -2/0" 20 #ea5ac19110d0
+* "new password, mouse on 3/5" 20 #02741c7707f9
+* "new password, mouse on 3/4" 20 #6803baf35ade
+* "new password, mouse on 5/0" 20 #ddd7a0755f62
+* "new password, mouse on 5/1" 20 #3061d801d9f1
+* "second line" 20 #1d949d8d0d74
+* "two lines" 21 #58856d1552f1
+* "not the same" 20 #712bb09d15be
+* "typed again" 21 #4ad9bdefb77f
+* "in a channel" 16 #7ec8afe26103
+* "in a channel, mouse on 1/0" 17 #5b5e2a25d617
+* "in a channel, mouse on -2/0" 17 #2038db443d09
+* "in a channel, mouse on 3/4" 17 #d52dbedb1257
+* "in a channel, mouse on 3/3" 17 #0a56ca64e9b3
+* "in a channel, mouse on 3/2" 17 #9c89aa64274a
+* "members" 23 #ee50fa3fe4f0
+* "members, mouse on 1/0" 24 #805daf95faed
+* "members, mouse on -2/0" 24 #0d5ec2b8a824
+* "members, mouse on 3/2" 24 #503bcbde2142
+* "members, mouse on 3/3" 24 #9111a0cb9248
+* "members, mouse on 3/4" 24 #a919974caec6
+* "members, mouse on 3/5" 24 #e91c9c034962
+* "members, mouse on 3/6" 24 #0da9eadaedc6
+* "none left" 11 #4610bfb8615d
+* "none left, mouse on 1/0" 12 #b3c7e9c0ed60
+* "none left, mouse on -2/0" 12 #fd6ad021db1d
+* "none left, mouse on 3/2" 12 #a57f93f00796
+- 1076 more #40089b780916
+--
+> "no channel"
+  EnbOwnChatDialog 362,277 300x92
+  frame Window 362,277 300x92 by 0.75
+  picture 68x18 #713a9b9b4b03 366,285 68x18
+  picture 18x18 #a37277aab3a5 636,284 18x18
+  picture 260x17 #2a6c5adf73e9 366,306 260x17
+  picture 88x17 #2fbfd2f8c762 366,322 88x17
+  picture 68x18 #7c2737826183 586,344 68x18
+  picture 26x17 #ce08bcb15e47 608,345 26x17
+  picture 68x18 #7c2737826183 516,344 68x18
+  picture 38x17 #df6567194bea 530,345 38x17
+  place 1/0 362,277 300x92 None
+  place -2/0 636,284 18x18 None "Close"
+  place 3/4 586,344 68x18 None
+  place 3/2 516,344 68x18 None
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+> "no channel, mouse on 1/0"
+  =14
+  mouse on 1/0
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+> "no channel, mouse on -2/0"
+  =3
+  picture 18x18 #5dfd57c120c0 636,284 18x18
+  =10
+  mouse on -2/0 "Close"
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+> "no channel, mouse on 3/4"
+  =3
+  picture 18x18 #a37277aab3a5 636,284 18x18
+  =2
+  picture 68x18 #aa9b415daec6 586,344 68x18
+  picture 26x17 #36ee2d4e9eac 608,345 26x17
+  =6
+  mouse on 3/4
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+* "no channel, mouse on 3/2" 15 #ccee627490f0
+- 1
+- 8
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 277, Width 300, Height 92)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 284, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 344, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 344, Width 68, Height 18)
+- []
+* "which" 13 #3184e7872eff
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 285, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 292, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 336, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 336, Width 68, Height 18)
+* "which, mouse on 1/0" 14 #848da22b6d98
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 285, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 292, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 336, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+- EnbUiRect(X 516, Y 336, Width 68, Height 18)
+* "which, mouse on -2/0" 14 #ae6efec97e6b
+- 1
+- 7
+- "chatdialog/block"
+- EnbUiRect(X 362, Y 285, Width 300, Height 76)
+- "chatdialog/mclose"
+- EnbUiRect(X 636, Y 292, Width 18, Height 18)
+- "a text of 28 #8eb70ba8b775"
+- EnbUiRect(X 586, Y 336, Width 68, Height 18)
+- "a text of 28 #57dc9f4a442d"
+* "which, mouse on 3/4" 14 #2fdeb25c3f8b
+* "which, mouse on 3/2" 14 #39f1875c9213
+* "join" 16 #dba36dd57fc6
+* "join, mouse on 1/0" 17 #af41b5814c14
+* "join, mouse on -2/0" 17 #a58be30fec39
+* "join, mouse on 3/4" 17 #9c68663263ba
+* "join, mouse on 3/3" 17 #9c0a71af627b
+* "join, mouse on 5/0" 17 #8866bbdf3364
+* "back from joining" 13 #3184e7872eff
+* "back from joining, mouse on 1/0" 14 #848da22b6d98
+* "back from joining, mouse on -2/0" 14 #ae6efec97e6b
+* "back from joining, mouse on 3/4" 14 #2fdeb25c3f8b
+* "back from joining, mouse on 3/2" 14 #39f1875c9213
+* "join again" 16 #dba36dd57fc6
+* "join again, mouse on 1/0" 17 #af41b5814c14
+* "join again, mouse on -2/0" 17 #a58be30fec39
+* "join again, mouse on 3/4" 17 #9c68663263ba
+* "join again, mouse on 3/3" 17 #9c0a71af627b
+* "join again, mouse on 5/0" 17 #8866bbdf3364
+* "a number" 18 #783ec1fa748e
+* "the line that is typed in is pressed" 17 #c6459d16924f
+* "no such channel" 17 #38e892cfc554
+* "no such channel, mouse on 1/0" 18 #67f12e85cc3b
+* "no such channel, mouse on -2/0" 18 #247a2307b090
+* "no such channel, mouse on 3/4" 18 #d0bd763b4a60
+* "no such channel, mouse on 3/3" 18 #cc59999b8558
+* "no such channel, mouse on 5/0" 18 #9351e0b0ad01
+* "password 0" 17 #ce24442a5587
+* "password 0, mouse on 1/0" 18 #ac9aa2c66a42
+* "password 0, mouse on -2/0" 18 #925e4b24baf8
+* "password 0, mouse on 3/5" 18 #77929ec6e9f4
+* "password 0, mouse on 3/4" 18 #df7731acd42d
+* "password 0, mouse on 5/0" 18 #3f3c295bbb21
+* "stars" 19 #387a8b03ddc5
+* "caret back" 19 #9ea7166b5d17
+* "one less, the caret where it was" 19 #2de537a1bf32
+* "no more than eight" 19 #fb8c6ba0b165
+* "password 1" 18 #15f7f736acab
+* "password 1, mouse on 1/0" 19 #aa0230fed3b9
+* "password 1, mouse on -2/0" 19 #b67987f02b66
+* "password 1, mouse on 3/5" 19 #496164fbe941
+* "password 1, mouse on 3/4" 19 #3af4d995c725
+* "password 1, mouse on 5/0" 19 #fd8e8a91e0e2
+* "stars" 20 #a906c599a530
+* "caret back" 20 #86b5911a1e4b
+* "one less, the caret where it was" 20 #6ff7cab8766a
+* "no more than eight" 20 #c8d34d4215b6
+* "back from the password" 16 #dba36dd57fc6
+* "back from the password, mouse on 1/0" 17 #af41b5814c14
+* "back from the password, mouse on -2/0" 17 #a58be30fec39
+* "back from the password, mouse on 3/4" 17 #9c68663263ba
+* "back from the password, mouse on 3/3" 17 #9c0a71af627b
+* "back from the password, mouse on 5/0" 17 #8866bbdf3364
+* "created" 14 #7e54eadcd013
+* "created, mouse on 1/0" 15 #07e2176c958c
+* "created, mouse on -2/0" 15 #5c5c3cd7a455
+* "created, mouse on 3/4" 15 #f67de3b17eba
+* "created, mouse on 3/2" 15 #b95166f1c120
+* "new password" 19 #ab0b2a174237
+* "new password, mouse on 1/0" 20 #986779e825e7
+* "new password, mouse on -2/0" 20 #9d92780d1259
+* "new password, mouse on 3/5" 20 #9bda33807a75
+* "new password, mouse on 3/4" 20 #66f0ec31db4a
+* "new password, mouse on 5/0" 20 #d65855a9059b
+* "new password, mouse on 5/1" 20 #ea742743d4c1
+* "second line" 20 #f52f7459cd24
+* "two lines" 21 #e3137b3cbb3e
+* "not the same" 20 #0d5cfee9a3c1
+* "typed again" 21 #f3abd5734cd7
+* "in a channel" 16 #8d6e0bafd3fd
+* "in a channel, mouse on 1/0" 17 #decf99ef41bd
+* "in a channel, mouse on -2/0" 17 #5272e6eeec8a
+* "in a channel, mouse on 3/4" 17 #ac099775090e
+* "in a channel, mouse on 3/3" 17 #4068dae189c2
+* "in a channel, mouse on 3/2" 17 #c1a4bbb00612
+* "members" 23 #39661a9c98a5
+* "members, mouse on 1/0" 24 #dcab0e41760d
+* "members, mouse on -2/0" 24 #bba2dd6c951b
+* "members, mouse on 3/2" 24 #664ad74f11d9
+* "members, mouse on 3/3" 24 #ca3ba5891a0c
+* "members, mouse on 3/4" 24 #4b501846a474
+* "members, mouse on 3/5" 24 #d15ab002b2bf
+* "members, mouse on 3/6" 24 #1093fad41db9
+* "none left" 11 #c39ec37de172
+* "none left, mouse on 1/0" 12 #069b38a58033
+* "none left, mouse on -2/0" 12 #1e28f746a750
+* "none left, mouse on 3/2" 12 #9e922d7d3cc3
+- 1076 more #26c03fab9aab
+== WhoCanBeAnsweredIsAsToday
+--
+> "one"
+  EnbOwnChatReplies 21.6,340 120x54
+  frame Window 21.6,340 120x54 by 0.75
+  picture 54x20 #a2e6f473d193 26.4,348.8 43.2x16
+  picture 19x20 #8649fb8ac25b 30.4,370.4 15.2x16
+  place 1/0 21.6,340 120x54 None
+  place 2/0 25.35,368.8 112.5x18 None
+- 1
+- 2
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 340, Width 120, Height 54)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 368.8, Width 112.5, Height 18)
+> "four"
+  EnbOwnChatReplies 21.6,285.6 145x108
+  frame Window 21.6,285.6 145x108 by 0.75
+  picture 54x20 #a2e6f473d193 26.4,294.4 43.2x16
+  picture 30x20 #ec5db497141d 30.4,316 24x16
+  picture 146x20 #8df0703ca308 30.4,333.6 116.8x16
+  picture 29x20 #26f2040a2017 30.4,352 23.2x16
+  picture 19x20 #8649fb8ac25b 30.4,369.6 15.2x16
+  place 1/0 21.6,285.6 145x108 None
+  place 2/0 25.35,314.4 137.5x18 None
+  place 2/1 25.35,332 137.5x18 None
+  place 2/2 25.35,350.4 137.5x18 None
+  place 2/3 25.35,368 137.5x18 None
+- 1
+- 5
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 285.6, Width 145, Height 108)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 314.4, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 25.35, Y 332, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 25.35, Y 350.4, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 25.35, Y 368, Width 137.5, Height 18)
+> "five"
+  EnbOwnChatReplies 21.6,268 145x126
+  frame Window 21.6,268 145x126 by 0.75
+  picture 54x20 #a2e6f473d193 26.4,276.8 43.2x16
+  picture 28x20 #a0fdf3242b12 30.4,298.4 22.4x16
+  picture 30x20 #ec5db497141d 30.4,316 24x16
+  picture 146x20 #8df0703ca308 30.4,334.4 116.8x16
+  picture 29x20 #26f2040a2017 30.4,352 23.2x16
+  picture 19x20 #8649fb8ac25b 30.4,370.4 15.2x16
+  place 1/0 21.6,268 145x126 None
+  place 2/0 25.35,296.8 137.5x18 None
+  place 2/1 25.35,314.4 137.5x18 None
+  place 2/2 25.35,332.8 137.5x18 None
+  place 2/3 25.35,350.4 137.5x18 None
+  place 2/4 25.35,368.8 137.5x18 None
+- 1
+- 6
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 268, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 296.8, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 25.35, Y 314.4, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 25.35, Y 332.8, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 25.35, Y 350.4, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 25.35, Y 368.8, Width 137.5, Height 18)
+> "mouse on 0"
+  =4
+  picture 172x22 #69acbdc6c060 25.35,314.4 137.5x18
+  picture 30x20 #9bcd42aa6f47 30.4,316 24x16
+  picture 146x20 #8df0703ca308 30.4,334.4 116.8x16
+  picture 29x20 #26f2040a2017 30.4,352 23.2x16
+  picture 19x20 #8649fb8ac25b 30.4,370.4 15.2x16
+  place 1/0 21.6,268 145x126 None
+  place 2/0 25.35,296.8 137.5x18 None
+  place 2/1 25.35,314.4 137.5x18 None
+  place 2/2 25.35,332.8 137.5x18 None
+  place 2/3 25.35,350.4 137.5x18 None
+  place 2/4 25.35,368.8 137.5x18 None
+  mouse on 2/1
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 268, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 296.8, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 25.35, Y 314.4, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 25.35, Y 332.8, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 25.35, Y 350.4, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 25.35, Y 368.8, Width 137.5, Height 18)
+* "mouse on 0" 16 #698d402d25de
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 268, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 296.8, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 25.35, Y 314.4, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 25.35, Y 332.8, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 25.35, Y 350.4, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 25.35, Y 368.8, Width 137.5, Height 18)
+* "mouse on 1" 16 #5c36ddc5a5a9
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 268, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 296.8, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 25.35, Y 314.4, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 25.35, Y 332.8, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 25.35, Y 350.4, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 25.35, Y 368.8, Width 137.5, Height 18)
+* "mouse on 2" 16 #4da09a3adf4a
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 21.6, Y 268, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 25.35, Y 296.8, Width 137.5, Height 18)
+* "mouse on 3" 16 #a29ddca13c9f
+* "mouse on 4" 16 #02f51d97b07a
+* "five, and one gone" 14 #9a9a0a9c6bed
+- 50 more #94d2cd7d9fc6
+--
+> "one"
+  EnbOwnChatReplies 25,453 120x54
+  frame Window 25,453 120x54 by 0.75
+  picture 45x17 #b50a905896d7 30,461 45x17
+  picture 16x17 #bd2ab7cff342 33,484 16x17
+  place 1/0 25,453 120x54 None
+  place 2/0 28.75,482 112.5x18 None
+- 1
+- 2
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 453, Width 120, Height 54)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 482, Width 112.5, Height 18)
+> "four"
+  EnbOwnChatReplies 25,399 145x108
+  frame Window 25,399 145x108 by 0.75
+  picture 45x17 #b50a905896d7 30,407 45x17
+  picture 25x17 #b4ee3e70b05a 33,430 25x17
+  picture 118x17 #516e579219c4 33,448 118x17
+  picture 24x17 #ab0263b7c8d3 33,466 24x17
+  picture 16x17 #bd2ab7cff342 33,484 16x17
+  place 1/0 25,399 145x108 None
+  place 2/0 28.75,428 137.5x18 None
+  place 2/1 28.75,446 137.5x18 None
+  place 2/2 28.75,464 137.5x18 None
+  place 2/3 28.75,482 137.5x18 None
+- 1
+- 5
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 399, Width 145, Height 108)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 428, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 28.75, Y 446, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 28.75, Y 464, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 28.75, Y 482, Width 137.5, Height 18)
+> "five"
+  EnbOwnChatReplies 25,381 145x126
+  frame Window 25,381 145x126 by 0.75
+  picture 45x17 #b50a905896d7 30,389 45x17
+  picture 24x17 #f650aa6dba40 33,412 24x17
+  picture 25x17 #b4ee3e70b05a 33,430 25x17
+  picture 118x17 #516e579219c4 33,448 118x17
+  picture 24x17 #ab0263b7c8d3 33,466 24x17
+  picture 16x17 #bd2ab7cff342 33,484 16x17
+  place 1/0 25,381 145x126 None
+  place 2/0 28.75,410 137.5x18 None
+  place 2/1 28.75,428 137.5x18 None
+  place 2/2 28.75,446 137.5x18 None
+  place 2/3 28.75,464 137.5x18 None
+  place 2/4 28.75,482 137.5x18 None
+- 1
+- 6
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 381, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 410, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 28.75, Y 428, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 28.75, Y 446, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 28.75, Y 464, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 28.75, Y 482, Width 137.5, Height 18)
+> "mouse on 0"
+  =4
+  picture 138x18 #8cdebbddd2f6 28.75,428 137.5x18
+  picture 25x17 #7ea028e9bba4 33,430 25x17
+  picture 118x17 #516e579219c4 33,448 118x17
+  picture 24x17 #ab0263b7c8d3 33,466 24x17
+  picture 16x17 #bd2ab7cff342 33,484 16x17
+  place 1/0 25,381 145x126 None
+  place 2/0 28.75,410 137.5x18 None
+  place 2/1 28.75,428 137.5x18 None
+  place 2/2 28.75,446 137.5x18 None
+  place 2/3 28.75,464 137.5x18 None
+  place 2/4 28.75,482 137.5x18 None
+  mouse on 2/1
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 381, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 410, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 28.75, Y 428, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 28.75, Y 446, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 28.75, Y 464, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 28.75, Y 482, Width 137.5, Height 18)
+* "mouse on 0" 16 #73008a311187
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 381, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 410, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 28.75, Y 428, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 28.75, Y 446, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 28.75, Y 464, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 28.75, Y 482, Width 137.5, Height 18)
+* "mouse on 1" 16 #ca30c264a680
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 381, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 410, Width 137.5, Height 18)
+- "a text of 12 #56942deb9d9c"
+- EnbUiRect(X 28.75, Y 428, Width 137.5, Height 18)
+- "a text of 12 #9df5d875734d"
+- EnbUiRect(X 28.75, Y 446, Width 137.5, Height 18)
+- "a text of 12 #f0c832568455"
+- EnbUiRect(X 28.75, Y 464, Width 137.5, Height 18)
+- "a text of 12 #0dc7a308aa7c"
+- EnbUiRect(X 28.75, Y 482, Width 137.5, Height 18)
+* "mouse on 2" 16 #28c4f5205561
+- 1
+- 7
+- "replypopup/frame"
+- EnbUiRect(X 25, Y 381, Width 145, Height 126)
+- "a text of 12 #b73e025e282c"
+- EnbUiRect(X 28.75, Y 410, Width 137.5, Height 18)
+* "mouse on 3" 16 #52094d2c7ba4
+* "mouse on 4" 16 #e5bcadca67ee
+* "five, and one gone" 14 #7c4b6637248f
+- 50 more #0025241df363
+== WhoDoesNotOwnTheChannelCanDoNothing
+--
+- ["27 99|-|"]
+> "chosen"
+  EnbOwnChatDialog 384,213 255x220
+  frame Window 384,213 255x220 by 0.75
+  picture 104x18 #a456f8ce3e12 388,221 104x18
+  picture 18x18 #a37277aab3a5 614,220 18x18
+  frame Info 391.5,241.5 240x160 by 0.75
+  picture 25x17 #b4ee3e70b05a 394,243 25x17
+  picture 1x1 #f8de494d620f 393,258 237x16
+  picture 1x1 #907681a151ae 393,258 237x16
+  picture 240x16 #e6e015519032 391.5,258 240x16
+  picture 24x17 #ab0263b7c8d3 394,259 24x17
+  picture 37x18 #37f689deaf19 392,408 37x18 opacity 0.55
+  picture 25x17 #32e06e952209 398,409 25x17
+  picture 48x18 #b751229d9dd2 432,408 48x18 opacity 0.55
+  picture 36x17 #5c29ba966a27 438,409 36x17
+  picture 37x18 #37f689deaf19 482,408 37x18 opacity 0.55
+  picture 25x17 #5808781cc3fb 488,409 25x17
+  picture 39x18 #31c605d9f8e4 522,408 39x18 opacity 0.55
+  picture 27x17 #489a12268a16 528,409 27x17
+  picture 58x18 #749a81dd4c7d 564,408 58x18 opacity 0.55
+  picture 46x17 #f8864b0a3b50 570,409 46x17
+  place 1/0 384,213 255x220 None
+  place -2/0 614,220 18x18 None "Close"
+  place 2/0 391.5,242 240x16 None
+  place 2/1 391.5,258 240x16 None
+  place 3/2 392,408 37x18 None
+  place 3/3 432,408 48x18 None
+  place 3/4 482,408 37x18 None
+  place 3/5 522,408 39x18 None
+  place 3/6 564,408 58x18 None
+- 2
+- 17
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 32 #3dbc9168243b"
+- EnbUiRect(X 391.5, Y 242, Width 240, Height 16)
+- "a text of 32 #7a8a3ad8ab7c"
+- EnbUiRect(X 391.5, Y 258, Width 240, Height 16)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+> "nothing"
+  =29
+- 2
+- 17
+- "chatdialog/block"
+- EnbUiRect(X 384, Y 213, Width 255, Height 220)
+- "chatdialog/mclose"
+- EnbUiRect(X 614, Y 220, Width 18, Height 18)
+- "a text of 32 #3dbc9168243b"
+- EnbUiRect(X 391.5, Y 242, Width 240, Height 16)
+- "a text of 32 #7a8a3ad8ab7c"
+- EnbUiRect(X 391.5, Y 258, Width 240, Height 16)
+- "a text of 35 #05f924c779ed"
+- EnbUiRect(X 392, Y 408, Width 37, Height 18)
+- "a text of 35 #1bfcaa6f90fe"
+- EnbUiRect(X 432, Y 408, Width 48, Height 18)
+- "a text of 35 #9b534e744b39"
+- EnbUiRect(X 482, Y 408, Width 37, Height 18)
+- "a text of 35 #1e4da4b61dab"
+- EnbUiRect(X 522, Y 408, Width 39, Height 18)
+- "a text of 35 #da2b9c14928b"
+- EnbUiRect(X 564, Y 408, Width 58, Height 18)
+- []

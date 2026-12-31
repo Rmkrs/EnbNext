@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The end of a background collection counts what is left of a thread's allocation block (up to 8 KB) as allocated by
+         that thread, so an exact GetAllocatedBytesForCurrentThread test can fail without an allocation (EnbSharedStaticsCollectionTests). -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <RootNamespace>EnbNext.RetailRender.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\EnbNext.TestSupport\EnbTestInstallation.cs" Link="TestSupport\EnbTestInstallation.cs" />
+    <Compile Include="..\EnbNext.TestSupport\EnbTestOwnPlaces.cs" Link="TestSupport\EnbTestOwnPlaces.cs" />
+    <Compile Include="..\EnbNext.TestSupport\EnbTestRun.cs" Link="TestSupport\EnbTestRun.cs" />
+    <ProjectReference Include="..\..\src\EnbNext.RetailRender\EnbNext.RetailRender.csproj" />
+    <ProjectReference Include="..\EnbNext.DrawTrace\EnbNext.DrawTrace.csproj" />
+  </ItemGroup>
+</Project>

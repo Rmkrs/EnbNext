@@ -4,8 +4,10 @@
     <RootNamespace>EnbNext.Rendering</RootNamespace>
     <AssemblyName>EnbNext.Rendering</AssemblyName>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="EnbNext.Engine" />
     <InternalsVisibleTo Include="EnbNext.Net7.Tests" />
 
 <InternalsVisibleTo Include="EnbNext.TestSupport" />
@@ -13,7 +15,5 @@
     <ProjectReference Include="..\EnbNext.Assets\EnbNext.Assets.csproj" />
     <ProjectReference Include="..\EnbNext.Presentation\EnbNext.Presentation.csproj" />
     <ProjectReference Include="..\EnbNext.RetailMath\EnbNext.RetailMath.csproj" />
-    <Compile Remove="EnbRetailLineArithmetic.cs;EnbRetailExtendedX87Register.cs;EnbRetailDirectQuaternionInterpolation.cs;EnbRetailCameraLookAt.cs" />
-    <Compile Remove="EnbRetailCameraQuaternionBasis.cs;EnbRetailSpatialBasis.cs" />
   </ItemGroup>
 </Project>

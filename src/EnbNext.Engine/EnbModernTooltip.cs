@@ -13,43 +13,64 @@ namespace EnbNext.Engine;
 /// follows the fixed tooltip position like the retail one. Text is drawn once per content and screen size; moving the
 /// pointer only moves the panel.
 /// </summary>
-internal sealed class EnbModernTooltip
+internal sealed partial class EnbModernTooltip
 {
-    private string? _key;
+    // What the kept layout shows: a card, or else a text; compared in place against each request.
+    private EnbTooltipCard? _card;
+    private string? _text;
+    private bool _laidOut;
     private EnbUiSize _viewport;
     private double _scale, _width, _height;
-    private ImmutableArray<EnbUiTextDraw> _lines = [];
-    private EnbUiRaster? _background;
+    private IReadOnlyList<EnbInterfaceTextElement> _lines = [];
+    private EnbTextureImage? _background;
     // Next: an item card with equipped items to compare lays those cards out beside it.
     private EnbModernTooltip[]? _compare;
 
-    internal EnbUiTooltipDraw? Create(EnbUiTooltipDraw source, EnbUiSize viewport, double scale)
+
+    /// <summary>What was laid out last: its size, its panel, and its lines from its top left corner.</summary>
+    internal double Width => _width;
+    internal double Height => _height;
+    internal EnbTextureImage? Background => _background;
+    internal IReadOnlyList<EnbInterfaceTextElement> Lines => _lines;
+
+    /// <summary>Lays out the card, or else the text; what stands already is kept. False: there is nothing to show.</summary>
+    internal bool Lay(EnbTooltipCard? card, string text, EnbUiSize viewport, double scale, IEnbModernTextRenderer renderer)
     {
-        if (source.Text is not { Length: > 0 } text || EnbModernText.Renderer is not { } renderer || scale <= 0) return null;
-        string key = source.Card is { } card ? "\u0004" + card.Key() : text;
-        if (key != _key || viewport != _viewport || scale != _scale)
+        if (Holds(card, text, viewport, scale)) return true;
+        _laidOut = false;
+        bool laidOut = card is not null ? LayoutCard(card, viewport, scale, renderer) : Layout(text, viewport, scale, renderer);
+        if (!laidOut) return false;
+        if (card is { Compare.Length: > 0 }) AddCompared(card, viewport, scale);
+        Keep(card, text, viewport, scale);
+        return true;
+    }
+
+    /// <summary>So many pixels of the screen it reaches below the tip of the pointer: it touches it, and no letter lies under it.</summary>
+    internal const int Touch = 2;
+
+    /// <summary>Where that goes: over its gadget, or at the pointer; always on the screen. At the pointer it stands as retail's (006ABE90, 00517C50), but for its lower edge, which there lies three of 480 lines below the tip, so that the pointer covers the first letters of
+    /// the last line (a tiny nudge, still touching the pointer).</summary>
+    internal EnbUiPoint PlaceFor(EnbUiPoint pointer, EnbUiRect? over, bool card, EnbUiSize viewport, double scale)
+    {
+        double u = Unit(viewport), x, y;
+        if (over is { } gadget) (x, y) = (gadget.Center.X - _width / 2, gadget.Top - _height - 4 * u);
+        else
         {
-            _key = null;
-            bool laidOut = source.Card is { } shown ? LayoutCard(shown, viewport, scale, renderer) : Layout(text, viewport, scale, renderer);
-            if (!laidOut) return null;
-            if (source.Card is { Compare.Length: > 0 } compared) AddCompared(compared, viewport, scale);
-            _key = key; _viewport = viewport; _scale = scale;
+            double nudge = 3 * viewport.Height / 480 - Touch / scale, above = pointer.Y - _height + Touch / scale;
+            (x, y) = EnbCurrentRetailTooltipLayout.Place(pointer.X, pointer.Y - nudge, _width, _height, viewport.Width, viewport.Height);
+            // A tall card pushed back on the screen must not cover what it describes: it goes below the pointer.
+            if (card && y > above + .001) y = pointer.Y + 24 * u;
         }
-        double u = Unit(viewport);
-        var (x, y) = source.Gadget is { } gadget
-            ? (gadget.Center.X - _width / 2, gadget.Top - _height - 4 * u)
-            : EnbCurrentRetailTooltipLayout.Place(source.Pointer.X, source.Pointer.Y, _width, _height, viewport.Width, viewport.Height);
-        // A tall card pushed back on screen must not cover what it describes: it goes above the pointer, or below it.
-        if (source.Gadget is null && source.Card is not null)
-        {
-            double cy = Math.Clamp(y, 0, Math.Max(0, viewport.Height - _height));
-            if (source.Pointer.Y >= cy && source.Pointer.Y <= cy + _height)
-                y = source.Pointer.Y - _height - 16 * u >= 0 ? source.Pointer.Y - _height - 16 * u : source.Pointer.Y + 24 * u;
-        }
-        x = Math.Round(Math.Clamp(x, 0, Math.Max(0, viewport.Width - _width)) * scale) / scale;
-        y = Math.Round(Math.Clamp(y, 0, Math.Max(0, viewport.Height - _height)) * scale) / scale;
-        return new(source.Asset, new(x, y, _width, _height), new(_width, _height))
-        { Background = _background, Lines = _lines, Text = text, Pointer = source.Pointer, Gadget = source.Gadget, Card = source.Card };
+        return new(Math.Round(Math.Clamp(x, 0, Math.Max(0, viewport.Width - _width)) * scale) / scale, Math.Round(Math.Clamp(y, 0, Math.Max(0, viewport.Height - _height)) * scale) / scale);
+    }
+
+    private bool Holds(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale)
+        => _laidOut && viewport == _viewport && scale == _scale &&
+           (card is not null ? EnbTooltipCard.SameContent(card, _card) : _card is null && text == _text);
+
+    private void Keep(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale)
+    {
+        _card = card; _text = card is null ? text : null; _laidOut = true; _viewport = viewport; _scale = scale;
     }
 
     private static double Unit(EnbUiSize viewport) => Math.Max(.75, viewport.Height / 1080);
@@ -58,7 +79,7 @@ internal sealed class EnbModernTooltip
     private void AddCompared(EnbTooltipCard card, EnbUiSize viewport, double scale)
     {
         double gap = Math.Round(6 * Unit(viewport)), x = _width, height = _height;
-        var lines = ImmutableArray.CreateBuilder<EnbUiTextDraw>();
+        var lines = new List<EnbInterfaceTextElement>();
         if (_background is { } main) lines.Add(new(main, new(0, 0, _width, _height)));
         lines.AddRange(_lines);
         _compare ??= [new(), new()];
@@ -67,42 +88,72 @@ internal sealed class EnbModernTooltip
             if (_compare[i].CardLayout(card.Compare[i], viewport, scale) is not { } other) continue;
             x += gap;
             if (other.Background is { } panel) lines.Add(new(panel, new(x, 0, other.Width, other.Height)));
-            foreach (var draw in other.Lines) lines.Add(draw with { Bounds = draw.Bounds with { X = draw.Bounds.X + x } });
+            foreach (var draw in other.Lines) lines.Add(new(draw.Texture, draw.Bounds with { X = draw.Bounds.X + x }) { Clip = draw.Clip is { } c ? c with { X = c.X + x } : null, Opacity = draw.Opacity, Brightness = draw.Brightness, Fill = draw.Fill });
             x += other.Width; height = Math.Max(height, other.Height);
         }
         _width = x; _height = height;
-        _lines = lines.ToImmutable();
+        _lines = lines;
         _background = EnbModernIcons.Fill(new(0, 0, 0), 0);
     }
 
     /// <summary>A card laid out on its own (the item catalogue's details): its text and pictures from its top left
     /// corner, its panel and its size; laid out again only when the card or the screen changes.</summary>
-    internal (ImmutableArray<EnbUiTextDraw> Lines, EnbUiRaster? Background, double Width, double Height)? CardLayout(EnbTooltipCard card, EnbUiSize viewport, double scale)
+    internal (IReadOnlyList<EnbInterfaceTextElement> Lines, EnbTextureImage? Background, double Width, double Height)? CardLayout(EnbTooltipCard card, EnbUiSize viewport, double scale)
     {
         if (EnbModernText.Renderer is not { } renderer || scale <= 0) return null;
-        string key = "\u0004" + card.Key();
-        if (key != _key || viewport != _viewport || scale != _scale)
+        if (!Holds(card, null, viewport, scale))
         {
-            _key = null;
+            _laidOut = false;
             if (!LayoutCard(card, viewport, scale, renderer)) return null;
-            _key = key; _viewport = viewport; _scale = scale;
+            Keep(card, null, viewport, scale);
         }
         return (_lines, _background, _width, _height);
     }
 
-    private static List<string> Wrap(IEnbModernTextRenderer renderer, string text, float px, double scale, double width)
+    // The line being wrapped (and a truncated text with its ellipsis), measured in place: a string is made only for a
+    // finished line, not for every candidate word run.
+    private char[] _line = new char[128];
+    // The tooltip's text elements, kept from layout to layout: each line is laid out into the storage of the element
+    // that shows it.
+    private readonly EnbTextElements _textElements = new();
+    private Span<char> Line(int length)
+    {
+        if (_line.Length < length) Array.Resize(ref _line, Math.Max(length, _line.Length * 2));
+        return _line;
+    }
+
+    internal List<string> Wrap(IEnbModernTextRenderer renderer, ReadOnlySpan<char> text, float px, double scale, double width)
     {
         var lines = new List<string>();
-        foreach (string paragraph in text.Replace("\r", "", StringComparison.Ordinal).Replace("\\n", "\n", StringComparison.Ordinal).Split('\n'))
+        if (text.Contains('\r') || text.IndexOf("\\n", StringComparison.Ordinal) >= 0)
+            text = text.ToString().Replace("\r", "", StringComparison.Ordinal).Replace("\\n", "\n", StringComparison.Ordinal);
+        while (true)
         {
-            string current = "";
-            foreach (string word in paragraph.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            int end = text.IndexOf('\n');
+            var paragraph = end < 0 ? text : text[..end];
+            // Words are separated by single spaces in the line, however many stood between them.
+            int length = 0;
+            while (paragraph.Length > 0)
             {
-                string candidate = current.Length == 0 ? word : current + " " + word;
-                if (current.Length > 0 && renderer.Measure(candidate, px) / scale > width) { lines.Add(current); current = word; }
-                else current = candidate;
+                int space = paragraph.IndexOf(' ');
+                var word = space < 0 ? paragraph : paragraph[..space];
+                paragraph = space < 0 ? default : paragraph[(space + 1)..];
+                if (word.Length == 0) continue;
+                int candidate = length == 0 ? word.Length : length + 1 + word.Length;
+                var line = Line(candidate);
+                if (length > 0) { line[length] = ' '; word.CopyTo(line[(length + 1)..]); }
+                else word.CopyTo(line);
+                if (length > 0 && renderer.Measure(line[..candidate], px) / scale > width)
+                {
+                    lines.Add(new string(line[..length]));
+                    word.CopyTo(line);
+                    length = word.Length;
+                }
+                else length = candidate;
             }
-            lines.Add(current);
+            lines.Add(length == 0 ? "" : new string(_line, 0, length));
+            if (end < 0) break;
+            text = text[(end + 1)..];
         }
         while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
         return lines;
@@ -112,37 +163,43 @@ internal sealed class EnbModernTooltip
     {
         double u = Unit(viewport), size = 14 * u, pad = Math.Round(9 * u * scale) / scale, maxText = Math.Round(380 * u);
         float px = (float)(size * scale);
+        _textElements.Begin();
         // Wrapped to the widest line that fits; the retail tooltip shows at most twenty lines.
-        string[] paragraphs = text.Replace("\r", "", StringComparison.Ordinal).Split('\n');
+        ReadOnlySpan<char> rest = text.Contains('\r') ? text.Replace("\r", "", StringComparison.Ordinal) : text;
         var lines = new List<string>();
-        int titleLines = 0;
-        for (int p = 0; p < paragraphs.Length; p++)
+        int titleLines = 0, paragraphs = 0;
+        bool emptyTitle = false;
+        while (true)
         {
-            var wrapped = Wrap(renderer, paragraphs[p], px, scale, maxText);
+            int end = rest.IndexOf('\n');
+            var paragraph = end < 0 ? rest : rest[..end];
+            var wrapped = Wrap(renderer, paragraph, px, scale, maxText);
             if (wrapped.Count == 0) lines.Add(""); else lines.AddRange(wrapped);
-            if (p == 0) titleLines = lines.Count;
+            if (paragraphs++ == 0) { titleLines = lines.Count; emptyTitle = paragraph.Trim().Length == 0; }
+            if (end < 0) break;
+            rest = rest[(end + 1)..];
         }
         while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
         if (lines.Count > 20) lines.RemoveRange(20, lines.Count - 20);
         if (lines.Count == 0) return false;
         // A one-paragraph tooltip is all body text; a longer one has its first paragraph as the title.
-        if (paragraphs.Length < 2 || titleLines >= lines.Count || paragraphs[0].Trim().Length == 0) titleLines = 0;
+        if (paragraphs < 2 || titleLines >= lines.Count || emptyTitle) titleLines = 0;
         double lineHeight = Math.Round(19 * u * scale) / scale, textWidth = 0;
         foreach (string line in lines) textWidth = Math.Max(textWidth, renderer.Measure(line, px) / scale);
         _width = Math.Ceiling((textWidth + pad * 2) * scale) / scale;
         _height = Math.Ceiling((lines.Count * lineHeight + pad * 2 - Math.Round(2 * u)) * scale) / scale;
         double padding = renderer.Padding(px) / scale, ink = renderer.InkCenterOffset("H", px) / scale;
-        var draws = ImmutableArray.CreateBuilder<EnbUiTextDraw>(lines.Count);
+        var draws = new List<EnbInterfaceTextElement>(lines.Count);
         for (int i = 0; i < lines.Count; i++)
         {
             if (lines[i].Length == 0) continue;
             var color = i < titleLines ? new EnbRgb(1, .85f, .3f) : new EnbRgb(.9f, .93f, 1);
-            if (renderer.Render(lines[i], px, color) is not { } raster) continue;
-            double width = raster.Width / scale, height = raster.Height / scale;
+            if (renderer.Render(_textElements.UpcomingText(), lines[i], px, color) is not { } texture) continue;
+            double width = texture.Width / scale, height = texture.Height / scale;
             double centre = pad - Math.Round(u) + i * lineHeight + lineHeight / 2;
-            draws.Add(new(raster, new(Math.Round((pad - padding) * scale) / scale, Math.Round((centre - height / 2 - ink) * scale) / scale, width, height)));
+            draws.Add(_textElements.NextText(texture, new(Math.Round((pad - padding) * scale) / scale, Math.Round((centre - height / 2 - ink) * scale) / scale, width, height)));
         }
-        _lines = draws.ToImmutable();
+        _lines = draws;
         _background = EnbModernIcons.TooltipPanel((int)Math.Round(_width * scale), (int)Math.Round(_height * scale));
         return true;
     }
@@ -153,21 +210,19 @@ internal sealed class EnbModernTooltip
         double u = Unit(viewport), pad = Math.Round(11 * u), gap = Math.Round(6 * u), width = Math.Round(360 * u), inner = width - pad * 2;
         double line = Math.Round(18 * u), titleLine = Math.Round(21 * u), small = Math.Round(16 * u);
         float body = (float)(13 * u * scale), titlePx = (float)(16 * u * scale), headPx = (float)(12 * u * scale), footPx = (float)(12 * u * scale);
-        var draws = ImmutableArray.CreateBuilder<EnbUiTextDraw>();
+        var draws = new List<EnbInterfaceTextElement>();
+        _textElements.Begin();
         double Snap(double v) => Math.Round(v * scale) / scale;
         // One line of text, its capitals centred on centreY; align 0 left, 2 right within [x, x + area].
         void Text(string text, float px, EnbRgb color, double x, double centreY, double area, int align = 0)
         {
             if (text.Length == 0) return;
-            if (renderer.Measure(text, px) / scale > area)
-            {
-                while (text.Length > 1 && renderer.Measure(text + "...", px) / scale > area) text = text[..^1];
-                text = text.TrimEnd() + "...";
-            }
-            if (renderer.Render(text, px, color) is not { } raster) return;
-            double w = raster.Width / scale, h = raster.Height / scale, padding = renderer.Padding(px) / scale;
+            // Shortened with its ellipsis when it does not fit, in the text element's own storage.
+            var storage = _textElements.UpcomingText();
+            if (renderer.Render(storage, storage.Fit(renderer, text, px, area * scale), px, color) is not { } texture) return;
+            double w = texture.Width / scale, h = texture.Height / scale, padding = renderer.Padding(px) / scale;
             double left = align == 2 ? x + area - (w - padding * 2) - padding : x - padding;
-            draws.Add(new(raster, new(Snap(left), Snap(centreY - h / 2 - renderer.InkCenterOffset("H", px) / scale), w, h)));
+            draws.Add(_textElements.NextText(texture, new(Snap(left), Snap(centreY - h / 2 - renderer.InkCenterOffset("H", px) / scale), w, h)));
         }
         void Rule(double y) => draws.Add(new(EnbModernIcons.Fill(new(.45f, .55f, .85f), 70), new(pad, Snap(y), inner, Math.Max(1, Math.Round(scale)) / scale)));
 
@@ -180,7 +235,7 @@ internal sealed class EnbModernTooltip
         }
         double tx = pad + (icon > 0 ? icon + gap + 2 * u : 0), tw = width - pad - tx;
         var titleLines = Wrap(renderer, card.Title, titlePx, scale, tw);
-        if (titleLines.Count > 2) { titleLines = titleLines.Take(2).ToList(); }
+        if (titleLines.Count > 2) titleLines.RemoveRange(2, titleLines.Count - 2);
         double textBlock = titleLines.Count * titleLine + (card.Subtitle is { Length: > 0 } ? line : 0);
         double ty = y + Math.Max(0, (icon - textBlock) / 2);
         foreach (string title in titleLines) { Text(title, titlePx, card.TitleColor, tx, ty + titleLine / 2, tw); ty += titleLine; }
@@ -192,7 +247,7 @@ internal sealed class EnbModernTooltip
         foreach (var section in card.Sections)
         {
             var textLines = section.Text is { Length: > 0 } sectionText ? Wrap(renderer, sectionText, body, scale, inner) : [];
-            if (textLines.Count > 16) { textLines = textLines.Take(16).ToList(); textLines[^1] = textLines[^1] + "..."; }
+            if (textLines.Count > 16) { textLines.RemoveRange(16, textLines.Count - 16); textLines[^1] = textLines[^1] + "..."; }
             if (section.Rows.Length == 0 && textLines.Count == 0 && section.Lines.Length == 0) continue;
             Rule(y); y += gap;
             if (section.Heading.Length > 0) { Text(section.Heading, headPx, new(.7f, .8f, 1), pad, y + small / 2, inner); y += small; }
@@ -219,7 +274,7 @@ internal sealed class EnbModernTooltip
         }
         _width = width;
         _height = Math.Ceiling((y + pad - Math.Round(gap / 2)) * scale) / scale;
-        _lines = draws.ToImmutable();
+        _lines = draws;
         _background = EnbModernIcons.TooltipPanel((int)Math.Round(_width * scale), (int)Math.Round(_height * scale));
         return true;
     }

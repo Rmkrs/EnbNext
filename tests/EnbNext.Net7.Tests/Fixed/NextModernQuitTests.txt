@@ -1,0 +1,263 @@
+== EachButtonLeadsThere
+--
+- True
+- ["Roll_Select02b.wav"]
+- False
+- True
+- ["Roll_Select02b.wav"]
+- False
+- True
+- ["Roll_Select02b.wav"]
+- False
+- True
+- ["Roll_Select02b.wav"]
+- False
+- True
+== EditMode
+--
+- True
+> "open"
+  EnbOwnQuit 370,219 285x246
+  picture 1x1 #1a170993edaa 0,0 1024x768
+  frame Window 370,219 285x246 by 0.75
+  picture 64x19 #2522dd2952d0 480,232 64x19
+  picture 261x22 #dccdc872c579 382,257 261x22
+  picture 78x17 #84b0230a3bf3 474,261 78x17
+  picture 261x22 #dccdc872c579 382,285 261x22
+  picture 133x17 #7cdf3cd489d3 446,289 133x17
+  picture 261x22 #dccdc872c579 382,313 261x22
+  picture 66x17 #2ac4defba165 480,317 66x17
+  picture 264x16 #dc66c246da53 380,341 264x16
+  picture 35x16 #d09733931e77 495,355 35x16
+  picture 261x22 #dccdc872c579 382,375 261x22
+  picture 42x17 #0a5d6a8c77d4 492,379 42x17
+  picture 261x22 #dccdc872c579 382,403 261x22
+  picture 53x17 #41baf1391dd8 486,407 53x17
+  picture 261x22 #dccdc872c579 382,431 261x22
+  picture 38x17 #df6567194bea 494,435 38x17
+  place 1/0 0,0 1024x768 None
+  place 4/0 370,219 285x246 None
+  place 2/3 382,257 261x22 None "a text of 41 #190c58bc8be2"
+  place 2/4 382,285 261x22 None "a text of 45 #1933471a5741"
+  place 2/5 382,313 261x22 None "a text of 38 #56447faab766"
+  place 3/0 382,375 261x22 None "Open the game options."
+  place 5/0 382,403 261x22 None "Move and resize interface panels. Create or choose a layout profile."
+  place 2/2 382,431 261x22 None "a text of 15 #8c21fd521ec1"
+  mouse on 1/0
+> "over Edit mode"
+  =14
+  picture 261x22 #580278a5ab82 382,403 261x22
+  picture 53x17 #d38505358dab 486,407 53x17
+  =10
+  mouse on 5/0 "Move and resize interface panels. Create or choose a layout profile."
+- ["Roll_Select02b.wav"]
+- False
+--
+- True
+> "open"
+  EnbOwnQuit 370,234 285x212
+  picture 1x1 #1a170993edaa 0,0 1024x768
+  frame Window 370,234 285x212 by 0.75
+  picture 64x19 #2522dd2952d0 480,247 64x19
+  picture 261x22 #dccdc872c579 382,272 261x22
+  picture 78x17 #84b0230a3bf3 474,276 78x17
+  picture 261x22 #dccdc872c579 382,300 261x22
+  picture 133x17 #7cdf3cd489d3 446,304 133x17
+  picture 261x22 #dccdc872c579 382,328 261x22
+  picture 66x17 #2ac4defba165 480,332 66x17
+  picture 261x22 #dccdc872c579 382,356 261x22
+  picture 42x17 #0a5d6a8c77d4 492,360 42x17
+  picture 261x22 #dccdc872c579 382,384 261x22
+  picture 53x17 #41baf1391dd8 486,388 53x17
+  picture 261x22 #dccdc872c579 382,412 261x22
+  picture 38x17 #df6567194bea 494,416 38x17
+  place 1/0 0,0 1024x768 None
+  place 4/0 370,234 285x212 None
+  place 2/3 382,272 261x22 None "a text of 41 #190c58bc8be2"
+  place 2/4 382,300 261x22 None "a text of 45 #1933471a5741"
+  place 2/5 382,328 261x22 None "a text of 38 #56447faab766"
+  place 3/0 382,356 261x22 None "Open the game options."
+  place 5/0 382,384 261x22 None "Move and resize interface panels. Create or choose a layout profile."
+  place 2/2 382,412 261x22 None "a text of 15 #8c21fd521ec1"
+  mouse on 1/0
+> "over Edit mode"
+  =12
+  picture 261x22 #580278a5ab82 382,384 261x22
+  picture 53x17 #d38505358dab 486,388 53x17
+  =10
+  mouse on 5/0 "Move and resize interface panels. Create or choose a layout profile."
+- ["Roll_Select02b.wav"]
+- False
+== ItIsAsToday
+--
+- True
+> "open"
+  EnbOwnQuit 267.2,166.4 285x218
+  picture 1x1 #1a170993edaa 0,0 819.2x614.4
+  frame Window 267.2,166.4 285x218 by 0.75
+  picture 78x22 #4ab3095300c5 378.4,180 62.4x17.6
+  picture 326x28 #645fc93fdd68 279.2,204.8 260.8x22.4
+  picture 96x20 #b270d7bb41c0 371.2,208 76.8x16
+  picture 326x28 #645fc93fdd68 279.2,232 260.8x22.4
+  picture 165x20 #ac82aef1ca0d 344,236 132x16
+  picture 326x28 #645fc93fdd68 279.2,260.8 260.8x22.4
+  picture 81x20 #f7d9f3cb969d 377.6,264 64.8x16
+  picture 328x19 #cf3bbb35034c 278.4,288.8 262.4x15.2
+  picture 42x19 #99f279570f7f 392.8,303.2 33.6x15.2
+  picture 326x28 #645fc93fdd68 279.2,322.4 260.8x22.4
+  picture 51x20 #a646de21cf12 389.6,326.4 40.8x16
+  picture 326x28 #645fc93fdd68 279.2,350.4 260.8x22.4
+  picture 46x20 #0d47366d850e 391.2,354.4 36.8x16
+  place 1/0 0,0 819.2x614.4 None
+  place 4/0 267.2,166.4 285x218 None
+  place 2/3 279.2,204.8 260.8x22.4 None "a text of 41 #190c58bc8be2"
+  place 2/4 279.2,232 260.8x22.4 None "a text of 45 #1933471a5741"
+  place 2/5 279.2,260.8 260.8x22.4 None "a text of 38 #56447faab766"
+  place 3/0 279.2,322.4 260.8x22.4 None "Open the game options."
+  place 2/2 279.2,350.4 260.8x22.4 None "a text of 15 #8c21fd521ec1"
+  mouse on 1/0
+> "over 2/3"
+  =4
+  picture 326x28 #3fe0dee3ddad 279.2,204.8 260.8x22.4
+  picture 96x20 #9c5c9322ab52 371.2,208 76.8x16
+  =17
+  mouse on 2/3 "a text of 41 #190c58bc8be2"
+> "over 2/4"
+  =4
+  picture 326x28 #645fc93fdd68 279.2,204.8 260.8x22.4
+  picture 96x20 #b270d7bb41c0 371.2,208 76.8x16
+  picture 326x28 #3fe0dee3ddad 279.2,232 260.8x22.4
+  picture 165x20 #e6d0c8f98802 344,236 132x16
+  =15
+  mouse on 2/4 "a text of 45 #1933471a5741"
+> "over 2/5"
+  =6
+  picture 326x28 #645fc93fdd68 279.2,232 260.8x22.4
+  picture 165x20 #ac82aef1ca0d 344,236 132x16
+  picture 326x28 #3fe0dee3ddad 279.2,260.8 260.8x22.4
+  picture 81x20 #55679c23f570 377.6,264 64.8x16
+  =13
+  mouse on 2/5 "a text of 38 #56447faab766"
+* "over 3/0" 24 #14fd6d47c906
+* "over 2/2" 24 #aa84a8c2ee83
+--
+- True
+> "open"
+  EnbOwnQuit 370,231 285x218
+  picture 1x1 #1a170993edaa 0,0 1024x768
+  frame Window 370,231 285x218 by 0.75
+  picture 64x19 #2522dd2952d0 480,244 64x19
+  picture 261x22 #dccdc872c579 382,269 261x22
+  picture 78x17 #84b0230a3bf3 474,273 78x17
+  picture 261x22 #dccdc872c579 382,297 261x22
+  picture 133x17 #7cdf3cd489d3 446,301 133x17
+  picture 261x22 #dccdc872c579 382,325 261x22
+  picture 66x17 #2ac4defba165 480,329 66x17
+  picture 264x16 #dc66c246da53 380,353 264x16
+  picture 35x16 #d09733931e77 495,367 35x16
+  picture 261x22 #dccdc872c579 382,387 261x22
+  picture 42x17 #0a5d6a8c77d4 492,391 42x17
+  picture 261x22 #dccdc872c579 382,415 261x22
+  picture 38x17 #df6567194bea 494,419 38x17
+  place 1/0 0,0 1024x768 None
+  place 4/0 370,231 285x218 None
+  place 2/3 382,269 261x22 None "a text of 41 #190c58bc8be2"
+  place 2/4 382,297 261x22 None "a text of 45 #1933471a5741"
+  place 2/5 382,325 261x22 None "a text of 38 #56447faab766"
+  place 3/0 382,387 261x22 None "Open the game options."
+  place 2/2 382,415 261x22 None "a text of 15 #8c21fd521ec1"
+  mouse on 1/0
+> "over 2/3"
+  =4
+  picture 261x22 #580278a5ab82 382,269 261x22
+  picture 78x17 #0b4ce12212e3 474,273 78x17
+  =17
+  mouse on 2/3 "a text of 41 #190c58bc8be2"
+> "over 2/4"
+  =4
+  picture 261x22 #dccdc872c579 382,269 261x22
+  picture 78x17 #84b0230a3bf3 474,273 78x17
+  picture 261x22 #580278a5ab82 382,297 261x22
+  picture 133x17 #1153cde8eba4 446,301 133x17
+  =15
+  mouse on 2/4 "a text of 45 #1933471a5741"
+> "over 2/5"
+  =6
+  picture 261x22 #dccdc872c579 382,297 261x22
+  picture 133x17 #7cdf3cd489d3 446,301 133x17
+  picture 261x22 #580278a5ab82 382,325 261x22
+  picture 66x17 #474d18917a8b 480,329 66x17
+  =13
+  mouse on 2/5 "a text of 38 #56447faab766"
+* "over 3/0" 24 #d0cdd3b04c74
+* "over 2/2" 24 #f00457d1ff9f
+--
+- True
+> "open"
+  EnbOwnQuit 370,245 285x184
+  picture 1x1 #1a170993edaa 0,0 1024x768
+  frame Window 370,245 285x184 by 0.75
+  picture 64x19 #2522dd2952d0 480,258 64x19
+  picture 261x22 #dccdc872c579 382,283 261x22
+  picture 78x17 #84b0230a3bf3 474,287 78x17
+  picture 261x22 #dccdc872c579 382,311 261x22
+  picture 133x17 #7cdf3cd489d3 446,315 133x17
+  picture 261x22 #dccdc872c579 382,339 261x22
+  picture 66x17 #2ac4defba165 480,343 66x17
+  picture 261x22 #dccdc872c579 382,367 261x22
+  picture 42x17 #0a5d6a8c77d4 492,371 42x17
+  picture 261x22 #dccdc872c579 382,395 261x22
+  picture 38x17 #df6567194bea 494,399 38x17
+  place 1/0 0,0 1024x768 None
+  place 4/0 370,245 285x184 None
+  place 2/3 382,283 261x22 None "a text of 41 #190c58bc8be2"
+  place 2/4 382,311 261x22 None "a text of 45 #1933471a5741"
+  place 2/5 382,339 261x22 None "a text of 38 #56447faab766"
+  place 3/0 382,367 261x22 None "Open the game options."
+  place 2/2 382,395 261x22 None "a text of 15 #8c21fd521ec1"
+  mouse on 1/0
+> "over 2/3"
+  =4
+  picture 261x22 #580278a5ab82 382,283 261x22
+  picture 78x17 #0b4ce12212e3 474,287 78x17
+  =15
+  mouse on 2/3 "a text of 41 #190c58bc8be2"
+> "over 2/4"
+  =4
+  picture 261x22 #dccdc872c579 382,283 261x22
+  picture 78x17 #84b0230a3bf3 474,287 78x17
+  picture 261x22 #580278a5ab82 382,311 261x22
+  picture 133x17 #1153cde8eba4 446,315 133x17
+  =13
+  mouse on 2/4 "a text of 45 #1933471a5741"
+> "over 2/5"
+  =6
+  picture 261x22 #dccdc872c579 382,311 261x22
+  picture 133x17 #7cdf3cd489d3 446,315 133x17
+  picture 261x22 #580278a5ab82 382,339 261x22
+  picture 66x17 #474d18917a8b 480,343 66x17
+  =11
+  mouse on 2/5 "a text of 38 #56447faab766"
+* "over 3/0" 22 #940fab0a2550
+* "over 2/2" 22 #7cd6101868a2
+== ItLiesOverTheOthers
+--
+- True
+== ItRestsAndNothingIsLeft
+--
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+- True
+== ItsKeys
+--
+- True

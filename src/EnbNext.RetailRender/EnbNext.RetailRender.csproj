@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Retail's renderer, built from the traces. The wall: this project references only
+       EnbNext.RetailMath (RetailRenderWallTests checks the transitive closure); it grants no other assembly its
+       internals and compiles no source from another project. -->
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EnbNext.RetailMath\EnbNext.RetailMath.csproj" />
+    <!-- The bytes of installed files (RunClient's search order), on the wall's allowed list. -->
+    <ProjectReference Include="..\EnbNext.Assets\EnbNext.Assets.csproj" />
+  </ItemGroup>
+</Project>

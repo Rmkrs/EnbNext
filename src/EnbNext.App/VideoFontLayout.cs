@@ -1,3 +1,4 @@
+using EnbNext.Assets;
 using System.Collections.Immutable;
 
 namespace EnbNext.App;
@@ -6,7 +7,7 @@ namespace EnbNext.App;
 /// advances, tab stops of five advances, newline rows of the font height.</summary>
 internal static class VideoFontLayout
 {
-    internal static (EnbUiRaster Raster, int MeasuredWidth) Build(string? text, uint color, int lineHeight, Func<char, (int Width, byte[] Pixels)> glyphSource)
+    internal static (EnbTextureImage Texture, int MeasuredWidth) Build(string? text, uint color, int lineHeight, Func<char, (int Width, byte[] Pixels)> glyphSource)
     {
         text ??= "";
         var placements = new List<(int X, int Y, int Width, byte[] Pixels)>();
@@ -22,15 +23,15 @@ internal static class VideoFontLayout
             x += advance;
         }
         width = Math.Max(1, Math.Max(width, x)); int height = Math.Max(1, y + lineHeight);
-        byte[] pixels = new byte[checked(width * height * 4)];
+        // The subtitle line is drawn into a texture of its own, as a text element's (006D8DC0).
+        var texture = EnbTextureImage.CreateSurface(width, height);
+        var texels = texture.Resize(width, height);
         foreach (var glyph in placements)
             for (int row = 0; row < lineHeight; row++)
                 for (int col = 0; col < glyph.Width; col++)
-                {
-                    int d = ((glyph.Y + row) * width + glyph.X + col) * 4;
-                    pixels[d] = (byte)color; pixels[d + 1] = (byte)(color >> 8); pixels[d + 2] = (byte)(color >> 16);
-                    pixels[d + 3] = glyph.Pixels[row * glyph.Width + col];
-                }
-        return (new(width, height, ImmutableArray.Create(pixels)), measured);
+                    texels[(glyph.Y + row) * width + glyph.X + col] =
+                        new((byte)(color >> 16), (byte)(color >> 8), (byte)color, glyph.Pixels[row * glyph.Width + col]);
+        texture.Written();
+        return (texture, measured);
     }
 }

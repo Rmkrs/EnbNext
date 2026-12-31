@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <!-- Not Exe: Windows would open a console window beside the game (EnbHostConsole). -->
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>EnbNext.App</RootNamespace>
     <AssemblyName>EnbNext</AssemblyName>
@@ -11,8 +12,21 @@
     <AssemblyTitle>EnbNext</AssemblyTitle>
     <Product>EnbNext</Product>
     <BinkHostDirectory>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'bink', '$(Configuration)'))</BinkHostDirectory>
+    <!-- Workstation GC: one small heap per client, so several clients can run side by side on older machines. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <!-- A method with a loop is compiled optimized at once. A quick first compile would be
+         replaced mid-loop by an optimized one compiled on the thread running it. -->
+    <TieredCompilationQuickJitForLoops>false</TieredCompilationQuickJitForLoops>
+    <!-- Hot precompiled methods are recompiled once, optimized, in the background; with profile
+         guided tiering each would be compiled twice and run instrumented in between. -->
+    <TieredPGO>false</TieredPGO>
   </PropertyGroup>
-
+  <!-- A self-contained ahead-of-time publish compiles the game and the runtime libraries as one
+       image, so generic code shared between them is precompiled too instead of compiled in play. -->
+  <PropertyGroup Condition="'$(PublishReadyToRun)' == 'true' and '$(SelfContained)' == 'true'">
+    <PublishReadyToRunComposite>true</PublishReadyToRunComposite>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\EnbNext.Assets\EnbNext.Assets.csproj" />
     <ProjectReference Include="..\EnbNext.Client\EnbNext.Client.csproj" />

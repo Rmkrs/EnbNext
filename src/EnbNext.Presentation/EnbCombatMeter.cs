@@ -2,7 +2,7 @@ namespace EnbNext.Presentation;
 
 public readonly record struct EnbCombatHit(long Sequence,long Time,uint Sector,uint Source,uint Victim,ulong SourceLife,ulong VictimLife,uint Local,float Damage,uint Type,ulong Epoch=0);
 public readonly record struct EnbCombatTarget(ulong Epoch,ulong Life);
-public sealed record EnbCombatBatch(Guid Journal,EnbCombatHit[] Hits,long Through,bool Attacked,long Cursor=0);
+public readonly record struct EnbCombatBatch(Guid Journal,EnbCombatHit[] Hits,long Through,bool Attacked,long Cursor=0);
 public sealed class EnbCombatTotals
 {
     public double[] Types {get;}=new double[7];
@@ -18,8 +18,8 @@ public sealed class EnbCombatMeter
     {
         public string Name {get;}=name;
         internal Guid Journal;
-        public ulong TargetLife {get;set;}
-        public ulong TargetEpoch {get;set;}
+        public ulong TargetLife {get;internal set;}
+        public ulong TargetEpoch {get;internal set;}
         internal long Sequence;
         internal long Through;
         internal bool Attacked;
@@ -36,10 +36,12 @@ public sealed class EnbCombatMeter
     }
     private readonly List<KeyValuePair<Guid,Member>> members=[];
     public IReadOnlyList<KeyValuePair<Guid,Member>> Members=>members;
-    public Member? Find(Guid id)=>members.FirstOrDefault(p=>p.Key==id).Value;
+    public Member? Find(Guid id){foreach(var pair in members)if(pair.Key==id)return pair.Value;return null;}
+    /// <summary>Moves whenever what the meter shows can have changed (hits counted, members, targets, reset, a fight ending).</summary>
+    public long Revision {get;private set;}
     public Guid Journal(Guid id)=>Find(id)?.Journal??Guid.Empty;
-    public void ClearTargets(){foreach(var pair in members)pair.Value.TargetLife=0;}
-    public void SetTarget(Guid id,ulong life,ulong epoch=0){if(Find(id) is {} member){member.TargetLife=life;member.TargetEpoch=epoch;}}
+    public void ClearTargets(){foreach(var pair in members)if(pair.Value.TargetLife!=0){pair.Value.TargetLife=0;Revision++;}}
+    public void SetTarget(Guid id,ulong life,ulong epoch=0){if(Find(id) is {} member && (member.TargetLife!=life||member.TargetEpoch!=epoch)){member.TargetLife=life;member.TargetEpoch=epoch;Revision++;}}
     public bool Active {get;private set;}
     public long Started {get;private set;}
     public long LastDamage {get;private set;}
@@ -52,8 +54,8 @@ public sealed class EnbCombatMeter
     public long Cursor(Guid member,Guid journal)=>Find(member) is {} m&&m.Journal==journal?m.Sequence:0;
     public void Accept(Guid id,string name,EnbCombatBatch batch)
     {
-        var member=Find(id);if(member is null)members.Add(new(id,member=new(name)));
-        if(member.Journal!=batch.Journal){member.Journal=batch.Journal;member.Sequence=0;}
+        var member=Find(id);if(member is null){members.Add(new(id,member=new(name)));Revision++;}
+        if(member.Journal!=batch.Journal){member.Journal=batch.Journal;member.Sequence=0;Revision++;}
         member.Through=batch.Through;member.Attacked=batch.Attacked;
         foreach(var hit in batch.Hits)
         {
@@ -62,12 +64,13 @@ public sealed class EnbCombatMeter
             if(!Active)
             {
                 if(hasEncounter)completedTime+=Math.Max(0,LastDamage-Started);
-                foreach(var m in members.Select(p=>p.Value))m.Fight.Clear();
+                foreach(var pair in members)pair.Value.Fight.Clear();
                 Started=hit.Time;LastDamage=hit.Time;Active=true;hasEncounter=true;
             }
             Started=Math.Min(Started,hit.Time);LastDamage=Math.Max(LastDamage,hit.Time);
             if(hit.Source==hit.Local)Add(false,hit.VictimLife);
             if(hit.Victim==hit.Local)Add(true,hit.SourceLife);
+            Revision++;
             void Add(bool incoming,ulong life)
             {
                 var key=(incoming,hit.Sector,life,batch.Journal,hit.Epoch);
@@ -78,7 +81,7 @@ public sealed class EnbCombatMeter
         }
         member.Sequence=Math.Max(member.Sequence,batch.Cursor);
     }
-    public void Advance(long now,IReadOnlyCollection<Guid> participants)
+    public void Advance(long now,ReadOnlySpan<Guid> participants)
     {
         if(!Active)return;
         foreach(var id in participants)
@@ -87,11 +90,12 @@ public sealed class EnbCombatMeter
             if(m.Attacked)return;
             now=Math.Min(now,m.Through);
         }
-        if(now-LastDamage>=Math.Max(1,PauseSeconds)*1000L)Active=false;
+        if(now-LastDamage>=Math.Max(1,PauseSeconds)*1000L){Active=false;Revision++;}
     }
     public void Reset(long before=long.MinValue)
     {
-        foreach(var m in members.Select(p=>p.Value)){m.Fight.Clear();m.Session.Clear();}
+        foreach(var pair in members){pair.Value.Fight.Clear();pair.Value.Session.Clear();}
+        Revision++;
         resetBefore=before;Active=false;hasEncounter=false;Started=LastDamage=completedTime=0;
     }
 }

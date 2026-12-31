@@ -4,7 +4,11 @@ namespace EnbNext.Assets;
 
 public sealed record EnbRetailMusicComponent(string ResourceName, double FadeInSeconds, double FadeOutSeconds);
 public sealed record EnbRetailMusicTheme(int Id, int Race, string Type, int LevelAvailable, int Sector,
-    int LoopCount, IReadOnlyList<EnbRetailMusicComponent> Components);
+    int LoopCount, IReadOnlyList<EnbRetailMusicComponent> Components)
+{
+    // The single-component themes made from this one, by component.
+    internal EnbDerivedSlot SingleComponents;
+}
 
 /// <summary>Current retail 0043A1F0/0043B1C0. Data only; never starts audio or changes gameplay.</summary>
 public sealed record EnbRetailMusicCatalog(IReadOnlyList<EnbRetailMusicTheme> Themes,
@@ -16,7 +20,6 @@ public sealed record EnbRetailMusicCatalog(IReadOnlyList<EnbRetailMusicTheme> Th
     public double WanderFadeOutSeconds { get; init; } = 2;
     public double PlanetFadeInSeconds { get; init; } = 6;
     public double PlanetFadeOutSeconds { get; init; } = 2;
-    public static EnbRetailMusicCatalog Load(string path) => Parse(EnbRetailIniDocument.Load(path));
 
     public static EnbRetailMusicCatalog Parse(EnbRetailIniDocument ini)
     {
@@ -58,27 +61,52 @@ public sealed record EnbRetailMusicCatalog(IReadOnlyList<EnbRetailMusicTheme> Th
         => Playlist(category,race,level,previousId,(low,high)=>random.Next(low,high+1));
 
     public IReadOnlyList<EnbRetailMusicTheme> Playlist(string category,int race,int level,int? previousId,Func<int,int,int> random)
-        => Playlist(category,r => r == race || r == 8,level,previousId,random);
+    {
+        var result = new List<EnbRetailMusicTheme>();
+        FillPlaylist(result,category,null,race,level,previousId,random);
+        return result.AsReadOnly();
+    }
 
     /// <summary>The same queue for the races a Next music player chose (retail: the character's race and Other).</summary>
     public IReadOnlyList<EnbRetailMusicTheme> Playlist(string category,Func<int,bool> race,int level,int? previousId,Func<int,int,int> random)
     {
-        var eligible = Themes.Where(t => race(t.Race) &&
-            t.Type.Equals(category, StringComparison.OrdinalIgnoreCase) && t.LevelAvailable <= level &&
-            t.Sector == -1 && t.Components.Count > 0).ToList();
-        if (eligible.Count > 1 && previousId.HasValue) eligible.RemoveAll(t => t.Id == previousId);
         var result = new List<EnbRetailMusicTheme>();
-        while (eligible.Count > 0)
-        {
-            int index = random(0,eligible.Count-1); result.Add(SelectComponent(eligible[index],random)); eligible.RemoveAt(index);
-        }
+        FillPlaylist(result,category,race,-1,level,previousId,random);
         return result.AsReadOnly();
     }
 
+    /// <summary>Appends the shuffled queue to <paramref name="into"/>: the themes of <paramref name="race"/> and Other, or
+    /// those <paramref name="raceIncluded"/> accepts when given. The eligible themes are gathered in a kept list.</summary>
+    public void FillPlaylist(List<EnbRetailMusicTheme> into,string category,Func<int,bool>? raceIncluded,int race,int level,int? previousId,Func<int,int,int> random)
+    {
+        var eligible = t_eligible ??= [];
+        eligible.Clear();
+        var themes = Themes;
+        for (int i = 0; i < themes.Count; i++)
+        {
+            var t = themes[i];
+            if ((raceIncluded is null ? t.Race == race || t.Race == 8 : raceIncluded(t.Race)) &&
+                t.Type.Equals(category, StringComparison.OrdinalIgnoreCase) && t.LevelAvailable <= level &&
+                t.Sector == -1 && t.Components.Count > 0) eligible.Add(t);
+        }
+        if (eligible.Count > 1 && previousId is int previous)
+            for (int i = eligible.Count - 1; i >= 0; i--) if (eligible[i].Id == previous) eligible.RemoveAt(i);
+        while (eligible.Count > 0)
+        {
+            int index = random(0,eligible.Count-1); into.Add(SelectComponent(eligible[index],random)); eligible.RemoveAt(index);
+        }
+    }
+    [ThreadStatic] private static List<EnbRetailMusicTheme>? t_eligible;
+
     // 00437920 selects one component while each theme is queued, between
     // permutation draws, not when decoding starts or after the whole shuffle.
+    // Each theme's one-component forms are made once and kept with the theme.
     public static EnbRetailMusicTheme SelectComponent(EnbRetailMusicTheme theme,Func<int,int,int> random)
-        => theme with { Components=[theme.Components[random(0,theme.Components.Count-1)]] };
+    {
+        int index = random(0,theme.Components.Count-1);
+        var kept = theme.SingleComponents.Get(theme, static t => new EnbRetailMusicTheme?[t.Components.Count]);
+        return kept[index] ??= theme with { Components=[theme.Components[index]] };
+    }
 
     private static string Text(IReadOnlyDictionary<string,string> values, string key, string fallback)
         => values.TryGetValue(key, out var value) ? value.Trim() : fallback;

@@ -8,7 +8,6 @@ namespace EnbNext.Assets;
 public static class EnbInstalledAssetLocator
 {
     public const string RootEnvironmentVariable = "ENBNEXT_EB_ROOT";
-    public const string ClientEnvironmentVariable = "ENBNEXT_EB_CLIENT";
 
     public static EnbInstalledAssetPaths? TryLocate(
         string? explicitRoot = null,
@@ -93,9 +92,7 @@ public static class EnbInstalledAssetLocator
     {
         if (!string.IsNullOrWhiteSpace(explicitRoot)) yield return explicitRoot;
         if (TryRootFromClientPath(explicitClientPath) is {} explicitClientRoot) yield return explicitClientRoot;
-        foreach (string root in EnbNext.Installation.EnbInstallDiscovery.RetailCandidates(
-            EnbNext.Installation.EnbInstallSettings.Load(), Environment.GetEnvironmentVariable(RootEnvironmentVariable),
-            EnbNext.Installation.EnbInstallDiscovery.DetectRetailRoots()))
+        foreach (string root in EnbNext.Installation.EnbInstallDiscovery.RetailRoots(Environment.GetEnvironmentVariable(RootEnvironmentVariable)))
             yield return root;
     }
 
@@ -163,48 +160,26 @@ public sealed record EnbInstalledAssetPaths(
     string SecretDecalTexturesIniPath,
     string MixFilesDirectory)
 {
-    /// <summary>Current-retail scanner faction display-name catalog.</summary>
-    public string FactionIniPath => Path.Combine(ClientIniDirectory, "cfaction_t.ini");
 
-    /// <summary>Current-retail multi-function/target-display text layout.</summary>
-    public string MfdIniPath => Path.Combine(ClientIniDirectory, "fc_mfd.ini");
+    // The search path is made once per installation (the record's own fields are its value, so it is kept beside it).
+    private sealed record LooseDirectories(string Executable, string Root, string Data, string Ini, string Common,
+        string Output, string[] Directories);
+    private static LooseDirectories? s_looseDirectories;
 
-    /// <summary>
-    /// Current retail loads the star-field definition from Data/client/ini/stars.ini.
-    /// Keep the path derived from the selected legacy installation rather than
-    /// copying the authored star definitions into EnbNext.
-    /// </summary>
-    public string StarsIniPath => Path.Combine(ClientIniDirectory, "stars.ini");
+    private string[] LooseResourceDirectories()
+    {
+        var kept = Volatile.Read(ref s_looseDirectories);
+        if (kept is not null && kept.Executable == ClientExecutablePath && kept.Root == RootDirectory &&
+            kept.Data == ClientDataDirectory && kept.Ini == ClientIniDirectory && kept.Common == CommonDataDirectory &&
+            kept.Output == ClientOutputDirectory)
+            return kept.Directories;
+        var directories = MakeLooseResourceDirectories().ToArray();
+        Volatile.Write(ref s_looseDirectories, new(ClientExecutablePath, RootDirectory, ClientDataDirectory,
+            ClientIniDirectory, CommonDataDirectory, ClientOutputDirectory, directories));
+        return directories;
+    }
 
-    /// <summary>Current retail audio definition catalog loaded by the sound library.</summary>
-    public string SoundsIniPath => Path.Combine(ClientIniDirectory, "sounds.ini");
-
-    /// <summary>Resolves sounds.ini through the same loose-file precedence used by current retail.</summary>
-    public bool TryResolveSoundsIniPath(out string path)
-        => TryResolveRetailLooseResource("sounds.ini", out path);
-
-    /// <summary>Current-retail type 0x0A influence/nebula environment definition.</summary>
-    public string NebulaIniPath => Path.Combine(ClientIniDirectory, "nebula.ini");
-
-    /// <summary>Resolves nebula.ini through the current retail loose-file search precedence.</summary>
-    public bool TryResolveNebulaIniPath(out string path)
-        => TryResolveRetailLooseResource("nebula.ini", out path);
-
-    /// <summary>
-    /// Data/common candidate for the current retail scalar/environment spline database.
-    /// Current client resource resolution does not start here: it searches its complete
-    /// loose-file path first, beginning in the client executable directory.
-    /// </summary>
-    public string SplinesWsdPath => Path.Combine(CommonDataDirectory, "splines.wsd");
-
-    /// <summary>
-    /// Enumerates the current retail loose-file search path in the order installed by
-    /// RunClient @ 0x00526DE0. Net7Proxy launches client.exe with its executable
-    /// directory as CWD, so the retail ".\\" entry maps to that directory here.
-    /// The MIX manager is a later fallback and is intentionally not represented by
-    /// these filesystem candidates.
-    /// </summary>
-    public IEnumerable<string> EnumerateRetailLooseResourceDirectories()
+    private IEnumerable<string> MakeLooseResourceDirectories()
     {
         string clientDirectory = Path.GetDirectoryName(ClientExecutablePath)
             ?? Path.Combine(RootDirectory, "release");
@@ -224,14 +199,6 @@ public sealed record EnbInstalledAssetPaths(
         yield return ClientOutputDirectory;
     }
 
-    public IEnumerable<string> EnumerateRetailLooseResourcePaths(string logicalResourceName)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(logicalResourceName);
-
-        foreach (string directory in EnumerateRetailLooseResourceDirectories())
-            yield return Path.Combine(directory, logicalResourceName);
-    }
-
     /// <summary>
     /// Resolves a loose retail resource exactly by the current client search-path
     /// precedence. An existing earlier candidate wins even if its contents are bad;
@@ -239,8 +206,10 @@ public sealed record EnbInstalledAssetPaths(
     /// </summary>
     public bool TryResolveRetailLooseResource(string logicalResourceName, out string path)
     {
-        foreach (string candidate in EnumerateRetailLooseResourcePaths(logicalResourceName))
+        ArgumentException.ThrowIfNullOrWhiteSpace(logicalResourceName);
+        foreach (string directory in LooseResourceDirectories())
         {
+            string candidate = Path.Combine(directory, logicalResourceName);
             if (!EnbNext.Installation.EnbPathCase.FileExists(candidate))
                 continue;
 
@@ -251,19 +220,4 @@ public sealed record EnbInstalledAssetPaths(
         path = string.Empty;
         return false;
     }
-
-    /// <summary>
-    /// Resolves the current retail sector-orbital definition keyed by 0x0042
-    /// SectorNum through the same loose-resource manager used for splines.wsd.
-    /// </summary>
-    public bool TryResolveOrbitalIniPath(uint sectorNum, out string path)
-        => TryResolveRetailLooseResource($"orbital{sectorNum:0000}.ini", out path);
-
-    /// <summary>
-    /// Resolves the current-retail MainView directional-light rig for a sector.
-    /// The client formats this logical resource as light_sector%04d.ini and
-    /// resolves it through the same loose-file search path as orbital data.
-    /// </summary>
-    public bool TryResolveMainViewLightSectorIniPath(uint sectorNum, out string path)
-        => TryResolveRetailLooseResource($"light_sector{sectorNum:0000}.ini", out path);
 }

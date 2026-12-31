@@ -1,0 +1,14 @@
+enbnext-draw-trace 1
+scene effects
+frame 0
+draw	0	1	OrdinaryWorld	Blended	DeferredBucket	15	5566778899AABBCC	PWEAPEXHAUST.ParticleBuffer	PWEAPEXHAUST	ROOT	0	root	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1
+draw	1	1	OrdinaryWorld	Blended	DeferredBucket	10	5566778899AABBCC	BOX01	BOX01	-	-1	root	0	0	-	0	1.5296844	1.2884353	0	0	-1.2884353	1.5296844	0	0	0	0	2	0	12	23	34	1
+frame 1
+draw	0	1	OrdinaryWorld	Blended	DeferredBucket	15	5566778899AABBCC	PWEAPEXHAUST.ParticleBuffer	PWEAPEXHAUST	ROOT	0	root	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1
+draw	1	1	OrdinaryWorld	Blended	DeferredBucket	10	5566778899AABBCC	BOX01	BOX01	-	-1	root	0	0	-	0	1.5296844	1.2884353	0	0	-1.2884353	1.5296844	0	0	0	0	2	0	12	23	34	1
+frame 2
+draw	0	1	OrdinaryWorld	Blended	DeferredBucket	15	5566778899AABBCC	PWEAPEXHAUST.ParticleBuffer	PWEAPEXHAUST	ROOT	0	root	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1
+draw	1	1	OrdinaryWorld	Blended	DeferredBucket	10	5566778899AABBCC	BOX01	BOX01	-	-1	root	0	0	-	0	1.5296844	1.2884353	0	0	-1.2884353	1.5296844	0	0	0	0	2	0	12	23	34	1
+frame 3
+draw	0	1	OrdinaryWorld	Blended	DeferredBucket	15	5566778899AABBCC	PWEAPEXHAUST.ParticleBuffer	PWEAPEXHAUST	ROOT	0	root	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1
+draw	1	1	OrdinaryWorld	Blended	DeferredBucket	10	5566778899AABBCC	BOX01	BOX01	-	-1	root	0	0	-	0	1.5296844	1.2884353	0	0	-1.2884353	1.5296844	0	0	0	0	2	0	12	23	34	1

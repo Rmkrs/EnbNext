@@ -38,7 +38,11 @@ struct Frame {unsigned texture=0;int width=0,height=0;unsigned long long serial=
 struct Transfer {
  virtual ~Transfer()=default;
  virtual void Copy(Frame&,const cef_accelerated_paint_info_t&)=0;
+ // A picture in memory: BGRA, its first row on top.
+ virtual void Paint(Frame&,const void* pixels,int width,int height)=0;
  virtual void Release(Frame&)=0;
+ // The context is gone: its objects are released with it, not by this transfer.
+ virtual void Lose(){}
 };
 using Resolve=void*(*)(const char*);
 std::unique_ptr<Transfer> MakeTransfer(Resolve);

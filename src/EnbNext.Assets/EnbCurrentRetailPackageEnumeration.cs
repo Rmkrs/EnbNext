@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace EnbNext.Assets;
@@ -13,9 +14,7 @@ public static class EnbCurrentRetailPackageEnumeration
         {
             string resolved=EnbNext.Installation.EnbPathCase.Resolve(directory);
             if(!Directory.Exists(resolved))return false;
-            var found=EnbNext.Installation.EnbPathCase.EnumerateFiles(resolved,"*.MIX")
-                .Select(Path.GetFileName).OfType<string>().ToList();
-            names=found.AsReadOnly();
+            names=EnbNext.Installation.EnbPathCase.FileNames(resolved,"*.MIX");
             return true;
         }
         nint handle=FindFirstFile(Path.Combine(directory,"*.MIX"),out var data);
@@ -23,7 +22,7 @@ public static class EnbCurrentRetailPackageEnumeration
         var result=new List<string>();
         try
         {
-            do{result.Add(data.Name);}while(FindNextFile(handle,out data));
+            do{result.Add(NameOf(ref data));}while(FindNextFile(handle,out data));
             if(Marshal.GetLastWin32Error()!=18)return false;
             names=result.AsReadOnly();
             return true;
@@ -31,19 +30,29 @@ public static class EnbCurrentRetailPackageEnumeration
         finally{FindClose(handle);}
     }
 
-    [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Ansi,Pack=4)]
+    // The entry's name up to its terminator: the only text read from an entry.
+    private static string NameOf(ref FindData data)
+    {
+        ReadOnlySpan<char> name=MemoryMarshal.Cast<ushort,char>((ReadOnlySpan<ushort>)data.Name);
+        int end=name.IndexOf('\0');
+        return new string(end<0?name:name[..end]);
+    }
+
+    [StructLayout(LayoutKind.Sequential,Pack=4)]
     private struct FindData
     {
         public uint Attributes;
         public long CreationTime,LastAccessTime,LastWriteTime;
         public uint SizeHigh,SizeLow,Reserved0,Reserved1;
-        [MarshalAs(UnmanagedType.ByValTStr,SizeConst=260)]public string Name;
-        [MarshalAs(UnmanagedType.ByValTStr,SizeConst=14)]public string AlternateName;
+        public NameChars Name;
+        public AlternateChars AlternateName;
     }
+    [InlineArray(260)]private struct NameChars{private ushort _first;}
+    [InlineArray(14)]private struct AlternateChars{private ushort _first;}
 
-    [DllImport("kernel32.dll",EntryPoint="FindFirstFileA",CharSet=CharSet.Ansi,ExactSpelling=true,SetLastError=true)]
+    [DllImport("kernel32.dll",EntryPoint="FindFirstFileW",CharSet=CharSet.Unicode,ExactSpelling=true,SetLastError=true)]
     private static extern nint FindFirstFile(string pattern,out FindData data);
-    [DllImport("kernel32.dll",EntryPoint="FindNextFileA",CharSet=CharSet.Ansi,ExactSpelling=true,SetLastError=true)]
+    [DllImport("kernel32.dll",EntryPoint="FindNextFileW",CharSet=CharSet.Unicode,ExactSpelling=true,SetLastError=true)]
     [return:MarshalAs(UnmanagedType.Bool)]
     private static extern bool FindNextFile(nint handle,out FindData data);
     [DllImport("kernel32.dll",SetLastError=true)]

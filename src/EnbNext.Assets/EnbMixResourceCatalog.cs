@@ -15,27 +15,37 @@ public sealed class EnbMixResourceCatalog
     private const int DirectoryEntryLength = 12;
     private const int MaximumEntryCount = 1_000_000;
 
-    private readonly Dictionary<string, EnbMixResourceLocation> _resources;
-    private readonly Dictionary<string, IReadOnlyList<EnbMixResourceLocation>> _locationsByName;
-
-    private EnbMixResourceCatalog(
-        Dictionary<string, EnbMixResourceLocation> resources,
-        Dictionary<string, IReadOnlyList<EnbMixResourceLocation>> locationsByName,
-        int archiveCount,
-        int discoveredArchiveCount)
+    // The index is a few flat tables, as retail's resource manager keeps it: every entry's name bytes in one blob,
+    // its package and range in one struct array, and an open hash over the names (ASCII, compared case-insensitively
+    // as OrdinalIgnoreCase does). Location records are made only for the entries asked for, once each.
+    private struct Entry
     {
-        _resources = resources;
-        _locationsByName = locationsByName;
+        public int NameStart;
+        public int NameLength;
+        public int Archive;
+        public long DataOffset;
+        public long DataLength;
+        // The next entry of the same name in package order, or -1; the next entry in the same hash bucket, or -1.
+        public int NextSameName;
+        public int NextInBucket;
+    }
+    private readonly byte[] _names;
+    private readonly Entry[] _entries;
+    private readonly int[] _buckets;
+    private readonly string[] _archives;
+    private readonly int _resourceCount;
+    private readonly EnbMixResourceLocation?[] _locations;
+    // The locations of one name, by the entry index of its first (winning) package.
+    private readonly EnbMixResourceLocation[]?[] _nameLists;
+
+    private EnbMixResourceCatalog(byte[] names, Entry[] entries, int[] buckets, string[] archives, int resourceCount,
+        int archiveCount, int discoveredArchiveCount)
+    {
+        _names = names; _entries = entries; _buckets = buckets; _archives = archives; _resourceCount = resourceCount;
+        _locations = new EnbMixResourceLocation?[entries.Length];
+        _nameLists = new EnbMixResourceLocation[]?[entries.Length];
         ArchiveCount = archiveCount;
         DiscoveredArchiveCount = discoveredArchiveCount;
-        Resources = resources.Values
-            .OrderBy(static resource => resource.Name, StringComparer.OrdinalIgnoreCase)
-            .ToArray();
-        AllResources = locationsByName.Values
-            .SelectMany(static locations => locations)
-            .OrderBy(static resource => resource.ArchiveName, StringComparer.OrdinalIgnoreCase)
-            .ThenBy(static resource => resource.Name, StringComparer.OrdinalIgnoreCase)
-            .ToArray();
     }
 
     /// <summary>Number of MIX1 archives in this catalog scope whose indexes were accepted.</summary>
@@ -44,14 +54,14 @@ public sealed class EnbMixResourceCatalog
     /// <summary>Number of package files in this catalog scope discovered before parsing.</summary>
     public int DiscoveredArchiveCount { get; }
 
-    public int ResourceCount => _resources.Count;
-
+    private EnbMixResourceLocation[]? _sortedResources, _sortedAllResources;
     /// <summary>
     /// Effective resource set: for a name carried by several packages, the package
     /// enumerated first wins (retail 004026D5 registers packages in _findfirst/_findnext
     /// order and 004E5440 inserts a name only when absent), matching TryLocateResource.
+    /// Made when first asked for (audits); lookups never need it.
     /// </summary>
-    public IReadOnlyList<EnbMixResourceLocation> Resources { get; }
+    public IReadOnlyList<EnbMixResourceLocation> Resources => _sortedResources ??= SortedWinners();
 
     /// <summary>
     /// Every indexed package entry in this catalog scope, including names shadowed
@@ -59,12 +69,33 @@ public sealed class EnbMixResourceCatalog
     /// first-registered Resources view so a shadowed retail preload source cannot
     /// be hidden by the lookup winner.
     /// </summary>
-    public IReadOnlyList<EnbMixResourceLocation> AllResources { get; }
+    public IReadOnlyList<EnbMixResourceLocation> AllResources => _sortedAllResources ??= SortedAll();
 
-    public static EnbMixResourceCatalog? Load(string mixFilesDirectory)
-        => LoadCore(
-            mixFilesDirectory,
-            static path => Path.GetFileName(path).StartsWith("mixfile_art_", StringComparison.OrdinalIgnoreCase));
+    private EnbMixResourceLocation[] SortedWinners()
+    {
+        var winners = new List<EnbMixResourceLocation>(_resourceCount);
+        for (int bucket = 0; bucket < _buckets.Length; bucket++)
+            for (int entry = _buckets[bucket]; entry >= 0; entry = _entries[entry].NextInBucket)
+                winners.Add(Location(entry));
+        return winners.OrderBy(static resource => resource.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+    private EnbMixResourceLocation[] SortedAll()
+    {
+        var all = new EnbMixResourceLocation[_entries.Length];
+        for (int entry = 0; entry < all.Length; entry++) all[entry] = Location(entry);
+        return all.OrderBy(static resource => resource.ArchiveName, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(static resource => resource.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    private EnbMixResourceLocation Location(int entry)
+    {
+        var made = Volatile.Read(ref _locations[entry]);
+        if (made is not null) return made;
+        ref readonly var e = ref _entries[entry];
+        made = new EnbMixResourceLocation(Encoding.ASCII.GetString(_names, e.NameStart, e.NameLength), _archives[e.Archive],
+            e.DataOffset, e.DataLength);
+        return Interlocked.CompareExchange(ref _locations[entry], made, null) ?? made;
+    }
 
     /// <summary>
     /// Current retail constructs its package search manager by enumerating *.MIX in
@@ -75,6 +106,24 @@ public sealed class EnbMixResourceCatalog
     public static EnbMixResourceCatalog? LoadRetailPackages(string mixFilesDirectory)
         => LoadCore(mixFilesDirectory, static _ => true);
 
+    private sealed class Builder
+    {
+        public byte[] Names = new byte[1 << 16];
+        public int NameLength;
+        public Entry[] Entries = new Entry[1024];
+        public int Count;
+        public readonly List<string> Archives = [];
+        public void Add(ReadOnlySpan<byte> name, int archive, long offset, long length)
+        {
+            while (NameLength + name.Length > Names.Length) Array.Resize(ref Names, Names.Length * 2);
+            if (Count == Entries.Length) Array.Resize(ref Entries, Entries.Length * 2);
+            name.CopyTo(Names.AsSpan(NameLength));
+            Entries[Count++] = new Entry { NameStart = NameLength, NameLength = name.Length, Archive = archive,
+                DataOffset = offset, DataLength = length, NextSameName = -1, NextInBucket = -1 };
+            NameLength += name.Length;
+        }
+    }
+
     private static EnbMixResourceCatalog? LoadCore(
         string mixFilesDirectory,
         Func<string, bool> includeArchive)
@@ -84,20 +133,18 @@ public sealed class EnbMixResourceCatalog
 
         ArgumentNullException.ThrowIfNull(includeArchive);
 
-        var resources = new Dictionary<string, EnbMixResourceLocation>(StringComparer.OrdinalIgnoreCase);
-        var locations = new Dictionary<string, List<EnbMixResourceLocation>>(StringComparer.OrdinalIgnoreCase);
         string[] archivePaths;
 
         try
         {
-            archivePaths = EnbNext.Installation.EnbPathCase
-                .EnumerateFiles(mixFilesDirectory, "*", SearchOption.TopDirectoryOnly)
-                .Where(static path => string.Equals(Path.GetExtension(path), ".mix", StringComparison.OrdinalIgnoreCase))
-                .Where(includeArchive)
-                // Retail 004026D5 registers packages in the directory's own
-                // _findfirst/_findnext order without sorting; EnumerateFiles
-                // returns the same file-system order (NTFS name order on Linux too).
-                .ToArray();
+            // Retail 004026D5 registers packages in the directory's own
+            // _findfirst/_findnext order without sorting; EnumerateFiles
+            // returns the same file-system order (NTFS name order on Linux too).
+            var accepted = new List<string>();
+            foreach (string path in EnbNext.Installation.EnbPathCase.EnumerateFiles(mixFilesDirectory, "*", SearchOption.TopDirectoryOnly))
+                if (string.Equals(Path.GetExtension(path), ".mix", StringComparison.OrdinalIgnoreCase) && includeArchive(path))
+                    accepted.Add(path);
+            archivePaths = accepted.ToArray();
         }
         catch (Exception ex) when (ex is
             IOException or
@@ -107,26 +154,16 @@ public sealed class EnbMixResourceCatalog
             return null;
         }
 
+        var builder = new Builder();
         int acceptedArchives = 0;
         foreach (string archivePath in archivePaths)
         {
+            int before = builder.Count, namesBefore = builder.NameLength;
             try
             {
-                IReadOnlyList<EnbMixResourceLocation> archiveResources = ReadArchiveIndex(archivePath);
+                ReadArchiveIndex(archivePath, builder.Archives.Count, builder);
+                builder.Archives.Add(archivePath);
                 acceptedArchives++;
-                foreach (EnbMixResourceLocation resource in archiveResources)
-                {
-                    if (!locations.TryGetValue(resource.Name, out List<EnbMixResourceLocation>? matches))
-                    {
-                        matches = [];
-                        locations.Add(resource.Name, matches);
-                    }
-                    matches.Add(resource);
-
-                    // Retail 004E5440: a name already registered by an earlier
-                    // package keeps that package.
-                    resources.TryAdd(resource.Name, resource);
-                }
             }
             catch (Exception ex) when (ex is
                 IOException or
@@ -135,79 +172,147 @@ public sealed class EnbMixResourceCatalog
             {
                 // Retail 009D7A60/009D7E20: a package that cannot be opened or has a
                 // bad header registers no names; enumeration continues.
+                builder.Count = before; builder.NameLength = namesBefore;
             }
         }
 
-        if (resources.Count == 0)
+        if (builder.Count == 0)
             return null;
 
-        var frozenLocations = locations.ToDictionary(
-            static pair => pair.Key,
-            static pair => (IReadOnlyList<EnbMixResourceLocation>)pair.Value.ToArray(),
-            StringComparer.OrdinalIgnoreCase);
-        return new EnbMixResourceCatalog(
-            resources,
-            frozenLocations,
-            acceptedArchives,
-            archivePaths.Length);
-    }
-
-    /// <summary>
-    /// Returns every package location carrying the requested logical resource name
-    /// within this catalog scope, in package enumeration order; the first is the
-    /// retail winner (004026D5/004E5440).
-    /// </summary>
-    public bool TryGetResourceLocations(
-        string logicalResourceName,
-        out IReadOnlyList<EnbMixResourceLocation> locations)
-    {
-        foreach (string candidate in GetResourceNameCandidates(logicalResourceName))
+        // Chain every entry to its name: the first entry of a name (in package order) heads the bucket chain and is
+        // the lookup winner (retail 004E5440 inserts a name only when absent); later ones follow it.
+        var entries = builder.Entries.AsSpan(0, builder.Count).ToArray();
+        var names = builder.Names.AsSpan(0, builder.NameLength).ToArray();
+        var buckets = new int[(int)Math.Min(1 << 30, System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(16, entries.Length)))];
+        Array.Fill(buckets, -1);
+        var lastOfName = new int[entries.Length];
+        int winners = 0;
+        for (int index = 0; index < entries.Length; index++)
         {
-            if (_locationsByName.TryGetValue(candidate, out IReadOnlyList<EnbMixResourceLocation>? resolved))
+            ref var entry = ref entries[index];
+            var name = names.AsSpan(entry.NameStart, entry.NameLength);
+            int bucket = (int)(Hash(name) & (uint)(buckets.Length - 1));
+            int found = -1;
+            for (int other = buckets[bucket]; other >= 0; other = entries[other].NextInBucket)
+                if (SameName(names, entries[other], name)) { found = other; break; }
+            if (found < 0)
             {
-                locations = resolved;
-                return true;
+                entry.NextInBucket = buckets[bucket]; buckets[bucket] = index; lastOfName[index] = index; winners++;
+            }
+            else
+            {
+                entries[lastOfName[found]].NextSameName = index; lastOfName[found] = index;
             }
         }
+        return new EnbMixResourceCatalog(names, entries, buckets, builder.Archives.ToArray(), winners, acceptedArchives, archivePaths.Length);
+    }
 
-        locations = Array.Empty<EnbMixResourceLocation>();
-        return false;
+    // OrdinalIgnoreCase compares the invariant upper case of each character; names are ASCII.
+    private static uint Hash(ReadOnlySpan<byte> name)
+    {
+        uint hash = 2166136261;
+        foreach (byte b in name) hash = (hash ^ (uint)(b is >= (byte)'a' and <= (byte)'z' ? b - 32 : b)) * 16777619;
+        return hash;
+    }
+    private static uint Hash(ReadOnlySpan<char> name)
+    {
+        uint hash = 2166136261;
+        foreach (char c in name) hash = (hash ^ char.ToUpperInvariant(c)) * 16777619;
+        return hash;
+    }
+    private static bool SameName(byte[] names, in Entry entry, ReadOnlySpan<byte> name)
+    {
+        if (entry.NameLength != name.Length) return false;
+        var stored = names.AsSpan(entry.NameStart, entry.NameLength);
+        for (int i = 0; i < name.Length; i++)
+        {
+            byte a = stored[i], b = name[i];
+            if (a == b) continue;
+            if ((a | 0x20) != (b | 0x20) || (a | 0x20) is < (byte)'a' or > (byte)'z') return false;
+        }
+        return true;
+    }
+    private bool SameName(in Entry entry, ReadOnlySpan<char> name)
+    {
+        if (entry.NameLength != name.Length) return false;
+        var stored = _names.AsSpan(entry.NameStart, entry.NameLength);
+        for (int i = 0; i < name.Length; i++)
+        {
+            byte a = stored[i];
+            char upper = a is >= (byte)'a' and <= (byte)'z' ? (char)(a - 32) : (char)a;
+            if (char.ToUpperInvariant(name[i]) != upper) return false;
+        }
+        return true;
+    }
+
+    // The winning entry of a name, or -1. Retail W3D references may keep a .tga name whose installed art is stored
+    // under the same name with .dds: that is looked up second.
+    private int Find(string logicalResourceName)
+    {
+        if (string.IsNullOrWhiteSpace(logicalResourceName)) return -1;
+        var trimmed = logicalResourceName.AsSpan().Trim();
+        int found = FindExact(trimmed);
+        if (found >= 0) return found;
+        // Path.GetExtension: the text after the last '.' that follows the last directory separator.
+        int dot = trimmed.LastIndexOf('.');
+        if (dot < 0 || trimmed[(dot + 1)..].IndexOfAny('/', '\\') >= 0 || !trimmed[dot..].Equals(".tga", StringComparison.OrdinalIgnoreCase))
+            return -1;
+        Span<char> dds = trimmed.Length <= 256 ? stackalloc char[trimmed.Length] : new char[trimmed.Length];
+        trimmed.CopyTo(dds); ".dds".AsSpan().CopyTo(dds[dot..]);
+        return FindExact(dds);
+    }
+    private int FindExact(ReadOnlySpan<char> name)
+    {
+        for (int entry = _buckets[(int)(Hash(name) & (uint)(_buckets.Length - 1))]; entry >= 0; entry = _entries[entry].NextInBucket)
+            if (SameName(_entries[entry], name)) return entry;
+        return -1;
     }
 
     public bool TryLocateResource(string logicalResourceName, out EnbMixResourceLocation location)
     {
-        location = default!;
-
-        foreach (string candidate in GetResourceNameCandidates(logicalResourceName))
-        {
-            if (_resources.TryGetValue(candidate, out EnbMixResourceLocation? resolved))
-            {
-                location = resolved;
-                return true;
-            }
-        }
-
-        return false;
+        int entry = Find(logicalResourceName);
+        if (entry < 0) { location = default!; return false; }
+        location = Location(entry);
+        return true;
     }
 
-    private static IEnumerable<string> GetResourceNameCandidates(string logicalResourceName)
+    // Each archive is opened once and read by position (thread-safe), as the game keeps its MIX files open.
+    private static readonly Dictionary<string, Microsoft.Win32.SafeHandles.SafeFileHandle> s_archives = new(StringComparer.OrdinalIgnoreCase);
+    private static Microsoft.Win32.SafeHandles.SafeFileHandle Archive(string archivePath)
     {
-        if (string.IsNullOrWhiteSpace(logicalResourceName))
-            yield break;
-
-        string trimmed = logicalResourceName.Trim();
-        yield return trimmed;
-
-        // Earth & Beyond W3D resources can retain their original .tga texture
-        // reference while the installed MIX art archive stores the converted
-        // runtime texture under the same logical name with a .dds extension.
-        if (string.Equals(
-                Path.GetExtension(trimmed),
-                ".tga",
-                StringComparison.OrdinalIgnoreCase))
+        lock (s_archives)
         {
-            yield return Path.ChangeExtension(trimmed, ".dds");
+            if (s_archives.TryGetValue(archivePath, out var open) && !open.IsClosed) return open;
+            open = File.OpenHandle(EnbNext.Installation.EnbPathCase.Resolve(archivePath), FileMode.Open, FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete);
+            s_archives[archivePath] = open;
+            return open;
         }
+    }
+    /// <summary>Reads <paramref name="into"/> from an archive kept open by path; false when the range is outside it.</summary>
+    public static bool TryReadArchiveRange(string archivePath, long offset, Span<byte> into)
+    {
+        var archive = Archive(archivePath);
+        if (offset < 0 || offset > RandomAccess.GetLength(archive) - into.Length) return false;
+        return ReadExactly(archive, into, offset);
+    }
+
+    private static bool ValidRange(Microsoft.Win32.SafeHandles.SafeFileHandle archive, EnbMixResourceLocation location)
+    {
+        long length = RandomAccess.GetLength(archive);
+        return location.DataOffset >= 0 && location.DataLength > 0 && location.DataOffset <= length - location.DataLength &&
+            location.DataLength <= int.MaxValue;
+    }
+    private static bool ReadExactly(Microsoft.Win32.SafeHandles.SafeFileHandle archive, Span<byte> into, long offset)
+    {
+        int done = 0;
+        while (done < into.Length)
+        {
+            int read = RandomAccess.Read(archive, into[done..], offset + done);
+            if (read <= 0) return false;
+            done += read;
+        }
+        return true;
     }
 
     public bool TryReadResource(EnbMixResourceLocation location, out byte[] bytes)
@@ -217,23 +322,11 @@ public sealed class EnbMixResourceCatalog
 
         try
         {
-            using var stream = new FileStream(
-                EnbNext.Installation.EnbPathCase.Resolve(location.ArchivePath),
-                FileMode.Open,
-                FileAccess.Read,
-                FileShare.ReadWrite | FileShare.Delete);
-
-            if (location.DataOffset < 0 ||
-                location.DataLength <= 0 ||
-                location.DataOffset > stream.Length - location.DataLength ||
-                location.DataLength > int.MaxValue)
-            {
-                return false;
-            }
-
-            stream.Position = location.DataOffset;
-            bytes = new byte[(int)location.DataLength];
-            stream.ReadExactly(bytes);
+            var archive = Archive(location.ArchivePath);
+            if (!ValidRange(archive, location)) return false;
+            var read = new byte[(int)location.DataLength];
+            if (!ReadExactly(archive, read, location.DataOffset)) return false;
+            bytes = read;
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -253,38 +346,12 @@ public sealed class EnbMixResourceCatalog
 
         if (!TryLocateResource(logicalResourceName, out EnbMixResourceLocation resolved))
             return false;
-
-        try
-        {
-            using var stream = new FileStream(
-                EnbNext.Installation.EnbPathCase.Resolve(resolved.ArchivePath),
-                FileMode.Open,
-                FileAccess.Read,
-                FileShare.ReadWrite | FileShare.Delete);
-
-            if (resolved.DataOffset < 0 ||
-                resolved.DataLength <= 0 ||
-                resolved.DataOffset > stream.Length - resolved.DataLength ||
-                resolved.DataLength > int.MaxValue)
-            {
-                return false;
-            }
-
-            stream.Position = resolved.DataOffset;
-            bytes = new byte[(int)resolved.DataLength];
-            stream.ReadExactly(bytes);
-            location = resolved;
-            return true;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            bytes = [];
-            location = default!;
-            return false;
-        }
+        if (!TryReadResource(resolved, out bytes)) return false;
+        location = resolved;
+        return true;
     }
 
-    private static IReadOnlyList<EnbMixResourceLocation> ReadArchiveIndex(string archivePath)
+    private static void ReadArchiveIndex(string archivePath, int archive, Builder builder)
     {
         using var stream = new FileStream(
             EnbNext.Installation.EnbPathCase.Resolve(archivePath),
@@ -329,20 +396,19 @@ public sealed class EnbMixResourceCatalog
         if (filenameCount != entryCount)
             throw new InvalidDataException("The MIX1 filename table does not match its directory.");
 
-        var results = new List<EnbMixResourceLocation>(entries.Length);
+        Span<byte> storedName = stackalloc byte[255];
         for (int index = 0; index < entries.Length; index++)
         {
             int storedLength = reader.ReadByte();
             if (storedLength == 0)
                 throw new InvalidDataException("A MIX1 filename has zero length.");
 
-            byte[] storedName = reader.ReadBytes(storedLength);
-            if (storedName.Length != storedLength)
+            var stored = storedName[..storedLength];
+            if (reader.Read(stored) != storedLength)
                 throw new EndOfStreamException("The MIX1 filename table ended unexpectedly.");
 
-            int nullIndex = Array.IndexOf(storedName, (byte)0);
-            int nameLength = nullIndex >= 0 ? nullIndex : storedName.Length;
-            string name = Encoding.ASCII.GetString(storedName, 0, nameLength);
+            int nullIndex = stored.IndexOf((byte)0);
+            var name = nullIndex >= 0 ? stored[..nullIndex] : stored;
             EnbMixDirectoryEntry entry = entries[index];
 
             if (name.Length == 0 ||
@@ -352,14 +418,10 @@ public sealed class EnbMixResourceCatalog
                 continue;
             }
 
-            results.Add(new EnbMixResourceLocation(
-                name,
-                archivePath,
-                entry.DataOffset,
-                entry.DataLength));
+            // Encoding.ASCII decodes a byte above 0x7F as '?': store the name as the decoded text reads.
+            for (int i = 0; i < name.Length; i++) if (name[i] > 0x7F) name[i] = (byte)'?';
+            builder.Add(name, archive, entry.DataOffset, entry.DataLength);
         }
-
-        return results;
     }
 
     private readonly record struct EnbMixDirectoryEntry(long DataOffset, long DataLength);

@@ -1,9 +1,8 @@
 using System.Runtime.InteropServices;
-using EnbNext.Engine;
 using EnbNext.Host.Sdl;
 using EnbNext.Presentation;
 using SDL;
-using SkiaSharp;
+using EnbNext.Rendering.OpenGL;
 namespace EnbNext.App;
 
 internal sealed unsafe class CefBrowserService : IDisposable
@@ -12,6 +11,14 @@ internal sealed unsafe class CefBrowserService : IDisposable
     private readonly SdlBrowserSnapshots layers;
     private readonly Action<Action> post;
     private CefBrowserSurface? first;
+    /// <summary>A page takes the keys: the host lets go of all that is held in the game (EnbHostMessages.LetGo).</summary>
+    internal Action? FocusTaken;
+    /// <summary>The text of the keys starts and stops with a page. False: the window has it for good, and a page leaves it alone.</summary>
+    internal bool OwnsText{get;init;}=true;
+    internal BrowserPageInput MakeInput()=>new(()=>FocusTaken?.Invoke(),OwnsText?SetText:null);
+    private void SetText(bool on){if(on)SDL.SDL3.SDL_StartTextInput(window.Window);else SDL.SDL3.SDL_StopTextInput(window.Window);}
+    /// <summary>The page that has the pointer when it is there with these buttons down.</summary>
+    internal CefBrowserSurface? Under(float x,float y,uint held){for(var p=first;p is not null;p=p.Next)if(p.IsUnder(x,y,held))return p;return null;}
     private bool initialized;
     private FileStream? cacheLease;
     private static bool resolverInstalled;
@@ -31,8 +38,8 @@ internal sealed unsafe class CefBrowserService : IDisposable
             else {NativeLibrary.Load(Path.Combine(root,"libcef.so"));NativeLibrary.Load(Path.Combine(root,"libEnbNext.Cef.so"));}
             if(!resolverInstalled){NativeLibrary.SetDllImportResolver(typeof(CefNative).Assembly,(name,_,_)=>name=="EnbNext.Cef"?NativeLibrary.Load(Path.Combine(root,OperatingSystem.IsWindows()?"EnbNext.Cef.dll":"libEnbNext.Cef.so")):0);resolverInstalled=true;}
             string cache;
-            for(int slot=0;;slot++){cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"EnbNext","Cef","client-"+slot);Directory.CreateDirectory(cache);try{cacheLease=new FileStream(Path.Combine(cache,"owner.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);break;}catch(IOException ex) when((ex.HResult&65535) is 11 or 32 or 33){}}
-            if(CefNative.enb_cef_initialize(Path.Combine(root,OperatingSystem.IsWindows()?"EnbNext.CefHelper.exe":"EnbNext.CefHelper"),root,cache)==0)throw new InvalidOperationException("CEF initialization failed");
+            for(int slot=0;;slot++){cache=EnbNext.Installation.EnbOwnPlaces.Of("Cef","client-"+slot);MakeOwn(Path.GetDirectoryName(cache)!);MakeOwn(cache);try{cacheLease=new FileStream(Path.Combine(cache,"owner.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);break;}catch(IOException ex) when((ex.HResult&65535) is 11 or 32 or 33){}}
+            if(CefNative.enb_cef_initialize(Path.Combine(root,OperatingSystem.IsWindows()?"EnbNext.CefHelper.exe":"EnbNext.CefHelper"),root,cache,EnbCefSwitches.Lines)==0)throw new InvalidOperationException("CEF initialization failed");
             initialized=true;
             }
             catch(Exception ex) when(ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException or System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -43,15 +50,30 @@ internal sealed unsafe class CefBrowserService : IDisposable
         }
         var page=new CefBrowserSurface(this,window,layers,post,uri,profile,query,silent){Next=first};first=page;return page;
     }
+    /// <summary>The cookies and stores of the pages lie in it: on Linux it is open to the player alone, also when it was there already. On Windows it lies in his own files, which are his alone.</summary>
+    internal static void MakeOwn(string folder)
+    {
+        const UnixFileMode Player=UnixFileMode.UserRead|UnixFileMode.UserWrite|UnixFileMode.UserExecute;
+        if(OperatingSystem.IsWindows()){Directory.CreateDirectory(folder);return;}
+        Directory.CreateDirectory(folder,Player);
+        if(File.GetUnixFileMode(folder)!=Player)File.SetUnixFileMode(folder,Player);
+    }
     internal void Pump(){if(!initialized)return;CefNative.enb_cef_pump();CefBrowserSurface? previous=null;for(var p=first;p is not null;){var next=p.Next;if(p.Retire()){if(previous is null)first=next;else previous.Next=next;}else previous=p;p=next;}}
     internal bool Handle(SDL_Event e){for(var p=first;p is not null;p=p.Next)if(p.Handle(e))return true;return false;}
-    public void Dispose()
+    public void Dispose(){if(!Close(TimeSpan.FromSeconds(10)))throw new TimeoutException("CEF close did not drain");}
+    /// <summary>The pages go and the browser ends. False: a page has not closed in that time, and the browser is left as it is.</summary>
+    internal bool Close(TimeSpan limit)
     {
         for(var p=first;p is not null;p=p.Next)p.Dispose();
-        var end=Environment.TickCount64+10000;while(first is not null&&Environment.TickCount64<end){Pump();Thread.Sleep(1);}
-        if(first is not null)throw new TimeoutException("CEF close did not drain");
+        long since=Environment.TickCount64;
+        while(first is not null)
+        {
+            Pump();if(first is null)break;
+            if(Environment.TickCount64-since>=limit.TotalMilliseconds)return false;
+            Thread.Sleep(1);
+        }
         if(initialized){CefNative.enb_cef_shutdown();initialized=false;}
-        cacheLease?.Dispose();cacheLease=null;
+        cacheLease?.Dispose();cacheLease=null;return true;
     }
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] private static extern nint LoadLibraryExW(string path,nint file,uint flags);
 }
@@ -61,17 +83,17 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
     internal CefBrowserSurface? Next;
     private readonly SdlGameWindow window;private readonly SdlBrowserSnapshots layers;private readonly Action<Action> post;
     private readonly Uri address;private readonly string query;private readonly CefNative.Event callback;private readonly CefNative.Resolve resolve;
-    private nint page;private int buttons;private bool disposed,visible,focused,captured,composing,hovered;private EnbUiRect bounds;
-    private TaskCompletionSource<IEnbOptionsBrowserSnapshot>? capture;private string? failure;
+    private nint page;private bool disposed,visible,composing,hovered;private readonly BrowserPageInput input;private readonly BrowserPageView view=new();private EnbUiRect bounds=>view.Bounds;private bool pressed;
     internal readonly TaskCompletionSource Ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
     public event Action<string>? Failed;
     public event Action? PageLoaded,CloseRequested,EscapeRequested;
+    public event Action<string>? Complained;
     /// <summary>The surface was disposed (its browser is closing).</summary>
     internal event Action? Closed;
     internal CefBrowserSurface(CefBrowserService owner,SdlGameWindow window,SdlBrowserSnapshots layers,Action<Action> post,Uri uri,string profile,string query,bool silent)
     {
-        this.window=window;this.layers=layers;this.post=post;address=uri;this.query=query;
-        if(uri.Scheme is not ("http" or "https"))throw new ArgumentException("The terminal requires an HTTP address");
+        this.window=window;this.layers=layers;this.post=post;address=uri;this.query=query;input=owner.MakeInput();
+        if(!BrowserPageRules.MayOpen(uri))throw new ArgumentException("The browser opens pages of the web only");
         callback=OnEvent;resolve=window.ProcAddress;
         page=CefNative.enb_cef_create(EnbNext.Net7.Net7StationBrowser.AppendQuery(uri,query).AbsoluteUri,Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(profile))),callback,0,resolve,window.NativeHandle,silent?1:0);
         if(page==0)throw new InvalidOperationException("CEF browser creation failed");layers.Add(this);
@@ -82,54 +104,75 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
         string value=Marshal.PtrToStringUTF8(text)??"";
         if(kind is 4 or 5)
         {
-            if(!Uri.TryCreate(value,UriKind.Absolute,out var uri)||uri.Scheme is not ("http" or "https"))return value=="about:blank"?0:1;
-            // A page's own request to the game (the wiki window's route buttons): never loaded, handed to the window.
-            if(uri.Host.Equals(EnbNext.Engine.EnbInventoryUi.PageRequestHost,StringComparison.OrdinalIgnoreCase)){post(()=>{if(!disposed)Requested?.Invoke(uri);});return 1;}
-            var target=uri.Host.Equals(address.Host,StringComparison.OrdinalIgnoreCase)?EnbNext.Net7.Net7StationBrowser.AppendQuery(uri,query):uri;
-            if(kind==5||target.AbsoluteUri!=uri.AbsoluteUri){post(()=>{if(!disposed)CefNative.enb_cef_navigate(page,target.AbsoluteUri);});return 1;}
-            return 0;
+            switch(BrowserPageRules.Decide(kind,value,address,query,out var target))
+            {
+                case BrowserPageRules.Verdict.Loads:return 0;
+                case BrowserPageRules.Verdict.Asks:Deliver(RequestEvent,null,target);return 1;
+                case BrowserPageRules.Verdict.Navigates:Deliver(NavigateEvent,target!.AbsoluteUri,null);return 1;
+                default:return 1;
+            }
         }
-        post(()=>{if(disposed)return;switch(kind){case 1:failure=null;Ready.TrySetResult();PageLoaded?.Invoke();break;case 2:failure=value;Ready.TrySetException(new IOException(value));capture?.TrySetException(new IOException(value));capture=null;Failed?.Invoke(value);break;case 3:CloseRequested?.Invoke();break;}});return 0;
+        Deliver(kind,value,null);return 0;
+    }
+    // The page's events reach the window in their order through one queue and one kept delivery: an event makes no
+    // callback object of its own.
+    private const int RequestEvent=-1,NavigateEvent=-2;
+    private readonly Queue<(int Kind,string? Value,Uri? Uri)> events=new();
+    private Action? deliver;
+    private void Deliver(int kind,string? value,Uri? uri)
+    {
+        lock(events){events.Enqueue((kind,value,uri));if(events.Count==1)post(deliver??=DeliverQueued);}
+    }
+    private void DeliverQueued()
+    {
+        while(true)
+        {
+            (int Kind,string? Value,Uri? Uri) next;
+            lock(events){if(!events.TryDequeue(out next))return;}
+            if(disposed)continue;
+            switch(next.Kind)
+            {
+                case RequestEvent:Requested?.Invoke(next.Uri!);break;
+                case NavigateEvent:CefNative.enb_cef_navigate(page,next.Value!);break;
+                case 1:Ready.TrySetResult();PageLoaded?.Invoke();break;
+                case 2:Ready.TrySetException(new IOException(next.Value));Failed?.Invoke(next.Value!);break;
+                case 3:CloseRequested?.Invoke();break;
+                case 7:Complained?.Invoke(next.Value!);break;
+                case 6:Shape=int.TryParse(next.Value,out int shape)?shape:0;break;
+            }
+        }
     }
     /// <summary>Loads the address again (after the page failed to load).</summary>
     public event Action<Uri>? Requested;
     /// <summary>Runs a script in the page.</summary>
     public void Script(string code){if(!disposed&&page!=0)CefNative.enb_cef_script(page,code);}
-    public void Reload(){if(disposed||page==0)return;failure=null;CefNative.enb_cef_navigate(page,EnbNext.Net7.Net7StationBrowser.AppendQuery(address,query).AbsoluteUri);}
-    public EnbUiRect Bounds{get=>bounds;set{bounds=value;Place();}}
+    public EnbUiRect Bounds{get=>bounds;set{view.Bounds=value;Place();}}
+    /// <summary>The windows of the game that lie over the page: it is neither drawn nor pressed there.</summary>
+    public IReadOnlyList<EnbUiRect> Covered{set=>view.Covered=value;}
+    /// <summary>The page was pressed since this was asked last.</summary>
+    public bool TakePressed(){bool was=pressed;pressed=false;return was;}
+    /// <summary>The pointer the page wants, as the browser counts them (cef_cursor_type_t).</summary>
+    internal int Shape{get;private set;}
+    internal bool IsUnder(float x,float y,uint held)=>!disposed&&visible&&input.Moves(view.Contains(x,y),held);
     public bool IsVisible{get=>visible;set{visible=value;Place();if(!value)Focus(false);}}
     private void Place(){if(!disposed)CefNative.enb_cef_place(page,Math.Max(1,(int)Math.Round(bounds.Width)),Math.Max(1,(int)Math.Round(bounds.Height)),(float)window.Scale,visible?1:0);}
-    private void Focus(bool value){focused=value;if(page!=0)CefNative.enb_cef_focus(page,value?1:0);if(value)SDL.SDL3.SDL_StartTextInput(window.Window);else{captured=false;buttons=0;if(composing&&page!=0)CefNative.enb_cef_ime(page,"",0,0,0);composing=false;SDL.SDL3.SDL_StopTextInput(window.Window);}}
-    internal ulong PaintSerial=>!disposed&&CefNative.enb_cef_frame(page,0,out var frame,out _)!=0?frame.Serial:0;
-    public Task<IEnbOptionsBrowserSnapshot> CaptureAsync(){if(failure is {} message)return Task.FromException<IEnbOptionsBrowserSnapshot>(new IOException(message));if(disposed)return Task.FromCanceled<IEnbOptionsBrowserSnapshot>(new(true));return (capture??=new(TaskCreationOptions.RunContinuationsAsynchronously)).Task;}
-    public void Draw(SKCanvas canvas,GRContext gpu,double scale)
+    private void Focus(bool value){input.Focus(value);if(page!=0)CefNative.enb_cef_focus(page,value?1:0);if(!value){if(composing&&page!=0)CefNative.enb_cef_ime(page,"",0,0,0);composing=false;}}
+    public void Draw(EnbGlApi gl,EnbOpenGlUiCompositor compositor,int framebuffer,int width,int height,double scale)
     {
         if(disposed)return;
+        if(!visible)return;
+        float s=(float)scale;
         for(int popup=0;popup<2;popup++)
         {
             if(CefNative.enb_cef_frame(page,popup,out var frame,out var rect)==0)continue;
-            using var texture=new GRBackendTexture(frame.Width,frame.Height,false,new GRGlTextureInfo(0x0de1,frame.Texture,0x8058));
-            using var image=SKImage.FromTexture(gpu,texture,GRSurfaceOrigin.TopLeft,SKColorType.Rgba8888,SKAlphaType.Premul)??throw new IOException("Browser GPU texture unavailable");
-            if(popup==0&&capture is {} pending)
-            {
-                using var history=SKSurface.Create(gpu,false,new SKImageInfo(frame.Width,frame.Height,SKColorType.Rgba8888,SKAlphaType.Premul))??throw new IOException("Browser history surface unavailable");
-                history.Canvas.Clear(SKColors.Transparent);history.Canvas.DrawImage(image,0,0);
-                if(CefNative.enb_cef_frame(page,1,out var popupFrame,out var popupRect)!=0)
-                {
-                    using var popupTexture=new GRBackendTexture(popupFrame.Width,popupFrame.Height,false,new GRGlTextureInfo(0x0de1,popupFrame.Texture,0x8058));
-                    using var popupImage=SKImage.FromTexture(gpu,popupTexture,GRSurfaceOrigin.TopLeft,SKColorType.Rgba8888,SKAlphaType.Premul)??throw new IOException("Browser popup texture unavailable");
-                    float density=(float)(frame.Width/Math.Max(1,bounds.Width));history.Canvas.DrawImage(popupImage,SKRect.Create(popupRect.X*density,popupRect.Y*density,popupRect.Width*density,popupRect.Height*density));
-                }
-                history.Canvas.Flush();gpu.Flush();using var captured=history.Snapshot();capture=null;pending.TrySetResult(layers.Capture(gpu,captured,frame.Width,frame.Height));
-            }
-            if(!visible)continue;
-            canvas.Save();canvas.ClipRect(SKRect.Create((float)bounds.X,(float)bounds.Y,(float)bounds.Width,(float)bounds.Height));
             var target=popup==0?bounds:new EnbUiRect(bounds.X+rect.X,bounds.Y+rect.Y,rect.Width,rect.Height);
-            canvas.DrawImage(image,SKRect.Create((float)target.X,(float)target.Y,(float)target.Width,(float)target.Height),new SKSamplingOptions(SKFilterMode.Linear));canvas.Restore();
+            foreach(var piece in view.Pieces)
+                compositor.DrawPremultiplied(gl,framebuffer,width,height,frame.Texture,
+                    new((float)target.X*s,(float)target.Y*s,(float)target.Right*s,(float)target.Bottom*s),new((float)piece.X*s,(float)piece.Y*s,(float)piece.Right*s,(float)piece.Bottom*s));
         }
     }
     public void ReleaseGpu(bool contextLost){if(!disposed)CefNative.enb_cef_release_gpu(page,contextLost?1:0);}
-    public void Dispose(){if(disposed)return;Focus(false);disposed=true;layers.Remove(this);capture?.TrySetCanceled();Ready.TrySetCanceled();CefNative.enb_cef_close(page);Closed?.Invoke();}
+    public void Dispose(){if(disposed)return;Focus(false);disposed=true;layers.Remove(this);Ready.TrySetCanceled();CefNative.enb_cef_close(page);Closed?.Invoke();}
     internal bool Retire(){if(!disposed||CefNative.enb_cef_closed(page)==0)return false;CefNative.enb_cef_release(page);page=0;GC.KeepAlive(callback);GC.KeepAlive(resolve);return true;}
     internal bool Handle(SDL_Event e)
     {
@@ -141,15 +184,17 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
         {
             double x=type==SDL_EventType.SDL_EVENT_MOUSE_MOTION?e.motion.x:type==SDL_EventType.SDL_EVENT_MOUSE_WHEEL?e.wheel.mouse_x:e.button.x;
             double y=type==SDL_EventType.SDL_EVENT_MOUSE_MOTION?e.motion.y:type==SDL_EventType.SDL_EVENT_MOUSE_WHEEL?e.wheel.mouse_y:e.button.y;
-            bool inside=x>=bounds.X&&y>=bounds.Y&&x<bounds.X+bounds.Width&&y<bounds.Y+bounds.Height;
-            if(!inside&&!captured){if(hovered){CefNative.enb_cef_mouse(page,0,(int)Math.Round(x-bounds.X),(int)Math.Round(y-bounds.Y),0,1,modifiers|buttons);hovered=false;}if(type==SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN)Focus(false);return false;}hovered=inside;modifiers|=buttons;
+            bool inside=view.Contains(x,y);
+            bool down=type==SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN;
+            bool ours=down?input.Press(e.button.button,inside):type==SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP?input.Release(e.button.button):input.Moves(inside,type==SDL_EventType.SDL_EVENT_MOUSE_MOTION?(uint)e.motion.state:0);
+            if(!ours){if(hovered){CefNative.enb_cef_mouse(page,0,(int)Math.Round(x-bounds.X),(int)Math.Round(y-bounds.Y),0,1,modifiers|input.Buttons);hovered=false;}if(down)Focus(false);return false;}hovered=inside;modifiers|=input.Buttons;
             int px=(int)Math.Round(x-bounds.X),py=(int)Math.Round(y-bounds.Y);
             if(type==SDL_EventType.SDL_EVENT_MOUSE_MOTION)CefNative.enb_cef_mouse(page,0,px,py,0,inside?0:1,modifiers);
             else if(type==SDL_EventType.SDL_EVENT_MOUSE_WHEEL)CefNative.enb_cef_mouse(page,2,px,py,(int)(e.wheel.x*120),(int)(e.wheel.y*120),modifiers);
-            else{bool down=type==SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN;int flag=e.button.button==1?16:e.button.button==2?32:64;if(down){Focus(true);buttons|=flag;captured=true;modifiers|=flag;}else{buttons&=~flag;captured=buttons!=0;modifiers&=~flag;}CefNative.enb_cef_mouse(page,1,px,py,e.button.button==1?0:e.button.button==2?1:2,down?0:1,modifiers,Math.Max(1,(int)e.button.clicks));}
+            else{if(down){pressed=true;Focus(true);}CefNative.enb_cef_mouse(page,1,px,py,e.button.button==1?0:e.button.button==2?1:2,down?0:1,modifiers,Math.Max(1,(int)e.button.clicks));}
             return true;
         }
-        if(!focused)return false;
+        if(!input.Focused)return false;
         if(type is SDL_EventType.SDL_EVENT_KEY_DOWN or SDL_EventType.SDL_EVENT_KEY_UP)
         {
             if(e.key.scancode==SDL_Scancode.SDL_SCANCODE_ESCAPE){if(type==SDL_EventType.SDL_EVENT_KEY_DOWN&&!e.key.repeat&&modifiers==0){if(EscapeRequested is {} escape)escape();else CloseRequested?.Invoke();}return true;}

@@ -8,7 +8,6 @@ public sealed record EnbCurrentRetailDdsSourceState(uint Width,uint Height,uint 
     uint ReducedHeight,uint MipLevels,uint Reduction,uint Format,uint BaseLevelBytes,
     uint PixelOffset,uint RemainingBytes,bool LoadReturnedSuccess)
 {
-    public bool HasPixelAllocation=>LoadReturnedSuccess && RemainingBytes!=0 && RemainingBytes<0x80000000;
 
     public static bool TryRead(ReadOnlySpan<byte> file,uint requestedReduction,
         out EnbCurrentRetailDdsSourceState? state)

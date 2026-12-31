@@ -1,0 +1,37 @@
+enbnext-draw-trace 1
+scene static-meshes
+# reason: the scene is a prototype mesh with no hierarchy, as in retail; the mount-pivot case is in the hlod-ship scene
+# reason: MeshName '-': retail has one name, the model's full W3D name (geometry +0x10), written as RenderObjectName
+# reason: HierarchyName / PivotIndex '-': a MeshClass from a prototype (0091D4B0 -> 0093E680) has no container and no hierarchy
+# reason: InstancePath '-': Next-only RenderInstancePath
+# reason: BindingOrdinal is the range record's index in the model's +0x84 list (retail draws per model and texture category, 00979CD0)
+# reason: Pass '-' / Layer 1: Next's view-layer enums; retail has the scene render 00917C80 and the pass index (MaterialPass)
+# reason: retail drains a category's tasks last-in first-out (009776F0 head insert, 0097A230 walk), so draws are in reverse Render order
+frame 0
+object	1	scene-object	0	-
+object	2	scene-object	0	-
+object	3	scene-object	0	-
+draw	0	1	-	Opaque	Immediate	0	3	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	0.5	0	0	0	0	0.5	0	0	0	0	0.5	0	0	0	-400	1
+draw	1	1	-	Opaque	Immediate	0	2	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	2	0	0	0	0	2	0	0	0	0	2	0	-50	0	10	1
+draw	2	1	-	Opaque	Immediate	0	1	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	100	200	300	1
+frame 1
+object	1	scene-object	0	-
+object	2	scene-object	0	-
+object	3	scene-object	0	-
+draw	0	1	-	Opaque	Immediate	0	3	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	0.4330127	0.25	0	0	-0.25	0.4330127	0	0	0	0	0.5	0	0	0	-400	1
+draw	1	1	-	Opaque	Immediate	0	2	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	2	0	0	0	0	2	0	0	0	0	2	0	-50	0	10	1
+draw	2	1	-	Opaque	Immediate	0	1	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	101	200	300	1
+frame 2
+object	1	scene-object	0	-
+object	2	scene-object	0	-
+object	3	scene-object	0	-
+draw	0	1	-	Opaque	Immediate	0	3	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	0.25	0.4330127	0	0	-0.4330127	0.25	0	0	0	0	0.5	0	0	0	-400	1
+draw	1	1	-	Opaque	Immediate	0	2	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	2	0	0	0	0	2	0	0	0	0	2	0	-50	0	10	1
+draw	2	1	-	Opaque	Immediate	0	1	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	102	200	300	1
+frame 3
+object	1	scene-object	0	-
+object	2	scene-object	0	-
+object	3	scene-object	0	-
+draw	0	1	-	Opaque	Immediate	0	3	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	2.9802322E-08	0.49999997	0	0	-0.49999997	2.9802322E-08	0	0	0	0	0.5	0	0	0	-400	1
+draw	1	1	-	Opaque	Immediate	0	2	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	2	0	0	0	0	2	0	0	0	0	2	0	-50	0	10	1
+draw	2	1	-	Opaque	Immediate	0	1	-	SHIPROOT.SHIPMESH	-	-	-	0	0	-	0	1	0	0	0	0	1	0	0	0	0	1	0	103	200	300	1

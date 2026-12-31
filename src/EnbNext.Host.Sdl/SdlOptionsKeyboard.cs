@@ -1,57 +1,12 @@
 namespace EnbNext.Host.Sdl;
 
-using System.Runtime.InteropServices;
 using EnbNext.Assets;
 using EnbNext.Engine;
 using SDL;
-using static SDL.SDL3;
 
-// SDL owns native event storage. Decode text during dispatch, before polling again.
-internal sealed unsafe class SdlOptionsKeyboard(EnbOptionsGadgetCollection owner, SDL_Window* window) : IDisposable
+// The code retail's options know a key by.
+internal static class SdlOptionsKeyboard
 {
-    private bool editing;
-    public void SetEditing(bool value)
-    {
-        if(editing==value)return;
-        NativePins.Check(value ? SDL_StartTextInput(window) : SDL_StopTextInput(window), "editor text input");
-        editing=value;
-    }
-    public void Dispose()=>SetEditing(false);
-    public bool Handle(SDL_Event ev,bool panelActive,float x,float y)
-    {
-        if(!panelActive)return false;
-        switch((SDL_EventType)ev.type)
-        {
-            case SDL_EventType.SDL_EVENT_TEXT_INPUT when editing:
-                if(ev.text.text!=null)owner.QueueText(Marshal.PtrToStringUTF8((nint)ev.text.text),x,y);
-                return true;
-            case SDL_EventType.SDL_EVENT_KEY_DOWN:
-            case SDL_EventType.SDL_EVENT_KEY_UP:
-                bool up=ev.type==(uint)SDL_EventType.SDL_EVENT_KEY_UP;
-                ushort code=Code(ev.key),modifiers=Modifiers(ev.key.mod);
-                if(!up && editing && owner.PrepareTextKey(code,modifiers))return false;
-                if(code!=0)owner.Input.Push(new(code,(ushort)(modifiers|(up?0x1000:0)),x,y));
-                return true;
-            default:return false;
-        }
-    }
-    internal static ushort Modifiers(SDL_Keymod mod)=>(ushort)(
-        (((uint)mod&SDL_KMOD_SHIFT)!=0?0x100:0)|(((uint)mod&SDL_KMOD_CTRL)!=0?0x200:0)|(((uint)mod&SDL_KMOD_ALT)!=0?0x400:0));
-    /// <summary>The character a key press types, or NUL. Retail's editor (0084AAD0) consumes a
-    /// printable key on key-down, before any action lookup, so typing never fires a binding such as
-    /// R (Reply). The typed text itself still arrives through SDL text input.</summary>
-    internal static char Character(SDL_KeyboardEvent key)
-    {
-        uint value=(uint)key.key;
-        if(value is >= 0x20 and < 0x7f or >= 0xa0 and < 0x40000000)return (char)value;
-        if(((uint)key.mod&SDL_KMOD_NUM)==0)return '\0';
-        return key.key switch
-        {
-            >=SDL_Keycode.SDLK_KP_1 and <=SDL_Keycode.SDLK_KP_9=>(char)('1'+(value-(uint)SDL_Keycode.SDLK_KP_1)),
-            SDL_Keycode.SDLK_KP_0=>'0',SDL_Keycode.SDLK_KP_MULTIPLY=>'*',SDL_Keycode.SDLK_KP_PLUS=>'+',
-            SDL_Keycode.SDLK_KP_MINUS=>'-',SDL_Keycode.SDLK_KP_PERIOD=>'.',SDL_Keycode.SDLK_KP_DIVIDE=>'/',_=>'\0'
-        };
-    }
     internal static ushort Code(SDL_KeyboardEvent key)
     {
         if(key.scancode==SDL_Scancode.SDL_SCANCODE_KP_ENTER)return 0x100;

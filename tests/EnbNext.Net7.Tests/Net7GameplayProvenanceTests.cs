@@ -1,5 +1,3 @@
-using EnbNext.Net7.Gameplay;
-
 namespace EnbNext.Net7.Tests;
 
 public sealed class Net7GameplayProvenanceTests
@@ -34,54 +32,5 @@ public sealed class Net7GameplayProvenanceTests
         Assert.Equal(58, integrated.Distinct().Count());
         foreach (ushort compatibilityOnly in new ushort[] { 0x0000, 0x0035, 0x006D, 0x006E, 0x0071, 0x0072, 0x0077 })
             Assert.DoesNotContain(compatibilityOnly, integrated);
-    }
-
-    [Theory]
-    [MemberData(nameof(ActiveOutboundGameplayOpcodes))]
-    public void EveryActiveNativeGameplaySendHasStaticClosedOwner(ushort opcode)
-    {
-        Assert.True(Net7GameplayProvenance.IsImplemented(opcode));
-        Assert.NotEmpty(Net7GameplayProvenance.GetOwners(opcode));
-        Net7GameplayProvenance.RequireImplemented(opcode);
-    }
-
-    [Theory]
-    [InlineData(0x1004)]
-    [InlineData(0x2012)]
-    [InlineData(0x2013)]
-    [InlineData(0x2014)]
-    [InlineData(0x2025)]
-    [InlineData(0x202A)]
-    public void ProxyOwnedGameplayExtensionsHaveStaticClosedOwners(int opcode)
-    {
-        ushort value = checked((ushort)opcode);
-        Net7GameplayProvenance.RequireImplemented(value);
-        Assert.NotEmpty(Net7GameplayProvenance.GetOwners(value));
-    }
-    [Theory]
-    [InlineData(0x0012, "MOVE-01")]
-    [InlineData(0x0027, "INV-04")]
-    [InlineData(0x0086, "MISSION-02")]
-    [InlineData(0x0079, "MFG-01")]
-    [InlineData(0x00C5, "SOCIAL-06")]
-    [InlineData(0x2012, "COMBAT-05")]
-    [InlineData(0x2013, "COMBAT-06")]
-    [InlineData(0x2014, "COMBAT-07")]
-    [InlineData(0x2025, "ASSET-01")]
-    [InlineData(0x202A, "MOVE-06")]
-    public void ImplementedGameplayOpcodesHaveStaticClosedOwners(int opcode, string expectedOwner)
-    {
-        IReadOnlyList<string> owners = Net7GameplayProvenance.GetOwners(checked((ushort)opcode));
-        Assert.Contains(expectedOwner, owners);
-        Assert.True(Net7GameplayProvenance.IsImplemented(checked((ushort)opcode)));
-    }
-
-    [Fact]
-    public void UnknownOpcodeHasNoInventedOwner()
-    {
-        Assert.Empty(Net7GameplayProvenance.GetOwners(0xFFFF));
-        Assert.False(Net7GameplayProvenance.IsImplemented(0xFFFF));
-        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => Net7GameplayProvenance.RequireImplemented(0xFFFF));
-        Assert.Contains("0xFFFF", error.Message, StringComparison.Ordinal);
     }
 }

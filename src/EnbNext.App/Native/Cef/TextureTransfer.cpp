@@ -14,16 +14,20 @@ using Microsoft::WRL::ComPtr;
 namespace {
 struct GpuTransfer final:Transfer {
  Resolve resolve;
- void* display;
- void* (GL_CALL *createImage)(void*,void*,unsigned,void*,const int*);
- unsigned (GL_CALL *destroyImage)(void*,void*);
- void (GL_CALL *imageTarget)(unsigned,void*);
  void (GL_CALL *get)(unsigned,int*);
  void (GL_CALL *genTextures)(int,unsigned*);
  void (GL_CALL *deleteTextures)(int,const unsigned*);
  void (GL_CALL *bindTexture)(unsigned,unsigned);
  void (GL_CALL *texImage)(unsigned,int,int,int,int,int,unsigned,unsigned,const void*);
  void (GL_CALL *texParameter)(unsigned,unsigned,int);
+ void (GL_CALL *texSubImage)(unsigned,int,int,int,int,int,unsigned,unsigned,const void*);
+ void (GL_CALL *pixelStore)(unsigned,int);
+ void (GL_CALL *bindPixelBuffer)(unsigned,unsigned);
+#ifdef _WIN32
+ void* display;
+ void* (GL_CALL *createImage)(void*,void*,unsigned,void*,const int*);
+ unsigned (GL_CALL *destroyImage)(void*,void*);
+ void (GL_CALL *imageTarget)(unsigned,void*);
  void (GL_CALL *genBuffers)(int,unsigned*);
  void (GL_CALL *deleteBuffers)(int,const unsigned*);
  void (GL_CALL *bindBuffer)(unsigned,unsigned);
@@ -34,10 +38,6 @@ struct GpuTransfer final:Transfer {
  void (GL_CALL *disable)(unsigned);
  void (GL_CALL *enable)(unsigned);
  unsigned char (GL_CALL *isEnabled)(unsigned);
- void (GL_CALL *texSubImage)(unsigned,int,int,int,int,int,unsigned,unsigned,const void*);
- void (GL_CALL *pixelStore)(unsigned,int);
- void (GL_CALL *bindPixelBuffer)(unsigned,unsigned);
-#ifdef _WIN32
  ComPtr<ID3D11Device1> device;
  // CEF's GPU process stays on the card it started on. When presentation has moved to another card, its textures
  // are opened on a device of their own card, read back and uploaded (foreign is that device, kept once found).
@@ -49,21 +49,43 @@ struct GpuTransfer final:Transfer {
 #endif
  template<class T> T Proc(const char* name){auto p=resolve(name);if(!p)throw std::runtime_error(std::string("Missing public graphics procedure: ")+name);return reinterpret_cast<T>(p);}
  explicit GpuTransfer(Resolve r):resolve(r){
-  auto current=Proc<void*(GL_CALL*)()>("eglGetCurrentDisplay");display=current();if(!display)throw std::runtime_error("CEF copy requires current EGL context");
 #define P(member,name) member=Proc<decltype(member)>(name)
-  P(createImage,"eglCreateImageKHR");P(destroyImage,"eglDestroyImageKHR");P(imageTarget,"glEGLImageTargetTexture2DOES");P(get,"glGetIntegerv");
+  P(get,"glGetIntegerv");
   P(genTextures,"glGenTextures");P(deleteTextures,"glDeleteTextures");P(bindTexture,"glBindTexture");P(texImage,"glTexImage2D");P(texParameter,"glTexParameteri");
-  P(genBuffers,"glGenFramebuffers");P(deleteBuffers,"glDeleteFramebuffers");P(bindBuffer,"glBindFramebuffer");P(attach,"glFramebufferTexture2D");P(check,"glCheckFramebufferStatus");P(blit,"glBlitFramebuffer");P(finish,"glFinish");P(disable,"glDisable");P(enable,"glEnable");P(isEnabled,"glIsEnabled");
   P(texSubImage,"glTexSubImage2D");P(pixelStore,"glPixelStorei");P(bindPixelBuffer,"glBindBuffer");
-#undef P
 #ifdef _WIN32
+  auto current=Proc<void*(GL_CALL*)()>("eglGetCurrentDisplay");display=current();if(!display)throw std::runtime_error("CEF copy requires current EGL context");
+  P(createImage,"eglCreateImageKHR");P(destroyImage,"eglDestroyImageKHR");P(imageTarget,"glEGLImageTargetTexture2DOES");
+  P(genBuffers,"glGenFramebuffers");P(deleteBuffers,"glDeleteFramebuffers");P(bindBuffer,"glBindFramebuffer");P(attach,"glFramebufferTexture2D");P(check,"glCheckFramebufferStatus");P(blit,"glBlitFramebuffer");P(finish,"glFinish");P(disable,"glDisable");P(enable,"glEnable");P(isEnabled,"glIsEnabled");
   auto queryDisplay=Proc<unsigned(GL_CALL*)(void*,int,intptr_t*)>("eglQueryDisplayAttribEXT");auto queryDevice=Proc<unsigned(GL_CALL*)(void*,int,intptr_t*)>("eglQueryDeviceAttribEXT");intptr_t eglDevice=0,d3d=0;
   if(!queryDisplay(display,0x322c,&eglDevice)||!queryDevice(reinterpret_cast<void*>(eglDevice),0x33a1,&d3d)||!d3d)throw std::runtime_error("ANGLE D3D11 device unavailable");
   if(FAILED(reinterpret_cast<ID3D11Device*>(d3d)->QueryInterface(IID_PPV_ARGS(&device))))throw std::runtime_error("D3D11.1 device unavailable");
 #endif
+#undef P
  }
  void Release(Frame& f) override{if(f.texture)deleteTextures(1,&f.texture);f={};}
-#ifdef _WIN32
+ // The frame's texture with its size, bound; what was bound before is restored by the caller.
+ void Bind(Frame& f,int w,int h,int& oldTexture,bool bgra){
+  if(f.texture==0||f.width!=w||f.height!=h){if(oldTexture==static_cast<int>(f.texture))oldTexture=0;Release(f);genTextures(1,&f.texture);bindTexture(0x0de1,f.texture);texImage(0x0de1,0,0x8058,w,h,0,0x1908,0x1401,nullptr);texParameter(0x0de1,0x2801,0x2601);texParameter(0x0de1,0x2800,0x2601);texParameter(0x0de1,0x2802,0x812f);texParameter(0x0de1,0x2803,0x812f);f.width=w;f.height=h;}
+  // Red and blue change places when a BGRA picture is read.
+  bindTexture(0x0de1,f.texture);texParameter(0x0de1,0x8e42,bgra?0x1905:0x1903);texParameter(0x0de1,0x8e44,bgra?0x1903:0x1905);
+ }
+ void Upload(Frame& f,const void* picture,int w,int h,bool bgra){
+  int oldTexture=0,oldUnpack=0,oldRowLength=0,oldAlignment=0;get(0x8069,&oldTexture);get(0x88ef,&oldUnpack);get(0x0cf2,&oldRowLength);get(0x0cf5,&oldAlignment);
+  if(oldUnpack)bindPixelBuffer(0x88ec,0);pixelStore(0x0cf2,0);pixelStore(0x0cf5,4);
+  Bind(f,w,h,oldTexture,bgra);
+  texSubImage(0x0de1,0,0,0,w,h,0x1908,0x1401,picture);
+  bindTexture(0x0de1,static_cast<unsigned>(oldTexture));pixelStore(0x0cf2,oldRowLength);pixelStore(0x0cf5,oldAlignment);if(oldUnpack)bindPixelBuffer(0x88ec,static_cast<unsigned>(oldUnpack));
+  ++f.serial;
+ }
+ void Paint(Frame& f,const void* picture,int w,int h) override{if(!picture||w<=0||h<=0)throw std::runtime_error("Invalid browser picture");Upload(f,picture,w,h,true);}
+#ifndef _WIN32
+ void Copy(Frame&,const cef_accelerated_paint_info_t&) override{throw std::runtime_error("The browser gave a texture that nobody asked for");}
+#else
+ // The two copy framebuffers, made on the first copy and kept for every later one.
+ unsigned fb[2]{};
+ void Lose() override{fb[0]=fb[1]=0;}
+ ~GpuTransfer() override{if(fb[0])deleteBuffers(2,fb);}
  bool OpenOnAnyAdapter(HANDLE handle,ComPtr<ID3D11Texture2D>& source){
   HMODULE dxgi=LoadLibraryW(L"dxgi.dll"),d3d=LoadLibraryW(L"d3d11.dll");if(!dxgi||!d3d)return false;
   auto createFactory=reinterpret_cast<HRESULT(WINAPI*)(REFIID,void**)>(reinterpret_cast<void*>(GetProcAddress(dxgi,"CreateDXGIFactory1")));
@@ -100,42 +122,25 @@ struct GpuTransfer final:Transfer {
    if(!bgra)memcpy(to,from,static_cast<size_t>(w)*4);else for(int i=0;i<w;i++){to[4*i]=from[4*i+2];to[4*i+1]=from[4*i+1];to[4*i+2]=from[4*i];to[4*i+3]=from[4*i+3];}
   }
   foreignContext->Unmap(staging.Get(),0);
-  int oldTexture=0,oldUnpack=0,oldRowLength=0,oldAlignment=0;get(0x8069,&oldTexture);get(0x88ef,&oldUnpack);get(0x0cf2,&oldRowLength);get(0x0cf5,&oldAlignment);
-  if(oldUnpack)bindPixelBuffer(0x88ec,0);pixelStore(0x0cf2,0);pixelStore(0x0cf5,4);
-  if(f.texture==0||f.width!=w||f.height!=h){if(oldTexture==static_cast<int>(f.texture))oldTexture=0;Release(f);genTextures(1,&f.texture);bindTexture(0x0de1,f.texture);texImage(0x0de1,0,0x8058,w,h,0,0x1908,0x1401,nullptr);texParameter(0x0de1,0x2801,0x2601);texParameter(0x0de1,0x2800,0x2601);texParameter(0x0de1,0x2802,0x812f);texParameter(0x0de1,0x2803,0x812f);f.width=w;f.height=h;}
-  bindTexture(0x0de1,f.texture);texSubImage(0x0de1,0,0,0,w,h,0x1908,0x1401,pixels.data());
-  bindTexture(0x0de1,static_cast<unsigned>(oldTexture));pixelStore(0x0cf2,oldRowLength);pixelStore(0x0cf5,oldAlignment);if(oldUnpack)bindPixelBuffer(0x88ec,static_cast<unsigned>(oldUnpack));
-  ++f.serial;
+  Upload(f,pixels.data(),w,h,false);
  }
-#endif
  void Copy(Frame& f,const cef_accelerated_paint_info_t& info) override{
   int codedWidth=info.extra.coded_size.width,codedHeight=info.extra.coded_size.height;auto visible=info.extra.visible_rect;int w=visible.width,h=visible.height;if(w<=0||h<=0||visible.x<0||visible.y<0||visible.x+w>codedWidth||visible.y+h>codedHeight)throw std::runtime_error("Invalid accelerated browser extent");
-  void* image=nullptr;
-#ifdef _WIN32
   ComPtr<ID3D11Texture2D> source;
   if(foreign||FAILED(device->OpenSharedResource1(info.shared_texture_handle,IID_PPV_ARGS(&source)))){CopyAcrossAdapters(f,info,visible.x,visible.y,w,h);return;}
-  int attrs[]={0x3038};image=createImage(display,nullptr,0x3484,source.Get(),attrs);
-#else
-  if(info.plane_count<1||info.plane_count>4)throw std::runtime_error("Invalid browser native buffer planes");
-  // CEF's public format is BGRA or RGBA. DRM formats describe byte order.
-  unsigned format=info.format==CEF_COLOR_TYPE_BGRA_8888?0x34325241u:info.format==CEF_COLOR_TYPE_RGBA_8888?0x34324241u:0;
-  if(!format)throw std::runtime_error("Unsupported browser native buffer format");
-  std::vector<int> attrs={0x3057,codedWidth,0x3056,codedHeight,0x3271,static_cast<int>(format)};
-  const int fd[]={0x3272,0x3275,0x3278,0x3440},offset[]={0x3273,0x3276,0x3279,0x3441},pitch[]={0x3274,0x3277,0x327a,0x3442};
-  for(int i=0;i<info.plane_count;i++){auto& p=info.planes[i];if(p.offset>INT32_MAX||p.stride>INT32_MAX)throw std::runtime_error("Browser buffer exceeds EGL integer range");attrs.insert(attrs.end(),{fd[i],p.fd,offset[i],static_cast<int>(p.offset),pitch[i],static_cast<int>(p.stride),0x3443+2*i,static_cast<int>(info.modifier),0x3444+2*i,static_cast<int>(info.modifier>>32)});}
-  attrs.push_back(0x3038);image=createImage(display,nullptr,0x3270,nullptr,attrs.data());
-#endif
+  int attrs[]={0x3038};void* image=createImage(display,nullptr,0x3484,source.Get(),attrs);
   if(!image)throw std::runtime_error("EGL browser texture import failed");
   int oldTexture=0,oldRead=0,oldDraw=0;get(0x8069,&oldTexture);get(0x8caa,&oldRead);get(0x8ca6,&oldDraw);bool scissor=isEnabled(0x0c11)!=0;disable(0x0c11);
-  unsigned sourceTexture=0,fb[2]{};genTextures(1,&sourceTexture);bindTexture(0x0de1,sourceTexture);imageTarget(0x0de1,image);genBuffers(2,fb);
-  if(f.texture==0||f.width!=w||f.height!=h){if(oldTexture==static_cast<int>(f.texture))oldTexture=0;Release(f);genTextures(1,&f.texture);bindTexture(0x0de1,f.texture);texImage(0x0de1,0,0x8058,w,h,0,0x1908,0x1401,nullptr);texParameter(0x0de1,0x2801,0x2601);texParameter(0x0de1,0x2800,0x2601);texParameter(0x0de1,0x2802,0x812f);texParameter(0x0de1,0x2803,0x812f);f.width=w;f.height=h;}
+  unsigned sourceTexture=0;genTextures(1,&sourceTexture);bindTexture(0x0de1,sourceTexture);imageTarget(0x0de1,image);if(!fb[0])genBuffers(2,fb);
+  Bind(f,w,h,oldTexture,false);
   bindBuffer(0x8ca8,fb[0]);attach(0x8ca8,0x8ce0,0x0de1,sourceTexture,0);bindBuffer(0x8ca9,fb[1]);attach(0x8ca9,0x8ce0,0x0de1,f.texture,0);
   bool ok=check(0x8ca8)==0x8cd5&&check(0x8ca9)==0x8cd5;
   if(ok){blit(visible.x,visible.y,visible.x+w,visible.y+h,0,0,w,h,0x4000,0x2600);finish();++f.serial;}
   bindBuffer(0x8ca8,oldRead);bindBuffer(0x8ca9,oldDraw);bindTexture(0x0de1,oldTexture);if(scissor)enable(0x0c11);
-  deleteBuffers(2,fb);deleteTextures(1,&sourceTexture);destroyImage(display,image);
+  deleteTextures(1,&sourceTexture);destroyImage(display,image);
   if(!ok)throw std::runtime_error("Browser GPU copy framebuffer incomplete");
  }
+#endif
 };
 }
 std::unique_ptr<Transfer> MakeTransfer(Resolve resolve){return std::make_unique<GpuTransfer>(resolve);}

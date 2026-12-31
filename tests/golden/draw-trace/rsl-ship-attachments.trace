@@ -1,0 +1,24 @@
+enbnext-draw-trace 1
+scene rsl-ship-attachments
+frame 0
+object	1	rsl-model	0	0
+object	0	rsl-member	0	-
+object	3	rsl-member	0	-
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY004	SPE01A.BODY004	SPE01A	4	root	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1	0	-0.06720662	5.837703E-06	-1.3336108E-07	1
+draw	1	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY014	SPE01A.BODY014	SPE01A	3	root	0	1	0	0	1	0	0	0	0	1	0	0	0	0	1	0	5.5512996	5.837703E-06	-1.3336108E-07	1
+frame 1
+object	1	rsl-model	0	0
+object	0	rsl-member	1	-
+object	3	rsl-member	0	-
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY014	SPE01A.BODY014	SPE01A	3	root	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1	0	5.5512996	5.837703E-06	-1.3336108E-07	1
+frame 2
+object	1	rsl-model	0	0
+object	0	rsl-member	0	-
+object	3	rsl-member	0	-
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY014	SPE01A.BODY014	SPE01A	3	root	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1	0	5.5512996	5.837703E-06	-1.3336108E-07	1
+frame 3
+object	1	rsl-model	0	0
+object	0	rsl-member	0	-
+object	3	rsl-member	0	-
+draw	0	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY004	SPE01A.BODY004	SPE01A	4	root	0	0	0	0	1	0	0	0	0	1	0	0	0	0	1	0	-0.06720662	5.837703E-06	-1.3336108E-07	1
+draw	1	1	OrdinaryWorld	Opaque	Immediate	0	1	BODY014	SPE01A.BODY014	SPE01A	3	root	0	1	0	0	1	0	0	0	0	1	0	0	0	0	1	0	5.5512996	5.837703E-06	-1.3336108E-07	1

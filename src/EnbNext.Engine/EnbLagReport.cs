@@ -13,6 +13,24 @@ namespace EnbNext.Engine;
 /// </summary>
 internal static class EnbLagReport
 {
+    /// <summary>The name of the processor; null: it is not said.</summary>
+    public static string? Processor()
+    {
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
+                return (key?.GetValue("ProcessorNameString") as string)?.Trim();
+            }
+            if (OperatingSystem.IsLinux() && File.Exists("/proc/cpuinfo"))
+                foreach (string line in File.ReadLines("/proc/cpuinfo"))
+                    if (line.StartsWith("model name", StringComparison.Ordinal) && line.IndexOf(':') is int colon and > 0) return line[(colon + 1)..].Trim();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
+        return null;
+    }
+
     public const string UploadAddress = "https://net7forge.com/api/v1/enbnext/reports";
     /// <summary>The Forge's limit for one package.</summary>
     public const int MaximumPackageBytes = 5 * 1024 * 1024;

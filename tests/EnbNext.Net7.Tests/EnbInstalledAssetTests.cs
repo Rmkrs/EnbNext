@@ -1,7 +1,6 @@
 using System.Numerics;
 using System.Text;
 using EnbNext.Assets;
-using EnbNext.Client;
 
 namespace EnbNext.Net7.Tests;
 
@@ -53,162 +52,6 @@ public sealed class EnbInstalledAssetTests
 
 
     [Fact]
-    public void ClientBaseAssetCatalogAppliesRadiusAdjustBeforeObjectScale()
-    {
-        string directory = CreateTemporaryDirectory();
-        try
-        {
-            string path = Path.Combine(directory, "cbasset.ini");
-            File.WriteAllText(path, "[BASE-175]\nRadius=71259.5625\nRadiusAdjust=-36000.0000\n");
-
-            EnbClientBaseAssetCatalog catalog = EnbClientBaseAssetCatalog.Load(path)
-                ?? throw new Xunit.Sdk.XunitException("Synthetic cbasset catalog was not loaded.");
-
-            Assert.True(catalog.TryResolve(175, out EnbClientBaseAssetGeometry geometry));
-            Assert.Equal(71259.5625f, geometry.Radius, 3);
-            Assert.Equal(-36000.0f, geometry.RadiusAdjust, 3);
-            Assert.True(geometry.TryScale(2.0f, out float worldRadius));
-            Assert.Equal(70519.125f, worldRadius, 3);
-        }
-        finally
-        {
-            Directory.Delete(directory, recursive: true);
-        }
-    }
-
-    [Fact]
-    public void ClientBaseAssetCatalogClampsOnlyTheFinalOrdinaryRadius()
-    {
-        string directory=CreateTemporaryDirectory();
-        try
-        {
-            string path=Path.Combine(directory,"cbasset.ini");
-            File.WriteAllText(path,"[BASE-1]\nRadius=-3\nRadiusAdjust=1\n[BASE-2]\nRadius=-3\nRadiusAdjust=5\n[BASE-3]\nRadius=3\nRadiusAdjust=-5\n");
-            var catalog=EnbClientBaseAssetCatalog.Load(path)!;
-            foreach(var (id,expected) in new[]{(1,0f),(2,4f),(3,0f)})
-            {
-                Assert.True(catalog.TryResolve(id,out var geometry));
-                Assert.True(geometry.TryScale(2,out var radius));
-                Assert.Equal(expected,radius);
-            }
-        }
-        finally {Directory.Delete(directory,true);}
-    }
-
-    [Fact]
-    public void ClientBaseAssetCatalogPreservesExplicitZeroRadius()
-    {
-        string directory=CreateTemporaryDirectory();
-        try
-        {
-            string path=Path.Combine(directory,"cbasset.ini");
-            File.WriteAllText(path,"[BASE-81]\nRadius=0.0000\n[BASE-82]\nRadius=4\nRadiusAdjust=-4\n[BASE-2427]\nDescription=Missing radius uses native zero default\n");
-            var catalog=EnbClientBaseAssetCatalog.Load(path)!;
-            foreach(int id in new[]{81,82,2427})
-            {
-                Assert.True(catalog.TryResolve(id,out var geometry));
-                Assert.True(geometry.TryScale(3,out var radius));
-                Assert.Equal(0,radius);
-            }
-        }
-        finally {Directory.Delete(directory,true);}
-    }
-
-    [Fact]
-    public void Mix1CatalogFindsNamedW3dAndFirstEnumeratedArtArchiveWins()
-    {
-        string directory = CreateTemporaryDirectory();
-        try
-        {
-            byte[] first = [0x11, 0x22, 0x33];
-            byte[] second = [0x44, 0x55, 0x66, 0x77];
-            WriteSingleEntryMix1(
-                Path.Combine(directory, "mixfile_art_01.mix"),
-                "BACK_blue.W3D",
-                first);
-            WriteSingleEntryMix1(
-                Path.Combine(directory, "mixfile_art_02.mix"),
-                "BACK_blue.W3D",
-                second);
-
-            EnbMixResourceCatalog catalog = EnbMixResourceCatalog.Load(directory)
-                ?? throw new Xunit.Sdk.XunitException("Synthetic MIX1 catalog was not loaded.");
-
-            Assert.Equal(2, catalog.ArchiveCount);
-            Assert.Equal(1, catalog.ResourceCount);
-            Assert.True(catalog.TryLocateResource("back_BLUE.w3d", out EnbMixResourceLocation location));
-            // Retail 004026D5/004E5440: the first enumerated package keeps the name.
-            Assert.Equal("mixfile_art_01.mix", location.ArchiveName);
-            Assert.Equal((long)first.Length, location.DataLength);
-            Assert.True(catalog.TryReadResource("BACK_blue.W3D", out byte[] bytes, out EnbMixResourceLocation readLocation));
-            Assert.Equal(first, bytes);
-            Assert.Equal(location, readLocation);
-        }
-        finally
-        {
-            Directory.Delete(directory, recursive: true);
-        }
-    }
-
-
-    [Fact]
-    public void Mix1CatalogResolvesW3dTgaReferenceToInstalledDdsTexture()
-    {
-        string directory = CreateTemporaryDirectory();
-        try
-        {
-            byte[] texture = [0x44, 0x44, 0x53, 0x20, 0x01, 0x02, 0x03];
-            WriteSingleEntryMix1(
-                Path.Combine(directory, "mixfile_art_01.mix"),
-                "NEB_GREY.dds",
-                texture);
-
-            EnbMixResourceCatalog catalog = EnbMixResourceCatalog.Load(directory)
-                ?? throw new Xunit.Sdk.XunitException("Synthetic MIX1 catalog was not loaded.");
-
-            Assert.True(catalog.TryLocateResource("NEB_GREY.tga", out EnbMixResourceLocation location));
-            Assert.Equal("NEB_GREY.dds", location.Name);
-            Assert.True(catalog.TryReadResource("neb_grey.TGA", out byte[] bytes, out EnbMixResourceLocation readLocation));
-            Assert.Equal(texture, bytes);
-            Assert.Equal(location, readLocation);
-        }
-        finally
-        {
-            Directory.Delete(directory, recursive: true);
-        }
-    }
-
-
-    [Fact]
-    public void W3dProbeReadsMeshCountsAndTextureReferencesFromChunkTree()
-    {
-        byte[] header = new byte[116];
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(0, 4), 0x0004_0002u);
-        System.Text.Encoding.ASCII.GetBytes("SPHERE01").CopyTo(header, 8);
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(40, 4), 120u);
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(44, 4), 89u);
-        System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(
-            header.AsSpan(112, 4),
-            BitConverter.SingleToInt32Bits(1670.03f));
-
-        byte[] mesh = ContainerChunk(
-            0x0000,
-            LeafChunk(0x001F, header),
-            ContainerChunk(
-                0x0030,
-                ContainerChunk(0x0031, LeafChunk(0x0032, System.Text.Encoding.ASCII.GetBytes("NEB_GREY.tga\0"))),
-                ContainerChunk(0x0031, LeafChunk(0x0032, System.Text.Encoding.ASCII.GetBytes("NEB_blue.tga\0")))));
-
-        Assert.True(EnbW3dProbe.TryInspect(mesh, out EnbW3dProbeResult result));
-        Assert.Equal("SPHERE01", result.MeshName);
-        Assert.Equal(89, result.VertexCount);
-        Assert.Equal(120, result.TriangleCount);
-        Assert.Equal(1670.03f, result.BoundingRadius, 2);
-        Assert.Equal(["NEB_GREY.tga", "NEB_blue.tga"], result.TextureNames);
-    }
-
-
-    [Fact]
     public void DdsDxt1DecoderReadsTopMipPixelsWithoutPlatformImageDependencies()
     {
         byte[] dds = BuildSingleBlockDxt1(0xF800, 0x0000, 0u);
@@ -222,16 +65,6 @@ public sealed class EnbInstalledAssetTests
         Assert.InRange(color.G, (byte)0, (byte)8);
         Assert.InRange(color.B, (byte)0, (byte)8);
         Assert.Equal(byte.MaxValue, color.A);
-    }
-
-    [Fact]
-    public void W3dProbeRejectsChunkWhoseDeclaredPayloadRunsPastInput()
-    {
-        byte[] malformed = new byte[8];
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(malformed.AsSpan(0, 4), 0u);
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(malformed.AsSpan(4, 4), 0x8000_0010u);
-
-        Assert.False(EnbW3dProbe.TryInspect(malformed, out _));
     }
 
 

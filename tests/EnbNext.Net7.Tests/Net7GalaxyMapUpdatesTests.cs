@@ -1,9 +1,7 @@
 using System.Buffers.Binary;
 using System.Text;
-using EnbNext.Assets;
 using EnbNext.Net7.LocalData;
 using EnbNext.Net7.Protocol;
-using EnbNext.Presentation;
 
 namespace EnbNext.Net7.Tests;
 
@@ -84,31 +82,6 @@ public sealed class Net7GalaxyMapUpdatesTests
         Assert.Equal(0x100u, full.Systems[0].TailValue);
     }
 
-    [Fact]
-    public void ReplacingAnIndexRetainsOldHashButRemovalOnlyRemovesItsCurrentOwner()
-    {
-        var system = new Net7GalaxySystemRecord(7, 100, "Old", [0,0,0], [0,0,0], 1, 0);
-        var map = new Net7GalaxyMapData([], [system], [], []) { RecordCount = 20 };
-        using var stream = new MemoryStream();
-        using var writer = new BinaryWriter(stream, Encoding.Latin1, true);
-        writer.Write(7u); writer.Write(200u); writer.Write(100u);
-        writer.Write(Encoding.Latin1.GetBytes("New sector\0"));
-        writer.Write(6u); writer.Write(0f); writer.Write(0f); writer.Write(0f);
-        var added = Net7GalaxyMapUpdates.Apply(map, Packet(6, stream.ToArray()));
-        Assert.Single(added.Systems); Assert.Single(added.Sectors);
-        var removed = Net7GalaxyMapUpdates.Apply(added, Packet(2, BitConverter.GetBytes(7u)));
-        Assert.Single(removed.Systems); Assert.Empty(removed.Sectors);
-        Assert.Equal(20u, removed.RecordCount);
-        var empty = new Net7GalaxyMapData([], [], [], []);
-        var location = new Net7GalaxyMapLocation(1, "", "", "", 20);
-        Assert.Equal(Net7GalaxyMapLocationWire.BuildPresenceReply(location, empty),
-            Net7GalaxyMapLocationWire.BuildPresenceReply(location, removed));
-        var repeated = Net7GalaxyMapUpdates.Apply(removed, Packet(2, BitConverter.GetBytes(7u)));
-        Assert.Single(repeated.Systems);
-        var restored = Net7GalaxyMapUpdates.Apply(repeated, Packet(6, stream.ToArray()));
-        Assert.Single(restored.Systems); Assert.Single(restored.Sectors);
-    }
-
     [Theory]
     [InlineData(0u)] [InlineData(1u)] [InlineData(10u)] [InlineData(uint.MaxValue)]
     public void UnknownCommandsLeaveTheMapIntact(uint command)
@@ -120,28 +93,12 @@ public sealed class Net7GalaxyMapUpdatesTests
     }
 
     [InstalledRetailFact]
-    public void PersistedWholeMapFlagIsIndependentOfRecordPresenceAndKnownBits()
-    {
-        Assert.False(EnbRetailPlayerOptionsCatalog.ParseText("").GalaxyMapShowAll);
-        Assert.True(EnbRetailPlayerOptionsCatalog.ParseText("[BOOL-001]\nOptionName=Galaxymap_Show_All\nOptionValue=yes\n").GalaxyMapShowAll);
-        var location=new Net7GalaxyMapLocation(1,"","","",504);
-        var map=Net7LocalDataAssets.CurrentGalaxyMap;
-        var knownReply=Net7GalaxyMapLocationWire.BuildPresenceReply(location,map);
-        var wholeReply=Net7GalaxyMapLocationWire.BuildPresenceReply(location,map,true);
-        Assert.Equal(knownReply[..^1],wholeReply[..^1]);
-        Assert.Equal(1,wholeReply[^1]);
-    }
-
-    [InstalledRetailFact]
-    public void CommandThreeReplacesKnownBitsWithoutRemovingRecordsOrChangingPresenceReply()
+    public void CommandThreeReplacesKnownBitsWithoutRemovingRecords()
     {
         var map = Net7LocalDataAssets.CurrentGalaxyMap;
         Assert.All(map.Sectors, s => Assert.True(map.IsKnown(s)));
         var unknown = Net7GalaxyMapUpdates.Apply(map, Packet(3, new byte[63]));
         Assert.All(unknown.Sectors, s => Assert.False(unknown.IsKnown(s)));
-        Assert.Equal(map.Sectors, EnbGalaxyMapPresentation.VisibleSectors(unknown));
-        Assert.Equal(Net7GalaxyMapLocationWire.BuildPresenceReply(new(1,"","","",504),map),
-            Net7GalaxyMapLocationWire.BuildPresenceReply(new(1,"","","",504),unknown));
         var sector = map.Sectors.First(s => s.Field0 % 8 == 7);
         byte[] bits = new byte[63]; bits[sector.Field0 / 8] = 128;
         var known = Net7GalaxyMapUpdates.Apply(unknown, Packet(3,bits));
@@ -152,21 +109,6 @@ public sealed class Net7GalaxyMapUpdatesTests
         Assert.False(Net7GalaxyMapUpdates.Apply(known,Packet(3,[])).IsKnown(sector));
     }
 
-    [Fact]
-    public void KnownDestinationControlsDirectedLinkColorAndHomeUsesInverse()
-    {
-        var system = new Net7GalaxySystemRecord(0,100,"System",[.25f,.5f,.75f],[0,0,0],1,0);
-        var a = new Net7GalaxySectorRecord(6,7,1000,100,"A",6,[0,0,0]);
-        var b = a with { Field0=8,SectorHashId=1001,Name="B" };
-        var map = new Net7GalaxyMapData([128,0],[system],[a,b],[]);
-        Assert.Equal(new EnbRgb(.4f,.6f,.8f),EnbGalaxyMapPresentation.SectorColor(map,a));
-        Assert.Equal(new EnbRgb(.35f,.35f,.35f),EnbGalaxyMapPresentation.SectorColor(map,b));
-        Assert.Equal(new EnbRgb(.65f,.65f,.65f),EnbGalaxyMapPresentation.LinkColor(map,a,b));
-        var inverse = EnbGalaxyMapPresentation.SectorColor(map,a,true);
-        Assert.Equal(inverse,EnbGalaxyMapPresentation.LinkColor(map,b,a));
-        Assert.Equal(EnbGalaxyMapPresentation.SectorColor(map,a),EnbGalaxyMapPresentation.LinkColor(map,b with { Field2=200 },a));
-    }
-
     [InstalledRetailFact]
     public void RemovingAParentSuppressesItsSectorPresentationsWithoutDeletingSourceChildren()
     {
@@ -174,37 +116,7 @@ public sealed class Net7GalaxyMapUpdatesTests
         var parent = map.Systems.First();
         var next = Net7GalaxyMapUpdates.Apply(map,Packet(2,BitConverter.GetBytes(parent.Field0)));
         Assert.Equal(map.Sectors,next.Sectors);
-        Assert.DoesNotContain(EnbGalaxyMapPresentation.VisibleSectors(next),s=>s.Field2==parent.SystemHashId);
         Assert.Equal(map.Systems.Count-1,next.Systems.Count);
-    }
-
-    [InstalledRetailFact]
-    public void MissingParentAndUnsupportedSubtypeHaveNoInventedPresentation()
-    {
-        var map=Net7LocalDataAssets.CurrentGalaxyMap;
-        var sector=map.Sectors[0];
-        var absent=map with { Sectors=[sector with { Field2=uint.MaxValue },sector with { Subtype=10 }] };
-        Assert.Empty(EnbGalaxyMapPresentation.VisibleSectors(absent));
-        Assert.Equal(new EnbRgb(.35f,.35f,.35f),EnbGalaxyMapPresentation.SectorColor(absent,absent.Sectors[0]));
-        var view=Packet(3,[0x80]);
-        Assert.Equal(new byte[]{0x80},Net7GalaxyMapUpdates.Apply(map,[..view,0xFF]).AuxiliaryBlob);
-        Assert.Equal(map.Systems,Net7GalaxyMapUpdates.Apply(map,Packet(2,[0xFF,0xFF,0xFF])).Systems);
-    }
-
-    [InstalledRetailFact]
-    public void LoginReplayRestoresLocalBitsAndMissingRecordsButPreservesSuppliedNamesAndExtraRecords()
-    {
-        var asset=Net7LocalDataAssets.CurrentGalaxyMap;
-        Assert.Same(asset,Net7GalaxyMapUpdates.ReplayLocalAsset(asset,asset));
-        var first=asset.Sectors[0];
-        var map=asset with { AuxiliaryBlob=[], Sectors=[..asset.Sectors.Skip(1).Select(s=>s with { Name="Server "+s.Name }), first with { Field0=1000,SectorHashId=100000 }] };
-        var restored=Net7GalaxyMapUpdates.ReplayLocalAsset(map,asset);
-        Assert.Equal(asset.AuxiliaryBlob,restored.AuxiliaryBlob);
-        Assert.Equal(asset.Sectors.Count+1,restored.Sectors.Count);
-        Assert.Contains(restored.Sectors,s=>s.SectorHashId==first.SectorHashId && s.Name==first.Name);
-        Assert.Contains(restored.Sectors,s=>s.Name.StartsWith("Server ",StringComparison.Ordinal));
-        Assert.Contains(restored.Sectors,s=>s.SectorHashId==100000);
-        Assert.Same(restored,Net7GalaxyMapUpdates.ReplayLocalAsset(restored,asset));
     }
 
     [Theory]

@@ -33,6 +33,8 @@ public sealed class MultiboxTests
         var message=new MultiboxMessage(1,"state",Guid.NewGuid(),Guid.Empty,"",State(Guid.NewGuid()));
         using var stream=new MemoryStream();await MultiboxPeer.WriteAsync(stream,message,default);stream.Position=0;
         var result=await MultiboxPeer.ReadAsync(stream,default);Assert.Equal(message.Origin,result.Origin);Assert.Equal(message.State!.Name,result.State!.Name);
+        // The frame carries exactly the bytes SerializeToUtf8Bytes makes.
+        Assert.Equal(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(message),stream.ToArray()[4..]);
         using var bad=new MemoryStream(BitConverter.GetBytes(MultiboxPeer.MaximumMessage+1));
         await Assert.ThrowsAsync<InvalidDataException>(()=>MultiboxPeer.ReadAsync(bad,default));
         await Assert.ThrowsAsync<InvalidDataException>(()=>MultiboxPeer.WriteAsync(stream,message with {Action=new string('x',MultiboxPeer.MaximumMessage)},default));
@@ -62,9 +64,9 @@ public sealed class MultiboxTests
                 var next=Guid.NewGuid();await a.SendAsync(b.Instance,"event",next,"barrier");
                 await Until(()=>b.TryReceive(out got));Assert.Equal(next,got!.Input);
                 Assert.False(a.TryReceive(out _));Assert.False(b.TryReceive(out _));
-                var context=new EnbNext.Client.EnbMultiboxContext(1,42,42,4,5,6,Guid.NewGuid());
+                var context=new EnbNext.Presentation.EnbMultiboxContext(1,42,42,4,5,Guid.NewGuid());
                 var recipient=context with {Character=2,Avatar=43,Owner=7};
-                var target=new EnbNext.Client.EnbMultiboxInput(Guid.NewGuid(),"target",99,context);
+                var target=new EnbNext.Presentation.EnbMultiboxInput(Guid.NewGuid(),"target",99,context);
                 var fire=target with {Id=Guid.NewGuid(),Action="fire"};
                 await a.SendAsync(b.Instance,"command",target.Id,target.Action,command:target,recipient:recipient);
                 await a.SendAsync(b.Instance,"command",fire.Id,fire.Action,command:fire,recipient:recipient);
@@ -94,13 +96,13 @@ public sealed class MultiboxTests
         try
         {
             await using var a=new MultiboxPeer(path,State(Guid.NewGuid()) with {Avatar=42,GroupMembers=[43]});
-            await using var b=new MultiboxPeer(path,State(Guid.NewGuid()) with {Avatar=43,GroupMembers=[42],Context=new(1,43,43,5,7,6,Guid.NewGuid())});
+            await using var b=new MultiboxPeer(path,State(Guid.NewGuid()) with {Avatar=43,GroupMembers=[42],Context=new(1,43,43,5,7,Guid.NewGuid())});
             Guid journal=Guid.NewGuid();
             b.CombatRead=(j,c,since)=>new(journal,[new(1,10,7,43,99,1,2,43,100,2)],20,false);
             b.CombatTargetLife=id=>new(4,id==99?2UL:0);
             await Until(()=>a.Peers.Length==1&&b.Peers.Length==1);
             var reply=await a.ReadCombatAsync(a.Peers[0],Guid.Empty,0,99,7);
-            Assert.NotNull(reply);Assert.Equal(journal,reply.Combat!.Journal);Assert.Equal(new EnbCombatTarget(4,2),reply.CombatTargetLife);
+            Assert.NotNull(reply);Assert.Equal(journal,reply.Combat!.Value.Journal);Assert.Equal(new EnbCombatTarget(4,2),reply.CombatTargetLife);
             b.Publish(b.Current with {GroupMembers=[]});
             await Until(()=>a.Peers[0].GroupMembers.Length==0);
             Assert.Null(await a.ReadCombatAsync(a.Peers[0],journal,1,99,7));

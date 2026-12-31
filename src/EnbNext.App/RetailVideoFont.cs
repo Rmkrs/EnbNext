@@ -1,3 +1,4 @@
+using EnbNext.Assets;
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
 
@@ -47,7 +48,7 @@ internal sealed class RetailVideoFont : EnbNext.Engine.IEnbVideoFont
         return _glyphs[value] = (width, pixels);
     }
 
-    public (EnbUiRaster Raster, int MeasuredWidth) Build(string? text, uint color) => VideoFontLayout.Build(text, color, _height, Glyph);
+    public (EnbTextureImage Texture, int MeasuredWidth) Build(string? text, uint color) => VideoFontLayout.Build(text, color, _height, Glyph);
 
     public void Dispose()
     {

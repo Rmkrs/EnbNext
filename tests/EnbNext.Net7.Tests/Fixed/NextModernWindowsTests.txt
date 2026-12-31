@@ -1,0 +1,554 @@
+== AFrameHasTheCornersOfToday
+--
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.156, Y 0.125), Vector2(X 0, Y 0), Vector2(X 0.156, Y 0), Vector2(X 0, Y 0.125), Vector2(X 0.84, Y 0.871), Vector2(X 0.84, Y 0.996), Vector2(X 0.997, Y 0.996), Vector2(X 0.997, Y 0.871), Vector2(X 0.156, Y 0.996), Vector2(X 0, Y 0.996), Vector2(X 0, Y 0.871), Vector2(X 0.156, Y 0.871), Vector2(X 0.84, Y 0.125), Vector2(X 0.997, Y 0), Vector2(X 0.84, Y 0), Vector2(X 0.997, Y 0.125)]
+- "co0101"
+- Vector2(X 0.156, Y 0.125)
+- Vector2(X 0, Y 0)
+- Vector2(X 0.156, Y 0)
+- Vector2(X 0, Y 0.125)
+- Vector2(X 0.84, Y 0.871)
+- Vector2(X 0.84, Y 0.996)
+- Vector2(X 0.997, Y 0.996)
+- Vector2(X 0.997, Y 0.871)
+- Vector2(X 0.156, Y 0.996)
+- Vector2(X 0, Y 0.996)
+- Vector2(X 0, Y 0.871)
+- Vector2(X 0.156, Y 0.871)
+- Vector2(X 0.84, Y 0.125)
+- Vector2(X 0.997, Y 0)
+- Vector2(X 0.84, Y 0)
+- Vector2(X 0.997, Y 0.125)
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.1, Y 0.08), Vector2(X 0, Y 0), Vector2(X 0.1, Y 0), Vector2(X 0, Y 0.08), Vector2(X 0.9, Y 0.92), Vector2(X 0.9, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.92), Vector2(X 0.1, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.92), Vector2(X 0.1, Y 0.92), Vector2(X 0.9, Y 0.08), Vector2(X 1, Y 0), Vector2(X 0.9, Y 0), Vector2(X 1, Y 0.08)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.5, Y 0.5), Vector2(X 0, Y 0), Vector2(X 0.5, Y 0), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.5), Vector2(X 0.5, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 0.5, Y 0.5), Vector2(X 1, Y 0), Vector2(X 0.5, Y 0), Vector2(X 1, Y 0.5)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.167, Y 0.195), Vector2(X 0, Y 0), Vector2(X 0.167, Y 0), Vector2(X 0, Y 0.195), Vector2(X 0.833, Y 0.805), Vector2(X 0.833, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.805), Vector2(X 0.167, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.805), Vector2(X 0.167, Y 0.805), Vector2(X 0.833, Y 0.195), Vector2(X 1, Y 0), Vector2(X 0.833, Y 0), Vector2(X 1, Y 0.195)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.083, Y 0.1), Vector2(X 0, Y 0), Vector2(X 0.083, Y 0), Vector2(X 0, Y 0.1), Vector2(X 0.917, Y 0.9), Vector2(X 0.917, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.9), Vector2(X 0.083, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.9), Vector2(X 0.083, Y 0.9), Vector2(X 0.917, Y 0.1), Vector2(X 1, Y 0), Vector2(X 0.917, Y 0), Vector2(X 1, Y 0.1)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.242), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.242), Vector2(X 0.967, Y 0.758), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.758), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.758), Vector2(X 0.033, Y 0.758), Vector2(X 0.967, Y 0.242), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.242)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.033, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.033, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.967, Y 0.911), Vector2(X 0.967, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.033, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.033, Y 0.911), Vector2(X 0.967, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.967, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.05, Y 0.089), Vector2(X 0, Y 0), Vector2(X 0.05, Y 0), Vector2(X 0, Y 0.089), Vector2(X 0.95, Y 0.911), Vector2(X 0.95, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.911), Vector2(X 0.05, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.911), Vector2(X 0.05, Y 0.911), Vector2(X 0.95, Y 0.089), Vector2(X 1, Y 0), Vector2(X 0.95, Y 0), Vector2(X 1, Y 0.089)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- [Vector2(X 0.02, Y 0.016), Vector2(X 0, Y 0), Vector2(X 0.02, Y 0), Vector2(X 0, Y 0.016), Vector2(X 0.98, Y 0.984), Vector2(X 0.98, Y 1), Vector2(X 1, Y 1), Vector2(X 1, Y 0.984), Vector2(X 0.02, Y 1), Vector2(X 0, Y 1), Vector2(X 0, Y 0.984), Vector2(X 0.02, Y 0.984), Vector2(X 0.98, Y 0.016), Vector2(X 1, Y 0), Vector2(X 0.98, Y 0), Vector2(X 1, Y 0.016)]
+- 124 more #baba39781c9e
+== TheSameLayoutGivesTheElementsOfToday
+--
+> "scale 1, round 0, mouse on "
+  Sample 0,0 0x0
+  frame Window 70.93,186.228 73.456x58.895 by 0.889
+  picture 108x108 #c2fb2f51b141 304,104 108x108
+  picture 59x91 #a5aa76c6c2bc 48,194 59x91 opacity 0.4
+  picture 80x22 #e9a913eae925 37,230 80x22
+  frame Option 70.948,11.447 52.038x130.066 by 0.889
+  place -1/0 70.93,186.228 73.456x58.895 None
+  place -2/0 304.381,104.167 39.009x108.497 None "Close"
+  place 1/1 48,194 59x91 None "t1"
+- 5
+- EnbUiRect(X 70.93, Y 186.228, Width 73.456, Height 58.895)
+- EnbUiRect(X 304, Y 104, Width 108, Height 108)
+- EnbUiRect(X 48, Y 194, Width 59, Height 91)
+- EnbUiRect(X 37, Y 230, Width 80, Height 22)
+- EnbUiRect(X 70.948, Y 11.447, Width 52.038, Height 130.066)
+- 3
+- "minv/frame"
+- 70.93
+- 186.228
+- 73.456
+- 58.895
+- "minv/close"
+- 304.381
+- 104.167
+- 39.009
+- 108.497
+- "a text of 3 #c2c4324fdbee"
+- 48
+- 194
+- 59
+- 91
+> "scale 1, round 0, mouse on minv/close"
+  =2
+  picture 108x108 #77190f44291d 304,104 108x108
+  =6
+  mouse on -2/0 "Close"
+- 5
+- EnbUiRect(X 70.93, Y 186.228, Width 73.456, Height 58.895)
+- EnbUiRect(X 304, Y 104, Width 108, Height 108)
+- EnbUiRect(X 48, Y 194, Width 59, Height 91)
+- EnbUiRect(X 37, Y 230, Width 80, Height 22)
+- EnbUiRect(X 70.948, Y 11.447, Width 52.038, Height 130.066)
+- 3
+- "minv/frame"
+- 70.93
+- 186.228
+- 73.456
+- 58.895
+- "minv/close"
+- 304.381
+- 104.167
+- 39.009
+- 108.497
+- "a text of 3 #c2c4324fdbee"
+- 48
+- 194
+- 59
+- 91
+> "scale 1, round 1, mouse on "
+  =1
+  frame Window 175.685,106.416 154.69x238.703 by 0.889
+  picture 97x97 #978738fa8f03 78,129 97x97 opacity 0.4
+  picture 211x19 #c1d173f8d1a4 228,189 211x19
+  picture 35x27 #4efc64af49c2 67,319 35x27
+  picture 35x22 #d67a25b7a788 389,318 35x22
+  picture 33x22 #8d619c133dc0 80,127 33x22
+  picture 284x23 #b0fe61b30238 14,63 284x23
+  picture 31x23 #3250bd130370 30,233 31x23
+  place -1/0 175.685,106.416 154.69x238.703 None
+  place -2/0 78.391,128.807 143.948x97.071 None "Close"
+- 8
+- EnbUiRect(X 175.685, Y 106.416, Width 154.69, Height 238.703)
+- EnbUiRect(X 78, Y 129, Width 97, Height 97)
+- EnbUiRect(X 228, Y 189, Width 211, Height 19)
+- EnbUiRect(X 67, Y 319, Width 35, Height 27)
+- EnbUiRect(X 389, Y 318, Width 35, Height 22)
+- EnbUiRect(X 80, Y 127, Width 33, Height 22)
+- EnbUiRect(X 14, Y 63, Width 284, Height 23)
+- EnbUiRect(X 30, Y 233, Width 31, Height 23)
+- 2
+- "minv/frame"
+- 175.685
+- 106.416
+- 154.69
+- 238.703
+- "minv/close"
+- 78.391
+- 128.807
+- 143.948
+- 97.071
+> "scale 1, round 1, mouse on minv/close"
+  =2
+  picture 97x97 #515ae6468708 78,129 97x97 opacity 0.4
+  =8
+  mouse on -2/0 "Close"
+- 8
+- EnbUiRect(X 175.685, Y 106.416, Width 154.69, Height 238.703)
+- EnbUiRect(X 78, Y 129, Width 97, Height 97)
+- EnbUiRect(X 228, Y 189, Width 211, Height 19)
+- EnbUiRect(X 67, Y 319, Width 35, Height 27)
+- EnbUiRect(X 389, Y 318, Width 35, Height 22)
+- EnbUiRect(X 80, Y 127, Width 33, Height 22)
+- EnbUiRect(X 14, Y 63, Width 284, Height 23)
+- EnbUiRect(X 30, Y 233, Width 31, Height 23)
+- 2
+- "minv/frame"
+- 175.685
+- 106.416
+- 154.69
+- 238.703
+- "minv/close"
+* "scale 1, round 2, mouse on " 11 #521c31c66b53
+* "scale 1, round 2, mouse on minv/frame" 12 #be268e6d5aaa
+* "scale 1, round 3, mouse on " 17 #efa1b13b7728
+* "scale 1, round 3, mouse on s4/scrollThumb" 18 #a665ea1213a8
+* "scale 1, round 4, mouse on " 14 #069c0c114efc
+* "scale 1, round 4, mouse on b/3" 15 #cc021334a7f6
+* "scale 1, round 5, mouse on " 10 #7cbb0bd67e2c
+* "scale 1, round 5, mouse on s2/scrollThumb" 11 #ce6d47b96dd9
+* "scale 1, round 6, mouse on " 17 #cc7b5803dbb1
+* "scale 1, round 6, mouse on minv/close" 18 #9d2b74aacb59
+* "scale 1, round 7, mouse on " 7 #5bf7905c28da
+* "scale 1, round 7, mouse on minv/frame" 8 #0f02edcc5096
+* "scale 1, round 8, mouse on " 18 #73ad223c893b
+* "scale 1, round 8, mouse on s7/scrollThumb" 19 #b4718173a41c
+* "scale 1, round 9, mouse on " 10 #1fd30847ccc7
+* "scale 1, round 9, mouse on minv/close" 11 #8f55deb0016b
+* "scale 1, round 10, mouse on " 16 #b459bd9394f2
+* "scale 1, round 10, mouse on s4/scrollTrack" 17 #d3ba75c370f6
+* "scale 1, round 11, mouse on " 12 #b5ab78ba6dbb
+* "scale 1, round 11, mouse on minv/frame" 13 #d57bb7aa784a
+* "scale 1, round 12, mouse on " 16 #c09961857758
+* "scale 1, round 12, mouse on s8/scrollTrack" 17 #ee72be94a5ef
+* "scale 1, round 13, mouse on " 20 #a6195138323c
+* "scale 1, round 13, mouse on minv/close" 21 #c7d3c279e1ce
+* "scale 1, round 14, mouse on " 17 #bd868e093bbc
+* "scale 1, round 14, mouse on s7/scrollThumb" 18 #f23528dd9e42
+* "scale 1, round 15, mouse on " 8 #d9b1d3999b4a
+* "scale 1, round 15, mouse on minv/frame" 9 #f95ab3db8b79
+* "scale 1, round 16, mouse on " 22 #aa7c3404fca9
+* "scale 1, round 16, mouse on b/4" 23 #d060e0e5baad
+* "scale 1, round 17, mouse on " 26 #128fce2ad08d
+* "scale 1, round 17, mouse on minv/frame" 27 #fbe2981279b8
+* "scale 1, round 18, mouse on " 16 #c00d55433c5f
+* "scale 1, round 18, mouse on s2/scrollThumb" 17 #bd8340d5c684
+* "scale 1, round 19, mouse on " 24 #892431a81581
+* "scale 1, round 19, mouse on b/2" 25 #f5d06f109fbd
+* "scale 1, round 20, mouse on " 13 #1251dc12f6cd
+* "scale 1, round 20, mouse on minv/close" 14 #99e5ec7b9d7c
+* "scale 1, round 21, mouse on " 13 #f4467b1567e1
+* "scale 1, round 21, mouse on s4/scrollThumb" 14 #92f5a5690963
+* "scale 1, round 22, mouse on " 17 #dc30c3f2aef2
+* "scale 1, round 22, mouse on s3/scrollThumb" 18 #aa3b1b8bfe63
+* "scale 1, round 23, mouse on " 16 #553c4c12ecab
+* "scale 1, round 23, mouse on s2/scrollTrack" 17 #09c8d1d7342f
+* "scale 1, round 24, mouse on " 7 #20d7731f4543
+* "scale 1, round 24, mouse on minv/frame" 8 #e4c5411fb31e
+* "scale 1, round 25, mouse on " 16 #0e63d5e73408
+* "scale 1, round 25, mouse on minv/close" 17 #c48e3c5b8b9a
+* "scale 1, round 26, mouse on " 10 #b883d1c9b8ee
+* "scale 1, round 26, mouse on minv/frame" 11 #1dacf632d5ca
+* "scale 1, round 27, mouse on " 19 #11652599f0d7
+* "scale 1, round 27, mouse on b/8" 20 #af133d17372e
+* "scale 1, round 28, mouse on " 12 #181a14c997d7
+* "scale 1, round 28, mouse on b/0" 13 #44762d6dab40
+* "scale 1, round 29, mouse on " 10 #2d2a104d0c2d
+* "scale 1, round 29, mouse on minv/frame" 11 #a2129668fd55
+* "scale 1, round 30, mouse on " 8 #bed586474e34
+* "scale 1, round 30, mouse on minv/frame" 9 #e6cdaf655a11
+* "scale 1, round 31, mouse on " 12 #c8c11f8ba656
+* "scale 1, round 31, mouse on s1/scrollThumb" 13 #36b3644a7d13
+* "scale 1, round 32, mouse on " 20 #87a1da9d8a33
+* "scale 1, round 32, mouse on b/6" 21 #8ade9c5b9125
+* "scale 1, round 33, mouse on " 19 #66bea66ed0ba
+* "scale 1, round 33, mouse on minv/frame" 20 #d15c11c072cb
+* "scale 1, round 34, mouse on " 15 #27df7f73e1b8
+* "scale 1, round 34, mouse on minv/frame" 16 #5e5c83da3532
+* "scale 1, round 35, mouse on " 7 #8baec789cd0f
+* "scale 1, round 35, mouse on minv/frame" 8 #57f56595b737
+* "scale 1, round 36, mouse on " 10 #8607e67b8738
+* "scale 1, round 36, mouse on minv/frame" 11 #24c635dbf0c3
+* "scale 1, round 37, mouse on " 25 #5430d544e1c4
+* "scale 1, round 37, mouse on b/10" 26 #e49268ae4bd6
+* "scale 1, round 38, mouse on " 20 #c2cbf38147d4
+* "scale 1, round 38, mouse on b/0" 21 #e026b9ca2275
+* "scale 1, round 39, mouse on " 11 #16e20a9a443d
+* "scale 1, round 39, mouse on minv/close" 12 #079703723da1
+* "scale 1, round 40, mouse on " 16 #0b0f369234c6
+* "scale 1, round 40, mouse on s5/scrollThumb" 17 #d3abed38bcf7
+* "scale 1, round 41, mouse on " 25 #06172a588cb6
+* "scale 1, round 41, mouse on b/5" 26 #2b5d19913a25
+* "scale 1, round 42, mouse on " 6 #b9f09570f814
+* "scale 1, round 42, mouse on minv/close" 7 #485a385b281d
+* "scale 1, round 43, mouse on " 19 #114a4a0991a9
+* "scale 1, round 43, mouse on minv/frame" 20 #116b927318fd
+* "scale 1, round 44, mouse on " 17 #706e4ed9abad
+* "scale 1, round 44, mouse on b/7" 18 #7120a46de760
+* "scale 1, round 45, mouse on " 12 #68bc2a0ca4c8
+* "scale 1, round 45, mouse on b/6" 13 #86040b6be417
+* "scale 1, round 46, mouse on " 10 #dab8f51ffb05
+* "scale 1, round 46, mouse on b/1" 11 #73ce294955a1
+* "scale 1, round 47, mouse on " 8 #8c1a2ac5117a
+* "scale 1, round 47, mouse on minv/close" 9 #8304fe94d011
+* "scale 1, round 48, mouse on " 26 #689029fcc3ea
+* "scale 1, round 48, mouse on minv/frame" 27 #8cecba619310
+* "scale 1, round 49, mouse on " 16 #9b2e7903a553
+* "scale 1, round 49, mouse on minv/frame" 17 #b1a25bde5052
+* "scale 1, round 50, mouse on " 26 #36c5d908b294
+* "scale 1, round 50, mouse on b/1" 27 #9e8801784ada
+* "scale 1, round 51, mouse on " 5 #e8c5de6c6293
+* "scale 1, round 51, mouse on minv/frame" 6 #ed22511f9b82
+* "scale 1, round 52, mouse on " 20 #75cb5e771bb9
+* "scale 1, round 52, mouse on s5/scrollTrack" 21 #ed5ae7c2ab26
+* "scale 1, round 53, mouse on " 12 #5a8b3580f503
+* "scale 1, round 53, mouse on b/2" 13 #d863fa0a4297
+* "scale 1, round 54, mouse on " 23 #986cd1d0856a
+* "scale 1, round 54, mouse on b/8" 24 #dd9ca5035108
+* "scale 1, round 55, mouse on " 15 #2b49339e4a1f
+* "scale 1, round 55, mouse on b/1" 16 #472ce565fd89
+* "scale 1, round 56, mouse on " 15 #349ab98b11bd
+* "scale 1, round 56, mouse on minv/frame" 16 #f587a8d6ed29
+* "scale 1, round 57, mouse on " 15 #f881af30ec7d
+* "scale 1, round 57, mouse on s3/scrollThumb" 16 #3622ea7dc823
+* "scale 1, round 58, mouse on " 20 #42f08396505f
+* "scale 1, round 58, mouse on minv/close" 21 #a972af8699a4
+* "scale 1, round 59, mouse on " 23 #aa74398544f7
+* "scale 1, round 59, mouse on minv/frame" 24 #9d945780d7f7
+* "scale 1.25, round 0, mouse on " 18 #b87a5cf7a178
+* "scale 1.25, round 0, mouse on minv/frame" 19 #060636d818f0
+* "scale 1.25, round 1, mouse on " 17 #521e185016d5
+* "scale 1.25, round 1, mouse on b/10" 18 #3cce7e7bacb0
+* "scale 1.25, round 2, mouse on " 9 #22ce42f92a0c
+* "scale 1.25, round 2, mouse on minv/frame" 10 #a031258dcd15
+* "scale 1.25, round 3, mouse on " 18 #fbc1c6ae8916
+* "scale 1.25, round 3, mouse on minv/close" 19 #5debebc455ee
+* "scale 1.25, round 4, mouse on " 9 #53b628f6d558
+* "scale 1.25, round 4, mouse on s2/scrollThumb" 10 #91532ac47487
+* "scale 1.25, round 5, mouse on " 14 #991639053199
+* "scale 1.25, round 5, mouse on minv/close" 15 #5281b8472187
+* "scale 1.25, round 6, mouse on " 11 #00ef646ba070
+* "scale 1.25, round 6, mouse on b/1" 12 #885fd741e129
+* "scale 1.25, round 7, mouse on " 14 #89e48dde2f11
+* "scale 1.25, round 7, mouse on minv/frame" 15 #e8f39921d458
+* "scale 1.25, round 8, mouse on " 13 #1ff47f01411e
+* "scale 1.25, round 8, mouse on b/6" 14 #c007d1d806e4
+* "scale 1.25, round 9, mouse on " 20 #038e86812e6f
+* "scale 1.25, round 9, mouse on b/1" 21 #080ae5b185de
+* "scale 1.25, round 10, mouse on " 11 #57b338711442
+* "scale 1.25, round 10, mouse on minv/close" 12 #9b3d8542c3ee
+* "scale 1.25, round 11, mouse on " 22 #37b7ce950af7
+* "scale 1.25, round 11, mouse on s10/scrollThumb" 23 #7e2f59231813
+* "scale 1.25, round 12, mouse on " 16 #3db0e5a02732
+* "scale 1.25, round 12, mouse on s1/scrollTrack" 17 #afd30309918b
+* "scale 1.25, round 13, mouse on " 25 #ad2ad9cbe8e4
+* "scale 1.25, round 13, mouse on b/4" 26 #a4c95f908fe3
+* "scale 1.25, round 14, mouse on " 11 #75942f515833
+* "scale 1.25, round 14, mouse on minv/frame" 12 #10376e0a7b72
+* "scale 1.25, round 15, mouse on " 14 #b01210d6b519
+* "scale 1.25, round 15, mouse on b/3" 15 #8132654f0bad
+* "scale 1.25, round 16, mouse on " 9 #61eb9eb6dad8
+* "scale 1.25, round 16, mouse on minv/close" 10 #e023717bf4cc
+* "scale 1.25, round 17, mouse on " 13 #a44e06da5052
+* "scale 1.25, round 17, mouse on b/1" 14 #0a9b7f79c4d8
+* "scale 1.25, round 18, mouse on " 14 #bd0f1717b7d1
+* "scale 1.25, round 18, mouse on b/1" 15 #55af5d09db86
+* "scale 1.25, round 19, mouse on " 13 #52fcf58f4528
+* "scale 1.25, round 19, mouse on minv/close" 14 #431c98f87410
+* "scale 1.25, round 20, mouse on " 9 #2b98168c4fca
+* "scale 1.25, round 20, mouse on minv/frame" 10 #3ae878b78faa
+* "scale 1.25, round 21, mouse on " 10 #9c6d6ef311df
+* "scale 1.25, round 21, mouse on b/3" 11 #fc3190c0c193
+* "scale 1.25, round 22, mouse on " 26 #e5936a0ca326
+* "scale 1.25, round 22, mouse on s0/scrollTrack" 27 #92c4d7d25eaf
+* "scale 1.25, round 23, mouse on " 12 #e73fae282b5d
+* "scale 1.25, round 23, mouse on s2/scrollThumb" 13 #6b006258ad22
+* "scale 1.25, round 24, mouse on " 23 #7ed282a2b771
+* "scale 1.25, round 24, mouse on b/9" 24 #56920f8a37a3
+* "scale 1.25, round 25, mouse on " 13 #838794eace32
+* "scale 1.25, round 25, mouse on s6/scrollThumb" 14 #a1c11ad15e79
+* "scale 1.25, round 26, mouse on " 12 #b63c454a4b49
+* "scale 1.25, round 26, mouse on minv/frame" 13 #ef7771975986
+* "scale 1.25, round 27, mouse on " 14 #f2b3bf2e9e29
+* "scale 1.25, round 27, mouse on s6/scrollThumb" 15 #aff15e5ed229
+* "scale 1.25, round 28, mouse on " 17 #472de09928af
+* "scale 1.25, round 28, mouse on s1/scrollThumb" 18 #814d1355c18b
+* "scale 1.25, round 29, mouse on " 13 #18cdbb699fd1
+* "scale 1.25, round 29, mouse on minv/close" 14 #f9ab515a634e
+* "scale 1.25, round 30, mouse on " 9 #453638a8e248
+* "scale 1.25, round 30, mouse on minv/frame" 10 #73de16572372
+* "scale 1.25, round 31, mouse on " 31 #9b1aa65044a8
+* "scale 1.25, round 31, mouse on s7/scrollThumb" 32 #f27b01b53463
+* "scale 1.25, round 32, mouse on " 7 #0683da11b366
+* "scale 1.25, round 32, mouse on minv/frame" 8 #4425e3b5149e
+* "scale 1.25, round 33, mouse on " 5 #2e4f928b571d
+* "scale 1.25, round 33, mouse on minv/frame" 6 #340022cf374c
+* "scale 1.25, round 34, mouse on " 12 #ac5627d912e5
+* "scale 1.25, round 34, mouse on b/4" 13 #bdf0d9123674
+* "scale 1.25, round 35, mouse on " 21 #401c88bceeb5
+* "scale 1.25, round 35, mouse on b/1" 22 #6a9dc20ace58
+* "scale 1.25, round 36, mouse on " 9 #a51f1b70a4d3
+* "scale 1.25, round 36, mouse on minv/close" 10 #5a2305b43c95
+* "scale 1.25, round 37, mouse on " 10 #c025e84f30df
+* "scale 1.25, round 37, mouse on s3/scrollThumb" 11 #1f24e1203db7
+* "scale 1.25, round 38, mouse on " 11 #a64420d642ac
+* "scale 1.25, round 38, mouse on b/5" 12 #bf0d3669a953
+* "scale 1.25, round 39, mouse on " 10 #cc3e03efb7db
+* "scale 1.25, round 39, mouse on minv/close" 11 #99e4ec4dc17e
+* "scale 1.25, round 40, mouse on " 18 #724f7d3c5657
+* "scale 1.25, round 40, mouse on b/3" 19 #7857839bfc5c
+* "scale 1.25, round 41, mouse on " 8 #b7c6652918e6
+* "scale 1.25, round 41, mouse on minv/frame" 9 #df19d11dadf5
+* "scale 1.25, round 42, mouse on " 14 #2634afa2f97d
+* "scale 1.25, round 42, mouse on b/1" 15 #b4051d48434e
+* "scale 1.25, round 43, mouse on " 14 #c0bec80f8690
+* "scale 1.25, round 43, mouse on minv/frame" 15 #46930b2d7d40
+* "scale 1.25, round 44, mouse on " 10 #d36c60b4b822
+* "scale 1.25, round 44, mouse on minv/frame" 11 #9e8316ffb729
+* "scale 1.25, round 45, mouse on " 16 #b6d319b97d25
+* "scale 1.25, round 45, mouse on b/1" 17 #e87bcfe265a5
+* "scale 1.25, round 46, mouse on " 14 #8fb8ccea9da1
+* "scale 1.25, round 46, mouse on b/7" 15 #2289e544cfc9
+* "scale 1.25, round 47, mouse on " 18 #b6c6a16bf3ab
+* "scale 1.25, round 47, mouse on minv/close" 19 #de509aff03bb
+* "scale 1.25, round 48, mouse on " 17 #3d19ba8d7f14
+* "scale 1.25, round 48, mouse on minv/frame" 18 #5d6f30f3424a
+* "scale 1.25, round 49, mouse on " 8 #95628c2c3310
+* "scale 1.25, round 49, mouse on minv/frame" 9 #7cd0502b0d5f
+* "scale 1.25, round 50, mouse on " 25 #b85b385bbdca
+* "scale 1.25, round 50, mouse on s5/scrollThumb" 26 #976da7997634
+* "scale 1.25, round 51, mouse on " 19 #e39c8eab15be
+* "scale 1.25, round 51, mouse on b/1" 20 #fc9663e086cf
+* "scale 1.25, round 52, mouse on " 12 #2a5d2cdd2800
+* "scale 1.25, round 52, mouse on minv/frame" 13 #c6e80ef8894d
+* "scale 1.25, round 53, mouse on " 8 #46f91aac3bdd
+* "scale 1.25, round 53, mouse on minv/close" 9 #033f8b4e7d13
+* "scale 1.25, round 54, mouse on " 30 #0f44fea98b38
+* "scale 1.25, round 54, mouse on s4/scrollThumb" 31 #0b2871ecfb38
+* "scale 1.25, round 55, mouse on " 24 #7c9841b9797f
+* "scale 1.25, round 55, mouse on b/6" 25 #3e079992049f
+* "scale 1.25, round 56, mouse on " 13 #5a81a386c633
+* "scale 1.25, round 56, mouse on b/2" 14 #6c5a4539d33c
+* "scale 1.25, round 57, mouse on " 16 #d4ab12f7426a
+* "scale 1.25, round 57, mouse on minv/close" 17 #8bc7924c2b94
+* "scale 1.25, round 58, mouse on " 20 #8de58929328f
+* "scale 1.25, round 58, mouse on minv/frame" 21 #005ecdb819ba
+* "scale 1.25, round 59, mouse on " 10 #6c48d1bea0cc
+* "scale 1.25, round 59, mouse on minv/close" 11 #6862998c289b
+* "scale 1.5, round 0, mouse on " 17 #e991d12aa5b3
+* "scale 1.5, round 0, mouse on minv/close" 18 #84f8e2a75666
+* "scale 1.5, round 1, mouse on " 13 #4eb657fa6f59
+* "scale 1.5, round 1, mouse on minv/close" 14 #ff400a3368fa
+* "scale 1.5, round 2, mouse on " 7 #f979ca56cdc2
+* "scale 1.5, round 2, mouse on minv/frame" 8 #3d84b94bdace
+* "scale 1.5, round 3, mouse on " 17 #fc822b190bb2
+* "scale 1.5, round 3, mouse on b/2" 18 #ff4fcb0d71dd
+* "scale 1.5, round 4, mouse on " 16 #5b36ab7191f4
+* "scale 1.5, round 4, mouse on minv/frame" 17 #9688daeb39e8
+* "scale 1.5, round 5, mouse on " 14 #d988fc5f23b3
+* "scale 1.5, round 5, mouse on b/3" 15 #39015e7c24e1
+* "scale 1.5, round 6, mouse on " 12 #af80c1778598
+* "scale 1.5, round 6, mouse on s1/scrollThumb" 13 #7e56922a0cc2
+* "scale 1.5, round 7, mouse on " 27 #c8637d3f5a82
+* "scale 1.5, round 7, mouse on s10/scrollThumb" 28 #8dbefa5dcf46
+* "scale 1.5, round 8, mouse on " 23 #da697ecbd3d1
+* "scale 1.5, round 8, mouse on s6/scrollTrack" 24 #80e962d827df
+* "scale 1.5, round 9, mouse on " 16 #63746dc89fad
+* "scale 1.5, round 9, mouse on s1/scrollThumb" 17 #22f042adce48
+* "scale 1.5, round 10, mouse on " 20 #584496bbee4f
+* "scale 1.5, round 10, mouse on s3/scrollThumb" 21 #668c1e3dc03c
+* "scale 1.5, round 11, mouse on " 30 #8ae06fa10646
+* "scale 1.5, round 11, mouse on b/11" 31 #44d9df7af4d2
+* "scale 1.5, round 12, mouse on " 14 #d2fe5565f75e
+* "scale 1.5, round 12, mouse on b/1" 15 #4105a6cdd3d8
+* "scale 1.5, round 13, mouse on " 13 #8686a3569806
+* "scale 1.5, round 13, mouse on minv/close" 14 #9c56dd8558f1
+* "scale 1.5, round 14, mouse on " 18 #7d6831c4fdc5
+* "scale 1.5, round 14, mouse on s6/scrollTrack" 19 #fe47ff581a53
+* "scale 1.5, round 15, mouse on " 7 #28ce0c67a34b
+* "scale 1.5, round 15, mouse on minv/close" 8 #9404f664595b
+* "scale 1.5, round 16, mouse on " 20 #d64eb0058726
+* "scale 1.5, round 16, mouse on minv/close" 21 #8d03121bfe63
+* "scale 1.5, round 17, mouse on " 12 #3ddbb39e6acc
+* "scale 1.5, round 17, mouse on minv/frame" 13 #1bd1e967890b
+* "scale 1.5, round 18, mouse on " 8 #d502d19b7e37
+* "scale 1.5, round 18, mouse on minv/close" 9 #1a361a041e18
+* "scale 1.5, round 19, mouse on " 7 #a054c182ce70
+* "scale 1.5, round 19, mouse on minv/close" 8 #91e95d07e4f6
+* "scale 1.5, round 20, mouse on " 17 #1672bafd3111
+* "scale 1.5, round 20, mouse on b/2" 18 #c1bd49f1d059
+* "scale 1.5, round 21, mouse on " 11 #5b60a2974927
+* "scale 1.5, round 21, mouse on minv/frame" 12 #b2860cb15ce8
+* "scale 1.5, round 22, mouse on " 8 #3187386f128a
+* "scale 1.5, round 22, mouse on b/0" 9 #819bf5e63b3d
+* "scale 1.5, round 23, mouse on " 19 #326e90d24861
+* "scale 1.5, round 23, mouse on b/2" 20 #4f2f908dbab6
+* "scale 1.5, round 24, mouse on " 13 #3645637be9b6
+* "scale 1.5, round 24, mouse on minv/close" 14 #328d8d3ca67e
+* "scale 1.5, round 25, mouse on " 19 #ce74556c1574
+* "scale 1.5, round 25, mouse on b/3" 20 #c547ee426f97
+* "scale 1.5, round 26, mouse on " 15 #55c4cdce6f23
+* "scale 1.5, round 26, mouse on s1/scrollThumb" 16 #8be2bbd6ef45
+* "scale 1.5, round 27, mouse on " 12 #e7466d73b676
+* "scale 1.5, round 27, mouse on b/3" 13 #fee519995d77
+* "scale 1.5, round 28, mouse on " 11 #62e58e2b9e76
+* "scale 1.5, round 28, mouse on b/4" 12 #18abe25680c6
+* "scale 1.5, round 29, mouse on " 15 #8a8e4d83a373
+* "scale 1.5, round 29, mouse on minv/frame" 16 #78c800bee988
+* "scale 1.5, round 30, mouse on " 13 #332a31084910
+* "scale 1.5, round 30, mouse on s7/scrollThumb" 14 #c4893c813dd0
+* "scale 1.5, round 31, mouse on " 17 #39c252ef2473
+* "scale 1.5, round 31, mouse on b/4" 18 #429960e6da5c
+* "scale 1.5, round 32, mouse on " 19 #29d7f50539e7
+* "scale 1.5, round 32, mouse on b/9" 20 #2426d333f406
+* "scale 1.5, round 33, mouse on " 11 #cd74872b3912
+* "scale 1.5, round 33, mouse on minv/frame" 12 #dbbd0ed5c7e4
+* "scale 1.5, round 34, mouse on " 21 #91a1fec104c8
+* "scale 1.5, round 34, mouse on s3/scrollThumb" 22 #119c6da6ce19
+* "scale 1.5, round 35, mouse on " 15 #da39acc64c6e
+* "scale 1.5, round 35, mouse on b/4" 16 #638b25c14188
+* "scale 1.5, round 36, mouse on " 13 #fd7a3e133ca6
+* "scale 1.5, round 36, mouse on minv/frame" 14 #1d8046a82fb0
+* "scale 1.5, round 37, mouse on " 7 #7539aecee13f
+* "scale 1.5, round 37, mouse on minv/close" 8 #b5505ea4d24d
+* "scale 1.5, round 38, mouse on " 6 #991d44345418
+* "scale 1.5, round 38, mouse on minv/frame" 7 #98b59816330b
+* "scale 1.5, round 39, mouse on " 19 #dd2b7aec15ea
+* "scale 1.5, round 39, mouse on minv/frame" 20 #10d029de2b41
+* "scale 1.5, round 40, mouse on " 24 #c75d1259a17c
+* "scale 1.5, round 40, mouse on s4/scrollThumb" 25 #b00df4c5c755
+* "scale 1.5, round 41, mouse on " 15 #3243d0b98064
+* "scale 1.5, round 41, mouse on b/0" 16 #711fba1fa7b3
+* "scale 1.5, round 42, mouse on " 14 #a0ca7fb0e892
+* "scale 1.5, round 42, mouse on minv/close" 15 #1af75d5168b9
+* "scale 1.5, round 43, mouse on " 15 #e31f588ed003
+* "scale 1.5, round 43, mouse on b/6" 16 #243c96c76cc2
+* "scale 1.5, round 44, mouse on " 16 #d5a150465b06
+* "scale 1.5, round 44, mouse on b/0" 17 #993636a7f591
+* "scale 1.5, round 45, mouse on " 24 #c5178c50fdfc
+* "scale 1.5, round 45, mouse on b/1" 25 #664bc430cbe3
+* "scale 1.5, round 46, mouse on " 14 #05de32b92210
+* "scale 1.5, round 46, mouse on minv/close" 15 #f3e2973e2518
+* "scale 1.5, round 47, mouse on " 15 #7fc519296970
+* "scale 1.5, round 47, mouse on minv/close" 16 #3c82232fc203
+* "scale 1.5, round 48, mouse on " 20 #be0f5eb2ee6a
+* "scale 1.5, round 48, mouse on s5/scrollThumb" 21 #2e921cf4e5c1
+* "scale 1.5, round 49, mouse on " 13 #11aa0c593811
+* "scale 1.5, round 49, mouse on minv/frame" 14 #71da16b11c48
+* "scale 1.5, round 50, mouse on " 9 #1db64c268ed8
+* "scale 1.5, round 50, mouse on minv/frame" 10 #15acd963dfef
+* "scale 1.5, round 51, mouse on " 19 #b9073676dfe1
+* "scale 1.5, round 51, mouse on b/5" 20 #a59c313e03af
+* "scale 1.5, round 52, mouse on " 16 #9b725d8b746f
+* "scale 1.5, round 52, mouse on s2/scrollThumb" 17 #ea2a05754f64
+* "scale 1.5, round 53, mouse on " 12 #a51e67d38822
+* "scale 1.5, round 53, mouse on s0/scrollThumb" 13 #250409d15ab9
+* "scale 1.5, round 54, mouse on " 14 #7bce9d053146
+* "scale 1.5, round 54, mouse on minv/frame" 15 #d4fbc39478f0
+* "scale 1.5, round 55, mouse on " 13 #abd0a29de8e0
+* "scale 1.5, round 55, mouse on s4/scrollTrack" 14 #cdb44aec05c4
+* "scale 1.5, round 56, mouse on " 23 #9abb6077e458
+* "scale 1.5, round 56, mouse on b/10" 24 #4f41bcc18b93
+* "scale 1.5, round 57, mouse on " 33 #507edf833532
+* "scale 1.5, round 57, mouse on s8/scrollThumb" 34 #24cc35f10459
+* "scale 1.5, round 58, mouse on " 15 #e38616fe754b
+* "scale 1.5, round 58, mouse on b/9" 16 #c3ac8407bcdf
+* "scale 1.5, round 59, mouse on " 11 #50d0da94df36
+* "scale 1.5, round 59, mouse on b/5" 12 #35b82b2943ab
+- 11560 more #59922293a41a

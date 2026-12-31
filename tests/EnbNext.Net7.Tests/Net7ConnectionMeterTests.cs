@@ -42,6 +42,20 @@ public sealed class Net7ConnectionMeterTests
         Assert.Equal(40, sample.BytesSent);
     }
 
+    [Fact]
+    public void ARepeatedRequestKeepsItsFirstWait()
+    {
+        var meter = new Net7ConnectionMeter();
+        Assert.True(meter.Await(Net7AwaitedAnswer.Dock));
+        Assert.False(meter.Await(Net7AwaitedAnswer.Dock));
+        Assert.True(meter.Await(Net7AwaitedAnswer.Gate));
+        Assert.Equal(Net7AwaitedAnswer.Gate, meter.Sample().Awaited);
+        meter.HandoffArrived();
+        Assert.True(meter.Await(Net7AwaitedAnswer.Gate));
+        // Not late yet: no probe.
+        Assert.False(meter.ShouldProbe());
+    }
+
     [Theory]
     [InlineData(null, null, 0)]
     [InlineData(120L, null, 1)]
@@ -53,5 +67,5 @@ public sealed class Net7ConnectionMeterTests
     [InlineData(120L, 40000L, 1)] // a lost answer no longer colours it
     [InlineData(null, 2500L, 2)]
     public void Levels(long? latency, long? waiting, int level)
-        => Assert.Equal(level, EnbModernHud.Level(new(latency, 0, waiting, 0, 0, 0)));
+        => Assert.Equal(level, EnbConnectionTexts.Level(new(latency, 0, waiting, 0, 0, 0)));
 }

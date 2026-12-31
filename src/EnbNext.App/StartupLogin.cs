@@ -1,5 +1,3 @@
-using EnbNext.Client.Models;
-
 namespace EnbNext.App;
 
 // Deliberately not a record: diagnostic ToString must never print credentials.
@@ -35,10 +33,6 @@ internal sealed class StartupLogin
     }
     public static StartupLogin ForMember(string username,string character,string server)=>new(){Username=username,Character=character,Server=server};
 
-    public CharacterSummary? Resolve(IReadOnlyList<CharacterSummary> characters)
-    {
-        var matches=characters.Where(c=>!c.IsEmpty &&
-            string.Equals(c.FullName,Character,StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
-        return matches.Length==1 ? matches[0] : null;
-    }
+    /// <summary>One that ends with that word to the player.</summary>
+    public static StartupLogin Refused(string error)=>new(){Error=error};
 }

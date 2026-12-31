@@ -35,14 +35,6 @@ public sealed class Net7CDataCatalogTests
     }
 
     [Fact]
-    public void CDataRequestConsumesLittleEndianRecordIdPrefixAndIgnoresTrailingBytes()
-    {
-        Assert.Equal(0x78563412u, Net7GameplayWire.DecodeCDataRequest(Convert.FromHexString("12345678")));
-        Assert.Equal(0x78563412u, Net7GameplayWire.DecodeCDataRequest(Convert.FromHexString("12345678AABBCC")));
-        Assert.Throws<InvalidDataException>(() => Net7GameplayWire.DecodeCDataRequest(Convert.FromHexString("123456")));
-    }
-
-    [Fact]
     public void TruncatedIndexCannotBeRead()
     {
         byte[] valid = BuildFile((5u, new byte[] { 1 }), (9u, new byte[] { 2 }));
@@ -143,6 +135,55 @@ public sealed class Net7CDataCatalogTests
     }
 
     [Fact]
+    public void ARecordThatRunsPastTheDataIsNotThere()
+    {
+        // ID 5 stands twice in the index: its length is the first one's (3), its offset the last one's.
+        byte[] file = BuildFile((5u, new byte[] { 1, 2, 3 }), (6u, new byte[] { 4 }), (5u, new byte[] { 5 }), (7u, new byte[] { 6 }));
+        RewriteIndexEntry(file, GetIndexOffset(file), 3, 7u, 4u);       // so that the second one leaves the length alone
+        var catalog = Net7CDataCatalog.Decode(file);
+        Assert.False(catalog.TryGetRecordLength(5, out int length));
+        Assert.Equal(0, length);
+        Assert.False(catalog.TryDecodeRecord(5, new byte[64], out length));
+        Assert.Equal(0, length);
+        Assert.False(catalog.TryGetRecord(5, out _));
+        Assert.True(catalog.TryGetRecord(6, out _));
+    }
+
+    [Fact]
+    public void ACutOrDamagedFileIsRefusedOrReadWithinItsData()
+    {
+        byte[] whole = BuildFile((5u, new byte[] { 1, 2, 3 }), (6u, new byte[] { 4, 5 }), (7u, new byte[] { 6 }), (8u, new byte[] { 7, 8, 9, 10 }));
+        for (int length = 0; length < whole.Length; length++)
+        {
+            byte[] cut = whole[..length];
+            Assert.Throws<InvalidDataException>(() => Net7CDataCatalog.Decode(cut));
+        }
+        var random = new Random(225);
+        int read = 0, index = GetIndexOffset(whole);
+        byte[] target = new byte[whole.Length];
+        for (int round = 0; round < 20000; round++)
+        {
+            byte[] damaged = (byte[])whole.Clone();
+            for (int i = random.Next(1, 4); i > 0; i--)
+                if (random.Next(2) == 0) damaged[random.Next(damaged.Length)] = (byte)random.Next(256);
+                else RewriteIndexEntry(damaged, index, random.Next(4), (uint)random.Next(5, 9), (uint)random.Next(0, 12));
+            Net7CDataCatalog catalog;
+            try { catalog = Net7CDataCatalog.Decode(damaged); }
+            catch (InvalidDataException) { continue; }
+            read++;
+            for (int i = 0; i < catalog.RecordCount; i++)
+            {
+                uint id = catalog.RecordIdAt(i);
+                bool there = catalog.TryGetRecordLength(id, out int length);
+                Assert.Equal(there, catalog.TryDecodeRecord(id, target, out int decoded));
+                Assert.Equal(length, decoded);
+                Assert.InRange(length, there ? 1 : 0, whole.Length - 8);
+            }
+        }
+        Assert.True(read > 1000);
+    }
+
+    [Fact]
     public void SingleRecordMayStartAfterUnusedPrefix()
     {
         byte[] file = BuildFile((5u, new byte[] { 1, 2, 3 }));
@@ -161,31 +202,6 @@ public sealed class Net7CDataCatalogTests
         byte[] decoded = new byte[4];
         Net7CDataCatalog.DecodeBlock(encoded, decoded);
         Assert.Equal(new byte[] { 0xAA, 0x9B, 0x8C, 0x7D }, decoded);
-    }
-
-    internal static Net7CDataCatalog BuildCatalogForSession()
-        => Net7CDataCatalog.Decode(BuildFile((0x11223344u, BuildSessionItemTemplatePayload())));
-
-    internal static byte[] BuildSessionItemTemplatePayload()
-    {
-        var emptyVector = new Net7ItemTemplateVector(Array.Empty<Net7ItemTemplateVectorEntry>(), null);
-        var template = new Net7ItemTemplate(
-            0x11223344u,
-            Category: 1,
-            Subcategory: 2,
-            ItemType: 3,
-            new Net7ItemTemplateInfo(Array.Empty<Net7ItemTemplateAttribute>(), emptyVector, emptyVector),
-            GameBasset: 0x0102,
-            IconBaseAsset: ushort.MaxValue,
-            TechLevel: 5,
-            Cost: 100,
-            MaxStack: 20,
-            EffectUsage: 0,
-            Flags: 0xAABBCCDD,
-            new Net7ItemTemplateSharedString(System.Text.Encoding.Latin1.GetBytes("Synthetic Session Item")),
-            new Net7ItemTemplateSharedString(Array.Empty<byte>()),
-            new Net7ItemTemplateSharedString(Array.Empty<byte>()));
-        return Net7ItemTemplateWire.Encode(template);
     }
 
     private static byte[] BuildFile(params (uint Id, byte[] Payload)[] records)

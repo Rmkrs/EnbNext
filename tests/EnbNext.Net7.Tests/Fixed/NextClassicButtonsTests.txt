@@ -1,0 +1,19 @@
+== MultiboxHasTheFifthButtonWhereTodayHasIt
+--
+- EnbUiRect(X 98, Y 424, Width 23.2, Height 23.2)
+- EnbUiRect(X 99.652, Y 427.513, Width 11.721, Height 11.721)
+- EnbUiRect(X 104.524, Y 430.76, Width 11.721, Height 11.721)
+- EnbUiRect(X 14, Y 449, Width 104, Height 19)
+- EnbUiRect(X 14, Y 449, Width 104, Height 5)
+- EnbUiRect(X 14, Y 456, Width 104, Height 5)
+- EnbUiRect(X 14, Y 463, Width 104, Height 5)
+== TheWayOutHasEditModeWhereTodayHasIt
+--
+- EnbUiRect(X 201.5, Y 147.608, Width 240, Height 15.785)
+- EnbUiRect(X 201.5, Y 163.608, Width 240, Height 15.785)
+- EnbUiRect(X 201.5, Y 179.608, Width 240, Height 15.785)
+- EnbUiRect(X 249.5, Y 227.608, Width 144, Height 15.785)
+- EnbUiRect(X 169, Y 112, Width 305, Height 142)
+- EnbUiRect(X 201.5, Y 195.608, Width 240, Height 15.785)
+- 38
+- 22

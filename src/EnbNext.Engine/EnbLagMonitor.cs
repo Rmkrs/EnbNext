@@ -39,10 +39,17 @@ internal sealed class EnbLagMonitor
     private int _frameNext, _frameCount;
 
     // Seconds: frames, total and worst frame time, hitches, judged frames and the phases' totals.
-    private readonly DateTime[] _secondUtc = new DateTime[SecondCapacity];
+    // Each second's first frame timestamp; its wall-clock time is worked out from one reading taken at construction
+    // when a report is written (asking the system clock every second can allocate inside the runtime).
+    private readonly long[] _secondStart = new long[SecondCapacity];
+    private readonly DateTime _originUtc = DateTime.UtcNow;
+    private readonly long _originTimestamp = Stopwatch.GetTimestamp();
     private readonly int[] _secondFrames = new int[SecondCapacity], _secondJudged = new int[SecondCapacity], _secondHitches = new int[SecondCapacity];
     private readonly float[] _secondTotal = new float[SecondCapacity], _secondMax = new float[SecondCapacity], _secondInput = new float[SecondCapacity],
         _secondQueued = new float[SecondCapacity], _secondTicks = new float[SecondCapacity], _secondRender = new float[SecondCapacity];
+    // The garbage collector's counters as each second began: collections per generation, total pause and bytes allocated.
+    private readonly int[] _secondGen0 = new int[SecondCapacity], _secondGen1 = new int[SecondCapacity], _secondGen2 = new int[SecondCapacity];
+    private readonly long[] _secondPause = new long[SecondCapacity], _secondAllocated = new long[SecondCapacity];
     private int _secondNext, _secondCount;
     private long _secondIndex = long.MinValue;
 
@@ -144,9 +151,11 @@ internal sealed class EnbLagMonitor
         if (_secondIndex != long.MinValue) CloseSecond();
         _secondIndex = second;
         int s = _secondNext;
-        _secondUtc[s] = DateTime.UtcNow;
+        _secondStart[s] = second * Stopwatch.Frequency;
         _secondFrames[s] = _secondJudged[s] = _secondHitches[s] = 0;
         _secondTotal[s] = _secondMax[s] = _secondInput[s] = _secondQueued[s] = _secondTicks[s] = _secondRender[s] = 0;
+        _secondGen0[s] = GC.CollectionCount(0); _secondGen1[s] = GC.CollectionCount(1); _secondGen2[s] = GC.CollectionCount(2);
+        _secondPause[s] = GC.GetTotalPauseDuration().Ticks; _secondAllocated[s] = GC.GetTotalAllocatedBytes(false);
         _secondNext = (s + 1) % SecondCapacity; if (_secondCount < SecondCapacity) _secondCount++;
     }
 
@@ -167,6 +176,8 @@ internal sealed class EnbLagMonitor
         if (_detected is null && _lowSeconds >= LowFrameRateSeconds)
             Detect(EnbLagKind.LowFrameRate, string.Create(CultureInfo.InvariantCulture, $"about {rate:0} frames per second for {LowFrameRateSeconds} seconds"));
     }
+
+    private DateTime SecondUtc(int s) => _originUtc.AddSeconds((double)(_secondStart[s] - _originTimestamp) / Stopwatch.Frequency);
 
     private void Detect(EnbLagKind kind, string summary) => _detected = new(kind, summary, DateTime.UtcNow);
 
@@ -189,13 +200,21 @@ internal sealed class EnbLagMonitor
     /// <summary>The timeline, oldest second first: one row per second of the last three minutes.</summary>
     public string TimelineCsv()
     {
-        var text = new StringBuilder("utc,frames,fps,average_ms,worst_ms,hitches,judged_frames,input_ms,queued_ms,ticks_ms,render_ms\n");
+        var text = new StringBuilder("utc,frames,fps,average_ms,worst_ms,hitches,judged_frames,input_ms,queued_ms,ticks_ms,render_ms,gc_gen0,gc_gen1,gc_gen2,gc_pause_ms,allocated_kb\n");
         for (int i = _secondCount - 1; i >= 0; i--)
         {
             int s = (_secondNext + SecondCapacity - 1 - i) % SecondCapacity;
             int frames = _secondFrames[s]; double n = Math.Max(1, frames), total = _secondTotal[s];
+            // Up to the next second's start; the newest second up to now.
+            int next = (s + 1) % SecondCapacity;
+            bool newest = i == 0;
+            int gen0 = (newest ? GC.CollectionCount(0) : _secondGen0[next]) - _secondGen0[s];
+            int gen1 = (newest ? GC.CollectionCount(1) : _secondGen1[next]) - _secondGen1[s];
+            int gen2 = (newest ? GC.CollectionCount(2) : _secondGen2[next]) - _secondGen2[s];
+            double pause = TimeSpan.FromTicks((newest ? GC.GetTotalPauseDuration().Ticks : _secondPause[next]) - _secondPause[s]).TotalMilliseconds;
+            double allocated = ((newest ? GC.GetTotalAllocatedBytes(false) : _secondAllocated[next]) - _secondAllocated[s]) / 1024.0;
             text.Append(CultureInfo.InvariantCulture,
-                $"{_secondUtc[s]:yyyy-MM-ddTHH:mm:ssZ},{frames},{(total > 0 ? frames * 1000 / total : 0):0.0},{total / n:0.00},{_secondMax[s]:0.00},{_secondHitches[s]},{_secondJudged[s]},{_secondInput[s] / n:0.00},{_secondQueued[s] / n:0.00},{_secondTicks[s] / n:0.00},{_secondRender[s] / n:0.00}\n");
+                $"{SecondUtc(s):yyyy-MM-ddTHH:mm:ssZ},{frames},{(total > 0 ? frames * 1000 / total : 0):0.0},{total / n:0.00},{_secondMax[s]:0.00},{_secondHitches[s]},{_secondJudged[s]},{_secondInput[s] / n:0.00},{_secondQueued[s] / n:0.00},{_secondTicks[s] / n:0.00},{_secondRender[s] / n:0.00},{gen0},{gen1},{gen2},{pause:0.0},{allocated:0}\n");
         }
         return text.ToString();
     }

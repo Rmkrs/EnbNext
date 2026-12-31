@@ -1,5 +1,3 @@
-using EnbNext.Net7;
-
 namespace EnbNext.Net7.Tests;
 
 public sealed class Net7AssetDirectAuditTestsAsset05
@@ -11,7 +9,6 @@ public sealed class Net7AssetDirectAuditTestsAsset05
 
         foreach (string legacyLocalCompatibility in new[]
         {
-            "SslStream",
             "HttpListener",
             "TcpListener",
             "X509Certificate",
@@ -34,6 +31,19 @@ public sealed class Net7AssetDirectAuditTestsAsset05
             Assert.DoesNotContain(legacyLocalCompatibility, production, StringComparison.OrdinalIgnoreCase);
         }
 
+        // One file may speak TLS, and only as a client: the ticket of the login, which is encrypted as retail's own
+        // client gets it. It takes no certificate by a rule of its own.
+        const string ticket = "src/EnbNext.Net7/Retail/EnbSecureTicketFetch.cs";
+        string[] secure = Directory.EnumerateFiles(Path.Combine(FindRepoRoot(), "src"), "*.cs", SearchOption.AllDirectories)
+            .Where(path => !path.Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj"))
+            .Where(path => File.ReadAllText(path) is var text && (text.Contains("SslStream", StringComparison.OrdinalIgnoreCase)
+                || text.Contains("TrustForTests", StringComparison.Ordinal)))
+            .Select(path => Path.GetRelativePath(FindRepoRoot(), path).Replace('\\', '/'))
+            .ToArray();
+        Assert.Equal([ticket], secure);
+        foreach (string accepts in new[] { "AuthenticateAsServer", "CertificateValidation", "ValidationCallback", "ChainPolicy", "TrustForTests =", "AllowNameMismatch", "ServicePointManager" })
+            Assert.DoesNotContain(accepts, Source(ticket), StringComparison.OrdinalIgnoreCase);
+
         string repo = FindRepoRoot();
         string[] legacyCertificateArtifacts = Directory
             .EnumerateFiles(Path.Combine(repo, "src"), "*", SearchOption.AllDirectories)
@@ -42,31 +52,6 @@ public sealed class Net7AssetDirectAuditTestsAsset05
                 || path.EndsWith(".pem", StringComparison.OrdinalIgnoreCase))
             .ToArray();
         Assert.Empty(legacyCertificateArtifacts);
-    }
-
-    [Fact]
-    public void Asset05RequiredAccountLoginRemainsDirectServerTcpAndIgnoresLocalWebProfile()
-    {
-        Assert.Equal(3807, Net7ServerOptions.CurrentAccountTcpPort);
-
-        string session = Source("src/EnbNext.Net7/Net7Session.cs");
-        string tcp = Source("src/EnbNext.Net7/Net7TcpConnection.cs");
-        string client = Source("src/EnbNext.Client/EnbClient.cs");
-        string options = Source("src/EnbNext.Client/EnbClientOptions.cs");
-
-        Assert.Contains("_options.Host", session, StringComparison.Ordinal);
-        Assert.Contains("Net7TcpConnection.ConnectAsync(serverAddress, _options.AccountTcpPort", session, StringComparison.Ordinal);
-        Assert.Contains("private readonly NetworkStream _stream", tcp, StringComparison.Ordinal);
-
-        // The distinct auth-route profile stays native configuration,
-        // but it is not a required local web/login bridge.
-        Assert.Contains("AuthenticationRouteBaseUri", options, StringComparison.Ordinal);
-        Assert.DoesNotContain("AuthenticationRouteBaseUri", session, StringComparison.Ordinal);
-        Assert.DoesNotContain("AuthenticationRouteBaseUri", client, StringComparison.Ordinal);
-        Assert.DoesNotContain("HttpClient", session, StringComparison.Ordinal);
-        Assert.DoesNotContain("HttpRequestMessage", session, StringComparison.Ordinal);
-        Assert.DoesNotContain("touchsession.jsp", session, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("sectorserver.cgi", session, StringComparison.OrdinalIgnoreCase);
     }
 
     private static string AllProductionSource()

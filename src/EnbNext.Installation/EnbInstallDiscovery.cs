@@ -16,7 +16,14 @@ public static class EnbInstallDiscovery
         foreach (string root in detected) yield return root;
     }
 
-    public static IEnumerable<string> DetectRetailRoots()
+    /// <summary>Where the game can be, the best first: the player's setting, the variable, what the computer knows. In a process that has a game of its own (<see cref="EnbInstallSettings.OfThisProcess"/>) that one alone, whether it is whole or not.</summary>
+    public static IEnumerable<string> RetailRoots(string? environmentRoot)
+        => EnbInstallSettings.NoGame is { } fault ? throw fault() : RetailCandidates(EnbInstallSettings.Load(), EnbInstallSettings.OfThisProcess is null ? environmentRoot : null, DetectRetailRoots());
+
+    /// <summary>What the computer knows of the game; nothing in a process that has one of its own.</summary>
+    public static IEnumerable<string> DetectRetailRoots() => EnbInstallSettings.OfThisProcess is null ? SearchRetailRoots() : [];
+
+    private static IEnumerable<string> SearchRetailRoots()
     {
         if (!OperatingSystem.IsWindows())
         {
@@ -64,7 +71,7 @@ public static class EnbInstallDiscovery
     public static bool IsLauncherFolder(string? root) => !string.IsNullOrWhiteSpace(root) &&
         EnbPathCase.FileExists(Path.Combine(root, "bin", "cdata.dat")) && EnbPathCase.FileExists(Path.Combine(root, "database", "GalaxyMap.dat"));
 
-    public static string RequireLauncher() => FindLauncher() ?? throw new DirectoryNotFoundException(
+    public static string RequireLauncher() => EnbInstallSettings.NoGame is { } fault ? throw fault() : FindLauncher() ?? throw new DirectoryNotFoundException(
         "The Net-7 launcher folder was not found. Select the folder containing bin/cdata.dat and database/GalaxyMap.dat.");
 
     public static string? ReadLauncherClientRoot(string file) =>

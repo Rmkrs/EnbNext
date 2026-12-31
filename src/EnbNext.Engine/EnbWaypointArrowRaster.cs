@@ -14,17 +14,25 @@ internal static class EnbWaypointArrowRaster
 {
     private const int Size = 64, Super = 3, Big = Size * Super, CacheLimit = 256;
     private const float ViewElevation = 55 * MathF.PI / 180;
-    private static readonly Dictionary<(int, int), EnbUiRaster> Cache = [];
+    private static readonly Dictionary<(int, int), EnbTextureImage> Cache = [];
+    // Insertion order of the cached directions: a full cache drops its oldest one, not all of them.
+    private static readonly (int, int)[] CacheOrder = new (int, int)[CacheLimit];
+    private static int _cacheNext;
+    // Rasterization scratch, used under the cache lock and kept between builds.
+    private static readonly float[] Depth = new float[Big * Big], Shade = new float[Big * Big], Coverage = new float[Size * Size];
+    private static readonly Vector3[] Colours = new Vector3[Size * Size];
+    private static readonly EnbColor32[] Pixels = new EnbColor32[Size * Size];
     private static readonly (Vector3 A, Vector3 B, Vector3 C)[] Mesh = BuildMesh();
 
     /// <summary>yaw: radians counterclockwise (left) of the nose; pitch: radians above the nose.</summary>
-    public static EnbUiRaster Get(float yaw, float pitch)
+    public static EnbTextureImage Get(float yaw, float pitch)
     {
         var key = ((int)MathF.Round(yaw * 1000), (int)MathF.Round(pitch * 1000));
         lock (Cache)
         {
-            if (Cache.TryGetValue(key, out var raster)) return raster;
-            if (Cache.Count >= CacheLimit) Cache.Clear();
+            if (Cache.TryGetValue(key, out var texture)) return texture;
+            if (Cache.Count >= CacheLimit) Cache.Remove(CacheOrder[_cacheNext]);
+            CacheOrder[_cacheNext] = key; _cacheNext = (_cacheNext + 1) % CacheLimit;
             return Cache[key] = Build(yaw, pitch);
         }
     }
@@ -48,7 +56,7 @@ internal static class EnbWaypointArrowRaster
         return [.. triangles];
     }
 
-    private static EnbUiRaster Build(float yaw, float pitch)
+    private static EnbTextureImage Build(float yaw, float pitch)
     {
         // Arrow axis in ship space (x right, y forward, z up); the mesh is symmetric about it.
         var axis = new Vector3(-MathF.Sin(yaw) * MathF.Cos(pitch), MathF.Cos(yaw) * MathF.Cos(pitch), MathF.Sin(pitch));
@@ -64,8 +72,9 @@ internal static class EnbWaypointArrowRaster
         float off = MathF.Acos(Math.Clamp(MathF.Cos(yaw) * MathF.Cos(pitch), -1, 1)) / MathF.PI;
         Vector3 fill = off < .5f ? Vector3.Lerp(new(.3f, 1, .3f), new(1, .92f, .2f), off * 2) : Vector3.Lerp(new(1, .92f, .2f), new(1, .28f, .22f), (off - .5f) * 2);
         var light = Vector3.Normalize(new(-.45f, .6f, .75f));
-        var depth = new float[Big * Big]; Array.Fill(depth, float.NegativeInfinity);
-        var shade = new float[Big * Big];
+        // Shade is read only where depth was written, so only depth starts over.
+        var depth = Depth; Array.Fill(depth, float.NegativeInfinity);
+        var shade = Shade;
         float scale = Big / 2.3f;
         foreach (var (ma, mb, mc) in Mesh)
         {
@@ -92,8 +101,9 @@ internal static class EnbWaypointArrowRaster
                 depth[index] = z; shade[index] = Math.Min(1.15f, intensity);
             }
         }
-        var pixels = new EnbColor32[Size * Size]; var coverage = new float[Size * Size];
-        var colours = new Vector3[Size * Size];
+        var pixels = Pixels; Array.Clear(pixels);
+        var coverage = Coverage; Array.Clear(coverage);
+        var colours = Colours; Array.Clear(colours);
         for (int y = 0; y < Size; y++)
         for (int x = 0; x < Size; x++)
         {
@@ -126,6 +136,6 @@ internal static class EnbWaypointArrowRaster
             var c = colours[y * Size + x] * a / outA;
             pixels[y * Size + x] = new((byte)(c.X * 255), (byte)(c.Y * 255), (byte)(c.Z * 255), (byte)(Math.Min(1, outA) * 255));
         }
-        return EnbUiRaster.FromPixels(Size, Size, pixels);
+        return EnbTextureImage.CreateRuntimeArgb8(Size, Size, pixels);
     }
 }

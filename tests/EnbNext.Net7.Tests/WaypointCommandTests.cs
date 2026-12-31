@@ -50,16 +50,6 @@ public sealed class WaypointCommandTests
         Assert.StartsWith("Unknown sector", EnbWaypointCommand.Execute("/way \"No Such Sector Anywhere\" 1 2", book, null, galaxy));
     }
 
-    [Theory]
-    [InlineData(0, 10000, 0)]
-    [InlineData(6400, 12900, 1)]
-    [InlineData(-6400, 12900, -1)]
-    [InlineData(400, 600, 0)]
-    [InlineData(800, 100000, 0)]
-    [InlineData(-9000, 100000, -1)]
-    public void LevelMarkClimbsDescendsOrStaysLevel(double dz, double distance, int level)
-        => Assert.Equal(level, EnbWaypointArrow.Level(dz, distance));
-
     [Fact]
     public void MarkersAreSharedNotesAndTheArrowFollowsEditsAndDeletes()
     {

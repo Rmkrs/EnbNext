@@ -46,25 +46,4 @@ public sealed class ServerStatusTests
         await server.ReceiveAsync().WaitAsync(TimeSpan.FromSeconds(2));stop.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>check);
     }
-    [Fact]
-    public async Task LatestSelectionWinsEvenWhenOldQueryIgnoresCancellation()
-    {
-        var first=new TaskCompletionSource<Net7ServerStatus>();var second=new TaskCompletionSource<Net7ServerStatus>();
-        CancellationToken oldToken=default;int calls=0;
-        using var owner=new EnbFrontendServerStatus((host,token)=>{calls++;if(host=="old"){oldToken=token;return first.Task;}return second.Task;});
-        var old=owner.RefreshAsync("old");Assert.Equal("CHECKING...",owner.Text);
-        var current=owner.RefreshAsync("new");Assert.True(oldToken.IsCancellationRequested);
-        second.SetResult(new(true,0));await current;Assert.Equal("ONLINE - 0 PLAYERS",owner.Text);
-        first.SetResult(new(true,99));await old;Assert.Equal("ONLINE - 0 PLAYERS",owner.Text);
-        await owner.RefreshAsync("new");Assert.Equal(3,calls);
-    }
-    [Fact]
-    public async Task DisposalRejectsLateCompletionAndUnexpectedErrorsRemainDiagnostic()
-    {
-        var completion=new TaskCompletionSource<Net7ServerStatus>();
-        var owner=new EnbFrontendServerStatus((_,_)=>completion.Task);var check=owner.RefreshAsync("host");owner.Dispose();
-        completion.SetResult(new(true,1));await check;Assert.False(owner.Result.Online);Assert.False(owner.Checking);
-        using var broken=new EnbFrontendServerStatus((_,_)=>throw new InvalidOperationException("fixture"));
-        var diagnostics=new List<string>();broken.Diagnostic=diagnostics.Add;await broken.RefreshAsync("host");Assert.Single(diagnostics);
-    }
 }

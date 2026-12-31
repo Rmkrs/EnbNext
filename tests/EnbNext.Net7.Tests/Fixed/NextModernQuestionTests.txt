@@ -1,0 +1,79 @@
+== WhetherToThrowItAwayIsAskedAsToday
+--
+> "slot 0, mouse at EnbUiPoint { X = 1, Y = 1 }"
+  EnbOwnQuestion 252,212 315x84
+  frame Window 252,212 315x84 by 0.75
+  picture 58x21 #e607538b3768 258.4,222.4 46.4x16.8
+  picture 262x20 #c3c326b25dfb 258.4,242.4 209.6x16
+  picture 85x26 #b94c6044606b 489.6,265.6 68x20.8
+  picture 27x20 #e5720282c640 513.6,269.6 21.6x16
+  picture 85x26 #b94c6044606b 416,265.6 68x20.8
+  picture 23x20 #9e6bfa096590 440.8,269.6 18.4x16
+  place 2/0 0,0 819.2x614.4 None
+  place 2/1 252,212 315x84 None
+  place 1/1 489.6,265.6 68x20.8 None ""
+  place 1/0 416,265.6 68x20.8 None ""
+  mouse on 2/0
+> "slot 0, mouse at EnbUiPoint { X = 450, Y = 276 }"
+  =6
+  picture 85x26 #27f6363b8886 416,265.6 68x20.8
+  picture 23x20 #24c0fdd06df6 440.8,269.6 18.4x16
+  =4
+  mouse on 1/0 ""
+> "slot 0, mouse at EnbUiPoint { X = 523.6, Y = 276 }"
+  =4
+  picture 85x26 #27f6363b8886 489.6,265.6 68x20.8
+  picture 27x20 #4bf0b725b3b1 513.6,269.6 21.6x16
+  picture 85x26 #b94c6044606b 416,265.6 68x20.8
+  picture 23x20 #9e6bfa096590 440.8,269.6 18.4x16
+  =4
+  mouse on 1/1 ""
+> "slot 1, mouse at EnbUiPoint { X = 1, Y = 1 }"
+  =2
+  picture 75x21 #ad48ce94524f 258.4,222.4 60x16.8
+  =1
+  picture 85x26 #b94c6044606b 489.6,265.6 68x20.8
+  picture 27x20 #e5720282c640 513.6,269.6 21.6x16
+  =6
+  mouse on 2/0
+* "slot 1, mouse at EnbUiPoint { X = 450, Y = 276 }" 13 #26c6da34f1d5
+* "slot 1, mouse at EnbUiPoint { X = 523.6, Y = 276 }" 13 #f1a948e9da03
+--
+> "slot 0, mouse at EnbUiPoint { X = 1, Y = 1 }"
+  EnbOwnQuestion 354,274 315x84
+  frame Window 354,274 315x84 by 0.75
+  picture 47x18 #e3e87f423bfc 360,284 47x18
+  picture 211x17 #fd5ca42bc9be 360,304 211x17
+  picture 68x21 #425ac0f1dc20 592,328 68x21
+  picture 23x17 #fecbb316fc20 614,331 23x17
+  picture 68x21 #425ac0f1dc20 518,328 68x21
+  picture 20x17 #7e74b74bf695 542,331 20x17
+  place 2/0 0,0 1024x768 None
+  place 2/1 354,274 315x84 None
+  place 1/1 592,328 68x21 None ""
+  place 1/0 518,328 68x21 None ""
+  mouse on 2/0
+> "slot 0, mouse at EnbUiPoint { X = 552, Y = 338.5 }"
+  =6
+  picture 68x21 #14c67f26e619 518,328 68x21
+  picture 20x17 #936dc4d003a7 542,331 20x17
+  =4
+  mouse on 1/0 ""
+> "slot 0, mouse at EnbUiPoint { X = 626, Y = 338.5 }"
+  =4
+  picture 68x21 #14c67f26e619 592,328 68x21
+  picture 23x17 #63d2f507665a 614,331 23x17
+  picture 68x21 #425ac0f1dc20 518,328 68x21
+  picture 20x17 #7e74b74bf695 542,331 20x17
+  =4
+  mouse on 1/1 ""
+> "slot 1, mouse at EnbUiPoint { X = 1, Y = 1 }"
+  =2
+  picture 61x18 #25e8df84825b 360,284 61x18
+  =1
+  picture 68x21 #425ac0f1dc20 592,328 68x21
+  picture 23x17 #fecbb316fc20 614,331 23x17
+  =6
+  mouse on 2/0
+* "slot 1, mouse at EnbUiPoint { X = 552, Y = 338.5 }" 13 #77fe25f318e8
+* "slot 1, mouse at EnbUiPoint { X = 626, Y = 338.5 }" 13 #a857262f017f

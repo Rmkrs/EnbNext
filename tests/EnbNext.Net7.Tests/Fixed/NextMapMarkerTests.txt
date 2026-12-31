@@ -1,0 +1,195 @@
+== AClickDoesWhatItDoesToday
+--
+- False
+- ("opened", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("the arrow to it", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 16 #00735eb37293", False, False)
+- ("to another", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 12 #5602b2362250", False, False)
+- ("to none", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("beside them", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("just beside one", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("a text of 20 #f0d3986b50cb", ["a text of 15 #7b341df0998e", "a text of 30 #798dfc0148c5", "a text of 16 #df4fabe850e5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 11 #aa4e2e1f36c1", False, False)
+- ("a text of 21 #917fa3646a56", ["a text of 15 #7b341df0998e", "a text of 30 #798dfc0148c5", "a text of 16 #df4fabe850e5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 12 #d770d7fb1102", False, False)
+- ("adding", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", True, False)
+- ("a new one", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, True)
+- ("a new one", 1, "Saturn", False, True, "", "")
+- (15441, 15819)
+- ("written", ["a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, True)
+- ("written", 1, "Saturn", False, True, "Here", "a line")
+- (15441, 15819)
+- ("kept", ["a text of 21 #45ac5e8c4d9b", "a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("the right button", ["a text of 21 #45ac5e8c4d9b", "a text of 30 #798dfc0148c5", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "-", False, True)
+- ("the right button", 1, "Saturn", False, False, "Ore field", "much of it")
+- (10000, 20000)
+- ("changed, and the arrow to it", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 17 #57e42f194d43", False, False)
+- ("placed on one", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 31 #475267d755a9", "a text of 16 #f43d8181537e", "a text of 21 #48bb2220917d"], "a text of 17 #57e42f194d43", False, True)
+- ("placed on one", 1, "Saturn", False, False, "Wreck", "")
+- (-30000, -15000)
+- ("deleted", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "a text of 17 #57e42f194d43", False, False)
+- ("not placed", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "a text of 17 #57e42f194d43", False, False)
+- ("the waypoint", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "a text of 16 #53870f4fded0", False, True)
+- ("the waypoint", 1, "Saturn", True, True, "over there", "")
+- (-30000, -15000)
+- ("a marker of it", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "a text of 17 #cc99cc5c7ecb", False, False)
+- ("ended", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("without the arrow", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("without the arrow, changed", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, True)
+- ("without the arrow, changed", 1, "Saturn", False, False, "Gold field", "")
+- (10000, 20000)
+- ("without the markers", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("without the markers there is no new one", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, False)
+- ("without the markers, a click", ["a text of 21 #fa96da5e8cc4", "a text of 21 #45ac5e8c4d9b", "a text of 21 #9eb9b7a5ecea", "a text of 31 #475267d755a9", "a text of 21 #48bb2220917d"], "-", False, False)
+== ItEndsWithTheSector
+--
+- False
+== TheClientsWindowHasTheButton
+--
+- True
+- 9.85
+- 5.91
+- True
+- 9.85
+- 5.91
+== TheDialogIsTodays
+--
+- False
+- EnbUiRect(X 304, Y 225, Width 416, Height 194.2)
+- ["name", "note", "save", "waypoint", "cancel"]
+- 6
+- EnbUiRect(X 304, Y 225, Width 416, Height 194.2)
+- ["name", "note", "save", "waypoint", "delete", "cancel"]
+- 7
+- EnbUiRect(X 304, Y 225, Width 416, Height 194.2)
+- ["name", "note", "save", "cancel"]
+- 5
+- EnbUiRect(X 304, Y 225, Width 416, Height 194.2)
+- ["name", "note", "save", "delete", "cancel"]
+- 6
+== TheMarksAreWhereTheyAreToday
+--
+- False
+> "opened"
+  ("picture", EnbUiPoint(X 269.691, Y 179.589), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 157.024, Y 278.256), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 368.358, Y 306.256), 8.533, 8.533)
+  ("text", "Ore field", EnbUiRect(X 251.024, Y 165.589, Width 37.333, Height 10))
+  ("text", "Wreck", EnbUiRect(X 143.691, Y 264.256, Width 26.667, Height 10))
+  ("text", "Trader", EnbUiRect(X 353.691, Y 292.256, Width 29.333, Height 10))
+  ("dark", EnbUiPoint(X 89.024, Y 78.589), EnbUiPoint(X 405.024, Y 156.597))
+  ("dark", EnbUiPoint(X 89.024, Y 320.224), EnbUiPoint(X 405.024, Y 396.589))
+  ("dark", EnbUiPoint(X 89.024, Y 156.597), EnbUiPoint(X 128.845, Y 320.224))
+  ("dark", EnbUiPoint(X 360.179, Y 156.597), EnbUiPoint(X 405.024, Y 320.224))
+> "a waypoint"
+  ("picture", EnbUiPoint(X 207.691, Y 176.923), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 269.691, Y 179.589), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 157.024, Y 278.256), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 368.358, Y 306.256), 8.533, 8.533)
+  ("text", "over there", EnbUiRect(X 184.358, Y 162.923, Width 46.667, Height 10))
+  ("text", "Ore field", EnbUiRect(X 251.024, Y 165.589, Width 37.333, Height 10))
+  ("text", "Wreck", EnbUiRect(X 143.691, Y 264.256, Width 26.667, Height 10))
+  ("text", "Trader", EnbUiRect(X 353.691, Y 292.256, Width 29.333, Height 10))
+  ("dark", EnbUiPoint(X 89.024, Y 78.589), EnbUiPoint(X 405.024, Y 156.597))
+  ("dark", EnbUiPoint(X 89.024, Y 320.224), EnbUiPoint(X 405.024, Y 396.589))
+  ("dark", EnbUiPoint(X 89.024, Y 156.597), EnbUiPoint(X 128.845, Y 320.224))
+  ("dark", EnbUiPoint(X 360.179, Y 156.597), EnbUiPoint(X 405.024, Y 320.224))
+> "over the waypoint"
+  =4
+  ("text", "Waypoint", EnbUiRect(X 187.358, Y 162.923, Width 40.667, Height 10))
+  ("text", "Right-click to save as marker", EnbUiRect(X 144.691, Y 182.256, Width 126, Height 10))
+  ("text", "Ore field", EnbUiRect(X 251.024, Y 165.589, Width 37.333, Height 10))
+  ("text", "Wreck", EnbUiRect(X 143.691, Y 264.256, Width 26.667, Height 10))
+  ("text", "Trader", EnbUiRect(X 353.691, Y 292.256, Width 29.333, Height 10))
+  ("dark", EnbUiPoint(X 89.024, Y 78.589), EnbUiPoint(X 405.024, Y 156.597))
+  ("dark", EnbUiPoint(X 89.024, Y 320.224), EnbUiPoint(X 405.024, Y 396.589))
+  ("dark", EnbUiPoint(X 89.024, Y 156.597), EnbUiPoint(X 128.845, Y 320.224))
+  ("dark", EnbUiPoint(X 360.179, Y 156.597), EnbUiPoint(X 405.024, Y 320.224))
+> "a waypoint without the arrow"
+  ("picture", EnbUiPoint(X 269.691, Y 179.589), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 157.024, Y 278.256), 8.533, 8.533)
+  ("picture", EnbUiPoint(X 368.358, Y 306.256), 8.533, 8.533)
+  ("text", "Ore field", EnbUiRect(X 251.024, Y 165.589, Width 37.333, Height 10))
+  ("text", "Wreck", EnbUiRect(X 143.691, Y 264.256, Width 26.667, Height 10))
+  ("text", "Trader", EnbUiRect(X 353.691, Y 292.256, Width 29.333, Height 10))
+  ("dark", EnbUiPoint(X 89.024, Y 78.589), EnbUiPoint(X 405.024, Y 156.597))
+  ("dark", EnbUiPoint(X 89.024, Y 320.224), EnbUiPoint(X 405.024, Y 396.589))
+  ("dark", EnbUiPoint(X 89.024, Y 156.597), EnbUiPoint(X 128.845, Y 320.224))
+  ("dark", EnbUiPoint(X 360.179, Y 156.597), EnbUiPoint(X 405.024, Y 320.224))
+* "and with it again" 13 #5762a9e6f813
+* "a marker is the waypoint" 10 #579d338cca83
+* "over Ore field" 11 #168c75bfef38
+* "over Wreck" 10 #579d338cca83
+* "over Trader" 11 #1425d972ba1e
+* "adding" 12 #b455c9b8b085
+* "nearer" 10 #579d338cca83
+* "dragged" 10 #579d338cca83
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = True, WaypointArrow = False, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 10 #579d338cca83
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = False, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 4 #2daf3c1cd141
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = False, MapMarkers = True, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 6 #9c01fb34d795
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = False, MapMarkers = False, WaypointArrow = False, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 0 #e3b0c44298fc
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = True, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 10 #579d338cca83
+--
+- False
+> "opened"
+  ("picture", EnbUiPoint(X 451.501, Y 258.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 281.501, Y 406.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 600.501, Y 449.375), 12.8, 12.8)
+  ("text", "Ore field", EnbUiRect(X 423.501, Y 237.375, Width 56, Height 15))
+  ("text", "Wreck", EnbUiRect(X 261.501, Y 385.375, Width 40, Height 15))
+  ("text", "Trader", EnbUiRect(X 578.501, Y 428.375, Width 44, Height 15))
+  ("dark", EnbUiPoint(X 179.501, Y 162.875), EnbUiPoint(X 655.501, Y 223.387))
+  ("dark", EnbUiPoint(X 179.501, Y 469.862), EnbUiPoint(X 655.501, Y 527.875))
+  ("dark", EnbUiPoint(X 179.501, Y 223.387), EnbUiPoint(X 239.518, Y 469.862))
+  ("dark", EnbUiPoint(X 587.983, Y 223.387), EnbUiPoint(X 655.501, Y 469.862))
+> "a waypoint"
+  ("picture", EnbUiPoint(X 358.501, Y 253.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 451.501, Y 258.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 281.501, Y 406.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 600.501, Y 449.375), 12.8, 12.8)
+  ("text", "over there", EnbUiRect(X 323.501, Y 232.375, Width 70, Height 15))
+  ("text", "Ore field", EnbUiRect(X 423.501, Y 237.375, Width 56, Height 15))
+  ("text", "Wreck", EnbUiRect(X 261.501, Y 385.375, Width 40, Height 15))
+  ("text", "Trader", EnbUiRect(X 578.501, Y 428.375, Width 44, Height 15))
+  ("dark", EnbUiPoint(X 179.501, Y 162.875), EnbUiPoint(X 655.501, Y 223.387))
+  ("dark", EnbUiPoint(X 179.501, Y 469.862), EnbUiPoint(X 655.501, Y 527.875))
+  ("dark", EnbUiPoint(X 179.501, Y 223.387), EnbUiPoint(X 239.518, Y 469.862))
+  ("dark", EnbUiPoint(X 587.983, Y 223.387), EnbUiPoint(X 655.501, Y 469.862))
+> "over the waypoint"
+  =4
+  ("text", "Waypoint", EnbUiRect(X 328.001, Y 232.375, Width 61, Height 15))
+  ("text", "Right-click to save as marker", EnbUiRect(X 264.001, Y 261.375, Width 189, Height 15))
+  ("text", "Ore field", EnbUiRect(X 423.501, Y 237.375, Width 56, Height 15))
+  ("text", "Wreck", EnbUiRect(X 261.501, Y 385.375, Width 40, Height 15))
+  ("text", "Trader", EnbUiRect(X 578.501, Y 428.375, Width 44, Height 15))
+  ("dark", EnbUiPoint(X 179.501, Y 162.875), EnbUiPoint(X 655.501, Y 223.387))
+  ("dark", EnbUiPoint(X 179.501, Y 469.862), EnbUiPoint(X 655.501, Y 527.875))
+  ("dark", EnbUiPoint(X 179.501, Y 223.387), EnbUiPoint(X 239.518, Y 469.862))
+  ("dark", EnbUiPoint(X 587.983, Y 223.387), EnbUiPoint(X 655.501, Y 469.862))
+> "a waypoint without the arrow"
+  ("picture", EnbUiPoint(X 451.501, Y 258.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 281.501, Y 406.375), 12.8, 12.8)
+  ("picture", EnbUiPoint(X 600.501, Y 449.375), 12.8, 12.8)
+  ("text", "Ore field", EnbUiRect(X 423.501, Y 237.375, Width 56, Height 15))
+  ("text", "Wreck", EnbUiRect(X 261.501, Y 385.375, Width 40, Height 15))
+  ("text", "Trader", EnbUiRect(X 578.501, Y 428.375, Width 44, Height 15))
+  ("dark", EnbUiPoint(X 179.501, Y 162.875), EnbUiPoint(X 655.501, Y 223.387))
+  ("dark", EnbUiPoint(X 179.501, Y 469.862), EnbUiPoint(X 655.501, Y 527.875))
+  ("dark", EnbUiPoint(X 179.501, Y 223.387), EnbUiPoint(X 239.518, Y 469.862))
+  ("dark", EnbUiPoint(X 587.983, Y 223.387), EnbUiPoint(X 655.501, Y 469.862))
+* "and with it again" 13 #641eee91751b
+* "a marker is the waypoint" 10 #d568c88f9748
+* "over Ore field" 11 #32de0d668f88
+* "over Wreck" 10 #d568c88f9748
+* "over Trader" 11 #5ddadcefb4f2
+* "adding" 12 #010ad57b8b66
+* "nearer" 10 #d568c88f9748
+* "dragged" 10 #d568c88f9748
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = True, WaypointArrow = False, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 10 #d568c88f9748
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = False, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 4 #eeb894d9f251
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = False, MapMarkers = True, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 6 #511a061a3821
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = False, MapMarkers = False, WaypointArrow = False, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 0 #e3b0c44298fc
+* "EnbQualityOfLifeOptions { MuteBackgroundAudio = False, AutoAcceptGroupInvites = False, AutoAcceptTrade = False, AutoFormUp = False, LootAll = False, MapSectorShading = True, MapMarkers = True, WaypointArrow = True, WaypointArrowSize = 100, WaypointArrowDistance = True, WaypointArrowHeight = False, MissionTracker = False, MissionTrackerStations = False, MissionTrackerBackground = True, MissionTrackerAutoTrack = False, ModernUi = False, FixedTooltips = False, ModernChatTextSize = 12, AlwaysShowLabels = False, LabelKinds = 511, BarPercentages = False, ExperiencePercentages = False, ExperienceValues = False, RightClickCancelsTarget = False, HideCorpses = False, KeepLocalOnEscape = False, StationFreeMovement = False, ConnectionIndicator = False, AttackerNames = False, HideGutterRail = False, HiddenIconKinds = 0, StationLookSpeed = 100, ChatTimes = False, ChatKeepHistory = False, ChatSaveLogs = False, RouteWormholes = False, LagReports = True, LagReportsAutomatic = False, BlackBox = False, BlackBoxAutomatic = False, ArrowSizePercent = 100, ChatTextSize = 12, LookSpeedPercent = 100 }" 10 #d568c88f9748
+== TheNamesAreWholeWhereverOneLooks
+--
+- False
+== WhatIsNotOnAMarkIsTheMaps
+--
+- False

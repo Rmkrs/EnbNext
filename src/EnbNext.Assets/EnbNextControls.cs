@@ -3,14 +3,15 @@ using System.Text.Json;
 
 namespace EnbNext.Assets;
 
-/// <summary>
-/// Next key actions shown in the retail Control Options lists. Their bindings are kept in EnbNext's own
-/// files (Directory/next-keys/section.json); the retail control_keys.ini and keymap.ini are never changed.
-/// A default is used only when nothing is saved and the chord is free in the retail map.
-/// </summary>
+/// <summary> Next key actions shown in the retail Control Options lists. Their bindings are kept in EnbNext's own files
+/// (Directory/next-keys/section.json); the retail control_keys.ini and keymap.ini are never changed. A default is used only when nothing is saved and
+/// the chord is free in the retail map. In the ported client <c>EnbControlKeysManager.Own</c> has them behind the client's own, with the same names,
+/// defaults and files. </summary>
 public static class EnbNextControls
 {
     public const string HideInterface = "Next Hide Interface";
+    /// <summary>One key for what the buttons of the target do: loot, mine, land, dock, jump; and for the first item of the window that opens.</summary>
+    public const string UseTarget = "Next Use Target";
     public const string Factions = "Next Factions", Local = "Next Local", Items = "Next Item Catalogue", Music = "Next Music", CaptainLog = "Next Captain's Log";
     /// <summary>Modern UI windows that have no retail key.</summary>
     public static readonly ImmutableArray<string> ModernWindows = [Factions, Local, Items, Music, CaptainLog];
@@ -27,6 +28,7 @@ public static class EnbNextControls
     public static readonly ImmutableArray<EnbRetailControlDefinition> Definitions =
     [
         new(HideInterface, "Hide user interface", "Camera", null, "@Z", "", "@Z", ""),
+        new(UseTarget, "Use target", "Targeting", null, ",", "", ".", ""), // the comma is Retail's "Formation" in the second set
         .. ModernSlots.Select((action, i) => new EnbRetailControlDefinition(action, $"Fire/Activate slot {i + 7}", "Activation", null, $"@{i + 1}", "", $"@{i + 1}", "")),
         new(Factions, "Toggle factions on/off", "General", null, "", "", "", ""),
         new(Local, "Toggle Local on/off", "General", null, "B", "", "B", ""),
@@ -54,7 +56,6 @@ public static class EnbNextControls
     {
         if (PathOf(section) is not { } path) return;
         var saved = Definitions.ToDictionary(d => d.Action, d => new[] { encoded(d.Action, 1), encoded(d.Action, 2) });
-        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
-        File.WriteAllText(path, JsonSerializer.Serialize(saved));
+        EnbNext.Installation.EnbWholeFile.Write(path, JsonSerializer.Serialize(saved));
     }
 }

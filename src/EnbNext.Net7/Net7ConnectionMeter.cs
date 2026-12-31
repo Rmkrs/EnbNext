@@ -28,8 +28,9 @@ public enum Net7AwaitedAnswer { None, Dock, Landing, Gate, Launch, Conversation 
 /// the latest request's send time counts, so other Set_Client_Time packets (login's, a previous sector's) never do.
 /// Both times come from the session's client-time clock.
 /// </summary>
-public sealed class Net7ConnectionMeter
+public sealed class Net7ConnectionMeter(Func<long>? clock = null)
 {
+    private readonly Func<long> _clock = clock ?? (static () => Environment.TickCount64);
     private readonly object _sync = new();
     private long _bytesReceived, _bytesSent, _lastReceivedTick = -1;
     private uint _pendingSent; private long _pendingTick = -1;
@@ -43,12 +44,14 @@ public sealed class Net7ConnectionMeter
     public const long AwaitExpiry = 120000;
 
     /// <summary>The client sent a request the server must answer. A repeat of the same request keeps the first start.</summary>
-    public void Await(Net7AwaitedAnswer answer)
+    /// <returns>True when this starts a new wait.</returns>
+    public bool Await(Net7AwaitedAnswer answer)
     {
         lock (_sync)
         {
-            if (_awaited == answer) return;
-            _awaited = answer; _awaitedTick = Environment.TickCount64; _probed = false;
+            if (_awaited == answer) return false;
+            _awaited = answer; _awaitedTick = _clock(); _probed = false;
+            return true;
         }
     }
 
@@ -71,14 +74,45 @@ public sealed class Net7ConnectionMeter
         lock (_sync)
         {
             if (_awaited == Net7AwaitedAnswer.None || _probed || _pendingTick >= 0) return false;
-            if (Environment.TickCount64 - _awaitedTick < ProbeAfter) return false;
+            if (_clock() - _awaitedTick < ProbeAfter) return false;
             _probed = true; return true;
+        }
+    }
+
+    /// <summary>How many frames the client was given. What the server says to the proxy part alone, an answer to its heartbeat, is none.</summary>
+    internal long Frames => Volatile.Read(ref _frames);
+    private long _frames;
+
+    /// <summary>A frame that the client is given.</summary>
+    internal void Passed(ushort opcode, ReadOnlySpan<byte> payload)
+    {
+        Interlocked.Increment(ref _frames);
+        if (opcode == 0x003A) HandoffArrived();
+        else if (opcode == 0x0034) TimeAnswered(payload);
+        else PacketArrived(opcode);
+    }
+
+    /// <summary>A frame of the client for its sector: the ones that can end in another place wait for the server from here on, as in <see cref="Net7Session"/>.</summary>
+    internal void Asked(ushort opcode, ReadOnlySpan<byte> payload)
+    {
+        switch (opcode)
+        {
+            case 0x002C when payload.Length >= 8:
+                switch (BinaryPrimitives.ReadInt32LittleEndian(payload[4..]))
+                {
+                    case 0x07: Await(Net7AwaitedAnswer.Dock); break;
+                    case 0x08: Await(Net7AwaitedAnswer.Landing); break;
+                    case 0x13: Await(Net7AwaitedAnswer.Gate); break;
+                }
+                break;
+            case 0x004E when payload.Length > 8 && payload[8] == 1: Await(Net7AwaitedAnswer.Launch); break;
+            case 0x0055: Await(Net7AwaitedAnswer.Conversation); break;
         }
     }
 
     public void Received(int bytes)
     {
-        lock (_sync) { _bytesReceived += bytes; _lastReceivedTick = Environment.TickCount64; }
+        lock (_sync) { _bytesReceived += bytes; _lastReceivedTick = _clock(); }
     }
 
     /// <summary>A frame went out; a Request_Time frame starts a measurement.</summary>
@@ -87,7 +121,7 @@ public sealed class Net7ConnectionMeter
         lock (_sync)
         {
             _bytesSent += bytes;
-            if (opcode == 0x0044 && payload.Length == 4) { _pendingSent = BinaryPrimitives.ReadUInt32LittleEndian(payload); _pendingTick = Environment.TickCount64; }
+            if (opcode == 0x0044 && payload.Length == 4) { _pendingSent = BinaryPrimitives.ReadUInt32LittleEndian(payload); _pendingTick = _clock(); }
         }
     }
 
@@ -100,14 +134,27 @@ public sealed class Net7ConnectionMeter
         {
             if (_pendingTick < 0 || sent != _pendingSent) return;
             _latency = unchecked((int)(clientReceivedTime - sent));
-            _latencyTick = Environment.TickCount64; _pendingTick = -1;
+            _latencyTick = _clock(); _pendingTick = -1;
             if (_latency < 0) _latency = -1; // A clock that ran backwards gives no reading.
+        }
+    }
+
+    /// <summary>The same for the network's host, which does not have the client's clock: by the ticks of this one, from when the request went out.</summary>
+    public void TimeAnswered(ReadOnlySpan<byte> payload)
+    {
+        if (payload.Length < 4) return;
+        lock (_sync)
+        {
+            if (_pendingTick < 0 || BinaryPrimitives.ReadUInt32LittleEndian(payload) != _pendingSent) return;
+            _latencyTick = _clock();
+            _latency = _latencyTick - _pendingTick;
+            _pendingTick = -1;
         }
     }
 
     public Net7ConnectionSample Sample()
     {
-        long now = Environment.TickCount64;
+        long now = _clock();
         lock (_sync)
         {
             bool? answers = null;

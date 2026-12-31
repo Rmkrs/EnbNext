@@ -1,6 +1,5 @@
 using System.Numerics;
 using EnbNext.Assets;
-using EnbNext.Presentation;
 
 namespace EnbNext.Engine;
 
@@ -10,13 +9,11 @@ namespace EnbNext.Engine;
 /// </summary>
 internal static class EnbModernSymbols
 {
-    /// <summary>The symbols, by name.</summary>
-    public static readonly string[] Names = ["inventory", "equipment", "skills", "missions", "factions", "map", "galaxy", "local", "multibox", "help", "options", "submenu", "back", "vault", "music", "play", "pause", "next", "previous"];
-    private static readonly Dictionary<(string Name, int Size, bool Hot), EnbUiRaster> cache = [];
+    private static readonly Dictionary<(string Name, int Size, bool Hot), EnbTextureImage> cache = [];
     private delegate float Distance(Vector2 p);
 
     /// <summary>The <paramref name="name"/> symbol filling a <paramref name="size"/> pixel square; brighter when hovered.</summary>
-    public static EnbUiRaster? Get(string name, int size, bool hovered)
+    public static EnbTextureImage? Get(string name, int size, bool hovered)
     {
         size = Math.Clamp(size, 8, 160);
         lock (cache)
@@ -28,7 +25,7 @@ internal static class EnbModernSymbols
         }
     }
 
-    private static EnbUiRaster Rasterize(List<Distance> shapes, int size, EnbRgb color)
+    private static EnbTextureImage Rasterize(List<Distance> shapes, int size, EnbRgb color)
     {
         const int samples = 4;
         float unit = 24f / size, edge = unit * 1.1f;
@@ -52,14 +49,14 @@ internal static class EnbModernSymbols
                 float k = a / alpha;
                 pixels[y * size + x] = new((byte)(color.R * 255 * k), (byte)(color.G * 255 * k), (byte)(color.B * 255 * k), (byte)Math.Round(alpha * 255));
             }
-        return EnbUiRaster.FromPixels(size, size, pixels);
+        return EnbTextureImage.CreateRuntimeArgb8(size, size, pixels);
     }
 
     // Shapes on the 24-unit grid: a negative or zero distance is inside.
-    private static readonly Dictionary<(int Size, int Level), EnbUiRaster> signals = [];
+    private static readonly Dictionary<(int Size, int Level), EnbTextureImage> signals = [];
     /// <summary>The connection indicator: three rising bars. Good fills all three in green, fair two in orange, poor one in red;
     /// the rest stay outlines. Level 0 (nothing measured yet) shows only the outlines.</summary>
-    public static EnbUiRaster? Signal(int size, int level)
+    public static EnbTextureImage? Signal(int size, int level)
     {
         size = Math.Clamp(size, 8, 160); level = Math.Clamp(level, 0, 3);
         lock (signals)

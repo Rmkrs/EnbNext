@@ -46,10 +46,10 @@ internal static class SdlScreenshot
     public static string Save(SKBitmap image, string retailReleaseDirectory)
         => SaveOutput(image, retailReleaseDirectory, "ScreenShot", EnbScreenshotFormat.Jpeg);
 
-    public static string SaveOutput(SKBitmap image, string retailReleaseDirectory, string prefix, EnbScreenshotFormat format)
+    public static string SaveOutput(SKBitmap image, string retailReleaseDirectory, string prefix, EnbScreenshotFormat format, byte[]? shown = null)
     {
         var size=EnbScreenshotOutput.Extent(image.Width,image.Height,format);
-        byte[] rgb=EnbScreenshotOutput.ConvertBgra(image.GetPixelSpan(),image.Width,image.Height,image.RowBytes,format);
+        byte[] rgb=EnbScreenshotOutput.ConvertBgra(image.GetPixelSpan(),image.Width,image.Height,image.RowBytes,format,shown);
         string extension = format switch { EnbScreenshotFormat.Tga => "tga", EnbScreenshotFormat.Bmp => "bmp", _ => "jpg" };
         while (true)
         {

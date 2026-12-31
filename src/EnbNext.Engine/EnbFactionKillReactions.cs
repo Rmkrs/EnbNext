@@ -53,15 +53,6 @@ internal static class EnbFactionKillReactions
         new("TA", "PC", .5f), new("TA", "TA", -1),
     ];
 
-    /// <summary>The kills that change a faction's standing (the chart's row), gains first; its own ships left out.</summary>
-    internal static List<EnbFactionKillReaction> Changing(string affected)
-    {
-        var list = new List<EnbFactionKillReaction>();
-        foreach (var r in All) if (r.Affected == affected && r.Killed != affected) list.Add(r);
-        list.Sort((a, b) => b.Multiplier.CompareTo(a.Multiplier));
-        return list;
-    }
-
     /// <summary>The chart's net change of killing a faction's ships: the sum of its column (its own loss included).</summary>
     internal static float Net(string killed)
     {

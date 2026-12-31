@@ -41,10 +41,4 @@ internal static unsafe class NativePins
     {
         if(!success)throw new InvalidOperationException(operation+": "+SDL_GetError());
     }
-    /// <summary>Wayland has no explicit mouse capture; the compositor's implicit
-    /// grab already keeps pointer events on the window while a button is held.</summary>
-    public static void CaptureMouse(bool value,string operation)
-    {
-        if(!SDL_CaptureMouse(value)&&SDL_GetCurrentVideoDriver()!="wayland")Check(false,operation);
-    }
 }

@@ -9,11 +9,14 @@ public static class EnbScreenshotOutput
 {
     public const float CaptureGamma = 1.3f;
 
-    public static byte[] GammaLookup()
+    /// <param name="shown">The ramp the picture was shown with, which is taken out of it first.</param>
+    public static byte[] GammaLookup(byte[]? shown = null)
     {
         // 0091839D stores the reciprocal as float before the x87 pow call.
         float exponent = 1f / CaptureGamma;
-        return Enumerable.Range(0, 256).Select(i => (byte)(256 * Math.Pow(i / 256d, exponent))).ToArray();
+        var plain = Enumerable.Range(0, 256).Select(i => (byte)(256 * Math.Pow(i / 256d, exponent))).ToArray();
+        if (shown is null) return plain;
+        return Enumerable.Range(0, 256).Select(i => plain[Array.FindIndex(shown, s => s >= i) is var drawn and >= 0 ? drawn : 255]).ToArray();
     }
 
     public static (int Width, int Height) Extent(int width, int height, EnbScreenshotFormat format)
@@ -27,13 +30,13 @@ public static class EnbScreenshotOutput
         return (width, height);
     }
 
-    public static byte[] ConvertBgra(ReadOnlySpan<byte> pixels, int width, int height, int pitch, EnbScreenshotFormat format)
+    public static byte[] ConvertBgra(ReadOnlySpan<byte> pixels, int width, int height, int pitch, EnbScreenshotFormat format, byte[]? shown = null)
     {
         var extent = Extent(width, height, format);
         if (pitch < checked(width * 4) || pixels.Length < checked((height - 1) * pitch + width * 4))
             throw new ArgumentException("Incomplete capture pixels.", nameof(pixels));
         byte[] rgb = new byte[checked(extent.Width * extent.Height * 3)];
-        byte[] gamma = GammaLookup();
+        byte[] gamma = GammaLookup(shown);
         for (int y = 0, target = 0; y < extent.Height; y++)
             for (int x = 0; x < extent.Width; x++, target += 3)
             {

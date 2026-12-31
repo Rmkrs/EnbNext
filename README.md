@@ -18,7 +18,7 @@ You do not need to install .NET or anything else: everything EnbNext needs comes
 ## Install and play
 
 1. Download the latest `EnbNext-…-win-x64.zip` from [Releases](../../releases).
-2. Unzip it to a folder of your own (for example `C:\Games\EnbNext`). Not inside the Earth & Beyond folder.
+2. Unzip it to a folder of your own (for example a folder named `EnbNext` in your games folder). Not inside the Earth & Beyond folder.
 3. Start `EnbNext.exe`.
 4. The first time, EnbNext looks for your Earth & Beyond and Net-7 installs. If it cannot
    find them, it asks you for the folders. It remembers your choice.
@@ -27,8 +27,10 @@ You do not need to install .NET or anything else: everything EnbNext needs comes
 EnbNext is not signed, so Windows may say it "protected your PC" the first time.
 Choose **More info**, then **Run anyway**.
 
-To update, download the new release and unzip it over the old folder (or into a new one).
-Your settings are kept: they live in your user profile, not in the EnbNext folder.
+To update, download the new release and unzip it into a new, empty folder, not over the old
+one. When the new version runs, you can delete the old folder: EnbNext keeps nothing of yours
+in it. Your settings, saved accounts, texture packs, music and chat logs are in your user
+profile. They stay where they are, and the new version uses them.
 
 ### Linux (experimental)
 
@@ -44,6 +46,8 @@ Debian or Ubuntu:
 sudo apt install ffmpeg libsecret-tools
 ```
 
+If EnbNext says it cannot open the folder picker, your desktop has none for it: install `zenity` too.
+
 ## What is different from the original client
 
 - Change resolution, window size and display scaling in the game, without restarting.
@@ -54,6 +58,11 @@ sudo apt install ffmpeg libsecret-tools
   target, fire, dock and wormholes, focus mode with thumbnails of your other clients,
   shared harvesting and your alts' reactors in the group frame. Every option is off until
   you turn it on.
+- **Game files kept up to date.** At the login screen EnbNext looks for new files of the game and
+  installs them, as the Net-7 launcher does. **Repair Game** checks all of them and replaces the
+  damaged ones. **News** shows the page of the Net-7 launcher.
+- **Use target**: one key (the comma, unless you change it) for whatever your target is for: loot,
+  mine, land, dock or jump. For loot and mining, press it again for each item.
 - Settings per section for each character or for all characters at once.
 - Optional texture packs (see below).
 
@@ -63,7 +72,7 @@ Put a pack in its own folder under `TextureOverrides` in your EnbNext settings f
 (`%LOCALAPPDATA%\EnbNext\TextureOverrides\<pack name>` on Windows). A pack holds matching
 `name.tga` and `name.dds` files using the original texture names (DDS: DXT1, DXT3 or DXT5,
 same size as the TGA, with a full mip chain). Choose the pack in **Options > Graphics >
-Textures**. Your game files are never changed.
+Textures**. A pack never changes your game files.
 
 ## Problems and suggestions
 

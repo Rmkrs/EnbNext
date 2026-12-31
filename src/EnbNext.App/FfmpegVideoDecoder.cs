@@ -18,9 +18,16 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
     private readonly Stopwatch _clock = new();
     private readonly MovieAudio? _audio;
     private uint _shown;
+    // Pictures are read into kept buffers: catch-up frames overwrite each other, and neither the published picture
+    // nor the last whole one read is written (a stream that ends mid-frame leaves the last whole one intact).
+    private readonly byte[]?[] _pictures = new byte[3][];
+    private int _published = -1;
+    private ulong _revision;
+    private EnbRetailVideoFrame? _last;
     private bool _ended, _disposed;
 
-    public FfmpegVideoDecoder(EnbRetailVideoEntry entry, bool enableAudio, CancellationToken lifetime, Action<string>? diagnostic)
+    /// <param name="quiet">Asked with each picture: nothing is to be heard now, because another window is in front and the player wants that, or at all.</param>
+    public FfmpegVideoDecoder(EnbRetailVideoEntry entry, bool enableAudio, CancellationToken lifetime, Action<string>? diagnostic, Func<bool> quiet)
     {
         string file = EnbNext.Installation.EnbPathCase.Resolve(Path.GetFullPath(entry.File));
         if (!File.Exists(file)) throw new IOException("The intro movie is not installed.");
@@ -37,7 +44,7 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
         _video = Start("ffmpeg", ["-v", "error", "-nostdin", "-i", file, "-map", "0:v:0", "-f", "rawvideo", "-pix_fmt", "rgb565le", "pipe:1"], diagnostic);
         _pixels = _video.StandardOutput.BaseStream;
         if (enableAudio && Environment.GetEnvironmentVariable("ENB_AUDIO_SILENT") != "1")
-            _audio = new MovieAudio(file, entry.Volume, lifetime, diagnostic);
+            _audio = new MovieAudio(file, entry.Volume, lifetime, diagnostic, quiet);
     }
 
     public EnbRetailVideoFrame Poll()
@@ -48,20 +55,25 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
         if (_ended || _shown >= _total) return Frame(null, true);
         // Frames due so far, the first immediately; catch up by skipping.
         uint due = (uint)Math.Min(uint.MaxValue, Math.Floor(_clock.Elapsed.TotalSeconds * _rate / _divisor) + 1);
-        if (_shown >= due) return Frame(null, false);
-        byte[]? pixels = null;
+        // A frame not due yet shows the last picture: the last frame itself.
+        if (_shown >= due) return _last ?? Frame(null, false);
+        int whole = -1;
         while (_shown < due)
         {
-            byte[] next = new byte[_frameBytes];
-            try { _pixels.ReadExactly(next); }
+            int target = 0;
+            while (target == _published || target == whole) target++;
+            var next = _pictures[target] ??= new byte[_frameBytes];
+            try { lock (next) _pixels.ReadExactly(next); }
             catch (EndOfStreamException) { _ended = true; break; }
-            pixels = next; _shown++;
+            whole = target; _shown++;
         }
-        return pixels is null ? Frame(null, true) : Frame(pixels, false);
+        if (whole < 0) return Frame(null, true);
+        _published = whole;
+        return _last = Frame(_pictures[whole], false, ++_revision);
     }
 
-    private EnbRetailVideoFrame Frame(byte[]? pixels, bool complete) =>
-        new(_width, _height, Math.Max(1, _shown), _total == uint.MaxValue ? _shown : _total, _rate, _divisor, pixels, complete);
+    private EnbRetailVideoFrame Frame(byte[]? pixels, bool complete, ulong revision = 0) =>
+        new(_width, _height, Math.Max(1, _shown), _total == uint.MaxValue ? _shown : _total, _rate, _divisor, pixels, complete) { PixelRevision = revision };
 
     public void Dispose()
     {
@@ -93,34 +105,67 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
         return output;
     }
 
-    /// <summary>The soundtrack, decoded in the background and started at the
-    /// video clock's position once ready.</summary>
+    /// <summary>The soundtrack, streamed from FFmpeg into a short OpenAL buffer queue and started at the video
+    /// clock's position: about three seconds of samples are held at a time, not the whole track.</summary>
     private sealed class MovieAudio : IDisposable
     {
-        private readonly Task<byte[]> _decode;
+        private const int SampleRate = 44100, BytesPerFrame = 4;
+        // A quarter second per buffer: four queued on the device and at most eight read ahead of it.
+        private const int ChunkBytes = SampleRate * BytesPerFrame / 4;
+        private const int DeviceBuffers = 4;
+        private readonly System.Threading.Channels.Channel<(byte[] Data, int Length)> _chunks =
+            System.Threading.Channels.Channel.CreateBounded<(byte[] Data, int Length)>(
+                new System.Threading.Channels.BoundedChannelOptions(8) { SingleReader = true, SingleWriter = true });
+        private readonly CancellationTokenSource _stop;
         private readonly float _gain;
         private readonly Action<string>? _diagnostic;
+        private readonly Func<bool> _quiet;
         private ALContext? _alc;
         private AL? _al;
         private unsafe Device* _device;
         private unsafe Context* _context;
-        private uint _source, _buffer;
+        private uint _source;
+        private readonly uint[] _buffers = new uint[DeviceBuffers];
+        private readonly Stack<uint> _free = new(DeviceBuffers);
+        private long _skip;
         private bool _started, _failed;
 
-        public MovieAudio(string file, int volume, CancellationToken lifetime, Action<string>? diagnostic)
+        public MovieAudio(string file, int volume, CancellationToken lifetime, Action<string>? diagnostic, Func<bool> quiet)
         {
+            _quiet = quiet;
             _gain = Math.Clamp(volume / 32768f, 0f, 1f);
             _diagnostic = diagnostic;
-            _decode = Task.Run(() => DecodeAsync(file, lifetime, diagnostic), lifetime);
+            _stop = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
+            var writer = _chunks.Writer;
+            var stop = _stop.Token;
+            _ = Task.Run(() => ReadAsync(file, writer, stop, diagnostic));
         }
 
-        private static async Task<byte[]> DecodeAsync(string file, CancellationToken lifetime, Action<string>? diagnostic)
+        private static async Task ReadAsync(string file, System.Threading.Channels.ChannelWriter<(byte[] Data, int Length)> writer,
+            CancellationToken stop, Action<string>? diagnostic)
         {
-            using var process = Start("ffmpeg", ["-v", "error", "-nostdin", "-i", file, "-map", "0:a:0", "-f", "s16le", "-ac", "2", "-ar", "44100", "pipe:1"], diagnostic);
-            using var pcm = new MemoryStream();
-            await process.StandardOutput.BaseStream.CopyToAsync(pcm, lifetime);
-            await process.WaitForExitAsync(lifetime);
-            return pcm.ToArray();
+            Exception? failure = null;
+            try
+            {
+                using var process = Start("ffmpeg", ["-v", "error", "-nostdin", "-i", file, "-map", "0:a:0", "-f", "s16le", "-ac", "2", "-ar", "44100", "pipe:1"], diagnostic);
+                try
+                {
+                    var stream = process.StandardOutput.BaseStream;
+                    while (true)
+                    {
+                        byte[] chunk = System.Buffers.ArrayPool<byte>.Shared.Rent(ChunkBytes);
+                        // Only the last chunk can be short; it ends on a whole sample frame.
+                        int length = await stream.ReadAtLeastAsync(chunk.AsMemory(0, ChunkBytes), ChunkBytes, throwOnEndOfStream: false, stop);
+                        length -= length % BytesPerFrame;
+                        if (length == 0) { System.Buffers.ArrayPool<byte>.Shared.Return(chunk); break; }
+                        await writer.WriteAsync((chunk, length), stop);
+                    }
+                }
+                finally { try { if (!process.HasExited) process.Kill(); } catch (InvalidOperationException) { } }
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex) when (ex is IOException or InvalidOperationException) { failure = ex; }
+            writer.TryComplete(failure);
         }
 
         public unsafe void Update(TimeSpan position)
@@ -128,27 +173,49 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
             if (_failed) return;
             try
             {
+                var reader = _chunks.Reader;
                 if (!_started)
                 {
-                    if (!_decode.IsCompleted) return;
+                    if (!reader.TryPeek(out _))
+                    {
+                        if (reader.Completion.IsCompleted)
+                        {
+                            _failed = true;
+                            if (reader.Completion.Exception is { } error) throw error;
+                        }
+                        return;
+                    }
                     _started = true;
-                    byte[] pcm = _decode.Result;
-                    if (pcm.Length == 0) return;
                     _alc = ALContext.GetApi(soft: true);
                     _al = AL.GetApi(soft: true);
                     _device = _alc.OpenDevice("");
                     if (_device == null) throw new IOException("No audio output device.");
                     _context = _alc.CreateContext(_device, null);
                     if (_context == null || !_alc.MakeContextCurrent(_context)) throw new IOException("No audio context.");
-                    _buffer = _al.GenBuffer();
-                    fixed (byte* data = pcm) _al.BufferData(_buffer, BufferFormat.Stereo16, data, pcm.Length, 44100);
+                    for (int i = 0; i < DeviceBuffers; i++) _free.Push(_buffers[i] = _al.GenBuffer());
                     _source = _al.GenSource();
-                    _al.SetSourceProperty(_source, SourceInteger.Buffer, (int)_buffer);
-                    _al.SetSourceProperty(_source, SourceFloat.SecOffset, (float)position.TotalSeconds);
-                    _al.SetSourceProperty(_source, SourceFloat.Gain, Gain());
-                    _al.SourcePlay(_source);
+                    // The soundtrack starts where the video clock is: the samples before it are dropped as they arrive.
+                    _skip = (long)(position.TotalSeconds * SampleRate) * BytesPerFrame;
                 }
-                else if (_al is not null && _source != 0) _al.SetSourceProperty(_source, SourceFloat.Gain, Gain());
+                var al = _al!;
+                al.GetSourceProperty(_source, GetSourceInteger.BuffersProcessed, out int processed);
+                while (processed-- > 0) { uint released = 0; al.SourceUnqueueBuffers(_source, 1, &released); _free.Push(released); }
+                while (_free.Count > 0 && reader.TryRead(out var chunk))
+                {
+                    int offset = 0;
+                    if (_skip > 0) { offset = (int)Math.Min(_skip, chunk.Length); _skip -= offset; }
+                    if (offset < chunk.Length)
+                    {
+                        uint buffer = _free.Pop();
+                        fixed (byte* data = chunk.Data) al.BufferData(buffer, BufferFormat.Stereo16, data + offset, chunk.Length - offset, SampleRate);
+                        al.SourceQueueBuffers(_source, 1, &buffer);
+                    }
+                    System.Buffers.ArrayPool<byte>.Shared.Return(chunk.Data);
+                }
+                al.SetSourceProperty(_source, SourceFloat.Gain, Gain());
+                al.GetSourceProperty(_source, GetSourceInteger.BuffersQueued, out int queued);
+                al.GetSourceProperty(_source, GetSourceInteger.SourceState, out int state);
+                if (queued > 0 && state != (int)SourceState.Playing) al.SourcePlay(_source);
             }
             catch (Exception ex) when (ex is IOException or InvalidOperationException or AggregateException or DllNotFoundException)
             {
@@ -158,16 +225,18 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
             }
         }
 
-        private float Gain() => EnbNext.Engine.LiveWorldOpenAlAudio.FocusMuted || Environment.GetEnvironmentVariable("ENB_AUDIO_MUTE_OUTPUT") == "1" ? 0f : _gain;
+        private float Gain() => _quiet() ? 0f : _gain;
 
         private unsafe void Release()
         {
             if (_al is not null && _alc is not null && _context != null && _alc.MakeContextCurrent(_context))
             {
                 if (_source != 0) { _al.SourceStop(_source); _al.DeleteSource(_source); }
-                if (_buffer != 0) _al.DeleteBuffer(_buffer);
+                foreach (uint buffer in _buffers) if (buffer != 0) _al.DeleteBuffer(buffer);
             }
-            _source = _buffer = 0;
+            _source = 0;
+            Array.Clear(_buffers);
+            _free.Clear();
             if (_alc is not null)
             {
                 _alc.MakeContextCurrent(null);
@@ -178,6 +247,12 @@ internal sealed class FfmpegVideoDecoder : IEnbRetailVideoDecoder
             _al?.Dispose(); _alc?.Dispose(); _al = null; _alc = null;
         }
 
-        public void Dispose() => Release();
+        public void Dispose()
+        {
+            _stop.Cancel();
+            Release();
+            while (_chunks.Reader.TryRead(out var chunk)) System.Buffers.ArrayPool<byte>.Shared.Return(chunk.Data);
+            _stop.Dispose();
+        }
     }
 }

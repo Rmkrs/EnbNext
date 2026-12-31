@@ -2,20 +2,6 @@ using System.Diagnostics;
 
 namespace EnbNext.Engine;
 
-// The world callback's start-to-start QPC clock, shared by replay receipts and
-// the optional title counter. Scanner and overlay callbacks do not publish here.
-internal static class FrameIntervalClock
-{
-    internal static event Action<long>? FrameStarted;
-    internal static bool IsObserved => FrameStarted is not null;
-    internal static long BeginFrame()
-    {
-        long timestamp=Stopwatch.GetTimestamp();
-        FrameStarted?.Invoke(timestamp);
-        return timestamp;
-    }
-}
-
 internal sealed class FrameTitleAverage
 {
     private long start;

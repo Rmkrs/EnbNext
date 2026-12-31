@@ -1,0 +1,171 @@
+== TheArrowIsTodays
+--
+> "0"
+  EnbOwnArrow 602,171 76x42
+  icon "" 602,171 64x64 #FFFFFF in 602,171 64x21
+  icon "" 666,150 64x64 #FFFFFF in 666,171 12x21
+  icon "" 611,192 64x64 #4CFF4C in 611,192 58x21
+  place 1/0 602,171 76x42 None
+- 2
+- EnbUiRect(X 602, Y 171, Width 76, Height 42)
+> "1"
+  EnbOwnArrow 377,136 526x156
+  picture 64x64 #adc44c34f17f 584,136 112x112
+  icon "" 377,250 128x128 #FFFFFF in 377,250 128x21
+  icon "" 505,229 128x128 #FFFFFF in 505,250 128x21
+  icon "" 633,208 128x128 #FFFFFF in 633,250 128x21
+  icon "" 761,187 128x128 #FFFFFF in 761,250 128x21
+  icon "" 889,166 128x128 #FFFFFF in 889,250 14x21
+  icon "" 605,271 64x64 #FFED00 in 605,271 42x21
+  picture 24x16 #eaaa290a6e56 653,274 22x15
+  place 1/0 377,136 526x156 None
+- EnbUiRect(X 584, Y 136, Width 112, Height 112)
+- EnbUiRect(X 653, Y 274, Width 22, Height 15)
+- 2
+- EnbUiRect(X 377, Y 136, Width 526, Height 156)
+> "2"
+  EnbOwnArrow 592.4,144.4 95.2x160.6
+  picture 64x64 #84c8a1bc7ede 592.4,144.4 95.2x95.2
+  icon "" 606,242 128x128 #FFFFFF in 606,242 68x21
+  icon "" 605,263 64x64 #FFED00 in 605,263 42x21
+  picture 24x16 #1c7b4808357b 653,266 22x15
+  icon "" 596,284 64x64 #FFFFFF in 596,284 64x21
+  icon "" 660,263 64x64 #FFFFFF in 660,284 24x21
+  place 1/0 592.4,144.4 95.2x160.6 None
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 95.2)
+- EnbUiRect(X 653, Y 266, Width 22, Height 15)
+- 3
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 160.6)
+> "3"
+  EnbOwnArrow 598,150 84x125
+  picture 64x64 #71a3431ed9ad 598,150 84x84
+  icon "" 606,236 128x128 #FFFFFF in 606,236 68x21
+  picture 24x16 #37005d317a5c 629,260 22x15
+  place 1/0 598,150 84x125 None
+- EnbUiRect(X 598, Y 150, Width 84, Height 84)
+- EnbUiRect(X 629, Y 260, Width 22, Height 15)
+- 1
+- EnbUiRect(X 598, Y 150, Width 84, Height 125)
+* "4" 6 #0f584d366e4f
+- EnbUiRect(X 609.2, Y 161.2, Width 61.6, Height 61.6)
+- EnbUiRect(X 629, Y 249, Width 22, Height 15)
+- 2
+- EnbUiRect(X 602, Y 161.2, Width 76, Height 123.8)
+* "5" 8 #f3f9aa352604
+- 2
+- EnbUiRect(X 377, Y 171, Width 526, Height 42)
+* "6" 4 #26f40a7da1cc
+- 2
+- EnbUiRect(X 606, Y 171, Width 68, Height 42)
+* "7" 7 #b2bbcb33f17e
+- EnbUiRect(X 598, Y 150, Width 84, Height 84)
+- EnbUiRect(X 629, Y 260, Width 22, Height 15)
+- 2
+- EnbUiRect(X 591, Y 150, Width 98, Height 146)
+* "8" 8 #d44e4f51833d
+- EnbUiRect(X 595.2, Y 147.2, Width 89.6, Height 89.6)
+- EnbUiRect(X 653, Y 263, Width 22, Height 15)
+- 3
+- EnbUiRect(X 594, Y 147.2, Width 91, Height 154.8)
+* "9" 9 #71d1f087853b
+- EnbUiRect(X 586.8, Y 138.8, Width 106.4, Height 106.4)
+- EnbUiRect(X 629, Y 271, Width 22, Height 15)
+- 1
+- EnbUiRect(X 377, Y 138.8, Width 526, Height 147.2)
+* "10" 4 #7601702ab491
+- 2
+- EnbUiRect(X 600.8, Y 171, Width 78.4, Height 42)
+* "11" 5 #4772a969a969
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 95.2)
+- EnbUiRect(X 629, Y 266, Width 22, Height 15)
+- 1
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 136.6)
+* "12" 6 #42cb41c87199
+- EnbUiRect(X 612, Y 164, Width 56, Height 56)
+- EnbUiRect(X 653, Y 246, Width 22, Height 15)
+- 2
+- EnbUiRect(X 602, Y 164, Width 76, Height 100)
+* "13" 8 #386b9e3782ee
+- 2
+- EnbUiRect(X 372, Y 171, Width 536, Height 42)
+* "14" 6 #39f303cd3dca
+- EnbUiRect(X 603.6, Y 155.6, Width 72.8, Height 72.8)
+- EnbUiRect(X 651.5, Y 254, Width 22, Height 15)
+- 2
+- EnbUiRect(X 601, Y 155.6, Width 78, Height 116.4)
+* "15" 4 #1b4ed48c2d8d
+- 2
+- EnbUiRect(X 601, Y 171, Width 78, Height 42)
+* "16" 8 #8ff0012afd87
+- EnbUiRect(X 609.2, Y 161.2, Width 61.6, Height 61.6)
+- EnbUiRect(X 653, Y 249, Width 22, Height 15)
+- 3
+- EnbUiRect(X 591, Y 161.2, Width 98, Height 126.8)
+* "17" 9 #054fa7e22da7
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 95.2)
+- EnbUiRect(X 629, Y 266, Width 22, Height 15)
+- 1
+- EnbUiRect(X 372, Y 144.4, Width 536, Height 136.6)
+* "18" 7 #fccf68053404
+- EnbUiRect(X 595.2, Y 147.2, Width 89.6, Height 89.6)
+- EnbUiRect(X 629, Y 263, Width 22, Height 15)
+- 2
+- EnbUiRect(X 590, Y 147.2, Width 101, Height 151.8)
+* "19" 8 #31aee06b69bc
+- EnbUiRect(X 626, Y 178, Width 28, Height 28)
+- EnbUiRect(X 651.5, Y 232, Width 22, Height 15)
+- 3
+- EnbUiRect(X 590, Y 178, Width 101, Height 93)
+* "20" 4 #05571674b60a
+- 2
+- EnbUiRect(X 602, Y 171, Width 76, Height 42)
+* "21" 12 #a77f85a365eb
+- EnbUiRect(X 586.8, Y 138.8, Width 106.4, Height 106.4)
+- EnbUiRect(X 653, Y 271, Width 22, Height 15)
+- 3
+- EnbUiRect(X 372, Y 138.8, Width 536, Height 171.2)
+* "22" 6 #6cc1524ada99
+- EnbUiRect(X 617.6, Y 169.6, Width 44.8, Height 44.8)
+- EnbUiRect(X 653, Y 240, Width 22, Height 15)
+- 2
+- EnbUiRect(X 601, Y 169.6, Width 78, Height 88.4)
+* "23" 6 #852b643eeeef
+- EnbUiRect(X 592.4, Y 144.4, Width 95.2, Height 95.2)
+- EnbUiRect(X 653, Y 266, Width 22, Height 15)
+* "24" 8 #1be6e6166f50
+* "25" 8 #63627496c350
+* "26" 8 #610c54fd58ea
+* "27" 4 #8dfbc751215d
+* "28" 5 #8e4995bab4b7
+* "29" 9 #e82b43417ede
+* "30" 4 #35960ead56e8
+* "31" 5 #9784d9eeef12
+* "32" 6 #35647ca7fa77
+* "33" 12 #fbb682c42702
+* "34" 4 #3c2bf0b4f015
+* "35" 4 #1b4ed48c2d8d
+* "36" 7 #36cc29b25976
+* "37" 10 #a6486946237a
+* "38" 8 #178938e33dfd
+* "39" 6 #da6e2385ed20
+* "40" 4 #a83fc56fc793
+* "41" 8 #386b9e3782ee
+* "42" 8 #37d3b88fa0d2
+* "43" 7 #fc9bab5c7891
+* "44" 8 #2be3d060e763
+* "45" 8 #63627496c350
+* "46" 8 #16fce1c31733
+* "47" 7 #44481ff093c8
+* "48" 4 #c454668ffc8e
+* "49" 11 #5c0a7a631f8c
+* "50" 4 #1b4ed48c2d8d
+* "51" 7 #ef7969ca7983
+* "52" 5 #3cd8e3fc46cc
+* "53" 11 #9c629dc5c550
+* "54" 8 #a095f8b24754
+* "55" 4 #3c2bf0b4f015
+* "56" 8 #c1e13eeedd37
+* "57" 9 #9be37c43ec9e
+* "58" 7 #c60dece83891
+* "59" 5 #115b771b4472
+- 124 more #bedff0a6b921

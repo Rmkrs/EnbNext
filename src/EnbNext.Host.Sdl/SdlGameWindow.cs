@@ -94,8 +94,6 @@ internal sealed unsafe class SdlGameWindow : IDisposable
     }
     /// <summary>Windows: the graphics card presentation runs on (its DXGI LUID). Null where the system picks the card at start.</summary>
     internal long? AdapterLuid=>device?.AdapterLuid;
-    /// <summary>Windows: the card asked for, null for the one Windows picks for this program.</summary>
-    internal long? RequestedAdapterLuid=>device?.RequestedLuid;
     internal bool CanSwitchAdapter=>device is not null;
     /// <summary>Moves presentation to another graphics card (null: the one Windows picks), keeping the window. Every GL
     /// object must be released before and created again after, also when this throws: the previous card is then back.
@@ -103,7 +101,18 @@ internal sealed unsafe class SdlGameWindow : IDisposable
     internal void SwitchAdapter(long? luid)
     {
         var device=this.device??throw new InvalidOperationException("This system chooses the graphics card when EnbNext starts.");
+        EnbOpenGlFrameQueue.Release(Gl);
         try{device.Switch(luid);}finally{Attach();}
+    }
+    /// <summary>Windows: the graphics device is gone, and with it every GL object, or its frame queue has failed: a wait that ends in
+    /// an error lets no frame through any more until there is a new context. Linux tells nothing of it here.</summary>
+    internal bool DeviceLost=>device is {} current&&(current.Lost||Gl is not null&&EnbOpenGlFrameQueue.HasFailed(Gl));
+    /// <summary>Windows: a new device on the card (null: the one Windows picks) in place of a lost one; <see cref="Gl"/> is a new
+    /// instance afterwards. A failure leaves the window without a device, which is <see cref="DeviceLost"/> still.</summary>
+    internal void RemakeDevice(long? luid)
+    {
+        EnbOpenGlFrameQueue.Release(Gl,contextLost:true);
+        device!.Remake(luid);Attach();
     }
     /// <summary>A GL or EGL entry point of the presenting context (the browser's texture import resolves through this).</summary>
     internal nint ProcAddress(string name)=>device is not null?device.ProcAddress(name):
@@ -130,13 +139,43 @@ internal sealed unsafe class SdlGameWindow : IDisposable
     /// <summary>Places the window in screen coordinates (as display bounds report them).</summary>
     internal void Place(int x,int y,int width,int height){Position(x,y);NativePins.Check(SDL_SetWindowSize(window,width,height),"window size");}
     internal double PixelDensity=>SDL_GetWindowPixelDensity(window);
-    internal void SetFullscreen(bool value)=>NativePins.Check(SDL_SetWindowFullscreen(window,value),"fullscreen");
+    /// <summary>The title of the frame, in screen coordinates; 0 where the system does not say it.</summary>
+    internal int TitleHeight{get{int top,left,bottom,right;return SDL_GetWindowBordersSize(window,&top,&left,&bottom,&right)?Math.Max(0,top):0;}}
+    // The system may do it later: who asks for the size behind it wants the new one.
+    internal void SetFullscreen(bool value){NativePins.Check(SDL_SetWindowFullscreen(window,value),"fullscreen");if(!Held)SDL_SyncWindow(window);}
+    /// <summary>A turn comes from inside a loop of Windows' own (<see cref="WindowsHold"/>): nobody may ask for its messages then.</summary>
+    internal bool Held{get;set;}
+    /// <summary>The next event that is there already.</summary>
+    internal bool Take(out SDL_Event value){SDL_Event e;bool found=SDL_PeepEvents(&e,1,SDL_EventAction.SDL_GETEVENT,(uint)SDL_EventType.SDL_EVENT_FIRST,(uint)SDL_EventType.SDL_EVENT_LAST)>0;value=e;return found;}
     internal void Maximize()=>NativePins.Check(SDL_MaximizeWindow(window),"maximize");
     internal void Restore()=>NativePins.Check(SDL_RestoreWindow(window),"restore");
     internal void Position(int x,int y){if(placeable)NativePins.Check(SDL_SetWindowPosition(window,x,y),"window position");}
     internal (int X,int Y) Position(){int x,y;NativePins.Check(SDL_GetWindowPosition(window,&x,&y),"window position");return(x,y);}
     internal void Title(string value)=>NativePins.Check(SDL_SetWindowTitle(window,value),"window title");
     internal void Show()=>NativePins.Check(SDL_ShowWindow(window),"show window");
+    /// <summary>Shown without the front and the keys, behind the window the player is in.</summary>
+    internal void ShowQuietly()
+    {
+        SDL_SetHint("SDL_WINDOW_ACTIVATE_WHEN_SHOWN","0");
+        try{Show();}finally{SDL_SetHint("SDL_WINDOW_ACTIVATE_WHEN_SHOWN","1");}
+        if(OperatingSystem.IsWindows()&&GetForegroundWindow() is var front and not 0&&front!=NativeHandle)SetWindowPos(NativeHandle,front,0,0,0,0,OnlyOrder);
+    }
+    /// <summary>Over the other windows; the keys stay where they are.</summary>
+    internal void Above(){if(OperatingSystem.IsWindows())SetWindowPos(NativeHandle,0,0,0,0,0,OnlyOrder);else Raise();}
+    private const uint OnlyOrder=0x13; // no size, no place, no activation
+    [DllImport("user32.dll")] private static extern int SetWindowPos(nint window,nint after,int x,int y,int width,int height,uint flags);
+    /// <summary>Windows: the window is there, with its place, its size and its state, and nobody sees it; and seen again, with what was drawn last. SDL makes a window full screen or maximized only when it is shown, so without this the first picture
+    /// of such a window has the size it had before. False: this system cannot.</summary>
+    internal bool Cloak(bool on)
+    {
+        if(!OperatingSystem.IsWindows())return false;
+        if(!on)DwmFlush();
+        int value=on?1:0;return DwmSetWindowAttribute(NativeHandle,13,&value,4)>=0;
+    }
+    [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(nint window,int attribute,void* value,int size);
+    [DllImport("dwmapi.dll")] private static extern int DwmFlush();
+    /// <summary>What was asked of the window has been done.</summary>
+    internal void Settle(){if(!Held)SDL_SyncWindow(window);RefreshSize();}
     /// <summary>Uses EnbNext's icon (a PNG next to the program) for the window and taskbar. A missing or unreadable icon keeps the default.</summary>
     internal void SetIcon(string path)
     {
@@ -153,42 +192,24 @@ internal sealed unsafe class SdlGameWindow : IDisposable
     }
     internal void Hide()=>SDL_HideWindow(window);
     internal void Raise()=>NativePins.Check(SDL_RaiseWindow(window),"raise window");
-    internal void Clipboard(string value)=>NativePins.Check(SDL_SetClipboardText(value),"clipboard");
     internal void Message(string title,string message)=>NativePins.Check(SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR,title,message,window),"message box");
     internal bool Poll(out SDL_Event value){SDL_Event e;bool found=SDL_PollEvent(&e);value=e;return found;}
-    internal SDL_Event UiEvent(SDL_Event e)=>SdlWindowCoordinates.ToUi(window,e,Scale);
+    /// <summary>Reads what the system has for the window, without taking anything out of the queue: is it asked to close?</summary>
+    internal bool CloseRequested(){SDL_PumpEvents();return SDL_HasEvent((uint)SDL_EventType.SDL_EVENT_QUIT)||SDL_HasEvent((uint)SDL_EventType.SDL_EVENT_WINDOW_CLOSE_REQUESTED);}
     internal void Clear(){Gl.BindFramebuffer(0x8d40,0);Gl.Viewport(0,0,PixelWidth,PixelHeight);Gl.Disable(0x0c11);Gl.ClearColor(0,0,0,1);Gl.Clear(0x4000);}
     internal void Swap(){if(device is not null)device.Swap();else NativePins.Check(SDL_GL_SwapWindow(window),"swap");}
     internal static void SleepUntil(long deadline)
     {
-        long remaining=deadline-Stopwatch.GetTimestamp();
-        if(remaining>0)SDL_DelayNS((ulong)(remaining*(1_000_000_000d/Stopwatch.Frequency)));
+        // Never before it: a turn is not to be shorter than was asked for.
+        for(long remaining;(remaining=deadline-Stopwatch.GetTimestamp())>0;)SDL_DelayNS((ulong)Math.Ceiling(remaining*(1_000_000_000d/Stopwatch.Frequency)));
     }
     public void Dispose()
     {
         if(disposed)return;disposed=true;
+        if(Gl is not null)EnbOpenGlFrameQueue.Release(Gl);
         device?.Dispose();device=null;
         if(context!=null){SDL_GL_DestroyContext(context);context=null;}
         if(window!=null){SDL_DestroyWindow(window);window=null;}
         if(initialized){SDL_Quit();initialized=false;}
-    }
-}
-
-// SDL window units differ from pixels on high-density platforms. UI units are
-// pixels / display scale; see SDL3/README-highdpi. Keep sampling, events and warps symmetric.
-internal static unsafe class SdlWindowCoordinates
-{
-    internal static EnbUiPoint ToUi(SDL_Window* window,EnbUiPoint point,double scale){double factor=SDL_GetWindowPixelDensity(window)/scale;return new(point.X*factor,point.Y*factor);}
-    internal static EnbUiPoint ToWindow(SDL_Window* window,EnbUiPoint point,double scale){double factor=scale/SDL_GetWindowPixelDensity(window);return new(point.X*factor,point.Y*factor);}
-    internal static SDL_Event ToUi(SDL_Window* window,SDL_Event e,double scale)
-    {
-        float factor=(float)(SDL_GetWindowPixelDensity(window)/scale);
-        switch((SDL_EventType)e.type)
-        {
-            case SDL_EventType.SDL_EVENT_MOUSE_MOTION:e.motion.x*=factor;e.motion.y*=factor;e.motion.xrel*=factor;e.motion.yrel*=factor;break;
-            case SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN:case SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP:e.button.x*=factor;e.button.y*=factor;break;
-            case SDL_EventType.SDL_EVENT_MOUSE_WHEEL:e.wheel.mouse_x*=factor;e.wheel.mouse_y*=factor;break;
-        }
-        return e;
     }
 }

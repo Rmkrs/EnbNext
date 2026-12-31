@@ -7,7 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\EnbNext.Assets\EnbNext.Assets.csproj" />
-    <ProjectReference Include="..\EnbNext.Protocol\EnbNext.Protocol.csproj" />
     <ProjectReference Include="..\EnbNext.Presentation\EnbNext.Presentation.csproj" />
     <ProjectReference Include="..\EnbNext.Net7\EnbNext.Net7.csproj" />
   </ItemGroup>

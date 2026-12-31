@@ -1,0 +1,1778 @@
+== KeysOfOneFrameAreAllHeard
+--
+- "a text of 403 #5e86f408ccd5"
+- ("sixty lines", 1)
+> "sixty lines"
+  EnbOwnLog 294,177 435x324.5
+  frame Window 294,177 435x324.5 by 0.75
+  picture 78x18 #41a56b95c8d1 298,185 78x18
+  picture 18x18 #a37277aab3a5 704,184 18x18
+  picture 60x18 #61155d7a1553 302,206 60x18 opacity 0.55
+  picture 48x17 #d82578b52cbf 308,207 48x17
+  picture 30x17 #4ae521af2ffd 368,207 30x17
+  frame Info 400.5,205.5 39x18 by 0.75
+  picture 10x17 #8e9411815b1c 415,207 10x17
+  picture 35x17 #dd31328825aa 442,207 35x17
+  picture 40x18 #d4b821048425 484,206 40x18
+  picture 28x17 #9ac4a0fd35fd 490,207 28x17
+  picture 73x18 #f457dbd7eba9 648,206 73x18
+  picture 61x17 #8cfd661bbbf9 654,207 61x17
+  frame Info 301.5,229.5 420x247.5 by 0.75
+  picture 36x17 #7e9095b1016c 306,233 36x17
+  picture 42x17 #f18589ca0203 306,248 42x17
+  picture 47x17 #16115a893f2b 306,263 47x17
+  picture 53x17 #42d6e269d0c4 306,278 53x17
+  picture 59x17 #2b8c945b8f6e 306,293 59x17
+  picture 24x17 #99b3736ed6c0 306,308 24x17
+  picture 30x17 #3bffdcda2eb5 306,323 30x17
+  picture 33x17 #1c009ff383ad 306,338 33x17
+  picture 41x17 #eda98bdaa024 306,353 41x17
+  picture 47x17 #87a326cbb0d3 306,368 47x17
+  picture 53x17 #ac05d1c38536 306,383 53x17
+  picture 59x17 #57a4ef5af7c6 306,398 59x17
+  picture 23x17 #4229055cb02f 306,413 23x17
+  picture 29x17 #5e6cb2465fe5 306,428 29x17
+  picture 36x17 #63293856a5a7 306,443 36x17
+  picture 41x17 #93978d002365 306,458 41x17
+  picture 1x1 #ae47bd5306d6 344,460 1x12
+  picture 6x244 #0a5c8792987a 714,232 6x244
+  picture 6x65 #cea6f6b2ac8a 714,411 6x65
+  picture 98x15 #42a72f7a9d47 626,480 98x15
+  place -1/0 294,177 435x324.5 None
+  place -2/0 703.5,184.5 18x18 None "Close"
+  place 1/2 302,206 60x18 None "Save this page and turn to the previous one."
+  place 2/0 400.5,205.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 484,206 40x18 None "Save this page and turn to the next one."
+  place 1/4 648,206 73x18 None "Write today's date at the caret."
+  place 3/0 301.5,229.5 420x247.5 None ""
+  place -5/0 712,232 10x244 None
+  place -6/0 712,411 10x65 None
+- 3
+- 31
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a text of 21 #b3c11ce7233c"
+- EnbUiRect(X 712, Y 232, Width 10, Height 244)
+- "a text of 21 #5b59ec0f298e"
+- EnbUiRect(X 712, Y 411, Width 10, Height 65)
+- "a text of 403 #5e86f408ccd5"
+- ("three up", 1)
+> "three up"
+  =31
+  picture 1x1 #ae47bd5306d6 326,415 1x12
+  =12
+- 3
+- 31
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a text of 21 #b3c11ce7233c"
+- EnbUiRect(X 712, Y 232, Width 10, Height 244)
+- "a text of 21 #5b59ec0f298e"
+- EnbUiRect(X 712, Y 411, Width 10, Height 65)
+> "a page up and two down"
+  =15
+  picture 57x17 #57593bc63f70 306,233 57x17
+  picture 24x17 #51700bb5d882 306,248 24x17
+  picture 30x17 #633b901f876d 306,263 30x17
+  picture 36x17 #7e9095b1016c 306,278 36x17
+  picture 42x17 #f18589ca0203 306,293 42x17
+  picture 47x17 #16115a893f2b 306,308 47x17
+  picture 53x17 #42d6e269d0c4 306,323 53x17
+  picture 59x17 #2b8c945b8f6e 306,338 59x17
+  picture 24x17 #99b3736ed6c0 306,353 24x17
+  picture 30x17 #3bffdcda2eb5 306,368 30x17
+  picture 33x17 #1c009ff383ad 306,383 33x17
+  picture 41x17 #eda98bdaa024 306,398 41x17
+  picture 47x17 #87a326cbb0d3 306,413 47x17
+  picture 53x17 #ac05d1c38536 306,428 53x17
+  picture 59x17 #57a4ef5af7c6 306,443 59x17
+  picture 23x17 #4229055cb02f 306,458 23x17
+  picture 1x1 #ae47bd5306d6 327,265 1x12
+  =1
+  picture 6x65 #cea6f6b2ac8a 714,399 6x65
+  =9
+  place -6/0 712,399 10x65 None
+> "a letter and up"
+  =17
+  picture 35x17 #5d3361e066dc 306,263 35x17
+  =13
+  picture 1x1 #ae47bd5306d6 327,235 1x12
+  =2
+  picture 98x15 #8c3cabc1d17b 626,480 98x15
+  =9
+* "a new line and up" 44 #1b7099cc0ebc
+* "taken away and down" 44 #7b7a7b50ae2f
+* "left and up" 44 #3ab65e09c29f
+* "two pages up and one down" 44 #b8ba68aa6d9a
+* "to the end" 44 #a7b012e0b867
+* "scrolled away" 43 #b00f9b231e17
+* "up twice from there" 44 #e7d6e07bb002
+* "the first line" 44 #cc1cd8f26c7b
+* "longer than the window" 44 #1a92ca7a08dd
+* "a new line and a click" 44 #59ab1836942b
+* "to the end again" 44 #0ba5d8e1c5d0
+* "the last letter" 44 #dfc8e062e2a9
+* "before the last letter" 44 #951459d8b3ce
+* "another last letter" 44 #c0917d2e9360
+* "another once more" 44 #b663bac725ef
+- 680 more #148212e3e0c7
+== LongPagesAreAsToday
+--
+- "a0\na1\na2\na3\na4\na5\na6\na7\na8\na9\na10\na11\na12\na13\na14\na15\na16\na17\na18\na19\na20\na21\na22\na23\na24\na25\na26\na27\na28\na29\na30\na31\na32\na33\na34\na35\na36\na37\na38\na39\na40\na41\na42\na43\na44\na45\na46\na47\na48\na49\na50\na51\na52\na53\na54\na55\na56\na57\na58\na59"
+- ("sixty lines", 1)
+> "sixty lines"
+  EnbOwnLog 192,116 435x324.5
+  frame Window 192,116 435x324.5 by 0.75
+  picture 96x21 #7b371cf00069 196.8,124.8 76.8x16.8
+  picture 22x22 #ec192853a134 601.6,123.2 17.6x17.6
+  picture 75x22 #6b36ea258b91 199.2,144.8 60x17.6 opacity 0.55
+  picture 58x20 #05f152fe1c7e 206.4,146.4 46.4x16
+  picture 36x20 #d36733552be1 266.4,146.4 28.8x16
+  frame Info 298.5,144.5 39x18 by 0.75
+  picture 11x20 #b89c64a9ac2a 313.6,146.4 8.8x16
+  picture 42x20 #51e5273091cd 340.8,146.4 33.6x16
+  picture 50x22 #4c22336b55f1 381.6,144.8 40x17.6
+  picture 34x20 #9beeee0ec43d 388,146.4 27.2x16
+  picture 91x22 #828a5acb5b4a 546.4,144.8 72.8x17.6
+  picture 75x20 #f322c578603f 552.8,146.4 60x16
+  frame Info 199.5,168.5 420x247.5 by 0.75
+  picture 28x20 #d8e5d7496e1d 204.8,172 22.4x16
+  picture 28x20 #987c4e7ef188 204.8,187.2 22.4x16
+  picture 28x20 #a4bfad2c8299 204.8,202.4 22.4x16
+  picture 28x20 #fdcea338101c 204.8,217.6 22.4x16
+  picture 28x20 #ebb6fa502f95 204.8,232 22.4x16
+  picture 28x20 #a3ac1b1327e0 204.8,247.2 22.4x16
+  picture 28x20 #d971f3f82e3a 204.8,262.4 22.4x16
+  picture 25x20 #c1a0a1a7d32b 204.8,277.6 20x16
+  picture 27x20 #b825326d2aaa 204.8,292 21.6x16
+  picture 28x20 #633844554e65 204.8,307.2 22.4x16
+  picture 28x20 #ca3c3d220508 204.8,322.4 22.4x16
+  picture 28x20 #7bd951494deb 204.8,337.6 22.4x16
+  picture 27x20 #dab978e93564 204.8,352 21.6x16
+  picture 27x20 #4fa2c58d60f6 204.8,367.2 21.6x16
+  picture 28x20 #e68d00126388 204.8,382.4 22.4x16
+  picture 27x20 #32217cafe94d 204.8,397.6 21.6x16
+  picture 1x1 #ae47bd5306d6 224,398.4 0.8x12
+  picture 8x304 #f978ec5257aa 611.2,170.4 6.4x243.2
+  picture 8x81 #0a025f9ef3d9 611.2,348.8 6.4x64.8
+  picture 119x18 #1a2998752052 526.4,420 95.2x14.4
+  place -1/0 192,116 435x324.5 None
+  place -2/0 601.5,123.5 18x18 None "Close"
+  place 1/2 199.2,144.8 60x17.6 None "Save this page and turn to the previous one."
+  place 2/0 298.5,144.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 381.6,144.8 40x17.6 None "Save this page and turn to the next one."
+  place 1/4 546.4,144.8 72.8x17.6 None "Write today's date at the caret."
+  place 3/0 199.5,168.5 420x247.5 None ""
+  place -5/0 609.2,170.4 10.4x243.2 None
+  place -6/0 609.2,348.8 10.4x64.8 None
+- 3
+- 31
+- "mlog/frame"
+- EnbUiRect(X 192, Y 116, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 601.5, Y 123.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 199.2, Y 144.8, Width 60, Height 17.6)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 298.5, Y 144.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 381.6, Y 144.8, Width 40, Height 17.6)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 546.4, Y 144.8, Width 72.8, Height 17.6)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 199.5, Y 168.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a text of 21 #b3c11ce7233c"
+- EnbUiRect(X 609.2, Y 170.4, Width 10.4, Height 243.2)
+- "a text of 21 #5b59ec0f298e"
+- EnbUiRect(X 609.2, Y 348.8, Width 10.4, Height 64.8)
+- ""
+- ("the next page", 2)
+> "the next page"
+  =4
+  picture 75x22 #6b36ea258b91 199.2,144.8 60x17.6
+  picture 58x20 #c7cc1ff674db 206.4,146.4 46.4x16
+  =2
+  picture 13x20 #c12033a78cf2 312.8,146.4 10.4x16
+  =6
+  picture 1x1 #ae47bd5306d6 207.2,173.6 0.8x12
+  picture 108x18 #dfe41275fc64 535.2,420 86.4x14.4
+  place -1/0 192,116 435x324.5 None
+  place -2/0 601.5,123.5 18x18 None "Close"
+  place 1/2 199.2,144.8 60x17.6 None "Save this page and turn to the previous one."
+  place 2/0 298.5,144.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 381.6,144.8 40x17.6 None "Save this page and turn to the next one."
+  place 1/4 546.4,144.8 72.8x17.6 None "Write today's date at the caret."
+  place 3/0 199.5,168.5 420x247.5 None ""
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 192, Y 116, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 601.5, Y 123.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 199.2, Y 144.8, Width 60, Height 17.6)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 298.5, Y 144.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 381.6, Y 144.8, Width 40, Height 17.6)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 546.4, Y 144.8, Width 72.8, Height 17.6)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 199.5, Y 168.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a0\na1\na2\na3\na4\na5\na6\na7\na8\na9\na10\na11\na12\na13\na14\na15\na16\na17\na18\na19\na20\na21\na22\na23\na24\na25\na26\na27\na28\na29\na30\na31\na32\na33\na34\na35\na36\na37\na38\na39\na40\na41\na42\na43\na44\na45\na46\na47\na48\na49\na50\na51\na52\na53\na54\na55\na56\na57\na58\na59"
+- ("back", 1)
+> "back"
+  =4
+  picture 75x22 #6b36ea258b91 199.2,144.8 60x17.6 opacity 0.55
+  picture 58x20 #05f152fe1c7e 206.4,146.4 46.4x16
+  =2
+  picture 11x20 #b89c64a9ac2a 313.6,146.4 8.8x16
+  =6
+  picture 28x20 #d8e5d7496e1d 204.8,172 22.4x16
+  picture 28x20 #987c4e7ef188 204.8,187.2 22.4x16
+  picture 28x20 #a4bfad2c8299 204.8,202.4 22.4x16
+  picture 28x20 #fdcea338101c 204.8,217.6 22.4x16
+  picture 28x20 #ebb6fa502f95 204.8,232 22.4x16
+  picture 28x20 #a3ac1b1327e0 204.8,247.2 22.4x16
+  picture 28x20 #d971f3f82e3a 204.8,262.4 22.4x16
+  picture 25x20 #c1a0a1a7d32b 204.8,277.6 20x16
+  picture 27x20 #b825326d2aaa 204.8,292 21.6x16
+  picture 28x20 #633844554e65 204.8,307.2 22.4x16
+  picture 28x20 #ca3c3d220508 204.8,322.4 22.4x16
+  picture 28x20 #7bd951494deb 204.8,337.6 22.4x16
+  picture 27x20 #dab978e93564 204.8,352 21.6x16
+  picture 27x20 #4fa2c58d60f6 204.8,367.2 21.6x16
+  picture 28x20 #e68d00126388 204.8,382.4 22.4x16
+  picture 27x20 #32217cafe94d 204.8,397.6 21.6x16
+  picture 1x1 #ae47bd5306d6 224,398.4 0.8x12
+  picture 8x304 #f978ec5257aa 611.2,170.4 6.4x243.2
+  picture 8x81 #0a025f9ef3d9 611.2,348.8 6.4x64.8
+  picture 119x18 #1a2998752052 526.4,420 95.2x14.4
+  place -1/0 192,116 435x324.5 None
+  place -2/0 601.5,123.5 18x18 None "Close"
+  place 1/2 199.2,144.8 60x17.6 None "Save this page and turn to the previous one."
+  place 2/0 298.5,144.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 381.6,144.8 40x17.6 None "Save this page and turn to the next one."
+  place 1/4 546.4,144.8 72.8x17.6 None "Write today's date at the caret."
+  place 3/0 199.5,168.5 420x247.5 None ""
+  place -5/0 609.2,170.4 10.4x243.2 None
+  place -6/0 609.2,348.8 10.4x64.8 None
+- 3
+- 31
+> "fifty lines behind sixty"
+  =4
+  picture 75x22 #6b36ea258b91 199.2,144.8 60x17.6
+  picture 58x20 #c7cc1ff674db 206.4,146.4 46.4x16
+  =2
+  picture 13x20 #c12033a78cf2 312.8,146.4 10.4x16
+  =6
+  picture 28x20 #66f4aa227288 204.8,172 22.4x16
+  picture 28x20 #467f3d3bf531 204.8,187.2 22.4x16
+  picture 27x20 #451c12717e68 204.8,202.4 21.6x16
+  picture 27x20 #1afd47bcceba 204.8,217.6 21.6x16
+  picture 28x20 #2b771a2891c0 204.8,232 22.4x16
+  picture 27x20 #c9dc555ef619 204.8,247.2 21.6x16
+  picture 28x20 #b3f34a2c3ea1 204.8,262.4 22.4x16
+  picture 25x20 #798c7f9b0ceb 204.8,277.6 20x16
+  picture 28x20 #2d9e6352b0b9 204.8,292 22.4x16
+  picture 28x20 #2a233b601054 204.8,307.2 22.4x16
+  picture 29x20 #53126cec3016 204.8,322.4 23.2x16
+  picture 28x20 #d3921520a440 204.8,337.6 22.4x16
+  picture 28x20 #a96eaa000e85 204.8,352 22.4x16
+  picture 28x20 #94b0bf9f4acc 204.8,367.2 22.4x16
+  picture 28x20 #e76975ba2e4b 204.8,382.4 22.4x16
+  picture 28x20 #2b20f0fc3615 204.8,397.6 22.4x16
+  =2
+  picture 8x97 #fa3f19f8f894 611.2,336 6.4x77.6
+  picture 118x18 #b2394e9e2c90 527.2,420 94.4x14.4
+  =8
+  place -6/0 609.2,336 10.4x77.6 None
+* "a page up 0" 44 #212414a00e83
+* "a page up 1" 44 #dd63d671a02d
+* "a page up 2" 44 #ca063b1b2198
+* "a page up 3" 44 #b340fd0a3485
+* "a line up 0" 44 #6ac1a2d23158
+* "a line up 1" 44 #6ac1a2d23158
+* "a page down 0" 44 #bb1d9a42e140
+* "a page down 1" 44 #3a19a480f13f
+* "a page down 2" 44 #6e2644f0c835
+* "a page down 3" 44 #e4d6f1ac5afa
+* "a page down 4" 44 #0b7df9201a31
+* "a line down 0" 44 #0b7df9201a31
+* "a line down 1" 44 #0b7df9201a31
+* "the third" 24 #765f68a5ca43
+* "long lines" 33 #fa85cb16710b
+* "a click at 0.003 0.04" 33 #aecdb70745f6
+* "a click at 0.3 0.04" 33 #30133bde5a48
+* "a click at 0.955 0.04" 33 #75ed9eabf1d0
+* "a click at 0.003 0.1" 33 #716325dc656c
+* "a click at 0.3 0.1" 33 #d37652000359
+* "a click at 0.955 0.1" 33 #dc9f3b67cf29
+* "a click at 0.003 0.16" 33 #54b32f3d16e3
+* "a click at 0.3 0.16" 33 #47d074d3f607
+* "a click at 0.955 0.16" 33 #be5c08094f11
+* "a click at 0.003 0.22" 33 #5b8105359908
+* "a click at 0.3 0.22" 33 #f0692ae2b6ce
+* "a click at 0.955 0.22" 33 #f066c78aaec5
+* "a click at 0.003 0.28" 33 #f919ed63bf57
+* "a click at 0.3 0.28" 33 #e86395edc18d
+* "a click at 0.955 0.28" 33 #6691176f52a0
+* "a click at 0.003 0.5" 33 #f488d4a69089
+* "a click at 0.3 0.5" 33 #f488d4a69089
+* "a click at 0.955 0.5" 33 #f488d4a69089
+* "a click at 0.003 0.97" 33 #a5062b5622c7
+* "a click at 0.3 0.97" 33 #fa85cb16710b
+* "a click at 0.955 0.97" 33 #fa85cb16710b
+* "behind the first line" 33 #75ed9eabf1d0
+* "down 0" 33 #dc9f3b67cf29
+* "down 1" 33 #be5c08094f11
+* "down 2" 33 #db03e8d36732
+* "down 3" 33 #e515d06e199b
+* "down 4" 33 #fb5bc743088e
+* "down 5" 33 #6cb36768657b
+* "down 6" 33 #01425d961da2
+* "down 7" 33 #f488d4a69089
+* "down 8" 33 #a5062b5622c7
+* "up 0" 33 #f488d4a69089
+* "up 1" 33 #2a8206f82dfd
+* "up 2" 33 #07abcb2adb0a
+* "up 3" 33 #45a48ca5875f
+* "up 4" 33 #f919ed63bf57
+* "up 5" 33 #5b8105359908
+* "up 6" 33 #54b32f3d16e3
+* "up 7" 33 #716325dc656c
+* "up 8" 33 #aecdb70745f6
+* "the second again" 44 #0b7df9201a31
+* "the bar" 43 #31a7ea98e42b
+* "wheel 0" 44 #95db512e77b2
+* "wheel 1" 44 #fdaeb1ebe695
+* "wheel 2" 44 #235a5e9800e5
+* "wheel 3" 44 #df2b95d60c91
+* "wheel 4" 44 #23317beba7bb
+* "wheel 5" 44 #3634740a3302
+* "wheel 6" 44 #a28e03673932
+* "wheel 7" 44 #5dd6a9110f44
+* "wheel 8" 44 #04db6d044611
+* "typed behind the wheel" 44 #daf711ccb084
+* "at the end" 44 #594fa8361c66
+* "away 0" 44 #8afbbfa4d40b
+* "away 1" 44 #c51711833561
+* "away 2" 44 #5ebffd9aff73
+* "away 3" 44 #7f74038316ab
+* "writes" 44 #7d5ad237bb24
+* "beside it" 43 #2b89143af713
+* "full" 39 #ecf25c27b79b
+* "no more" 39 #ecf25c27b79b
+- 2940 more #f335e337beab
+--
+- "a0\na1\na2\na3\na4\na5\na6\na7\na8\na9\na10\na11\na12\na13\na14\na15\na16\na17\na18\na19\na20\na21\na22\na23\na24\na25\na26\na27\na28\na29\na30\na31\na32\na33\na34\na35\na36\na37\na38\na39\na40\na41\na42\na43\na44\na45\na46\na47\na48\na49\na50\na51\na52\na53\na54\na55\na56\na57\na58\na59"
+- ("sixty lines", 1)
+> "sixty lines"
+  EnbOwnLog 294,177 435x324.5
+  frame Window 294,177 435x324.5 by 0.75
+  picture 78x18 #41a56b95c8d1 298,185 78x18
+  picture 18x18 #a37277aab3a5 704,184 18x18
+  picture 60x18 #61155d7a1553 302,206 60x18 opacity 0.55
+  picture 48x17 #d82578b52cbf 308,207 48x17
+  picture 30x17 #4ae521af2ffd 368,207 30x17
+  frame Info 400.5,205.5 39x18 by 0.75
+  picture 10x17 #8e9411815b1c 415,207 10x17
+  picture 35x17 #dd31328825aa 442,207 35x17
+  picture 40x18 #d4b821048425 484,206 40x18
+  picture 28x17 #9ac4a0fd35fd 490,207 28x17
+  picture 73x18 #f457dbd7eba9 648,206 73x18
+  picture 61x17 #8cfd661bbbf9 654,207 61x17
+  frame Info 301.5,229.5 420x247.5 by 0.75
+  picture 24x17 #76a37cf0599e 306,233 24x17
+  picture 24x17 #b1134f13fcc7 306,248 24x17
+  picture 23x17 #96fafcfe3e5c 306,263 23x17
+  picture 23x17 #04dbe969877b 306,278 23x17
+  picture 24x17 #bdaa6b0c7054 306,293 24x17
+  picture 23x17 #e557c1902213 306,308 23x17
+  picture 24x17 #22a68be5cbad 306,323 24x17
+  picture 21x17 #b64711996127 306,338 21x17
+  picture 23x17 #2eb827f2323a 306,353 23x17
+  picture 23x17 #e76ed3c8dfe3 306,368 23x17
+  picture 24x17 #3357ec96c0a6 306,383 24x17
+  picture 24x17 #c79bd983c7a9 306,398 24x17
+  picture 23x17 #b29d91762577 306,413 23x17
+  picture 23x17 #081bb3860f9d 306,428 23x17
+  picture 24x17 #a85b5625fa1c 306,443 24x17
+  picture 23x17 #62cc5e29458c 306,458 23x17
+  picture 1x1 #ae47bd5306d6 326,460 1x12
+  picture 6x244 #0a5c8792987a 714,232 6x244
+  picture 6x65 #cea6f6b2ac8a 714,411 6x65
+  picture 97x15 #b9a9d2c66f16 628,480 97x15
+  place -1/0 294,177 435x324.5 None
+  place -2/0 703.5,184.5 18x18 None "Close"
+  place 1/2 302,206 60x18 None "Save this page and turn to the previous one."
+  place 2/0 400.5,205.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 484,206 40x18 None "Save this page and turn to the next one."
+  place 1/4 648,206 73x18 None "Write today's date at the caret."
+  place 3/0 301.5,229.5 420x247.5 None ""
+  place -5/0 712,232 10x244 None
+  place -6/0 712,411 10x65 None
+- 3
+- 31
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a text of 21 #b3c11ce7233c"
+- EnbUiRect(X 712, Y 232, Width 10, Height 244)
+- "a text of 21 #5b59ec0f298e"
+- EnbUiRect(X 712, Y 411, Width 10, Height 65)
+- ""
+- ("the next page", 2)
+> "the next page"
+  =4
+  picture 60x18 #61155d7a1553 302,206 60x18
+  picture 48x17 #4ed093ff19ed 308,207 48x17
+  =2
+  picture 12x17 #4a7010a0deef 414,207 12x17
+  =6
+  picture 1x1 #ae47bd5306d6 309,235 1x12
+  picture 88x15 #b10e7e73ec62 636,480 88x15
+  place -1/0 294,177 435x324.5 None
+  place -2/0 703.5,184.5 18x18 None "Close"
+  place 1/2 302,206 60x18 None "Save this page and turn to the previous one."
+  place 2/0 400.5,205.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 484,206 40x18 None "Save this page and turn to the next one."
+  place 1/4 648,206 73x18 None "Write today's date at the caret."
+  place 3/0 301.5,229.5 420x247.5 None ""
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+- "a0\na1\na2\na3\na4\na5\na6\na7\na8\na9\na10\na11\na12\na13\na14\na15\na16\na17\na18\na19\na20\na21\na22\na23\na24\na25\na26\na27\na28\na29\na30\na31\na32\na33\na34\na35\na36\na37\na38\na39\na40\na41\na42\na43\na44\na45\na46\na47\na48\na49\na50\na51\na52\na53\na54\na55\na56\na57\na58\na59"
+- ("back", 1)
+> "back"
+  =4
+  picture 60x18 #61155d7a1553 302,206 60x18 opacity 0.55
+  picture 48x17 #d82578b52cbf 308,207 48x17
+  =2
+  picture 10x17 #8e9411815b1c 415,207 10x17
+  =6
+  picture 24x17 #76a37cf0599e 306,233 24x17
+  picture 24x17 #b1134f13fcc7 306,248 24x17
+  picture 23x17 #96fafcfe3e5c 306,263 23x17
+  picture 23x17 #04dbe969877b 306,278 23x17
+  picture 24x17 #bdaa6b0c7054 306,293 24x17
+  picture 23x17 #e557c1902213 306,308 23x17
+  picture 24x17 #22a68be5cbad 306,323 24x17
+  picture 21x17 #b64711996127 306,338 21x17
+  picture 23x17 #2eb827f2323a 306,353 23x17
+  picture 23x17 #e76ed3c8dfe3 306,368 23x17
+  picture 24x17 #3357ec96c0a6 306,383 24x17
+  picture 24x17 #c79bd983c7a9 306,398 24x17
+  picture 23x17 #b29d91762577 306,413 23x17
+  picture 23x17 #081bb3860f9d 306,428 23x17
+  picture 24x17 #a85b5625fa1c 306,443 24x17
+  picture 23x17 #62cc5e29458c 306,458 23x17
+  picture 1x1 #ae47bd5306d6 326,460 1x12
+  picture 6x244 #0a5c8792987a 714,232 6x244
+  picture 6x65 #cea6f6b2ac8a 714,411 6x65
+  picture 97x15 #b9a9d2c66f16 628,480 97x15
+  place -1/0 294,177 435x324.5 None
+  place -2/0 703.5,184.5 18x18 None "Close"
+  place 1/2 302,206 60x18 None "Save this page and turn to the previous one."
+  place 2/0 400.5,205.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 484,206 40x18 None "Save this page and turn to the next one."
+  place 1/4 648,206 73x18 None "Write today's date at the caret."
+  place 3/0 301.5,229.5 420x247.5 None ""
+  place -5/0 712,232 10x244 None
+  place -6/0 712,411 10x65 None
+- 3
+- 31
+> "fifty lines behind sixty"
+  =4
+  picture 60x18 #61155d7a1553 302,206 60x18
+  picture 48x17 #4ed093ff19ed 308,207 48x17
+  =2
+  picture 12x17 #4a7010a0deef 414,207 12x17
+  =6
+  picture 24x17 #c8ffc2a5642a 306,233 24x17
+  picture 23x17 #a8c05d7e350a 306,248 23x17
+  picture 23x17 #09289a3cc6da 306,263 23x17
+  picture 23x17 #10cbf1ad57e8 306,278 23x17
+  picture 24x17 #10402179cc52 306,293 24x17
+  picture 23x17 #ddac3e00b718 306,308 23x17
+  picture 24x17 #d5a35534a4cb 306,323 24x17
+  picture 22x17 #8fc5fdc4e1c7 306,338 22x17
+  picture 24x17 #e595897b6fbe 306,353 24x17
+  picture 24x17 #b73e871d7bb0 306,368 24x17
+  picture 24x17 #e94817d7c82d 306,383 24x17
+  picture 24x17 #7c14b24208c9 306,398 24x17
+  picture 24x17 #edf073b7bcd0 306,413 24x17
+  picture 23x17 #ec4dee3755d9 306,428 23x17
+  picture 24x17 #353049f60879 306,443 24x17
+  picture 24x17 #8c297808b3c4 306,458 24x17
+  =2
+  picture 6x78 #b1308945caba 714,398 6x78
+  picture 96x15 #09ccc600070d 628,480 96x15
+  =8
+  place -6/0 712,398 10x78 None
+* "a page up 0" 44 #48273cda794a
+* "a page up 1" 44 #1fcf619a07c7
+* "a page up 2" 44 #729821afcf1c
+* "a page up 3" 44 #12f98388d79c
+* "a line up 0" 44 #5d62f75ddc26
+* "a line up 1" 44 #5d62f75ddc26
+* "a page down 0" 44 #bf84ccd20ae5
+* "a page down 1" 44 #cadc3cea1cb9
+* "a page down 2" 44 #3c1c00682ce0
+* "a page down 3" 44 #63769a023a76
+* "a page down 4" 44 #0da251f0cace
+* "a line down 0" 44 #0da251f0cace
+* "a line down 1" 44 #0da251f0cace
+* "the third" 24 #b2d6ef0b0622
+* "long lines" 33 #51c15c5d4eaf
+* "a click at 0.003 0.04" 33 #84604473f44d
+* "a click at 0.3 0.04" 33 #6782535cc6eb
+* "a click at 0.955 0.04" 33 #23a7059c5ba7
+* "a click at 0.003 0.1" 33 #8cc0b8c62d49
+* "a click at 0.3 0.1" 33 #debb992827cc
+* "a click at 0.955 0.1" 33 #9c866ce9b19d
+* "a click at 0.003 0.16" 33 #c124063a01c4
+* "a click at 0.3 0.16" 33 #370f4c452b9d
+* "a click at 0.955 0.16" 33 #4724b4b71031
+* "a click at 0.003 0.22" 33 #de6dee360c58
+* "a click at 0.3 0.22" 33 #823b05beb4f5
+* "a click at 0.955 0.22" 33 #635c2ada1a86
+* "a click at 0.003 0.28" 33 #f8c498ffd4f9
+* "a click at 0.3 0.28" 33 #e91c20410794
+* "a click at 0.955 0.28" 33 #64e32575389b
+* "a click at 0.003 0.5" 33 #73c5508cb6ab
+* "a click at 0.3 0.5" 33 #73c5508cb6ab
+* "a click at 0.955 0.5" 33 #73c5508cb6ab
+* "a click at 0.003 0.97" 33 #655e447791a7
+* "a click at 0.3 0.97" 33 #51c15c5d4eaf
+* "a click at 0.955 0.97" 33 #51c15c5d4eaf
+* "behind the first line" 33 #23a7059c5ba7
+* "down 0" 33 #9c866ce9b19d
+* "down 1" 33 #4724b4b71031
+* "down 2" 33 #396edba19576
+* "down 3" 33 #432ea77dc375
+* "down 4" 33 #39d5a38a1bd8
+* "down 5" 33 #3b48b63f3c9f
+* "down 6" 33 #f644fb25d906
+* "down 7" 33 #73c5508cb6ab
+* "down 8" 33 #655e447791a7
+* "up 0" 33 #73c5508cb6ab
+* "up 1" 33 #bbc210a41378
+* "up 2" 33 #15bb72d28e80
+* "up 3" 33 #bef4760eb35e
+* "up 4" 33 #f8c498ffd4f9
+* "up 5" 33 #de6dee360c58
+* "up 6" 33 #c124063a01c4
+* "up 7" 33 #8cc0b8c62d49
+* "up 8" 33 #84604473f44d
+* "the second again" 44 #0da251f0cace
+* "the bar" 43 #b27715510c3d
+* "wheel 0" 44 #a86cf66fa173
+* "wheel 1" 44 #2e3e6b54ab47
+* "wheel 2" 44 #ae3c36a52428
+* "wheel 3" 44 #2a0ff4ab4a3d
+* "wheel 4" 44 #30e1eb8501b5
+* "wheel 5" 44 #22030b0c4cdb
+* "wheel 6" 44 #c8b81a388f4b
+* "wheel 7" 44 #3d8ec9ada6ce
+* "wheel 8" 44 #7648006a9cc2
+* "typed behind the wheel" 44 #147eb371d60c
+* "at the end" 44 #1201ee8fcfa0
+* "away 0" 44 #5318789d1c65
+* "away 1" 44 #e370685d2251
+* "away 2" 44 #c6d762aab730
+* "away 3" 44 #279ef319e311
+* "writes" 44 #b8502559d21e
+* "beside it" 43 #156259748698
+* "full" 39 #f707c09c7332
+* "no more" 39 #f707c09c7332
+- 2940 more #6fe327af52c3
+== TheLogIsAsToday
+--
+- ""
+- ("opened", 1)
+> "opened"
+  EnbOwnLog 192,116 435x324.5
+  frame Window 192,116 435x324.5 by 0.75
+  picture 96x21 #7b371cf00069 196.8,124.8 76.8x16.8
+  picture 22x22 #ec192853a134 601.6,123.2 17.6x17.6
+  picture 75x22 #6b36ea258b91 199.2,144.8 60x17.6 opacity 0.55
+  picture 58x20 #05f152fe1c7e 206.4,146.4 46.4x16
+  picture 36x20 #d36733552be1 266.4,146.4 28.8x16
+  frame Info 298.5,144.5 39x18 by 0.75
+  picture 11x20 #b89c64a9ac2a 313.6,146.4 8.8x16
+  picture 42x20 #51e5273091cd 340.8,146.4 33.6x16
+  picture 50x22 #4c22336b55f1 381.6,144.8 40x17.6
+  picture 34x20 #9beeee0ec43d 388,146.4 27.2x16
+  picture 91x22 #828a5acb5b4a 546.4,144.8 72.8x17.6
+  picture 75x20 #f322c578603f 552.8,146.4 60x16
+  frame Info 199.5,168.5 420x247.5 by 0.75
+  picture 1x1 #ae47bd5306d6 207.2,173.6 0.8x12
+  picture 108x18 #dfe41275fc64 535.2,420 86.4x14.4
+  place -1/0 192,116 435x324.5 None
+  place -2/0 601.5,123.5 18x18 None "Close"
+  place 1/2 199.2,144.8 60x17.6 None "Save this page and turn to the previous one."
+  place 2/0 298.5,144.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 381.6,144.8 40x17.6 None "Save this page and turn to the next one."
+  place 1/4 546.4,144.8 72.8x17.6 None "Write today's date at the caret."
+  place 3/0 199.5,168.5 420x247.5 None ""
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 192, Y 116, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 601.5, Y 123.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 199.2, Y 144.8, Width 60, Height 17.6)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 298.5, Y 144.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 381.6, Y 144.8, Width 40, Height 17.6)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 546.4, Y 144.8, Width 72.8, Height 17.6)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 199.5, Y 168.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+> "opened"
+  =24
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 192, Y 116, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 601.5, Y 123.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 199.2, Y 144.8, Width 60, Height 17.6)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 298.5, Y 144.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 381.6, Y 144.8, Width 40, Height 17.6)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 546.4, Y 144.8, Width 72.8, Height 17.6)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 199.5, Y 168.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+> "opened, mouse on mlog/frame"
+  =24
+  mouse on -1/0
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 192, Y 116, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 601.5, Y 123.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+> "opened, mouse on mlog/close"
+  =3
+  picture 22x22 #c900a71fce21 601.6,123.2 17.6x17.6
+  =20
+  mouse on -2/0 "Close"
+* "opened, mouse on mlog/previous" 25 #7efd79960cdd
+* "opened, mouse on mlog/page" 25 #63f1eda263ba
+* "opened, mouse on mlog/next" 25 #57590d5d17a1
+* "opened, mouse on mlog/date" 25 #da9c28c4f173
+* "opened, mouse on mlog/body" 25 #f52889e8546f
+* "step 0: turns 2" 24 #4f3572cf1fec
+* "step 1: types 5 wonderfully x sector " 25 #648c00907fb1
+* "step 2: types WWWWWWWWWWWW " 25 #6966914b3765
+* "step 3: types a " 25 #a8ba76671d6b
+* "step 4: key 23" 25 #a8ba76671d6b
+* "step 5: types ore ore wonderfully " 25 #67bb3e237955
+* "step 6: lines" 25 #6ab9c2b79160
+* "step 7: wheel" 26 #ed92ce7f4ea9
+* "step 8: date" 26 #af86ab3b0f20
+* "step 9: wheel" 27 #f7b1cd851369
+* "step 10: date" 26 #14d4cb04c99d
+* "step 11: wheel" 27 #30258d4522be
+* "step 12: types wonderfully " 27 #f88cbc4692b5
+* "step 13: number" 25 #d2e3c46531d2
+* "step 13: typed" 25 #34a53c759455
+* "step 13: number" 24 #72b474686612
+* "step 14: types trade route " 24 #72b474686612
+* "step 15: types Mercury a " 24 #72b474686612
+* "step 16: types wonderfully sector " 24 #72b474686612
+* "step 17: clicks" 24 #42f2f7e2222d
+* "step 18: wheel" 25 #969e1d72f4a5
+* "step 19: key 21" 25 #969e1d72f4a5
+* "step 20: types iiiii x " 26 #8fb7078c1338
+* "step 21: lines" 26 #cf83baaf5d77
+* "step 22: types Mercury Mercury 5 a " 27 #56a11147ff04
+* "step 23: clicks" 26 #3a75cb63766f
+* "step 24: clicks" 26 #a13957640758
+* "step 25: types WWWWWWWWWWWW wonderfully WWWWWWWWWWWW 5 " 26 #ea3df5b1ff3c
+* "step 26: clicks" 26 #5ee2a01aeb45
+* "step 27: lines" 26 #725374bec817
+* "step 28: types Mercury WWWWWWWWWWWW " 27 #0bd407640895
+* "step 29: types wonderfully sector 5 " 27 #0b7a2b0154e4
+* "step 30: wheel" 28 #a1ffba0d4214
+* "step 31: key 22" 28 #38bf6752b85a
+* "step 32: types x x " 29 #a81596fccf16
+* "step 33: date" 28 #1f200115147d
+* "step 34: types x WWWWWWWWWWWW " 28 #7c3c2a5d14fd
+* "step 35: lines" 28 #692059e0d866
+* "step 36: date" 29 #6c0ee98bd112
+* "step 37: turns 3" 29 #4341d76de010
+* "step 38: key 23" 29 #4341d76de010
+* "step 39: key 28" 29 #4341d76de010
+* "step 40: turns 3" 29 #4341d76de010
+* "step 41: types wonderfully wonderfully 5 5 " 29 #8b6f4c6af532
+* "step 42: wheel" 30 #1aea2c503718
+* "step 43: lines" 30 #9834bef5513c
+* "step 44: clicks" 29 #105348dc84cf
+* "step 45: number" 28 #f9a6e14e83ac
+* "step 45: typed" 28 #2af144102fb0
+* "step 45: number" 28 #44d9dd2bb707
+* "step 46: types wonderfully iiiii " 28 #44d9dd2bb707
+* "step 47: writes over" 28 #44d9dd2bb707
+* "step 48: writes over" 28 #44d9dd2bb707
+* "step 49: clicks" 29 #8cb003ddd997
+* "step 50: stops writing" 28 #44d9dd2bb707
+* "step 50: goes on" 29 #01c9a7af4d17
+* "step 51: wheel" 30 #130df9b48b3a
+* "step 52: types trade route Mercury a " 31 #74ad49a46bf2
+* "step 53: types a " 31 #e1ff2230cce5
+* "step 54: key 8" 31 #74ad49a46bf2
+* "step 55: stops writing" 30 #8581f2219851
+* "step 55: goes on" 30 #8362c0beabf0
+* "step 56: wheel" 31 #74ad49a46bf2
+* "step 57: number" 29 #b0f8b33e7045
+* "step 57: typed" 29 #35ba55e63aef
+* "step 57: number" 24 #d7bfcddef6a4
+* "step 58: turns 3" 24 #079203315d21
+* "step 59: writes over" 24 #079203315d21
+* "step 60: types a " 24 #079203315d21
+* "step 61: key 24" 24 #079203315d21
+* "step 62: date" 25 #d9ad9f80b34e
+* "step 63: types wonderfully trade route trade route ore " 25 #efd44bbfad2d
+* "step 64: date" 25 #52ce8a8a647d
+* "step 65: types trade route x trade route WWWWWWWWWWWW " 26 #5d7f36ae8320
+* "step 66: turns 2" 24 #a35a0818b375
+* "step 67: stops writing" 24 #d7bfcddef6a4
+* "step 67: goes on" 24 #a35a0818b375
+* "step 68: lines" 24 #ce71fe57da6b
+* "step 69: key 28" 24 #ce71fe57da6b
+* "step 70: date" 25 #f960d974c8e7
+* "step 71: writes over" 25 #ce26e862b8f7
+* "step 72: wheel" 26 #77c84fbdff76
+* "step 73: lines" 26 #746511b8bfeb
+* "step 74: types ore " 27 #a636faa7d6f2
+* "step 75: wheel" 27 #a636faa7d6f2
+* "step 76: date" 26 #88442ef89764
+* "step 77: lines" 26 #a82b57e78fed
+* "step 78: number" 25 #bea7db52491d
+* "step 78: typed" 25 #bea7db52491d
+* "step 78: number" 25 #cbf937216294
+* "step 79: stops writing" 25 #cbf937216294
+* "step 79: goes on" 26 #7b686337ac2f
+* "step 80: types ore WWWWWWWWWWWW trade route a " 26 #61b3b0d39a56
+* "step 81: number" 25 #42d9ef374f09
+* "step 81: typed" 25 #d84e6bf38606
+* "step 81: number" 29 #bcef258c4145
+* "step 82: types Mercury " 29 #bcef258c4145
+* "step 83: types a " 29 #bcef258c4145
+* "step 84: types 5 Mercury iiiii " 29 #bcef258c4145
+* "step 85: writes over" 29 #bcef258c4145
+* "step 86: stops writing" 29 #bcef258c4145
+* "step 86: goes on" 30 #dd277e3778a9
+* "step 87: date" 30 #a376ecee6a36
+* "step 88: key 23" 30 #1717b64e594e
+* "step 89: key 2E" 30 #eaa578811210
+* "step 90: types trade route sector a " 30 #16dd299667d2
+* "step 91: clicks" 30 #28d2dedce4c2
+* "step 92: clicks" 30 #127ada004a7c
+* "step 93: writes over" 30 #f70f576bca96
+* "step 94: lines" 30 #1c40c6acf4f4
+* "step 95: wheel" 31 #1e4079b2559c
+* "step 96: clicks" 30 #240e12a43a2c
+* "step 97: lines" 30 #347623fec1ff
+* "step 98: key 25" 30 #132146e5d73c
+* "step 99: lines" 33 #85406743bc1c
+* "step 100: stops writing" 32 #772e51cf8b4a
+* "step 100: goes on" 33 #4420b5889097
+* "step 101: lines" 34 #a4f5e7eff94c
+* "step 102: stops writing" 33 #84f5a2708b66
+* "step 102: goes on" 34 #31b8d7de7af8
+* "step 103: stops writing" 33 #84f5a2708b66
+* "step 103: goes on" 34 #31b8d7de7af8
+* "step 104: key 2E" 33 #93069dd12df4
+* "step 105: types Mercury a a " 33 #bb9fdfeb2e3a
+* "step 106: writes over" 33 #c823cfa087d3
+* "step 107: wheel" 34 #be1d608c92e1
+* "step 108: wheel" 34 #00757bc68d58
+* "step 109: key 21" 34 #b622f66ee069
+* "step 110: stops writing" 33 #2144eac06ce1
+* "step 110: goes on" 33 #0c1912043741
+* "step 111: number" 32 #346cf054c335
+* "step 111: typed" 32 #e473e8b1e37c
+* "step 111: number" 32 #aab3c52ff2bd
+* "step 112: types x a 5 " 32 #aab3c52ff2bd
+* "step 113: types x " 32 #aab3c52ff2bd
+* "step 114: date" 33 #6259a65939e6
+* "step 115: lines" 33 #18cd17ea3b36
+* "step 116: date" 34 #134022338815
+* "step 117: clicks" 34 #1305440bae6f
+* "step 118: number" 33 #7d5ebcc98245
+* "step 118: typed" 33 #7d5ebcc98245
+* "step 118: number" 25 #7690b7aef21b
+* "step 119: types iiiii sector ore a " 25 #7690b7aef21b
+* "step 120: stops writing" 25 #7690b7aef21b
+* "step 120: goes on" 26 #3dbdfb42f845
+* "step 121: writes over" 26 #07136ff2a6e7
+* "step 122: types Mercury a iiiii " 27 #67c35dcd39c1
+* "step 123: lines" 27 #d245037c90f5
+* "step 124: types iiiii a " 27 #a8182e3c0734
+* "step 125: lines" 28 #9c7b65a5747c
+* "step 126: key 27" 28 #9124659bb96a
+* "step 127: writes over" 28 #6ff3bd360110
+* "step 128: types Mercury " 28 #625fef3566b1
+* "step 129: key 25" 28 #de993cd8fab4
+* "step 130: types x iiiii " 28 #6bffbee09af9
+* "step 131: types 5 WWWWWWWWWWWW ore " 28 #3ba1904133d8
+* "step 132: types Mercury wonderfully WWWWWWWWWWWW " 29 #375fb83c4dc8
+* "step 133: turns 3" 26 #b0700fffdc34
+* "step 134: key 27" 26 #b0700fffdc34
+* "step 135: key 22" 26 #b0700fffdc34
+* "step 136: stops writing" 25 #0bdd7e2de791
+* "step 136: goes on" 26 #b0700fffdc34
+* "step 137: types wonderfully WWWWWWWWWWWW x " 27 #2e8c2417cc24
+* "step 138: stops writing" 26 #d014efe37a22
+* "step 138: goes on" 27 #2e8c2417cc24
+* "step 139: lines" 27 #f1065384d55a
+* "step 140: types 5 x ore WWWWWWWWWWWW " 28 #d2e673cca9c7
+* "step 141: date" 28 #d96434200830
+* "step 142: stops writing" 27 #c6b3639d8552
+* "step 142: goes on" 28 #95fb650657a5
+* "step 143: writes over" 28 #1a58e1a8d623
+* "step 144: types a 5 5 sector " 28 #254c0b27c63a
+* "step 145: lines" 29 #551cb54be264
+* "step 146: turns 2" 29 #03f2684f6a3e
+* "step 147: wheel" 30 #b8b2150e4c83
+* "step 148: clicks" 29 #fcab8d95e2a7
+* "step 149: number" 28 #49cc741bc218
+* "step 149: typed" 28 #913892f19e41
+* "step 149: number" 28 #610fd6aa1e44
+* "step 150: date" 29 #e6d35b752da1
+* "step 151: number" 28 #c4d7103f6a7c
+* "step 151: typed" 28 #a053d222ec65
+* "step 151: number" 28 #7f84e2c22421
+* "step 152: types 5 5 x " 28 #7f84e2c22421
+* "step 153: turns 3" 25 #45f9ff202513
+* "step 154: date" 26 #fe751b903e6a
+* "step 155: turns 2" 29 #b5149afd8de3
+* "step 156: types WWWWWWWWWWWW " 29 #c66ed2dd19ae
+* "step 157: wheel" 30 #c5802b69ac85
+* "step 158: types iiiii 5 sector sector " 30 #58e2670830dd
+* "step 159: number" 28 #404b1f07d80d
+* "step 159: typed" 28 #fb18eac305d2
+* "step 159: number" 28 #5d236b40ad9f
+* "step 160: types Mercury iiiii trade route " 28 #5d236b40ad9f
+* "step 161: turns 3" 28 #672e29b21154
+* "step 162: types Mercury iiiii wonderfully 5 " 28 #672e29b21154
+* "step 163: lines" 28 #672e29b21154
+* "step 164: writes over" 28 #672e29b21154
+* "step 165: types trade route x " 28 #672e29b21154
+* "step 166: wheel" 29 #1ff3572a4fa0
+* "step 167: clicks" 29 #e625cb16c569
+* "step 168: turns 2" 29 #2ed6b43436ed
+* "step 169: types trade route wonderfully " 29 #647bc52561f6
+* "step 170: stops writing" 28 #bc89b50694ba
+* "step 170: goes on" 29 #c50fa364deab
+* "step 171: key 22" 29 #647bc52561f6
+* "step 172: types Mercury a a wonderfully " 30 #1dbf23f689c1
+* "step 173: types Mercury wonderfully x WWWWWWWWWWWW " 30 #21b1bdf36b87
+* "step 174: lines" 30 #5ce9f0e143a1
+* "step 175: stops writing" 29 #dc2a7b4fb6ab
+* "step 175: goes on" 30 #ac9016d40163
+* "step 176: types trade route x " 31 #28a90f4aeece
+* "step 177: types Mercury " 31 #e9d855b7a88d
+* "step 178: types sector a WWWWWWWWWWWW x " 31 #7c6c965fa58c
+* "step 179: clicks" 31 #d1c29a146cb7
+* "step 180: stops writing" 30 #9ac8f00e12b1
+* "step 180: goes on" 31 #39c23262e605
+* "step 181: types x iiiii 5 " 31 #62e205a9d08c
+* "step 182: wheel" 32 #0b832441028b
+* "step 183: writes over" 32 #b0dbda448196
+* "step 184: number" 30 #0a8b41e70c4a
+* "step 184: typed" 30 #488d8c36d50c
+* "step 184: number" 28 #672e29b21154
+* "step 185: stops writing" 28 #672e29b21154
+* "step 185: goes on" 29 #6e11ba0d7b4f
+* "step 186: stops writing" 28 #672e29b21154
+* "step 186: goes on" 29 #6e11ba0d7b4f
+* "step 187: number" 28 #404b1f07d80d
+* "step 187: typed" 28 #e89de7941b20
+* "step 187: number" 30 #1795b5cf98c1
+* "step 188: stops writing" 30 #1795b5cf98c1
+* "step 188: goes on" 31 #a23141a7c227
+* "step 189: turns 2" 31 #a23141a7c227
+* "step 190: stops writing" 30 #1795b5cf98c1
+* "step 190: goes on" 31 #a23141a7c227
+* "step 191: turns 2" 31 #a23141a7c227
+* "step 192: wheel" 32 #d48bca69859d
+* "step 193: types iiiii " 32 #1f3c2f464b5a
+* "step 194: types wonderfully " 32 #dca5e4108bb1
+* "step 195: turns 3" 29 #1a6afaf640c5
+* "step 196: turns 3" 26 #6322b6749269
+* "step 197: types ore sector " 26 #45e1d81fb5ce
+* "step 198: writes over" 26 #2076651778d9
+* "step 199: lines" 26 #551457753f47
+* "step 200: number" 25 #506ee3346054
+* "step 200: typed" 25 #04fa0a4eda3c
+* "step 200: number" 28 #672e29b21154
+* "step 201: writes over" 28 #672e29b21154
+* "step 202: turns 3" 25 #a6ed1cb8e28e
+* "step 203: key 27" 25 #a6ed1cb8e28e
+* "step 204: wheel" 26 #1e882124664f
+* "step 205: types a WWWWWWWWWWWW 5 x " 26 #1e882124664f
+* "step 206: date" 27 #bf93041e38c8
+* "step 207: stops writing" 26 #52a281c36aa8
+* "step 207: goes on" 27 #bf93041e38c8
+* "step 208: clicks" 27 #bf93041e38c8
+* "step 209: number" 26 #960e6ed111c8
+* "step 209: typed" 26 #8d65179d4a74
+* "step 209: number" 28 #672e29b21154
+* "step 210: stops writing" 28 #672e29b21154
+* "step 210: goes on" 29 #9b1067a6c374
+* "step 211: number" 28 #404b1f07d80d
+* "step 211: typed" 28 #e89de7941b20
+* "step 211: number" 30 #ee181690328c
+* "step 212: types WWWWWWWWWWWW " 30 #ee181690328c
+* "step 213: wheel" 31 #f84e2045fb7b
+* "step 214: lines" 31 #f84e2045fb7b
+* "step 215: writes over" 31 #f84e2045fb7b
+* "step 216: types WWWWWWWWWWWW iiiii iiiii x " 31 #f84e2045fb7b
+* "step 217: lines" 31 #f84e2045fb7b
+* "step 218: types a Mercury a x " 31 #f84e2045fb7b
+* "step 219: key 27" 31 #f84e2045fb7b
+* "step 220: number" 30 #323d1774b900
+* "step 220: typed" 30 #3d098d6d95c1
+* "step 220: number" 33 #ee37fcf4ca09
+* "step 221: turns 3" 33 #ee37fcf4ca09
+* "step 222: key 28" 33 #ee37fcf4ca09
+* "step 223: date" 34 #515369d0e70e
+* "step 224: key 24" 33 #a22adf980eac
+* "step 225: key 25" 33 #a22adf980eac
+* "step 226: key 25" 33 #a22adf980eac
+* "step 227: wheel" 34 #7c8f7095b748
+* "step 228: turns 3" 34 #a9f2ab6f4f68
+* "step 229: number" 33 #138f2094be29
+* "step 229: typed" 33 #7050ebdff24f
+* "step 229: number" 30 #ee181690328c
+* "step 230: writes over" 30 #ee181690328c
+* "step 231: stops writing" 30 #ee181690328c
+* "step 231: goes on" 31 #0364daa18410
+* "step 232: wheel" 32 #29d0e2c799c0
+* "step 233: turns 2" 31 #0364daa18410
+* "step 234: types iiiii trade route " 31 #719bb2b17640
+* "step 235: types 5 wonderfully Mercury " 32 #657794f36a0d
+* "step 236: key 23" 32 #072d545ac76b
+* "step 237: types wonderfully " 33 #4ccc8c627f48
+* "step 238: types trade route wonderfully sector x " 33 #bf9022652145
+* "step 239: writes over" 33 #df3a9b8bec96
+* "step 240: types ore WWWWWWWWWWWW x " 33 #fe074a710753
+* "step 241: date" 34 #2e3008093ff8
+* "step 242: wheel" 35 #29dcf62a174d
+* "step 243: types iiiii " 35 #717a99daf85e
+* "step 244: lines" 38 #778a3affdf7b
+* "step 245: types iiiii 5 Mercury WWWWWWWWWWWW " 39 #c7dad8187694
+* "step 246: writes over" 39 #954da7ead4aa
+* "step 247: key 23" 39 #954da7ead4aa
+* "step 248: number" 37 #56c2de391104
+* "step 248: typed" 37 #fddfbecf44d3
+* "step 248: number" 28 #672e29b21154
+* "step 249: key 8" 28 #672e29b21154
+* "again" 30 #3bf28a3ad765
+- 11493 more #f936538f60f7
+--
+- ""
+- ("opened", 1)
+> "opened"
+  EnbOwnLog 294,177 435x324.5
+  frame Window 294,177 435x324.5 by 0.75
+  picture 78x18 #41a56b95c8d1 298,185 78x18
+  picture 18x18 #a37277aab3a5 704,184 18x18
+  picture 60x18 #61155d7a1553 302,206 60x18 opacity 0.55
+  picture 48x17 #d82578b52cbf 308,207 48x17
+  picture 30x17 #4ae521af2ffd 368,207 30x17
+  frame Info 400.5,205.5 39x18 by 0.75
+  picture 10x17 #8e9411815b1c 415,207 10x17
+  picture 35x17 #dd31328825aa 442,207 35x17
+  picture 40x18 #d4b821048425 484,206 40x18
+  picture 28x17 #9ac4a0fd35fd 490,207 28x17
+  picture 73x18 #f457dbd7eba9 648,206 73x18
+  picture 61x17 #8cfd661bbbf9 654,207 61x17
+  frame Info 301.5,229.5 420x247.5 by 0.75
+  picture 1x1 #ae47bd5306d6 309,235 1x12
+  picture 88x15 #b10e7e73ec62 636,480 88x15
+  place -1/0 294,177 435x324.5 None
+  place -2/0 703.5,184.5 18x18 None "Close"
+  place 1/2 302,206 60x18 None "Save this page and turn to the previous one."
+  place 2/0 400.5,205.5 39x18 None "Click to type the page to turn to (1 to 999)."
+  place 1/3 484,206 40x18 None "Save this page and turn to the next one."
+  place 1/4 648,206 73x18 None "Write today's date at the caret."
+  place 3/0 301.5,229.5 420x247.5 None ""
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+> "opened"
+  =24
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+- EnbUiRect(X 302, Y 206, Width 60, Height 18)
+- "mlog/previous"
+- "mlog/previous"
+- ("mlog/previous", "Save this page and turn to the previous one.")
+- "mlog/page"
+- EnbUiRect(X 400.5, Y 205.5, Width 39, Height 18)
+- "mlog/page"
+- "mlog/page"
+- ("mlog/page", "Click to type the page to turn to (1 to 999).")
+- "mlog/next"
+- EnbUiRect(X 484, Y 206, Width 40, Height 18)
+- "mlog/next"
+- "mlog/next"
+- ("mlog/next", "Save this page and turn to the next one.")
+- "mlog/date"
+- EnbUiRect(X 648, Y 206, Width 73, Height 18)
+- "mlog/date"
+- "mlog/date"
+- ("mlog/date", "Write today's date at the caret.")
+- "mlog/body"
+- EnbUiRect(X 301.5, Y 229.5, Width 420, Height 247.5)
+- "mlog/body"
+- "mlog/body"
+- ("mlog/body", "")
+> "opened, mouse on mlog/frame"
+  =24
+  mouse on -1/0
+- 3
+- 13
+- "mlog/frame"
+- EnbUiRect(X 294, Y 177, Width 435, Height 324.5)
+- "mlog/close"
+- EnbUiRect(X 703.5, Y 184.5, Width 18, Height 18)
+- "mlog/close"
+- "mlog/close"
+- ("mlog/close", "Close")
+- "mlog/previous"
+> "opened, mouse on mlog/close"
+  =3
+  picture 18x18 #5dfd57c120c0 704,184 18x18
+  =20
+  mouse on -2/0 "Close"
+* "opened, mouse on mlog/previous" 25 #350cc7e90782
+* "opened, mouse on mlog/page" 25 #edc4615c0e9f
+* "opened, mouse on mlog/next" 25 #7f4545abdb1f
+* "opened, mouse on mlog/date" 25 #86c4fa0e4603
+* "opened, mouse on mlog/body" 25 #cde39dd6421b
+* "step 0: types sector " 26 #293dff7a332f
+* "step 1: turns 3" 24 #8106d95ff35e
+* "step 2: key 24" 24 #8106d95ff35e
+* "step 3: types ore trade route wonderfully " 25 #2421b27899b9
+* "step 4: stops writing" 24 #47659926bffc
+* "step 4: goes on" 25 #2421b27899b9
+* "step 5: date" 25 #718c57ccae60
+* "step 6: date" 25 #548c3aafa881
+* "step 7: types WWWWWWWWWWWW WWWWWWWWWWWW Mercury " 26 #ae914cff1f68
+* "step 8: types wonderfully " 26 #03139d012d7b
+* "step 9: number" 25 #36b4398f4fc6
+* "step 9: typed" 25 #14177f290767
+* "step 9: number" 25 #acf81f9fe73d
+* "step 10: number" 25 #36b4398f4fc6
+* "step 10: typed" 25 #36b4398f4fc6
+* "step 10: number" 24 #5e6759d0b0f4
+* "step 11: date" 25 #f65a4b88bfd4
+* "step 12: types x x ore a " 25 #afdc4bef9612
+* "step 13: writes over" 25 #6779a2dc28d4
+* "step 14: types iiiii wonderfully sector iiiii " 25 #707a0ba3e4ec
+* "step 15: date" 25 #4f51ad34a9a1
+* "step 16: key 23" 25 #4f51ad34a9a1
+* "step 17: writes over" 25 #f5b51a4e0f32
+* "step 18: types iiiii wonderfully " 26 #e227e3cdb478
+* "step 19: types ore Mercury sector iiiii " 26 #f62bf331fcf2
+* "step 20: types trade route " 26 #32a097ce513a
+* "step 21: types a wonderfully " 26 #048399308e84
+* "step 22: stops writing" 25 #9c00245d350e
+* "step 22: goes on" 26 #509fefbee137
+* "step 23: wheel" 27 #d16b93300643
+* "step 24: types 5 " 27 #6c62b354c1c2
+* "step 25: key 8" 27 #97f39738989a
+* "step 26: turns 3" 26 #5111e2018401
+* "step 27: types wonderfully ore " 26 #bf5636f6d136
+* "step 28: key 24" 26 #8a9ce2f6c7e7
+* "step 29: key 21" 26 #8a9ce2f6c7e7
+* "step 30: number" 25 #049964ed0af4
+* "step 30: typed" 25 #049964ed0af4
+* "step 30: number" 25 #614fde97c9ca
+* "step 31: types trade route x sector wonderfully " 25 #614fde97c9ca
+* "step 32: types wonderfully " 25 #614fde97c9ca
+* "step 33: key 24" 25 #614fde97c9ca
+* "step 34: lines" 25 #614fde97c9ca
+* "step 35: types sector WWWWWWWWWWWW " 25 #614fde97c9ca
+* "step 36: types x " 25 #614fde97c9ca
+* "step 37: stops writing" 25 #614fde97c9ca
+* "step 37: goes on" 26 #efbd2c71dc44
+* "step 38: lines" 27 #2444e3ec8970
+* "step 39: date" 27 #b99655d17ef3
+* "step 40: number" 26 #308f80d9b78c
+* "step 40: typed" 26 #48faba6ea915
+* "step 40: number" 24 #9731e276b333
+* "step 41: date" 25 #32e8a130839a
+* "step 42: types ore " 25 #551a0452c505
+* "step 43: types trade route " 25 #8c3ade074e64
+* "step 44: types Mercury " 25 #42eeb0d93683
+* "step 45: key 2E" 25 #70b502989d0d
+* "step 46: types iiiii Mercury ore wonderfully " 25 #ee5100ffaab4
+* "step 47: types 5 ore iiiii " 25 #a63d8a984aa0
+* "step 48: clicks" 25 #146ff84fbc9a
+* "step 49: writes over" 25 #493ca189c9f7
+* "step 50: types iiiii " 25 #f4515baa87ef
+* "step 51: clicks" 25 #1cd22b85f719
+* "step 52: date" 26 #74a5d97979bc
+* "step 53: lines" 26 #9c034e23d2d5
+* "step 54: writes over" 26 #c92fc955f6dc
+* "step 55: types x ore wonderfully x " 26 #7d15a8f12a85
+* "step 56: date" 27 #a24e205a0985
+* "step 57: lines" 27 #8ec44b520e17
+* "step 58: wheel" 28 #447907469d73
+* "step 59: lines" 28 #86cad77f3a1d
+* "step 60: number" 26 #75b96a649ab5
+* "step 60: typed" 26 #eeeb25dd10bd
+* "step 60: number" 24 #d7616dcb5bed
+* "step 61: writes over" 24 #d7616dcb5bed
+* "step 62: types wonderfully x " 24 #d7616dcb5bed
+* "step 63: types Mercury x wonderfully " 24 #d7616dcb5bed
+* "step 64: wheel" 25 #f1b6d7532206
+* "step 65: key 25" 25 #f1b6d7532206
+* "step 66: lines" 25 #f1b6d7532206
+* "step 67: wheel" 25 #f1b6d7532206
+* "step 68: lines" 25 #f1b6d7532206
+* "step 69: number" 24 #3bed9d742b16
+* "step 69: typed" 24 #798a66cf7061
+* "step 69: number" 25 #f503242879f1
+* "step 70: key 22" 25 #f503242879f1
+* "step 71: stops writing" 25 #f503242879f1
+* "step 71: goes on" 26 #9fe2793005bc
+* "step 72: key 2E" 26 #7d43e3e87f12
+* "step 73: key 28" 26 #3378faffe4fd
+* "step 74: types 5 " 26 #265578dc9c1f
+* "step 75: types 5 ore sector a " 26 #2b4ad2493311
+* "step 76: number" 25 #83f7b225cece
+* "step 76: typed" 25 #596589be28cd
+* "step 76: number" 26 #a3ff1c8ba449
+* "step 77: stops writing" 26 #a3ff1c8ba449
+* "step 77: goes on" 27 #adaa415bd2e3
+* "step 78: stops writing" 26 #a3ff1c8ba449
+* "step 78: goes on" 27 #adaa415bd2e3
+* "step 79: key 8" 27 #0fb6a4afdd82
+* "step 80: key 22" 27 #ba56b9f2353b
+* "step 81: number" 26 #dc30989f2c6e
+* "step 81: typed" 26 #88c6664da95a
+* "step 81: number" 24 #6bcbee21e922
+* "step 82: writes over" 24 #6bcbee21e922
+* "step 83: wheel" 25 #17bfe22970bf
+* "step 84: types sector iiiii " 25 #17bfe22970bf
+* "step 85: types trade route trade route wonderfully " 25 #17bfe22970bf
+* "step 86: types wonderfully 5 a " 25 #17bfe22970bf
+* "step 87: lines" 25 #17bfe22970bf
+* "step 88: types Mercury WWWWWWWWWWWW 5 " 25 #17bfe22970bf
+* "step 89: types Mercury " 25 #17bfe22970bf
+* "step 90: types iiiii " 25 #17bfe22970bf
+* "step 91: key 25" 25 #17bfe22970bf
+* "step 92: types ore a ore 5 " 25 #17bfe22970bf
+* "step 93: types sector " 25 #17bfe22970bf
+* "step 94: number" 24 #3bed9d742b16
+* "step 94: typed" 24 #798a66cf7061
+* "step 94: number" 25 #2540bb557aa4
+* "step 95: types iiiii trade route " 25 #2540bb557aa4
+* "step 96: writes over" 25 #2540bb557aa4
+* "step 97: key 21" 25 #2540bb557aa4
+* "step 98: key 26" 25 #2540bb557aa4
+* "step 99: key 21" 25 #2540bb557aa4
+* "step 100: clicks" 26 #3bbe97a71444
+* "step 101: stops writing" 25 #2540bb557aa4
+* "step 101: goes on" 26 #3e4136c75f98
+* "step 102: turns 3" 24 #b2d6ef0b0622
+* "step 103: date" 25 #32e5aea791c5
+* "step 104: types wonderfully iiiii sector trade route " 25 #682f1a44b152
+* "step 105: date" 25 #ebe1b1d4c2d5
+* "step 106: stops writing" 24 #f1388abfab4f
+* "step 106: goes on" 25 #b3d015078274
+* "step 107: types a " 25 #4d3b196d4a27
+* "step 108: writes over" 25 #e0256e3d06a2
+* "step 109: key 8" 25 #2e8235c20b4e
+* "step 110: key 28" 25 #f904bc508f62
+* "step 111: types sector iiiii " 25 #dbdf9ec137b4
+* "step 112: types ore ore x sector " 26 #b038bc9b6d94
+* "step 113: date" 26 #e7e889a91505
+* "step 114: lines" 26 #766d3484c850
+* "step 115: key 28" 26 #766d3484c850
+* "step 116: stops writing" 25 #4f5430297233
+* "step 116: goes on" 26 #766d3484c850
+* "step 117: key 24" 26 #4496d84e713d
+* "step 118: types wonderfully " 26 #71da872c2356
+* "step 119: types sector " 26 #5b8adf776510
+* "step 120: clicks" 26 #71e9193da5af
+* "step 121: types ore " 27 #adf22c567b2e
+* "step 122: key 28" 27 #adf22c567b2e
+* "step 123: writes over" 27 #ed12004e39f4
+* "step 124: types iiiii sector " 27 #072e1e87f89f
+* "step 125: clicks" 27 #072e1e87f89f
+* "step 126: types Mercury trade route " 27 #1f63ee7787b4
+* "step 127: types sector Mercury ore 5 " 27 #2329ea217f5b
+* "step 128: types Mercury " 27 #a5473ed6532e
+* "step 129: stops writing" 26 #87ccd55b9f69
+* "step 129: goes on" 27 #0f9a4d1158fc
+* "step 130: types WWWWWWWWWWWW trade route " 28 #806feb10abce
+* "step 131: types a sector " 28 #c3394d40ba6f
+* "step 132: date" 28 #351fe14904c4
+* "step 133: wheel" 29 #464e0103dd4d
+* "step 134: turns 2" 26 #59bb302755ef
+* "step 135: date" 27 #59afa09a5f98
+* "step 136: writes over" 27 #45d2a0e25e2e
+* "step 137: wheel" 28 #42131e23eab1
+* "step 138: stops writing" 27 #c08221272ce4
+* "step 138: goes on" 27 #45d2a0e25e2e
+* "step 139: clicks" 27 #45d2a0e25e2e
+* "step 140: stops writing" 26 #6a65dab56d3b
+* "step 140: goes on" 27 #45d2a0e25e2e
+* "step 141: lines" 27 #0b006f6d6029
+* "step 142: key 23" 27 #0b006f6d6029
+* "step 143: types x 5 iiiii iiiii " 28 #e714b28d0b6c
+* "step 144: clicks" 28 #49b683abb60c
+* "step 145: wheel" 29 #5aaec514181f
+* "step 146: writes over" 29 #fa881dfac33e
+* "step 147: stops writing" 28 #1871dc113829
+* "step 147: goes on" 28 #472b300eeb16
+* "step 148: turns 3" 28 #0cfdb503e2e8
+* "step 149: clicks" 28 #d7b348ded892
+* "step 150: key 26" 28 #a7ad54526d3d
+* "step 151: key 23" 28 #0cfdb503e2e8
+* "step 152: types 5 WWWWWWWWWWWW trade route " 28 #10c4d111f9b6
+* "step 153: types WWWWWWWWWWWW x wonderfully " 29 #8858eaa5b197
+* "step 154: lines" 29 #4994281a92aa
+* "step 155: number" 28 #227079768f16
+* "step 155: typed" 28 #b677a4dba6e7
+* "step 155: number" 26 #d2922bfc27f5
+* "step 156: clicks" 27 #ba56b9f2353b
+* "step 157: stops writing" 26 #d2922bfc27f5
+* "step 157: goes on" 27 #0f08331865a2
+* "step 158: number" 26 #dc30989f2c6e
+* "step 158: typed" 26 #88c6664da95a
+* "step 158: number" 28 #e51beddabb77
+* "step 159: key 24" 28 #e51beddabb77
+* "step 160: types iiiii " 28 #e51beddabb77
+* "step 161: key 2E" 28 #e51beddabb77
+* "step 162: turns 3" 24 #6bcbee21e922
+* "step 163: types x WWWWWWWWWWWW " 24 #6bcbee21e922
+* "step 164: number" 24 #3bed9d742b16
+* "step 164: typed" 24 #772873fb015d
+* "step 164: number" 28 #e51beddabb77
+* "step 165: clicks" 29 #e88d0375ad7c
+* "step 166: number" 28 #227079768f16
+* "step 166: typed" 28 #38ea083c5b82
+* "step 166: number" 27 #a4edbd8964a5
+* "step 167: stops writing" 27 #a4edbd8964a5
+* "step 167: goes on" 28 #4b2d72b50bc8
+* "step 168: types trade route wonderfully WWWWWWWWWWWW x " 28 #7e8963d215d8
+* "step 169: types Mercury x " 28 #e1070eba6bc4
+* "step 170: key 28" 28 #e1070eba6bc4
+* "step 171: stops writing" 27 #2005b110e24c
+* "step 171: goes on" 28 #d4c225b51d3f
+* "step 172: writes over" 28 #4911a9969873
+* "step 173: number" 27 #cc09a1fceaf6
+* "step 173: typed" 27 #7b21b59e690a
+* "step 173: number" 26 #2e115d8b1947
+* "step 174: clicks" 27 #f15435e3794c
+* "step 175: date" 27 #23c998dda55f
+* "step 176: clicks" 27 #8d7893225504
+* "step 177: types 5 a ore " 27 #c54a5ff9875d
+* "step 178: key 28" 27 #e4732ae74327
+* "step 179: types sector wonderfully 5 wonderfully " 27 #26cc381f5ad3
+* "step 180: lines" 27 #c48fd95363f9
+* "step 181: wheel" 28 #a17167afb2af
+* "step 182: stops writing" 27 #4992fbe3797d
+* "step 182: goes on" 27 #c48fd95363f9
+* "step 183: clicks" 27 #c48fd95363f9
+* "step 184: stops writing" 26 #e5b79335dc66
+* "step 184: goes on" 27 #c48fd95363f9
+* "step 185: key 28" 27 #c48fd95363f9
+* "step 186: key 27" 27 #c48fd95363f9
+* "step 187: types iiiii " 28 #bd89fad5256f
+* "step 188: stops writing" 27 #d605349be2b2
+* "step 188: goes on" 28 #bd89fad5256f
+* "step 189: stops writing" 27 #d605349be2b2
+* "step 189: goes on" 28 #bd89fad5256f
+* "step 190: turns 3" 28 #f825d63fe5c6
+* "step 191: types WWWWWWWWWWWW ore " 29 #f968225a98bd
+* "step 192: stops writing" 28 #654a8aa83e12
+* "step 192: goes on" 29 #f968225a98bd
+* "step 193: key 28" 29 #f968225a98bd
+* "step 194: key 28" 29 #f968225a98bd
+* "step 195: stops writing" 28 #654a8aa83e12
+* "step 195: goes on" 29 #f968225a98bd
+* "step 196: lines" 29 #a5f7e8579270
+* "step 197: types iiiii x wonderfully " 30 #1f7bc9cb52c8
+* "step 198: key 27" 30 #1f7bc9cb52c8
+* "step 199: number" 29 #8b0935fe1fc6
+* "step 199: typed" 29 #429957ac480e
+* "step 199: number" 26 #d2922bfc27f5
+* "step 200: writes over" 26 #d2922bfc27f5
+* "step 201: types WWWWWWWWWWWW sector 5 " 26 #d2922bfc27f5
+* "step 202: writes over" 26 #d2922bfc27f5
+* "step 203: date" 27 #84c513bb149b
+* "step 204: types trade route Mercury " 28 #7b18ce710b19
+* "step 205: date" 28 #96fcf5d9b6c8
+* "step 206: stops writing" 27 #d2a7d11f0cc0
+* "step 206: goes on" 28 #5f5ac2a2a559
+* "step 207: wheel" 29 #0558e80bc68e
+* "step 208: types iiiii " 29 #c86d05083b1b
+* "step 209: key 24" 29 #ca85fef826b9
+* "step 210: types ore 5 a " 29 #800dfb33ef9a
+* "step 211: lines" 30 #a047ac63858c
+* "step 212: writes over" 30 #277670ca0130
+* "step 213: clicks" 29 #51c243a20bd4
+* "step 214: number" 28 #1d82779b8b89
+* "step 214: typed" 28 #1d82779b8b89
+* "step 214: number" 27 #077a6995137e
+* "step 215: clicks" 28 #3f2d4a00821d
+* "step 216: key 27" 28 #3f2d4a00821d
+* "step 217: writes over" 28 #0607ba646920
+* "step 218: key 27" 28 #0607ba646920
+* "step 219: key 26" 28 #5e567488e719
+* "step 220: date" 29 #f7eed100c78e
+* "step 221: turns 2" 29 #f7eed100c78e
+* "step 222: key 28" 29 #4eec251bc8e5
+* "step 223: number" 28 #aeede7175bb4
+* "step 223: typed" 28 #5880d9a3a071
+* "step 223: number" 28 #c1e5f17c63a2
+* "step 224: writes over" 28 #c1e5f17c63a2
+* "step 225: types a Mercury trade route " 28 #c1e5f17c63a2
+* "step 226: number" 28 #aeede7175bb4
+* "step 226: typed" 28 #aeede7175bb4
+* "step 226: number" 28 #c1e5f17c63a2
+* "step 227: lines" 28 #c1e5f17c63a2
+* "step 228: date" 29 #c37d9063f1b2
+* "step 229: types iiiii " 29 #579b40d5cf2d
+* "step 230: turns 3" 30 #b6457cda40bb
+* "step 231: types ore 5 " 30 #49f43684b2fc
+* "step 232: number" 29 #69e04bb9b738
+* "step 232: typed" 29 #391a63222942
+* "step 232: number" 28 #982fbf391708
+* "step 233: types ore wonderfully Mercury " 28 #982fbf391708
+* "step 234: wheel" 29 #22555f0f583b
+* "step 235: types 5 Mercury a a " 29 #22555f0f583b
+* "step 236: types trade route a trade route Mercury " 29 #22555f0f583b
+* "step 237: lines" 29 #22555f0f583b
+* "step 238: wheel" 29 #22555f0f583b
+* "step 239: types ore Mercury wonderfully trade route " 29 #22555f0f583b
+* "step 240: key 25" 29 #22555f0f583b
+* "step 241: turns 2" 24 #8dc2decdd3bf
+* "step 242: types WWWWWWWWWWWW " 24 #8dc2decdd3bf
+* "step 243: clicks" 24 #b5bf980a7c92
+* "step 244: key 27" 24 #b5bf980a7c92
+* "step 245: stops writing" 24 #8dc2decdd3bf
+* "step 245: goes on" 24 #b5bf980a7c92
+* "step 246: turns 2" 24 #4c62adcf1a2f
+* "step 247: types sector WWWWWWWWWWWW iiiii a " 25 #dfe7a1533168
+* "step 248: turns 3" 24 #b5bf980a7c92
+* "step 249: date" 25 #779d888c55ff
+* "again" 26 #6bdb6a4451d2
+- 11421 more #df1c73acf8b3
+== TheWikiIsAsToday
+--
+- True
+- ("home", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
+- ("home", 5)
+- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 212, Y 297.6, Width 88.8, Height 16)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 512, Width 10.4, Height 10.4)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- False
+- False
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- []
+- ("loaded", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
+- ("loaded", 4)
+- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 512, Width 10.4, Height 10.4)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- True
+- False
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- ["a text of 1862 #0942be9c6482"]
+- ("drawn again", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
+- ("drawn again", 4)
+- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 512, Width 10.4, Height 10.4)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- True
+- False
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- ["a text of 1862 #0942be9c6482"]
+- False
+- True
+- ("a page", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
+- ("a page", 7)
+- EnbUiRect(X 13.6, Y 82.4, Width 180, Height 16.8)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 416, Y 80.8, Width 57.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 425.6, Y 83.2, Width 38.4, Height 16)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- 252 more #cfaa9e7aafd2
+--
+- True
+- ("home", EnbUiRect(X 9, Y 92, Width 495, Height 450))
+- ("home", 5)
+- EnbUiRect(X 14, Y 100, Width 63, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478, Y 100, Width 18, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 212, Y 316, Width 90, Height 17)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 530, Width 10, Height 10)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- False
+- False
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- []
+- ("loaded", EnbUiRect(X 9, Y 92, Width 495, Height 450))
+- ("loaded", 4)
+- EnbUiRect(X 14, Y 100, Width 63, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478, Y 100, Width 18, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 530, Width 10, Height 10)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- True
+- False
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- ["a text of 1862 #0942be9c6482"]
+- ("drawn again", EnbUiRect(X 9, Y 92, Width 495, Height 450))
+- ("drawn again", 4)
+- EnbUiRect(X 14, Y 100, Width 63, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478, Y 100, Width 18, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 492, Y 530, Width 10, Height 10)
+- 1
+- ReadOnlyMemory`1()
+- "https://net7wiki.bmsite.net/"
+- True
+- False
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- ["a text of 1862 #0942be9c6482"]
+- False
+- True
+- ("a page", EnbUiRect(X 9, Y 92, Width 495, Height 450))
+- ("a page", 7)
+- EnbUiRect(X 14, Y 100, Width 181, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 416, Y 100, Width 58, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 425, Y 101, Width 40, Height 17)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 478, Y 100, Width 18, Height 18)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
+- 1
+- ReadOnlyMemory`1()
+- 252 more #96370efe7972
