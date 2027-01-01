@@ -12,7 +12,8 @@ namespace EnbNext.Net7.Tests;
 /// locator finds that alone (<see cref="EnbInstallSettings.OfThisProcess"/>). What the game reads only (Data without output) is copied once for all, read-only, below the temporary folder; what a client writes into (release and
 /// Data\client\output) is a copy of this process's own, made when it starts and deleted when it ends. What a killed process left goes with the next start. The places have few names, used again and again, for what
 /// a client keeps on the disk by the path of the game (the light of a planet) is found again that way; of a place that nobody has only its empty folders stay. Who plays here is not in the copy: the login screen
-/// shows <see cref="Player"/>, whoever is in login.ini, and what the player or the game wrote about him is left out (<see cref="Personal"/>).</summary>
+/// shows <see cref="Player"/>, whoever is in login.ini, and what the player or the game wrote about him is left out (<see cref="IsOfTheProgram"/>). Nor is anything of what he has chosen: the keys, the options and the
+/// cameras are those the game has for a new player.</summary>
 public static class EnbTestInstallation
 {
     private static readonly object s_gate = new();
@@ -91,8 +92,9 @@ public static class EnbTestInstallation
     internal static void Own(string real, string root)
     {
         string output = Path.Combine(root, "Data", "client", "output");
-        Renew(Path.Combine(real, "release"), Path.Combine(root, "release"));
-        Renew(Path.Combine(real, "Data", "client", "output"), output);
+        Renew(Path.Combine(real, "release"), Path.Combine(root, "release"), IsOfTheProgram);
+        // All else there is the player's: keymap.ini, his options, his cameras. The light of a sector is worked out of the game's own files.
+        Renew(Path.Combine(real, "Data", "client", "output"), output, static file => Path.GetExtension(file).Equals(".pld", StringComparison.OrdinalIgnoreCase));
         File.WriteAllText(Path.Combine(output, "login.ini"), "[LOGIN_DATA]\r\nName=" + Player + "\r\n\r\n");
     }
 
@@ -147,22 +149,17 @@ public static class EnbTestInstallation
 
     private static bool Is(string path, string name) => Path.GetFileName(path).Equals(name, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>What can have a name, a word or a picture of the player in it: who logged in, his captain's log, his shortcuts and chat windows, what the game was started with, its reports of crashes, its pictures
-    /// and its logs (which can be some hundred megabytes, too). No test reads them: each writes its own.</summary>
-    internal static bool Personal(string file)
-    {
-        string name = Path.GetFileName(file).ToLowerInvariant();
-        return Path.GetExtension(name) is ".log" or ".txt" or ".bat" or ".cmd" or ".lnk" or ".arg" or ".dmp" or ".jpg" or ".tga" or ".bmp" or ".bak" || name.Contains("_log", StringComparison.Ordinal) || name is "login.ini" or "shortcut.ini" or "chat.ini";
-    }
+    /// <summary>The program of the game and its libraries. What else lies beside them comes from the player or is about the player: logs, pictures, reports of crashes, what the game was started with, and that the tutorial was played.</summary>
+    internal static bool IsOfTheProgram(string file) => Path.GetExtension(file).ToLowerInvariant() is ".exe" or ".dll" or ".asi" or ".m3d";
 
-    private static void Renew(string from, string to)
+    private static void Renew(string from, string to, Predicate<string> copies)
     {
         Erase(to);
         Directory.CreateDirectory(to);
         if (!Directory.Exists(from)) return;
         foreach (string file in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
         {
-            if (Personal(file)) continue;
+            if (!copies(file)) continue;
             string copy = Path.Combine(to, Path.GetRelativePath(from, file));
             Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
             // The game may run: what it has deleted since the list was made is not there, what it writes is held for a moment.

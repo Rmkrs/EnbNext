@@ -176,17 +176,8 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
             {
                 double value = Math.Round(64 * u);
                 Text(Cut(row.Label, names - 8 * u, text), new(left, r.Y, names, r.Height), colour, text);
-                var track = new EnbUiRect(Snap(left + names), Snap(r.Center.Y - 3 * u), Math.Round(r.Right - left - names - value - 12 * u), Math.Round(6 * u));
-                double part = Math.Clamp(row.Value / (double)(Math.Max(2, row.Steps) - 1), 0, 1), thumbWidth = Math.Round(12 * u), thumbHeight = Math.Round(18 * u);
-                var thumb = new EnbUiRect(Snap(track.X + (track.Width - thumbWidth) * part), Snap(r.Center.Y - thumbHeight / 2), thumbWidth, thumbHeight);
-                bool hot = row.Enabled && (Hover == (Slider, n) || Held == (Slider, n));
-                int high = (int)Math.Round(track.Height * scale);
-                Picture(EnbModernIcons.Pill((int)Math.Round(track.Width * scale), high, new(0, 0, 0), 150), track);
-                double filled = Math.Max(track.Height, thumb.Center.X - track.X);
-                if (row.Enabled) Picture(EnbModernIcons.Pill((int)Math.Round(filled * scale), high, new(.35f, .55f, .95f), 220), track with { Width = filled });
-                Picture(EnbModernIcons.Pill((int)Math.Round(thumbWidth * scale), (int)Math.Round(thumbHeight * scale), hot ? s_lit : row.Enabled ? new(.85f, .9f, 1) : new(.45f, .48f, .55f), 255), thumb);
+                SliderAt(Slider, n, r, left + names, r.Right - left - names - value - 12 * u, Math.Clamp(row.Value / (double)(Math.Max(2, row.Steps) - 1), 0, 1), row.Enabled);
                 Text(row.ValueText, new(r.Right - value, r.Y, value, r.Height), colour, text, 2);
-                if (row.Enabled) Place(Slider, n, new(track.X, r.Y, track.Width, r.Height));
                 break;
             }
             case EnbModernOptionKind.Choice:
@@ -300,13 +291,12 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         if (part == Slider && !PressedRight) Slide(to);
     }
 
-    // The thumb always lies on the track, so the place of the mouse on that is the value.
     private void Slide(EnbUiPoint at)
     {
         foreach (var row in _rows)
         {
             if (row.Id != _pressed) continue;
-            int value = (int)Math.Round(Math.Clamp((at.X - _track.X) / Math.Max(1, _track.Width), 0, 1) * (Math.Max(2, row.Steps) - 1));
+            int value = (int)Math.Round(Along(_track, at) * (Math.Max(2, row.Steps) - 1));
             if (row.Enabled && value != row.Value) options.Slide(row.Id, value);
             return;
         }

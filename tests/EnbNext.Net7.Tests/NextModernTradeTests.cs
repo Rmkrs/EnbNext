@@ -1,6 +1,7 @@
 using System.Reflection;
 using EnbNext.Net7.Retail;
 using EnbNext.Presentation;
+using EnbNext.Rendering;
 using EnbNext.RetailMath;
 using EnbNext.RetailRender;
 using EnbNext.RetailRender.Tests;
@@ -243,6 +244,39 @@ public sealed unsafe class NextModernTradeTests : IDisposable
             for (int i = 0; i < 6; i++) both.Set(side == 1, i, random.Next(3) == 0 ? -1 : s_things[random.Next(s_things.Length)].Id, 1 + random.Next(2) * random.Next(90));
     }
 
+    /// <summary>The slots of a window that are lit, by the picture of the light.</summary>
+    private static List<int> Lit(EnbOwnWindow window) => [.. window.Hits.Where(h => h.Part == EnbOwnItemWindow.ItemSlot && window.Elements.OfType<EnbInterfaceTextElement>().Any(e => Math.Abs(e.Bounds.Center.X - h.Bounds.Center.X) + Math.Abs(e.Bounds.Center.Y - h.Bounds.Center.Y) < .01
+        && ReferenceEquals(e.Texture, EnbModernIcons.SlotHighlight((int)Math.Round(e.Bounds.Width * window.Desk.Scale), (int)Math.Round(e.Bounds.Height * window.Desk.Scale))))).Select(static h => h.Index).Distinct()];
+
+    /// <summary>A box of the player's own is lit while an item is dragged over it, full or not, and no box of the other one; out of a box the slot of the hold.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheBoxItGoesToIsLit(bool list) => With(both =>
+    {
+        var (pair, hold, trade) = (both.Pair, both.Pair.Here, both.Trade);
+        for (int i = 0; i < 20; i++) pair.Put(i, i is 2 or 4 ? 370 : -1, i is 2 or 4 ? 12 : 0);
+        both.Set(false, 1, 371, 1);
+        hold.Restore((list, EnbOwnStock.ByName, false));
+        both.Server(0);
+        EnbUiPoint Middle(EnbOwnWindow window, int index) => window.Hits.Last(h => (h.Part, h.Index) == (EnbOwnItemWindow.ItemSlot, index)).Bounds.Center;
+        const int Theirs = 1 << 16;
+        foreach (var (from, start, to, end) in ((EnbOwnWindow, int, EnbOwnWindow, int)[])[(hold, 2, trade, 0), (hold, 2, trade, 1), (hold, 2, trade, Theirs), (trade, 1, hold, 5), (trade, 1, hold, 4), (trade, 1, trade, 3)])
+        {
+            pair.Point(Middle(from, start));
+            pair.Press(1, 0x100);
+            pair.Point(Middle(to, end));
+            both.Frames(2);
+            Assert.True(pair.Desk.Dragged.IsOpen);
+            string what = $"{from.Name} {start} to {to.Name} {end}";
+            Assert.Equal((what, to == hold ? $"{end}" : "", to == trade && end != Theirs ? $"{end}" : ""), (what, string.Join(",", Lit(hold)), string.Join(",", Lit(trade))));
+            pair.Release();
+            both.Frames(2);
+            Assert.Equal((what, end == Theirs ? 0 : 1), (what, pair.World.SentMoves.Count));
+            pair.World.SentMoves.Clear();
+        }
+    });
+
     [InstalledRetailTheory(windowsOnly: true)]
     [InlineData(1, "Loric Vale", 1234567UL, 25UL)]
     [InlineData(1.25, "A pilot whose name is far too long for any of the two columns of it", 9999999999UL, 4294967295UL)]
@@ -404,6 +438,97 @@ public sealed unsafe class NextModernTradeTests : IDisposable
             both.Compare(what + " let go");
         }
         Assert.True(moved > 50 && sent > 5 && said > 20, $"{moved} {sent} {said}");
+    });
+
+    /// <summary>With Shift all of it and with Ctrl one goes by the right button from the hold, as icons or as a list, into the first free box, and back; the vault sends to the hold as ever.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void AClickWithAKeyPutsItIntoTheTrade(bool docked, bool list) => With(both =>
+    {
+        var (pair, world) = (both.Pair, both.Pair.World);
+        (world.ShownTrade, world.IsStationShown) = (both.Window, docked);
+        pair.Here.Restore((list, EnbOwnStock.ByName, false));
+        both.Named("Loric");
+        both.Server(0);
+        List<(int From, int FromSlot, int To, int ToSlot, int Count)> Sent()
+        {
+            var sent = world.SentMoves.ToList();
+            world.SentMoves.Clear();
+            return sent;
+        }
+
+        List<(int From, int FromSlot, int To, int ToSlot, int Count)> Hold(int slot, ushort keys)
+        {
+            pair.PointAt(pair.Here, EnbOwnItemWindow.ItemSlot, slot);
+            pair.Press(2, keys);
+            pair.Release();
+            return Sent();
+        }
+
+        List<(int From, int FromSlot, int To, int ToSlot, int Count)> Box(int index, ushort keys)
+        {
+            both.Click(EnbOwnItemWindow.ItemSlot, index, 2, keys);
+            return Sent();
+        }
+
+        Assert.Equal([(1, 3, 16, 0, 4)], Hold(3, 0x100));
+        Assert.Equal([(1, 6, 16, 1, 7)], Hold(6, 0x100));
+        Assert.Equal([(1, 9, 16, 2, 1)], Hold(9, 0x200));
+        // Two lie there; the third was refused, and its box is free again after two seconds.
+        both.Set(false, 0, 373, 4);
+        both.Set(false, 1, 372, 7);
+        both.Frames();
+        Assert.Equal([(1, 12, 16, 3, 13)], Hold(12, 0x100));
+        both.Frames(110);
+        Assert.Equal([(1, 12, 16, 2, 13)], Hold(12, 0x100));
+        // Back, and nothing from the other side.
+        Assert.Equal([(16, 1, 1, 1, 7)], Box(1, 0x100));
+        Assert.Equal([(16, 1, 1, 2, 1)], Box(1, 0x200));
+        for (int i = 0; i < 28; i++) if (i % 3 != 0) pair.Put(i, 70, 1);
+        both.Frames();
+        Assert.Empty(Box(1, 0x100));
+        for (int i = 0; i < 28; i++) if (i % 3 != 0) pair.Put(i, -1, 0);
+        both.Frames();
+        Assert.Equal([(16, 1, 1, 1, 7)], Box(1, 0x100));
+        both.Set(true, 0, 372, 9);
+        both.Frames();
+        Assert.Empty(Box(EnbOwnItemWindow.Nth(1, 0), 0x100));
+        // The vault, which is only in a station.
+        var kept = (EnbItemAuxData*)((EnbLocalPlayerAuxData*)world.Tree)->SecureInventory.Begin[0];
+        EnbItemsTestWorld.Set(&kept->ItemTemplateID, 372);
+        EnbItemsTestWorld.Set(&kept->StackCount, 8);
+        both.Frames();
+        pair.Windows.VaultA0!.QuickMove(0, 3, true);
+        Assert.Equal(docked ? [(3, 0, 1, -1, 8)] : [], Sent());
+        world.Chat.Clear();
+        // Full.
+        for (int i = 2; i < 6; i++) both.Set(false, i, 371, 1);
+        both.Frames();
+        Assert.Empty(Hold(3, 0x100));
+        // The credits are typed.
+        for (int i = 0; i < 6; i++) both.Set(false, i, -1, 0);
+        both.Frames();
+        both.Click(EnbOwnTrade.Press, EnbPlayerTradeWindow.MoneyId);
+        Assert.True(both.Asks);
+        Assert.Empty(Hold(3, 0x100));
+        both.Click(EnbOwnTrade.Answer, EnbTextEntryWindow.CancelId);
+        Assert.Equal([(1, 3, 16, 0, 4)], Hold(3, 0x100));
+        // It ends and another begins; that one is done.
+        both.Server(1);
+        both.Server(0);
+        Assert.Equal([(1, 3, 16, 0, 4)], Hold(3, 0x100));
+        both.Server(2);
+        Assert.Empty(Hold(3, 0x100));
+        Assert.Empty(world.Chat);
+        both.Frames(110);
+        Assert.False(both.Window.Open7C);
+        Assert.True(pair.Windows.OnAction(8));
+        both.Frames();
+        Assert.Equal(docked ? [(1, 3, 3, -1, 4)] : [], Hold(3, 0x100));
+        (world.ShownTrade, world.IsStationShown) = (null, false);
     });
 
     [InstalledRetailFact(windowsOnly: true)]

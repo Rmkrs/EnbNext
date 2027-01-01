@@ -190,6 +190,7 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
             EnbOwnDetails.Special => "special/" + index,
             EnbOwnDetails.Description => "mdetail/description",
             EnbOwnDetails.WikiButton => "mwiki/item",
+            EnbOwnDetails.DatabaseButton => "mdatabase/item",
             EnbOwnDetails.AutoFire => "auto",
             _ => $"?{part}/{index}",
         };
@@ -241,6 +242,7 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
             EnbOwnItemWindow.ItemSlot => "minv/slot/" + index,
             EnbOwnInventory.KindButton => "minv/filter",
             EnbOwnInventory.SortButton => "minv/sort",
+            EnbOwnStock.ViewButton => "minv/view",
             EnbOwnInventory.KindList => "minv/filterFrame",
             EnbOwnInventory.Kind => "minv/filter/" + index,
             _ => $"?{part}/{index}",
@@ -510,7 +512,7 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
             }
             if (random.Next(40) == 0) pair.Learn(random.Next(2) * 60);
             pair.World.IsStationShown = random.Next(2) == 0;
-            var hits = pair.Here.Hits.Where(h => h.Part != EnbOwnWindow.CloseButton && h.Part != EnbOwnWindow.Line).ToArray();
+            var hits = pair.Here.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Line or EnbOwnStock.ViewButton)).ToArray();
             var from = random.Next(4) != 0 ? hits.Where(h => h.Part == EnbOwnItemWindow.ItemSlot).ElementAt(random.Next(30)) : hits[random.Next(hits.Length)];
             pair.Point(new(from.Bounds.X + from.Bounds.Width * (.1 + random.NextDouble() * .8), from.Bounds.Y + from.Bounds.Height * (.1 + random.NextDouble() * .8)));
             pair.Compare(what + " there");

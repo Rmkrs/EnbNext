@@ -113,6 +113,25 @@ internal static class EnbOwnWords
 /// <summary>Not in the original client: a window of the Modern UI over one of the client's, which stays open behind it and is not seen: it asks the server, hears the answers and knows what can be done; a click here presses its button.</summary>
 internal abstract class EnbOwnPage(EnbOwnDesk desk) : EnbOwnWindow(desk)
 {
+    /// <summary>A lying slider in that row: the track, filled up to the thumb, and the thumb at that part of it (0 to 1). The mouse finds it as high as the row.</summary>
+    protected void SliderAt(int part, int index, EnbUiRect row, double x, double width, double value, bool enabled = true, string? tip = null)
+    {
+        double u = Unit, scale = Desk.Scale;
+        var track = new EnbUiRect(Snap(x), Snap(row.Center.Y - 3 * u), Math.Round(width), Math.Round(6 * u));
+        double thumbWidth = Math.Round(12 * u), thumbHeight = Math.Round(18 * u);
+        var thumb = new EnbUiRect(Snap(track.X + (track.Width - thumbWidth) * value), Snap(row.Center.Y - thumbHeight / 2), thumbWidth, thumbHeight);
+        bool hot = enabled && (Hover == (part, index) || Held == (part, index));
+        int high = (int)Math.Round(track.Height * scale);
+        Picture(EnbModernIcons.Pill((int)Math.Round(track.Width * scale), high, new(0, 0, 0), 150), track);
+        double filled = Math.Max(track.Height, thumb.Center.X - track.X);
+        if (enabled) Picture(EnbModernIcons.Pill((int)Math.Round(filled * scale), high, new(.35f, .55f, .95f), 220), track with { Width = filled });
+        Picture(EnbModernIcons.Pill((int)Math.Round(thumbWidth * scale), (int)Math.Round(thumbHeight * scale), hot ? new(1, 1, .6f) : enabled ? new(.85f, .9f, 1) : new(.45f, .48f, .55f), 255), thumb);
+        if (enabled) Place(part, index, new(track.X, row.Y, track.Width, row.Height), tip);
+    }
+
+    /// <summary>Which part of that track the mouse is at, 0 to 1. The thumb always lies on it, so that is the value.</summary>
+    protected static double Along(EnbUiRect track, EnbUiPoint at) => Math.Clamp((at.X - track.X) / Math.Max(1, track.Width), 0, 1);
+
     protected static readonly EnbRgb Title = new(1, .85f, .3f), Plain = new(1, 1, 1), Words = new(.9f, .93f, 1), Quiet = new(.7f, .75f, .88f), Hot = new(1, 1, .45f), Section = new(.7f, .8f, 1), Second = new(.88f, .91f, .97f),
         Away = new(.55f, .58f, .66f), AwayToo = new(.5f, .53f, .6f), Empty = new(.55f, .6f, .7f);
     /// <summary>The ground of a list: the wheel turns it, and it moves no window.</summary>

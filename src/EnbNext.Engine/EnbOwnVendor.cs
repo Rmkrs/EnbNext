@@ -191,6 +191,7 @@ internal sealed unsafe class EnbOwnVendor(EnbOwnDesk desk, Func<EnbVendorWindow?
             bool chosen = ware.Slot == window.SelectedB4;
             if ((_first + n) % 2 == 1) Picture(EnbModernIcons.Fill(new(0, 0, 0), 56), band);
             if (chosen) Picture(EnbModernIcons.Fill(new(.45f, .65f, 1), 60), band);
+            DropLight(ware.Item, band, row);
             if (Hover == (Row, ware.Slot) || Hover == (ItemSlot, ware.Item)) Picture(EnbModernIcons.SlotHighlight((int)Math.Round(row.Width * Desk.Scale), (int)Math.Round(row.Height * Desk.Scale)), row);
             Slot(ware.Item, new(Snap(x + 4 * u), Snap(row.Y + (rowHeight - icon) / 2), icon, icon), false, light: false);
             bool two = ware.Detail.Length > 0;

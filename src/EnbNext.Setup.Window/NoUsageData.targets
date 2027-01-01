@@ -1,0 +1,13 @@
+<Project>
+  <!-- Avalonia brings a package along that sends data about each build to its makers. Nothing of it is taken, whoever builds; and when it gets in all the same, the build ends before it can run. -->
+  <ItemGroup>
+    <PackageReference Include="Avalonia.BuildServices" Version="12.0.0" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+  <Target Name="NoUsageData" BeforeTargets="AvaloniaStats;PrepareForBuild;CoreCompile">
+    <PropertyGroup>
+      <_Imports>$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nuget.g.targets</_Imports>
+      <_Imported Condition="Exists('$(_Imports)')">$([System.IO.File]::ReadAllText('$(_Imports)').ToLowerInvariant())</_Imported>
+    </PropertyGroup>
+    <Error Condition="$(_Imported.Contains('avalonia.buildservices'))" Text="Avalonia.BuildServices is part of the build again. It sends data about each build to its makers." />
+  </Target>
+</Project>

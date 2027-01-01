@@ -743,6 +743,72 @@
 * "full" 39 #f707c09c7332
 * "no more" 39 #f707c09c7332
 - 2940 more #6fe327af52c3
+== TheDatabaseHasAWindow
+--
+> "loading"
+  EnbOwnDatabase 6,6 1018x762
+  frame Window 6,6 1018x762 by 0.75
+  picture 18x18 #e5018fa12a31 14,14 18x18 opacity 0.55
+  picture 11x17 #6b782ed6a0e6 17,15 11x17
+  picture 90x18 #d8ced94877d3 33,14 90x18
+  picture 18x18 #a37277aab3a5 998,14 18x18
+  picture 1x1 #beec8f916489 13.5,36 1003x714
+  picture 114x17 #ebae859746d2 458,386 114x17
+  picture 10x10 #880718bfda9a 1012,756 10x10
+  place -1/0 6,6 1018x762 None
+  place 2/0 14,14 18x18 None
+  place -2/0 998.5,13.5 18x18 None "Close"
+  place -3/0 1012,756 10x10 None "Drag to resize the window"
+- "https://www.net-7.org/#database/items"
+- False
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+> "the items"
+  =7
+  picture 10x10 #880718bfda9a 1012,756 10x10
+  place -1/0 6,6 1018x762 None
+  place 2/0 14,14 18x18 None
+  place -2/0 998.5,13.5 18x18 None "Close"
+  place -3/0 1012,756 10x10 None "Drag to resize the window"
+- "https://www.net-7.org/#database/items"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+> "an item"
+  =4
+  picture 254x18 #6173ba0c7747 33,14 254x18
+  =7
+- "a text of 56 #651c78f3afb9"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+> "another item"
+  =2
+  picture 18x18 #e5018fa12a31 14,14 18x18
+  picture 11x17 #f19e6ce93366 17,15 11x17
+  picture 158x18 #bd52e0c07e20 33,14 158x18
+  =7
+- "a text of 40 #b8d21f9f94e7"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "another page by himself" 12 #aedc01b1d054
+- "a text of 40 #b8d21f9f94e7"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "back at another item" 12 #1017ab757899
+- "a text of 40 #b8d21f9f94e7"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "back at the item before" 12 #8c46652283c0
+- "a text of 40 #b8d21f9f94e7"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "back at the items" 12 #ca5cffd8e073
+- "a text of 40 #b8d21f9f94e7"
+- True
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "fails" 13 #81de01f9b4f6
+- "a text of 40 #b8d21f9f94e7"
+- False
+- EnbUiRect(X 13.5, Y 36, Width 1003, Height 714)
+* "no browser" 13 #785e2a2fd166
 == TheLogIsAsToday
 --
 - ""
@@ -1615,8 +1681,14 @@
 --
 - True
 - ("home", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
-- ("home", 5)
-- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
+- ("home", 7)
+- EnbUiRect(X 16, Y 80.8, Width 17.6, Height 17.6)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20.8, Y 83.2, Width 9.6, Height 16)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36.8, Y 82.4, Width 61.6, Height 16.8)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
@@ -1637,8 +1709,14 @@
 - EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
 - []
 - ("loaded", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
-- ("loaded", 4)
-- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
+- ("loaded", 6)
+- EnbUiRect(X 16, Y 80.8, Width 17.6, Height 17.6)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20.8, Y 83.2, Width 9.6, Height 16)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36.8, Y 82.4, Width 61.6, Height 16.8)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
@@ -1655,30 +1733,17 @@
 - False
 - EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
 - ["a text of 1862 #0942be9c6482"]
-- ("drawn again", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
-- ("drawn again", 4)
-- EnbUiRect(X 13.6, Y 82.4, Width 61.6, Height 16.8)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 478.4, Y 80.8, Width 17.6, Height 17.6)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 492, Y 512, Width 10.4, Height 10.4)
-- 1
-- ReadOnlyMemory`1()
-- "https://net7wiki.bmsite.net/"
-- True
-- False
-- EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
-- ["a text of 1862 #0942be9c6482"]
 - False
 - True
-- ("a page", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
-- ("a page", 7)
-- EnbUiRect(X 13.6, Y 82.4, Width 180, Height 16.8)
+- ("the way to a page", EnbUiRect(X 8.8, Y 73.6, Width 495, Height 450))
+- ("the way to a page", 9)
+- EnbUiRect(X 16, Y 80.8, Width 17.6, Height 17.6)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20.8, Y 83.2, Width 9.6, Height 16)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36.8, Y 82.4, Width 180, Height 16.8)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 416, Y 80.8, Width 57.6, Height 17.6)
@@ -1693,12 +1758,19 @@
 - EnbUiRect(X 16.3, Y 103.6, Width 480, Height 402)
 - 1
 - ReadOnlyMemory`1()
-- 252 more #cfaa9e7aafd2
+- EnbUiRect(X 212, Y 297.6, Width 88.8, Height 16)
+- 315 more #d11e9849dd91
 --
 - True
 - ("home", EnbUiRect(X 9, Y 92, Width 495, Height 450))
-- ("home", 5)
-- EnbUiRect(X 14, Y 100, Width 63, Height 18)
+- ("home", 7)
+- EnbUiRect(X 16, Y 100, Width 18, Height 18)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20, Y 101, Width 11, Height 17)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36, Y 100, Width 63, Height 18)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 478, Y 100, Width 18, Height 18)
@@ -1719,8 +1791,14 @@
 - EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
 - []
 - ("loaded", EnbUiRect(X 9, Y 92, Width 495, Height 450))
-- ("loaded", 4)
-- EnbUiRect(X 14, Y 100, Width 63, Height 18)
+- ("loaded", 6)
+- EnbUiRect(X 16, Y 100, Width 18, Height 18)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20, Y 101, Width 11, Height 17)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36, Y 100, Width 63, Height 18)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 478, Y 100, Width 18, Height 18)
@@ -1737,30 +1815,17 @@
 - False
 - EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
 - ["a text of 1862 #0942be9c6482"]
-- ("drawn again", EnbUiRect(X 9, Y 92, Width 495, Height 450))
-- ("drawn again", 4)
-- EnbUiRect(X 14, Y 100, Width 63, Height 18)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 478, Y 100, Width 18, Height 18)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
-- 1
-- ReadOnlyMemory`1()
-- EnbUiRect(X 492, Y 530, Width 10, Height 10)
-- 1
-- ReadOnlyMemory`1()
-- "https://net7wiki.bmsite.net/"
-- True
-- False
-- EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
-- ["a text of 1862 #0942be9c6482"]
 - False
 - True
-- ("a page", EnbUiRect(X 9, Y 92, Width 495, Height 450))
-- ("a page", 7)
-- EnbUiRect(X 14, Y 100, Width 181, Height 18)
+- ("the way to a page", EnbUiRect(X 9, Y 92, Width 495, Height 450))
+- ("the way to a page", 9)
+- EnbUiRect(X 16, Y 100, Width 18, Height 18)
+- 0.55
+- ReadOnlyMemory`1()
+- EnbUiRect(X 20, Y 101, Width 11, Height 17)
+- 1
+- ReadOnlyMemory`1()
+- EnbUiRect(X 36, Y 100, Width 181, Height 18)
 - 1
 - ReadOnlyMemory`1()
 - EnbUiRect(X 416, Y 100, Width 58, Height 18)
@@ -1775,4 +1840,5 @@
 - EnbUiRect(X 16.5, Y 122, Width 480, Height 402)
 - 1
 - ReadOnlyMemory`1()
-- 252 more #96370efe7972
+- EnbUiRect(X 212, Y 316, Width 90, Height 17)
+- 315 more #6bb439c34f39

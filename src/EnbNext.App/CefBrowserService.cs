@@ -19,6 +19,8 @@ internal sealed unsafe class CefBrowserService : IDisposable
     private void SetText(bool on){if(on)SDL.SDL3.SDL_StartTextInput(window.Window);else SDL.SDL3.SDL_StopTextInput(window.Window);}
     /// <summary>The page that has the pointer when it is there with these buttons down.</summary>
     internal CefBrowserSurface? Under(float x,float y,uint held){for(var p=first;p is not null;p=p.Next)if(p.IsUnder(x,y,held))return p;return null;}
+    /// <summary>No page is seen, and none has the mouse or the keys; each is there again as it was when this ends.</summary>
+    internal bool Hidden{get;set{if(field==value)return;field=value;for(var p=first;p is not null;p=p.Next)p.Seen();}}
     private bool initialized;
     private FileStream? cacheLease;
     private static bool resolverInstalled;
@@ -83,16 +85,15 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
     internal CefBrowserSurface? Next;
     private readonly SdlGameWindow window;private readonly SdlBrowserSnapshots layers;private readonly Action<Action> post;
     private readonly Uri address;private readonly string query;private readonly CefNative.Event callback;private readonly CefNative.Resolve resolve;
-    private nint page;private bool disposed,visible,composing,hovered;private readonly BrowserPageInput input;private readonly BrowserPageView view=new();private EnbUiRect bounds=>view.Bounds;private bool pressed;
+    private nint page;private readonly CefBrowserService owner;private bool disposed,wanted,composing,hovered;private bool visible=>wanted&&!owner.Hidden;private readonly BrowserPageInput input;private readonly BrowserPageView view=new();private EnbUiRect bounds=>view.Bounds;private bool pressed;
     internal readonly TaskCompletionSource Ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
     public event Action<string>? Failed;
     public event Action? PageLoaded,CloseRequested,EscapeRequested;
-    public event Action<string>? Complained;
     /// <summary>The surface was disposed (its browser is closing).</summary>
     internal event Action? Closed;
     internal CefBrowserSurface(CefBrowserService owner,SdlGameWindow window,SdlBrowserSnapshots layers,Action<Action> post,Uri uri,string profile,string query,bool silent)
     {
-        this.window=window;this.layers=layers;this.post=post;address=uri;this.query=query;input=owner.MakeInput();
+        this.owner=owner;this.window=window;this.layers=layers;this.post=post;address=uri;this.query=query;input=owner.MakeInput();
         if(!BrowserPageRules.MayOpen(uri))throw new ArgumentException("The browser opens pages of the web only");
         callback=OnEvent;resolve=window.ProcAddress;
         page=CefNative.enb_cef_create(EnbNext.Net7.Net7StationBrowser.AppendQuery(uri,query).AbsoluteUri,Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(profile))),callback,0,resolve,window.NativeHandle,silent?1:0);
@@ -101,6 +102,8 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
     private int OnEvent(nint tag,int kind,nint text)
     {
         if(disposed)return kind is 4 or 5?1:0;
+        // What the scripts of a page write can be what the player has typed there: nobody reads it. Only the line of BrowserPageSteps is known again, where it is asked for.
+        if(kind==7){if(counts&&BrowserPageSteps.Read(Marshal.PtrToStringUTF8(text)) is {} line)steps.Hear(line.Key,line.Others);return 0;}
         string value=Marshal.PtrToStringUTF8(text)??"";
         if(kind is 4 or 5)
         {
@@ -134,10 +137,9 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
             {
                 case RequestEvent:Requested?.Invoke(next.Uri!);break;
                 case NavigateEvent:CefNative.enb_cef_navigate(page,next.Value!);break;
-                case 1:Ready.TrySetResult();PageLoaded?.Invoke();break;
+                case 1:Ready.TrySetResult();if(counts)Script(BrowserPageSteps.Code);PageLoaded?.Invoke();break;
                 case 2:Ready.TrySetException(new IOException(next.Value));Failed?.Invoke(next.Value!);break;
                 case 3:CloseRequested?.Invoke();break;
-                case 7:Complained?.Invoke(next.Value!);break;
                 case 6:Shape=int.TryParse(next.Value,out int shape)?shape:0;break;
             }
         }
@@ -146,6 +148,11 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
     public event Action<Uri>? Requested;
     /// <summary>Runs a script in the page.</summary>
     public void Script(string code){if(!disposed&&page!=0)CefNative.enb_cef_script(page,code);}
+    public void Go(Uri uri){if(!BrowserPageRules.MayOpen(uri))throw new ArgumentException("The browser opens pages of the web only");if(!disposed&&page!=0)CefNative.enb_cef_navigate(page,uri.AbsoluteUri);}
+    private readonly BrowserPageSteps steps=new();private bool counts;
+    public bool CountsSteps{set=>counts=value;}
+    public int Step=>steps.Now;
+    public void Back()=>Script("history.back()");
     public EnbUiRect Bounds{get=>bounds;set{view.Bounds=value;Place();}}
     /// <summary>The windows of the game that lie over the page: it is neither drawn nor pressed there.</summary>
     public IReadOnlyList<EnbUiRect> Covered{set=>view.Covered=value;}
@@ -154,7 +161,8 @@ internal sealed unsafe class CefBrowserSurface:IEnbInventoryBrowser,ISdlBrowserL
     /// <summary>The pointer the page wants, as the browser counts them (cef_cursor_type_t).</summary>
     internal int Shape{get;private set;}
     internal bool IsUnder(float x,float y,uint held)=>!disposed&&visible&&input.Moves(view.Contains(x,y),held);
-    public bool IsVisible{get=>visible;set{visible=value;Place();if(!value)Focus(false);}}
+    public bool IsVisible{get=>wanted;set{wanted=value;Seen();}}
+    internal void Seen(){Place();if(!visible)Focus(false);}
     private void Place(){if(!disposed)CefNative.enb_cef_place(page,Math.Max(1,(int)Math.Round(bounds.Width)),Math.Max(1,(int)Math.Round(bounds.Height)),(float)window.Scale,visible?1:0);}
     private void Focus(bool value){input.Focus(value);if(page!=0)CefNative.enb_cef_focus(page,value?1:0);if(!value){if(composing&&page!=0)CefNative.enb_cef_ime(page,"",0,0,0);composing=false;}}
     public void Draw(EnbGlApi gl,EnbOpenGlUiCompositor compositor,int framebuffer,int width,int height,double scale)

@@ -28,6 +28,9 @@ internal sealed record EnbUpdateFile(string Path, uint Crc, long Length)
         return files.Count > 0 ? files : null;
     }
 
+    /// <summary>A page for a browser: nothing that the game needs.</summary>
+    internal bool IsPage => Path.EndsWith(".htm", StringComparison.OrdinalIgnoreCase) || Path.EndsWith(".html", StringComparison.OrdinalIgnoreCase);
+
     private static readonly string[] s_devices = ["CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"];
 
     /// <summary>The path without "./"; null for one that Windows could take for another place than the one below the folder that it names.</summary>
@@ -77,6 +80,8 @@ internal sealed class EnbUpdateServer(Uri[] addresses, HttpMessageHandler handle
     internal static readonly Uri[] Addresses = [new("https://patch.net-7.org/"), new("http://patch.net-7.org/")];
 
     private const int MostText = 4 << 20;
+    // What something between may have put into a page.
+    private const int MostAdded = 64 << 10;
     /// <summary>Ends the questions for the versions and the lists, and not the fetching of a file.</summary>
     internal CancellationToken Enough { get; set; }
 
@@ -137,34 +142,62 @@ internal sealed class EnbUpdateServer(Uri[] addresses, HttpMessageHandler handle
         return got.ToArray();
     }
 
-    /// <summary>One file into <paramref name="into"/>, no byte more than the list says. Null: it is there, whole; else why not.</summary>
+    /// <summary>One file into <paramref name="into"/>, no byte more than the list says. Null: it is there, whole; else why not, and whether the server has answered: another file than its list says, or none.</summary>
     /// <param name="came">Hears of each piece.</param>
-    internal string? Fetch(string list, EnbUpdateFile file, Stream into, Action<int> came, CancellationToken stop)
+    internal (string Why, bool IsWrong)? Fetch(string list, EnbUpdateFile file, Stream into, Action<int> came, CancellationToken stop)
     {
         long length = 0;
         uint crc = 0;
+        // A page is held until all of it is there.
+        MemoryStream? page = null;
         try
         {
             Get(new Uri(_chosen!, list + "/Files/" + string.Join('/', file.Path.Split('/').Select(Uri.EscapeDataString))), stop, (bytes, count) =>
             {
-                if ((length += count) > file.Length) throw new HttpRequestException("It is longer than the list says.");
-                into.Write(bytes, 0, count);
-                crc = EnbUpdateFile.CrcOf(bytes.AsSpan(0, count), crc);
+                if ((length += count) > file.Length + (page is null ? 0 : MostAdded)) throw new WrongFile("It is longer than the list says.");
+                (page ?? into).Write(bytes, 0, count);
+                if (page is null) crc = EnbUpdateFile.CrcOf(bytes.AsSpan(0, count), crc);
                 came(count);
+            }, said =>
+            {
+                if (file.IsPage && file.Length < MostText && "text/html".Equals(said.Content.Headers.ContentType?.MediaType, StringComparison.OrdinalIgnoreCase)) page = new();
             });
         }
-        catch (Exception ex) when (IsOfTheLine(ex, stop)) { return Why(ex); }
-        return length != file.Length ? "It is shorter than the list says." : crc != file.Crc ? "Its checksum is another one than the list says." : null;
+        catch (WrongFile ex) { return (ex.Message, true); }
+        catch (Exception ex) when (IsOfTheLine(ex, stop)) { return (Why(ex), ex is HttpRequestException { StatusCode: HttpStatusCode.NotFound or HttpStatusCode.Gone }); }
+
+        if (page is not null)
+        {
+            var bytes = page.GetBuffer().AsMemory(0, (int)length);
+            int added = (int)(length - file.Length);
+            crc = EnbUpdateFile.CrcOf(bytes.Span);
+            if (added == 0 && crc == file.Crc) into.Write(bytes.Span);
+            // A proxy before the server puts a script of its own into every page that goes through it: right before the end of the body, or behind all of it where there is no such end. What is too much there is left out; whether the rest is the file, the checksum says.
+            if (added > 0)
+                foreach (int end in new[] { Encoding.Latin1.GetString(bytes.Span).LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase), bytes.Length })
+                {
+                    if (end < added || EnbUpdateFile.CrcOf(bytes.Span[end..], EnbUpdateFile.CrcOf(bytes.Span[..(end - added)])) != file.Crc) continue;
+                    into.Write(bytes.Span[..(end - added)]);
+                    into.Write(bytes.Span[end..]);
+                    log($"Updates: {file.Path}: something between has put {added} bytes into it; without them it is as in the list.");
+                    return null;
+                }
+        }
+
+        return length != file.Length ? ($"It is {(length > file.Length ? "longer" : "shorter")} than the list says.", true) : crc != file.Crc ? ("Its checksum is another one than the list says.", true) : null;
     }
 
+    private sealed class WrongFile(string why) : Exception(why);
+
     // Each wait has the limit anew: a slow line may take as long as it needs, one that stands still may not.
-    private void Get(Uri uri, CancellationToken stop, Action<byte[], int> take)
+    private void Get(Uri uri, CancellationToken stop, Action<byte[], int> take, Action<HttpResponseMessage>? begins = null)
     {
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
         limit.CancelAfter(answer());
         using var asked = new HttpRequestMessage(HttpMethod.Get, uri);
         using var said = _http.Send(asked, HttpCompletionOption.ResponseHeadersRead, limit.Token);
-        if (said.StatusCode != HttpStatusCode.OK) throw new HttpRequestException($"The server says {(int)said.StatusCode}.");
+        if (said.StatusCode != HttpStatusCode.OK) throw new HttpRequestException($"The server says {(int)said.StatusCode}.", null, said.StatusCode);
+        begins?.Invoke(said);
         using var body = said.Content.ReadAsStream(limit.Token);
         var bytes = new byte[1 << 16];
         while (true)

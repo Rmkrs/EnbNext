@@ -189,6 +189,27 @@ public sealed class EnbRetailStaticMeshesTests
             Assert.Equal(1, files.Opened);
         });
 
+    /// <summary>The program begins without one and gets that of Windows, and nothing else of it ever sets one. A test process has one of its own from the beginning, which stays.</summary>
+    [Fact]
+    public void TheProgramReadsTheRegistryOfWindowsAndATestItsOwn()
+        => EnbOpenGlDX8DeviceTests.WithDevice(device =>
+        {
+            var own = EnbRegistryClass.LocalMachine;
+            Assert.IsType<EnbTestRegistry>(own);
+            using (new EnbRetailStaticMeshes(new Files("box.w3d", BoxFile()), device)) Assert.Same(own, EnbRegistryClass.LocalMachine);
+            EnbRegistryClass.LocalMachine = null;
+            try
+            {
+                using (new EnbRetailStaticMeshes(new Files("box.w3d", BoxFile()), device)) Assert.IsType<EnbWindowsRegistryHive>(EnbRegistryClass.LocalMachine);
+            }
+            finally { EnbRegistryClass.LocalMachine = own; }
+
+            string? root = AppContext.BaseDirectory;
+            while (root is not null && !File.Exists(Path.Combine(root, "EnbNext.slnx"))) root = Path.GetDirectoryName(root);
+            string[] set = [.. Directory.GetFiles(Path.Combine(root!, "src"), "*.cs", SearchOption.AllDirectories).SelectMany(File.ReadLines).Where(static l => System.Text.RegularExpressions.Regex.IsMatch(l, @"\bEnbRegistryClass\.LocalMachine\s*(\?\?)?=(?!=)")).Select(static l => l.Trim())];
+            Assert.Equal(["EnbRegistryClass.LocalMachine ??= new EnbWindowsRegistryHive();"], set);
+        });
+
     [Fact]
     public void AnUnknownNameGivesNullAndADiagnostic()
         => EnbOpenGlDX8DeviceTests.WithDevice(device =>

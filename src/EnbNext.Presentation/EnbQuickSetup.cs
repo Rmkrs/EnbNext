@@ -7,8 +7,9 @@ namespace EnbNext.Presentation;
 /// <param name="Asked">The player has seen the question; it does not come by itself again.</param>
 /// <param name="IsModern">Modern was chosen last.</param>
 /// <param name="Set">What that switched on, by name, with commas: it was off before.</param>
+/// <param name="Wish">"Modern" or "Original": chosen before EnbNext was there. It is done at the next start, without a question, and is gone then.</param>
 /// <param name="Characters">What it switched on of a character's own: "NAME=RoutePlanner,DamageMeter;NAME=". One that is not there has not come into the game since. In the file each is a value of its own, so that clients that write at the same moment leave each other's.</param>
-public sealed record EnbQuickSetup(bool Asked = false, bool IsModern = false, string Set = "", [property: JsonConverter(typeof(EnbQuickSetup.Apart))] string Characters = "")
+public sealed record EnbQuickSetup(bool Asked = false, bool IsModern = false, string Set = "", [property: JsonConverter(typeof(EnbQuickSetup.Apart))] string Characters = "", [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Wish = null)
 {
     /// <summary>What another client of the player has kept (<paramref name="there"/>), with what this one has changed itself since the two were alike (<paramref name="alike"/>): what was chosen there holds, and of the characters each client writes its own.</summary>
     public EnbQuickSetup Taking(EnbQuickSetup there, EnbQuickSetup alike)

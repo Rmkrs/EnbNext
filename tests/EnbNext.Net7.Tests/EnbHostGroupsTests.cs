@@ -254,11 +254,10 @@ public sealed unsafe class EnbHostGroupsTests : IDisposable
         // A login that is his again (a password that was refused) says nothing, though the task would still go on by itself.
         login.KeepsLogin = true;
         for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
-        Assert.Equal(("", EnbLoginTask.ModeLogin), (LineOf(login).LineText, login.Mode24));
+        Assert.Equal((false, EnbLoginTask.ModeLogin), (login.Question34!.Open7C, login.Mode24));
         login.KeepsLogin = false;
         groups.Start();
         int waited = 0;
-        Assert.Equal(("", true), (LineOf(login).LineText, LineOf(login).UpdateLine!.IsHidden()));
         client.Until(() =>
         {
             if (login.Mode24 is EnbLoginTask.ModeLogsIn or EnbLoginTask.ModeWaits)
@@ -266,9 +265,8 @@ public sealed unsafe class EnbHostGroupsTests : IDisposable
                 waited++;
                 Assert.Same(screen, login.View10!.Screen1B4);
                 Assert.True(screen.Open7C);
-                // Without a button, a question or a line of its own, as retail and the version of November.
+                // Without a button or a question of its own, as retail.
                 Assert.False(login.Question34!.Open7C);
-                Assert.Equal(("", true), (LineOf(login).LineText, LineOf(login).UpdateLine!.IsHidden()));
             }
             return client.Host.Session is not null;
         }, "the game");
@@ -277,8 +275,6 @@ public sealed unsafe class EnbHostGroupsTests : IDisposable
         Assert.NotEmpty(pictures);
         Assert.All(pictures, static p => Assert.Equal(p.Wide, p.Seen));
     });
-
-    private static EnbNextLoginInterface LineOf(EnbLoginTask login) => (EnbNextLoginInterface)login.View10!.Screen1B4!;
 
     /// <summary>He logged in by himself, chooses a saved group in the game and starts one of it from the panel: this client is the first of the launch, though he is not the first of the group, and only that one is started. When a password is missing he is told, and nothing is taken up.</summary>
     [InstalledRetailFact(windowsOnly: true)]

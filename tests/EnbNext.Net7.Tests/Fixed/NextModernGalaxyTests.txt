@@ -25,8 +25,11 @@
   picture 22x20 #578575471d00 560,220.8 17.6x16
   picture 14x14 #780d343b9a08 545.6,238.4 11.2x11.2
   picture 68x20 #3efef5c71e52 560,236.8 54.4x16
-  picture 14x14 #eb361d4156e7 545.6,254.4 11.2x11.2
-  picture 81x20 #a641708b8759 560,252.8 64.8x16
+  picture 77x20 #2a655f44471d 543.2,252.8 61.6x16
+  picture 64x5 #6d6c5275475a 611.2,257.6 73x4
+  picture 53x5 #ccbb5b36b4a7 611.2,257.6 42.1x4
+  picture 11x18 #537a35e73476 648.8,252.8 9x14
+  picture 29x20 #fee8736b242d 696.8,252.8 23.2x16
   picture 215x22 #681963bf015f 545.6,270.4 172x18
   picture 141x20 #9983439ebaad 575.2,272 112.8x16
   picture 170x17 #53a6a3b267e7 543.2,436.8 136x13.6
@@ -38,7 +41,7 @@
   place -4/0 545.6,178.4 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 545.6,220 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 545.6,236 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 545.6,252 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 611.2,252 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 545.6,270.4 172x18 None "Centre the map on the sector you are in."
   place 7/0 712,456 12x12 None "Drag to resize the map."
   mouse on 20/0 "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
@@ -118,43 +121,20 @@
 - ("the view it has", "Akeron's Gate", True)
 - "the view it has"
 - "a text of 19 #12079a8c1305"
-> "solid"
+> "the background"
   =1
-  frame Info 153.6,147.2 384x322 by 0.75
-  frame Window 537.6,147.2 188x322 by 0.75
-  scene 155.2,148.8 380x318 100
-  picture 83x21 #448c379af3a0 543.2,156.8 66.4x16.8
-  picture 23x23 #7300ebb47dc0 699.2,155.2 18.4x18.4
-  picture 1x1 #fd1124666137 545.6,178.4 172x18
-  picture 1x1 #5510c2773e59 545.6,178.4 172x0.8
-  picture 1x1 #5510c2773e59 545.6,195.6 172x0.8
-  picture 1x1 #5510c2773e59 545.6,178.4 0.8x18
-  picture 1x1 #5510c2773e59 716.8,178.4 0.8x18
-  picture 145x20 #0e2542a63b05 548,180 116x16
-  picture 35x20 #4253b0321d29 543.2,204.8 28x16
+  picture 1x1 #db919c6147a8 153.6,147.2 384x322
+  =14
   picture 14x14 #31841b00d553 545.6,222.4 11.2x11.2
   picture 22x20 #38ba8ea0a511 560,220.8 17.6x16
-  picture 14x14 #780d343b9a08 545.6,238.4 11.2x11.2
-  picture 68x20 #3efef5c71e52 560,236.8 54.4x16
-  picture 14x14 #05d34ced49b8 545.6,254.4 11.2x11.2
-  picture 81x20 #54745a5dd6c3 560,252.8 64.8x16
-  picture 215x22 #681963bf015f 545.6,270.4 172x18
-  picture 141x20 #9983439ebaad 575.2,272 112.8x16
-  picture 170x17 #53a6a3b267e7 543.2,436.8 136x13.6
-  picture 196x17 #d5456521a6b2 543.2,448.8 156.8x13.6
-  picture 15x15 #f62dcfc8c6bc 712,456 12x12
-  place -1/0 153.6,147.2 572x322 None
-  place 1/0 155.2,148.8 380x318 None
-  place 2/0 699.2,155.2 18.5x18.5 None "Close"
-  place -4/0 545.6,178.4 172x18 None "Type a name; Enter goes to the first match."
-  place 20/0 545.6,220 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
-  place 20/1 545.6,236 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 545.6,252 172x16 None "Show the game through the map, or give it a solid background."
-  place 21/0 545.6,270.4 172x18 None "Centre the map on the sector you are in."
-  place 7/0 712,456 12x12 None "Drag to resize the map."
-  mouse on 5/0 "Show the game through the map, or give it a solid background."
+  =4
+  picture 46x5 #bf4a453fee4d 611.2,257.6 36.5x4
+  picture 11x18 #cc36fb1f34af 643.2,252.8 9x14
+  picture 30x20 #e958bf4b3827 696,252.8 24x16
+  =14
+  mouse on 5/0 "How solid the background of the map is. The lower, the more of the game is seen through it."
 > "flat"
-  =3
+  =6
   line 368.316,325.371 367.266,325.371 367.266,305.29 368.316,305.29 in 155.2,148.8 380x318 picture 1x1 #c0079ef038fd
   line 367.611,324.877 367.97,325.864 312.748,345.945 312.389,344.958 in 155.2,148.8 380x318 picture 1x1 #c0079ef038fd
   line 367.611,304.797 367.97,305.783 312.748,325.864 312.389,324.877 in 155.2,148.8 380x318 picture 1x1 #c0079ef038fd
@@ -884,8 +864,11 @@
   picture 22x20 #17cce8df7a3d 560,220.8 17.6x16
   picture 14x14 #652ccb6a3734 545.6,238.4 11.2x11.2
   picture 68x20 #f1149480e7b9 560,236.8 54.4x16
-  picture 14x14 #4d598af8f994 545.6,254.4 11.2x11.2
-  picture 81x20 #07f7150a0541 560,252.8 64.8x16
+  picture 77x20 #2a655f44471d 543.2,252.8 61.6x16
+  picture 64x5 #6d6c5275475a 611.2,257.6 73x4
+  picture 46x5 #bf4a453fee4d 611.2,257.6 36.5x4
+  picture 11x18 #537a35e73476 643.2,252.8 9x14
+  picture 30x20 #e958bf4b3827 696,252.8 24x16
   picture 215x22 #681963bf015f 545.6,270.4 172x18
   picture 141x20 #9983439ebaad 575.2,272 112.8x16
   picture 143x17 #7996990e5b27 543.2,436.8 114.4x13.6
@@ -897,26 +880,26 @@
   place -4/0 545.6,178.4 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 545.6,220 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 545.6,236 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 545.6,252 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 611.2,252 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 545.6,270.4 172x18 None "Centre the map on the sector you are in."
   place 7/0 712,456 12x12 None "Drag to resize the map."
   mouse on 20/1 "Every sector laid out flat with its name and its gate connections."
-* "flat" 749 #2554144e8fa2
-* "flat, home" 323 #0439fb993a46
-* "flat, home" 323 #0439fb993a46
-* "in 3D again" 34 #2bf76c8acd65
-* "home" 34 #3c5bced6cd83
-* "flat again: all of it" 749 #2554144e8fa2
-* "flat again: all of it" 749 #2554144e8fa2
-* "no route" 751 #ad04ebaa66d5
-* "no route" 751 #ad04ebaa66d5
-* "a route" 761 #d1136cab120e
-* "a route" 761 #d1136cab120e
-* "the wiki" 761 #0d66a175e47d
-* "the wiki" 761 #0d66a175e47d
-* "in 3D with a route" 46 #efff196b474b
-* "cleared" 36 #2dd4c4cb94c4
-- 3077 more #58f97cb72609
+* "flat" 755 #7d3477d8c31b
+* "flat, home" 329 #640957c52fb0
+* "flat, home" 329 #640957c52fb0
+* "in 3D again" 40 #f3f975d7bf86
+* "home" 40 #9403f05e4cac
+* "flat again: all of it" 755 #7d3477d8c31b
+* "flat again: all of it" 755 #7d3477d8c31b
+* "no route" 757 #5ecd9be6818b
+* "no route" 757 #5ecd9be6818b
+* "a route" 767 #77f3e01ce85c
+* "a route" 767 #77f3e01ce85c
+* "the wiki" 767 #a909bf486f40
+* "the wiki" 767 #a909bf486f40
+* "in 3D with a route" 52 #b6b9fa78d273
+* "cleared" 42 #6e8612d34de8
+- 3077 more #39b8ecbaea5a
 == AHundredTimesOpenedLeavesNothing
 --
 - True
@@ -1039,8 +1022,11 @@
   picture 25x22 #540fa62fd314 460,180 16.667x14.667
   picture 16x16 #3f758f133c41 445.333,197.333 10.667x10.667
   picture 80x22 #c20340d276da 460,196 53.333x14.667
-  picture 16x16 #b8ad542a3163 445.333,213.333 10.667x10.667
-  picture 96x22 #8b1b1be8c39b 460,212 64x14.667
+  picture 91x22 #b6e27b97536b 443.333,212 60.667x14.667
+  picture 64x6 #d2758611f904 511.333,216.667 73x4
+  picture 64x6 #91339de3e67d 511.333,216.667 42.5x4
+  picture 14x21 #b1584e1c43cf 549.333,212 9x14
+  picture 34x22 #d53e06ccec06 596.667,212 22.667x14.667
   picture 258x27 #7ef8cfc186c5 445.333,229.333 172x18
   picture 168x22 #ebb2770452d7 475.333,231.333 112x14.667
   picture 203x19 #dc6cc40a83f6 443.333,396.667 135.333x12.667
@@ -1052,7 +1038,7 @@
   place -4/0 445.333,137.333 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 445.333,178.667 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 445.333,194.667 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 445.333,210.667 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 511.333,210.667 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 445.333,229.333 172x18 None "Centre the map on the sector you are in."
   place 7/0 612,414.667 12x12 None "Drag to resize the map."
 - [EnbUiRect(X 437.333, Y 106, Width 188, Height 322)]
@@ -1132,12 +1118,12 @@
 - "view 0"
 - "a text of 19 #12079a8c1305"
 > "0 over mmap/title"
-  =36
+  =39
   mouse on -1/0
 > "0 over mmap/close"
   =8
   picture 28x28 #6082519e9f18 598.667,114 18.667x18.667
-  =27
+  =30
   mouse on 2/0 "Close"
 > "0 over mmap/find"
   =8
@@ -1147,32 +1133,32 @@
   picture 1x1 #5565f8ff83cf 445.333,154.667 172x0.667
   picture 1x1 #5565f8ff83cf 445.333,137.333 0.667x18
   picture 1x1 #5565f8ff83cf 616.667,137.333 0.667x18
-  =22
+  =25
   mouse on -4/0 "Type a name; Enter goes to the first match."
-* "0 over mmap/view/3d" 37 #6aa1500890c3
-* "0 over mmap/view/schematic" 37 #7b1820158729
-* "0 over mmap/seethrough" 37 #93062bb9f86d
-* "0 over mmap/home" 37 #ffac64d22b7f
-* "0 over mmap/resize" 37 #c67b7d1104a8
-* "view 1" 752 #4f25a9bcddf1
-* "view 1" 752 #4f25a9bcddf1
-* "1 over mmap/title" 752 #ab59ea084012
-* "1 over mmap/title" 752 #ab59ea084012
-* "1 over mmap/close" 752 #9cee1f5eeafe
-* "1 over mmap/close" 752 #9cee1f5eeafe
-* "1 over mmap/find" 752 #894aabf15141
-* "1 over mmap/find" 752 #894aabf15141
-* "1 over mmap/view/3d" 752 #600dc2f0ec9f
-* "1 over mmap/view/3d" 752 #600dc2f0ec9f
-* "1 over mmap/view/schematic" 752 #4f25a9bcddf1
-* "1 over mmap/view/schematic" 752 #4f25a9bcddf1
-* "1 over mmap/seethrough" 752 #f50a333a9ba8
-* "1 over mmap/seethrough" 752 #f50a333a9ba8
-* "1 over mmap/home" 752 #1f2fefb1bca9
-* "1 over mmap/home" 752 #1f2fefb1bca9
-* "1 over mmap/resize" 752 #7e5cc2fc4cfc
-* "1 over mmap/resize" 752 #7e5cc2fc4cfc
-- 4637 more #93dbe492dc8e
+* "0 over mmap/view/3d" 40 #6e4673745936
+* "0 over mmap/view/schematic" 40 #f8805759e16b
+* "0 over mmap/background" 40 #e6639b339a4d
+* "0 over mmap/home" 40 #cdc01f3b784f
+* "0 over mmap/resize" 40 #e9f46371cc0c
+* "view 1" 755 #43017c845162
+* "view 1" 755 #43017c845162
+* "1 over mmap/title" 755 #1557332a2db2
+* "1 over mmap/title" 755 #1557332a2db2
+* "1 over mmap/close" 755 #5fdf50d6c7d6
+* "1 over mmap/close" 755 #5fdf50d6c7d6
+* "1 over mmap/find" 755 #a172730f41b7
+* "1 over mmap/find" 755 #a172730f41b7
+* "1 over mmap/view/3d" 755 #30e0e02c80c6
+* "1 over mmap/view/3d" 755 #30e0e02c80c6
+* "1 over mmap/view/schematic" 755 #43017c845162
+* "1 over mmap/view/schematic" 755 #43017c845162
+* "1 over mmap/background" 755 #386350aafda2
+* "1 over mmap/background" 755 #386350aafda2
+* "1 over mmap/home" 755 #97aa8be7145f
+* "1 over mmap/home" 755 #97aa8be7145f
+* "1 over mmap/resize" 755 #d7370c86cf03
+* "1 over mmap/resize" 755 #d7370c86cf03
+- 4637 more #d9cc170c32bb
 --
 - True
 - True
@@ -1199,8 +1185,11 @@
   picture 19x17 #ddc234b86f26 710,263 19x17
   picture 11x11 #6d5851442b4c 696,280 11x11
   picture 56x17 #0446f19933bd 710,279 56x17
-  picture 11x11 #7471178c7bf5 696,296 11x11
-  picture 66x17 #259a2a3562be 710,295 66x17
+  picture 63x17 #f3ab6fd41054 693,295 63x17
+  picture 64x4 #fd8da9fc50ef 762,300 73x4
+  picture 42x4 #9c703c30c5a7 762,300 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,295 9x14
+  picture 25x17 #be757b14b7d5 846,295 25x17
   picture 172x18 #18781ddc1bb5 696,314 172x18
   picture 114x17 #d5ece61b9faf 725,316 114x17
   picture 137x15 #7b7cf4b607ef 693,526 137x15
@@ -1212,7 +1201,7 @@
   place -4/0 696,221 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 696,262 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,278 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,294 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,294 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,314 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
@@ -1292,12 +1281,12 @@
 - "view 0"
 - "a text of 19 #12079a8c1305"
 > "0 over mmap/title"
-  =36
+  =39
   mouse on -1/0
 > "0 over mmap/close"
   =8
   picture 18x18 #5dfd57c120c0 850,198 18x18
-  =27
+  =30
   mouse on 2/0 "Close"
 > "0 over mmap/find"
   =8
@@ -1307,32 +1296,32 @@
   picture 1x1 #5565f8ff83cf 696,238 172x1
   picture 1x1 #5565f8ff83cf 696,221 1x18
   picture 1x1 #5565f8ff83cf 867,221 1x18
-  =22
+  =25
   mouse on -4/0 "Type a name; Enter goes to the first match."
-* "0 over mmap/view/3d" 37 #c2c9a4e9f950
-* "0 over mmap/view/schematic" 37 #879bdf106c71
-* "0 over mmap/seethrough" 37 #7c88cc1f41d7
-* "0 over mmap/home" 37 #4b6ad5f6ca45
-* "0 over mmap/resize" 37 #9da0f87062cc
-* "view 1" 752 #651126e4aee5
-* "view 1" 752 #651126e4aee5
-* "1 over mmap/title" 752 #132f417eded7
-* "1 over mmap/title" 752 #132f417eded7
-* "1 over mmap/close" 752 #fbc8613f92b7
-* "1 over mmap/close" 752 #fbc8613f92b7
-* "1 over mmap/find" 752 #f7beab7c7122
-* "1 over mmap/find" 752 #f7beab7c7122
-* "1 over mmap/view/3d" 752 #5a1a8ca96e40
-* "1 over mmap/view/3d" 752 #5a1a8ca96e40
-* "1 over mmap/view/schematic" 752 #651126e4aee5
-* "1 over mmap/view/schematic" 752 #651126e4aee5
-* "1 over mmap/seethrough" 752 #ff2248e2c88b
-* "1 over mmap/seethrough" 752 #ff2248e2c88b
-* "1 over mmap/home" 752 #19c03f144613
-* "1 over mmap/home" 752 #19c03f144613
-* "1 over mmap/resize" 752 #bb47ffdbaf7f
-* "1 over mmap/resize" 752 #bb47ffdbaf7f
-- 4637 more #4d836009a7d2
+* "0 over mmap/view/3d" 40 #5f011ee738f0
+* "0 over mmap/view/schematic" 40 #bf99a0a8598f
+* "0 over mmap/background" 40 #f0cf315675cc
+* "0 over mmap/home" 40 #c8e8ab1f152d
+* "0 over mmap/resize" 40 #0056e559fb1f
+* "view 1" 755 #8385fbf8d51f
+* "view 1" 755 #8385fbf8d51f
+* "1 over mmap/title" 755 #ba151bc1b20c
+* "1 over mmap/title" 755 #ba151bc1b20c
+* "1 over mmap/close" 755 #cd61338b1836
+* "1 over mmap/close" 755 #cd61338b1836
+* "1 over mmap/find" 755 #8e96da4c0c8f
+* "1 over mmap/find" 755 #8e96da4c0c8f
+* "1 over mmap/view/3d" 755 #1ff8094f5d71
+* "1 over mmap/view/3d" 755 #1ff8094f5d71
+* "1 over mmap/view/schematic" 755 #8385fbf8d51f
+* "1 over mmap/view/schematic" 755 #8385fbf8d51f
+* "1 over mmap/background" 755 #c1d5dcbc6894
+* "1 over mmap/background" 755 #c1d5dcbc6894
+* "1 over mmap/home" 755 #4198d7c4b5d9
+* "1 over mmap/home" 755 #4198d7c4b5d9
+* "1 over mmap/resize" 755 #b4a8e6fe0c60
+* "1 over mmap/resize" 755 #b4a8e6fe0c60
+- 4637 more #52668b9e16e2
 == TheKeysMakeItLargerAndCloseIt
 --
 - True
@@ -1363,8 +1352,11 @@
   picture 19x17 #ddc234b86f26 710,263 19x17
   picture 11x11 #6d5851442b4c 696,280 11x11
   picture 56x17 #0446f19933bd 710,279 56x17
-  picture 11x11 #7471178c7bf5 696,296 11x11
-  picture 66x17 #259a2a3562be 710,295 66x17
+  picture 63x17 #f3ab6fd41054 693,295 63x17
+  picture 64x4 #fd8da9fc50ef 762,300 73x4
+  picture 42x4 #9c703c30c5a7 762,300 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,295 9x14
+  picture 25x17 #be757b14b7d5 846,295 25x17
   picture 172x18 #18781ddc1bb5 696,314 172x18
   picture 114x17 #d5ece61b9faf 725,316 114x17
   picture 137x15 #7b7cf4b607ef 693,526 137x15
@@ -1376,7 +1368,7 @@
   place -4/0 696,221 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 696,262 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,278 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,294 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,294 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,314 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on 1/0
@@ -1457,145 +1449,145 @@
 - "dragged"
 - "a text of 19 #12079a8c1305"
 > "wheel 0"
-  =37
+  =40
 > "wheel 1"
-  =37
+  =40
 > "wheel 2"
-  =37
-* "wheel 3" 37 #94cb5d81ab29
-* "the right button" 37 #94cb5d81ab29
-* "turned" 37 #94cb5d81ab29
-* "at 1 1" 37 #94cb5d81ab29
-* "gate, left" 37 #94cb5d81ab29
-* "gate, right" 37 #94cb5d81ab29
-* "at 2 1" 37 #94cb5d81ab29
-* "none, left" 37 #94cb5d81ab29
-* "none, right" 37 #94cb5d81ab29
-* "at 3 1" 37 #94cb5d81ab29
-* "at 4 1" 37 #94cb5d81ab29
-* "at 5 1" 37 #94cb5d81ab29
-* "at 6 1" 37 #94cb5d81ab29
-* "at 7 1" 37 #94cb5d81ab29
-* "at 8 1" 37 #94cb5d81ab29
-* "at 9 1" 37 #94cb5d81ab29
-* "at 10 1" 37 #94cb5d81ab29
-* "at 11 1" 37 #94cb5d81ab29
-* "at 1 2" 37 #94cb5d81ab29
-* "at 2 2" 37 #94cb5d81ab29
-* "at 3 2" 37 #94cb5d81ab29
-* "at 4 2" 37 #94cb5d81ab29
-* "at 5 2" 37 #94cb5d81ab29
-* "at 6 2" 37 #94cb5d81ab29
-* "at 7 2" 37 #94cb5d81ab29
-* "at 8 2" 37 #94cb5d81ab29
-* "at 9 2" 37 #94cb5d81ab29
-* "at 10 2" 37 #94cb5d81ab29
-* "at 11 2" 37 #94cb5d81ab29
-* "at 1 3" 37 #94cb5d81ab29
-* "at 2 3" 37 #94cb5d81ab29
-* "at 3 3" 37 #94cb5d81ab29
-* "at 4 3" 37 #94cb5d81ab29
-* "at 5 3" 37 #94cb5d81ab29
-* "at 6 3" 37 #94cb5d81ab29
-* "at 7 3" 37 #94cb5d81ab29
-* "at 8 3" 37 #94cb5d81ab29
-* "at 9 3" 37 #94cb5d81ab29
-* "at 10 3" 37 #94cb5d81ab29
-* "at 11 3" 37 #94cb5d81ab29
-* "at 1 4" 37 #94cb5d81ab29
-* "at 2 4" 37 #94cb5d81ab29
-* "at 3 4" 37 #94cb5d81ab29
-* "at 4 4" 37 #94cb5d81ab29
-* "at 5 4" 37 #94cb5d81ab29
-* "at 6 4" 37 #94cb5d81ab29
-* "at 7 4" 37 #94cb5d81ab29
-* "at 8 4" 37 #94cb5d81ab29
-* "at 9 4" 37 #94cb5d81ab29
-* "at 10 4" 37 #94cb5d81ab29
-* "at 11 4" 37 #94cb5d81ab29
-* "at 1 5" 37 #94cb5d81ab29
-* "at 2 5" 37 #94cb5d81ab29
-* "at 3 5" 37 #94cb5d81ab29
-* "at 4 5" 37 #94cb5d81ab29
-* "at 5 5" 37 #94cb5d81ab29
-* "sector, left" 37 #94cb5d81ab29
-* "sector, right" 37 #94cb5d81ab29
-* "at 6 5" 37 #94cb5d81ab29
-* "system, left" 37 #94cb5d81ab29
-* "system, right" 37 #94cb5d81ab29
-* "at 7 5" 37 #94cb5d81ab29
-* "at 8 5" 37 #94cb5d81ab29
-* "at 9 5" 37 #94cb5d81ab29
-* "at 10 5" 37 #94cb5d81ab29
-* "at 11 5" 37 #94cb5d81ab29
-* "at 1 6" 37 #94cb5d81ab29
-* "at 2 6" 37 #94cb5d81ab29
-* "at 3 6" 37 #94cb5d81ab29
-* "at 4 6" 37 #94cb5d81ab29
-* "at 5 6" 37 #94cb5d81ab29
-* "at 6 6" 37 #94cb5d81ab29
-* "at 7 6" 37 #94cb5d81ab29
-* "at 8 6" 37 #94cb5d81ab29
-* "at 9 6" 37 #94cb5d81ab29
-* "at 10 6" 37 #94cb5d81ab29
-* "at 11 6" 37 #94cb5d81ab29
-* "at 1 7" 37 #94cb5d81ab29
-* "at 2 7" 37 #94cb5d81ab29
-* "at 3 7" 37 #94cb5d81ab29
-* "at 4 7" 37 #94cb5d81ab29
-* "at 5 7" 37 #94cb5d81ab29
-* "at 6 7" 37 #94cb5d81ab29
-* "at 7 7" 37 #94cb5d81ab29
-* "at 8 7" 37 #94cb5d81ab29
-* "at 9 7" 37 #94cb5d81ab29
-* "at 10 7" 37 #94cb5d81ab29
-* "at 11 7" 37 #94cb5d81ab29
-* "at 1 8" 37 #94cb5d81ab29
-* "at 2 8" 37 #94cb5d81ab29
-* "at 3 8" 37 #94cb5d81ab29
-* "at 4 8" 37 #94cb5d81ab29
-* "at 5 8" 37 #94cb5d81ab29
-* "at 6 8" 37 #94cb5d81ab29
-* "at 7 8" 37 #94cb5d81ab29
-* "at 8 8" 37 #94cb5d81ab29
-* "at 9 8" 37 #94cb5d81ab29
-* "at 10 8" 37 #94cb5d81ab29
-* "at 11 8" 37 #94cb5d81ab29
-* "at 1 9" 37 #94cb5d81ab29
-* "at 2 9" 37 #94cb5d81ab29
-* "at 3 9" 37 #94cb5d81ab29
-* "at 4 9" 37 #94cb5d81ab29
-* "at 5 9" 37 #94cb5d81ab29
-* "at 6 9" 37 #94cb5d81ab29
-* "at 7 9" 37 #94cb5d81ab29
-* "at 8 9" 37 #94cb5d81ab29
-* "at 9 9" 37 #94cb5d81ab29
-* "at 10 9" 37 #94cb5d81ab29
-* "at 11 9" 37 #94cb5d81ab29
-* "at 1 10" 37 #94cb5d81ab29
-* "at 2 10" 37 #94cb5d81ab29
-* "at 3 10" 37 #94cb5d81ab29
-* "at 4 10" 37 #94cb5d81ab29
-* "at 5 10" 37 #94cb5d81ab29
-* "at 6 10" 37 #94cb5d81ab29
-* "at 7 10" 37 #94cb5d81ab29
-* "at 8 10" 37 #94cb5d81ab29
-* "at 9 10" 37 #94cb5d81ab29
-* "at 10 10" 37 #94cb5d81ab29
-* "at 11 10" 37 #94cb5d81ab29
-* "at 1 11" 37 #94cb5d81ab29
-* "at 2 11" 37 #94cb5d81ab29
-* "at 3 11" 37 #94cb5d81ab29
-* "at 4 11" 37 #94cb5d81ab29
-* "at 5 11" 37 #94cb5d81ab29
-* "at 6 11" 37 #94cb5d81ab29
-* "at 7 11" 37 #94cb5d81ab29
-* "at 8 11" 37 #94cb5d81ab29
-* "at 9 11" 37 #94cb5d81ab29
-* "at 10 11" 37 #94cb5d81ab29
-* "at 11 11" 37 #94cb5d81ab29
-* "a sector for the planner" 39 #3db98c3d49e1
-* "turned with the right button" 39 #3db98c3d49e1
+  =40
+* "wheel 3" 40 #c9a82685a43f
+* "the right button" 40 #c9a82685a43f
+* "turned" 40 #c9a82685a43f
+* "at 1 1" 40 #c9a82685a43f
+* "gate, left" 40 #c9a82685a43f
+* "gate, right" 40 #c9a82685a43f
+* "at 2 1" 40 #c9a82685a43f
+* "none, left" 40 #c9a82685a43f
+* "none, right" 40 #c9a82685a43f
+* "at 3 1" 40 #c9a82685a43f
+* "at 4 1" 40 #c9a82685a43f
+* "at 5 1" 40 #c9a82685a43f
+* "at 6 1" 40 #c9a82685a43f
+* "at 7 1" 40 #c9a82685a43f
+* "at 8 1" 40 #c9a82685a43f
+* "at 9 1" 40 #c9a82685a43f
+* "at 10 1" 40 #c9a82685a43f
+* "at 11 1" 40 #c9a82685a43f
+* "at 1 2" 40 #c9a82685a43f
+* "at 2 2" 40 #c9a82685a43f
+* "at 3 2" 40 #c9a82685a43f
+* "at 4 2" 40 #c9a82685a43f
+* "at 5 2" 40 #c9a82685a43f
+* "at 6 2" 40 #c9a82685a43f
+* "at 7 2" 40 #c9a82685a43f
+* "at 8 2" 40 #c9a82685a43f
+* "at 9 2" 40 #c9a82685a43f
+* "at 10 2" 40 #c9a82685a43f
+* "at 11 2" 40 #c9a82685a43f
+* "at 1 3" 40 #c9a82685a43f
+* "at 2 3" 40 #c9a82685a43f
+* "at 3 3" 40 #c9a82685a43f
+* "at 4 3" 40 #c9a82685a43f
+* "at 5 3" 40 #c9a82685a43f
+* "at 6 3" 40 #c9a82685a43f
+* "at 7 3" 40 #c9a82685a43f
+* "at 8 3" 40 #c9a82685a43f
+* "at 9 3" 40 #c9a82685a43f
+* "at 10 3" 40 #c9a82685a43f
+* "at 11 3" 40 #c9a82685a43f
+* "at 1 4" 40 #c9a82685a43f
+* "at 2 4" 40 #c9a82685a43f
+* "at 3 4" 40 #c9a82685a43f
+* "at 4 4" 40 #c9a82685a43f
+* "at 5 4" 40 #c9a82685a43f
+* "at 6 4" 40 #c9a82685a43f
+* "at 7 4" 40 #c9a82685a43f
+* "at 8 4" 40 #c9a82685a43f
+* "at 9 4" 40 #c9a82685a43f
+* "at 10 4" 40 #c9a82685a43f
+* "at 11 4" 40 #c9a82685a43f
+* "at 1 5" 40 #c9a82685a43f
+* "at 2 5" 40 #c9a82685a43f
+* "at 3 5" 40 #c9a82685a43f
+* "at 4 5" 40 #c9a82685a43f
+* "at 5 5" 40 #c9a82685a43f
+* "sector, left" 40 #c9a82685a43f
+* "sector, right" 40 #c9a82685a43f
+* "at 6 5" 40 #c9a82685a43f
+* "system, left" 40 #c9a82685a43f
+* "system, right" 40 #c9a82685a43f
+* "at 7 5" 40 #c9a82685a43f
+* "at 8 5" 40 #c9a82685a43f
+* "at 9 5" 40 #c9a82685a43f
+* "at 10 5" 40 #c9a82685a43f
+* "at 11 5" 40 #c9a82685a43f
+* "at 1 6" 40 #c9a82685a43f
+* "at 2 6" 40 #c9a82685a43f
+* "at 3 6" 40 #c9a82685a43f
+* "at 4 6" 40 #c9a82685a43f
+* "at 5 6" 40 #c9a82685a43f
+* "at 6 6" 40 #c9a82685a43f
+* "at 7 6" 40 #c9a82685a43f
+* "at 8 6" 40 #c9a82685a43f
+* "at 9 6" 40 #c9a82685a43f
+* "at 10 6" 40 #c9a82685a43f
+* "at 11 6" 40 #c9a82685a43f
+* "at 1 7" 40 #c9a82685a43f
+* "at 2 7" 40 #c9a82685a43f
+* "at 3 7" 40 #c9a82685a43f
+* "at 4 7" 40 #c9a82685a43f
+* "at 5 7" 40 #c9a82685a43f
+* "at 6 7" 40 #c9a82685a43f
+* "at 7 7" 40 #c9a82685a43f
+* "at 8 7" 40 #c9a82685a43f
+* "at 9 7" 40 #c9a82685a43f
+* "at 10 7" 40 #c9a82685a43f
+* "at 11 7" 40 #c9a82685a43f
+* "at 1 8" 40 #c9a82685a43f
+* "at 2 8" 40 #c9a82685a43f
+* "at 3 8" 40 #c9a82685a43f
+* "at 4 8" 40 #c9a82685a43f
+* "at 5 8" 40 #c9a82685a43f
+* "at 6 8" 40 #c9a82685a43f
+* "at 7 8" 40 #c9a82685a43f
+* "at 8 8" 40 #c9a82685a43f
+* "at 9 8" 40 #c9a82685a43f
+* "at 10 8" 40 #c9a82685a43f
+* "at 11 8" 40 #c9a82685a43f
+* "at 1 9" 40 #c9a82685a43f
+* "at 2 9" 40 #c9a82685a43f
+* "at 3 9" 40 #c9a82685a43f
+* "at 4 9" 40 #c9a82685a43f
+* "at 5 9" 40 #c9a82685a43f
+* "at 6 9" 40 #c9a82685a43f
+* "at 7 9" 40 #c9a82685a43f
+* "at 8 9" 40 #c9a82685a43f
+* "at 9 9" 40 #c9a82685a43f
+* "at 10 9" 40 #c9a82685a43f
+* "at 11 9" 40 #c9a82685a43f
+* "at 1 10" 40 #c9a82685a43f
+* "at 2 10" 40 #c9a82685a43f
+* "at 3 10" 40 #c9a82685a43f
+* "at 4 10" 40 #c9a82685a43f
+* "at 5 10" 40 #c9a82685a43f
+* "at 6 10" 40 #c9a82685a43f
+* "at 7 10" 40 #c9a82685a43f
+* "at 8 10" 40 #c9a82685a43f
+* "at 9 10" 40 #c9a82685a43f
+* "at 10 10" 40 #c9a82685a43f
+* "at 11 10" 40 #c9a82685a43f
+* "at 1 11" 40 #c9a82685a43f
+* "at 2 11" 40 #c9a82685a43f
+* "at 3 11" 40 #c9a82685a43f
+* "at 4 11" 40 #c9a82685a43f
+* "at 5 11" 40 #c9a82685a43f
+* "at 6 11" 40 #c9a82685a43f
+* "at 7 11" 40 #c9a82685a43f
+* "at 8 11" 40 #c9a82685a43f
+* "at 9 11" 40 #c9a82685a43f
+* "at 10 11" 40 #c9a82685a43f
+* "at 11 11" 40 #c9a82685a43f
+* "a sector for the planner" 42 #47f7c634ba88
+* "turned with the right button" 42 #47f7c634ba88
 - 70994 more #c47da88b3a34
 == TheMouseMovesThePlanAsToday
 --
@@ -2292,8 +2284,11 @@
   picture 19x17 #87e8272e637d 710,263 19x17
   picture 11x11 #63ddc99f656b 696,280 11x11
   picture 56x17 #406eb7ad5b8d 710,279 56x17
-  picture 11x11 #7471178c7bf5 696,296 11x11
-  picture 66x17 #259a2a3562be 710,295 66x17
+  picture 63x17 #f3ab6fd41054 693,295 63x17
+  picture 64x4 #fd8da9fc50ef 762,300 73x4
+  picture 42x4 #9c703c30c5a7 762,300 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,295 9x14
+  picture 25x17 #be757b14b7d5 846,295 25x17
   picture 172x18 #18781ddc1bb5 696,314 172x18
   picture 114x17 #d5ece61b9faf 725,316 114x17
   picture 34x17 #5c2ff99cbe86 693,338 34x17
@@ -2307,153 +2302,153 @@
   place -4/0 696,221 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 696,262 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,278 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,294 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,294 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,314 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on 1/0
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "dragged" 707 #118d3475e587
+* "dragged" 710 #2965dd416454
 - "dragged"
 - ("dragged", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 0" 599 #75cf6e908627
+* "wheel 1 0" 602 #949b365fcc13
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 0" 599 #75cf6e908627
+* "wheel 1 0" 602 #949b365fcc13
 - "a text of 9 #222b6d3a55bc"
 - ("a text of 9 #222b6d3a55bc", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 1" 539 #e6b64fd6be81
+* "wheel 1 1" 542 #7a8933ffcd78
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 1" 539 #e6b64fd6be81
+* "wheel 1 1" 542 #7a8933ffcd78
 - "a text of 9 #11d5562c839e"
 - ("a text of 9 #11d5562c839e", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 2" 484 #dea149a3f8ae
+* "wheel 1 2" 487 #525caecad51b
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 2" 484 #dea149a3f8ae
+* "wheel 1 2" 487 #525caecad51b
 - "a text of 9 #69b4c97a2602"
 - ("a text of 9 #69b4c97a2602", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 3" 328 #b9ca52b7b90a
+* "wheel 1 3" 331 #da4e8be09aa4
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 3" 328 #b9ca52b7b90a
+* "wheel 1 3" 331 #da4e8be09aa4
 - "a text of 9 #3c8be9c35055"
 - ("a text of 9 #3c8be9c35055", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 4" 292 #779812eff9c2
+* "wheel 1 4" 295 #b2536f7c5cc8
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 4" 292 #779812eff9c2
+* "wheel 1 4" 295 #b2536f7c5cc8
 - "a text of 9 #b1a1c1e9aeb1"
 - ("a text of 9 #b1a1c1e9aeb1", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 5" 262 #207a8d13fcb5
+* "wheel 1 5" 265 #226f66b4d85a
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 5" 262 #207a8d13fcb5
+* "wheel 1 5" 265 #226f66b4d85a
 - "a text of 9 #0227c32e4f63"
 - ("a text of 9 #0227c32e4f63", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 6" 221 #e0442a7e80b2
+* "wheel 1 6" 224 #12a311e637b5
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 6" 221 #e0442a7e80b2
+* "wheel 1 6" 224 #12a311e637b5
 - "a text of 9 #8f4a630fefb0"
 - ("a text of 9 #8f4a630fefb0", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "wheel 1 7" 215 #decbf9f80003
+* "wheel 1 7" 218 #e195e821d6ef
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "wheel 1 7" 215 #decbf9f80003
+* "wheel 1 7" 218 #e195e821d6ef
 - "a text of 9 #f6ab6e8c89e6"
-* "wheel 1 8" 215 #5f5bac72177b
-* "wheel 1 8" 215 #5f5bac72177b
-* "wheel 1 9" 215 #5f5bac72177b
-* "wheel 1 9" 215 #5f5bac72177b
-* "far" 166 #fcd372667fc5
-* "far" 166 #fcd372667fc5
-* "wheel -1 0" 208 #85425c1c1a63
-* "wheel -1 0" 208 #85425c1c1a63
-* "wheel -1 1" 244 #2cf505a28fae
-* "wheel -1 1" 244 #2cf505a28fae
-* "wheel -1 2" 268 #ccdf65ed2a5e
-* "wheel -1 2" 268 #ccdf65ed2a5e
-* "wheel -1 3" 298 #0f4a2f1cd2d9
-* "wheel -1 3" 298 #0f4a2f1cd2d9
-* "wheel -1 4" 352 #4c9f30162152
-* "wheel -1 4" 352 #4c9f30162152
-* "wheel -1 5" 418 #73c270590f30
-* "wheel -1 5" 418 #73c270590f30
-* "wheel -1 6" 508 #c7e5bc39f367
-* "wheel -1 6" 508 #c7e5bc39f367
-* "wheel -1 7" 568 #f07ad988ba0e
-* "wheel -1 7" 568 #f07ad988ba0e
-* "wheel -1 8" 707 #e102834fdeb8
-* "wheel -1 8" 707 #e102834fdeb8
-* "wheel -1 9" 707 #d2bd2bdc6c1f
-* "wheel -1 9" 707 #d2bd2bdc6c1f
-* "wheel -1 10" 707 #d2bd2bdc6c1f
-* "wheel -1 10" 707 #d2bd2bdc6c1f
-* "wheel -1 11" 707 #d2bd2bdc6c1f
-* "wheel -1 11" 707 #d2bd2bdc6c1f
-* "wheel -1 12" 707 #d2bd2bdc6c1f
-* "wheel -1 12" 707 #d2bd2bdc6c1f
-* "at one edge" 515 #702d85b2eba5
-* "at one edge" 515 #702d85b2eba5
-* "at the other edge" 491 #5fdcbcbbc921
-* "at the other edge" 491 #5fdcbcbbc921
-* "the right button" 394 #979eea0a0166
-* "the right button" 394 #979eea0a0166
-* "over a sector" 299 #0a65a20af7c0
-* "over a sector" 299 #0a65a20af7c0
-* "over High Earth" 299 #0a65a20af7c0
-* "over High Earth" 299 #0a65a20af7c0
-* "over Mars Beta" 299 #cfa2d3a6d09b
-* "over Mars Beta" 299 #cfa2d3a6d09b
-* "over Mars Alpha" 299 #3354f192b02b
-* "over Mars Alpha" 299 #3354f192b02b
-* "over High Earth" 299 #0a65a20af7c0
-* "over High Earth" 299 #0a65a20af7c0
-* "all of it" 755 #af10fc6583b6
-* "all of it" 755 #af10fc6583b6
+* "wheel 1 8" 218 #2b99c7b9b813
+* "wheel 1 8" 218 #2b99c7b9b813
+* "wheel 1 9" 218 #2b99c7b9b813
+* "wheel 1 9" 218 #2b99c7b9b813
+* "far" 169 #07f71d7b4993
+* "far" 169 #07f71d7b4993
+* "wheel -1 0" 211 #62415b6f1da3
+* "wheel -1 0" 211 #62415b6f1da3
+* "wheel -1 1" 247 #85e4a09c30df
+* "wheel -1 1" 247 #85e4a09c30df
+* "wheel -1 2" 271 #10af37d933db
+* "wheel -1 2" 271 #10af37d933db
+* "wheel -1 3" 301 #7011484c299b
+* "wheel -1 3" 301 #7011484c299b
+* "wheel -1 4" 355 #e872913ac752
+* "wheel -1 4" 355 #e872913ac752
+* "wheel -1 5" 421 #e52f198190ef
+* "wheel -1 5" 421 #e52f198190ef
+* "wheel -1 6" 511 #cc4c802e5242
+* "wheel -1 6" 511 #cc4c802e5242
+* "wheel -1 7" 571 #f82a36f7efa9
+* "wheel -1 7" 571 #f82a36f7efa9
+* "wheel -1 8" 710 #fde30a173a3a
+* "wheel -1 8" 710 #fde30a173a3a
+* "wheel -1 9" 710 #002ab7c6b4ad
+* "wheel -1 9" 710 #002ab7c6b4ad
+* "wheel -1 10" 710 #002ab7c6b4ad
+* "wheel -1 10" 710 #002ab7c6b4ad
+* "wheel -1 11" 710 #002ab7c6b4ad
+* "wheel -1 11" 710 #002ab7c6b4ad
+* "wheel -1 12" 710 #002ab7c6b4ad
+* "wheel -1 12" 710 #002ab7c6b4ad
+* "at one edge" 518 #e420f968e3e6
+* "at one edge" 518 #e420f968e3e6
+* "at the other edge" 494 #a06b4cded487
+* "at the other edge" 494 #a06b4cded487
+* "the right button" 397 #8798e28beffc
+* "the right button" 397 #8798e28beffc
+* "over a sector" 302 #3c0a03e17d02
+* "over a sector" 302 #3c0a03e17d02
+* "over High Earth" 302 #3c0a03e17d02
+* "over High Earth" 302 #3c0a03e17d02
+* "over Mars Beta" 302 #25c7424ef44a
+* "over Mars Beta" 302 #25c7424ef44a
+* "over Mars Alpha" 302 #6faf08c0f06a
+* "over Mars Alpha" 302 #6faf08c0f06a
+* "over High Earth" 302 #3c0a03e17d02
+* "over High Earth" 302 #3c0a03e17d02
+* "all of it" 758 #d99c8b9bbe81
+* "all of it" 758 #d99c8b9bbe81
 - 230 more #2c46d536a21e
 == ThePlanIsReadAndLaidOutAnew
 --
@@ -2746,8 +2741,11 @@
   picture 19x17 #87e8272e637d 710,295 19x17
   picture 11x11 #63ddc99f656b 696,312 11x11
   picture 56x17 #406eb7ad5b8d 710,311 56x17
-  picture 11x11 #7471178c7bf5 696,328 11x11
-  picture 66x17 #259a2a3562be 710,327 66x17
+  picture 63x17 #f3ab6fd41054 693,327 63x17
+  picture 64x4 #fd8da9fc50ef 762,332 73x4
+  picture 42x4 #9c703c30c5a7 762,332 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,327 9x14
+  picture 25x17 #be757b14b7d5 846,327 25x17
   picture 172x18 #18781ddc1bb5 696,346 172x18
   picture 114x17 #d5ece61b9faf 725,348 114x17
   picture 34x17 #5c2ff99cbe86 693,370 34x17
@@ -2763,7 +2761,7 @@
   place 3/1 696,256 172x16 None
   place 20/0 696,294 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,310 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,326 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,326 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,346 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on -4/0 "Type a name; Enter goes to the first match."
@@ -2771,7 +2769,7 @@
 - [Window]
 - 0
 > "typed ju"
-  =302
+  =305
 - "a text of 8 #c1dfa9df7e22"
 - ("a text of 8 #c1dfa9df7e22", 104)
 - 108
@@ -2804,8 +2802,11 @@
   picture 19x17 #87e8272e637d 710,303 19x17
   picture 11x11 #63ddc99f656b 696,320 11x11
   picture 56x17 #406eb7ad5b8d 710,319 56x17
-  picture 11x11 #7471178c7bf5 696,336 11x11
-  picture 66x17 #259a2a3562be 710,335 66x17
+  picture 63x17 #f3ab6fd41054 693,335 63x17
+  picture 64x4 #fd8da9fc50ef 762,340 73x4
+  picture 42x4 #9c703c30c5a7 762,340 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,335 9x14
+  picture 25x17 #be757b14b7d5 846,335 25x17
   picture 172x18 #18781ddc1bb5 696,352 172x18
   picture 114x17 #d5ece61b9faf 725,354 114x17
   picture 34x17 #5c2ff99cbe86 693,377 34x17
@@ -2821,7 +2822,7 @@
   place 4/1070 696,262 172x18 None "a text of 36 #04a091c476a7"
   place 20/0 696,302 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,318 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,334 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,334 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,352 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on 2/0 "Close"
@@ -2829,18 +2830,18 @@
 - [Window]
 - 0
 > "found by ju"
-  =305
+  =308
 - "a text of 11 #e55771e0d1e9"
 - ("a text of 11 #e55771e0d1e9", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "typed bet" 304 #a8a450b18b60
+* "typed bet" 307 #e8f0fac3eec2
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "typed bet" 304 #a8a450b18b60
+* "typed bet" 307 #e8f0fac3eec2
 - "a text of 9 #497a4d39b8cb"
 - ("a text of 9 #497a4d39b8cb", 104)
 - 108
@@ -2848,22 +2849,22 @@
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "found by bet" 383 #b0cfdd37b27a
+* "found by bet" 386 #bdc666a80765
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "found by bet" 383 #b0cfdd37b27a
+* "found by bet" 386 #bdc666a80765
 - "a text of 12 #dd65ffafe8a1"
 - ("a text of 12 #dd65ffafe8a1", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "typed sys" 394 #e12d32f1c07c
+* "typed sys" 397 #8f8f2ac020d9
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "typed sys" 394 #e12d32f1c07c
+* "typed sys" 397 #8f8f2ac020d9
 - "a text of 9 #85e9162fc341"
 - ("a text of 9 #85e9162fc341", 104)
 - 108
@@ -2871,22 +2872,22 @@
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "found by sys" 203 #b83ce880b59b
+* "found by sys" 206 #c17eea97c7ab
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "found by sys" 203 #b83ce880b59b
+* "found by sys" 206 #c17eea97c7ab
 - "a text of 12 #d5b065d91f87"
 - ("a text of 12 #d5b065d91f87", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "typed sat" 204 #af5d265f7d11
+* "typed sat" 207 #f2588a70539c
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "typed sat" 204 #af5d265f7d11
+* "typed sat" 207 #f2588a70539c
 - "a text of 9 #2eee55cfea12"
 - ("a text of 9 #2eee55cfea12", 104)
 - 108
@@ -2894,19 +2895,19 @@
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "found by sat" 305 #b2c05b0fa2d2
+* "found by sat" 308 #ce4f3442ea9f
 - [EnbUiRect(X 688, Y 190, Width 188, Height 369)]
 - [Window]
 - 0
-* "found by sat" 305 #b2c05b0fa2d2
+* "found by sat" 308 #ce4f3442ea9f
 - "a text of 12 #3eab3a094287"
 - ("a text of 12 #3eab3a094287", 104)
 - 108
 - True
 - EnbUiRect(X 208, Y 190, Width 668, Height 369)
 - EnbUiRect(X 210, Y 192, Width 476, Height 365)
-* "planned to what was found" 307 #430a89d8b969
-* "planned to what was found" 307 #430a89d8b969
+* "planned to what was found" 310 #c2c41ee71b0a
+* "planned to what was found" 310 #c2c41ee71b0a
 - 7 more #ef6a603f2dd2
 --
 - True
@@ -2936,8 +2937,11 @@
   picture 19x17 #ddc234b86f26 710,295 19x17
   picture 11x11 #6d5851442b4c 696,312 11x11
   picture 56x17 #0446f19933bd 710,311 56x17
-  picture 11x11 #7471178c7bf5 696,328 11x11
-  picture 66x17 #259a2a3562be 710,327 66x17
+  picture 63x17 #f3ab6fd41054 693,327 63x17
+  picture 64x4 #fd8da9fc50ef 762,332 73x4
+  picture 42x4 #9c703c30c5a7 762,332 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,327 9x14
+  picture 25x17 #be757b14b7d5 846,327 25x17
   picture 172x18 #18781ddc1bb5 696,346 172x18
   picture 114x17 #d5ece61b9faf 725,348 114x17
   picture 34x17 #5c2ff99cbe86 693,370 34x17
@@ -2953,7 +2957,7 @@
   place 3/1 696,256 172x16 None
   place 20/0 696,294 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,310 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,326 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,326 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,346 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on -4/0 "Type a name; Enter goes to the first match."
@@ -3053,8 +3057,11 @@
   picture 19x17 #ddc234b86f26 710,303 19x17
   picture 11x11 #6d5851442b4c 696,320 11x11
   picture 56x17 #0446f19933bd 710,319 56x17
-  picture 11x11 #7471178c7bf5 696,336 11x11
-  picture 66x17 #259a2a3562be 710,335 66x17
+  picture 63x17 #f3ab6fd41054 693,335 63x17
+  picture 64x4 #fd8da9fc50ef 762,340 73x4
+  picture 42x4 #9c703c30c5a7 762,340 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,335 9x14
+  picture 25x17 #be757b14b7d5 846,335 25x17
   picture 172x18 #18781ddc1bb5 696,352 172x18
   picture 114x17 #d5ece61b9faf 725,354 114x17
   picture 34x17 #5c2ff99cbe86 693,377 34x17
@@ -3070,7 +3077,7 @@
   place 4/1070 696,262 172x18 None "a text of 36 #04a091c476a7"
   place 20/0 696,302 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,318 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,334 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,334 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,352 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on 2/0 "Close"
@@ -3092,8 +3099,11 @@
   picture 19x17 #ddc234b86f26 710,311 19x17
   picture 11x11 #6d5851442b4c 696,328 11x11
   picture 56x17 #0446f19933bd 710,327 56x17
-  picture 11x11 #7471178c7bf5 696,344 11x11
-  picture 66x17 #259a2a3562be 710,343 66x17
+  picture 63x17 #f3ab6fd41054 693,343 63x17
+  picture 64x4 #fd8da9fc50ef 762,348 73x4
+  picture 42x4 #9c703c30c5a7 762,348 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,343 9x14
+  picture 25x17 #be757b14b7d5 846,343 25x17
   picture 172x18 #18781ddc1bb5 696,362 172x18
   picture 114x17 #d5ece61b9faf 725,364 114x17
   picture 34x17 #5c2ff99cbe86 693,386 34x17
@@ -3110,7 +3120,7 @@
   place 3/2 696,272 172x16 None
   place 20/0 696,310 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,326 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,342 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,342 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,362 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on -4/0 "Type a name; Enter goes to the first match."
@@ -3130,8 +3140,11 @@
   picture 19x17 #ddc234b86f26 710,263 19x17
   picture 11x11 #6d5851442b4c 696,280 11x11
   picture 56x17 #0446f19933bd 710,279 56x17
-  picture 11x11 #7471178c7bf5 696,296 11x11
-  picture 66x17 #259a2a3562be 710,295 66x17
+  picture 63x17 #f3ab6fd41054 693,295 63x17
+  picture 64x4 #fd8da9fc50ef 762,300 73x4
+  picture 42x4 #9c703c30c5a7 762,300 42.5x4
+  picture 9x14 #5f65d4a9a1ea 800,295 9x14
+  picture 25x17 #be757b14b7d5 846,295 25x17
   picture 172x18 #18781ddc1bb5 696,314 172x18
   picture 114x17 #d5ece61b9faf 725,316 114x17
   picture 34x17 #5c2ff99cbe86 693,338 34x17
@@ -3145,16 +3158,16 @@
   place -4/0 696,221 172x18 None "Type a name; Enter goes to the first match."
   place 20/0 696,262 172x16 None "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom."
   place 20/1 696,278 172x16 None "Every sector laid out flat with its name and its gate connections."
-  place 5/0 696,294 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 762,294 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 21/0 696,314 172x18 None "Centre the map on the sector you are in."
   place 7/0 862,546 12x12 None "Drag to resize the map."
   mouse on 2/0 "Close"
-* "typed sys" 51 #3c882183cbeb
-* "found by sys" 40 #7bc3d7aa6deb
-* "typed sat" 41 #9e30bfe7de18
-* "found by sat" 46 #29a819c823d6
-* "on something else than what was found" 46 #6136bed2e563
-* "planned to what was found" 48 #18326022bd21
+* "typed sys" 54 #16901dcae6ad
+* "found by sys" 43 #9c8e4c4347cd
+* "typed sat" 44 #833d98d80fae
+* "found by sat" 49 #86972245836d
+* "on something else than what was found" 49 #344e7d51a54e
+* "planned to what was found" 51 #28f818ff8394
 - 5080 more #c6ddabf5ce63
 == WhatNobodyKnowsIsOnNeitherView
 --

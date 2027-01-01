@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization.Metadata;
+using EnbNext.Installation;
 
 namespace EnbNext.App;
 
@@ -16,6 +18,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
     internal const string Damaged = EnbNext.Installation.EnbWholeFile.Damaged;
 
     private readonly string _path = Path.GetFullPath(path);
+    private readonly JsonTypeInfo<T> _type = TypeOf(options);
     private T? _last;
     private JsonNode? _from;
     private string? _told;
@@ -35,7 +38,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
         Found = Look(patience, out var there, out string why);
         T? read = null;
         if (Found == State.Whole)
-            try { read = there.Deserialize<T>(options); }
+            try { read = there.Deserialize(_type); }
             catch (JsonException ex) { why = ex.Message; } // whole, but a value in it is not understood: it stays as it is, only changes go in
         if (read is null && Found != State.NotThere) Tell("read", why);
         _last = read ?? nothing();
@@ -57,7 +60,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
         var mine = NodeOf(value);
         if (!JsonNode.DeepEquals(_from, mine))
             try { Commit(mine); }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex) || ex is TimeoutException)
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex) || ex is TimeoutException)
             {
                 Tell("saved", ex.Message);
                 return false;
@@ -68,7 +71,16 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
         return true;
     }
 
-    private JsonNode? NodeOf(T value) => JsonSerializer.SerializeToNode(value, options);
+    private JsonNode? NodeOf(T value) => JsonSerializer.SerializeToNode(value, _type);
+
+    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("AOT", "IL3050", Justification = "A program that is compiled ahead of time gives options of its own.")]
+    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "As above.")]
+    private static JsonTypeInfo<T> TypeOf(JsonSerializerOptions? options)
+    {
+        options ??= JsonSerializerOptions.Default;
+        if (options.TypeInfoResolver is null) options.MakeReadOnly(populateMissingResolver: true);
+        return (JsonTypeInfo<T>)options.GetTypeInfo(typeof(T));
+    }
 
     private void Tell(string what, string why)
     {
@@ -81,9 +93,9 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
     {
         there = null;
         why = "";
-        var found = EnbPlayerFolder.Look(_path, patience, out byte[]? bytes, out var fault);
-        if (found == EnbPlayerFolder.Found.Nothing) return State.NotThere;
-        if (found == EnbPlayerFolder.Found.Held)
+        var found = EnbDisk.Look(_path, patience, out byte[]? bytes, out var fault);
+        if (found == EnbDisk.Found.Nothing) return State.NotThere;
+        if (found == EnbDisk.Found.Held)
         {
             why = fault!.Message;
             return State.Held;
@@ -103,7 +115,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
     private void Commit(JsonNode? mine)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-        using var one = new Mutex(false, "EnbNext-own-" + EnbPlayerFolder.Hash(_path));
+        using var one = new Mutex(false, "EnbNext-own-" + EnbDisk.Hash(_path));
         try
         {
             if (!one.WaitOne(InPlay)) throw new TimeoutException("Another client writes.");
@@ -120,7 +132,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
     // False: somebody who knows nothing of the mutex wrote meanwhile; what he wrote is read first.
     private bool Replace(JsonNode? mine)
     {
-        var stamp = EnbPlayerFolder.Stamp(_path);
+        var stamp = EnbDisk.Stamp(_path);
         var found = Look(InPlay, out var now, out string why);
         if (found == State.Held) throw new IOException(why);
         if (found == State.Damaged) File.Copy(_path, _path + Damaged, true); // perhaps the player can still make something of it
@@ -133,9 +145,9 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
                 file.Write(System.Text.Encoding.UTF8.GetBytes(text));
                 file.Flush(true);
             }
-            EnbPlayerFolder.UntilFree(unfinished, InPlay);
+            EnbDisk.UntilFree(unfinished, InPlay);
             Replacing?.Invoke();
-            if (EnbPlayerFolder.Stamp(_path) != stamp) return false;
+            if (EnbDisk.Stamp(_path) != stamp) return false;
             var since = System.Diagnostics.Stopwatch.StartNew();
             while (true)
                 try
@@ -144,12 +156,12 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
                     if (found == State.Damaged) EnbNext.Installation.EnbWholeFile.TellDamaged(_path); // now there is another one
                     return true;
                 }
-                catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex) && since.Elapsed < InPlay) { Thread.Sleep(2); } // somebody reads it
+                catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex) && since.Elapsed < InPlay) { Thread.Sleep(2); } // somebody reads it
         }
         finally
         {
             try { File.Delete(unfinished); }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
         }
     }
 

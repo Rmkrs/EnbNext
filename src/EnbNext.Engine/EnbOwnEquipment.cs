@@ -195,6 +195,7 @@ internal sealed unsafe class EnbOwnEquipment : EnbOwnItemWindow
             Slot(Nth(0, index), place, false, light: false);
             if (!item.IsThere) Symbol(place, i);
             Light(ItemSlot, Nth(0, index), place);
+            DropLight(Nth(0, index), place);
             // Both are the same mount: what is let go on either goes there.
             if (i < Devices && item.Item is { ItemType0C: Missiles or Projectiles } weapon) Slot(Nth(1, index), place with { X = Snap(ammoX) }, false, empty: "Drop ammunition here to load " + Encoding.Latin1.GetString(weapon.Name14.Span) + ".");
         }

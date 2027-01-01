@@ -185,7 +185,7 @@ public sealed unsafe class NextModernGalaxyTests : IDisposable
 
         Do("the view it has", EnbOwnGalaxyMap.View, 0);
         Assert.Equal(0, kept);
-        Do("solid", EnbOwnMap.SeesThrough);
+        Do("the background", EnbOwnMap.Background);
         Do("flat", EnbOwnGalaxyMap.View, 1);
         Assert.Equal(2, kept);
         Do("flat, home", EnbOwnGalaxyMap.Home);

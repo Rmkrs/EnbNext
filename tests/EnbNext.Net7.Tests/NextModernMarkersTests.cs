@@ -80,7 +80,7 @@ public sealed class NextModernMarkersTests
         }
 
         // The mouse goes elsewhere: it stays lit, for it waits.
-        Over(pair, EnbOwnMap.SeesThrough);
+        Over(pair, EnbOwnMap.Background);
         pair.Same("the mouse elsewhere");
         // The click on the map places one, and asks for its name.
         pair.Point(pair.In(.62, .31));

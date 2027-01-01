@@ -43,7 +43,8 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         public bool Any => Pages.Any(static p => !p.Gone);
         /// <summary>Where the pointer is.</summary>
         public bool OnIt;
-        public bool Over => OnIt && Any;
+        public bool Over => OnIt && Any && !Hidden;
+        public bool Hidden { get; set; }
         public void Draw(EnbGlApi gl, int width, int height) => Drawn++;
         public void LeaveCard(bool lost) => Left++;
         public bool Handle(in SDL_Event e)
@@ -77,7 +78,7 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
 
         Assert.True(wiki.OpenPage("Made Up?secret"));
         var first = Assert.Single(source.Pages);
-        Assert.EndsWith(Path.Combine("EnbNext", "Browser", "Wiki"), first.Profile);
+        Assert.EndsWith(Path.Combine("EnbNext", "Browser", "Pages"), first.Profile);
         first.Loads();
         for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
         Assert.Empty(client.Surface.Pointers); // beside the page the pointer is the game's
@@ -112,22 +113,23 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         client.Surface.UiScale = null;
         Assert.True(client.Host.Turn());
 
-        // The next one takes its place.
+        // The next one goes into the same browser.
         Assert.True(wiki.OpenHome());
-        Assert.True(first.Gone && !source.Pages[1].Gone);
+        Assert.Single(source.Pages);
+        Assert.Single(first.Went);
         wiki.Close();
-        Assert.True(source.Pages[1].Gone);
+        Assert.True(first.Gone);
         Assert.True(client.Host.Turn());
         Assert.Equal([false], client.Surface.Pointers); // it went from under the pointer
 
         // One that cannot be made is told in the window, and one that fails in the log, by its server alone.
         source.Fault = new InvalidOperationException("made up", new IOException("the reason"));
         Assert.True(wiki.OpenHome());
-        Assert.Equal(2, source.Pages.Count);
+        Assert.Single(source.Pages);
         Assert.Contains("BROWSER " + first.Address.Host + ": not made: made up the reason", client.Told);
         source.Fault = null;
         Assert.True(wiki.OpenPage("Secret"));
-        source.Pages[2].Fails();
+        source.Pages[1].Fails();
         Assert.Contains("BROWSER " + first.Address.Host + ": no", client.Told);
         Assert.Contains(client.Told, line => line.StartsWith("BROWSER " + first.Address.Host + ": loaded ", StringComparison.Ordinal));
         Assert.DoesNotContain(client.Told, static line => line.Contains("ecret", StringComparison.Ordinal));
@@ -145,7 +147,46 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         Assert.NotNull(source.Limit);
     });
 
-    /// <summary>Retail's own pages: whose they are, what is sent along, what the player's own browser shows, and the keys.</summary>
+    /// <summary>"Hide user interface" hides the pages too, those of retail's links and those of Next's windows: the pointer is the game's again, and with the interface they come back as they were, not loaded anew.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ThePagesGoAndComeWithTheInterface() => EnbHostLoopTests.Alone(server =>
+    {
+        using var elsewhere = EnbTestOwnPlaces.At(_root); // the pages of the browser have a folder there
+        var source = new Source();
+        using var client = new Whole(_root, server, choices: s_modern, pages: source);
+        client.Login();
+        var session = client.Enter();
+        session.IsLoading = false;
+        session.ResetLoadedMap();
+        if (session.PlayerObjectId == 0) session.PlayerObjectId = session.ShipObjectId = 9;
+        if (session.GetPlayerObject() is null) session.AddGameObject(EnbClientGameObject.Create(session, 1, session.PlayerObjectId));
+        session.SetMode(0);
+        for (int i = 0; i < 20; i++) Assert.True(client.Host.Turn());
+        var things = client.Own.Things!;
+        Assert.True(things.Modern!.Wiki.OpenHome() && things.Modern.Database.OpenHome());
+        IEnbBrowserLinks.Instance!.Open(EnbWebLinks.Credits, new EnbAABoxClass { Extent = new System.Numerics.Vector3(320f, 240f, 1f) }, "https://example.invalid/page\0"u8);
+        Assert.Equal(3, source.Pages.Count);
+        foreach (var page in source.Pages) page.Loads();
+        source.OnIt = true;
+        for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+        Assert.All(source.Pages, static p => Assert.True(p.IsVisible));
+        client.Surface.Pointers.Clear();
+
+        things.Hidden.Toggle();
+        Assert.True(EnbOwnInterface.IsHidden);
+        for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+        Assert.True(source.Hidden && EnbOwnInterface.IsHidden);
+        Assert.Equal([false], client.Surface.Pointers);
+
+        things.Hidden.Toggle();
+        for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+        Assert.False(source.Hidden);
+        Assert.Equal([false, true], client.Surface.Pointers);
+        Assert.Equal(3, source.Pages.Count);
+        Assert.All(source.Pages, static p => Assert.True(p.IsVisible && !p.Gone && p.Went.Count == 0));
+    });
+
+    /// <summary>Retail's own pages: whose they are, what is sent along, the store they share with Next's own windows, what the player's own browser shows, and the keys.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void RetailsPagesAreThoseOfWhoPlays() => EnbHostLoopTests.Alone(server =>
     {
@@ -164,7 +205,7 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         EnbOwnThingsTests.Enters(client);
         links.Open(3, new EnbAABoxClass { Extent = new System.Numerics.Vector3(320f, 240f, 1f) }, "https://example.invalid/page\0"u8);
         var page = Assert.Single(source.Pages);
-        Assert.EndsWith(Path.Combine("EnbNext", "Browser", "Station", "0000000E"), page.Profile); // 14, as in the names of his other files
+        Assert.EndsWith(Path.Combine("EnbNext", "Browser", "Pages"), page.Profile);
         Assert.StartsWith("characterid=", page.Query);
         Assert.Equal((client.Surface.PixelWidth / 2d, client.Surface.PixelHeight / 2d), (page.Bounds.Width, page.Bounds.Height)); // two pixels for one unit
 
@@ -187,6 +228,10 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         Assert.InRange(source.Limit!.Value, TimeSpan.Zero, TimeSpan.FromSeconds(1.7));
         Assert.Contains("SHUTDOWN: the pages of the browser are left behind.", client.Told);
     });
+
+    /// <summary>A page tells the client that it is there, that it is not, that it is to go, and the requests of the wiki's buttons. What its scripts write anywhere, which can be what the player has typed, comes to nobody.</summary>
+    [Fact]
+    public void NobodyHearsWhatTheScriptsOfAPageWrite() => Assert.Equal(["CloseRequested", "Failed", "PageLoaded", "Requested"], typeof(IEnbInventoryBrowser).GetEvents().Select(static e => e.Name).Order(StringComparer.Ordinal));
 
     /// <summary>The program's own: SDL's window has the browser that comes with Next, another one has none.</summary>
     [Fact]

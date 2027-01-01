@@ -35,6 +35,8 @@ public unsafe partial class EnbSClient
     IEnbRescueDialog? IEnbInterfaceClient.MakeRescueDialog() => new EnbAvatarDialog(this);
     bool IEnbInterfaceClient.IsTalkOpen1298 => CurrentTalk1298 is { Open7C: true };
     bool IEnbInterfaceClient.IsVendorOpen1298 => CurrentTalk1298 is EnbTalkWindow { IsVendorOpen: true };
+    /// <inheritdoc cref="IEnbInterfaceClient.ShownTrade"/>
+    public EnbPlayerTradeWindow? ShownTrade => IsInAvatarPresentation ? (CockpitView135C as EnbStationView)?.Trade1A4 : MainView1354?.Interface1E4 as EnbPlayerTradeWindow;
     EnbClientGameObject? IEnbInterfaceClient.GetManufacturingLab0074BF80() => ManufacturingLabObjectId != 0 ? FindClientObjectByObjectId(ManufacturingLabObjectId) : null;
     EnbAuxDataObject* IEnbInterfaceClient.PlayerTree12C0 => LocalPlayer.Player;
     bool IEnbInterfaceClient.CanTrade => !IsInAvatarPresentation && MainView1354?.Interface1E4 is { Byte7C: false };

@@ -34,6 +34,10 @@ public sealed class EnbGameUpdateTests : IDisposable
         public readonly ConcurrentDictionary<string, string> Moved = new(StringComparer.Ordinal);
         /// <summary>It speaks https alone.</summary>
         public X509Certificate2? Certificate;
+        /// <summary>What something between puts into each page, another text each time: before its end, as a browser would want it.</summary>
+        public Func<string>? Adds;
+        public string Kind = "text/html; charset=UTF-8";
+        public Func<string, bool>? Refuses;
 
         public Web()
         {
@@ -85,8 +89,20 @@ public sealed class EnbGameUpdateTests : IDisposable
                         return;
                     }
 
+                    if (Refuses?.Invoke(path) == true)
+                    {
+                        await stream.WriteAsync("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"u8.ToArray(), _stop.Token);
+                        return;
+                    }
+
                     bool there = Pages.TryGetValue(path, out byte[]? page);
-                    await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {(there ? "200 OK" : "404 Not Found")}\r\nContent-Length: {page?.Length ?? 0}\r\nConnection: close\r\n\r\n"), _stop.Token);
+                    if (Adds is not null && page is not null && Path.GetExtension(path) is ".htm" or ".html")
+                    {
+                        string text = Encoding.Latin1.GetString(page!);
+                        page = Encoding.Latin1.GetBytes(text.Insert(text.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase) is var end and >= 0 ? end : text.Length, Adds!()));
+                    }
+
+                    await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {(there ? "200 OK" : "404 Not Found")}\r\nContent-Type: {Kind}\r\nContent-Length: {page?.Length ?? 0}\r\nConnection: close\r\n\r\n"), _stop.Token);
                     if (page is null) return;
                     if (Broken.TryGetValue(path, out var broken) && broken.Times > 0)
                     {
@@ -519,6 +535,102 @@ public sealed class EnbGameUpdateTests : IDisposable
         Assert.False(without.Repair());
     }
 
+    private const string Page = "<html><body>\r\nThe people who made it. </BODY> is a word too.\r\n</body></html>\r\n";
+
+    /// <summary>A proxy before the server may put a script of its own into every page, another one each time. The page that the list means is what is left without it, and the list's checksum is the proof.</summary>
+    [Theory]
+    [InlineData(Page)]
+    [InlineData("no end of a body")]
+    public void WhatSomethingBetweenPutsIntoAPageIsTakenOut(string page)
+    {
+        int times = 0;
+        _web.Adds = () => $"<script>(function(){{var n='{++times}';var e='</body>'}})();</script>";
+        (string, string)[] now = [.. s_second, ("Data/client/text/credits.htm", page), ("news/more.html", "<body></body>")];
+        Install("320", s_first);
+        Serve("321", now);
+        Assert.Equal((EnbUpdateEnd.Placed, "321"), (Once().End, Version));
+        foreach (var (path, text) in now) Assert.Equal(text, Has(path));
+        Assert.Equal(1, Asked("credits.htm"));
+        Assert.Empty(Beside());
+    }
+
+    /// <summary>Only a page, only where such a thing stands, and no more of it than that.</summary>
+    [Theory]
+    [InlineData("credits.htm", "text/plain", 50)]
+    [InlineData("credits.htm", "text/html", 70_000)]
+    [InlineData("credits.txt", "text/html", 50)]
+    public void NothingElseIsTakenOut(string name, string kind, int length)
+    {
+        string path = "/Client/Files/Data/client/text/" + name;
+        Install("320", s_first);
+        Serve("321", [.. s_second, ("Data/client/text/" + name, Page)]);
+        _web.Kind = kind;
+        _web.Pages[path] = B(Page.Insert(Page.LastIndexOf("</body>", StringComparison.Ordinal), new string('x', length)));
+        Once();
+        Assert.Equal("nothing", Has("Data/client/text/" + name));
+    }
+
+    /// <summary>A file that the server has not as its list says is named, and nothing is changed: a game that is old in parts would be worse. What came right is there for the next time.</summary>
+    [Theory]
+    [InlineData("FIRST M")]
+    [InlineData("FIRST MIX and more")]
+    [InlineData("first mix")]
+    [InlineData(null)]
+    public void AFileThatIsNotRightIsNamed(string? sent)
+    {
+        const string mix = "/Client/Files/Data/client/mixfiles/one.mix";
+        var client = InOrder();
+        string[] broken = ["Data/client/ini/a.ini", "Data/client/mixfiles/one.mix", "release/readme.txt"];
+        foreach (string path in broken) Put(Path.Combine(Game, path), "broken");
+        if (sent is null) _web.Pages.TryRemove(mix, out _);
+        else _web.Pages[mix] = B(sent);
+        var result = Repair(client);
+        Assert.Equal((EnbUpdateEnd.Failed, EnbUpdateFault.Wrong, "one.mix", 0, false), (result.End, result.Fault, result.File, result.Repaired, result.StartAnew));
+        foreach (string path in broken) Assert.Equal("broken", Has(path));
+        Assert.Equal(("321", 3, true), (Version, Asked(mix), client.MayLogIn()));
+        _web.Pages[mix] = B("FIRST MIX");
+        Assert.Equal((EnbUpdateEnd.Placed, 3), (Repair(client).End, client.Result!.Repaired));
+        Assert.Equal(1, Asked("a.ini")); // it was there already
+        Assert.Empty(Beside());
+    }
+
+    /// <summary>A server that refuses, or gives the same page for everything, has no answer: no file is blamed for it.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AServerThatHasOnlyOtherAnswersIsNoneThatAnswers(bool refuses)
+    {
+        var client = InOrder();
+        foreach (string path in new[] { "Data/client/ini/a.ini", "release/readme.txt" }) Put(Path.Combine(Game, path), "broken");
+        if (refuses) _web.Refuses = static path => path.StartsWith("/Client/Files/", StringComparison.Ordinal);
+        else
+            _web.Asking = asked =>
+            {
+                if (asked.StartsWith("/Client/Files/", StringComparison.Ordinal)) foreach (string page in _web.Pages.Keys) _web.Pages[page] = B("<html>We are back soon, and everything will be better.</html>");
+            };
+        Assert.Equal((EnbUpdateEnd.Failed, EnbUpdateFault.Line, null), (Repair(client).End, client.Result!.Fault, client.Result!.File));
+        Assert.Equal(("broken", "321", true), (Has("release/readme.txt"), Version, client.MayLogIn()));
+        Assert.InRange(Asked("/Client/Files/"), 1, 3);
+    }
+
+    /// <summary>A page is nothing the game needs: an update goes on without it, and stays with the one that is there.</summary>
+    [Fact]
+    public void AnUpdateDoesNotWaitForAPage()
+    {
+        Install("320", s_first);
+        Serve("321", [.. s_second[..3], ("news/old.htm", "newer news"), s_second[4]]);
+        _web.Pages["/Client/Files/news/old.htm"] = B("something else");
+        Assert.Equal((EnbUpdateEnd.Placed, "321", "news", "a new one"), (Once().End, Version, Has("news/old.htm"), Has("Data/new folder/b.tga")));
+        Assert.Contains(_log, static l => l.Contains("news/old.htm", StringComparison.Ordinal));
+        Assert.Equal(EnbUpdateEnd.Nothing, Once().End);
+        _web.Pages["/Net7/Version.txt"] = B("545");
+        _web.Pages["/Net7/Files.txt"] = ListOf(s_launchers[0]);
+        var client = Client();
+        End(client);
+        Put(Path.Combine(Game, "Data/client/ini/a.ini"), "broken");
+        Assert.Equal((EnbUpdateEnd.Placed, 1, null, "news", "321"), (Repair(client).End, client.Result!.Repaired, client.Result!.File, Has("news/old.htm"), Version));
+    }
+
     /// <summary>No answer, a file that does not come, and one that cannot take its place: he is told why, all is as it was before, and he may play or try again.</summary>
     [Fact]
     public void ARepairThatDoesNotSucceedChangesNothing()
@@ -541,9 +653,8 @@ public sealed class EnbGameUpdateTests : IDisposable
             AllAsBefore();
         }
 
-        Assert.True(_web.Pages.TryRemove("/Client/Files/Data/client/mixfiles/one.mix", out byte[]? mix));
+        _web.Broken["/Client/Files/Data/client/mixfiles/one.mix"] = (2, false, 3);
         Assert.Equal((EnbUpdateEnd.Failed, EnbUpdateFault.Line), (Repair(client).End, client.Result!.Fault));
-        _web.Pages["/Client/Files/Data/client/mixfiles/one.mix"] = mix!;
         AllAsBefore();
 
         int placed = 0;

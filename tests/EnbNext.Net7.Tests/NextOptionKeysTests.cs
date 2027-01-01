@@ -314,14 +314,19 @@ public sealed class NextOptionKeysTests : IDisposable
         Assert.True(There(), $"line {row} is not seen from {window.First}");
     }
 
-    // A letter that nothing in the game has.
+    // A letter that nothing has: the original's own keys leave one, which an action of Next's has; it gives it up.
     private static unsafe string Free(EnbSClient session)
     {
+        var keys = EnbControlKeysManager.Find(session)!.Keys;
         for (char c = 'A'; c <= 'Z'; c++)
         {
             bool used = false;
-            foreach (ref var mapping in EnbControlKeysManager.Find(session)!.Keys) used |= mapping.First.Key == c || mapping.Second.Key == c;
-            if (!used) return ((char)(c + 32)).ToString();
+            foreach (ref var mapping in keys[..EnbControlKeysManager.RetailCount]) used |= mapping.First.Key == c || mapping.Second.Key == c;
+            if (used) continue;
+            foreach (ref var mapping in keys[EnbControlKeysManager.RetailCount..])
+                for (int set = 0; set < 2; set++)
+                    if (mapping[set].Key == c) mapping[set] = default;
+            return ((char)(c + 32)).ToString();
         }
 
         throw new InvalidOperationException("no free letter");

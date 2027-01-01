@@ -182,6 +182,8 @@ public unsafe interface IEnbInterfaceClient
     bool IsStationShown => false;
     /// <summary>0064EEA0 of the talk with somebody in a station (+0x1298): what he sells is open (+0x160, the window shown at +0x15C).</summary>
     bool IsVendorOpen1298 => false;
+    /// <summary>The window for the trade between players of the view that is shown, open or not. The sclient has it.</summary>
+    EnbPlayerTradeWindow? ShownTrade => null;
     /// <summary>+0x1298 (+0x7C): somebody talks to the player. The sclient has it.</summary>
     bool IsTalkOpen1298 => false;
     /// <summary>+0x1278: the gadgets of the view that is shown.</summary>

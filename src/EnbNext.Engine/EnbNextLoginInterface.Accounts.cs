@@ -47,7 +47,9 @@ public sealed unsafe partial class EnbNextLoginInterface
     private readonly EnbButtonGadget?[] _forgets = new EnbButtonGadget?[Rows];
     private readonly string?[] _shownNames = new string?[Rows];
     private readonly float[] _shownRooms = new float[Rows];
+    // What stands in the place of the first row when there is none: a bar like it, which cannot be pressed.
     private EnbInterfaceTextElementRenderObj? _noAccounts;
+    private EnbRenderObjClass? _noAccountsBar;
     private string? _shownNone;
     // Whom each row shows, who is chosen, and whom the question speaks of.
     private readonly Guid[] _shownIds = new Guid[Rows];
@@ -65,6 +67,7 @@ public sealed unsafe partial class EnbNextLoginInterface
     public EnbInterfaceTextElementRenderObj? GetRowText(int row) => _rows[row].Text;
     public EnbButtonGadget? GetForget(int row) => _forgets[row];
     public EnbInterfaceTextElementRenderObj? NoAccounts => _noAccounts;
+    public EnbRenderObjClass? NoAccountsBar => _noAccountsBar;
     public EnbButtonGadget? ScrollUp => _scrollUp;
     public EnbButtonGadget? ScrollDown => _scrollDown;
 
@@ -127,7 +130,14 @@ public sealed unsafe partial class EnbNextLoginInterface
 
         _scrollUp = MakePart(in layer, scene, "SLIDER_UP.CLICK_UP", ActionScrollUp, name);
         _scrollDown = MakePart(in layer, scene, "SLIDER_DN.CLICK_DOWN", ActionScrollDown, name);
-        _noAccounts = MakeText(MiddleText, scene, "", name);
+        if (EnbW3DAssetManager.Instance!.CreateRenderObj("FE01A.BUTTON_NAME") is { } bar)
+        {
+            EnbRenderObjectInstanceLocal.MakeResourcesInstanceLocal(bar, true);
+            bar.AddToScene(scene);
+            _noAccountsBar = bar;
+        }
+
+        _noAccounts = MakeText(MiddleText, scene, "", _noAccountsBar ?? name);
         _beside = new Beside(this);
         Gadgets64.Add(_beside, ActionBeside, View48, true, true);
         var up = new EnbInputEvent { Key = 0x26 };
@@ -178,7 +188,13 @@ public sealed unsafe partial class EnbNextLoginInterface
         for (int i = 0; i < Rows; i++) HideRow(i);
         _scrollUp?.SetHidden(true);
         _scrollDown?.SetHidden(true);
-        _noAccounts!.SetHidden(true);
+        HideNone(true);
+    }
+
+    private void HideNone(bool hidden)
+    {
+        _noAccounts!.SetHidden(hidden);
+        _noAccountsBar?.SetHidden(hidden);
     }
 
     private void HideRow(int row)
@@ -254,9 +270,11 @@ public sealed unsafe partial class EnbNextLoginInterface
 
         string none = _accounts!.IsBusy ? "Loading..." : "No saved accounts";
         if (!ReferenceEquals(_shownNone, none)) Write(_noAccounts!, _shownNone = none);
-        _noAccounts!.SetHidden(count != 0 || Grouped);
+        HideNone(count != 0 || Grouped);
         PlaceCreate(Math.Min(count, Rows));
-        _noAccounts.SetPosition(new Vector3(name.M14 - ArrowWidth * 0.5f, name.M24 - height, name.M34));
+        var place = new Vector3(name.M14 - ArrowWidth * 0.5f, name.M24 - height, name.M34);
+        if (_noAccountsBar is { } back) Fit(back, new Vector2(place.X, place.Y), new Vector2(_width - ArrowWidth, height), place.Z);
+        _noAccounts!.SetPosition(place);
     }
 
     // As much of a text as has room.
@@ -470,6 +488,9 @@ public sealed unsafe partial class EnbNextLoginInterface
             Drop(ref _forgets[i]);
         }
         Drop(ref _noAccounts);
+        _noAccountsBar?.RemoveFromScene();
+        _noAccountsBar?.ReleaseRef();
+        _noAccountsBar = null;
         if (_beside is not null) EnbGadget.Destroy(_beside);
         _beside = null;
     }

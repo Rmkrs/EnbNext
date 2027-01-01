@@ -235,6 +235,16 @@ public sealed unsafe class NextModernDetailsTests : IDisposable
         Assert.Null(page);
         pair.Press(1);
         pair.Release();
+        Assert.NotNull(page);
+        string? entry = null;
+        details.Database = name => entry = name;
+        pair.PointAt(details, EnbOwnDetails.DatabaseButton, 0);
+        pair.Press(2);
+        pair.Release();
+        Assert.Null(entry);
+        pair.Press(1);
+        pair.Release();
+        Assert.Equal(page, entry);
         // It stays when the hold closes, and goes when something else lies there.
         pair.Windows.OnAction(8);
         pair.Frame();

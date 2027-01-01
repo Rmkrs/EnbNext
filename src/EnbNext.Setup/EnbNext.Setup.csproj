@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- All that the installer does, without its window. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>EnbNext.Setup</RootNamespace>
+    <AssemblyName>EnbNext.Setup</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- What cannot be compiled ahead of time is an error here already, and not in the finished program. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <!-- The same files that the game is made of: one updater, one list of accounts. -->
+  <ItemGroup>
+    <Compile Include="..\EnbNext.App\EnbGameUpdate.cs" Link="Shared\EnbGameUpdate.cs" />
+    <Compile Include="..\EnbNext.App\EnbUpdateServer.cs" Link="Shared\EnbUpdateServer.cs" />
+    <Compile Include="..\EnbNext.App\EnbUpdateLocks.cs" Link="Shared\EnbUpdateLocks.cs" />
+    <Compile Include="..\EnbNext.App\AccountSecretStore.cs" Link="Shared\AccountSecretStore.cs" />
+    <Compile Include="..\EnbNext.Assets\EnbInstalledAssetLocator.cs" Link="Shared\EnbInstalledAssetLocator.cs" />
+    <Compile Include="..\EnbNext.App\EnbOwnFile.cs" Link="Shared\EnbOwnFile.cs" />
+    <Compile Include="..\EnbNext.App\Net7SiteAccounts.cs" Link="Shared\Net7SiteAccounts.cs" />
+    <Compile Include="..\EnbNext.App\SavedAccountStore.cs" Link="Shared\SavedAccountStore.cs" />
+    <Compile Include="..\EnbNext.Client\Models\SavedGameAccount.cs" Link="Shared\SavedGameAccount.cs" />
+    <Compile Include="..\EnbNext.RetailRender\EnbClientPieces.cs" Link="Shared\EnbClientPieces.cs" />
+    <Compile Include="..\EnbNext.RetailRender\EnbClientImage.cs" Link="Shared\EnbClientImage.cs" />
+  </ItemGroup>
+  <!-- The names, lengths and checksums of the files in the demo, and where its cabinets are. Nothing of the files themselves. -->
+  <ItemGroup>
+    <EmbeddedResource Include="demo.txt" LogicalName="demo.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EnbNext.Installation\EnbNext.Installation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EnbNext.Setup.Tests" />
+  </ItemGroup>
+</Project>

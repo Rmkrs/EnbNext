@@ -624,6 +624,9 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     /// <summary>What was dragged out of that slot of a window of the client's is let go here. True: it has a shortcut for it.</summary>
     internal virtual bool TakeShortcut(EnbSlotWindow from, int slot, EnbSkillRender? skill, EnbUiPoint at) => false;
 
+    /// <summary>The place that takes a shortcut for that slot there; null: none does.</summary>
+    internal virtual (int Part, int Index)? ShortcutPlace(EnbSlotWindow from, int slot, EnbUiPoint at) => null;
+
     /// <summary>An ability of the page of the skills is let go here. True: it has a shortcut for it.</summary>
     internal virtual bool TakeAbility(EnbSkillWindow from, int ability, EnbUiPoint at) => false;
 
@@ -766,6 +769,15 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     bool IEnbOwnWindow.Take(in EnbInputEvent e) => Desk.Take(this, in e);
 
     internal virtual bool Contains(EnbUiPoint point) => Find(point).Part != Nothing;
+
+    /// <summary>What lies under the mouse may be another place now, though the mouse did not move.</summary>
+    protected void LookAgain() => _lastPointer = new(double.NaN, double.NaN);
+
+    /// <summary>The place that is found there.</summary>
+    internal Hit HitAt(EnbUiPoint point) => Find(point);
+
+    /// <summary>What is dragged goes to that place of this window when it is let go now.</summary>
+    protected bool IsAimedAt(int part, int index) => Desk.Dragged.Target is var (window, atPart, atIndex) && window == this && (atPart, atIndex) == (part, index);
 
     private Hit Find(EnbUiPoint point)
     {

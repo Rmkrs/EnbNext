@@ -37,6 +37,8 @@ public sealed unsafe partial class NextModernFramesTests
         {
             _scale = scale;
             Directory.CreateDirectory(_folder);
+            EnbPlayerRelationship.Forget();
+            EnbPlayerRelationship.LoadGutterColours(rig.Files, "gutter_color.ini"); // as the client has them from its start; who is made the target is asked for them
             Pair = new(rig, _folder, scale);
             Client.MainView1354!.Object34 = Pair.Stage.Panel.View.Object34;
             Client.Targeting12A4 = new EnbTargeting(Client);
@@ -64,6 +66,7 @@ public sealed unsafe partial class NextModernFramesTests
             Theirs.Release();
             Client.MainView1354!.Object34 = null;
             Pair.Dispose();
+            EnbPlayerRelationship.Forget();
             Directory.Delete(_folder, true);
         }
 

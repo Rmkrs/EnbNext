@@ -9,7 +9,7 @@ namespace EnbNext.App;
 /// <summary>What makes the pages and shows them: the browser that comes with Next (<see cref="EnbCefPages"/>), or one of a test.</summary>
 internal interface IEnbPageSource
 {
-    /// <summary>address, whose it is (each has a store of its own), what is sent along.</summary>
+    /// <summary>address, the store it keeps its cookies in, what is sent along.</summary>
     IEnbInventoryBrowser Create(Uri page, string profile, string query);
     /// <summary>A page takes the keys.</summary>
     Action? FocusTaken { set; }
@@ -19,6 +19,8 @@ internal interface IEnbPageSource
     bool Any { get; }
     /// <summary>The pointer is over a page that is seen, or one of its buttons is held there: the page has the pointer, and the game has none.</summary>
     bool Over { get; }
+    /// <summary>No page is seen or has the mouse and the keys for as long; then each is there as it was.</summary>
+    bool Hidden { set; }
     void Draw(EnbGlApi gl, int width, int height);
     void LeaveCard(bool lost);
     bool Handle(in SDL_Event e);
@@ -50,6 +52,7 @@ internal sealed unsafe class EnbCefPages : IEnbPageSource
     public double Scale => _window.Scale;
     public bool Any => !_layers.Empty;
     public bool Over => _shape is not null;
+    public bool Hidden { set => _service.Hidden = value; }
     /// <summary>What a page of these does with the mouse and the keys.</summary>
     internal BrowserPageInput Input() => _service.MakeInput();
     public void Draw(EnbGlApi gl, int width, int height) => _layers.Render(gl, 0, width, height, _window.Scale);
@@ -107,20 +110,20 @@ internal sealed unsafe class EnbCefPages : IEnbPageSource
     }
 }
 
-/// <summary>The pages of the ported client: retail's eight (<see cref="Links"/>) and those of Next's own windows (<see cref="Create"/>), over the picture. What a page says and why one did not load goes to the log with the name of its server alone, for the address
-/// carries what the server knows the session by.</summary>
+/// <summary>The pages of the ported client: retail's eight (<see cref="Links"/>) and those of Next's own windows (<see cref="Create"/>), over the picture. That a page was loaded and why one was not goes to the log with the name of its server alone, for the address
+/// carries what the server knows the session by; what its scripts write goes nowhere, for the player can sign in on a page.</summary>
 internal sealed class EnbHostPages : IEnbHostPages
 {
     private readonly IEnbPageSource _source;
     private readonly Action<bool> _pointer;
     private readonly Action<string> _log;
     private readonly EnbBrowserLinks _links;
-    private bool _shown, _ended;
+    private bool _shown, _hidden, _ended;
 
-    /// <param name="character">who plays, by the number the server means: the pages of each have a store of their own.</param> <param name="outside">shows a page in the player's own browser.</param> <param
+    /// <param name="outside">shows a page in the player's own browser.</param> <param
     /// name="pointer">true while the pointer is a page's: the one of the system is shown, for a page lies over the one of the game, which is not drawn then (<see cref="IEnbBrowserLinks.OverPage"/>).</param> <param
     /// name="letGo">what is held in the game when a page takes the keys, for its release comes to the page.</param>
-    public EnbHostPages(IEnbPageSource source, string clientExecutable, Func<uint> character, Action<Uri> outside, Action<bool> pointer, Action letGo, Action<string> log)
+    public EnbHostPages(IEnbPageSource source, string clientExecutable, Action<Uri> outside, Action<bool> pointer, Action letGo, Action<string> log)
     {
         (_source, _pointer, _log) = (source, pointer, log);
         source.FocusTaken = letGo;
@@ -128,11 +131,8 @@ internal sealed class EnbHostPages : IEnbHostPages
         {
             try { outside(page); }
             catch (Exception fault) when (fault is System.ComponentModel.Win32Exception or InvalidOperationException or IOException) { log("BROWSER: " + fault.Message); }
-        }, () => ProfileOf(character())), clientExecutable) { Over = () => _shown };
+        }, static () => EnbOwnSite.Store), clientExecutable) { Over = () => _shown };
     }
-
-    // The name is that of a folder, which there is not any more: the browser makes a store of its own out of it.
-    internal static string ProfileOf(uint character) => EnbNext.Installation.EnbOwnPlaces.Of("Browser", "Station", character.ToString("X8"));
 
     public IEnbBrowserLinks Links => _links;
 
@@ -157,31 +157,34 @@ internal sealed class EnbHostPages : IEnbHostPages
         Say("made");
         made.PageLoaded += () => Say("loaded");
         made.Failed += why => _log("BROWSER " + host + ": " + why);
-        int complaints = 0;
-        made.Complained += what =>
-        {
-            if (++complaints <= MostComplaints) _log("BROWSER " + host + ": a script of the page: " + WithoutAddresses(what));
-        };
         return made;
     }
 
-    // So many errors of its scripts are written down for each page.
-    private const int MostComplaints = 10;
+    public bool Any => _source.Any;
 
-    /// <summary>An address can carry what the server knows the session by.</summary>
-    internal static string WithoutAddresses(string said)
+    public void Draw(EnbGlApi gl, int width, int height)
     {
-        said = System.Text.RegularExpressions.Regex.Replace(said, @"[a-zA-Z][a-zA-Z0-9+.\-]*://\S*", "(address)").ReplaceLineEndings(" ");
-        return said.Length > 200 ? said[..200] : said;
+        Follow();
+        _source.Draw(gl, width, height);
     }
 
-    public bool Any => _source.Any;
-    public void Draw(EnbGlApi gl, int width, int height) => _source.Draw(gl, width, height);
     public void LeaveCard(bool lost) => _source.LeaveCard(lost);
-    public bool Handle(in SDL_Event e) => _source.Handle(in e);
+
+    public bool Handle(in SDL_Event e)
+    {
+        Follow();
+        return _source.Handle(in e);
+    }
+
+    // The windows of the pages are not drawn while the player has hidden the interface, and the pages lie over the whole picture: they go and come with it.
+    private void Follow()
+    {
+        if (_hidden != EnbOwnInterface.IsHidden) _source.Hidden = _hidden = EnbOwnInterface.IsHidden;
+    }
 
     public void Pump()
     {
+        Follow();
         _source.Pump();
         if (_source.Over == _shown) return;
         _shown = !_shown;

@@ -1,6 +1,6 @@
 name: Release
 
-# A tag such as v0.1.0 builds and publishes the Windows and Linux packages as a GitHub release.
+# A tag such as v0.1.0 builds and publishes the Windows and Linux packages and the installer for Windows as a GitHub release.
 # Its text is tools/github/notes/<tag>.md, written by hand; without that file no release is made.
 # The tests here are a quick check-up, less than 5 minutes together, of what needs no game: a runner has none. All of them run before the tag is set, on the same commit, where the game is.
 # Run it by hand (Actions > Release > Run workflow) to get the packages as build artifacts without a release.
@@ -39,7 +39,7 @@ jobs:
         timeout-minutes: 25
         shell: pwsh
         run: |
-          foreach ($project in 'EnbNext.RetailRender.Tests', 'EnbNext.Net7.Tests') {
+          foreach ($project in 'EnbNext.RetailRender.Tests', 'EnbNext.Net7.Tests', 'EnbNext.Setup.Tests', 'EnbNext.Setup.Window.Tests') {
             dotnet build tests/$project -c Release -p:SkipCefBuild=true
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -61,6 +61,10 @@ jobs:
           # EnbTextureLoaderTests: a test of it that is cut off by the missing game leaves its tasks to the next one.
           dotnet test tests/EnbNext.RetailRender.Tests -c Release --no-build --filter 'FullyQualifiedName!~.EnbTextureLoaderTests.'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($project in 'EnbNext.Setup.Tests', 'EnbNext.Setup.Window.Tests') {
+            dotnet test tests/$project -c Release --no-build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           dotnet test tests/EnbNext.Net7.Tests -c Release --no-build --filter (($classes | ForEach-Object { "FullyQualifiedName~$_." }) -join '|')
           exit $LASTEXITCODE
 
@@ -89,12 +93,23 @@ jobs:
           # It is a program with windows, for which PowerShell does not wait by itself: does it load all it is made of?
           $check = Start-Process publish/EnbNext/EnbNext.exe -ArgumentList '--validate-runtime-cpu' -Wait -PassThru
           if ($check.ExitCode -ne 0) { "EnbNext.exe --validate-runtime-cpu: $($check.ExitCode)"; exit 1 }
+          tools/Check-NativeImports.ps1 -Package publish/EnbNext
+          if ($LASTEXITCODE -ne 0) { exit 1 }
           Copy-Item LICENSE, THIRD_PARTY_NOTICES.md, README.md publish/EnbNext
           Compress-Archive -Path publish/EnbNext -DestinationPath "EnbNext-${{ steps.version.outputs.value }}-win-x64.zip"
+      # Its name has no number, so that one address always leads to the newest: releases/latest/download/EnbNextSetup.exe
+      - name: Installer
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          tools/Build-Setup.ps1 -Output publish/setup -Version ${{ steps.version.outputs.value }}
+          Copy-Item publish/setup/EnbNextSetup.exe .
       - uses: actions/upload-artifact@v6
         with:
           name: windows
-          path: EnbNext-*-win-x64.zip
+          path: |
+            EnbNext-*-win-x64.zip
+            EnbNextSetup.exe
 
   linux:
     runs-on: ubuntu-latest
@@ -135,4 +150,4 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" EnbNext-* --repo "$GITHUB_REPOSITORY" --title "EnbNext $GITHUB_REF_NAME" --notes-file "tools/github/notes/$GITHUB_REF_NAME.md"
+        run: gh release create "$GITHUB_REF_NAME" EnbNext-* EnbNextSetup.exe --repo "$GITHUB_REPOSITORY" --title "EnbNext $GITHUB_REF_NAME" --notes-file "tools/github/notes/$GITHUB_REF_NAME.md"

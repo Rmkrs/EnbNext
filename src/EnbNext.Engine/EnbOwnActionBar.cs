@@ -224,7 +224,7 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
         for (int i = 0; i < Count; i++)
         {
             var r = SlotAt(i);
-            bool hovered = Hover == (Shortcut, i), dragged = Desk.DraggedShortcut.Shows(this, i);
+            bool hovered = Hover == (Shortcut, i) || IsAimedAt(Shortcut, i), dragged = Desk.DraggedShortcut.Shows(this, i);
             ref var seen = ref _places[i];
             Model(button, Up(r)).Lit = hovered;
             if (!dragged && seen.Icon is { } icon)
@@ -411,6 +411,8 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
         foreach (var hit in Hits) if (hit.Part == Shortcut && IsOver(Shortcut, hit.Index, at)) return hit.Index;
         return null;
     }
+
+    internal override (int Part, int Index)? ShortcutPlace(EnbSlotWindow from, int slot, EnbUiPoint at) => PlaceAt(at) is { } to && bars() is not null && from.Shortcuts84 is EnbShortcutSection && from.CanHaveShortcut9C(slot, false) ? (Shortcut, to) : null;
 
     /// <summary>A thing or a skill of a window of the client's into that place, when that window has shortcuts.</summary>
     internal override bool TakeShortcut(EnbSlotWindow from, int slot, EnbSkillRender? skill, EnbUiPoint at)

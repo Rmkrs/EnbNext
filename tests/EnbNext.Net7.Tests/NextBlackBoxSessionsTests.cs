@@ -10,7 +10,7 @@ using Xunit.Abstractions;
 
 namespace EnbNext.Net7.Tests;
 
-/// <summary>The proof for the black box: all recorded sessions of this PC through the client's own readers into a box, its file unpacked, and each text of the server's frames looked for in it. Nothing is told but counts, opcodes and the names of properties. <para>It does not
+/// <summary>The proof for the black box: all recorded sessions (<see cref="EnbRecordedSessions"/>) through the client's own readers into a box, its file unpacked, and each text of the server's frames looked for in it. Nothing is told but counts, opcodes and the names of properties. <para>It does not
 /// ask the box where a text was: a text is what looks like one in the bytes that came, and what stands in the file at the same place is compared with it.</para></summary>
 [Collection(EnbSharedGlobalsCollection.Name)]
 [Trait("Category", "Heavy")]
@@ -65,8 +65,6 @@ public sealed unsafe class NextBlackBoxSessionsTests(ITestOutputHelper output) :
             return;
         }
 
-        string own = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EnbNext", "recordings");
-        string[] recordings = Directory.Exists(own) ? Directory.GetFiles(own, "*.enbrec") : [];
         var assets = new StringBuilder();
         for (int i = 0; i < 6000; i++) assets.Append("[BASE-").Append(i).Append("]\nNULLOBJECT=1\n");
         EnbReadFiles.Basset = EnbRetailIniDocument.Parse(assets.Append("[BASE-19206]\nNULLOBJECT=1\n").ToString());
@@ -85,9 +83,9 @@ public sealed unsafe class NextBlackBoxSessionsTests(ITestOutputHelper output) :
                 seen.Clear();
                 foreach (var all in new[] { _leftOut, _stayed, _leaks, _alsoOurs }) all.Clear();
                 (_frames, _texts, _properties, _byChance, _sent, _bytes) = (0, 0, 0, 0, 0, 0);
-                foreach (string file in files.Concat(recordings))
+                foreach (string file in files)
                 {
-                    var wire = file.EndsWith(".enbrec", StringComparison.Ordinal) ? Recorded(file) : EnbWireFile.ReadFrames(file);
+                    var wire = EnbWireFile.ReadFrames(file);
                     using var hash = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
                     foreach (var frame in wire) hash.AppendData(frame.WireBytes);
                     if (!seen.Add(Convert.ToHexString(hash.GetHashAndReset()))) continue;
@@ -109,7 +107,7 @@ public sealed unsafe class NextBlackBoxSessionsTests(ITestOutputHelper output) :
         }
 
         static string All(SortedDictionary<string, int> of) => of.Count == 0 ? "none" : string.Join(", ", of.Select(static x => $"{x.Key} x{x.Value}"));
-        output.WriteLine($"{sessions} sessions ({recordings.Length} of them recordings of --record), {_frames} messages of the server, {_sent} of the client, {_bytes >> 10} KB of files");
+        output.WriteLine($"{sessions} sessions, {_frames} messages of the server, {_sent} of the client, {_bytes >> 10} KB of files");
         output.WriteLine($"{_texts} words in the messages and {_properties} texts of trees looked for, {_people.Count} different words that are not in a place of the game's own");
         output.WriteLine("messages left out: " + All(_leftOut));
         output.WriteLine("words of the game's own that stayed, by place: " + All(_stayed));
@@ -120,24 +118,6 @@ public sealed unsafe class NextBlackBoxSessionsTests(ITestOutputHelper output) :
         Assert.True(_frames > 1000 && _people.Count > 100 && _properties > 100);
         Assert.Empty(_leaks);
         Assert.Empty(_numbers);
-    }
-
-    private static List<EnbWireFrame> Recorded(string file)
-    {
-        byte[] all = File.ReadAllBytes(file);
-        List<EnbWireFrame> frames = [];
-        long per = BitConverter.ToInt64(all, 8), first = -1;
-        for (int at = 24; at + 13 <= all.Length;)
-        {
-            int length = BitConverter.ToInt32(all, at + 1);
-            if (at + 13 + length > all.Length) break;
-            long when = BitConverter.ToInt64(all, at + 5);
-            if (first < 0) first = when;
-            if (all[at] is 1 or 2) frames.Add(new(frames.Count, (when - first) * 1_000_000 / per, default, all[at] == 1 ? EnbWireDirection.Inbound : EnbWireDirection.Outbound, EnbWireTransport.Udp, "sector", "", "", all[(at + 13)..(at + 13 + length)]));
-            at += 13 + length;
-        }
-
-        return frames;
     }
 
     private static bool IsPlayer(uint number) => number >> 24 is not (0 or 0xFF) && (number & 0xFFFFFF) != 0;

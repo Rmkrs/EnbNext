@@ -184,6 +184,34 @@ internal sealed unsafe class EnbNextQuickSetup(EnbSClient client, IEnbQuickSetup
         return now;
     }
 
+    /// <summary>What was chosen before EnbNext was there (<see cref="EnbQuickSetup.Wish"/>), done before the first picture, so that the login and the making of a character have it too. What is each character's own he gets when he comes into the game (<see cref="Follow"/>).</summary>
+    internal static (EnbQuickSetup Kept, EnbQualityOfLifeOptions Quality, EnbEnhancedGraphicsOptions Graphics) Fulfil(EnbQuickSetup kept, EnbQualityOfLifeOptions quality, EnbEnhancedGraphicsOptions graphics)
+    {
+        if (kept.Wish != "Modern") return (kept with { Asked = true, Wish = null }, quality, graphics);
+        var names = new HashSet<string>();
+        var now = SwitchOn(new EnbNextChoices(quality, new(), new(), false, false), static item => item.Section is null, names);
+        Enhance(ref graphics, names);
+        return (new(true, true, NamesOf(names)), now.Quality, graphics);
+    }
+
+    // The better graphics, and the names of what that switches on. False: they were as they shall be.
+    private static bool Enhance(ref EnbEnhancedGraphicsOptions graphics, HashSet<string> names)
+    {
+        var before = graphics;
+        if (!graphics.Enabled)
+        {
+            names.Add(Better);
+            if (graphics.Bloom) names.Add(Glow);
+            if (graphics.Hdr) names.Add(Range);
+            if (graphics.Supersampling) names.Add(Double);
+            graphics = new EnbEnhancedGraphicsOptions(true, false);
+        }
+
+        if (!before.AnisotropicFiltering) names.Add(Sharper);
+        graphics = graphics with { AnisotropicFiltering = true };
+        return graphics != before;
+    }
+
     private void PutModern(EnbNextOptions options)
     {
         var kept = host.Kept;
@@ -196,18 +224,7 @@ internal sealed unsafe class EnbNextQuickSetup(EnbSClient client, IEnbQuickSetup
         if (client.OwnDisplay is { } display)
         {
             var graphics = display.Enhanced;
-            if (!graphics.Enabled)
-            {
-                names.Add(Better);
-                if (graphics.Bloom) names.Add(Glow);
-                if (graphics.Hdr) names.Add(Range);
-                if (graphics.Supersampling) names.Add(Double);
-                graphics = new EnbEnhancedGraphicsOptions(true, false);
-                if (!display.Enhanced.AnisotropicFiltering) names.Add(Sharper);
-            }
-            else if (!graphics.AnisotropicFiltering) names.Add(Sharper);
-            graphics = graphics with { AnisotropicFiltering = true };
-            if (graphics != display.Enhanced) display.Enhanced = graphics;
+            if (Enhance(ref graphics, names)) display.Enhanced = graphics;
         }
 
         characters[host.Character] = NamesOf(his);

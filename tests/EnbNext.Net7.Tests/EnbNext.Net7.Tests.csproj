@@ -30,6 +30,7 @@
     <Compile Include="..\..\src\EnbNext.App\CefBrowserService.cs" Link="CefBrowserService.cs" />
     <Compile Include="..\..\src\EnbNext.App\CefNative.cs" Link="CefNative.cs" />
     <Compile Include="..\..\src\EnbNext.App\BrowserPageRules.cs" Link="BrowserPageRules.cs" />
+    <Compile Include="..\..\src\EnbNext.App\BrowserPageSteps.cs" Link="BrowserPageSteps.cs" />
     <Compile Include="..\..\src\EnbNext.App\BrowserPageInput.cs" Link="BrowserPageInput.cs" />
     <Compile Include="..\..\src\EnbNext.App\EnbHostFiles.cs" Link="EnbHostFiles.cs" />
     <Compile Include="..\..\src\EnbNext.App\EnbHostTextures.cs" Link="EnbHostTextures.cs" />

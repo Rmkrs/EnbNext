@@ -28,14 +28,15 @@ internal enum EnbUpdateEnd
 }
 
 /// <summary>Why an update failed, as far as the player can do something about it.</summary>
-internal enum EnbUpdateFault { None, Line, Rights, Space, Other, /* a repair alone: another client, or Retail's, is open */ Plays }
+internal enum EnbUpdateFault { None, Line, /* the server has another file than its own list says */ Wrong, Rights, Space, Other, /* a repair alone: another client, or Retail's, is open */ Plays }
 
 /// <param name="StartAnew">Something under Data or release is another one than this process read.</param>
 /// <param name="ReadAgain">cdata.dat or GalaxyMap.dat is.</param>
 /// <param name="Why">For the player.</param>
 /// <param name="Tell">He has not been told of this version yet.</param>
 /// <param name="Repaired">The files that a repair has replaced or brought back.</param>
-internal sealed record EnbUpdateResult(EnbUpdateEnd End, bool StartAnew = false, bool ReadAgain = false, string? Why = null, bool Tell = false, EnbUpdateFault Fault = EnbUpdateFault.None, int Repaired = 0)
+/// <param name="File">The name of the one that is not right at the server (<see cref="EnbUpdateFault.Wrong"/>).</param>
+internal sealed record EnbUpdateResult(EnbUpdateEnd End, bool StartAnew = false, bool ReadAgain = false, string? Why = null, bool Tell = false, EnbUpdateFault Fault = EnbUpdateFault.None, int Repaired = 0, string? File = null)
 {
     /// <summary>The one place that says who may log in behind an update. One that failed keeps nobody out; he plays with the files he has, is told why it failed, and the next start tries again. Files that are half old and half new keep everybody out until they are put right: <see cref="EnbGameUpdate.Play"/>.</summary>
     internal bool LetsIn => !StartAnew && End != EnbUpdateEnd.Stopped;
@@ -56,7 +57,7 @@ internal sealed class EnbUpdatePlaces
     public required string Game { get; init; }
     /// <summary>The launcher's; null: it is not installed.</summary>
     public string? Launcher { get; init; }
-    /// <summary>EnbHostFiles.OwnFolderFor.</summary>
+    /// <summary>EnbOwnPlaces.OfGame.</summary>
     public required string Own { get; init; }
     public required Func<EnbUpdateServer> Server { get; init; }
     /// <summary>Retail's client of this installation runs.</summary>
@@ -76,6 +77,12 @@ internal sealed class EnbUpdatePlaces
     /// <summary>The first piece of a client.exe that is not as Next needs it; null: it fits.</summary>
     public Func<string, string?> Missing { get; init; } = EnbClientPieces.Missing;
     public string KnownClient { get; init; } = EnbClientPieces.TracedSha256;
+    /// <summary>Asked by a repair when it knows how many files are wrong and how many bytes they have; false: nothing is fetched. Null: all of them are.</summary>
+    public Func<int, long, bool>? May { get; init; }
+    /// <summary>The large files are fetched first, and not in the order of the list: so it can be said early how long all of it takes.</summary>
+    public bool LargeFirst { get; init; }
+    /// <summary>Other folders with this game: a file that is there as the list says is copied and not fetched. They are only read.</summary>
+    public IReadOnlyList<string> Others { get; init; } = [];
     /// <summary>For tests: a file is about to take its place.</summary>
     public Action<string>? Placing { get; init; }
 
@@ -144,7 +151,7 @@ internal sealed class EnbGameUpdate : IDisposable
         _versions = places.Launcher ?? places.Own;
     }
 
-    private EnbOwnFile<EnbUpdateNotes> Notes() => new(Path.Combine(_places.Own, "updates.json"), static () => new(), _log);
+    private EnbOwnFile<EnbUpdateNotes> Notes() => new(Path.Combine(_places.Own, "updates.json"), static () => new(), _log, EnbUpdateJson.Default.Options);
 
     // One that cannot wait any longer, or cannot put right what was cut off, reads all the same: nobody logs in then, and it starts anew when it is put right.
     private void BeginToRead()
@@ -169,12 +176,12 @@ internal sealed class EnbGameUpdate : IDisposable
                 Thread.Sleep(20);
             }
         }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex))
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex))
         {
             _log("Updates: " + ex.Message);
             _hasMix = IsBroken;
             try { _reads ??= _locks.TryRead(); }
-            catch (Exception again) when (EnbPlayerFolder.IsOfTheDisk(again)) { } // the same folder, and that is said
+            catch (Exception again) when (EnbDisk.IsOfTheDisk(again)) { } // the same folder, and that is said
         }
     }
 
@@ -308,7 +315,7 @@ internal sealed class EnbGameUpdate : IDisposable
                 }
                 mark.Dispose();
             }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex))
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex))
             {
                 _log("Updates: it cannot be said that this client plays: " + ex.Message);
                 return true;
@@ -329,7 +336,7 @@ internal sealed class EnbGameUpdate : IDisposable
                 using var update = _locks.TryUpdate();
                 return update is null;
             }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { return false; }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { return false; }
         }
     }
 
@@ -350,7 +357,7 @@ internal sealed class EnbGameUpdate : IDisposable
                 if (_isUnknown) _result = new(EnbUpdateEnd.Failed, Why: Unknown + " Look for updates once more: it is put right as soon as the update server answers.", Fault: EnbUpdateFault.Other);
             }
             catch (OperationCanceledException) { }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { _result = OfTheDisk(ex); }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { _result = OfTheDisk(ex); }
         }) { IsBackground = true, Name = "Game files" };
         _thread.Start();
     }
@@ -375,9 +382,10 @@ internal sealed class EnbGameUpdate : IDisposable
 
     // ---- the thread
 
-    private sealed class UpdateFailed(EnbUpdateFault fault, string why) : Exception(why)
+    private sealed class UpdateFailed(EnbUpdateFault fault, string why, string? file = null) : Exception(why)
     {
         public EnbUpdateFault Fault => fault;
+        public string? File => file;
     }
     private sealed class UpdateHeld(string why) : Exception(why);
 
@@ -387,9 +395,9 @@ internal sealed class EnbGameUpdate : IDisposable
         using var both = cancel is null ? null : CancellationTokenSource.CreateLinkedTokenSource(_stop.Token, cancel.Token);
         try { result = Look(both?.Token ?? _stop.Token); }
         catch (OperationCanceledException) { result = new(cancel is null || _stop.IsCancellationRequested ? EnbUpdateEnd.Stopped : EnbUpdateEnd.Cancelled); }
-        catch (UpdateFailed ex) { result = new(EnbUpdateEnd.Failed, Why: ex.Message, Fault: ex.Fault); }
+        catch (UpdateFailed ex) { result = new(EnbUpdateEnd.Failed, Why: ex.Message, Fault: ex.Fault, File: ex.File); }
         catch (UpdateHeld ex) { result = new(EnbUpdateEnd.Held, Why: ex.Message); }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { result = OfTheDisk(ex); }
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { result = OfTheDisk(ex); }
         catch (Exception ex)
         {
             // A fault of ours is no reason to keep anybody out of the game.
@@ -472,12 +480,19 @@ internal sealed class EnbGameUpdate : IDisposable
         {
             if (!launcher && _places.Launcher is not null) return new(EnbUpdateEnd.Unreachable, ReadAgain: again, Why: NoAnswer);
             Examined();
+            if (_places.May is not null) plan.RemoveAll(static i => i.File.IsPage); // nobody needs one, and it may be that the server has none that is right
             repaired = plan.Count;
             if (repaired > 0) _log($"Updates: {repaired} files are not as in the list: {string.Join(", ", plan.Take(20).Select(static i => i.File.Path))}{(repaired > 20 ? ", ..." : "")}");
+            if (repaired > 0 && _places.May?.Invoke(repaired, plan.Sum(static i => i.File.Length)) == false) return new(EnbUpdateEnd.Cancelled, ReadAgain: again, Repaired: repaired);
         }
         if (plan.Count > 0)
         {
             if (Fetch(server, plan, number, notes, stop) is { } not) return not with { ReadAgain = again };
+            if (repairs) repaired = plan.Count;
+        }
+
+        if (plan.Count > 0)
+        {
             _doing = Work.Places;
             using var nobodyReads = WhenAllHaveRead(stop);
             using var alone = _locks.TryAlone();
@@ -515,7 +530,7 @@ internal sealed class EnbGameUpdate : IDisposable
             {
                 foreach (var item in new[] { Text(listed, list), Text(version, said) }) Move(item.New, item.Target);
             }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { _log("Updates: the version could not be written: " + ex.Message); }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { _log("Updates: the version could not be written: " + ex.Message); }
         }
         if (unknown)
         {
@@ -533,7 +548,7 @@ internal sealed class EnbGameUpdate : IDisposable
 
     private static EnbUpdateResult Others() => new(EnbUpdateEnd.Held, Why: "Another client is still open.", Fault: EnbUpdateFault.Plays);
 
-    private const string NoAnswer = "The update server did not answer. Nothing was changed.";
+    internal const string NoAnswer = "The update server did not answer. Nothing was changed.";
 
     private FileStream Mine(CancellationToken stop)
     {
@@ -585,7 +600,7 @@ internal sealed class EnbGameUpdate : IDisposable
     }
 
     // auth.ini, rg_regdata.ini and network.ini, in which the launcher writes the server's name at each "Play", and its copies of them.
-    private static bool IsWritten(string path)
+    internal static bool IsWritten(string path)
     {
         string name = Path.GetFileName(path);
         if (name.EndsWith(".orig", StringComparison.OrdinalIgnoreCase)) name = name[..^5];
@@ -663,11 +678,11 @@ internal sealed class EnbGameUpdate : IDisposable
 
     // ---- fetching
 
-    // Null: all of it is there.
+    // Null: all of it is there. A page that the server has not as its list says goes out of the plan, for the game needs none; anything else of that kind ends it, for nothing is put in place by halves.
     private EnbUpdateResult? Fetch(EnbUpdateServer server, List<Item> plan, string number, EnbUpdateNotes notes, CancellationToken stop)
     {
         SetOut(plan.Count, plan.Sum(static i => i.File.Length));
-        if (_repairs) _doing = Work.Fetches; // it can be stopped no more
+        if (_repairs && !_places.LargeFirst) _doing = Work.Fetches; // it can be stopped no more. The installer can, and reckons from here how long it takes
         var missing = new List<Item>();
         foreach (var item in plan)
             if (IsWhole(item, stop)) Count(item.File.Length);
@@ -677,10 +692,11 @@ internal sealed class EnbGameUpdate : IDisposable
             long needs = disk.Sum(static i => i.File.Length) + Spare, has = _places.Room(disk.First().Target);
             if (has < needs) throw new UpdateFailed(EnbUpdateFault.Space, $"There is not enough room: {(_repairs ? "the repair" : "the update")} needs {needs >> 20} megabytes on {disk.Key}, and {has >> 20} are free.");
         }
+        if (_places.Others.Count > 0 && missing.RemoveAll(i => TakesFromOthers(i, stop)) is > 0 and var taken) _log($"Updates: {taken} files are taken from {string.Join(", ", _places.Others)}.");
         _doing = Work.Fetches;
-        foreach (var item in missing)
+        foreach (var item in _places.LargeFirst ? missing.OrderByDescending(static i => i.File.Length) : missing.AsEnumerable())
         {
-            string? why = null;
+            (string Why, bool IsWrong)? why = null;
             for (int i = 0; i < Tries; i++)
             {
                 if (i > 0) stop.WaitHandle.WaitOne(500 * i);
@@ -696,11 +712,26 @@ internal sealed class EnbGameUpdate : IDisposable
                     }, stop);
                     if (why is null) into.Flush(true);
                 }
-                if (why is null) break;
+                if (why is null)
+                {
+                    Interlocked.Add(ref _bytesDone, item.File.Length - came); // what was taken out of it does not count
+                    break;
+                }
+
                 Interlocked.Add(ref _bytesDone, -came);
-                _log($"Updates: {item.File.Path}: {why}");
+                _log($"Updates: {item.File.Path}: {why.Value.Why}");
             }
-            if (why is not null) throw new UpdateFailed(EnbUpdateFault.Line, $"{Path.GetFileName(item.File.Path)} could not be fetched. {why}");
+            if (why is var (text, isWrong))
+            {
+                string name = Path.GetFileName(item.File.Path);
+                // One that has something else for everything has no files at the moment.
+                if (!isWrong || server.Version("Client", stop) is null) throw new UpdateFailed(EnbUpdateFault.Line, $"{name} could not be fetched. {text}");
+                if (!item.File.IsPage) throw new UpdateFailed(EnbUpdateFault.Wrong, $"{name} is not right at the server. {text}", name);
+                _log($"Updates: {item.File.Path} is not right at the server, and stays as it is.");
+                File.Delete(item.New);
+                plan.Remove(item);
+                Interlocked.Add(ref _bytesDone, item.File.Length);
+            }
             Interlocked.Increment(ref _filesDone);
         }
         if (plan.Find(static i => i.IsClient) is not { } client) return null;
@@ -729,6 +760,30 @@ internal sealed class EnbGameUpdate : IDisposable
     {
         Interlocked.Add(ref _bytesDone, bytes);
         Interlocked.Increment(ref _filesDone);
+    }
+
+    private bool TakesFromOthers(Item item, CancellationToken stop)
+    {
+        if (item.List != "Client") return false;
+        foreach (string folder in _places.Others)
+            try
+            {
+                var there = new FileInfo(EnbPathCase.Resolve(Path.Combine(folder, item.File.Path)));
+                if (!there.Exists || there.Length != item.File.Length || CrcOf(there.FullName, stop) != item.File.Crc) continue;
+                Directory.CreateDirectory(Path.GetDirectoryName(item.Target)!);
+                using (var from = new FileStream(there.FullName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var into = new FileStream(item.New, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    from.CopyTo(into);
+                    into.Flush(true);
+                }
+
+                if (!IsWhole(item, stop)) continue; // it was written to meanwhile
+                Count(item.File.Length);
+                return true;
+            }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { _log($"Updates: {item.File.Path} is not taken from {folder}: {ex.Message}"); }
+        return false;
     }
 
     private static bool IsWhole(Item item, CancellationToken stop) => new FileInfo(item.New) is { Exists: true } there && there.Length == item.File.Length && CrcOf(item.New, stop) == item.File.Crc;
@@ -766,7 +821,7 @@ internal sealed class EnbGameUpdate : IDisposable
     // An exchange. As "placing.txt" it goes on, or was cut off: whoever finds it puts back what was there. As "placed.txt" the new files count, and the notes have to say so before anybody plays.
     // Its number stands in the names of the old files, so the ones of two updates are never taken for each other.
     /// <param name="New">Those of the targets that were not there before.</param>
-    private sealed record Exchanged(string Own, string? Net7, uint[]? Theirs, bool OfGame, bool OfLauncher, string[] Targets, string[] New)
+    internal sealed record Exchanged(string Own, string? Net7, uint[]? Theirs, bool OfGame, bool OfLauncher, string[] Targets, string[] New)
     {
         public string OldOf(string target) => target + Before + Own;
     }
@@ -784,7 +839,7 @@ internal sealed class EnbGameUpdate : IDisposable
         if (Read(path) is not { } text) return null;
         try
         {
-            if (System.Text.Json.JsonSerializer.Deserialize<Exchanged>(text) is { Own: not null, Targets: not null, New: not null } exchange) return exchange;
+            if (System.Text.Json.JsonSerializer.Deserialize(text, EnbUpdateJson.Default.Exchanged) is { Own: not null, Targets: not null, New: not null } exchange) return exchange;
         }
         catch (System.Text.Json.JsonException) { }
         throw new UnknownExchange(path);
@@ -795,12 +850,12 @@ internal sealed class EnbGameUpdate : IDisposable
     {
         // What has to be written behind the exchange must find room, also when the disk of Next's own folder gets full meanwhile: until it is written nobody plays.
         try { Write(ReservePath, RandomNumberGenerator.GetBytes(Reserve)); }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex))
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex))
         {
             LetReserveGo();
             return OfTheDisk(ex);
         }
-        EnbWholeFile.Replace(JournalPath, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(exchange));
+        EnbWholeFile.Replace(JournalPath, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(exchange, EnbUpdateJson.Default.Exchanged));
         try
         {
             foreach (var item in plan)
@@ -812,7 +867,7 @@ internal sealed class EnbGameUpdate : IDisposable
             _places.Placing?.Invoke(PlacedPath);
             Move(JournalPath, PlacedPath);
         }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex))
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex))
         {
             _log("Updates: nothing is replaced.");
             LetReserveGo();
@@ -821,7 +876,7 @@ internal sealed class EnbGameUpdate : IDisposable
         }
         _places.Placing?.Invoke(OldPath);
         try { Settle(); }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { _log("Updates: what was exchanged is noted later: " + ex.Message); } // until then nobody plays
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { _log("Updates: what was exchanged is noted later: " + ex.Message); } // until then nobody plays
         return null;
     }
 
@@ -834,7 +889,7 @@ internal sealed class EnbGameUpdate : IDisposable
                 File.Move(from, to, true);
                 return;
             }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex) && i < 20) { Thread.Sleep(25); }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex) && i < 20) { Thread.Sleep(25); }
     }
 
     // For the one who has "update" and is alone.
@@ -859,7 +914,7 @@ internal sealed class EnbGameUpdate : IDisposable
     private void LetReserveGo()
     {
         try { File.Delete(ReservePath); }
-        catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { }
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
     }
 
     // Perhaps somebody can still make something of it.
@@ -908,7 +963,7 @@ internal sealed class EnbGameUpdate : IDisposable
                 File.SetAttributes(file, FileAttributes.Normal);
                 File.Delete(file);
             }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { left.Add(file); }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { left.Add(file); }
         if (left.Count == 0) File.Delete(OldPath);
         else if (left.Count < old.Count) EnbWholeFile.Replace(OldPath, System.Text.Encoding.UTF8.GetBytes(string.Join('\n', left)));
     }
@@ -920,7 +975,7 @@ internal sealed class EnbGameUpdate : IDisposable
     {
         foreach (var file in files)
             try { File.Delete(EnbPathCase.Resolve(Path.Combine(_places.Game, file.Path)) + Fetched); }
-            catch (Exception ex) when (EnbPlayerFolder.IsOfTheDisk(ex)) { }
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
     }
 
     // ---- versions
@@ -935,3 +990,7 @@ internal sealed class EnbGameUpdate : IDisposable
     private static bool Same(byte[] a, byte[]? b) => b is not null && System.Text.Encoding.Latin1.GetString(a).Equals(System.Text.Encoding.Latin1.GetString(b), StringComparison.OrdinalIgnoreCase);
     private static string Name(byte[] version) => System.Text.Encoding.Latin1.GetString(version).Trim();
 }
+
+[System.Text.Json.Serialization.JsonSerializable(typeof(EnbUpdateNotes))]
+[System.Text.Json.Serialization.JsonSerializable(typeof(EnbGameUpdate.Exchanged))]
+internal sealed partial class EnbUpdateJson : System.Text.Json.Serialization.JsonSerializerContext;

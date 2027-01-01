@@ -31,6 +31,7 @@ public sealed unsafe class EnbBrowserLinksTests : IDisposable
     {
         public readonly Uri Address = address;
         public readonly string Profile = profile, Query = query;
+        public readonly List<Uri> Went = [];
         public bool Gone, Asked, Pressed;
         public IReadOnlyList<EnbUiRect> Covered { get; set; } = [];
         public bool TakePressed() => Pressed && !(Pressed = false);
@@ -40,6 +41,7 @@ public sealed unsafe class EnbBrowserLinksTests : IDisposable
         public event Action? PageLoaded, CloseRequested;
         public event Action<Uri>? Requested { add => Asked = true; remove { } }
         public void Script(string code) => throw new InvalidOperationException();
+        public void Go(Uri address) => Went.Add(address);
         public void Dispose() => Gone = true;
         public void Loads() => PageLoaded!();
         public void Fails() => Failed!("no");

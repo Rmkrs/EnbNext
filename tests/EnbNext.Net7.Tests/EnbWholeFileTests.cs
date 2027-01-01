@@ -295,6 +295,10 @@ public sealed class EnbWholeFileTests : IDisposable
         ["AngleProgramCache.cs"] = "programs of the card that can be made anew",
         ["EnbUiLayoutProfiles.cs"] = "its lock; the layouts go through the one place",
         ["EnbRawFileClass.cs"] = "retail's own class; what the client writes with it goes to EnbPlayerFolder",
+        ["DemoPackage.cs"] = "the installer unpacks the game: into a folder beside its place, which is put there when all in it is right",
+        ["Download.cs"] = "what the installer fetches: beside its place, and put there when its checksum is right",
+        ["SetupHost.cs"] = "the installer's lock, its log and an empty mark; a game that is taken over goes into a folder beside its place first",
+        ["SetupLibraries.cs"] = "a library of the installer: made aside, and its checksum is looked at before it is loaded",
     };
 
     [Fact]

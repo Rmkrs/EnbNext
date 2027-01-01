@@ -26,7 +26,7 @@ internal interface IEnbRecordedHost
 
 /// <summary>A session of the player written down, to be played again and measured (--record): from the moment the login is over, each datagram of the sector both ways, the keys and the mouse, and for each picture what its time was spent on, how much there was, and where the ship and the camera were. One
 /// file for each session, in a folder of the player's own on this PC. It has the names and the chat of others, so it stays there. <para>No password and no ticket: it begins behind the login, only the sector's own datagrams are taken, and what a ticket or the password of a chat channel stands in is
-/// blanked before it is kept (<see cref="Clean"/>). What the player types is not in it either: of the keys that go into a text or a page only that one was pressed (<see cref="Heard"/>).</para> <para>It must not cost what it measures: everything goes into blocks that are there from the start, and one
+/// blanked before it is kept (<see cref="Clean"/>). What the player types is not in it either: of the keys that go into a text only that one was pressed, and while there is a page of the browser, or into a box that shows stars, not even that (<see cref="Heard"/>).</para> <para>It must not cost what it measures: everything goes into blocks that are there from the start, and one
 /// thread writes those. When the disk does not follow, pieces are left out and counted.</para> <para>On Windows also what the PC did beside it: for each picture the cycles of the game's thread and the processor it was on, and once a second <see cref="NextRecordingLoad"/>, with the names of the five
 /// busiest other programs.</para> <para>The file: "ENBREC1\n", the ticks of a second (8 bytes), the time of the PC (ticks of UTC, 8), then pieces: kind (1), length (4), when (ticks, 8), what.</para></summary>
 internal sealed unsafe class NextRecording(string folder, Action<string> log) : IEnbHostFeature, IDisposable
@@ -111,6 +111,9 @@ internal sealed unsafe class NextRecording(string folder, Action<string> log) : 
     private EnbSClient? _client, _there; // the one that is recorded; the one that plays
     private long _pictures, _spent, _pressed; // _pressed: the turn of the last key or button
     private readonly bool[] _down = new bool[512]; // the keys that were told when they went down
+    private readonly bool[] _untold = new bool[512]; // those that went down where a password can be typed
+
+    private bool IsSilent => Host is { HasPage: true } || EnbInputGadget.ActiveUI is EnbTextGadget { AsStars5C: true };
     private object? _windows;
     private readonly Dictionary<Type, int> _kinds = [];
     private readonly int[] _counts = new int[512];
@@ -171,6 +174,7 @@ internal sealed unsafe class NextRecording(string folder, Action<string> log) : 
         (_client, _pictures, _spent, _windows, _leftOut, _pressed) = (client, 0, 0, null, 0, -1);
         _kinds.Clear();
         Array.Clear(_down);
+        Array.Clear(_untold);
         var session = new Session { Main = OperatingSystem.IsWindows() ? NextRecordingLoad.GetCurrentThreadId() : 0 };
         lock (_gate)
         {
@@ -371,7 +375,7 @@ internal sealed unsafe class NextRecording(string folder, Action<string> log) : 
         if (handoff.Length > 0x2C) handoff[0x2C..Math.Min(0x40, handoff.Length)].Clear();
     }
 
-    /// <summary>One event of the window, before anybody has it: the type, four numbers of the mouse, three of the keys. Which key it was is not kept while a text or a page has the keys, nor when something else was pressed in the same turn, for that can have opened one; what was typed never is. That a key goes up is told of those alone that were told going down: the last letter of a line goes up when its text is closed.</summary>
+    /// <summary>One event of the window, before anybody has it: the type, four numbers of the mouse, three of the keys. Which key it was is not kept while a text has the keys, nor when something else was pressed in the same turn, for that can have opened one; what was typed never is. While there is a page of the browser, or a box that shows stars has the keys, nothing of them is kept, for their number alone says how long a password is. That a key goes up is told of those alone that were told going down: the last letter of a line goes up when its text is closed.</summary>
     internal void Heard(in SDL_Event e)
     {
         if (!_on) return;
@@ -393,12 +397,16 @@ internal sealed unsafe class NextRecording(string folder, Action<string> log) : 
         {
             case SDL_EventType.SDL_EVENT_KEY_DOWN or SDL_EventType.SDL_EVENT_KEY_UP:
                 int code = (int)e.key.scancode;
-                bool known = (uint)code < (uint)_down.Length, down = type == SDL_EventType.SDL_EVENT_KEY_DOWN;
-                bool told = known && (down ? _pressed != _pictures && EnbInputGadget.ActiveUI is null && !EnbOwnInterface.Types && Host is not { HasPage: true } : _down[code]);
-                if (known) _down[code] = down && told;
+                bool known = (uint)code < (uint)_down.Length, down = type == SDL_EventType.SDL_EVENT_KEY_DOWN, untold = IsSilent;
+                bool told = known && (down ? _pressed != _pictures && EnbInputGadget.ActiveUI is null && !EnbOwnInterface.Types && !untold : _down[code]);
+                bool silent = !told && (untold || known && !down && _untold[code]);
+                if (known) (_down[code], _untold[code]) = (down && told, down && untold);
                 if (told) Say(what, 0, 0, 0, 0, (uint)e.key.scancode, (uint)e.key.key, (uint)e.key.mod | (e.key.repeat ? 0x10000u : 0));
                 _pressed = _pictures;
+                if (silent) return;
                 break;
+            case SDL_EventType.SDL_EVENT_TEXT_INPUT when IsSilent:
+                return;
             case SDL_EventType.SDL_EVENT_MOUSE_MOTION:
                 Say(what, e.motion.x, e.motion.y, e.motion.xrel, e.motion.yrel, (uint)e.motion.state, 0, 0);
                 break;

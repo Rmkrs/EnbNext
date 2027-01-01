@@ -35,6 +35,7 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
     /// <summary>The entries of the menu Help. The last two are there when somebody takes the reports and keeps the last minutes.</summary>
     public Action? Commands { get; set; }
     public Action? Wiki { get; set; }
+    public Action? Database { get; set; }
     public Action? Support { get; set; }
     public Action? Report { get; set; }
     public Action? SaveBox { get; set; }
@@ -148,7 +149,7 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
         {
             case EnbOwnButton.Connection: break;
             case EnbOwnButton.Help:
-                var entries = new List<EnbModernMenuItem> { new("Commands", () => Commands?.Invoke()), new("Net-7 Wiki", () => Wiki?.Invoke()), new("Contact a GM", () => Support?.Invoke()) };
+                var entries = new List<EnbModernMenuItem> { new("Commands", () => Commands?.Invoke()), new("Net-7 Wiki", () => Wiki?.Invoke()), new("Net-7 Database", () => Database?.Invoke()), new("Contact a GM", () => Support?.Invoke()) };
                 if (Report is { } report) entries.Add(new("Send a report to the developer", report));
                 if (SaveBox is { } save) entries.Add(new("Save the last minutes (black box)", save));
                 Desk.Menu.Show(HelpMenu, "Help", entries, new(at.X, at.Y - 2), true, at);

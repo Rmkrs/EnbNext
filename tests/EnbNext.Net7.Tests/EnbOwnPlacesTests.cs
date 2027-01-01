@@ -51,9 +51,23 @@ public sealed class EnbOwnPlacesTests : IDisposable
         string[] asks = [.. Directory.GetFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories).Where(static f => !Regex.IsMatch(f, @"[\\/](bin|obj)[\\/]"))
             .Where(static f => Regex.IsMatch(File.ReadAllText(f), @"SpecialFolder\.(?!UserProfile\b)|SHGetKnownFolderPath|SHGetFolderPath|""(LOCALAPPDATA|APPDATA|XDG_(DATA|CONFIG|CACHE|STATE)_HOME)""")).Select(static f => Path.GetFileName(f)).Order(StringComparer.Ordinal)];
         // EnbInstallDiscovery only reads there, what the Net-7 launcher has kept about its own folder.
-        Assert.Equal(["EnbInstallDiscovery.cs", "EnbOwnPlaces.cs"], asks);
+        Assert.Equal(["EnbInstallDiscovery.cs", "EnbOwnPlaces.cs", "SetupHost.cs", "SetupPlaces.cs"], asks);
+        // The installer: no game goes into the folder of Windows; and where its shortcuts go and a game can lie stands in the one list of its places, which no test process can make, for the player's own folder is in it.
+        string[] Folders(string file) => [.. Regex.Matches(File.ReadAllText(Path.Combine(root, "src", "EnbNext.Setup", file)), @"SpecialFolder\.(?!UserProfile\b)(\w+)").Select(static m => m.Groups[1].Value).Distinct().Order(StringComparer.Ordinal)];
+        Assert.Equal(["Windows"], Folders("SetupHost.cs"));
+        Assert.Equal(["DesktopDirectory", "ProgramFiles", "ProgramFilesX86", "Programs"], Folders("SetupPlaces.cs"));
         // And no class of the client puts others in their place.
         Assert.DoesNotContain(Directory.GetFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories), static f => Regex.IsMatch(File.ReadAllText(f), @"EnbOwnPlaces\.Elsewhere"));
+    }
+
+    /// <summary>Nor does a test ask Windows by itself: what it found there would be the player's, and the refusal would not know.</summary>
+    [Fact]
+    public void NoTestAsksWindowsForThePlayersFolders()
+    {
+        string[] asks = [.. Directory.GetFiles(Path.Combine(Repository(), "tests"), "*.cs", SearchOption.AllDirectories).Where(static f => !Regex.IsMatch(f, @"[\\/](bin|obj)[\\/]"))
+            .Where(static f => Regex.IsMatch(File.ReadAllText(f), @"SpecialFolder\.(?!UserProfile\b)|SHGetKnownFolderPath|SHGetFolderPath|(LOCALAPPDATA|APPDATA|XDG_(DATA|CONFIG|CACHE|STATE)_HOME)""")).Select(static f => Path.GetFileName(f)).Order(StringComparer.Ordinal)];
+        // This one looks for the words, EnbTestOwnPlaces puts folders of the test in their place, and the installer's asks for the folder of Windows.
+        Assert.Equal(["EnbOwnPlacesTests.cs", "EnbTestOwnPlaces.cs", "SetupHostTests.cs"], asks);
     }
 
     /// <summary>The refusal is there before the first test of every project of tests that can reach those classes.</summary>

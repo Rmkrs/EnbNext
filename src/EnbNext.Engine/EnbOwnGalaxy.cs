@@ -236,10 +236,10 @@ internal sealed unsafe class EnbOwnGalaxyMap(EnbOwnDesk desk, EnbOwnMaps maps) :
     public bool IsFlat => _isFlat;
 
     /// <summary>The choices kept in Next's preferences.</summary>
-    public void Restore(bool seesThrough, bool isFlat)
+    public void Restore(double solid, bool isFlat)
     {
         _isFlat = isFlat;
-        RestoreGround(seesThrough);
+        RestoreGround(solid);
         Dirty();
     }
 
@@ -432,7 +432,7 @@ internal sealed unsafe class EnbOwnGalaxyMap(EnbOwnDesk desk, EnbOwnMaps maps) :
         Header("View");
         Choice(View, 0, "3D", !_isFlat, true, "The galaxy in 3D: drag to move it, Ctrl and drag to turn it, wheel to zoom.");
         Choice(View, 1, "Schematic", _isFlat, true, "Every sector laid out flat with its name and its gate connections.");
-        SeeThroughChoice();
+        BackgroundChoice();
         Space(4);
         Press(Home, 0, "Centre on home sector", "Centre the map on the sector you are in.");
     }

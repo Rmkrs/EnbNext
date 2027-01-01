@@ -16,7 +16,11 @@ public sealed unsafe class EnbGroupWindowTests : IDisposable
 {
     // What the world of the persons sets is put back.
     private readonly EnbChatPanelTests _before = new();
-    public void Dispose() => _before.Dispose();
+    public void Dispose()
+    {
+        EnbPlayerRelationship.Forget();
+        _before.Dispose();
+    }
 
     private int _heard;
     private static void Heard(object target, ref EnbClientGroupEvent e, nuint key, object? sender) => ((EnbGroupWindowTests)target)._heard++;
@@ -52,6 +56,8 @@ public sealed unsafe class EnbGroupWindowTests : IDisposable
 
     private static EnbGroupWindow Make(Stage s, bool withoutButtons = false)
     {
+        EnbPlayerRelationship.Forget();
+        EnbPlayerRelationship.LoadGutterColours(s.Rig.Files, "gutter_color.ini"); // as the client has them from its start; who is made the target is asked for them
         var window = new EnbGroupWindow(s.Client) { WithoutButtonsF1 = withoutButtons };
         window.Load();
         window.SetView(s.View, false);
@@ -248,6 +254,7 @@ public sealed unsafe class EnbGroupWindowTests : IDisposable
     {
         using var s = new Stage(rig, "Broadcast");
         var window = Make(s);
+        s.Add(9, 0); // the player's own ship: whether another one may be attacked is asked of both
         var dax = s.Add(20, 1);
         s.Client.Targeting12A4 = new EnbTargeting(s.Client);
         SetGroup(s.Client, true, -1, "", ("Dax", 20, -1), ("Ann", 21, -1));

@@ -498,7 +498,14 @@ public sealed unsafe class NextModernLogTests : IDisposable
         public readonly Uri Address = address;
         public readonly string Profile = profile;
         public readonly List<string> Scripts = [];
-        public bool Gone;
+        public readonly List<Uri> Went = [];
+        public Uri Shown => Went.Count > 0 ? Went[^1] : Address;
+        public bool Gone, Counts;
+        public int Backs;
+        public void Go(Uri address) => Went.Add(address);
+        public bool CountsSteps { set => Counts = value; }
+        public int Step { get; set; }
+        public void Back() => Backs++;
         public bool IsVisible { get; set; } = true;
         public EnbUiRect Bounds { get; set; }
         public event Action<string>? Failed;
@@ -511,6 +518,98 @@ public sealed unsafe class NextModernLogTests : IDisposable
         public void Ask(string address) => Requested?.Invoke(new(address));
         public void AskClose() => CloseRequested?.Invoke();
     }
+
+    /// <summary>The address of an item has its whole name: + for a space, and what means something in an address as its number, so that nothing of the name is lost or read as something else.</summary>
+    [Theory]
+    [InlineData("Most Adorable Class 3 Shield", "Most+Adorable+Class+3+Shield")]
+    [InlineData("Amah's Data Fifth Fragment", "Amah%27s+Data+Fifth+Fragment")]
+    [InlineData("Ra'zor \"X\"", "Ra%27zor+%22X%22")]
+    [InlineData("A&B #2/3 50% +1", "A%26B+%232%2F3+50%25+%2B1")]
+    [InlineData(" Two  spaces ", "+Two++spaces+")]
+    [InlineData("Caf\u00E9 (sic) [x]?=;:,", "Caf%C3%A9+%28sic%29+%5Bx%5D%3F%3D%3B%3A%2C")]
+    public void TheAddressOfAnItemHasItsWholeName(string name, string written)
+    {
+        string address = EnbOwnDatabase.PageOf(name).AbsoluteUri;
+        Assert.Equal("https://www.net-7.org/#item/" + written, address);
+        Assert.Equal(name, Uri.UnescapeDataString(address[(address.IndexOf("#item/", StringComparison.Ordinal) + 6)..].Replace('+', ' ')));
+    }
+
+    /// <summary>The database stands in a window as the wiki does, with the store of all pages. Another item goes into the same page, and the arrow leads back to the one before, with its name.</summary>
+    [InstalledRetailFact]
+    public void TheDatabaseHasAWindow() => With(1, both =>
+    {
+        using var elsewhere = EnbTestOwnPlaces.At(Path.Combine(Path.GetTempPath(), "enbnext-wiki"));
+        List<Browser> here = [];
+        var site = new EnbOwnDatabase(both.Stage.Desk) { Browser = (address, profile, _) => { here.Add(new(address, profile)); return here[^1]; } };
+        void Same(string what)
+        {
+            NextModernSocialTests.Pass(both.Stage);
+            NextFixed.Window(what, site);
+            NextFixed.Is(here[^1].Shown.AbsoluteUri, here[^1].IsVisible, here[^1].Bounds);
+        }
+
+        both.Stage.Point(new(1, 1));
+        Assert.True(site.OpenHome());
+        Assert.EndsWith(Path.Combine("Browser", "Pages"), here[0].Profile);
+        Assert.True(here[0].Counts);
+        Same("loading");
+        here[0].Load();
+        Same("the items");
+        Assert.True(here[0].IsVisible);
+        Assert.False(site.OpenItem("  "));
+        Assert.True(site.OpenItem("Most Adorable Class 3 Shield"));
+        var only = Assert.Single(here);
+        only.Ask("https://enbnext.invalid/route?sector=5&name=Earth+Station"); // no page of it has such a button
+        Same("an item");
+        Assert.True(only.IsVisible); // the page stays, and only what is behind the # is another one
+
+        // Nothing is before the first page: the arrow is dim and does nothing.
+        void Press()
+        {
+            both.Stage.Point(site.Hits.Single(static h => h.Part == EnbOwnSite.Before).Bounds.Center);
+            both.Stage.Put(1);
+            both.Stage.Put(1, 0x1000);
+            both.Stage.Point(new(1, 1));
+            NextModernSocialTests.Pass(both.Stage);
+        }
+
+        Press();
+        Assert.Equal(0, only.Backs);
+        only.Step = 1;
+        NextModernSocialTests.Pass(both.Stage);
+        Assert.True(site.OpenItem("Red Dye #5"));
+        only.Step = 2;
+        Same("another item");
+        only.Step = 3; // the player goes on in the page: what it is about is not known
+        NextModernSocialTests.Pass(both.Stage);
+        Same("another page by himself");
+        only.Step = 2;
+        NextModernSocialTests.Pass(both.Stage);
+        Same("back at another item");
+        Press();
+        Assert.Equal(1, only.Backs);
+        only.Step = 1;
+        NextModernSocialTests.Pass(both.Stage);
+        Same("back at the item before");
+        only.Step = 0;
+        NextModernSocialTests.Pass(both.Stage);
+        Same("back at the items");
+        Press();
+        Assert.Equal(1, only.Backs);
+        Assert.Empty(only.Scripts);
+        only.Fail();
+        Same("fails");
+        // One that failed is left, and the next has a browser of its own.
+        Assert.True(site.OpenItem("Red Dye #5"));
+        Assert.True(only.Gone && here.Count == 2);
+        here[1].AskClose();
+        Assert.True(here[1].Gone && !site.IsOpen);
+        site.Browser = null;
+        Assert.True(site.OpenHome());
+        NextModernSocialTests.Pass(both.Stage);
+        NextFixed.Window("no browser", site);
+        site.Close();
+    });
 
     [InstalledRetailTheory]
     [InlineData(1)]
@@ -529,7 +628,7 @@ public sealed unsafe class NextModernLogTests : IDisposable
             NextFixed.Is((what, own.Count));
             for (int i = 0; i < own.Count; i++)
                 NextFixed.Is(own[i].Bounds, own[i].Opacity, own[i].Texture.Pixels);
-            NextFixed.Is(here[^1].Address.AbsoluteUri, here[^1].IsVisible, here[^1].Gone, here[^1].Bounds, here[^1].Scripts);
+            NextFixed.Is(here[^1].Shown.AbsoluteUri, here[^1].IsVisible, here[^1].Gone, here[^1].Bounds, here[^1].Scripts);
             Assert.NotEmpty(here[^1].Profile);
         }
 
@@ -540,17 +639,19 @@ public sealed unsafe class NextModernLogTests : IDisposable
         here[0].Load();
         Same("loaded");
         Assert.True(here[0].IsVisible && here[0].Scripts.Count == 1);
-        wiki.Hide();
-        Assert.False(here[0].IsVisible);
-        Same("drawn again");
         NextFixed.Is(wiki.OpenPage("  "));
         NextFixed.Is(wiki.OpenPage("Slowing the [Chavez]"));
-        Assert.True(here[0].Gone && here.Count == 2);
-        here[0].Load(); // one that is gone still speaks
+        var only = Assert.Single(here);
+        Assert.False(only.Gone);
+        Same("the way to a page");
+        Assert.False(only.IsVisible); // another page of it is not seen before it is there
+        only.Load();
+        only.Step = 1;
+        NextModernSocialTests.Pass(both.Stage);
         Same("a page");
         foreach (string asks in new[] { "https://enbnext.invalid/route?sector=5&name=Earth+Station", "https://enbnext.invalid/route?sector=6&name=Nowhere", "https://enbnext.invalid/route?sector=x", "https://enbnext.invalid/other?sector=5" })
         {
-            here[1].Ask(asks);
+            only.Ask(asks);
             Same(asks);
         }
         both.Stage.Point(wiki.Hits.Single(h => h.Part == EnbOwnWiki.Search).Bounds.Center);
@@ -558,9 +659,9 @@ public sealed unsafe class NextModernLogTests : IDisposable
         both.Stage.Put(1);
         both.Stage.Put(1, 0x1000);
         both.Stage.Point(new(1, 1));
-        Assert.Equal(3, here.Count);
+        Assert.Equal(2, only.Went.Count);
         Same("searches");
-        here[2].Fail();
+        only.Fail();
         Same("fails");
         // Its corner makes it larger, and it stands there the next time.
         var corner = wiki.Hits.Single(h => h.Part == EnbOwnWindow.Grip).Bounds.Center;
@@ -575,10 +676,13 @@ public sealed unsafe class NextModernLogTests : IDisposable
         Same("larger");
         for (int i = 0; i < 40; i++) EnbOwnInterface.Draw(null!);
         EnbAllocations.None(300, static () => EnbOwnInterface.Draw(null!));
-        wiki.Hide();
-        Assert.False(here[2].IsVisible);
-        here[2].AskClose();
-        Assert.True(here[2].Gone && !wiki.IsOpen);
+        Assert.True(wiki.OpenHome());
+        Assert.True(only.Gone && here.Count == 2);
+        only.Load(); // one that is gone still speaks
+        NextModernSocialTests.Pass(both.Stage);
+        Assert.False(here[1].IsVisible);
+        here[1].AskClose();
+        Assert.True(here[1].Gone && !wiki.IsOpen);
         // No browser: the window says so.
         wiki.Browser = null;
         NextFixed.Is(wiki.OpenPage("Ore"));

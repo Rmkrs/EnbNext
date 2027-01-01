@@ -25,13 +25,13 @@ public sealed unsafe class NextModernCatalogueTests : IDisposable
         public readonly Pair Pair;
         public readonly EnbNextCatalogue All;
         public readonly EnbOwnCatalogueWindow Here;
-        public readonly List<string> Wiki = [];
+        public readonly List<string> Wiki = [], Database = [];
 
         public Both(Pair pair)
         {
             Pair = pair;
             All = new(pair.World);
-            Here = new(pair.Desk, pair.World, () => All) { OpenWiki = Wiki.Add };
+            Here = new(pair.Desk, pair.World, () => All) { OpenWiki = Wiki.Add, OpenDatabase = Database.Add };
         }
 
         public void Dispose()
@@ -304,6 +304,10 @@ public sealed unsafe class NextModernCatalogueTests : IDisposable
         both.Pair.Put(1);
         both.Pair.Put(1, 0x1000);
         Assert.Equal([both.All.Name(both.Here.Found[2]).Trim()], both.Wiki);
+        both.Over(EnbOwnCatalogueWindow.Database);
+        both.Pair.Put(1);
+        both.Pair.Put(1, 0x1000);
+        Assert.Equal([both.All.Name(both.Here.Found[2])], both.Database);
         both.Click(EnbOwnWindow.Line);
         both.Type("ore");
         int found = both.Here.Found.Count;

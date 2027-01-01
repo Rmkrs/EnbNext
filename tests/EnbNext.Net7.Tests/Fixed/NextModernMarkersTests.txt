@@ -48,8 +48,11 @@
   model -2.936,-2.936 5.873x5.873 at 534.491,287.441 7.517x7.517 colour 0.8 0.88 1
   picture 14x14 #4d598af8f994 516,306.4 11.2x11.2
   picture 112x20 #d8ccd378f459 530.4,304.8 89.6x16
-  picture 14x14 #eb361d4156e7 516,322.4 11.2x11.2
-  picture 81x20 #a641708b8759 530.4,320.8 64.8x16
+  picture 77x20 #2a655f44471d 513.6,320.8 61.6x16
+  picture 64x5 #6d6c5275475a 582.4,325.6 73x4
+  picture 53x5 #ccbb5b36b4a7 582.4,325.6 42.1x4
+  picture 11x18 #537a35e73476 620,320.8 9x14
+  picture 29x20 #fee8736b242d 667.2,320.8 23.2x16
   picture 215x22 #681963bf015f 516,339.2 172x18
   picture 105x20 #f06ea655080d 560,340.8 84x16
   picture 215x22 #681963bf015f 516,360 172x18
@@ -68,7 +71,7 @@
   place 20/4 516,267.2 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 516,283.2 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 516,304 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 516,320 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 582.4,320 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 23/0 516,339.2 172x18 None "Add Map Marker\nClick, then click the map to place a marker.\nLeft-click a marker to point the waypoint arrow at it;\nclick it again to clear the arrow.\nRight-click a marker to edit or delete it."
   place 4/1 516,360 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 682.4,425.6 12x12 None "Drag to resize the map."
@@ -91,7 +94,7 @@
 - EnbUiRect(X 124, Y 116.8, Width 572, Height 322)
 - EnbUiRect(X 126.4, Y 118.4, Width 380, Height 318)
 > "without the option"
-  =39
+  =42
   picture 215x22 #681963bf015f 516,341.6 172x18
   picture 113x20 #1c02363396c0 556.8,343.2 90.4x16
   picture 143x17 #7996990e5b27 513.6,406.4 114.4x13.6
@@ -108,7 +111,7 @@
   place 20/4 516,267.2 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 516,283.2 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 516,304 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 516,320 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 582.4,320 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 4/1 516,341.6 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 682.4,425.6 12x12 None "Drag to resize the map."
 - [EnbUiRect(X 508, Y 116.8, Width 188, Height 322)]
@@ -130,7 +133,7 @@
 - EnbUiRect(X 124, Y 116.8, Width 572, Height 322)
 - EnbUiRect(X 126.4, Y 118.4, Width 380, Height 318)
 > "over it"
-  =39
+  =42
   picture 215x22 #bd95f50a22f6 516,339.2 172x18
   picture 105x20 #3ab6daaab232 560,340.8 84x16
   picture 215x22 #681963bf015f 516,360 172x18
@@ -149,7 +152,7 @@
   place 20/4 516,267.2 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 516,283.2 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 516,304 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 516,320 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 582.4,320 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 23/0 516,339.2 172x18 None "Add Map Marker\nClick, then click the map to place a marker.\nLeft-click a marker to point the waypoint arrow at it;\nclick it again to clear the arrow.\nRight-click a marker to edit or delete it."
   place 4/1 516,360 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 682.4,425.6 12x12 None "Drag to resize the map."
@@ -174,7 +177,7 @@
 - EnbUiRect(X 124, Y 116.8, Width 572, Height 322)
 - EnbUiRect(X 126.4, Y 118.4, Width 380, Height 318)
 > "adds: True"
-  =40
+  =43
   picture 147x20 #c2ef8e24bcce 543.2,340.8 117.6x16
   =21
 - [EnbUiRect(X 508, Y 116.8, Width 188, Height 322)]
@@ -196,13 +199,13 @@
 - True
 - EnbUiRect(X 124, Y 116.8, Width 572, Height 322)
 - EnbUiRect(X 126.4, Y 118.4, Width 380, Height 318)
-* "adds: False" 62 #7451930b78cb
+* "adds: False" 65 #d8799c3a2373
 - [EnbUiRect(X 508, Y 116.8, Width 188, Height 322)]
 - [Window]
-* "adds: True" 62 #0e9e366afd2a
-* "the mouse elsewhere" 62 #2e11e4ab4faa
-* "placed" 62 #7451930b78cb
-* "off and on again" 62 #7451930b78cb
+* "adds: True" 65 #539c8eb20059
+* "the mouse elsewhere" 65 #153c0dc91d93
+* "placed" 65 #d8799c3a2373
+* "off and on again" 65 #d8799c3a2373
 - 89 more #b0ba8a5109bf
 --
 - False
@@ -247,8 +250,11 @@
   model -2.936,-2.936 5.873x5.873 at 683.552,329.302 9.396x9.396 colour 0.8 0.88 1
   picture 11x11 #b36b0b93f9ea 666,350 11x11
   picture 91x17 #aff827077469 680,348 91x17
-  picture 11x11 #7471178c7bf5 666,366 11x11
-  picture 66x17 #259a2a3562be 680,364 66x17
+  picture 63x17 #f3ab6fd41054 663,364 63x17
+  picture 64x4 #fd8da9fc50ef 732,369 73x4
+  picture 42x4 #9c703c30c5a7 732,369 42.5x4
+  picture 9x14 #5f65d4a9a1ea 770,364 9x14
+  picture 25x17 #be757b14b7d5 816,364 25x17
   picture 172x18 #18781ddc1bb5 666,382 172x18
   picture 85x17 #43d9970ca78f 710,384 85x17
   picture 172x18 #18781ddc1bb5 666,403 172x18
@@ -267,7 +273,7 @@
   place 20/4 666,310 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 666,326 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 666,347 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 666,363 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 732,363 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 23/0 666,382 172x18 None "Add Map Marker\nClick, then click the map to place a marker.\nLeft-click a marker to point the waypoint arrow at it;\nclick it again to clear the arrow.\nRight-click a marker to edit or delete it."
   place 4/1 666,403 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 832,516 12x12 None "Drag to resize the map."
@@ -290,7 +296,7 @@
 - EnbUiRect(X 178, Y 160, Width 668, Height 369)
 - EnbUiRect(X 180, Y 162, Width 476, Height 365)
 > "without the option"
-  =39
+  =42
   picture 172x18 #18781ddc1bb5 666,385 172x18
   picture 92x17 #d153761b1efa 706,387 92x17
   picture 116x15 #8dc99d0281ab 663,496 116x15
@@ -307,7 +313,7 @@
   place 20/4 666,310 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 666,326 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 666,347 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 666,363 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 732,363 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 4/1 666,385 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 832,516 12x12 None "Drag to resize the map."
 - [EnbUiRect(X 658, Y 160, Width 188, Height 369)]
@@ -329,7 +335,7 @@
 - EnbUiRect(X 178, Y 160, Width 668, Height 369)
 - EnbUiRect(X 180, Y 162, Width 476, Height 365)
 > "over it"
-  =39
+  =42
   picture 172x18 #83c69fc8f71d 666,382 172x18
   picture 85x17 #5c3767f0912e 710,384 85x17
   picture 172x18 #18781ddc1bb5 666,403 172x18
@@ -348,7 +354,7 @@
   place 20/4 666,310 172x16 None "a text of 105 #af2e7bf4ca5a"
   place 20/5 666,326 172x16 None "a text of 103 #8b39cb8d328b"
   place 21/0 666,347 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
-  place 5/0 666,363 172x16 None "Show the game through the map, or give it a solid background."
+  place 5/0 732,363 73x16 None "How solid the background of the map is. The lower, the more of the game is seen through it."
   place 23/0 666,382 172x18 None "Add Map Marker\nClick, then click the map to place a marker.\nLeft-click a marker to point the waypoint arrow at it;\nclick it again to clear the arrow.\nRight-click a marker to edit or delete it."
   place 4/1 666,403 172x18 None "a text of 35 #46e063adf67e"
   place 7/0 832,516 12x12 None "Drag to resize the map."
@@ -373,7 +379,7 @@
 - EnbUiRect(X 178, Y 160, Width 668, Height 369)
 - EnbUiRect(X 180, Y 162, Width 476, Height 365)
 > "adds: True"
-  =40
+  =43
   picture 119x17 #1e65ca78afaa 692,384 119x17
   =21
 - [EnbUiRect(X 658, Y 160, Width 188, Height 369)]
@@ -395,11 +401,11 @@
 - True
 - EnbUiRect(X 178, Y 160, Width 668, Height 369)
 - EnbUiRect(X 180, Y 162, Width 476, Height 365)
-* "adds: False" 62 #73b2960b88b8
+* "adds: False" 65 #51e4a8837602
 - [EnbUiRect(X 658, Y 160, Width 188, Height 369)]
 - [Window]
-* "adds: True" 62 #b2c7e3b6f59e
-* "the mouse elsewhere" 62 #33169747f1b1
-* "placed" 62 #73b2960b88b8
-* "off and on again" 62 #73b2960b88b8
+* "adds: True" 65 #c09bab34ee51
+* "the mouse elsewhere" 65 #db39891a42e9
+* "placed" 65 #51e4a8837602
+* "off and on again" 65 #51e4a8837602
 - 89 more #2c7cf9c9258f

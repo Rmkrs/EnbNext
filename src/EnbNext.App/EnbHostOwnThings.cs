@@ -416,6 +416,8 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("LocalStation", false) => (p.ModernLocalStationX, p.ModernLocalStationY),
             ("LocalStation", true) => (p.ModernLocalStationWidth, p.ModernLocalStationRows),
             ("Wiki", false) => (p.ModernWikiX, p.ModernWikiY),
+            ("Database", false) => (p.ModernDatabaseX, p.ModernDatabaseY),
+            ("Database", true) => (p.ModernDatabaseWidth, p.ModernDatabaseHeight),
             ("Page", false) => (p.ModernPageX, p.ModernPageY),
             ("Wiki", true) => (p.ModernWikiWidth, p.ModernWikiHeight),
             ("Page", true) => (p.ModernPageWidth, p.ModernPageHeight),
@@ -458,6 +460,8 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("LocalStation", false) => p with { ModernLocalStationX = x, ModernLocalStationY = y },
             ("LocalStation", true) => p with { ModernLocalStationWidth = x, ModernLocalStationRows = y },
             ("Wiki", false) => p with { ModernWikiX = x, ModernWikiY = y },
+            ("Database", false) => p with { ModernDatabaseX = x, ModernDatabaseY = y },
+            ("Database", true) => p with { ModernDatabaseWidth = x, ModernDatabaseHeight = y },
             ("Page", false) => p with { ModernPageX = x, ModernPageY = y },
             ("Wiki", true) => p with { ModernWikiWidth = x, ModernWikiHeight = y },
             ("Page", true) => p with { ModernPageWidth = x, ModernPageHeight = y },
@@ -499,16 +503,28 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             set => window.Change(p => p with { ModernLocalOpen = value.Open, ModernLocalOpacity = value.Opacity, ModernLocalColumns = value.Columns });
         }
 
-        public (int Names, bool Coordinates, bool SeesThrough) Map
+        public (int Names, bool Coordinates, double Solid) Map
         {
-            get => (Now.ModernMapNames, Now.ModernMapPointerCoordinates, Now.ModernMapSeeThrough);
-            set => window.Change(p => p with { ModernMapNames = value.Names, ModernMapPointerCoordinates = value.Coordinates, ModernMapSeeThrough = value.SeesThrough });
+            get => (Now.ModernMapNames, Now.ModernMapPointerCoordinates, EnbStartupPreferences.Solid(Now.ModernMapSeeThrough, Now.ModernMapSolid));
+            set => window.Change(p => p with { ModernMapNames = value.Names, ModernMapPointerCoordinates = value.Coordinates, ModernMapSeeThrough = value.Solid < 1, ModernMapSolid = value.Solid });
         }
 
-        public (bool SeesThrough, bool IsFlat) Galaxy
+        public (bool IsList, int By, bool Down) Hold
         {
-            get => (Now.ModernGalaxySeeThrough, Now.ModernGalaxySchematic);
-            set => window.Change(p => p with { ModernGalaxySeeThrough = value.SeesThrough, ModernGalaxySchematic = value.IsFlat });
+            get => (Now.ModernInventoryList, Now.ModernInventorySort, Now.ModernInventorySortDown);
+            set => window.Change(p => p with { ModernInventoryList = value.IsList, ModernInventorySort = value.By, ModernInventorySortDown = value.Down });
+        }
+
+        public (bool IsList, int By, bool Down) Vault
+        {
+            get => (Now.ModernVaultList, Now.ModernVaultSort, Now.ModernVaultSortDown);
+            set => window.Change(p => p with { ModernVaultList = value.IsList, ModernVaultSort = value.By, ModernVaultSortDown = value.Down });
+        }
+
+        public (double Solid, bool IsFlat) Galaxy
+        {
+            get => (EnbStartupPreferences.Solid(Now.ModernGalaxySeeThrough, Now.ModernGalaxySolid), Now.ModernGalaxySchematic);
+            set => window.Change(p => p with { ModernGalaxySeeThrough = value.Solid < 1, ModernGalaxySolid = value.Solid, ModernGalaxySchematic = value.IsFlat });
         }
 
         public double? TalkText

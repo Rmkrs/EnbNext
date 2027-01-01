@@ -53,6 +53,17 @@
   <Target Name="BuildBinkHost" BeforeTargets="CoreCompile;GetCopyToOutputDirectoryItems" Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(RuntimeIdentifier)' != 'linux-x64'" Inputs="$(MSBuildProjectDirectory)\Native\BinkHost.cpp;$(MSBuildProjectDirectory)\..\..\tools\Build-BinkHost.ps1" Outputs="$(BinkHostDirectory)\EnbNext.BinkHost.exe">
     <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildProjectDirectory)\..\..\tools\Build-BinkHost.ps1&quot; -Source &quot;$(MSBuildProjectDirectory)\Native\BinkHost.cpp&quot; -OutputDirectory &quot;$(BinkHostDirectory)&quot;" />
   </Target>
+  <!-- The runtime of Visual C++, which OpenAL Soft needs and a new Windows does not have (EnbOpenAlLibrary). -->
+  <PropertyGroup>
+    <VcRuntimeDirectory>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'vcruntime'))</VcRuntimeDirectory>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(RuntimeIdentifier)' != 'linux-x64'">
+    <VcRuntimeFile Include="$(VcRuntimeDirectory)\vcruntime140.dll;$(VcRuntimeDirectory)\vcruntime140_1.dll;$(VcRuntimeDirectory)\msvcp140.dll" />
+    <None Include="@(VcRuntimeFile)" Link="vcruntime\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyVcRuntime" BeforeTargets="CoreCompile;GetCopyToOutputDirectoryItems" Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(RuntimeIdentifier)' != 'linux-x64'" Inputs="$(MSBuildProjectDirectory)\..\..\tools\Copy-VcRuntime.ps1" Outputs="@(VcRuntimeFile)">
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildProjectDirectory)\..\..\tools\Copy-VcRuntime.ps1&quot; -OutputDirectory &quot;$(VcRuntimeDirectory)&quot;" />
+  </Target>
   <PropertyGroup>
     <CefRuntime Condition="'$(RuntimeIdentifier)' == 'linux-x64' or !$([MSBuild]::IsOSPlatform('Windows'))">linux-x64</CefRuntime>
     <CefRuntime Condition="'$(CefRuntime)' == ''">win-x64</CefRuntime>

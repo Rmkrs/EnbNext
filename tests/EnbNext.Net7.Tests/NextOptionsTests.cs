@@ -41,7 +41,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
     private static readonly EnbNextChoices s_plain = new(new(), new(), new(), false, false);
     private static readonly EnbNextChoices s_all = new(new(AutoAcceptGroupInvites: true, AutoAcceptTrade: true, AutoFormUp: true, LootAll: true, MapSectorShading: true, MapMarkers: true, WaypointArrow: true, WaypointArrowSize: 150, WaypointArrowDistance: false, WaypointArrowHeight: true,
         MissionTracker: true, MissionTrackerStations: true, MissionTrackerBackground: false, MissionTrackerAutoTrack: true, ModernUi: true, FixedTooltips: true, ModernChatTextSize: 15, AlwaysShowLabels: true, LabelKinds: 5, BarPercentages: true, ExperiencePercentages: true, ExperienceValues: true,
-        RightClickCancelsTarget: true, HideCorpses: true, KeepLocalOnEscape: true, StationFreeMovement: true, ConnectionIndicator: true, AttackerNames: true, RouteWormholes: true, LagReports: true, LagReportsAutomatic: true, BlackBox: true, BlackBoxAutomatic: true),
+        RightClickCancelsTarget: true, HideCorpses: true, KeepLocalOnEscape: true, StationFreeMovement: true, ConnectionIndicator: true, AttackerNames: true, RouteWormholes: true, LagReports: true, LagReportsAutomatic: true, BlackBox: true, BlackBoxAutomatic: true, StrictTargeting: true, StrictHarvestTypes: true, StrictEnemyNames: true, HideWarpTunnel: true),
         new() { Enabled = true, IncludeCharacterName = true }, new() { Enabled = true, EnableDamageMeter = true, EncounterPauseSeconds = 25 }, true, true);
 
     // The places of the model as those of the earlier client's page: from the upper left corner of 640 x 480.

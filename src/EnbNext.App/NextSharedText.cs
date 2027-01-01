@@ -100,7 +100,7 @@ internal sealed class NextSharedText(string folder, string section, string what,
         }
     }
 
-    private static bool IsOfTheFiles(Exception fault) => EnbPlayerFolder.IsOfTheDisk(fault) || fault is JsonException;
+    private static bool IsOfTheFiles(Exception fault) => EnbDisk.IsOfTheDisk(fault) || fault is JsonException;
 
     // Told once, until it goes again.
     private void Tell(Exception fault)
@@ -221,7 +221,7 @@ internal sealed class NextSharedQuality(EnbHostWindow window, string path, Actio
     private void TakeSetup(EnbStartupPreferences there)
     {
         _setupBefore.RemoveAll(static b => Environment.TickCount64 - b.At > OwnMs);
-        if (there.QuickSetup is not { } setup || setup == _setupThere) return;
+        if (there.QuickSetup is not { Wish: null } setup || setup == _setupThere) return; // a wish is none of another client's choices
         var alike = _setupThere;
         _setupThere = setup;
         var mine = window.Preferences.QuickSetup ?? s_noSetup;

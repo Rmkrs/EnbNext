@@ -11,8 +11,11 @@ namespace EnbNext.Engine;
 internal interface IEnbOwnChoices
 {
     (bool Open, double Opacity, int Columns) Local { get; set; }
-    (int Names, bool Coordinates, bool SeesThrough) Map { get; set; }
-    (bool SeesThrough, bool IsFlat) Galaxy { get; set; }
+    (int Names, bool Coordinates, double Solid) Map { get; set; }
+    (double Solid, bool IsFlat) Galaxy { get; set; }
+    /// <summary>The hold and the vault: as a list, the column it is in the order of, turned round (<see cref="EnbOwnStock.View"/>).</summary>
+    (bool IsList, int By, bool Down) Hold { get; set; }
+    (bool IsList, int By, bool Down) Vault { get; set; }
     /// <summary>How large the text of a talk is; null: as it is made.</summary>
     double? TalkText { get; set; }
     /// <summary>Combat music may take over; whose music plays (0: that of the player's own race).</summary>
@@ -37,7 +40,11 @@ internal interface IEnbOwnFocus
     bool IsOn { get; }
     int NameSize { get; }
     void Set(bool on);
+    /// <summary>Seen at once in every client, and kept for the next time.</summary>
     void SetNameSize(int size);
+    /// <summary>The same while the player still looks for the size: it is kept with <see cref="KeepSize"/>.</summary>
+    void ShowNameSize(int size);
+    void KeepSize();
 }
 
 /// <summary>What Next's own things in the game want of the host.</summary>
@@ -215,6 +222,7 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         if (!ReferenceEquals(options, _taken)) Take(_taken = options);
         Desk.TooltipArea = options.FixedTooltips ? _host.Layout.Apply(EnbUiGroup.Tooltip, EnbTooltipPlace.DefaultArea(Desk.Size)) : null; // Edit mode moves it
         (Client.MainView1354?.Interface1D0 as EnbCockpitWindow)?.OfferLootAll(options is { LootAll: true, ModernUi: false });
+        Client.Targeting12A4?.Take(options);
         Hidden.Step();
         if (Client.ActiveView1350 is EnbStationView { Manufacturing18C: { Open7C: true } laboratory }) laboratory.AskForAllLevels();
         Modern?.Step();
@@ -319,6 +327,7 @@ internal sealed class EnbOwnModern
     public readonly EnbOwnHowMany HowMany;
     public readonly EnbOwnQuestion Question;
     public readonly EnbOwnWiki Wiki;
+    public readonly EnbOwnDatabase Database;
     /// <summary>The frames, the bars and the small buttons, which always stand on the screen.</summary>
     public readonly EnbOwnScreen Screen;
     /// <summary>Every item of the game.</summary>
@@ -331,10 +340,14 @@ internal sealed class EnbOwnModern
         var desk = all.Desk;
         Chat = new EnbOwnChat(desk, host.Lines, _client) { TabsPath = host.ChatTabs, Character = () => _client.AvatarId is var id and not 0 ? (uint)id : null };
         Hold = new EnbOwnInventory(desk, () => (_client.Player1284 as EnbPlayerWindows)?.Cargo9C);
+        Hold.Restore(host.Choices.Hold);
+        Hold.ViewChanged = () => host.Choices.Hold = Hold.View;
         desk.Followers.Add(Hold); // it opens and closes with the client's, a terminal's too
         Equipment = new EnbOwnEquipment(desk, () => _client.Player1284 as EnbPlayerWindows, Hold);
         desk.Followers.Add(Equipment);
         Vault = new EnbOwnVault(desk, () => _client.Player1284 as EnbPlayerWindows, Hold);
+        Vault.Restore(host.Choices.Vault);
+        Vault.ViewChanged = () => host.Choices.Vault = Vault.View;
         desk.Followers.Add(Vault); // behind the hold, whose place and slots it goes by
         Trade = new EnbOwnTrade(desk, _client, Hold);
         desk.Followers.Add(Trade);
@@ -350,10 +363,12 @@ internal sealed class EnbOwnModern
         if (host.Choices.TalkText is { } size) talks.TextSize = size;
         talks.TextSizeChosen = chosen => host.Choices.TalkText = chosen;
         Wiki = new EnbOwnWiki(desk) { Browser = host.Browser, Places = PlacesOfTheGalaxy, Route = PlanRoute };
+        Database = new EnbOwnDatabase(desk) { Browser = host.Browser };
         desk.Details.Wiki = topic => Wiki.OpenPage(topic);
+        desk.Details.Database = name => Database.OpenItem(name);
         Chat.Person.OpenWiki = topic => Wiki.OpenPage(topic);
         Chat.Quit.Edit = () => all.Editor.Begin();
-        Items = new EnbOwnCatalogueWindow(desk, _client, () => _play.Catalogue) { OpenWiki = topic => Wiki.OpenPage(topic) };
+        Items = new EnbOwnCatalogueWindow(desk, _client, () => _play.Catalogue) { OpenWiki = topic => Wiki.OpenPage(topic), OpenDatabase = name => Database.OpenItem(name) };
         Music = new EnbOwnMusicWindow(desk, _client, () => _play.Music.Player) { OpenFolder = host.OpenMusicFolder };
         Music.ChoiceChanged = () => host.Choices.Music = (_play.Music.Player.CombatMusic, _play.Music.Player.Races);
 
@@ -366,11 +381,11 @@ internal sealed class EnbOwnModern
 
         var maps = Chat.Maps;
         maps.OpenWiki = topic => Wiki.OpenPage(topic);
-        var (names, coordinates, seesThrough) = host.Choices.Map;
-        maps.Sector.Restore(names, coordinates, seesThrough);
-        maps.Sector.ChoiceChanged = () => host.Choices.Map = (maps.Sector.ShownNames, maps.Sector.ShowsCoordinates, maps.Sector.IsSeenThrough);
-        maps.Galaxy.Restore(host.Choices.Galaxy.SeesThrough, host.Choices.Galaxy.IsFlat);
-        maps.Galaxy.ChoiceChanged = () => host.Choices.Galaxy = (maps.Galaxy.IsSeenThrough, maps.Galaxy.IsFlat);
+        var (names, coordinates, solid) = host.Choices.Map;
+        maps.Sector.Restore(names, coordinates, solid);
+        maps.Sector.ChoiceChanged = () => host.Choices.Map = (maps.Sector.ShownNames, maps.Sector.ShowsCoordinates, maps.Sector.Solid);
+        maps.Galaxy.Restore(host.Choices.Galaxy.Solid, host.Choices.Galaxy.IsFlat);
+        maps.Galaxy.ChoiceChanged = () => host.Choices.Galaxy = (maps.Galaxy.Solid, maps.Galaxy.IsFlat);
         TakeCharacter(all.Character);
 
         local.Combat = _play.Damage.Ledger;
@@ -385,7 +400,7 @@ internal sealed class EnbOwnModern
 
         Chat.Terminals.Jobs.Named = NamedSectors;
         Chat.Terminals.Jobs.Route = PlanRoute;
-        Screen = new EnbOwnScreen(desk, _client, host, Chat, Wiki, Items, Music, all.Multibox);
+        Screen = new EnbOwnScreen(desk, _client, host, Chat, Wiki, Database, Items, Music, all.Multibox);
         Know(all.Harvests);
         Screen.Buttons.Performance = () => all.Rate.Now;
         for (int i = 0; i < EnbNextControls.ModernSlots.Length; i++)
@@ -438,6 +453,8 @@ internal sealed class EnbOwnModern
         (_play.Damage.WantsLedger, _play.Missions.Opened) = (false, null);
         if (Wiki.IsOpen) Wiki.Close();
         Wiki.End();
+        if (Database.IsOpen) Database.Close();
+        Database.End();
         Items.Leave();
         Music.Leave();
         if (EnbInventoryTransaction.AsksInstead?.Target == HowMany) EnbInventoryTransaction.AsksInstead = null;

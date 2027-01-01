@@ -4,7 +4,7 @@ using EnbNext.Presentation;
 namespace EnbNext.Engine;
 
 /// <summary>Not in the original client: the menu of multibox in both looks: over the button that opens it a box with a switch or a slider for each option. It stays open while the player chooses; a press beside it, Escape and another program in front close it.
-/// What is chosen is kept at once, through <see cref="EnbNextOptions.Keep"/> as everything else.</summary> <param name="options">The options of Next's own; null: there are none.</param> <param name="host">Which interface the player has, and whether these
+/// What is chosen is kept at once, through <see cref="EnbNextOptions.Keep"/> as everything else; the size of the names, while its slider is held, when that is let go.</summary> <param name="options">The options of Next's own; null: there are none.</param> <param name="host">Which interface the player has, and whether these
 /// options are one set for all his characters.</param>
 internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> options, EnbOwnThingsHost host) : EnbOwnRetailWindow(desk), IDisposable
 {
@@ -63,6 +63,8 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
     private (EnbMultiboxOptions? Options, bool IsForAll, bool IsModern, EnbUiRect Button, IReadOnlyList<string>? Groups, int Chosen, bool HasFocus, int NameSize) _state;
     private Func<EnbUiRect>? _button;
     private int _word, _slides = -1;
+    // Whose size of the names is another since the slider is held, and not kept yet: each keeping writes a file.
+    private IEnbOwnFocus? _unkept;
     private EnbUiRect _track;
 
     public override string Name => "Multibox";
@@ -114,7 +116,18 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
         return true;
     }
 
-    protected override void Closed() => _slides = -1;
+    protected override void Closed()
+    {
+        _slides = -1;
+        KeepSize();
+    }
+
+    private void KeepSize()
+    {
+        var focus = _unkept;
+        _unkept = null;
+        focus?.KeepSize();
+    }
 
     protected override bool HasChanged()
     {
@@ -171,6 +184,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
     protected override bool Dropped(int part, int index, EnbUiPoint at)
     {
         _slides = -1;
+        KeepSize();
         return true; // each did what it does when it was pressed
     }
 
@@ -198,7 +212,9 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
                 Chosen();
                 break;
             case NameSize:
-                host.Focus()?.SetNameSize(IEnbOwnFocus.SmallestName + value);
+                int size = IEnbOwnFocus.SmallestName + value;
+                if (_slides < 0) host.Focus()?.SetNameSize(size);
+                else (_unkept = host.Focus())?.ShowNameSize(size);
                 Chosen();
                 break;
             default: Keep(row.Set!(_state.Options!, value)); break;
@@ -362,6 +378,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
 
     public void Dispose()
     {
+        KeepSize(); // the game can end while the slider is held
         foreach (var word in _words) word.Dispose();
         _words.Clear();
         _ruler.Dispose();

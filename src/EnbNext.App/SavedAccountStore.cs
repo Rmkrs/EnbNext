@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using EnbNext.Client.Models;
 
 namespace EnbNext.App;
@@ -10,14 +11,14 @@ internal sealed class SavedAccountStore(string path)
     public void Load()
     {
         if(!File.Exists(path)){Accounts=[];return;}
-        var value=JsonSerializer.Deserialize<SavedGameAccount[]>(File.ReadAllText(path));
+        var value=JsonSerializer.Deserialize(File.ReadAllText(path),SavedAccountJson.Default.SavedGameAccountArray);
         if(value is null || !Valid(value))throw new InvalidDataException("Saved accounts could not be read. The existing file has been left unchanged.");
         Accounts=value;
     }
     /// <summary>All of them: whoever changes some reads the file and writes it behind EnbWholeFile.Alone.</summary>
     public void Save(SavedGameAccount[] value)
     {
-        EnbNext.Installation.EnbWholeFile.Write(path,JsonSerializer.Serialize(value,new JsonSerializerOptions{WriteIndented=true}));
+        EnbNext.Installation.EnbWholeFile.Write(path,JsonSerializer.Serialize(value,SavedAccountJson.Default.SavedGameAccountArray));
         Accounts=value;
     }
     // Every account named, with its server and roster, and no identity twice.
@@ -77,3 +78,7 @@ internal sealed class SavedAccountStore(string path)
         return(result.ToArray(),changes.ToArray());
     }
 }
+
+[JsonSourceGenerationOptions(WriteIndented=true)]
+[JsonSerializable(typeof(SavedGameAccount[]))]
+internal sealed partial class SavedAccountJson : JsonSerializerContext;

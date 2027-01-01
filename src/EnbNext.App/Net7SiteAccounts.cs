@@ -51,14 +51,14 @@ internal sealed class Net7SiteAccounts : IDisposable
     public async Task<SavedGameAccount[]> ReadAsync(CancellationToken token)
     {using var response=await GetAsync("api/account",token);Ensure(response);return Parse(await response.Content.ReadAsStringAsync(token));}
     public string ExportCookies()=>JsonSerializer.Serialize(cookies.GetAllCookies().Where(c=>!c.Expired)
-        .Select(c=>new StoredCookie(c.Name,c.Value,c.Domain,c.Path,c.Expires,c.Secure,c.HttpOnly)).ToArray());
+        .Select(c=>new StoredCookie(c.Name,c.Value,c.Domain,c.Path,c.Expires,c.Secure,c.HttpOnly)).ToArray(),StoredCookieJson.Default.StoredCookieArray);
     public void RestoreCookies(string value)
     {
-        foreach(var c in JsonSerializer.Deserialize<StoredCookie[]>(value)??[])
+        foreach(var c in JsonSerializer.Deserialize(value,StoredCookieJson.Default.StoredCookieArray)??[])
             if(c.Domain.TrimStart('.').Equals(Origin.Host,StringComparison.OrdinalIgnoreCase)||c.Domain.TrimStart('.').Equals("net-7.org",StringComparison.OrdinalIgnoreCase))
                 cookies.Add(new Cookie(c.Name,c.Value,c.Path,c.Domain){Expires=c.Expires,Secure=c.Secure,HttpOnly=c.HttpOnly});
     }
-    private sealed record StoredCookie(string Name,string Value,string Domain,string Path,DateTime Expires,bool Secure,bool HttpOnly);
+    internal sealed record StoredCookie(string Name,string Value,string Domain,string Path,DateTime Expires,bool Secure,bool HttpOnly);
     public static SavedGameAccount[] Parse(string json)
     {
         try
@@ -101,3 +101,6 @@ internal sealed class Net7SiteAccounts : IDisposable
     {var item=value.GetProperty(key);return item.ValueKind==JsonValueKind.String?int.Parse(item.GetString()!,System.Globalization.CultureInfo.InvariantCulture):item.GetInt32();}
     public void Dispose()=>http.Dispose();
 }
+
+[System.Text.Json.Serialization.JsonSerializable(typeof(Net7SiteAccounts.StoredCookie[]))]
+internal sealed partial class StoredCookieJson : System.Text.Json.Serialization.JsonSerializerContext;

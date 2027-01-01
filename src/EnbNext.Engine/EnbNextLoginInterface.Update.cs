@@ -1,4 +1,3 @@
-using System.Numerics;
 using EnbNext.RetailRender;
 
 namespace EnbNext.Engine;
@@ -13,8 +12,8 @@ public interface IEnbNextUpdate
     bool IsOver { get; }
     /// <summary>Nobody can log in before it has gone well: he can try again, or quit.</summary>
     bool CanTryAgain { get; }
-    /// <summary>Only a line, without a dialog: it waits for nothing, and takes no key and no click.</summary>
-    bool IsLine => false;
+    /// <summary>It is no reason to wait: a login that was begun goes on, also when he has not read it.</summary>
+    bool HoldsNobody => false;
     void TryAgain();
     /// <summary>When he has read it the program ends and starts anew.</summary>
     bool EndsProgram => false;
@@ -25,15 +24,12 @@ public interface IEnbNextUpdate
     void Close();
 }
 
-// What is said about the game's files: retail's own dialog, that of "Are you sure you want to quit?", in the middle, with everything else dim and not to be used. Only the word that the server did not answer is a line beside the boxes.
+// What is said about the game's files: retail's own dialog, that of "Are you sure you want to quit?", in the middle, with everything else dim and not to be used.
 public sealed unsafe partial class EnbNextLoginInterface
 {
     internal const string UpdateName = "NEXT_UPDATE";
-    private const float LineLeft = -80f, LineWidth = 390f, LineRow = -46f;
     private static readonly string[] s_ok = ["OK"], s_again = ["Try again", "Quit"], s_cancel = ["Cancel"], s_none = [];
 
-    private EnbInterfaceTextElementRenderObj? _line;
-    private string _shownLine = "";
     private EnbQuestionWindow.Own? _dialog;
     private string? _dialogTitle, _dialogText;
     private int _typedIn = -1;
@@ -47,24 +43,12 @@ public sealed unsafe partial class EnbNextLoginInterface
 
     /// <summary>The dialog is seen: nothing behind it takes a key or a click.</summary>
     public bool SaysUpdate { get; private set; }
-    /// <summary>For the tests.</summary>
-    public EnbInterfaceTextElementRenderObj? UpdateLine => _line;
-    /// <summary>For the tests: what the line says, that of the update or of the login.</summary>
-    internal string LineText => _shownLine;
 
     // Who waits for his login reads first what the dialog says.
-    protected override bool MayLogIn() => _own.Update is not { IsOver: true } && _own.MayLogIn();
-
-    private void MakeLine(IEnbSceneClass scene)
-    {
-        _line = MakeText(MiddleText, scene, "", View98.Models1B8[0]);
-        _line.SetHidden(true);
-        _line.SetPosition(new Vector3(LineLeft + LineWidth * 0.5f, LineRow, 0f));
-    }
+    protected override bool MayLogIn() => _own.Update is not { IsOver: true, HoldsNobody: false } && _own.MayLogIn();
 
     private void StepUpdate()
     {
-        if (_line is null) return;
         var question = View98.Object34 as EnbQuestionWindow;
         bool isOurs = question?.Nexts?.Name == UpdateName, asks = !isOurs && View98.Object34 is IEnbViewQuestion { Open7C: true };
         // Whoever was asked whether he wants to quit, and does not, still waits for his login.
@@ -81,14 +65,7 @@ public sealed unsafe partial class EnbNextLoginInterface
 
         if (IsBehind && update is not { EndsProgram: true } || _ends) update = null;
         string words = update is null ? "" : HasForm ? Later : update.Text;
-        string only = update is { IsLine: true } ? update.Text : "";
-        if (!ReferenceEquals(_shownLine, only))
-        {
-            Write(_line, _shownLine = only);
-            _line.SetHidden(only.Length == 0);
-        }
-
-        if (update is not { IsLine: false } said)
+        if (update is not { } said)
         {
             if (isOurs) question!.Close();
             EndUpdate();
@@ -169,7 +146,6 @@ public sealed unsafe partial class EnbNextLoginInterface
         if (View98.Object34 is EnbQuestionWindow { Nexts.Name: UpdateName } question) question.Close();
         _dialog = null;
         SaysUpdate = false;
-        Drop(ref _line);
     }
 
     /// <summary>A text in lines of so many units of the screen of 640 x 480, broken between its words, in the letters of <paramref name="like"/>.</summary>

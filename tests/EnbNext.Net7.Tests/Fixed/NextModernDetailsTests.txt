@@ -1,12 +1,12 @@
 == ASkillAndAnAbilityAreWhatTheyAreToday
 --
 > "skill 0"
-  card "Afterburn" #80FF80, "Not trained" #BFCCEB, "Click for details.", with its picture
+  card "a text of 9 #61c4e59ad497" #80FF80, "Not trained" #BFCCEB, "Click for details.", with its picture
     ["Description"] "a text of 83 #fd40009dc0a7" #E6EDFF
     ["Not acquired"] "Bug: Report Me" #E6EDFF
     ["Next level"] "a text of 229 #c305c3d6cc94" #E6EDFF
 > "skill 0 at 2"
-  card "Afterburn" #80FF80, "a text of 12 #d2ba0240282f" #BFCCEB, null, with its picture
+  card "a text of 9 #61c4e59ad497" #80FF80, "a text of 12 #d2ba0240282f" #BFCCEB, null, with its picture
   =1
     ["Current level"] "a text of 203 #9940dc60dfe9" #E6EDFF
     ["Next level"] "a text of 199 #70931516ad57" #E6EDFF
@@ -352,6 +352,8 @@
   frame Window 483.2,368 327x201 by 0.75
   picture 70x21 #4251cf566667 488,376.8 56x16.8
   picture 22x22 #ec192853a134 784.8,375.2 17.6x17.6
+  picture 50x22 #4c22336b55f1 738.4,375.2 40x17.6
+  picture 28x20 #c19b5a85a117 747.2,377.6 22.4x16
   frame Info 490.7,396.5 104.712x18 by 0.75
   picture 48x20 #7b0a36389fc3 494.4,398.4 38.4x16
   picture 145x22 #9bf8d00ce5c8 598.4,396.8 116x17.6
@@ -389,6 +391,7 @@
   picture 64x20 #ffee9a48a11c 753.6,545.6 51.2x16
   place -1/0 483.2,368 327x201 ModernInventory
   place -2/0 784.7,375.5 18x18 ModernInventory "Close"
+  place 10/0 738.4,375.2 40x17.6 ModernInventory "Show the items as a list"
   place -4/0 490.7,396.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 598.4,396.8 116x17.6 ModernInventory "Show one kind of item"
   place 3/0 717.6,396.8 85.6x17.6 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -412,7 +415,7 @@
     ["Specials"] null #E6EDFF
       "Not Tradable" #FFC773
       "Unique" #FFC773
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+30.5 Beam Damage when equipped." #DBE6FF small
     ["Description"] "It burns." #E6EDFF
     ["Instead of Laser of Dusk"] null #E6EDFF
@@ -430,7 +433,7 @@
       "Energy Use": "a text of 10 #f2b022e581ff"
       "Range": "a text of 10 #1d3f32a3b681"
     ["Specials"] null #E6EDFF
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+19.5 Beam Damage when equipped." #DBE6FF small
       "a text of 13 #e436261e5ee1" #FFC773
       "+3 Speed." #DBE6FF small
@@ -439,13 +442,15 @@
   card "Old laser" #FFFFFF, "a text of 29 #88ffedd32da8" #BFCCEB, null, with its picture in a frame
     ["Attributes"] null #E6EDFF
       "Damage": "a text of 9 #3e589980c999"
-      "Rounds Fired": "3 rounds"
+      "Rounds Fired": "a text of 8 #cfeda15ba6a6"
       "Ammo": "Coils"
     ["Description"] "a text of 798 #d379838afd2a" #E6EDFF
 - "minv/frame"
 - EnbUiRect(X 483.2, Y 368, Width 327, Height 201)
 - "minv/close"
 - EnbUiRect(X 784.7, Y 375.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 738.4, Y 375.2, Width 40, Height 17.6)
 - "minv/search"
 - EnbUiRect(X 490.7, Y 396.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -480,7 +485,7 @@
     ["Specials"] null #E6EDFF
       "Not Tradable" #FFC773
       "Unique" #FFC773
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+30.5 Beam Damage when equipped." #DBE6FF small
     ["Description"] "It burns." #E6EDFF
     ["Instead of Laser of Dusk"] null #E6EDFF
@@ -498,7 +503,7 @@
       "Energy Use": "a text of 10 #f2b022e581ff"
       "Range": "a text of 10 #1d3f32a3b681"
     ["Specials"] null #E6EDFF
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+19.5 Beam Damage when equipped." #DBE6FF small
       "a text of 13 #e436261e5ee1" #FFC773
       "+3 Speed." #DBE6FF small
@@ -507,7 +512,7 @@
   card "Old laser" #FFFFFF, "a text of 29 #88ffedd32da8" #BFCCEB, null, with its picture in a frame
     ["Attributes"] null #E6EDFF
       "Damage": "a text of 9 #3e589980c999"
-      "Rounds Fired": "3 rounds"
+      "Rounds Fired": "a text of 8 #cfeda15ba6a6"
       "Ammo": "Coils"
     ["Description"] "a text of 798 #d379838afd2a" #E6EDFF
 > "item 0 examined"
@@ -515,6 +520,8 @@
   frame Window 483.2,368 327x201 by 0.75
   picture 70x21 #4251cf566667 488,376.8 56x16.8
   picture 22x22 #ec192853a134 784.8,375.2 17.6x17.6
+  picture 50x22 #4c22336b55f1 738.4,375.2 40x17.6
+  picture 28x20 #c19b5a85a117 747.2,377.6 22.4x16
   frame Info 490.7,396.5 104.712x18 by 0.75
   picture 48x20 #7b0a36389fc3 494.4,398.4 38.4x16
   picture 145x22 #9bf8d00ce5c8 598.4,396.8 116x17.6
@@ -551,6 +558,7 @@
   picture 64x20 #ffee9a48a11c 753.6,545.6 51.2x16
   place -1/0 483.2,368 327x201 ModernInventory
   place -2/0 784.7,375.5 18x18 ModernInventory "Close"
+  place 10/0 738.4,375.2 40x17.6 ModernInventory "Show the items as a list"
   place -4/0 490.7,396.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 598.4,396.8 116x17.6 ModernInventory "Show one kind of item"
   place 3/0 717.6,396.8 85.6x17.6 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -568,6 +576,8 @@
   icon "" 528.7,383.85 29x27.5
   picture 40x20 #3396a5c3e114 759.2,381.6 32x16
   picture 29x19 #883d8d61604c 763.2,383.2 23.2x15.2
+  picture 69x18 #802d3fa606ad 756,400 55.2x14.4
+  picture 57x19 #62a016c43a26 760.8,400 45.6x15.2
   picture 104x21 #93dc9f235d29 562.4,382.4 83.2x16.8
   picture 127x19 #24fc1120286d 562.4,399.2 101.6x15.2
   picture 1x1 #449a4db060dd 527.2,416 284x0.8
@@ -593,9 +603,10 @@
   picture 69x19 #32a11e2590ae 524.8,579.2 55.2x15.2
   picture 52x19 #bb65b6c56c7d 524.8,593.6 41.6x15.2
   place -1/0 519.2,373.6 300x241 None
-  place 1/0 519.2,373.6 240x40 None
+  place 1/0 519.2,373.6 237x40 None
   place -2/0 795.2,381.6 16x16 None "Close"
   place 5/0 759.2,381.6 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 756,400 55.2x14.4 None "Look this item up in the Net-7 Database."
   place 2/0 524.95,432.6 288.5x14 None "Quality of this item compared to others of its kind"
   place 2/1 524.95,446.6 288.5x14 None "Base damage inflicted by weapon"
   place 2/2 524.95,460.6 288.5x14 None "This item has taken damage but is still functioning."
@@ -611,6 +622,8 @@
 - EnbUiRect(X 483.2, Y 368, Width 327, Height 201)
 - "minv/close"
 - EnbUiRect(X 784.7, Y 375.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 738.4, Y 375.2, Width 40, Height 17.6)
 - "minv/search"
 - EnbUiRect(X 490.7, Y 396.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -634,11 +647,13 @@
 - "detailFrame"
 - EnbUiRect(X 519.2, Y 373.6, Width 300, Height 241)
 - "detailDrag"
-- EnbUiRect(X 519.2, Y 373.6, Width 240, Height 40)
+- EnbUiRect(X 519.2, Y 373.6, Width 237, Height 40)
 - "detailClose"
 - EnbUiRect(X 795.2, Y 381.6, Width 16, Height 16)
 - "mwiki/item"
 - EnbUiRect(X 759.2, Y 381.6, Width 32, Height 16)
+- "mdatabase/item"
+- EnbUiRect(X 756, Y 400, Width 55.2, Height 14.4)
 - "a text of 11 #0df433926b29"
 - EnbUiRect(X 524.95, Y 432.6, Width 288.5, Height 14)
 - "a text of 11 #f9d6ff9225db"
@@ -656,12 +671,8 @@
 - "a text of 9 #a29afbbd50de"
 - EnbUiRect(X 524.95, Y 548.6, Width 288.5, Height 13)
 - "a text of 9 #f58779f90e95"
-- EnbUiRect(X 524.95, Y 561.6, Width 288.5, Height 13)
-- "mdetail/description"
-- EnbUiRect(X 527.2, Y 593.6, Width 284, Height 13)
-- ""
 > "item 0 on -1/0"
-  =69
+  =74
   picture 256x18 #86b19056277e 524.95,488.6 288.5x14
   picture 41x19 #a2f0fff4f915 524.8,488.8 32.8x15.2
   picture 60x19 #dfd8b492c061 765.6,488.8 48x15.2
@@ -676,9 +687,10 @@
   picture 69x19 #32a11e2590ae 524.8,579.2 55.2x15.2
   picture 52x19 #bb65b6c56c7d 524.8,593.6 41.6x15.2
   place -1/0 519.2,373.6 300x241 None
-  place 1/0 519.2,373.6 240x40 None
+  place 1/0 519.2,373.6 237x40 None
   place -2/0 795.2,381.6 16x16 None "Close"
   place 5/0 759.2,381.6 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 756,400 55.2x14.4 None "Look this item up in the Net-7 Database."
   place 2/0 524.95,432.6 288.5x14 None "Quality of this item compared to others of its kind"
   place 2/1 524.95,446.6 288.5x14 None "Base damage inflicted by weapon"
   place 2/2 524.95,460.6 288.5x14 None "This item has taken damage but is still functioning."
@@ -690,90 +702,96 @@
   place 3/2 524.95,561.6 288.5x13 None "+30.5 Beam Damage when equipped."
   place 4/0 527.2,593.6 284x13 None
   mouse on 2/4 "The maximum targeting range of the item."
-- "minv/frame"
-- EnbUiRect(X 483.2, Y 368, Width 327, Height 201)
-* "item 0 on 1/0" 96 #96f20ab3dc93
-* "item 0 on -2/0" 96 #2ca15e105763
-* "item 0 on 5/0" 96 #e34025074645
-* "item 0 on 2/0" 97 #b914b21340d1
-* "item 0 on 2/1" 97 #ba17db241732
-* "item 0 on 2/2" 97 #5fdaf7d38ad9
-* "item 0 on 2/3" 97 #9f09bc11db1b
-* "item 0 on 2/4" 97 #fd03c2a3a458
-* "item 0 on 2/5" 97 #ea156d1f6c3d
-* "item 0 on 3/0" 97 #20f1a9db137b
-* "item 0 on 3/1" 97 #c0cd11f3bc88
-* "item 0 on 3/2" 97 #fe184e0b39d8
-* "item 0 on 4/0" 96 #6000357ebdb9
-* "item 1" 86 #cb631e6e30e4
+* "item 0 on 1/0" 102 #4ccab3cc40a8
+* "item 0 on -2/0" 102 #847386c4fe95
+* "item 0 on 5/0" 102 #a4b1e69a2b55
+* "item 0 on 7/0" 102 #fd09d3a26b04
+* "item 0 on 2/0" 103 #295aef381824
+* "item 0 on 2/1" 103 #fe5a8ce3b326
+* "item 0 on 2/2" 103 #8e8084367b66
+* "item 0 on 2/3" 103 #98b4f0edd188
+* "item 0 on 2/4" 103 #e26a7659b328
+* "item 0 on 2/5" 103 #680f46ee7d59
+* "item 0 on 3/0" 103 #ffbb5a05a229
+* "item 0 on 3/1" 103 #62ee455b41d9
+* "item 0 on 3/2" 103 #918cd9946d41
+* "item 0 on 4/0" 102 #dbe9916f932e
+* "item 1" 89 #a8933aa27f90
 * "item 1" 34 #c14bea48238f
-* "item 1 examined" 97 #4ddb52636e7e
-* "item 1 on -1/0" 97 #3fcdd19db51e
-* "item 1 on 1/0" 96 #5284c91738f4
-* "item 1 on -2/0" 96 #b8e084eb4280
-* "item 1 on 5/0" 96 #29816c896b8b
-* "item 1 on 2/0" 97 #ce48eb74b1ef
-* "item 1 on 2/1" 97 #cd1501262545
-* "item 1 on 2/2" 97 #4ddb52636e7e
-* "item 1 on 3/0" 97 #3fcdd19db51e
-* "item 1 on 3/1" 97 #2c1c97a9224e
-* "item 1 on 3/2" 97 #d265ceec6b37
-* "item 1 on 4/0" 96 #78bd147e43bf
-* "item 1 on -5/0" 96 #c893efec7763
-* "item 1 on -6/0" 96 #3daecdd3f5fb
-* "item 2" 57 #8af1541136a0
+* "item 1 examined" 103 #b438bfeee0f4
+* "item 1 on -1/0" 103 #a853a0dc52cc
+* "item 1 on 1/0" 102 #096af9796b46
+* "item 1 on -2/0" 102 #8bef21aaa6d5
+* "item 1 on 5/0" 102 #dfe9bb447740
+* "item 1 on 7/0" 102 #464179aa4118
+* "item 1 on 2/0" 103 #95fb2e5e9b01
+* "item 1 on 2/1" 103 #cd4ba4112893
+* "item 1 on 2/2" 103 #b438bfeee0f4
+* "item 1 on 3/0" 103 #a853a0dc52cc
+* "item 1 on 3/1" 103 #6b87742ed754
+* "item 1 on 3/2" 103 #7d26f68afb0d
+* "item 1 on 4/0" 102 #0ac4fc817474
+* "item 1 on -5/0" 102 #5da45ded463c
+* "item 1 on -6/0" 102 #256bbfecc142
+* "item 2" 60 #8851f1caf0a8
 * "item 2" 5 #34680623618e
-* "item 2 examined" 71 #10caf166740d
-* "item 2 on -1/0" 72 #7ee8b5911814
-* "item 2 on 1/0" 72 #e1ddce99537c
-* "item 2 on -2/0" 72 #9304e7e3371f
-* "item 2 on 5/0" 72 #76d58b7e6f1b
-* "item 2 on 2/0" 73 #fbeea5c791b1
-* "item 2 on 2/1" 73 #bb5b05c39dc6
-* "item 3" 67 #98a568e4a99b
+* "item 2 examined" 77 #c5c46f5aaf1b
+* "item 2 on -1/0" 78 #8f7c3b3b80ed
+* "item 2 on 1/0" 78 #41324871b5b9
+* "item 2 on -2/0" 78 #9c9f7376ef23
+* "item 2 on 5/0" 78 #ddabfb61fdf5
+* "item 2 on 7/0" 78 #340bd7fac554
+* "item 2 on 2/0" 79 #656da01ba4aa
+* "item 2 on 2/1" 79 #6776f8465538
+* "item 3" 70 #026df75addf9
 * "item 3" 15 #50b7ceb248e1
-* "item 3 examined" 77 #7ec23e64c03d
-* "item 3 on -1/0" 79 #873f80f57cc9
-* "item 3 on 1/0" 78 #22fb38947151
-* "item 3 on -2/0" 78 #8ac7beeedb3b
-* "item 3 on 5/0" 78 #b9823b0fe904
-* "item 3 on 2/0" 79 #873f80f57cc9
-* "item 3 on 2/1" 79 #41a059e418bd
-* "item 3 on 3/0" 79 #feabb5b2a6fb
-* "item 3 on 3/1" 79 #8d78b6c4186e
-* "item 4" 82 #88d4560beb79
+* "item 3 examined" 83 #089d70972055
+* "item 3 on -1/0" 85 #11c3f7520880
+* "item 3 on 1/0" 84 #a06cb7f956c4
+* "item 3 on -2/0" 84 #8fd170f3d173
+* "item 3 on 5/0" 84 #17625c2c2504
+* "item 3 on 7/0" 84 #f2a7797f3676
+* "item 3 on 2/0" 85 #11c3f7520880
+* "item 3 on 2/1" 85 #abf7b0796b0a
+* "item 3 on 3/0" 85 #316edf1d6c46
+* "item 3 on 3/1" 85 #ac54a653e530
+* "item 4" 85 #987cd9cecb58
 * "item 4" 30 #6459cca492d6
-* "item 4 examined" 94 #6485fd12be0f
-* "item 4 on -1/0" 94 #d4d88700bfb1
-* "item 4 on 1/0" 93 #9ebf87dfdaa0
-* "item 4 on -2/0" 93 #c837fddc2257
-* "item 4 on 5/0" 93 #43e24a27debb
-* "item 4 on 2/0" 94 #6485fd12be0f
-* "item 4 on 2/1" 94 #7f74bd92bb59
-* "item 4 on 2/2" 94 #581dc70aee42
-* "item 4 on 2/3" 94 #339f75327788
-* "item 4 on 2/4" 94 #d4d88700bfb1
-* "item 4 on 4/0" 93 #a1e70f98ad0b
-* "item 4 on -5/0" 93 #266462283a16
-* "item 4 on -6/0" 93 #e38a37ee6660
-* "item 5" 60 #c38697f80587
+* "item 4 examined" 100 #7c1c8f2b5075
+* "item 4 on -1/0" 100 #2cd123142deb
+* "item 4 on 1/0" 99 #6bdbb44481c2
+* "item 4 on -2/0" 99 #1edc8da743d2
+* "item 4 on 5/0" 99 #c10e60508ef0
+* "item 4 on 7/0" 99 #15bbc6b0c065
+* "item 4 on 2/0" 100 #7c1c8f2b5075
+* "item 4 on 2/1" 100 #96ea158c4ad0
+* "item 4 on 2/2" 100 #15f2e951f03a
+* "item 4 on 2/3" 100 #689f37ed8ef9
+* "item 4 on 2/4" 100 #2cd123142deb
+* "item 4 on 4/0" 99 #66d349522cc8
+* "item 4 on -5/0" 99 #5d000acebd60
+* "item 4 on -6/0" 99 #3a25ef95da70
+* "item 5" 63 #54db75d98ed8
 * "item 5" 8 #911a154671f5
-* "item 5 examined" 78 #4197f162276d
-* "item 5 on -1/0" 79 #a57fc87992df
-* "item 5 on 1/0" 78 #4197f162276d
-* "item 5 on -2/0" 78 #852316e78493
-* "item 5 on 5/0" 78 #a44e0c10de8e
-* "item 5 on 2/0" 79 #a57fc87992df
-* "item 5 on 2/1" 79 #206e0a7d093b
-* "item 5 on 2/2" 79 #092ff7467d27
+* "item 5 examined" 84 #e2c19540966e
+* "item 5 on -1/0" 85 #166416437724
+* "item 5 on 1/0" 84 #e2c19540966e
+* "item 5 on -2/0" 84 #787c321ff184
+* "item 5 on 5/0" 84 #0398e0139747
+* "item 5 on 7/0" 84 #9ac5f730a851
+* "item 5 on 2/0" 85 #166416437724
+* "item 5 on 2/1" 85 #cb185aa89c09
+* "item 5 on 2/2" 85 #8b2682d3e619
 * "one off the ship" 33 #31349339b55f
-- 3154 more #604346a64660
+- 3724 more #611dadc47358
 --
 > "item 0"
   EnbOwnInventory 688,522 327x201
   frame Window 688,522 327x201 by 0.75
   picture 57x18 #1c72b1d5281a 692,530 57x18
   picture 18x18 #a37277aab3a5 990,530 18x18
+  picture 40x18 #d4b821048425 944,530 40x18
+  picture 24x17 #f386f7beac4f 952,531 24x17
   frame Info 695.5,550.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,552 40x17
   picture 116x18 #6921160dbcfd 803,550 116x18
@@ -811,6 +829,7 @@
   picture 53x17 #608348f4ae70 958,699 53x17
   place -1/0 688,522 327x201 ModernInventory
   place -2/0 989.5,529.5 18x18 ModernInventory "Close"
+  place 10/0 944,530 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,550.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,550 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,550 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -834,7 +853,7 @@
     ["Specials"] null #E6EDFF
       "Not Tradable" #FFC773
       "Unique" #FFC773
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+30.5 Beam Damage when equipped." #DBE6FF small
     ["Description"] "It burns." #E6EDFF
     ["Instead of Laser of Dusk"] null #E6EDFF
@@ -852,7 +871,7 @@
       "Energy Use": "a text of 10 #f2b022e581ff"
       "Range": "a text of 10 #1d3f32a3b681"
     ["Specials"] null #E6EDFF
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+19.5 Beam Damage when equipped." #DBE6FF small
       "a text of 13 #e436261e5ee1" #FFC773
       "+3 Speed." #DBE6FF small
@@ -861,13 +880,15 @@
   card "Old laser" #FFFFFF, "a text of 29 #88ffedd32da8" #BFCCEB, null, with its picture in a frame
     ["Attributes"] null #E6EDFF
       "Damage": "a text of 9 #3e589980c999"
-      "Rounds Fired": "3 rounds"
+      "Rounds Fired": "a text of 8 #cfeda15ba6a6"
       "Ammo": "Coils"
     ["Description"] "a text of 798 #d379838afd2a" #E6EDFF
 - "minv/frame"
 - EnbUiRect(X 688, Y 522, Width 327, Height 201)
 - "minv/close"
 - EnbUiRect(X 989.5, Y 529.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 944, Y 530, Width 40, Height 18)
 - "minv/search"
 - EnbUiRect(X 695.5, Y 550.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -902,7 +923,7 @@
     ["Specials"] null #E6EDFF
       "Not Tradable" #FFC773
       "Unique" #FFC773
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+30.5 Beam Damage when equipped." #DBE6FF small
     ["Description"] "It burns." #E6EDFF
     ["Instead of Laser of Dusk"] null #E6EDFF
@@ -920,7 +941,7 @@
       "Energy Use": "a text of 10 #f2b022e581ff"
       "Range": "a text of 10 #1d3f32a3b681"
     ["Specials"] null #E6EDFF
-      "Effect: Enhance Beam (Equip)" #FFC773
+      "a text of 28 #e24548d8df1d" #FFC773
       "+19.5 Beam Damage when equipped." #DBE6FF small
       "a text of 13 #e436261e5ee1" #FFC773
       "+3 Speed." #DBE6FF small
@@ -929,7 +950,7 @@
   card "Old laser" #FFFFFF, "a text of 29 #88ffedd32da8" #BFCCEB, null, with its picture in a frame
     ["Attributes"] null #E6EDFF
       "Damage": "a text of 9 #3e589980c999"
-      "Rounds Fired": "3 rounds"
+      "Rounds Fired": "a text of 8 #cfeda15ba6a6"
       "Ammo": "Coils"
     ["Description"] "a text of 798 #d379838afd2a" #E6EDFF
 > "item 0 examined"
@@ -937,6 +958,8 @@
   frame Window 688,522 327x201 by 0.75
   picture 57x18 #1c72b1d5281a 692,530 57x18
   picture 18x18 #a37277aab3a5 990,530 18x18
+  picture 40x18 #d4b821048425 944,530 40x18
+  picture 24x17 #f386f7beac4f 952,531 24x17
   frame Info 695.5,550.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,552 40x17
   picture 116x18 #6921160dbcfd 803,550 116x18
@@ -973,6 +996,7 @@
   picture 53x17 #608348f4ae70 958,699 53x17
   place -1/0 688,522 327x201 ModernInventory
   place -2/0 989.5,529.5 18x18 ModernInventory "Close"
+  place 10/0 944,530 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,550.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,550 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,550 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -990,6 +1014,8 @@
   icon "" 733.5,537.25 29x27.5
   picture 32x16 #ccb84c6d1b57 964,535 32x16
   picture 25x16 #65c31fd44361 968,536 25x16
+  picture 55x14 #bee0a1395dab 961,553 55x14
+  picture 47x16 #2acf4f2daa23 965,553 47x16
   picture 85x18 #3eb114c13348 766,535 85x18
   picture 103x16 #4dea63f29a28 766,552 103x16
   picture 1x1 #449a4db060dd 732,569 284x1
@@ -1015,9 +1041,10 @@
   picture 56x16 #1678e1ab0ed2 729,732 56x16
   picture 43x16 #c7446701935b 729,746 43x16
   place -1/0 724,527 300x241 None
-  place 1/0 724,527 240x40 None
+  place 1/0 724,527 237x40 None
   place -2/0 1000,535 16x16 None "Close"
   place 5/0 964,535 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 961,553 55x14 None "Look this item up in the Net-7 Database."
   place 2/0 729.75,586 288.5x14 None "Quality of this item compared to others of its kind"
   place 2/1 729.75,600 288.5x14 None "Base damage inflicted by weapon"
   place 2/2 729.75,614 288.5x14 None "This item has taken damage but is still functioning."
@@ -1033,6 +1060,8 @@
 - EnbUiRect(X 688, Y 522, Width 327, Height 201)
 - "minv/close"
 - EnbUiRect(X 989.5, Y 529.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 944, Y 530, Width 40, Height 18)
 - "minv/search"
 - EnbUiRect(X 695.5, Y 550.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -1056,11 +1085,13 @@
 - "detailFrame"
 - EnbUiRect(X 724, Y 527, Width 300, Height 241)
 - "detailDrag"
-- EnbUiRect(X 724, Y 527, Width 240, Height 40)
+- EnbUiRect(X 724, Y 527, Width 237, Height 40)
 - "detailClose"
 - EnbUiRect(X 1000, Y 535, Width 16, Height 16)
 - "mwiki/item"
 - EnbUiRect(X 964, Y 535, Width 32, Height 16)
+- "mdatabase/item"
+- EnbUiRect(X 961, Y 553, Width 55, Height 14)
 - "a text of 11 #0df433926b29"
 - EnbUiRect(X 729.75, Y 586, Width 288.5, Height 14)
 - "a text of 11 #f9d6ff9225db"
@@ -1078,12 +1109,8 @@
 - "a text of 9 #a29afbbd50de"
 - EnbUiRect(X 729.75, Y 702, Width 288.5, Height 13)
 - "a text of 9 #f58779f90e95"
-- EnbUiRect(X 729.75, Y 715, Width 288.5, Height 13)
-- "mdetail/description"
-- EnbUiRect(X 732, Y 747, Width 284, Height 13)
-- ""
 > "item 0 on -1/0"
-  =69
+  =74
   picture 256x14 #6349835ac078 729.75,642 288.5x14
   picture 34x16 #6dad67a53cc4 729,642 34x16
   picture 49x16 #3702d317d6ae 970,642 49x16
@@ -1098,9 +1125,10 @@
   picture 56x16 #1678e1ab0ed2 729,732 56x16
   picture 43x16 #c7446701935b 729,746 43x16
   place -1/0 724,527 300x241 None
-  place 1/0 724,527 240x40 None
+  place 1/0 724,527 237x40 None
   place -2/0 1000,535 16x16 None "Close"
   place 5/0 964,535 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 961,553 55x14 None "Look this item up in the Net-7 Database."
   place 2/0 729.75,586 288.5x14 None "Quality of this item compared to others of its kind"
   place 2/1 729.75,600 288.5x14 None "Base damage inflicted by weapon"
   place 2/2 729.75,614 288.5x14 None "This item has taken damage but is still functioning."
@@ -1112,84 +1140,88 @@
   place 3/2 729.75,715 288.5x13 None "+30.5 Beam Damage when equipped."
   place 4/0 732,747 284x13 None
   mouse on 2/4 "The maximum targeting range of the item."
-- "minv/frame"
-- EnbUiRect(X 688, Y 522, Width 327, Height 201)
-* "item 0 on 1/0" 96 #e7f20714e187
-* "item 0 on -2/0" 96 #060bcb2fd16b
-* "item 0 on 5/0" 96 #7bc03fbf342c
-* "item 0 on 2/0" 97 #99f4bc8f8b0a
-* "item 0 on 2/1" 97 #1726aadbe814
-* "item 0 on 2/2" 97 #125f694f8164
-* "item 0 on 2/3" 97 #64fe5621f9f5
-* "item 0 on 2/4" 97 #2c81a5d2608a
-* "item 0 on 2/5" 97 #b970eee13b0f
-* "item 0 on 3/0" 97 #d4470fb7cc36
-* "item 0 on 3/1" 97 #01576d5b668a
-* "item 0 on 3/2" 97 #57f96109ad9e
-* "item 0 on 4/0" 96 #23fe71311396
-* "item 1" 86 #ee5851562ece
+* "item 0 on 1/0" 102 #93a2125be8b2
+* "item 0 on -2/0" 102 #ef7c1228511b
+* "item 0 on 5/0" 102 #4b0cdc87b18c
+* "item 0 on 7/0" 102 #41df243d5445
+* "item 0 on 2/0" 103 #57bc5d985f17
+* "item 0 on 2/1" 103 #c69f490d2638
+* "item 0 on 2/2" 103 #ac039d4c5454
+* "item 0 on 2/3" 103 #5636354d6ac7
+* "item 0 on 2/4" 103 #4c72e9a077b4
+* "item 0 on 2/5" 103 #721254c678f4
+* "item 0 on 3/0" 103 #437f0e7180c4
+* "item 0 on 3/1" 103 #cf95286e10bd
+* "item 0 on 3/2" 103 #35f23eb1bf0a
+* "item 0 on 4/0" 102 #4a1bc2da4c13
+* "item 1" 89 #7c6ab7f791d2
 * "item 1" 34 #c14bea48238f
-* "item 1 examined" 97 #43e0745b5ff9
-* "item 1 on -1/0" 97 #e95fe036ecf0
-* "item 1 on 1/0" 96 #050c92b1898c
-* "item 1 on -2/0" 96 #6c6a36fd428d
-* "item 1 on 5/0" 96 #38454d85a2cf
-* "item 1 on 2/0" 97 #457826b243fa
-* "item 1 on 2/1" 97 #88a6e62d99af
-* "item 1 on 2/2" 97 #43e0745b5ff9
-* "item 1 on 3/0" 97 #e95fe036ecf0
-* "item 1 on 3/1" 97 #9ce10b1d2f38
-* "item 1 on 3/2" 97 #7e99fed9a2e4
-* "item 1 on 4/0" 96 #97f6de0fc49a
-* "item 1 on -5/0" 96 #d7d6b821ce1d
-* "item 1 on -6/0" 96 #42e90214530b
-* "item 2" 57 #7324cbc705c0
+* "item 1 examined" 103 #ec4641206fd3
+* "item 1 on -1/0" 103 #cf7acad1f01e
+* "item 1 on 1/0" 102 #2ebd8691d350
+* "item 1 on -2/0" 102 #9c40074345bc
+* "item 1 on 5/0" 102 #76b07eed54c6
+* "item 1 on 7/0" 102 #cefcf2ae40e5
+* "item 1 on 2/0" 103 #e2010108a63f
+* "item 1 on 2/1" 103 #2c5a481c0701
+* "item 1 on 2/2" 103 #ec4641206fd3
+* "item 1 on 3/0" 103 #cf7acad1f01e
+* "item 1 on 3/1" 103 #9b7884151f97
+* "item 1 on 3/2" 103 #ea6170e582e5
+* "item 1 on 4/0" 102 #cbcb258e6fda
+* "item 1 on -5/0" 102 #1898b9f825ea
+* "item 1 on -6/0" 102 #98dd470bb6fa
+* "item 2" 60 #8fffd5495154
 * "item 2" 5 #34680623618e
-* "item 2 examined" 72 #3e85b917edfe
-* "item 2 on -1/0" 72 #c9a5228372ca
-* "item 2 on 1/0" 72 #3e85b917edfe
-* "item 2 on -2/0" 72 #d003d949bb9c
-* "item 2 on 5/0" 72 #094253db59ab
-* "item 2 on 2/0" 73 #9a364f5a19f5
-* "item 2 on 2/1" 73 #7725462d88c2
-* "item 3" 67 #ad3966c128cb
+* "item 2 examined" 78 #aae123242c78
+* "item 2 on -1/0" 78 #01496d29bde8
+* "item 2 on 1/0" 78 #aae123242c78
+* "item 2 on -2/0" 78 #1e32132d4bf5
+* "item 2 on 5/0" 78 #01eb4bc2e64f
+* "item 2 on 7/0" 78 #94002bf34425
+* "item 2 on 2/0" 79 #bfe1af8b11e0
+* "item 2 on 2/1" 79 #94dd9a6ccbff
+* "item 3" 70 #866370376d29
 * "item 3" 15 #50b7ceb248e1
-* "item 3 examined" 78 #1b9bd6ded903
-* "item 3 on -1/0" 79 #19e062a3e508
-* "item 3 on 1/0" 78 #1b9bd6ded903
-* "item 3 on -2/0" 78 #b9211be910e0
-* "item 3 on 5/0" 78 #1b948cf16b02
-* "item 3 on 2/0" 79 #19e062a3e508
-* "item 3 on 2/1" 79 #f08d97aa8ff8
-* "item 3 on 3/0" 79 #6400a543f078
-* "item 3 on 3/1" 79 #03f3eb165110
-* "item 4" 82 #2a191d748fee
+* "item 3 examined" 84 #3bfba73ddd23
+* "item 3 on -1/0" 85 #5ec7f3948ae5
+* "item 3 on 1/0" 84 #3bfba73ddd23
+* "item 3 on -2/0" 84 #e0390b8aa579
+* "item 3 on 5/0" 84 #b227e61ff22b
+* "item 3 on 7/0" 84 #4e4502c4725c
+* "item 3 on 2/0" 85 #5ec7f3948ae5
+* "item 3 on 2/1" 85 #95d47dc8690d
+* "item 3 on 3/0" 85 #2ab6ee071068
+* "item 3 on 3/1" 85 #9a68f6a1f980
+* "item 4" 85 #4ce4d560c18b
 * "item 4" 30 #6459cca492d6
-* "item 4 examined" 94 #d7bcdea63759
-* "item 4 on -1/0" 94 #04cc58bdce63
-* "item 4 on 1/0" 93 #be8124f730fa
-* "item 4 on -2/0" 93 #926ae880f604
-* "item 4 on 5/0" 93 #7daa93101466
-* "item 4 on 2/0" 94 #d7bcdea63759
-* "item 4 on 2/1" 94 #6eb7ac18c60e
-* "item 4 on 2/2" 94 #931c1344e610
-* "item 4 on 2/3" 94 #59b60e156e84
-* "item 4 on 2/4" 94 #04cc58bdce63
-* "item 4 on 4/0" 93 #1d5955a3f33b
-* "item 4 on -5/0" 93 #446c9c1d1be8
-* "item 4 on -6/0" 93 #e8c61a47c09f
-* "item 5" 60 #6aa1a8dbd2b8
+* "item 4 examined" 100 #d6b92c956c8d
+* "item 4 on -1/0" 100 #d33a0ce1d232
+* "item 4 on 1/0" 99 #5bcab2da1314
+* "item 4 on -2/0" 99 #6612a81da7c4
+* "item 4 on 5/0" 99 #10969c11e887
+* "item 4 on 7/0" 99 #e510776cc81c
+* "item 4 on 2/0" 100 #d6b92c956c8d
+* "item 4 on 2/1" 100 #5a39ead3fa43
+* "item 4 on 2/2" 100 #c2c2c7f11dfc
+* "item 4 on 2/3" 100 #404dde1f457b
+* "item 4 on 2/4" 100 #d33a0ce1d232
+* "item 4 on 4/0" 99 #b69cbacfe6a2
+* "item 4 on -5/0" 99 #2a50eae4603f
+* "item 4 on -6/0" 99 #7c3fbb282595
+* "item 5" 63 #55039671742f
 * "item 5" 8 #911a154671f5
-* "item 5 examined" 78 #1579bd41949f
-* "item 5 on -1/0" 79 #c03aa168ff5d
-* "item 5 on 1/0" 78 #1579bd41949f
-* "item 5 on -2/0" 78 #2a4b2ea89c1c
-* "item 5 on 5/0" 78 #5b019d5acbfe
-* "item 5 on 2/0" 79 #c03aa168ff5d
-* "item 5 on 2/1" 79 #22cd73aaf06e
-* "item 5 on 2/2" 79 #83c1328db73e
+* "item 5 examined" 84 #9c6c4cbef37c
+* "item 5 on -1/0" 85 #b23199766566
+* "item 5 on 1/0" 84 #9c6c4cbef37c
+* "item 5 on -2/0" 84 #edea2640ccbe
+* "item 5 on 5/0" 84 #af595c2bfc4f
+* "item 5 on 7/0" 84 #8a393c63fa6d
+* "item 5 on 2/0" 85 #b23199766566
+* "item 5 on 2/1" 85 #1d90ba4f6a93
+* "item 5 on 2/2" 85 #60e6f55618fa
 * "one off the ship" 33 #31349339b55f
-- 3156 more #d6aaec606352
+- 3726 more #748a603ad5fb
 == TheWindowIsMovedScrolledAndClosed
 --
 > "examined"
@@ -1197,6 +1229,8 @@
   frame Window 688,585 327x138 by 0.75
   picture 57x18 #1c72b1d5281a 692,593 57x18
   picture 18x18 #a37277aab3a5 990,592 18x18
+  picture 40x18 #d4b821048425 944,592 40x18
+  picture 24x17 #f386f7beac4f 952,594 24x17
   frame Info 695.5,613.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,615 40x17
   picture 116x18 #6921160dbcfd 803,614 116x18
@@ -1216,6 +1250,7 @@
   picture 53x17 #ea03d03c62ce 958,699 53x17
   place -1/0 688,585 327x138 ModernInventory
   place -2/0 989.5,592.5 18x18 ModernInventory "Close"
+  place 10/0 944,592 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,613.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,614 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,614 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -1229,6 +1264,8 @@
   icon "" 733.5,514.25 29x27.5
   picture 32x16 #ccb84c6d1b57 964,512 32x16
   picture 25x16 #65c31fd44361 968,513 25x16
+  picture 55x14 #bee0a1395dab 961,530 55x14
+  picture 47x16 #2acf4f2daa23 965,530 47x16
   picture 81x18 #1214517797ec 766,512 81x18
   picture 103x16 #8f401ce09cff 766,529 103x16
   picture 1x1 #449a4db060dd 732,546 284x1
@@ -1255,9 +1292,10 @@
   picture 6x74 #45c64a37a5b2 1008,684 6x74
   picture 6x34 #b95b44299312 1008,684 6x34
   place -1/0 724,504 300x264 None
-  place 1/0 724,504 240x40 None
+  place 1/0 724,504 237x40 None
   place -2/0 1000,512 16x16 None "Close"
   place 5/0 964,512 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 961,530 55x14 None "Look this item up in the Net-7 Database."
   place 2/0 729.75,563 288.5x14 None "Base damage inflicted by weapon"
   place 2/1 729.75,577 288.5x14 None "Energy required to activate item"
   place 2/2 729.75,591 288.5x14 None "The maximum targeting range of the item."
@@ -1272,6 +1310,8 @@
 - EnbUiRect(X 688, Y 585, Width 327, Height 138)
 - "minv/close"
 - EnbUiRect(X 989.5, Y 592.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 944, Y 592, Width 40, Height 18)
 - "minv/search"
 - EnbUiRect(X 695.5, Y 613.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -1287,11 +1327,13 @@
 - "detailFrame"
 - EnbUiRect(X 724, Y 504, Width 300, Height 264)
 - "detailDrag"
-- EnbUiRect(X 724, Y 504, Width 240, Height 40)
+- EnbUiRect(X 724, Y 504, Width 237, Height 40)
 - "detailClose"
 - EnbUiRect(X 1000, Y 512, Width 16, Height 16)
 - "mwiki/item"
 - EnbUiRect(X 964, Y 512, Width 32, Height 16)
+- "mdatabase/item"
+- EnbUiRect(X 961, Y 530, Width 55, Height 14)
 - "a text of 11 #0df433926b29"
 - EnbUiRect(X 729.75, Y 563, Width 288.5, Height 14)
 - "a text of 11 #f9d6ff9225db"
@@ -1312,56 +1354,61 @@
 - EnbUiRect(X 1006, Y 684, Width 10, Height 34)
 - ""
 > "moved (-60, -90)"
-  =29
-  EnbOwnDetails 522,504 300x264
-  frame Window 522,504 300x264 by 0.75
-  picture 16x16 #a316db4f226f 798,512 16x16
-  icon "icon_red.tga" 530,512 32x32
-  icon "" 531.5,514.25 29x27.5
-  picture 32x16 #ccb84c6d1b57 762,512 32x16
-  picture 25x16 #65c31fd44361 766,513 25x16
-  picture 81x18 #1214517797ec 564,512 81x18
-  picture 103x16 #8f401ce09cff 564,529 103x16
-  picture 1x1 #449a4db060dd 530,546 284x1
-  picture 50x16 #ede3aea79a5d 527,548 50x16
-  picture 42x16 #1ba3869a4c88 527,563 42x16
-  picture 45x16 #96a7ebd69f32 772,563 45x16
-  picture 56x16 #09e8415aa293 527,577 56x16
-  picture 47x16 #9b906457518e 770,577 47x16
-  picture 34x16 #25a7c8db8a9d 527,591 34x16
-  picture 50x16 #859183b0e9a7 767,591 50x16
-  picture 1x1 #449a4db060dd 530,607 284x1
-  picture 43x16 #78f6a2139f67 527,609 43x16
-  picture 135x16 #cb3c3cf772d6 527,623 135x16
-  picture 62x16 #fc3eb4959f04 527,636 62x16
-  picture 135x16 #b23d3b0d4fff 527,649 135x16
-  picture 1x1 #449a4db060dd 530,665 284x1
-  picture 56x16 #1678e1ab0ed2 527,667 56x16
-  picture 252x16 #33b511e1e52d 527,681 252x16
-  picture 277x16 #3dd08c4bcd34 527,694 277x16
-  picture 266x16 #2d919c0229a1 527,707 266x16
-  picture 264x16 #b0a3f1043ac7 527,720 264x16
-  picture 272x16 #52d4c1d579d6 527,733 272x16
-  picture 274x16 #daa8a133cf12 527,746 274x16
-  picture 6x74 #45c64a37a5b2 806,684 6x74
-  picture 6x34 #b95b44299312 806,684 6x34
-  place -1/0 522,504 300x264 None
-  place 1/0 522,504 240x40 None
-  place -2/0 798,512 16x16 None "Close"
-  place 5/0 762,512 32x16 None "Look this item up on the Net-7 Wiki."
-  place 2/0 527.75,563 288.5x14 None "Base damage inflicted by weapon"
-  place 2/1 527.75,577 288.5x14 None "Energy required to activate item"
-  place 2/2 527.75,591 288.5x14 None "The maximum targeting range of the item."
-  place 3/0 527.75,624 288.5x13 None "+19.5 Beam Damage when equipped."
-  place 3/1 527.75,637 288.5x13 None "+3 Speed."
-  place 3/2 527.75,650 288.5x13 None "This item was manufactured by a corporation."
-  place 4/0 530,682 284x78 None
-  place -5/0 804,684 10x74 None
-  place -6/0 804,684 10x34 None
+  =32
+  EnbOwnDetails 524,504 300x264
+  frame Window 524,504 300x264 by 0.75
+  picture 16x16 #a316db4f226f 800,512 16x16
+  icon "icon_red.tga" 532,512 32x32
+  icon "" 533.5,514.25 29x27.5
+  picture 32x16 #ccb84c6d1b57 764,512 32x16
+  picture 25x16 #65c31fd44361 768,513 25x16
+  picture 55x14 #bee0a1395dab 761,530 55x14
+  picture 47x16 #2acf4f2daa23 765,530 47x16
+  picture 81x18 #1214517797ec 566,512 81x18
+  picture 103x16 #8f401ce09cff 566,529 103x16
+  picture 1x1 #449a4db060dd 532,546 284x1
+  picture 50x16 #ede3aea79a5d 529,548 50x16
+  picture 42x16 #1ba3869a4c88 529,563 42x16
+  picture 45x16 #96a7ebd69f32 774,563 45x16
+  picture 56x16 #09e8415aa293 529,577 56x16
+  picture 47x16 #9b906457518e 772,577 47x16
+  picture 34x16 #25a7c8db8a9d 529,591 34x16
+  picture 50x16 #859183b0e9a7 769,591 50x16
+  picture 1x1 #449a4db060dd 532,607 284x1
+  picture 43x16 #78f6a2139f67 529,609 43x16
+  picture 135x16 #cb3c3cf772d6 529,623 135x16
+  picture 62x16 #fc3eb4959f04 529,636 62x16
+  picture 135x16 #b23d3b0d4fff 529,649 135x16
+  picture 1x1 #449a4db060dd 532,665 284x1
+  picture 56x16 #1678e1ab0ed2 529,667 56x16
+  picture 252x16 #33b511e1e52d 529,681 252x16
+  picture 277x16 #3dd08c4bcd34 529,694 277x16
+  picture 266x16 #2d919c0229a1 529,707 266x16
+  picture 264x16 #b0a3f1043ac7 529,720 264x16
+  picture 272x16 #52d4c1d579d6 529,733 272x16
+  picture 274x16 #daa8a133cf12 529,746 274x16
+  picture 6x74 #45c64a37a5b2 808,684 6x74
+  picture 6x34 #b95b44299312 808,684 6x34
+  place -1/0 524,504 300x264 None
+  place 1/0 524,504 237x40 None
+  place -2/0 800,512 16x16 None "Close"
+  place 5/0 764,512 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 761,530 55x14 None "Look this item up in the Net-7 Database."
+  place 2/0 529.75,563 288.5x14 None "Base damage inflicted by weapon"
+  place 2/1 529.75,577 288.5x14 None "Energy required to activate item"
+  place 2/2 529.75,591 288.5x14 None "The maximum targeting range of the item."
+  place 3/0 529.75,624 288.5x13 None "+19.5 Beam Damage when equipped."
+  place 3/1 529.75,637 288.5x13 None "+3 Speed."
+  place 3/2 529.75,650 288.5x13 None "This item was manufactured by a corporation."
+  place 4/0 532,682 284x78 None
+  place -5/0 806,684 10x74 None
+  place -6/0 806,684 10x34 None
 - "minv/frame"
 - EnbUiRect(X 688, Y 585, Width 327, Height 138)
 - "minv/close"
 - EnbUiRect(X 989.5, Y 592.5, Width 18, Height 18)
+- "minv/view"
+- EnbUiRect(X 944, Y 592, Width 40, Height 18)
 - "minv/search"
 - EnbUiRect(X 695.5, Y 613.5, Width 104.712, Height 18)
 - "minv/filter"
@@ -1375,28 +1422,22 @@
 - "a text of 11 #3491b0a57806"
 - EnbUiRect(X 822, Y 634, Width 60, Height 60)
 - "detailFrame"
-- EnbUiRect(X 522, Y 504, Width 300, Height 264)
+- EnbUiRect(X 524, Y 504, Width 300, Height 264)
 - "detailDrag"
-- EnbUiRect(X 522, Y 504, Width 240, Height 40)
+- EnbUiRect(X 524, Y 504, Width 237, Height 40)
 - "detailClose"
-- EnbUiRect(X 798, Y 512, Width 16, Height 16)
+- EnbUiRect(X 800, Y 512, Width 16, Height 16)
 - "mwiki/item"
-- EnbUiRect(X 762, Y 512, Width 32, Height 16)
+- EnbUiRect(X 764, Y 512, Width 32, Height 16)
+- "mdatabase/item"
+- EnbUiRect(X 761, Y 530, Width 55, Height 14)
 - "a text of 11 #0df433926b29"
-- EnbUiRect(X 527.75, Y 563, Width 288.5, Height 14)
+- EnbUiRect(X 529.75, Y 563, Width 288.5, Height 14)
 - "a text of 11 #f9d6ff9225db"
-- EnbUiRect(X 527.75, Y 577, Width 288.5, Height 14)
+- EnbUiRect(X 529.75, Y 577, Width 288.5, Height 14)
 - "a text of 11 #e2984af76aec"
-- EnbUiRect(X 527.75, Y 591, Width 288.5, Height 14)
-- "a text of 9 #d2380da63e18"
-- EnbUiRect(X 527.75, Y 624, Width 288.5, Height 13)
-- "a text of 9 #a29afbbd50de"
-- EnbUiRect(X 527.75, Y 637, Width 288.5, Height 13)
-- "a text of 9 #f58779f90e95"
-- EnbUiRect(X 527.75, Y 650, Width 288.5, Height 13)
-- "mdetail/description"
 > "moved (-2000, -2000)"
-  =29
+  =32
   EnbOwnDetails 0,0 300x264
   frame Window 0,0 300x264 by 0.75
   picture 16x16 #a316db4f226f 276,8 16x16
@@ -1404,6 +1445,8 @@
   icon "" 9.5,10.25 29x27.5
   picture 32x16 #ccb84c6d1b57 240,8 32x16
   picture 25x16 #65c31fd44361 244,9 25x16
+  picture 55x14 #bee0a1395dab 237,26 55x14
+  picture 47x16 #2acf4f2daa23 241,26 47x16
   picture 81x18 #1214517797ec 42,8 81x18
   picture 103x16 #8f401ce09cff 42,25 103x16
   picture 1x1 #449a4db060dd 8,42 284x1
@@ -1430,9 +1473,10 @@
   picture 6x74 #45c64a37a5b2 284,180 6x74
   picture 6x34 #b95b44299312 284,180 6x34
   place -1/0 0,0 300x264 None
-  place 1/0 0,0 240x40 None
+  place 1/0 0,0 237x40 None
   place -2/0 276,8 16x16 None "Close"
   place 5/0 240,8 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 237,26 55x14 None "Look this item up in the Net-7 Database."
   place 2/0 5.75,59 288.5x14 None "Base damage inflicted by weapon"
   place 2/1 5.75,73 288.5x14 None "Energy required to activate item"
   place 2/2 5.75,87 288.5x14 None "The maximum targeting range of the item."
@@ -1443,7 +1487,7 @@
   place -5/0 282,180 10x74 None
   place -6/0 282,180 10x34 None
 > "moved (-690, -490)"
-  =29
+  =32
   EnbOwnDetails 0,150 300x264
   frame Window 0,150 300x264 by 0.75
   picture 16x16 #a316db4f226f 276,158 16x16
@@ -1451,6 +1495,8 @@
   icon "" 9.5,160.25 29x27.5
   picture 32x16 #ccb84c6d1b57 240,158 32x16
   picture 25x16 #65c31fd44361 244,159 25x16
+  picture 55x14 #bee0a1395dab 237,176 55x14
+  picture 47x16 #2acf4f2daa23 241,176 47x16
   picture 81x18 #1214517797ec 42,158 81x18
   picture 103x16 #8f401ce09cff 42,175 103x16
   picture 1x1 #449a4db060dd 8,192 284x1
@@ -1477,9 +1523,10 @@
   picture 6x74 #45c64a37a5b2 284,330 6x74
   picture 6x34 #b95b44299312 284,330 6x34
   place -1/0 0,150 300x264 None
-  place 1/0 0,150 240x40 None
+  place 1/0 0,150 237x40 None
   place -2/0 276,158 16x16 None "Close"
   place 5/0 240,158 32x16 None "Look this item up on the Net-7 Wiki."
+  place 7/0 237,176 55x14 None "Look this item up in the Net-7 Database."
   place 2/0 5.75,209 288.5x14 None "Base damage inflicted by weapon"
   place 2/1 5.75,223 288.5x14 None "Energy required to activate item"
   place 2/2 5.75,237 288.5x14 None "The maximum targeting range of the item."
@@ -1489,15 +1536,15 @@
   place 4/0 8,328 284x78 None
   place -5/0 282,330 10x74 None
   place -6/0 282,330 10x34 None
-* "let go" 74 #7852235c69d2
-* "held by its description" 74 #7852235c69d2
-* "wheel -1" 75 #2ec925b56dfb
-* "wheel -1" 75 #17e35dd4d857
-* "wheel -1" 75 #f08a62cb7d2e
-* "wheel 1" 75 #17e35dd4d857
-* "wheel -1" 75 #f08a62cb7d2e
-* "the end of it" 75 #4074b9613371
-* "closed" 29 #34d97e0572b6
-* "the same again" 75 #a75b4f3d76b6
-* "another one" 66 #9d0348de3aba
-- 527 more #83f7772d63e7
+* "let go" 80 #e18c12aa956c
+* "held by its description" 80 #e18c12aa956c
+* "wheel -1" 81 #c5ca8c221ded
+* "wheel -1" 81 #ea10b39336f8
+* "wheel -1" 81 #0a8d70ce8037
+* "wheel 1" 81 #ea10b39336f8
+* "wheel -1" 81 #0a8d70ce8037
+* "the end of it" 81 #3f568759ffa3
+* "closed" 32 #de7f2ded9ab4
+* "the same again" 81 #956da6244745
+* "another one" 72 #2ed1a94d68fc
+- 585 more #85266d3f6dc9

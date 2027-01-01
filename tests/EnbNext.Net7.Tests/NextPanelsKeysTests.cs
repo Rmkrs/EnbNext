@@ -79,6 +79,16 @@ public sealed unsafe partial class NextPanelsKeysTests : IDisposable
             Button(false);
         }
 
+        /// <summary>The right button where the mouse goes, with Shift held.</summary>
+        public void ShiftRightClick(Vector2 at)
+        {
+            Move(at);
+            client.Surface.Modifiers = SDL_Keymod.SDL_KMOD_LSHIFT;
+            Button(true, true);
+            Button(false, true);
+            client.Surface.Modifiers = 0;
+        }
+
         /// <summary>From the one place to the other with the left button held.</summary>
         public void Drag(Vector2 from, Vector2 to)
         {
@@ -507,6 +517,62 @@ public sealed unsafe partial class NextPanelsKeysTests : IDisposable
         }
 
         if (!station) planet.At = default;
+        Assert.DoesNotContain(client.Told, static line => line.Contains("FAULT", StringComparison.Ordinal));
+    });
+
+    /// <summary>Shift and the right button, from the events of the window to the packet: out of the hold into the trade and back, in both interfaces. Back it names the slot, as a drag does.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AClickWithShiftMovesIntoTheTradeAndBack(bool station) => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: true), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None });
+        var session = Enters(client, station);
+        var hands = new Hands(client);
+        var windows = Assert.IsType<EnbPlayerWindows>(session.Player1284);
+        var ship = session.GetPlayerObject()!;
+        var inventory = EnbItemsTestWorld.InventoryOf(ship);
+        static void Put(EnbItemAuxData* item, int id, int count)
+        {
+            EnbItemsTestWorld.Set(&item->ItemTemplateID, id);
+            EnbItemsTestWorld.Set(&item->StackCount, count);
+        }
+
+        EnbStationTestWorld.Packet(session, 0x25, new EnbPacketTestFrame().Net(70).Int(80, 2, 0xD).Byte(1).Append(new EnbPacketTestFrame().Int(0)).Append(new EnbPacketTestFrame().Net(0, 0)).NetShort(0, -1, 2).Net(5, 100, 0).Int(0x80).Shared("Coolant").Shared("").Shared(""));
+        for (int i = 0; i < 4; i++) Put((EnbItemAuxData*)inventory->Cargo.Begin[i], i < 2 ? 70 : -1, i < 2 ? 4 : 0);
+        for (int i = 0; i < 6; i++) Put((EnbItemAuxData*)inventory->PlayerTrade.Begin[i], i == 1 ? 70 : -1, i == 1 ? 3 : 0);
+        foreach (bool modern in new[] { true, false })
+        {
+            client.Host.Window.Change(p => p with { QualityOfLife = p.QualityOfLife! with { ModernUi = modern } });
+            for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
+            var own = client.Own.Things!.Modern;
+            var trade = session.ShownTrade!;
+            trade.Open();
+            client.Until(() => trade.Open7C && windows.Cargo9C!.Open7C && (own is null || own.Trade.IsOpen && own.Hold.IsOpen), "the trade");
+            hands.Heard();
+            string Sent(EnbInventoryWindow of, EnbOwnWindow? window, int slot)
+            {
+                Vector2 at;
+                if (window is not null) at = Hands.PlaceOf(window, EnbOwnItemWindow.ItemSlot, slot);
+                else
+                {
+                    of.GetGadget(slot)!.GetBox(out var box);
+                    at = new((box.Center.X + 320f) / 640f, (240f - box.Center.Y) / 480f);
+                }
+
+                while (server.Seen.TryTake(out _)) { }
+                hands.ShiftRightClick(at);
+                var sent = new List<string>();
+                while (server.Seen.TryTake(out var one, 200)) if (one.Opcode == 0x27) sent.Add(Convert.ToHexString(one.Body)[8..]);
+                return string.Join(" ", sent);
+            }
+
+            string into = Sent(windows.Cargo9C!, own?.Hold, 1), back = Sent(trade.MineAC!, own?.Trade, 1);
+            Assert.Equal((modern, "0000000100000001000000100000000000000004", "0000001000000001000000010000000200000003"), (modern, into, back));
+            trade.Close();
+            client.Until(() => own is null || !own.Trade.IsOpen, "the end of the trade");
+        }
+
         Assert.DoesNotContain(client.Told, static line => line.Contains("FAULT", StringComparison.Ordinal));
     });
 

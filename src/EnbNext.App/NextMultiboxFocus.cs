@@ -48,10 +48,17 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
 
     public void SetNameSize(int size)
     {
+        ShowNameSize(size);
+        KeepSize();
+    }
+
+    public void ShowNameSize(int size)
+    {
         _nameSize = Math.Clamp(size, SmallestName, BiggestName);
-        KeepNameSize?.Invoke(_nameSize);
         if (IsOn) Tell(_layout! with { Revision = Clock(), NameSize = _nameSize });
     }
+
+    public void KeepSize() => KeepNameSize?.Invoke(_nameSize);
 
     /// <summary>On: this client is the big one, on the monitor it is on. Off: for all.</summary>
     public void Set(bool on)

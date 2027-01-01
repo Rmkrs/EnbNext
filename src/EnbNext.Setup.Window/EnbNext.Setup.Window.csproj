@@ -1,0 +1,105 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The window of the installer: one file that needs nothing else. "dotnet publish" compiles it ahead of time. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>EnbNext.Setup</RootNamespace>
+    <AssemblyName>EnbNextSetup</AssemblyName>
+    <AssemblyTitle>EnbNext Setup</AssemblyTitle>
+    <Product>EnbNext</Product>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Setup.ico</ApplicationIcon>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- A build for trying, which can install an EnbNext that lies on the PC (the argument with a package) and says so at the top of its window. -->
+    <AssemblyName Condition="'$(Trial)' == 'true'">EnbNextSetup-Trial</AssemblyName>
+    <DefineConstants Condition="'$(Trial)' == 'true'">$(DefineConstants);TRIAL</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <PublishAot>true</PublishAot>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+    <DebuggerSupport>false</DebuggerSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- What the program itself asks of Windows comes from Windows' own folder, never from the folder the program lies in. -->
+    <LinkerArg Include="/DEPENDENTLOADFLAG:0x800" />
+    <!-- That holds for these themselves and not for what they need in turn (ncrypt.dll: ntasn1.dll). So they are loaded at their first call, when the whole process looks in Windows' folder alone (SetupLibraries.Guard). -->
+    <LinkerArg Include="/DELAYLOAD:ncrypt.dll" />
+    <LinkerArg Include="/DELAYLOAD:crypt32.dll" />
+    <LinkerArg Include="/DELAYLOAD:iphlpapi.dll" />
+    <LinkerArg Include="delayimp.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EnbNext.Setup\EnbNext.Setup.csproj" />
+    <InternalsVisibleTo Include="EnbNext.Setup.Window.Tests" />
+    <EmbeddedResource Include="Setup.ico" LogicalName="Setup.ico" />
+    <EmbeddedResource Include="Licences.txt" LogicalName="licence.1.Avalonia, MicroCom and .NET" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Win32" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+  </ItemGroup>
+  <Import Project="NoUsageData.targets" />
+
+  <!-- The two libraries Avalonia draws with go into the program, packed, with their sums; SetupLibraries writes them down. Beside it they would have to be downloaded too. -->
+  <UsingTask TaskName="PackLibraries" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Folder ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // This is compiled against a library without Brotli, and runs on one that has it. 3: as small as it gets.
+        var brotli = System.Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true);
+        Directory.CreateDirectory(Folder);
+        foreach (var file in Files)
+        {
+            byte[] raw = File.ReadAllBytes(file.ItemSpec);
+            string sum;
+            using (var sha = SHA256.Create()) sum = BitConverter.ToString(sha.ComputeHash(raw)).Replace("-", "").ToLowerInvariant();
+            using (var to = File.Create(Path.Combine(Folder, Path.GetFileName(file.ItemSpec) + "." + sum + ".br")))
+            using (var packed = (Stream)System.Activator.CreateInstance(brotli, to, (CompressionLevel)3)) packed.Write(raw, 0, raw.Length);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PackNative" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolvePackageAssets" Condition="'$(PublishAot)' == 'true'">
+    <ItemGroup>
+      <ToPack Include="@(NativeCopyLocalItems)" Condition="'%(Filename)%(Extension)' == 'libSkiaSharp.dll' or '%(Filename)%(Extension)' == 'libHarfBuzzSharp.dll'" />
+    </ItemGroup>
+    <Error Condition="'@(ToPack->Count())' != '2'" Text="The two libraries of Avalonia were not found: @(ToPack)" />
+    <!-- The licences of what is packed in, as the packages bring them. -->
+    <ItemGroup>
+      <_OfSkia Include="@(ToPack->'%(RootDir)%(Directory)../../../LICENSE.txt')" Condition="'%(Filename)' == 'libSkiaSharp'" />
+      <_OfSkia Include="@(ToPack->'%(RootDir)%(Directory)../../../THIRD-PARTY-NOTICES.txt')" Condition="'%(Filename)' == 'libSkiaSharp'" />
+      <_OfNet Include="@(ResolvedILCompilerPack->'%(PackageDirectory)/THIRD-PARTY-NOTICES.TXT')" />
+    </ItemGroup>
+    <Error Condition="'@(_OfSkia->Count())' != '2' or '@(_OfNet->Count())' != '1' or !Exists('@(_OfNet)')" Text="A licence is missing: @(_OfSkia) @(_OfNet)" />
+    <ItemGroup>
+      <EmbeddedResource Include="@(_OfSkia)" Condition="'%(Filename)' == 'LICENSE'" LogicalName="licence.2.SkiaSharp and HarfBuzzSharp" Type="Non-Resx" WithCulture="false" />
+      <EmbeddedResource Include="@(_OfSkia)" Condition="'%(Filename)' != 'LICENSE'" LogicalName="licence.3.Parts of SkiaSharp and HarfBuzzSharp that come from others" Type="Non-Resx" WithCulture="false" />
+      <EmbeddedResource Include="@(_OfNet)" LogicalName="licence.4.Parts of .NET that come from others" Type="Non-Resx" WithCulture="false" />
+    </ItemGroup>
+    <RemoveDir Directories="$(IntermediateOutputPath)native" />
+    <PackLibraries Files="@(ToPack)" Folder="$(IntermediateOutputPath)native" />
+    <ItemGroup>
+      <PackedLibrary Include="$(IntermediateOutputPath)native\*.br" />
+      <EmbeddedResource Include="@(PackedLibrary)" LogicalName="%(PackedLibrary.Filename)%(PackedLibrary.Extension)" Type="Non-Resx" WithCulture="false" />
+    </ItemGroup>
+  </Target>
+  <!-- Only the one file goes out. -->
+  <Target Name="OneFile" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishAot)' == 'true'">
+    <ItemGroup><ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.dll' or '%(ResolvedFileToPublish.Extension)' == '.pdb'" /></ItemGroup>
+  </Target>
+</Project>

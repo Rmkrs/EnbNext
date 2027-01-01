@@ -297,7 +297,7 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
             if (places.PlaceOf(name) is not { } there) without.Add(name);
             else Assert.Equal(new(at, at / 2), there);
             if (places.SizeOf(name) is null) places.Resized(name, new(300 + at, 200));
-            if (name is "Local" or "LocalStation" or "Wiki" or "Map" or "Galaxy" or "Items") Assert.Equal(new(300 + at, 200), places.SizeOf(name));
+            if (name is "Local" or "LocalStation" or "Wiki" or "Database" or "Map" or "Galaxy" or "Items") Assert.Equal(new(300 + at, 200), places.SizeOf(name));
         }
 
         output.WriteLine(string.Join(" ", without.Order(StringComparer.Ordinal)));
@@ -312,6 +312,107 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
         Assert.Equal((true, .5, 3), (kept.ModernLocalOpen, kept.ModernLocalOpacity, kept.ModernLocalColumns));
         Assert.True(client.Host.Turn());
         Assert.Contains("\"ModernLocalOpacity\":0.5", File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", ""));
+    });
+
+    /// <summary>Who has only the old choice of the maps, see-through or not, sees the same as before. The older versions read what the slider has set as that choice, and what they set counts here.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBackgroundOfTheMapsIsKept() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: s_modern);
+        Enters(client);
+        EnbOwnMaps Maps() => client.Own.Things!.Modern!.Chat.Maps;
+        void Again(Func<EnbStartupPreferences, EnbStartupPreferences> change)
+        {
+            foreach (bool modern in new[] { false, true })
+            {
+                client.Host.Window.Change(p => change(p) with { QualityOfLife = s_modern with { ModernUi = modern } });
+                for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+            }
+        }
+
+        Assert.Equal((.59, .59), (Maps().Sector.Solid, Maps().Galaxy.Solid));
+        Again(static p => p with { ModernMapSeeThrough = false });
+        Assert.Equal((1, .59), (Maps().Sector.Solid, Maps().Galaxy.Solid));
+        Maps().Sector.Restore(7, false, .25);
+        Maps().Sector.ChoiceChanged!();
+        Maps().Galaxy.Restore(1, false);
+        Maps().Galaxy.ChoiceChanged!();
+        var kept = client.Host.Window.Preferences;
+        Assert.Equal((true, .25, false, 1), (kept.ModernMapSeeThrough, kept.ModernMapSolid, kept.ModernGalaxySeeThrough, kept.ModernGalaxySolid));
+        Again(static p => p);
+        Assert.Equal((.25, 1), (Maps().Sector.Solid, Maps().Galaxy.Solid));
+        Assert.Contains("\"ModernMapSolid\":0.25", File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", ""));
+        Again(static p => p with { ModernMapSeeThrough = false, ModernGalaxySeeThrough = true }); // as an older version leaves the file
+        Assert.Equal((1, .59), (Maps().Sector.Solid, Maps().Galaxy.Solid));
+    });
+
+    /// <summary>The hold and the vault have each their own view and order. Who has never chosen has the icons, and so has who comes back from an older version, which does not write them.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheListsOfTheItemsAreKept() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: s_modern);
+        Enters(client);
+        EnbOwnModern Modern() => client.Own.Things!.Modern!;
+        void Again(Func<EnbStartupPreferences, EnbStartupPreferences> change)
+        {
+            foreach (bool modern in new[] { false, true })
+            {
+                client.Host.Window.Change(p => change(p) with { QualityOfLife = s_modern with { ModernUi = modern } });
+                for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+            }
+        }
+
+        Assert.Equal(((false, 0, false), (false, 0, false)), (Modern().Hold.View, Modern().Vault.View));
+        Modern().Hold.Restore((true, EnbOwnStock.ByQuality, true));
+        Modern().Hold.ViewChanged!();
+        Assert.Equal((false, 0, false), (client.Host.Window.Preferences.ModernVaultList, client.Host.Window.Preferences.ModernVaultSort, client.Host.Window.Preferences.ModernVaultSortDown));
+        Modern().Vault.Restore((true, EnbOwnStock.ByCategory, false));
+        Modern().Vault.ViewChanged!();
+        Again(static p => p);
+        Assert.Equal(((true, EnbOwnStock.ByQuality, true), (true, EnbOwnStock.ByCategory, false)), (Modern().Hold.View, Modern().Vault.View));
+        string file = File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", "");
+        Assert.Contains("\"ModernInventoryList\":true", file);
+        Assert.Contains("\"ModernVaultSort\":5", file);
+        // A number of no column.
+        Again(static p => p with { ModernInventorySort = 77 });
+        Assert.Equal((true, EnbOwnStock.ByName, true), Modern().Hold.View);
+        var older = System.Text.Json.Nodes.JsonNode.Parse(file)!.AsObject();
+        foreach (string name in older.Select(static p => p.Key).Where(static k => k.StartsWith("ModernInventoryL", StringComparison.Ordinal) || k.StartsWith("ModernInventoryS", StringComparison.Ordinal) || k.StartsWith("ModernVaultL", StringComparison.Ordinal) || k.StartsWith("ModernVaultS", StringComparison.Ordinal)).ToArray()) older.Remove(name);
+        var read = System.Text.Json.JsonSerializer.Deserialize<EnbStartupPreferences>(older.ToJsonString())!;
+        Assert.Equal((false, 0, false, false), (read.ModernInventoryList, read.ModernInventorySort, read.ModernInventorySortDown, read.ModernVaultList));
+    });
+
+    /// <summary>The game ends while the slider of a map is held: where it stands is kept.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBackgroundIsKeptWhenTheGameEnds() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: s_modern);
+        Enters(client).SetMode(0);
+        var map = client.Own.Things!.Modern!.Chat.Maps.Galaxy;
+        for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
+        map.Want(true);
+        client.Until(() => map.IsOpen && map.Hits.Any(static h => h.Part == EnbOwnMap.Background), "the map");
+        void Mouse(SDL.SDL_EventType type, double part)
+        {
+            var track = map.Hits.Last(static h => h.Part == EnbOwnMap.Background).Bounds;
+            (client.Surface.X, client.Surface.Y) = ((float)((track.X + track.Width * part) / map.Desk.Size.Width * client.Surface.PixelWidth), (float)(track.Center.Y / map.Desk.Size.Height * client.Surface.PixelHeight));
+            SDL.SDL_Event e = default;
+            e.type = (uint)type;
+            if (type == SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION) (e.motion.x, e.motion.y) = (client.Surface.X, client.Surface.Y);
+            else (e.button.button, e.button.x, e.button.y) = (1, client.Surface.X, client.Surface.Y);
+            client.Surface.Events.Enqueue(e);
+            client.Until(() => client.Surface.Events.Count == 0 && !EnbInputHandlers.PeekEvent(out _), "the event");
+            for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
+        }
+
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, .5);
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, .5);
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, .25);
+        double solid = map.Solid;
+        Assert.InRange(solid, .2, .3);
+        Assert.Null(client.Host.Window.Preferences.ModernGalaxySolid);
+        client.Host.End();
+        Assert.Contains("\"ModernGalaxySolid\":" + solid.ToString(System.Globalization.CultureInfo.InvariantCulture), File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", ""));
     });
 
     /// <summary>What the Modern windows have of the damage meter and of the missions that are followed: "Local" counts only while it shows a column of damage, and its button "Track" goes with the option; with retail's interface nothing of it is asked for any more.</summary>

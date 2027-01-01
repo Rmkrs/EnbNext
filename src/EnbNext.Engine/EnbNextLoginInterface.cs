@@ -227,7 +227,6 @@ public sealed unsafe partial class EnbNextLoginInterface : EnbLoginInterface
         _password = password;
         MakeArrow(in layer, scene);
         if (_accounts is not null) MakeGroups(in layer, scene);
-        MakeLine(scene);
     }
 
     private EnbRenderObjClass? _password;

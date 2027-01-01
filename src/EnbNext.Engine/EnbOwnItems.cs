@@ -184,8 +184,8 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
     private static bool IsOfTheLab(EnbInventoryWindow? owner) => owner is { InventoryC0: (int)EnbInventoryKind.ManufactureTarget or (int)EnbInventoryKind.ManufactureComponents };
 
     /// <summary>A slot of the earlier client's size with what is in it. <paramref name="dim"/>: it is not one of those that are looked for. <paramref name="chosen"/>: the vendor is asked about it. <paramref name="many"/>: it says how
-    /// many there are. <paramref name="empty"/>: what is said about it while nothing is in it; null: what the client says. <paramref name="light"/>: the light under the mouse; none where a whole line has it.</summary>
-    protected void Slot(int index, EnbUiRect bounds, bool dim, bool chosen = false, bool many = true, string? empty = null, bool light = true)
+    /// many there are. <paramref name="empty"/>: what is said about it while nothing is in it; null: what the client says. <paramref name="light"/>: the light under the mouse; none where a whole line has it. <paramref name="level"/>: its level stands on it.</summary>
+    protected void Slot(int index, EnbUiRect bounds, bool dim, bool chosen = false, bool many = true, string? empty = null, bool light = true, bool level = true)
     {
         var seen = At(index);
         bool ofTheLab = IsOfTheLab(seen.Owner);
@@ -210,11 +210,29 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
             Contents(this, item, seen, bounds, dim ? .3f : 1, taken ? .35f : dim ? .18f : ofTheLab && seen.Count == 0 ? .5f : 1);
             var colour = dim ? new EnbRgb(0, .35f, 0) : new(0, 1, 0);
             double size = bounds.Height * .22, line = bounds.Height * .26;
-            Level(this, item, new(bounds.X, bounds.Y, bounds.Width, bounds.Height * .2), colour, size);
+            if (level) Level(this, item, new(bounds.X, bounds.Y, bounds.Width, bounds.Height * .2), colour, size);
             if (many && !ofTheLab) Many(this, seen.Count, new(bounds.X, bounds.Bottom - line - bounds.Height * .04, bounds.Width, line), colour, size);
             if (chosen) Edge(bounds);
         }
-        if (light) Light(ItemSlot, index, bounds);
+        if (!light) return;
+        Light(ItemSlot, index, bounds);
+        DropLight(index, bounds);
+    }
+
+    /// <summary>The same round a slot among the icons, out into the gap: the dragged item is as large as the slot and lies over it.</summary>
+    protected void DropLight(int index, EnbUiRect slot)
+    {
+        double out_ = Math.Round(3 * Unit * Desk.Scale) / Desk.Scale;
+        var round = new EnbUiRect(slot.X - out_, slot.Y - out_, slot.Width + 2 * out_, slot.Height + 2 * out_);
+        DropLight(index, round, round);
+    }
+
+    /// <summary>The light on the place that what is dragged goes to, as a row of the list has it: brighter ground, and the light of a hovered slot.</summary>
+    protected void DropLight(int index, EnbUiRect ground, EnbUiRect bounds)
+    {
+        if (!IsAimedAt(ItemSlot, index)) return;
+        Picture(EnbModernIcons.Fill(new(.6f, .75f, 1), 70), ground);
+        Picture(EnbModernIcons.SlotHighlight((int)Math.Round(bounds.Width * Desk.Scale), (int)Math.Round(bounds.Height * Desk.Scale)), bounds);
     }
 
     private void Edge(EnbUiRect r)
@@ -295,15 +313,34 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
         foreach (var hit in Hits)
         {
             if ((hit.Part, hit.Index) != (part, index)) continue;
-            Desk.Dragged.Begin(this, _pressed, hit.Bounds);
+            Desk.Dragged.Begin(this, _pressed, AsDragged(hit.Bounds));
             Desk.Sound?.Invoke("SR_ziprollover02.wav");
             Dirty();
             break;
         }
     }
 
+    /// <summary>How large it is with the mouse: as its slot.</summary>
+    protected virtual EnbUiRect AsDragged(EnbUiRect slot) => slot;
+
     /// <summary>What is in that slot can go with the mouse; whether the client lets anything of that window be moved now (<see cref="EnbSlotWindow.IsDragged"/>) is asked before.</summary>
     protected virtual bool CanTake(in EnbOwnItem item) => true;
+
+    // It still lies there, as many as when it was picked up, and may go.
+    private bool CanGo(int index) => IsSame(index) && _pressed.Owner is { IsDragged: true } && DataOf(_pressed) is { } data && ListOf(data, _pressed.IsAmmunition).GetStackCount(_pressed.Slot) == _pressed.Count;
+
+    // Where it goes when it is let go there, in one of these windows: a place for a shortcut (no slot), or another slot. Null: nowhere.
+    private (EnbOwnWindow Window, int Part, int Index, EnbOwnSlot? Slot)? Goes(int index, EnbUiPoint at)
+    {
+        if (!CanGo(index) || _pressed.Owner is not { } client || Desk.WindowAt(at) is not { } window) return null;
+        if (window.ShortcutPlace(client, _pressed.Slot, at) is var (part, place)) return (window, part, place, null);
+        if (window.SlotAt(at) is not { } to || to == new EnbOwnSlot((EnbInventoryKind)client.InventoryC0, _pressed.Slot) || !client.MayDrop(_pressed.Slot, EnbInventoryWindow.PressedWith(PressFlags))) return null;
+        var hit = window.HitAt(at);
+        return (window, hit.Part, hit.Index, to);
+    }
+
+    /// <summary>The place that what is dragged out of this window goes to when it is let go now: it is lit. The release asks the same (<see cref="Dropped"/>).</summary>
+    internal (EnbOwnWindow? Window, int Part, int Index) Aim() => Held.Part == ItemSlot && Desk.Dragged.Shows(_pressed) && Goes(Held.Index, Desk.Pointer) is { } to ? (to.Window, to.Part, to.Index) : default;
 
     protected override bool Dropped(int part, int index, EnbUiPoint at)
     {
@@ -311,15 +348,18 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
         Desk.Dragged.End();
         Desk.Sound?.Invoke("TextClick02.wav");
         // Something else lies there now, or not as many.
-        if (!IsSame(index) || _pressed.Owner is not { IsDragged: true } client || DataOf(_pressed) is not { } data || ListOf(data, _pressed.IsAmmunition).GetStackCount(_pressed.Slot) != _pressed.Count) return true;
+        if (!CanGo(index) || _pressed.Owner is not { } client) return true;
         var how = EnbInventoryWindow.PressedWith(PressFlags);
-        if (Desk.WindowAt(at) is not { } window) client.DropOutside(_pressed.Slot, how, PressedRight, (float)(at.X / Desk.Size.Width), (float)(at.Y / Desk.Size.Height));
-        else if (window.TakeShortcut(client, _pressed.Slot, null, at)) return true;
-        else if (window.SlotAt(at) is { } to && to != new EnbOwnSlot((EnbInventoryKind)client.InventoryC0, _pressed.Slot)) client.DropInto(_pressed.Slot, how, PressedRight, (int)to.Inventory, to.Slot);
+        if (Desk.WindowAt(at) is null) client.DropOutside(_pressed.Slot, how, PressedRight, (float)(at.X / Desk.Size.Width), (float)(at.Y / Desk.Size.Height));
+        else if (Goes(index, at) is { } goes)
+        {
+            if (goes.Slot is { } to) client.DropInto(_pressed.Slot, how, PressedRight, (int)to.Inventory, to.Slot);
+            else goes.Window.TakeShortcut(client, _pressed.Slot, null, at);
+        }
         return true;
     }
 
-    /// <summary>A click on a slot that has the item it was pressed on. With Ctrl or Shift, one or all: with the right button to the vault or back, with the left one bought or sold while the vendor is open. The right button alone examines it.
+    /// <summary>A click on a slot that has the item it was pressed on. With Ctrl or Shift, one or all: with the right button into a trade that is open or out of it, or to the vault or back, with the left one bought or sold while the vendor is open. The right button alone examines it.
     /// False: nothing of that.</summary>
     protected bool ClickedItem(int index, bool right)
     {
@@ -386,6 +426,7 @@ internal sealed class EnbOwnItemDrag(EnbOwnDesk desk) : EnbOwnWindow(desk)
     public void End()
     {
         (_from, _item) = (null, default);
+        Lights(default);
         Close();
         _mouse?.Restore00515400();
         _mouse = null;
@@ -397,10 +438,22 @@ internal sealed class EnbOwnItemDrag(EnbOwnDesk desk) : EnbOwnWindow(desk)
         if (first) End();
     }
 
-    /// <summary>Closed from without (a fault, another sector): the mouse gets its picture back.</summary>
+    /// <summary>Once in each frame, before the windows: closed from without (a fault, another sector), the mouse gets its picture back; and the place it goes to now is lit.</summary>
     internal void Look()
     {
         if (_from is not null && !IsOpen) End();
+        Lights(_from?.Aim() ?? default);
+    }
+
+    /// <summary>The place it goes to when it is let go now, in which window; none: nowhere.</summary>
+    internal (EnbOwnWindow? Window, int Part, int Index) Target { get; private set; }
+
+    private void Lights((EnbOwnWindow? Window, int Part, int Index) target)
+    {
+        if (target == Target) return;
+        Target.Window?.Dirty();
+        target.Window?.Dirty();
+        Target = target;
     }
 
     protected override bool HasChanged()

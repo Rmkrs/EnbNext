@@ -232,6 +232,253 @@ public sealed unsafe class EnbTargetingTests : IDisposable
         Assert.Empty(_reports);
     }
 
+    private int[] Round(int times, bool back = false) => [.. Enumerable.Range(0, times).Select(_ => Asked(back ? _targeting.SelectPreviousOfKind : _targeting.SelectNextOfKind))];
+
+    private Placed Named(uint id, byte type, float at, string name, EnbReaction reaction = EnbReaction.Shun, byte attacks = 0)
+    {
+        var obj = Add(id, type, at, reaction, attacks);
+        var its = type == 0x26 ? &((EnbHarvestableAuxData*)obj.AuxDataTree)->Name : &((EnbShipAuxData*)obj.AuxDataTree)->Name;
+        EnbRuntimeHeap.Free(its->Value);
+        fixed (byte* text = System.Text.Encoding.ASCII.GetBytes(name + "\0")) its->Value = EnbRuntimeHeap.StrDup(text);
+        its->Property.State = 1;
+        return obj;
+    }
+
+    /// <summary>Not in the original client: "Strict targeting" and what hangs on it. The kind is that of the thing chosen last, whichever way it was chosen.</summary>
+    [Fact]
+    public void StrictlyEachKindIsByItself()
+    {
+        Add(9, 1, 0f);
+        Add(10, 1, 90f);
+        byte[] types = [3, 0xC, 0xB, 0x25, 0x18];
+        for (uint i = 0; i < 10; i++) // 30 to 39: two of each, of what the map knows
+        {
+            var place = Add(30 + i, types[i % 5], 10f + i);
+            if (place.ObjectType == 0x25) ((EnbDecorationAuxData*)place.AuxDataTree)->AppearsInRadar.Value = 1;
+            EnbNavigationData.FindOrCreate(place.Address, true);
+        }
+
+        foreach (var (id, name) in new (uint, string)[] { (40, "Asteroid"), (41, "Hydrocarbon Deposit"), (42, "Asteroid") }) Named(id, 0x26, id, name);
+        Add(45, 4, 45f);
+        Add(46, 0x19, 46f);
+        Add(47, 0x23, 47f);
+        Add(48, 3, 48f); // a moon that the map does not show
+        foreach (var (id, name, attacks) in new (uint, string, byte)[] { (20, "Claimjumper", 0), (21, "Bio-Ripper", 1), (22, "Claimjumper", 1) }) Named(id, 0, 60f + id, name, EnbReaction.KillOnSight, attacks);
+        Named(25, 0, 55f, "Claimjumper", EnbReaction.Friendly);
+        Named(26, 0, 56f, "Bio-Ripper", EnbReaction.Adore);
+        int Click(uint id) => Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(id)));
+
+        // Off, whatever hangs on it: the wide groups, and behind one that attacks only those that do.
+        _targeting.Take(new(StrictHarvestTypes: true, StrictEnemyNames: true));
+        Click(30);
+        Assert.Equal([31, 32, 33, 34, 35, 36, 37, 38, 39, 30], Round(10));
+        Click(40);
+        Assert.Equal([41, 42, 45, 46, 47, 48, 40], Round(7));
+        Click(21);
+        Assert.Equal([22, 21], Round(2));
+        _cockpit.ShownTarget = null;
+        Assert.Equal(9, Asked(_targeting.SelectNext)); // all from here on
+        Assert.Equal([30, 31], Round(2));
+
+        _targeting.Take(new(StrictTargeting: true));
+        for (uint i = 30; i < 35; i++)
+        {
+            Click(i);
+            Assert.Equal([(int)i + 5, (int)i], Round(2));
+            Assert.Equal([(int)i + 5, (int)i], Round(2, true));
+        }
+
+        Click(40);
+        Assert.Equal([41, 42, 40], Round(3));
+        Click(45);
+        Assert.Equal([46, 45], Round(2));
+        Click(47);
+        Assert.Equal([48, 47], Round(2));
+        Click(20);
+        Assert.Equal([21, 22, 20], Round(3)); // those that attack are enemies like the others
+        Click(21);
+        Assert.Equal([22, 20, 21], Round(3));
+        Click(25);
+        Assert.Equal([26, 25], Round(2));
+
+        // By a key for the nearest, and by the next of all.
+        Assert.Equal(21, Asked(() => _targeting.SelectNearest(EnbTargetKinds.Attacking)));
+        Assert.Equal([22, 20], Round(2));
+        Assert.Equal(30, Asked(() => _targeting.SelectNearest(EnbTargetKinds.Navigation)));
+        Assert.Equal([35, 30], Round(2));
+        Assert.Equal(31, Asked(_targeting.SelectNext));
+        Assert.Equal([36, 31], Round(2));
+        Assert.Equal(30, Asked(_targeting.SelectPrevious));
+        Assert.Equal(9, Asked(_targeting.SelectPrevious));
+        Assert.Equal([10, 9], Round(2)); // the own ship is one of the players
+        Assert.Equal(10, Asked(_targeting.SelectNearestPlayer));
+        Assert.Equal([9, 10], Round(2));
+
+        // The kind stays when the thing is gone, and when another one came as the target that nobody chose.
+        Click(40);
+        _client.ClientRemoveGameObject(40);
+        _cockpit.ShownTarget = null;
+        Assert.Equal([41, 42, 41], Round(3));
+        _cockpit.ShownTarget = _client.FindClientObjectByObjectId(46);
+        Assert.Equal(41, Round(1)[0]);
+
+        _targeting.Take(new(StrictTargeting: true, StrictHarvestTypes: true, StrictEnemyNames: true));
+        Named(43, 0x26, 43f, "Asteroid");
+        Click(43);
+        Assert.Equal([42, 43], Round(2));
+        Click(41);
+        Assert.Equal(-1, Round(1)[0]);
+        Click(20);
+        Assert.Equal([22, 20], Round(2));
+        Click(21);
+        Assert.Equal(-1, Round(1)[0]);
+        Click(25);
+        Assert.Equal([26, 25], Round(2)); // friends all together
+
+        s_countOnly = true;
+        var (one, other) = (_client.FindClientObjectByObjectId(20), _client.FindClientObjectByObjectId(43));
+        EnbAllocations.None(100, () =>
+        {
+            _targeting.Select(one);
+            _targeting.SelectNextOfKind();
+            _targeting.Select(other);
+            _targeting.SelectPreviousOfKind();
+        });
+        Assert.Empty(_reports);
+    }
+
+    /// <summary>One of which the server has told that nothing is left is passed over until it goes, but not by the next of all.</summary>
+    [Fact]
+    public void StrictlyAnEmptiedAsteroidIsPassedOver()
+    {
+        Add(9, 1, 0f);
+        for (uint i = 40; i < 43; i++) Named(i, 0x26, i, "Asteroid");
+        var full = &((EnbHarvestableAuxData*)_client.FindClientObjectByObjectId(41)!.AuxDataTree)->PercentFull;
+        (full->Value, full->Property.State) = (0.5f, 2);
+        _targeting.Take(new(StrictTargeting: true));
+        Assert.Equal(40, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(40))));
+        Assert.Equal([41, 42, 40], Round(3));
+        full->Value = 0f;
+        Assert.Equal([42, 40, 42], Round(3));
+        Assert.Equal([40, 42], Round(2, true));
+        Assert.Equal(41, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(41)))); // it can be clicked
+        Assert.Equal(40, Round(1)[0]);
+        Assert.Equal(41, Asked(_targeting.SelectNext));
+        _targeting.Take(new());
+        Assert.Equal(40, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(40))));
+        Assert.Equal([41, 42, 40], Round(3));
+    }
+
+    /// <summary>From one asteroid to the next while the beam still pulls the last piece out of the first: never back to that one, neither while the beam runs nor when it is empty and waits for its end, also when it is the nearest or the only other
+    /// one. What tells that it is empty is the message of a real session. Nothing but the question for the target goes out (<see cref="Asked"/>).</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void StrictlyTheNextIsNeverTheAsteroidThatIsJustMinedOut(bool separate)
+    {
+        var own = Add(9, 1, 0f);
+        Named(40, 0x26, 10f, "Asteroid");
+        Named(41, 0x26, 100f, "Asteroid");
+        Add(45, 4, 5f); // the piece that is on its way
+        _targeting.Take(new(StrictTargeting: true, StrictHarvestTypes: separate));
+        void Takes(float left) => EnbStationTestWorld.Packet(_client, 0x1B, new EnbPacketTestFrame().Int(40).Byte(0x16, 0, 1, 0x62, 0x12, 0, 0, 0, 0, 0, 0x32, 0, 0xFE, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0).Float(left));
+        float Full() => ((EnbHarvestableAuxData*)_client.FindClientObjectByObjectId(40)!.AuxDataTree)->PercentFull.Value;
+
+        Assert.Equal(40, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(40))));
+        Assert.Equal(41, Round(1)[0]); // the beam runs
+        own.At = new(60f, 0f, 0f);     // on the way
+        Takes(0f);
+        Assert.Equal(0f, Full());
+        foreach (float x in new[] { 60f, 20f, 95f }) // the first is the second nearest, the nearest, and again
+        {
+            own.At = new(x, 0f, 0f);
+            Assert.Equal([-1, -1], Round(2)); // the only one left is the target already
+            Assert.Equal(-1, Round(1, true)[0]);
+        }
+
+        Named(42, 0x26, 300f, "Asteroid");
+        foreach (float x in new[] { 60f, 20f, 95f })
+        {
+            own.At = new(x, 0f, 0f);
+            Assert.Equal([42, 41, 42, 41], Round(4));
+        }
+
+        _client.ClientRemoveGameObject(40);
+        Assert.Equal([42, 41], Round(2));
+        Assert.Empty(_reports);
+    }
+
+    /// <summary>A key for one kind that finds nothing has said what is wanted all the same, as in the original client: what comes later is gone to. The first that is found makes the kind as narrow as ever.</summary>
+    [Fact]
+    public void StrictlyAKeyThatFindsNothingSetsTheKind()
+    {
+        Add(9, 1, 0f);
+        Named(40, 0x26, 40f, "Asteroid");
+        Named(41, 0x26, 41f, "Asteroid");
+        _targeting.Take(new(StrictTargeting: true, StrictHarvestTypes: true, StrictEnemyNames: true));
+        void Nearest(EnbTargetKinds kind)
+        {
+            Assert.Equal(40, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(40))));
+            Assert.Equal(0, Asked(() => _targeting.SelectNearest(kind)));
+            Assert.Equal(-1, Round(1)[0]); // still none
+        }
+
+        foreach (var kind in new[] { EnbTargetKinds.Enemy, EnbTargetKinds.Attacking })
+        {
+            Nearest(kind);
+            Named(20, 0, 20f, "Claimjumper", EnbReaction.KillOnSight);
+            Named(21, 0, 21f, "Bio-Ripper", EnbReaction.KillOnSight);
+            Named(22, 0, 22f, "Claimjumper", EnbReaction.KillOnSight);
+            Named(25, 0, 10f, "Claimjumper", EnbReaction.Friendly);
+            Assert.Equal([20, 22, 20], Round(3));
+            for (uint i = 20; i < 26; i++) _client.ClientRemoveGameObject(i);
+            _cockpit.ShownTarget = null;
+        }
+
+        Nearest(EnbTargetKinds.Navigation);
+        foreach (var (id, type) in new (uint, byte)[] { (30, 0xB), (31, 3), (32, 0xB) }) EnbNavigationData.FindOrCreate(Add(id, type, id).Address, true);
+        Assert.Equal([30, 32, 30], Round(3));
+
+        // One of the group who is not there.
+        Assert.Equal(40, Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(40))));
+        Member(1)->GameID.Value = 77;
+        Assert.Equal(0, Asked(() => _targeting.SelectGroupMember(1)));
+        Assert.Equal(-1, Round(1)[0]);
+        Assert.Empty(_reports);
+    }
+
+    /// <summary>A gas cloud is empty and gone in the same moment, other than an asteroid, and the target goes with it. The next one is then a cloud again; in the original's wide group it is whatever is nearest.</summary>
+    [Fact]
+    public void StrictlyItGoesFromCloudToCloud()
+    {
+        Add(9, 1, 0f);
+        ((EnbDecorationAuxData*)Add(50, 0x25, 5f).AuxDataTree)->AppearsInRadar.Value = 1;
+        Add(51, 3, 6f); // a moon that the map does not show
+        Named(43, 0x26, 20f, "Asteroid");
+        void Mine(uint id)
+        {
+            Named(id, 0x26, 10f, "Gas Cloud");
+            Asked(() => _targeting.Select(_client.FindClientObjectByObjectId(id)));
+            EnbStationTestWorld.Packet(_client, 0x1B, new EnbPacketTestFrame().Int((int)id).Byte(0x16, 0, 1, 0x62, 0x12, 0, 0, 0, 0, 0, 0x32, 0, 0xFE, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0).Float(0f));
+            Assert.Equal(0f, ((EnbHarvestableAuxData*)_client.FindClientObjectByObjectId(id)!.AuxDataTree)->PercentFull.Value);
+            EnbStationTestWorld.Packet(_client, 0x07, new EnbPacketTestFrame().Int((int)id));
+            Assert.Null(_client.FindClientObjectByObjectId(id));
+            _cockpit.ShownTarget = null;
+        }
+
+        Named(44, 0x26, 30f, "Gas Cloud");
+        Named(45, 0x26, 40f, "Gas Cloud");
+        _targeting.Take(new());
+        Mine(40);
+        Assert.Equal([50, 51, 43, 44, 45, 50], Round(6));
+        _targeting.Take(new(StrictTargeting: true));
+        Mine(41);
+        Assert.Equal([43, 44, 45, 43], Round(4));
+        _targeting.Take(new(StrictTargeting: true, StrictHarvestTypes: true));
+        Mine(42);
+        Assert.Equal([44, 45, 44], Round(3));
+    }
+
     [Fact]
     public void WhatAnObjectIs()
     {

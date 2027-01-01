@@ -663,6 +663,8 @@ public sealed unsafe class EnbLoginAccountsTests : IDisposable
         s.Task.IsBusy = true;
         s.Click(ArrowX, Name);
         Assert.Equal(("Loading...", true, ""), (Rig.TextOf(w.NoAccounts!), w.NoAccounts!.IsNotHiddenAtAll(), s.List()));
+        Assert.True(w.NoAccountsBar!.IsNotHiddenAtAll());
+        var bar = w.NoAccountsBar.GetBoundingBox();
         s.Task.IsBusy = false;
         s.Frame();
         Assert.Equal("No saved accounts", Rig.TextOf(w.NoAccounts));
@@ -670,11 +672,14 @@ public sealed unsafe class EnbLoginAccountsTests : IDisposable
         s.Key(0xD);
         Assert.False(w.ListOpen);
         Assert.Empty(s.Said);
-        Assert.True(w.NoAccounts.IsHidden());
+        Assert.True(w.NoAccounts.IsHidden() && w.NoAccountsBar.IsHidden());
         s.Click(ArrowX, Name);
         s.Task.Names = ["One"];
         s.Frame();
-        Assert.Equal(("One*", true), (s.List(), w.NoAccounts.IsHidden()));
+        Assert.Equal(("One*", true, true), (s.List(), w.NoAccounts.IsHidden(), w.NoAccountsBar.IsHidden()));
+        // It stood where the first row stands now.
+        var row = w.GetRow(0)!.Object30!.GetBoundingBox();
+        foreach (float apart in (float[])[bar.Center.X - row.Center.X, bar.Center.Y - row.Center.Y, bar.Extent.X - row.Extent.X, bar.Extent.Y - row.Extent.Y]) Assert.InRange(apart, -.05f, .05f);
     });
 
     /// <summary>A hundred lists leave no block and no handle; an open one makes nothing in a quiet picture.</summary>

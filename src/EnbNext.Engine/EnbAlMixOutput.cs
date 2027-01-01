@@ -30,12 +30,13 @@ internal sealed unsafe class EnbAlMixOutput(float gain, bool loopback = false) :
     public bool Open(int rate, int pieces, int pieceFrames)
     {
         if (_noLibrary) return false;
+        if (_alc is null && EnbOpenAlLibrary.Load() is { } why) return NoLibrary(why);
         try
         {
             _alc ??= ALContext.GetApi(soft: true);
             _al ??= AL.GetApi(soft: true);
         }
-        catch (Exception e) when (e is DllNotFoundException or FileNotFoundException or EntryPointNotFoundException) { _noLibrary = true; return false; }
+        catch (Exception e) when (e is DllNotFoundException or FileNotFoundException or EntryPointNotFoundException) { return NoLibrary(e.Message); }
         _rate = rate;
         _pieces = _free = pieces;
         _pieceBytes = pieceFrames * 2 * sizeof(short);
@@ -47,23 +48,37 @@ internal sealed unsafe class EnbAlMixOutput(float gain, bool loopback = false) :
             if (open != null && _render != null) _device = open(null);
         }
         else _device = _alc.OpenDevice("");
-        if (_device == null) return false;
+        if (_device == null) return NotOpen("no output of the PC could be opened");
         int* attributes = stackalloc int[12];
         Attributes(attributes);
         _context = _alc.CreateContext(_device, attributes);
         _setThreadContext = (delegate* unmanaged[Cdecl]<Context*, byte>)_alc.GetProcAddress(_device, "alcSetThreadContext");
         _reopen = (delegate* unmanaged[Cdecl]<Device*, byte*, int*, byte>)_alc.GetProcAddress(_device, "alcReopenDeviceSOFT");
-        if (_context == null || _setThreadContext == null || _setThreadContext(_context) == 0) { Close(); return false; }
+        if (_context == null || _setThreadContext == null || _setThreadContext(_context) == 0) { Close(); return NotOpen("the output gives no context"); }
         uint source;
         _al.GenSources(1, &source);
         _source = source;
         _al.GenBuffers(pieces, _buffers);
         _al.SetSourceProperty(source, SourceFloat.Gain, gain);
         _al.SetSourceProperty(source, SourceBoolean.SourceRelative, true);
-        if (_al.GetError() != AudioError.NoError) { Close(); return false; }
+        if (_al.GetError() != AudioError.NoError) { Close(); return NotOpen("the output takes no sound"); }
         _al.SetSourceProperty(source, (SourceInteger)DirectChannels, 1);
         _al.GetError();   // without the extension the channels are placed, which is no failure
         return true;
+    }
+
+    private bool NoLibrary(string why)
+    {
+        _noLibrary = true;
+        EnbProblemReports.Report("Sound output", "There is no sound: " + why);
+        return false;
+    }
+
+    // It is asked for once a second; the same is said once.
+    private static bool NotOpen(string why)
+    {
+        EnbProblemReports.Report("Sound output", "There is no sound: " + why + ". It is looked for again.");
+        return false;
     }
 
     private void Attributes(int* a)

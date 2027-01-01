@@ -90,7 +90,7 @@ internal static class NextOldSettings
         if (!File.Exists(old)) return;
         try
         {
-            using var one = new Mutex(false, "EnbNext-own-" + EnbPlayerFolder.Hash(Path.GetFullPath(old)));
+            using var one = new Mutex(false, "EnbNext-own-" + EnbDisk.Hash(Path.GetFullPath(old)));
             try
             {
                 if (!one.WaitOne(s_others)) return;
@@ -103,7 +103,7 @@ internal static class NextOldSettings
             }
             finally { one.ReleaseMutex(); }
         }
-        catch (Exception fault) when (EnbPlayerFolder.IsOfTheDisk(fault) || fault is JsonException) { log("The settings of an old Next for all characters: " + fault.Message); }
+        catch (Exception fault) when (EnbDisk.IsOfTheDisk(fault) || fault is JsonException) { log("The settings of an old Next for all characters: " + fault.Message); }
     }
 
     private static bool Put(string folder, string player, string old, Action<string> log)

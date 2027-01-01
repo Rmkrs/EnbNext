@@ -716,6 +716,7 @@ public sealed unsafe class NextModernTerminalTests : IDisposable
         public event Action? CloseRequested { add { } remove { } }
         public event Action<Uri>? Requested { add { } remove { } }
         public void Script(string code) { }
+        public void Go(Uri address) { }
         public void Dispose() { }
     }
 }

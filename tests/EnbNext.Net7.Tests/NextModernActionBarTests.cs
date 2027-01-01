@@ -664,6 +664,10 @@ public sealed unsafe class NextModernActionBarTests : IDisposable
     {
         Fill(t);
         t.Update();
+        // The place that is lit while the item is over it: only where the client makes a shortcut of it.
+        Assert.Equal((EnbOwnActionBar.Shortcut, 3), t.Bar.ShortcutPlace(t.Ship, 2, t.Middle(3)));
+        Assert.Null(t.Bar.ShortcutPlace(t.Ship, 2, new(5, 5)));
+        Assert.Null(t.Bar.ShortcutPlace(t.Ship, -1, t.Middle(3)));
         Assert.True(((EnbOwnWindow)t.Bar).TakeShortcut(t.Ship, 2, null, t.Middle(3)));
         Assert.True(t.Bar.TakeShortcut(t.Hold, 3, null, t.Middle(10)));
         Assert.True(t.Bar.TakeShortcut(t.Skills, Skills[0], (EnbSkillRender)t.Slot(2)!.Render64!, t.Middle(8)));

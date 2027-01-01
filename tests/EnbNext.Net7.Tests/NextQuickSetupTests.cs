@@ -212,6 +212,37 @@ public sealed class NextQuickSetupTests : IDisposable
         client.Host.End();
     });
 
+    /// <summary>Chosen in the installer, before EnbNext was there: it is so from the first moment, without a question, and can be given back as ever.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData("Modern")]
+    [InlineData("Original")]
+    public void AWishOfBeforeIsDoneWithoutAQuestion(string wish) => EnbHostLoopTests.Alone(server =>
+    {
+        string folder = Path.Combine(_root, "wish"), file = Path.Combine(folder, "startup.json");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(file, "{\"QuickSetup\":{\"Wish\":\"" + wish + "\"}}");
+        using var client = new Whole(_root, server, folder: folder, firstTime: true);
+        bool modern = wish == "Modern";
+        // The login, the choice of a character and its making have the better graphics already.
+        var first = new EnbStartupPreferencesFile(file, static _ => { }).Read();
+        Assert.Equal((true, modern, null, modern), (first.QuickSetup!.Asked, first.QuickSetup.IsModern, first.QuickSetup.Wish, first.QualityOfLife?.ModernUi == true));
+        Assert.Equal(modern ? new EnbEnhancedGraphicsOptions(true, false, AnisotropicFiltering: true) : null, first.EnhancedGraphics);
+        var session = Enters(client);
+        Assert.Equal((modern, modern), (client.Own.Options.Kept.Quality.ModernUi, client.Own.Options.Kept.RoutePlanner));
+        session.FrameTime += 60000;
+        Turns(client, 20);
+        Assert.Null(Asked(session));
+        client.Until(() => new EnbStartupPreferencesFile(file, static _ => { }).Read().QuickSetup is { Asked: true, Wish: null } kept && kept.IsModern == modern, "the file");
+        if (modern)
+        {
+            Assert.True(Type(client, session, "/original").OnAction(1));
+            Turns(client);
+            Assert.Equal(new EnbQualityOfLifeOptions(), client.Own.Options.Kept.Quality);
+        }
+
+        client.Host.End();
+    });
+
     /// <summary>The program's own: the first time there is, and never more, also with the next start.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void OnceOnThisPc() => EnbHostLoopTests.Alone(server =>

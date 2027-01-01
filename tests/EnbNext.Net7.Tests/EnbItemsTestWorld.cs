@@ -178,6 +178,7 @@ internal sealed unsafe class EnbItemsTestWorld : IEnbInterfaceClient, IEnbBridge
     public bool IsPlayerIncapacitated() => Incapacitated;
     public bool IsStationShown { get; set; }
     public bool IsVendorOpen1298 { get; set; }
+    public EnbPlayerTradeWindow? ShownTrade { get; set; }
     public EnbGadgetListManager? Gadgets1278 { get; set; }
     public readonly List<(int Inventory, int Slot)> Uses = [];
     public void SendUseItem(byte inventory, byte slot) => Uses.Add((inventory, slot));

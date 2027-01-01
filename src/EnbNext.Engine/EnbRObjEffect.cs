@@ -393,6 +393,9 @@ public sealed class EnbWarpEffect : EnbRObjEffect
     /// <summary>+0xDC: the fade (006F25A0: 0).</summary>
     public float Fade;
 
+    // Not in the original client: the parts that the option "Hide warp tunnel" has hidden, each with a reference: the flash of the entry is over, and gone from the model, long before the warp is. Null: it hides nothing.
+    private List<EnbRenderObjClass>? _hidden;
+
     /// <summary>006F25A0(client, id, start, duration, cycle, robj) (thiscall): 006EEEA0, the vtable 00B005F0, +0xDC = 0,
     /// RenderObjectMakeResourcesInstanceLocal 00496AE0(+0xD8, 0).</summary>
     public EnbWarpEffect(IEnbGameObjectClient? client, uint id, uint startTime, uint duration, uint cycleTime,
@@ -403,6 +406,56 @@ public sealed class EnbWarpEffect : EnbRObjEffect
         EnbRenderObjectInstanceLocal.MakeResourcesInstanceLocal(RenderObject, false);
     }
 
+    protected internal override void Activate()
+    {
+        HideOrShow();
+        base.Activate();
+    }
+
+    // Not in the original client: with the option on, the tunnel of the own ship and of the group's is not drawn. It runs on: its emitters emit, only their particles are hidden.
+    private void HideOrShow()
+    {
+        bool hides = Client is EnbSClient { OwnOptions.Now.HideWarpTunnel: true } client && Source is { } source && client.IsOwnOrInGroup(source.ObjectId);
+        if (hides == _hidden is not null) return;
+        if (hides) Hide(RenderObject, _hidden = []);
+        else
+        {
+            foreach (var part in _hidden!) part.SetHidden(false);
+            LetGo();
+        }
+    }
+
+    private void LetGo()
+    {
+        if (_hidden is not { } hidden) return;
+        _hidden = null;
+        foreach (var part in hidden) part.ReleaseRef();
+    }
+
+    protected internal override void Destruct()
+    {
+        LetGo();
+        base.Destruct();
+    }
+
+    private static void Hide(EnbRenderObjClass? part, List<EnbRenderObjClass> hidden)
+    {
+        if (part is EnbParticleEmitterClass emitter) part = emitter.Buffer;
+        if (part is null) return;
+        int count = part.GetNumSubObjects();
+        for (int i = 0; i < count; i++)
+        {
+            var sub = part.GetSubObject(i);
+            Hide(sub, hidden);
+            sub?.ReleaseRef();
+        }
+
+        if (count != 0 || part.IsHidden()) return;
+        part.SetHidden(true);
+        part.AddRef();
+        hidden.Add(part);
+    }
+
     /// <summary>vt+0x1C 006F2690 (fastcall), in the asm order: 006EF250. No source, or a source whose +0x90 is not negative
     /// and +0xF8 is not 2: x = +0xDC - 0.05f (00AE9AE4); x below 0.0f (ordered) -&gt; 0.0f; +0xDC = x; x below 0.1f
     /// (00AE74F8) or unordered -&gt; MarkEffectTreeForRemoval 006E6E30(this) and return. Then +0xDC not the bits of 1.0f:
@@ -411,6 +464,7 @@ public sealed class EnbWarpEffect : EnbRObjEffect
     protected internal override void Update()
     {
         base.Update();
+        HideOrShow();
         var source = Source;
         bool down = false;
         if (source is null || ((int)source.ObjectId >= 0 && source.StateF8 != 2))

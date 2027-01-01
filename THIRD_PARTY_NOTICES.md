@@ -15,6 +15,9 @@ build (`LICENSE.txt` and `CREDITS.html` next to the client).
 | NLayer (layer III decoder; portions courtesy of Fluendo S.A.) | 3.0.1 | MIT | MP3 decoding of the ported sound engine: moved into one block of memory in `src/EnbNext.Engine/EnbMp3Layer3*.cs`, with the licence text there |
 | Silk.NET.OpenAL | 2.23.0 | MIT | OpenAL bindings |
 | OpenAL Soft (via Silk.NET.OpenAL.Soft.Native) | 1.23.1 | LGPL-2.0-or-later | Audio output; loaded as a separate, replaceable native library |
+| Microsoft Visual C++ runtime (`vcruntime140.dll`, `vcruntime140_1.dll`, `msvcp140.dll`) | 14, of the Visual Studio that builds the package | Microsoft Software License Terms for Visual Studio (distributable code) | Needed by OpenAL Soft; in the folder `vcruntime` of the Windows package, unchanged, and used only where Windows has none |
+| Avalonia | 12.2.2 | MIT | The window of the installer (EnbNextSetup.exe); SkiaSharp and HarfBuzzSharp are packed in it too |
+| MicroCom | 0.11.7 | MIT | Part of Avalonia |
 | .NET runtime and libraries | 10.0 | MIT | Runtime |
 
 Test-only dependencies (not distributed with the client): xUnit 2.9.2 and

@@ -10,7 +10,7 @@ namespace EnbNext.Engine;
 internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
 {
     /// <summary>Its places: the button of the kinds, what they lie on, one of them; a level; the heads of the names and of the levels; a row by its place in the window; the pane of the card; its page in the wiki.</summary>
-    internal const int KindButton = 1, KindList = 2, Kind = 3, Level = 4, ByName = 5, ByLevel = 6, Row = 7, Card = 8, Wiki = 10;
+    internal const int KindButton = 1, KindList = 2, Kind = 3, Level = 4, ByName = 5, ByLevel = 6, Row = 7, Card = 8, Wiki = 10, Database = 11;
 
     private const int TheList = 0, TheCard = 1, Levels = 9;
 
@@ -58,6 +58,8 @@ internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
 
     /// <summary>The page of an item in the wiki; none: there is no button for it.</summary>
     public Action<string>? OpenWiki;
+    /// <summary>The page of an item in the database of Net-7; none: there is no button for it.</summary>
+    public Action<string>? OpenDatabase;
 
     internal EnbOwnTextBox Search => _search;
     internal IReadOnlyList<int> Found => _found;
@@ -251,6 +253,12 @@ internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
         // The one the mouse is on, else the one that was clicked.
         int shown = Hover.Part == Row && _first + Hover.Index < _found.Count ? _found[_first + Hover.Index] : _selected;
         if (shown != _shown) (_shown, _firstLine) = (shown, 0);
+        if (all is not null && OpenDatabase is not null && _selected >= 0 && _selected < all.Count && all.Name(_selected).Trim() is { Length: > 0 } entry)
+        {
+            double high = Math.Round(24 * u);
+            Button(Database, 0, "Look up in database", new(pane.X, pane.Bottom - high, cardWidth, high), text, "Open the Net-7 Database page of " + entry + ".");
+            pane = pane with { Height = pane.Height - high - gap };
+        }
         if (all is not null && OpenWiki is not null && _selected >= 0 && _selected < all.Count && all.Name(_selected).Trim() is { Length: > 0 } name)
         {
             double high = Math.Round(24 * u);
@@ -354,6 +362,9 @@ internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
                 return;
             case Wiki:
                 if (_all() is { IsReady: true } all && _selected >= 0 && _selected < all.Count) OpenWiki?.Invoke(all.Name(_selected).Trim());
+                return;
+            case Database:
+                if (_all() is { IsReady: true } known && _selected >= 0 && _selected < known.Count) OpenDatabase?.Invoke(known.Name(_selected));
                 return;
             default: return;
         }

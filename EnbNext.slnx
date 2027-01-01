@@ -12,11 +12,15 @@
     <Project Path="src/EnbNext.Rendering/EnbNext.Rendering.csproj" />
     <Project Path="src/EnbNext.RetailMath/EnbNext.RetailMath.csproj" />
     <Project Path="src/EnbNext.RetailRender/EnbNext.RetailRender.csproj" />
+    <Project Path="src/EnbNext.Setup/EnbNext.Setup.csproj" />
+    <Project Path="src/EnbNext.Setup.Window/EnbNext.Setup.Window.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/EnbNext.DrawTrace/EnbNext.DrawTrace.csproj" />
     <Project Path="tests/EnbNext.Net7.Tests/EnbNext.Net7.Tests.csproj" />
     <Project Path="tests/EnbNext.RetailRender.Tests/EnbNext.RetailRender.Tests.csproj" />
+    <Project Path="tests/EnbNext.Setup.Tests/EnbNext.Setup.Tests.csproj" />
+    <Project Path="tests/EnbNext.Setup.Window.Tests/EnbNext.Setup.Window.Tests.csproj" />
     <Project Path="tests/EnbNext.TestSupport/EnbNext.TestSupport.csproj" />
   </Folder>
 </Solution>

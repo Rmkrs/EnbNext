@@ -240,7 +240,7 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
 
     /// <summary>InventoryShortcutSlot_HandleDropOrUse 005A0740(gadget) (thunk 0040DC97, RET 4; raw): what is dragged is let go. True: nothing is on its way, so it goes back into its slot. No client is reported (line 0x2E8), so is no slot (line 0x2EF).
     /// <para>It did not move. A place of the shortcut bar: the item is used, or the player is told that he cannot. With Ctrl or Shift, one or all: with the right button in a station from the hold to the vault or back; with the left one a ware is
-    /// bought, or, with the vendor's window open, an item of the hold sold.</para>
+    /// bought, or, with the vendor's window open, an item of the hold sold. Not as in retail: while a trade is open, the right button moves between the hold and the trade.</para>
     /// <para>It moved, and the mouse is over the shortcut bar: a shortcut. Over a slot of items that hears of it: it goes there. Over space (<see cref="EnbSpaceGadget"/>) or the floor of a room (<see cref="EnbStationFloorGadget"/>), it is thrown away, or, out of a trade, back into the hold.</para>
     /// Not as in retail: an item that is not known has no name in what is said; retail reads through the null.</summary>
     private bool LetGo(EnbSlotGadget gadget)
@@ -299,6 +299,11 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
     /// <summary>In 005A0740, from 005A084C on.</summary>
     private void ToOrFromVault(IEnbInterfaceClient client, int slot, bool one)
     {
+        if (InventoryC0 is Hold or Trade && client.ShownTrade is { Open7C: true } trade)
+        {
+            ToOrFromTrade(trade, slot, one);
+            return;
+        }
         if (!client.IsStationShown || InventoryC0 is not (Hold or Vault)) return;
         int count = Items.Items54.GetStackCount(slot);
         if (count == 0) return;
@@ -309,6 +314,18 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
         var name = item.Name14.Span;
         if (count == 1) Say("Transferring %s to %s."u8, null, name, toVault ? "vault"u8 : "cargo"u8);
         else Say("Transferring stack of %d %s to %s."u8, count, name, toVault ? "vault"u8 : "cargo"u8);
+    }
+
+    /// <summary>Not in the original client: out of the hold into the first free box of the trade, or out of a box into the first free slot of the hold. Nothing while the boxes are closed (the credits are typed, or it is done), or when
+    /// none is free. The slot is named, as by a drag onto it: a move out of the trade without one (-1) can stay without an answer.</summary>
+    private void ToOrFromTrade(EnbPlayerTradeWindow trade, int slot, bool one)
+    {
+        int count = Items.Items54.GetStackCount(slot);
+        if (!trade.IsActive || count == 0) return;
+        if (one) count = 1;
+        bool back = InventoryC0 == Trade;
+        int to = trade.FindFree(back);
+        if (to >= 0 && TransactionC4!.Start(InventoryC0, slot, count, true, back ? Hold : Trade, to)) trade.Keep(back, to);
     }
 
     /// <summary>In 005A0740, from 005A095A on. As in retail the ware that is bought is the chosen one, which a press on it made it.</summary>
@@ -355,6 +372,9 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
         ShowSelectedC8();
         return TransactionC4!.Start(InventoryC0, slot, count, all, to, toSlot);
     }
+
+    /// <summary>Not in the original client: <see cref="DropInto"/> would begin with that slot now.</summary>
+    internal bool MayDrop(int slot, int pressed) => !IsMoving && Items.Items54.GetItemId(slot) is not (-1 or -2) && CountToMove(slot, pressed) != 0;
 
     /// <summary>How many: one, or the rounds in the slot, or, when there are none, the items.</summary>
     private int CountToMove(int slot, int pressed)

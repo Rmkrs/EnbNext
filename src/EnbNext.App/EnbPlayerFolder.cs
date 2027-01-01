@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using EnbNext.Engine;
+using EnbNext.Installation;
 using EnbNext.RetailRender;
 
 namespace EnbNext.App;
@@ -20,7 +21,6 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
     private static readonly TimeSpan LongAgo = TimeSpan.FromDays(1), AtStart = TimeSpan.FromSeconds(5), InPlay = TimeSpan.FromMilliseconds(40), Again = TimeSpan.FromSeconds(2), OtherClients = TimeSpan.FromSeconds(1);
     internal static readonly TimeSpan ClockStep = TimeSpan.FromMilliseconds(50);
 
-    internal enum Found { Nothing, Whole, Held }
     private enum Basis
     {
         /// <summary>What the client read, or wrote last.</summary>
@@ -77,12 +77,9 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
         _installation = installation;
         _post = post ?? EnbFileWriteQueue.Post;
         _later = later ?? (static work => _ = Task.Delay(Again).ContinueWith(_ => work(), TaskScheduler.Default));
-        _mutex = "EnbNext-player-" + Hash(Directory);       // all clients of the player
+        _mutex = "EnbNext-player-" + EnbDisk.Hash(Directory);       // all clients of the player
         CleanUp();
     }
-
-    internal static string Hash(string path)
-        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(OperatingSystem.IsWindows() ? path.ToUpperInvariant() : path)), 0, 4);
 
     /// <summary>Whether it is the name of a file and no more: only such a one is ever kept here.</summary>
     internal static bool IsPlain(string name) => name.Length > 0 && name.AsSpan().IndexOfAny("/\\:*?\"<>|") < 0 && name.AsSpan().Trim(". ").Length == name.Length;
@@ -97,7 +94,7 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
             foreach (string path in System.IO.Directory.EnumerateFiles(Directory))
                 if (name.Equals(Path.GetFileName(path), StringComparison.OrdinalIgnoreCase)) return Path.GetFileName(path);
         }
-        catch (Exception ex) when (IsOfTheDisk(ex)) { }
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
         return name;
     }
 
@@ -191,7 +188,7 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
     private bool LookOnce(string name, string path, TimeSpan patience, out byte[]? bytes, out Exception? why)
     {
         why = null;
-        var stamp = Stamp(path);
+        var stamp = EnbDisk.Stamp(path);
         lock (_gate)
             if (_seen.TryGetValue(name, out var seen) && seen.Stamp == stamp)
             {
@@ -199,39 +196,11 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
                 return true;
             }
         var asked = DateTime.UtcNow;
-        if (Look(path, patience, out bytes, out why, Opened) == Found.Held) return false;
+        if (EnbDisk.Look(path, patience, out bytes, out why, Opened) == EnbDisk.Found.Held) return false;
         // The clock of the files goes in steps: one that was written just now can be written once more and have the same date.
         if (stamp != default && asked - stamp.Item1 > ClockStep)
             lock (_gate) _seen[name] = (stamp, bytes);
         return true;
-    }
-
-    // Bytes only of a whole one. Open for no longer than the reading takes: retail cannot write while anybody has the file open.
-    internal static Found Look(string path, TimeSpan patience, out byte[]? bytes, out Exception? why, Action<string>? opened = null)
-    {
-        bytes = null;
-        why = null;
-        var since = System.Diagnostics.Stopwatch.StartNew();
-        while (true)
-        {
-            try
-            {
-                byte[] all;
-                using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                {
-                    opened?.Invoke(path);
-                    all = new byte[file.Length];
-                    file.ReadExactly(all);
-                }
-                if (all.AsSpan().IndexOfAnyExcept((byte)0) < 0) return Found.Nothing;
-                bytes = all;
-                return Found.Whole;
-            }
-            catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return Found.Nothing; }
-            catch (Exception ex) when (IsOfTheDisk(ex)) { why = ex; }
-            if (since.Elapsed >= patience) return Found.Held;
-            Thread.Sleep(5);
-        }
     }
 
     private void Tell(string name, Exception why)
@@ -241,24 +210,6 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
     }
 
     internal static readonly TimeSpan Scanned = TimeSpan.FromMilliseconds(200);
-
-    /// <summary>A scanner opens each new file as soon as it is closed. It would have it open behind the move too, and retail, which lets nobody else open a file it writes, would be refused as long (measured: up to 17 ms; behind this wait one).</summary>
-    internal static void UntilFree(string path, TimeSpan patience)
-    {
-        var since = System.Diagnostics.Stopwatch.StartNew();
-        while (true)
-            try
-            {
-                using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) return;
-            }
-            catch (Exception ex) when (IsOfTheDisk(ex))
-            {
-                if (since.Elapsed >= patience) return; // the move goes all the same
-                Thread.Sleep(1);
-            }
-    }
-
-    internal static bool IsOfTheDisk(Exception ex) => ex is IOException or UnauthorizedAccessException or System.Security.SecurityException;
 
     /// <summary>The whole file as this client wants it: only what it changes goes in.</summary>
     internal void Write(string name, byte[] bytes)
@@ -296,7 +247,7 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
                 Tell(name, ex);
                 return false;
             }
-            catch (Exception ex) when (IsOfTheDisk(ex))
+            catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex))
             {
                 if (i < Tries)
                 {
@@ -353,7 +304,7 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
         catch (AbandonedMutexException) { }     // a client ended in the middle: the file is the old one, whole
         try
         {
-            var stamp = Stamp(path);
+            var stamp = EnbDisk.Stamp(path);
             if (!LookOnce(name, path, TimeSpan.Zero, out byte[]? now, out var why)) throw new IOException("Another program holds it.", why);
             // A page of the captain's log (player%d_log-%d.ini) is one text, whose lines have numbers: two texts put together would be neither. The last one that is written stays, whole.
             bool ini = name.EndsWith(".ini", StringComparison.OrdinalIgnoreCase) && !name.Contains("_log-", StringComparison.OrdinalIgnoreCase);
@@ -371,15 +322,15 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
                     file.Flush(true);
                 }
                 Written?.Invoke(unfinished);
-                UntilFree(unfinished, Scanned);
+                EnbDisk.UntilFree(unfinished, Scanned);
                 Replacing?.Invoke(name);
                 // Retail knows nothing of the mutex: what it wrote meanwhile is read first.
-                if (Stamp(path) != stamp) throw new IOException("It was written meanwhile.");
+                if (EnbDisk.Stamp(path) != stamp) throw new IOException("It was written meanwhile.");
                 File.Move(unfinished, path, true);
             }
             catch
             {
-                try { File.Delete(unfinished); } catch (Exception ex) when (IsOfTheDisk(ex)) { }
+                try { File.Delete(unfinished); } catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
                 throw;
             }
         }
@@ -403,12 +354,6 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
         }
     }
 
-    internal static (DateTime, long) Stamp(string path)
-    {
-        var file = new FileInfo(path);
-        return file.Exists ? (file.LastWriteTimeUtc, file.Length) : default;
-    }
-
     // What a client that ended halfway left; not what another one writes now.
     private void CleanUp()
     {
@@ -418,6 +363,6 @@ internal sealed class EnbPlayerFolder : IEnbFileFactory
             foreach (string path in System.IO.Directory.GetFiles(Directory, "*" + Unfinished))
                 if (DateTime.UtcNow - File.GetLastWriteTimeUtc(path) > LongAgo) File.Delete(path);
         }
-        catch (Exception ex) when (IsOfTheDisk(ex)) { }
+        catch (Exception ex) when (EnbDisk.IsOfTheDisk(ex)) { }
     }
 }

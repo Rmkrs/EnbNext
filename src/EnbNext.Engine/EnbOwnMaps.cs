@@ -103,8 +103,11 @@ internal sealed class EnbOwnMaps
 /// <summary>Not in the original client: what both maps have: the map at the left and beside it a panel with the title, a line to find something by its name, what is shown, and the route.</summary>
 internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage(desk)
 {
-    /// <summary>Its places: the map; the cross; what was found, by its row; the wiki, by the sector; the see-through ground; the route away; the corner.</summary>
-    internal const int Map = 1, Exit = 2, Match = 3, Wiki = 4, SeesThrough = 5, ClearRoute = 6, Sizing = 7;
+    /// <summary>Its places: the map; the cross; what was found, by its row; the wiki, by the sector; the slider of the background; the route away; the corner.</summary>
+    internal const int Map = 1, Exit = 2, Match = 3, Wiki = 4, Background = 5, ClearRoute = 6, Sizing = 7;
+
+    /// <summary>How solid the background is at the start.</summary>
+    internal const double AtFirst = .59;
 
     private const int MostMatches = 6;
 
@@ -116,7 +119,14 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     private readonly List<Found> _known = [];
     private readonly List<string> _lines = [];
     private readonly char[] _letters = new char[96];
-    private bool _seesThrough = true, _findOpen, _wasTyping, _right, _held, _drags, _isNew, _isLate, _sizes, _sizing;
+    // So long after the last turn of the wheel the background is kept, in milliseconds.
+    private const uint StillFor = 500;
+
+    private double _solid = AtFirst;
+    private bool _isUnkept;
+    private uint _solidSince;
+    private EnbUiRect _track;
+    private bool _findOpen, _wasTyping, _right, _held, _drags, _isNew, _isLate, _sizes, _sizing;
     private uint _pulseAt;
     private int _zooms;
     private ushort _zoomKey;
@@ -132,13 +142,13 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     /// <summary>The map itself on the screen, on whole pixels.</summary>
     internal EnbUiRect Content { get; private set; }
 
-    /// <summary>The game is seen through the map.</summary>
-    public bool IsSeenThrough => _seesThrough;
+    /// <summary>How solid the background of the map is: 0, only the game is seen behind it, to 1, the frame of the Modern UI.</summary>
+    public double Solid => _solid;
 
     /// <summary>A choice of the legend is another one: to be kept.</summary>
     public Action? ChoiceChanged;
 
-    protected void RestoreGround(bool seesThrough) => _seesThrough = seesThrough;
+    protected void RestoreGround(double solid) => _solid = Math.Clamp(solid, 0, 1);
 
     internal EnbOwnTextBox Search => Find;
     internal IEnumerable<string> FoundNames => Matches.Select(m => m.Name);
@@ -260,6 +270,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
 
     protected override void Closed()
     {
+        KeepSolid();
         // It opens clean.
         Find.Editor.Text = "";
         ForgetFound();
@@ -280,6 +291,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     protected override bool HasChanged()
     {
         uint now = Desk.Clock();
+        if (_isUnkept && Held.Part != Background && now - _solidSince >= StillFor) KeepSolid();
         var routes = Maps.Routes;
         var state = new State(routes?.Galaxy, routes?.CurrentSector(), routes?.Destination, routes?.Status ?? "", routes?.Route, routes?.Restriction ?? "", Maps.PlansRoutes, Maps.OpenWiki is not null);
         bool changed = state != _state;
@@ -336,10 +348,13 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         Place(Body, 0, bounds);
         PutMap(content);
         Place(Map, 0, content);
-        if (_seesThrough)
+        if (_solid < 1)
         {
             double edge = 1 / Desk.Scale;
-            Picture(EnbModernIcons.Fill(new(.01f, .02f, .06f), 150), map);
+            // On its way to solid it takes on the colour of the frame, which then comes without a leap.
+            float blue = (float)Math.Max(0, (_solid - AtFirst) / (1 - AtFirst));
+            Picture(EnbModernIcons.Fill(new(.01f + .11f * blue, .02f + .14f * blue, .06f + .24f * blue), (byte)(_solid * 255)), map);
+            // Its edge is seen however thin the ground is.
             var rim = EnbModernIcons.Fill(new(.45f, .58f, .9f), 200);
             Picture(rim, new(map.X, map.Y, map.Width, edge));
             Picture(rim, new(map.X, map.Bottom - edge, map.Width, edge));
@@ -484,7 +499,47 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         Press(Wiki, (int)sector, name + " on the wiki", "Open the Net-7 Wiki page of " + name + ".");
     }
 
-    protected void SeeThroughChoice() => Choice(SeesThrough, 0, "See-through", _seesThrough, false, "Show the game through the map, or give it a solid background.");
+    protected void BackgroundChoice()
+    {
+        if (!Fits(RowHeight)) return;
+        const string label = "Background";
+        double u = Unit, names = Math.Ceiling(Measure(label, Letters)) + 12 * u, value = Math.Round(44 * u);
+        var row = new EnbUiRect(_left, Snap(_y), _wide, RowHeight);
+        Say(label, row with { Width = names }, Plain, Letters);
+        SliderAt(Background, 0, row, row.X + names, row.Width - names - value, _solid, tip: "How solid the background of the map is. The lower, the more of the game is seen through it.");
+        Text(Math.Round(_solid * 100).ToString(CultureInfo.InvariantCulture) + "%", new(row.Right - value, row.Y, value, row.Height), Plain, Letters, 2);
+        _y += RowHeight;
+    }
+
+    // In whole per cent. It is seen at once, and kept when it is done: keeping it writes a file.
+    private void SetSolid(double solid)
+    {
+        solid = Math.Round(Math.Clamp(solid, 0, 1) * 100) / 100;
+        if (solid == _solid) return;
+        (_solid, _isUnkept, _solidSince) = (solid, true, Desk.Clock());
+        Dirty();
+    }
+
+    private void KeepSolid()
+    {
+        if (!_isUnkept) return;
+        _isUnkept = false;
+        ChoiceChanged?.Invoke();
+    }
+
+    // The loading map comes: no release follows a press from before it.
+    internal override void Rest(bool first)
+    {
+        KeepSolid();
+        base.Rest(first);
+    }
+
+    /// <summary>The Modern UI goes, or the game ends, which may have taken the window away already.</summary>
+    internal new void Leave()
+    {
+        KeepSolid();
+        base.Leave();
+    }
 
     /// <summary>What stands there without a route; the button under it.</summary>
     protected abstract string NoRoute { get; }
@@ -576,6 +631,12 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         _sizes = part == Sizing && !right;
         _sizing = false;
         if (_sizes) _sizeFrom = new(SizeNow.Width, SizeNow.Height);
+        if (part == Background && !right)
+        {
+            foreach (var hit in Hits) if (hit.Part == Background) _track = hit.Bounds;
+            SetSolid(Along(_track, PressPoint));
+            Desk.Sound?.Invoke("slider_bar_1.wav");
+        }
         if (part != Map) return;
         if (_isLate) EndClick();
         (_held, _right, _drags, _isNew) = (true, right, false, true);
@@ -585,6 +646,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
 
     protected override void Dragged(int part, int index, EnbUiPoint from, EnbUiPoint to)
     {
+        if (part == Background && !PressedRight) SetSolid(Along(_track, to));
         if (part == Map)
         {
             // A click with a hand that is not quite still is no drag: it is for what lay under the mouse when the button went down.
@@ -614,6 +676,11 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
             else EndClick();
             return true;
         }
+        if (part == Background)
+        {
+            KeepSolid();
+            return true;
+        }
         if (part != Sizing) return false;
         if (_sizing && KeptSize is { } size) Desk.Places?.Resized(Name, size);
         _sizes = _sizing = false;
@@ -627,17 +694,17 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         Dirty();
     }
 
-    protected override void Wheel(int part, int index, int by) => Zoom(by * .1f);
+    protected override void Wheel(int part, int index, int by)
+    {
+        if (part == Background) SetSolid(_solid + Math.Sign(by) * .01);
+        else Zoom(by * .1f);
+    }
 
     protected override void Click(int part, int index, bool right)
     {
         switch (part)
         {
             case Exit: Close(); break;
-            case SeesThrough:
-                _seesThrough = !_seesThrough;
-                ChoiceChanged?.Invoke();
-                break;
             case ClearRoute: Maps.Routes?.Choose(null); break;
             case Wiki:
                 if (WikiName(Maps.Routes, (uint)index) is { } name) Maps.OpenWiki?.Invoke(name);
@@ -729,10 +796,10 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
     internal Action? OpenGalaxy;
 
     /// <summary>The choices kept in Next's preferences.</summary>
-    public void Restore(int names, bool coordinates, bool seesThrough)
+    public void Restore(int names, bool coordinates, double solid)
     {
         (_view.Names, _coordinates) = (names, coordinates);
-        RestoreGround(seesThrough);
+        RestoreGround(solid);
         Dirty();
     }
 
@@ -867,7 +934,7 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
         }
         Space(6);
         Choice(Coordinates, 0, "Show coordinates", _coordinates, false, "Show the position under the pointer (or of the object there) beside the pointer.");
-        SeeThroughChoice();
+        BackgroundChoice();
         Space(4);
         // It stays lit until the next click on the map, which places the marker (EnbNextMapMarks).
         if (_marks) Press(AddMarker, 0, _adding ? "Click the map to place it" : "Add map marker", EnbNextMapMarks.AddTip, _adding);

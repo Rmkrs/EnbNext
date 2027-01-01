@@ -286,9 +286,11 @@ public sealed unsafe class NextSkillDragTests : IDisposable
         Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
     });
 
-    /// <summary>"Net-7 Wiki" in the menu Help opens the wiki at its first page.</summary>
-    [InstalledRetailFact(windowsOnly: true)]
-    public void TheMenuHelpOpensTheWiki() => EnbHostLoopTests.Alone(server =>
+    /// <summary>"Net-7 Wiki" in the menu Help opens the wiki at its first page, "Net-7 Database" the items of the database.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData("Net-7 Wiki", "https://net7wiki.bmsite.net/")]
+    [InlineData("Net-7 Database", "https://www.net-7.org/#database/items")]
+    public void TheMenuHelpOpensThePagesOfNet7(string label, string first) => EnbHostLoopTests.Alone(server =>
     {
         using var elsewhere = EnbTestOwnPlaces.At(Path.Combine(Path.GetTempPath(), "enbnext-wiki")); // the pages of the browser have a folder there
         using var client = Start(server);
@@ -297,19 +299,20 @@ public sealed unsafe class NextSkillDragTests : IDisposable
         var modern = client.Own.Things!.Modern!;
         var desk = client.Own.Things.Desk;
         List<Uri> pages = [];
-        modern.Wiki.Browser = (address, profile, query) =>
+        EnbOwnSite site = label == "Net-7 Wiki" ? modern.Wiki : modern.Database;
+        site.Browser = (address, profile, query) =>
         {
             pages.Add(address);
             return new EnbBrowserLinksTests.Page(address, profile, query);
         };
         hands.Heard();
         hands.Click(modern.Screen.Buttons, modern.Screen.Buttons.Hits.Single(static h => h.Index == (int)EnbOwnButton.Help));
-        var entry = Assert.Single(desk.Menu.Entries, static e => e.Label == "Net-7 Wiki");
+        var entry = Assert.Single(desk.Menu.Entries, e => e.Label == label);
         hands.Move(desk, entry.Bounds.Center);
         hands.Button(true);
         hands.Button(false);
-        hands.UntilHeard(() => modern.Wiki.IsOpen, "the wiki");
-        Assert.Single(pages);
+        hands.UntilHeard(() => site.IsOpen, label);
+        Assert.Equal(first, Assert.Single(pages).AbsoluteUri);
         Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
     });
 }

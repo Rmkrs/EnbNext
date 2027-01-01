@@ -37,7 +37,7 @@ internal sealed class EnbOwnScreen
         (((IEnbInterfaceClient)_client).View1350 as EnbStationView)?.Buffs1AC?.SetUnseen(on);
     }
 
-    public EnbOwnScreen(EnbOwnDesk desk, EnbSClient client, EnbOwnThingsHost host, EnbOwnChat chat, EnbOwnWiki wiki, EnbOwnCatalogueWindow items, EnbOwnMusicWindow music, EnbOwnMultiboxMenu multibox)
+    public EnbOwnScreen(EnbOwnDesk desk, EnbSClient client, EnbOwnThingsHost host, EnbOwnChat chat, EnbOwnWiki wiki, EnbOwnDatabase database, EnbOwnCatalogueWindow items, EnbOwnMusicWindow music, EnbOwnMultiboxMenu multibox)
     {
         (_desk, _client, _chat, _items, _music, _multibox) = (desk, client, chat, items, music, multibox);
         var person = chat.Person;
@@ -53,6 +53,7 @@ internal sealed class EnbOwnScreen
             Chosen = Press,
             Commands = chat.Commands.Show,
             Wiki = () => wiki.OpenHome(),
+            Database = () => database.OpenHome(),
             Support = () => Choose("Self Help"u8), // the page of the support
             Report = () => _client.OwnCommands?.Run("/report"u8),
             SaveBox = () => _client.OwnCommands?.Run("/blackbox"u8),

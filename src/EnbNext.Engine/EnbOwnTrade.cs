@@ -23,9 +23,7 @@ internal sealed unsafe class EnbOwnTrade(EnbOwnDesk desk, Func<EnbPlayerTradeWin
     private object _about = new();
 
     /// <summary>The trade of the view that is shown: that of the station or of the sector.</summary>
-    public EnbOwnTrade(EnbOwnDesk desk, EnbSClient client, EnbOwnInventory hold) : this(desk, () => Of(client), hold) { }
-
-    private static EnbPlayerTradeWindow? Of(IEnbPacketSClient client) => IEnbPacketSClient.IsInAvatarPresentationMode(client) ? (client.CockpitView135C as EnbStationView)?.Trade1A4 : client.MainView1354?.Interface1E4 as EnbPlayerTradeWindow;
+    public EnbOwnTrade(EnbOwnDesk desk, EnbSClient client, EnbOwnInventory hold) : this(desk, () => client.ShownTrade, hold) { }
 
     public override string Name => "Trade";
     private EnbPlayerTradeWindow? Theirs => find() is { Open7C: true } window ? window : null;

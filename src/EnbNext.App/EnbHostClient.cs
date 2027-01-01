@@ -7,6 +7,7 @@ using EnbNext.Rendering.OpenGL;
 using EnbNext.RetailRender;
 using SDL;
 using SkiaSharp;
+using EnbNext.Installation;
 
 namespace EnbNext.App;
 
@@ -98,7 +99,7 @@ internal sealed record EnbHostSetup
     public required string PictureFolder { get; init; }
     /// <summary>tutorial.dat beside client.exe: retail makes it when a character enters the game (006AD3E0). Only read here; Next keeps the same in its startup.json.</summary>
     public required string TutorialFile { get; init; }
-    /// <summary>EnbHostFiles.OwnFolderFor.</summary>
+    /// <summary>EnbOwnPlaces.OfGame.</summary>
     public string? OwnFolder { get; init; }
     /// <summary>EnbThumbnailFiles.DefaultFolder: what is worked out of the packages of the game; null: worked out at each start.</summary>
     public string? ThumbnailFolder { get; init; }
@@ -203,7 +204,7 @@ internal sealed unsafe class EnbHostClient : IEnbClientHost, IEnbKernelSystem, I
     public EnbHostClient(IEnbHostSurface surface, EnbHostSetup setup)
     {
         (_surface, _setup) = (surface, setup);
-        _kept = setup.Preferences.Read();
+        _kept = Fulfilled(setup.Preferences);
         _launch = setup.Launch;
         if (setup.Group is { } group) group.LogIn = LogIn;
         _window = new EnbHostWindow(surface.Display, _kept, static () => Environment.TickCount64);
@@ -378,6 +379,17 @@ internal sealed unsafe class EnbHostClient : IEnbClientHost, IEnbKernelSystem, I
         _scene = new EnbNextScenePicture(_surface.Card.Gl, device) { Options = _kept.EnhancedGraphics ?? EnbNext.Rendering.EnbEnhancedGraphicsOptions.Default, Told = Say };
     }
 
+    // What was chosen before EnbNext was there is so from the first picture, and stands in the file before anything else reads it.
+    private static EnbStartupPreferences Fulfilled(EnbStartupPreferencesFile file)
+    {
+        var kept = file.Read();
+        if (kept.QuickSetup is not { Wish: not null } setup) return kept;
+        var (done, quality, graphics) = EnbNextQuickSetup.Fulfil(setup, kept.QualityOfLife ?? new(), kept.EnhancedGraphics ?? EnbNext.Rendering.EnbEnhancedGraphicsOptions.Default);
+        var now = kept with { QuickSetup = done, QualityOfLife = done.IsModern ? quality : kept.QualityOfLife, EnhancedGraphics = done.IsModern ? graphics : kept.EnhancedGraphics };
+        file.Write(now); // one that is held gets it with the next thing that changes, or at the next start
+        return now;
+    }
+
     internal EnbHostFirstStart? FirstStart { get; private set; }
 
     // Before there is an input: where the window is and whether it is in front. Keys and the mouse have nobody yet.
@@ -430,7 +442,8 @@ internal sealed unsafe class EnbHostClient : IEnbClientHost, IEnbKernelSystem, I
 
     private void LoginMade(EnbLoginTask login)
     {
-        BeginLaunch(login);
+        // When it was made with the login window, for an update was still looked for, LogInLater begins it; also when that has ended since.
+        if (login.Mode24 == EnbLoginTask.ModeLogsIn) BeginLaunch(login);
         bool again = _hadLogin;
         _hadLogin = true;
         if (_login is { } own) Contain("Next's own at the login", () => own.Begin(login, again));

@@ -60,6 +60,7 @@ public sealed class EnbOwnLayoutTests(ITestOutputHelper output)
         ("EnbOwnVendor", NoneToday),
         ("EnbOwnWebPage", NoneToday),
         ("EnbOwnWiki", NoneToday),
+        ("EnbOwnDatabase", NoneToday),
     ];
 
     private static IEnumerable<Type> Windows => typeof(EnbOwnWindow).Assembly.GetTypes().Where(static t => !t.IsAbstract && t.IsSubclassOf(typeof(EnbOwnWindow)));

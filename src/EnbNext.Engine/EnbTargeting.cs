@@ -26,7 +26,7 @@ public enum EnbTargetKinds
 /// <summary>The choice of a target (0x14 bytes, vtable 00B07134 over 00B07008; target_find.cpp 00B9F7D4): the next or the one before of all that can be a target, by how far they are from the player, or the
 /// nearest of a kind. The server is asked for the target; what the scanner shows is what it answers. The sclient has one, at its +0x12A4. Its +0xC is 0 and nothing reads it. 007C4A80 and 007C61D0 are
 /// reached by nothing.</summary>
-public sealed unsafe class EnbTargeting
+public sealed unsafe partial class EnbTargeting
 {
     private const uint File = 0x00B9F7D4;
 
@@ -56,27 +56,27 @@ public sealed unsafe class EnbTargeting
     public void SelectNext()
     {
         Filter08 = EnbTargetKinds.None;
-        SelectNextOfKind();
+        SubmitChosen(FindNext(_client04.GetMainViewTarget()));
     }
 
     /// <summary>ExecutePreviousTarget 007C6220 over 007C40E0.</summary>
     public void SelectPrevious()
     {
         Filter08 = EnbTargetKinds.None;
-        SelectPreviousOfKind();
+        SubmitChosen(FindPrevious(_client04.GetMainViewTarget()));
     }
 
     /// <summary>ExecuteNextContextTarget 007C6250 over 007C4210: of the kind that was chosen last.</summary>
-    public void SelectNextOfKind() => Submit(FindNext(_client04.GetMainViewTarget()));
+    public void SelectNextOfKind() => SubmitOfKind(true);
 
     /// <summary>ExecutePreviousContextTarget 007C6280 over 007C4240.</summary>
-    public void SelectPreviousOfKind() => Submit(FindPrevious(_client04.GetMainViewTarget()));
+    public void SelectPreviousOfKind() => SubmitOfKind(false);
 
     /// <summary>ExecuteTargetNearestPlayer 007C4270: the second of the players, for the nearest is the player's own ship.</summary>
     public void SelectNearestPlayer()
     {
-        Filter08 = EnbTargetKinds.Player;
-        Submit(FindNext(FindNext(null)));
+        Want(Filter08 = EnbTargetKinds.Player);
+        SubmitChosen(FindNext(FindNext(null)));
     }
 
     /// <summary>ExecuteTargetNearestHostileAttacking 007C42B0 (<see cref="EnbTargetKinds.Attacking"/>), ExecuteTargetNearestEnemyMob 007C42E0 (<see cref="EnbTargetKinds.Enemy"/>),
@@ -84,15 +84,15 @@ public sealed unsafe class EnbTargeting
     /// ExecuteTargetNearestObject 007C4370 (<see cref="EnbTargetKinds.Object"/>).</summary>
     public void SelectNearest(EnbTargetKinds kind)
     {
-        Filter08 = kind;
-        Submit(FindNext(null));
+        Want(Filter08 = kind);
+        SubmitChosen(FindNext(null));
     }
 
     /// <summary>TargetGroupMemberByIndex 007C43A0(index) (RET 4; raw): one of the group. A number of 5 and above is reported (00B9F7AC, line 0xB5). Without a group, and for a place in it that
     /// is empty, nothing; one who is not in the sector: no target.</summary>
     public void SelectGroupMember(uint index)
     {
-        Filter08 = EnbTargetKinds.Group;
+        Want(Filter08 = EnbTargetKinds.Group);
         if (index >= 5)
         {
             EnbRetailReport.ReportFailIfTriggered(0x00B9F7AC, File, 0xB5);
@@ -101,21 +101,21 @@ public sealed unsafe class EnbTargeting
         var group = _client04.FindGroup();
         if (group == null || index >= group->Members.End - group->Members.Begin) return;
         uint id = (uint)((EnbGroupMemberAuxData*)group->Members.Begin[index])->GameID.Value;
-        if (id != 0) Submit(_client04.FindClientObjectByObjectId(id));
+        if (id != 0) SubmitChosen(_client04.FindClientObjectByObjectId(id));
     }
 
     /// <summary>ExecuteTargetSelf 007C44B0 (raw): the player's object, with its group as the kind when there is one.</summary>
     public void SelectSelf()
     {
         Filter08 = _client04.IsInGroup() ? EnbTargetKinds.Group : EnbTargetKinds.Player;
-        Submit(_client04.GetPlayerObject());
+        SubmitChosen(_client04.GetPlayerObject());
     }
 
     /// <summary>TargetingSelectObject 007C44F0(object) (RET 4): that object, and its kinds from now on; null: none, and the kind stays.</summary>
     public void Select(EnbClientGameObject? obj)
     {
         if (obj != null) Filter08 = GetKinds(obj);
-        Submit(obj);
+        SubmitChosen(obj);
     }
 
     /// <summary>vt+4, SubmitTargetSelection 007C62B0(object) (RET 4; raw): the server is asked for it, with the ids of the player and of the object, 0 for none. What is the target already is not
@@ -200,7 +200,7 @@ public sealed unsafe class EnbTargeting
                 EnbRetailReport.ReportAssertionFailure(0x00B9E6AC, File, 0xED);
                 continue;
             }
-            if (!obj.CanBeTargeted() || Filter08 != EnbTargetKinds.None && (GetKinds(obj) & Filter08) != Filter08) continue;
+            if (!obj.CanBeTargeted() || !(_isStrictStep ? IsAlike(obj) : Filter08 == EnbTargetKinds.None || (GetKinds(obj) & Filter08) == Filter08)) continue;
             found.Append(new Candidate { Object = obj.Address, Distance = EnbClientDistance.BetweenSurfacesSquared(player, obj) });
         }
         Sort(found.First, found.Last);

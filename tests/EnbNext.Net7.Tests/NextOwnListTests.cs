@@ -54,7 +54,7 @@ public sealed class NextOwnListTests
         S46 NextModernOptionsWindowTests.EachCategoryIsAsToday
         S47 NextModernLocalTests.TheObjectsRoundTheShipAreAsToday NextModernLocalTests.AClickDoesWhatItDoesToday
         S48 NextModernCatalogueTests.ItIsAsToday NextCatalogueAndMusicProgramTests.TheCatalogueOpensWithItsItems
-        S49 NextModernLogTests.TheWikiIsAsToday NextSkillDragTests.TheMenuHelpOpensTheWiki
+        S49 NextModernLogTests.TheWikiIsAsToday NextSkillDragTests.TheMenuHelpOpensThePagesOfNet7
         S50 NextModernMusicTests.ItIsAsToday NextModernMusicTests.TheSameClicksDoTheSame
         S51 NextModernMapTests.TheSectorMapIsAsToday NextModernGalaxyTests.TheGalaxyIsAsToday
         S52 NextModernStationMapTests.ItIsAsToday NextModernStationMapTests.AClickWalksThere
@@ -72,6 +72,10 @@ public sealed class NextOwnListTests
         S64 NextModernVaultTests.TheVaultLooksAsTodays
         S65 NextModernVendorTests.TheVendorLooksAsTodays
         S66 NextModernVendorTests.TheSameClicksOnTheVendorDoTheSame
+        S67 EnbTargetingTests.StrictlyEachKindIsByItself EnbTargetingTests.StrictlyTheNextIsNeverTheAsteroidThatIsJustMinedOut EnbStrictTargetingRecordedTests
+        S68 EnbTradeWindowTests.AClickWithAKeyPutsItIntoTheTrade NextModernTradeTests.AClickWithAKeyPutsItIntoTheTrade
+        S69 EnbWarpTunnelTests
+        S70 NextModernLogTests.TheDatabaseHasAWindow NextSkillDragTests.TheMenuHelpOpensThePagesOfNet7
         K01 NextKeysTests.TheyHaveTodaysKeys NextKeysTests.TheyAreSavedAsToday
         K02 NextKeysTests.TheyHaveTodaysKeys
         K03 EnbHostMessagesTests.ThePointerIsShownWhereRetailShowsItAndNeverLocked

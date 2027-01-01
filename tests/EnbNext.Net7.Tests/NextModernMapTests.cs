@@ -199,7 +199,7 @@ public sealed unsafe class NextModernMapTests : IDisposable
         {
             EnbOwnGalaxyMap.View when Data is not null => index == 0 ? "mmap/view/3d" : "mmap/view/schematic", EnbOwnGalaxyMap.Home when Data is not null => "mmap/home", EnbOwnGalaxyMap.PlanFound when Data is not null => "mmap/plotfound",
             EnbOwnWindow.Nothing or EnbOwnMap.Map => null, EnbOwnWindow.Body => "mmap/title", EnbOwnWindow.Line => "mmap/find", EnbOwnMap.Exit => "mmap/close", EnbOwnMap.Match => "mmap/match/" + index, EnbOwnMap.Wiki => "mmap/wiki/" + index,
-            EnbOwnMap.SeesThrough => "mmap/seethrough", EnbOwnMap.ClearRoute => "mmap/clearroute", EnbOwnMap.Sizing => "mmap/resize", EnbOwnSectorMap.Kind => "mmap/names/" + index, EnbOwnSectorMap.Coordinates => "mmap/coords",
+            EnbOwnMap.Background => "mmap/background", EnbOwnMap.ClearRoute => "mmap/clearroute", EnbOwnMap.Sizing => "mmap/resize", EnbOwnSectorMap.Kind => "mmap/names/" + index, EnbOwnSectorMap.Coordinates => "mmap/coords",
             EnbOwnSectorMap.ToGalaxy => "mmap/togalaxy", EnbOwnSectorMap.AddMarker => "mmap/marker", _ => "?" + part,
         };
         private static bool IsRing(EnbInterfaceTextElement e, Rect map) => e.Texture.Width == e.Texture.Height && e.Texture.Width > 4 && e.Bounds.Center.X < map.Right;
@@ -374,8 +374,8 @@ public sealed unsafe class NextModernMapTests : IDisposable
     public void AClickOnThePanelDoesWhatItDoesToday() => With(1.25, both =>
     {
         both.Open();
-        var kept = new List<(int, bool, bool)>();
-        both.Map.ChoiceChanged = () => kept.Add((both.Map.ShownNames, both.Map.ShowsCoordinates, both.Map.IsSeenThrough));
+        var kept = new List<(int, bool, double)>();
+        both.Map.ChoiceChanged = () => kept.Add((both.Map.ShownNames, both.Map.ShowsCoordinates, both.Map.Solid));
         void Do(string what, int part, int index = 0, bool right = false)
         {
             both.Sounds.Clear();
@@ -390,15 +390,108 @@ public sealed unsafe class NextModernMapTests : IDisposable
         Assert.Equal((0, 0), (both.Map.ShownNames, both.Pip.LabelsC4.Count));
         Do("planets", EnbOwnSectorMap.Kind, 0);
         Do("coordinates", EnbOwnSectorMap.Coordinates);
-        Do("solid", EnbOwnMap.SeesThrough);
+        Do("the background", EnbOwnMap.Background);
         Do("the wiki", EnbOwnMap.Wiki, 1);
         Assert.Equal(["Saturn"], both.Wikis);
         Do("the wiki, the right button", EnbOwnMap.Wiki, 1, true);
         NextFixed.Is((object)both.Wikis);
         Do("the panel", EnbOwnWindow.Body);
-        Assert.Equal((12, (1, true, false)), (kept.Count, kept[^1]));
+        Assert.Equal((12, (1, true, .5)), (kept.Count, kept[^1]));
         both.Click(EnbOwnMap.Exit);
         Assert.Equal(["close 4 True"], both.World.Windows.Said);
+    });
+
+    /// <summary>The background goes with the slider while that is moved, and nothing else of the map does; where the slider was not moved it is as thick as before there was one. It is kept once for each drag and each turning of the wheel, however that ends.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBackgroundGoesWithTheSlider() => With(1, both =>
+    {
+        both.Open();
+        var kept = new List<double>();
+        both.Map.ChoiceChanged = () => kept.Add(both.Map.Solid);
+        // The thickness of the ground; null: the frame of a window.
+        int? Ground()
+        {
+            var map = both.Map.Content;
+            bool IsIt(Rect r) => r.X < map.X && r.Y < map.Y && r.Right > map.Right && r.Bottom > map.Bottom && r.Right < map.Right + 20;
+            var fill = both.Map.Elements.OfType<EnbInterfaceTextElement>().Where(e => IsIt(e.Bounds)).ToList();
+            var frame = both.Map.Elements.OfType<EnbOwnFrame>().Where(f => IsIt(f.Bounds)).ToList();
+            Assert.Equal(1, fill.Count + frame.Count);
+            return fill.Count == 0 ? null : fill[0].Texture.Pixels.Span[0].A;
+        }
+
+        Assert.Equal(150, Ground());
+        var names = both.Names();
+        var track = both.At(EnbOwnMap.Background);
+        double y = track.Center.Y;
+        both.Point(track.Center);
+        Assert.True(both.Put(1));
+        foreach (var (x, solid, ground) in new (double, double, int?)[] { (track.X + track.Width / 4, .25, 63), (track.X - 30, 0, 0), (track.Right + 30, 1, null), (track.Center.X, .5, 127) })
+        {
+            both.Point(new(x, y));
+            Assert.Equal((solid, ground), (both.Map.Solid, Ground()));
+            Assert.Empty(kept);
+            Assert.Equal(names, both.Names());
+        }
+
+        Assert.True(both.Put(1, 0x1000));
+        both.Pass();
+        Assert.Equal([.5], kept);
+        both.Point(new(track.X + 3, y));
+        Assert.Equal(.5, both.Map.Solid); // it was let go
+        float zoom = both.Pip.Zoom58;
+        void Turn(int times)
+        {
+            for (int i = 0; i < times; i++)
+            {
+                both.Now += 100;
+                Assert.True(both.Put(0x101));
+                both.Pass();
+            }
+        }
+
+        Turn(7);
+        Assert.Equal(.07, Math.Abs(both.Map.Solid - .5), 6);
+        Assert.Equal(zoom, both.Pip.Zoom58);
+        Assert.Equal([.5], kept);
+        both.Now += 600;
+        both.Pass(5);
+        Assert.Equal([.5, both.Map.Solid], kept);
+
+        // The map closes, or the loading map comes, before the wheel is still and while the button is held.
+        void Ends(Action begins, Action ends)
+        {
+            kept.Clear();
+            begins();
+            Assert.Empty(kept);
+            ends();
+            Assert.Equal([both.Map.Solid], kept);
+            both.Put(1, 0x1000);
+            if (!both.Map.IsOpen) both.World.Window.Open();
+            both.Now += 600;
+            both.Pass(3);
+            Assert.Single(kept);
+            both.Point(new(track.X + 3, y));
+        }
+
+        void Drag()
+        {
+            both.Point(new(track.X + 3, y));
+            Assert.True(both.Put(1));
+            both.Point(new(track.X + track.Width / 3, y));
+        }
+
+        void Close()
+        {
+            both.World.Window.Close();
+            both.Pass();
+            Assert.False(both.Map.IsOpen);
+        }
+
+        void Load() => ((IEnbOwnWindow)both.Map).Rests(true);
+        Ends(Drag, Close);
+        Ends(() => Turn(1), Close);
+        Ends(Drag, Load);
+        Ends(() => Turn(1), Load);
     });
 
     /// <summary>Dragged, turned larger and smaller, a click on things and on nothing: the same part of the sector is seen, and never what is beside it.</summary>

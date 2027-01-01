@@ -37,7 +37,7 @@ public sealed unsafe class NextModernVaultTests : IDisposable
         (270, 0xD, "Vault Ore", 0, 0x80), (271, 0xE, "Zeta Beam", 2, 0), (272, 0xE, "Alpha beam", 9, 0), (273, 0xA, "Rounds", 1, 0), (274, 0xB, "Cloak", 3, 0), (275, 2, "Shield", 4, 0), (276, 6, "Engine", 5, 0), (277, 0xD, "Silk", 1, 0x88), (278, 0x12, "Focus", 7, 0),
     ];
 
-    private sealed class Both : IDisposable
+    internal sealed class Both : IDisposable
     {
         public readonly NextModernInventoryTests.Pair Pair;
         public readonly EnbOwnVault Vault;
@@ -75,10 +75,6 @@ public sealed unsafe class NextModernVaultTests : IDisposable
             EnbItemsTestWorld.Set(&item->StackCount, count);
             EnbItemsTestWorld.Set(&item->Structure, -1f);
             EnbItemsTestWorld.Set(&item->Quality, -1f);
-            if (id >= 0)
-            {
-                var t = s_things.Single(t => t.Id == id);
-            }
         }
 
         public void Frames(int count = 4)
@@ -112,6 +108,7 @@ public sealed unsafe class NextModernVaultTests : IDisposable
             EnbOwnItemWindow.ItemSlot => "mvault/slot/" + index,
             EnbOwnVault.KindButton => "mvault/filter",
             EnbOwnVault.SortButton => "mvault/sort",
+            EnbOwnStock.ViewButton => "mvault/view",
             EnbOwnVault.KindList => "mvault/filterFrame",
             EnbOwnVault.Kind => "mvault/filter/" + index,
             EnbOwnVault.Ground => "mvault/grid",
@@ -152,7 +149,7 @@ public sealed unsafe class NextModernVaultTests : IDisposable
         }
     }
 
-    private static void With(Action<Both> body, double scale = 1) => EnbSlotWindowTests.With((rig, world, view) =>
+    internal static void With(Action<Both> body, double scale = 1) => EnbSlotWindowTests.With((rig, world, view) =>
     {
         using var pair = new NextModernInventoryTests.Pair(rig, world, view, scale);
         rig.Said.Clear();

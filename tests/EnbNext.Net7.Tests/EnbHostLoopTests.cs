@@ -1199,7 +1199,7 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
 
             if (recording is not null)
             {
-                // Which key it was is there only when nothing that is typed into has the keys: not Next's own window, not a page.
+                // Which key it was is there only when nothing that is typed into has the keys; of one that goes to a page there is nothing.
                 void Key(int place)
                 {
                     var key = new SDL_Event { type = (uint)SDL_EventType.SDL_EVENT_KEY_DOWN };
@@ -1219,7 +1219,7 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
                 Key(203);
                 client.Browser.Any = false;
                 client.Dispose();
-                Assert.Equal([201u, 0u, 0u], NextRecordingTests.Read(recording.Path!).Where(static x => x.Kind == NextRecording.Kind.Event && BitConverter.ToUInt32(x.What) == (uint)SDL_EventType.SDL_EVENT_KEY_DOWN).Select(static x => BitConverter.ToUInt32(x.What, 20)));
+                Assert.Equal([201u, 0u], NextRecordingTests.Read(recording.Path!).Where(static x => x.Kind == NextRecording.Kind.Event && BitConverter.ToUInt32(x.What) == (uint)SDL_EventType.SDL_EVENT_KEY_DOWN).Select(static x => BitConverter.ToUInt32(x.What, 20)));
                 byte[][] tickets = [.. way.Where(static x => x.Handoff is { Length: >= 0x44 }).Select(static x => x.Handoff![0x30..0x44])];
                 NextRecordingTests.Holds(recording.Path!, way.Sum(static x => x.Frames.Count) + way.Length - 1, tickets, output);
             }

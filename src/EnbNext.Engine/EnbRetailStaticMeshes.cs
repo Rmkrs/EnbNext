@@ -41,7 +41,7 @@ public sealed class EnbRetailStaticMeshes : IDisposable
             // 00442AC0's tail (00442E56..00442E83) registers the emitter, ring and sphere loaders after WW3D init.
             Assets.RegisterGamePrototypeLoaders();
             // Retail's registry wrapper 009D1580 opens HKLM keys (the land's displacement settings 00468120).
-            EnbRegistryClass.LocalMachine = new EnbWindowsRegistryHive();
+            EnbRegistryClass.LocalMachine ??= new EnbWindowsRegistryHive();
         }
         catch
         {

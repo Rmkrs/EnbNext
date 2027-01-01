@@ -13,6 +13,17 @@ public static class EnbOwnPlaces
     /// <summary>Below EnbNext in the local files.</summary>
     public static string Of(params string[] way) => Path.Combine([Local, "EnbNext", .. way]);
 
+    /// <summary>EnbNext/Installations/(the name of the game's folder)-(a number made of its whole path). Null for a user without such a folder.</summary>
+    public static string? OfGame(string game) => OfGame(Local, game);
+
+    /// <param name="local">The player's local files.</param>
+    public static string? OfGame(string local, string game)
+    {
+        if (local.Length == 0) return null;
+        string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(game)), name = Path.GetFileName(root);
+        return Path.Combine(local, "EnbNext", "Installations", (name.Length == 0 ? "game" : name) + "-" + EnbDisk.Hash(root));
+    }
+
     /// <summary>Below EnbNext in his documents.</summary>
     public static string InDocuments(string name) => Path.Combine(Find(Environment.SpecialFolder.MyDocuments), "EnbNext", name);
 

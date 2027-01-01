@@ -5,6 +5,7 @@ using EnbNext.App;
 using EnbNext.Assets;
 using EnbNext.Presentation;
 using EnbNext.RetailRender;
+using EnbNext.Installation;
 
 namespace EnbNext.Net7.Tests;
 
@@ -101,7 +102,7 @@ public sealed class NextOldSettingsTests : IDisposable
 
         // Two clients at once: the other one has done it while this one waited, and the player has changed something since.
         Write();
-        using (var others = new Mutex(false, "EnbNext-own-" + EnbPlayerFolder.Hash(Path.GetFullPath(Old))))
+        using (var others = new Mutex(false, "EnbNext-own-" + EnbDisk.Hash(Path.GetFullPath(Old))))
         {
             others.WaitOne();
             var second = new Thread(() => NextOldSettings.Take(_root, Output, _log.Add)) { IsBackground = true };

@@ -1,6 +1,7 @@
 using EnbNext.Assets;
 using EnbNext.Engine;
 using EnbNext.RetailRender;
+using EnbNext.Installation;
 
 namespace EnbNext.App;
 
@@ -15,7 +16,7 @@ internal sealed class EnbHostFiles : IEnbFileFactory
 
     /// <param name="installation">The files of the game, in RunClient's order.</param>
     /// <param name="player">The folder of the player's files, retail's own: EnbInstalledAssetPaths.ClientOutputDirectory.</param>
-    /// <param name="own">Next's folder for this installation (<see cref="OwnFolderFor(string)"/>); null: what goes there is worked out each time.</param>
+    /// <param name="own">Next's folder for this installation (EnbOwnPlaces.OfGame); null: what goes there is worked out each time.</param>
     /// <param name="post">See <see cref="EnbPlayerFolder"/>.</param>
     /// <param name="failed">A file of the player that could not be read or written now.</param>
     /// <param name="later">See <see cref="EnbPlayerFolder"/>.</param>
@@ -26,16 +27,6 @@ internal sealed class EnbHostFiles : IEnbFileFactory
         _installation = new EnbRetailFileFactory(installation, readOnly: true);
         Player = new EnbPlayerFolder(player, _installation, post, later) { Failed = failed };
         _light = own is null ? null : Path.Combine(own, "Light");
-    }
-
-    /// <summary>EnbNext/Installations/(the name of the installation's folder)-(a number made of its whole path). Null for a user without such a folder.</summary>
-    public static string? OwnFolderFor(string installationRoot) => OwnFolderFor(EnbNext.Installation.EnbOwnPlaces.Local, installationRoot);
-
-    internal static string? OwnFolderFor(string userFiles, string installationRoot)
-    {
-        if (userFiles.Length == 0) return null;
-        string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(installationRoot)), name = Path.GetFileName(root);
-        return Path.Combine(userFiles, "EnbNext", "Installations", (name.Length == 0 ? "game" : name) + "-" + EnbPlayerFolder.Hash(root));
     }
 
     public IEnbFileClass? GetFile(string name)

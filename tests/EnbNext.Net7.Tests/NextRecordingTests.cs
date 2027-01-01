@@ -192,19 +192,122 @@ public sealed unsafe class NextRecordingTests
         }
         finally { Directory.Delete(folder, true); }
 
-        static void Key(NextRecording recording, SDL.SDL_Scancode place, bool up = false)
-        {
-            SDL.SDL_Event e = default;
-            e.type = (uint)(up ? SDL.SDL_EventType.SDL_EVENT_KEY_UP : SDL.SDL_EventType.SDL_EVENT_KEY_DOWN);
-            e.key.scancode = place;
-            recording.Heard(in e);
-        }
-
         // The next turn: a recording without a client has no pictures.
         static void Turn(NextRecording recording)
         {
             var field = typeof(NextRecording).GetField("_pictures", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
             field.SetValue(recording, (long)field.GetValue(recording)! + 1);
+        }
+    }
+
+    private static void Key(NextRecording recording, SDL.SDL_Scancode place, bool up = false)
+    {
+        SDL.SDL_Event e = default;
+        e.type = (uint)(up ? SDL.SDL_EventType.SDL_EVENT_KEY_UP : SDL.SDL_EventType.SDL_EVENT_KEY_DOWN);
+        e.key.scancode = place;
+        recording.Heard(in e);
+    }
+
+    private sealed class Paged : IEnbRecordedHost
+    {
+        public EnbHostWindow Window => null!;
+        public EnbHostNetwork Network => null!;
+        public EnbTurnMarks Marks => null!;
+        public EnbClientWorld World => null!;
+        public bool Front => true;
+        public bool HasPage { get; set; }
+    }
+
+    /// <summary>With a page of the browser there not even that something was typed is in it, also of the black box: how many letters a password has is nobody's business. The mouse is, and what was held in the game before goes up there.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void OfWhatIsTypedIntoAPageNothingIsThere(bool box)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "enb-recording-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            string path;
+            using (var recording = new NextRecording(folder, static _ => { }) { WithoutNames = box })
+            {
+                ((IEnbHostFeature)recording).Session(null!);
+                path = recording.Path!;
+                var host = new Paged();
+                recording.Host = host;
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_W);
+                host.HasPage = true;
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_W, up: true);
+                fixed (byte* text = "q\0"u8)
+                    for (int i = 0; i < 8; i++)
+                    {
+                        Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_Q);
+                        SDL.SDL_Event e = default;
+                        e.type = (uint)SDL.SDL_EventType.SDL_EVENT_TEXT_INPUT;
+                        e.text.text = text;
+                        recording.Heard(in e);
+                        Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_Q, up: true);
+                    }
+
+                Move(recording, 7);
+                // The key that sends the page away goes up when there is none any more.
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_ESCAPE);
+                host.HasPage = false;
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_ESCAPE, up: true);
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_ESCAPE, up: true);
+                recording.Host = null;
+            }
+
+            uint down = (uint)SDL.SDL_EventType.SDL_EVENT_KEY_DOWN, goes = (uint)SDL.SDL_EventType.SDL_EVENT_KEY_UP;
+            Assert.Equal([down, goes, (uint)SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, goes], Read(path).Where(static x => x.Kind == NextRecording.Kind.Event).Select(static x => MemoryMarshal.Read<uint>(x.What)));
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+
+    /// <summary>Of a box that shows stars, as that for the password of a chat channel, as little is there as of a page; of another line that something was pressed and typed.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void OfAPasswordNothingIsThere(bool stars)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "enb-recording-" + Guid.NewGuid().ToString("N"));
+        var before = EnbInputGadget.ActiveUI;
+        try
+        {
+            string path;
+            using (var recording = new NextRecording(folder, static _ => { }) { WithoutNames = true })
+            {
+                ((IEnbHostFeature)recording).Session(null!);
+                path = recording.Path!;
+                var box = (EnbTextGadget)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(EnbTextGadget));
+                GC.SuppressFinalize(box);
+                box.AsStars5C = stars;
+                EnbInputGadget.ActiveUI = box;
+                fixed (byte* text = "q\0"u8)
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_Q);
+                        SDL.SDL_Event e = default;
+                        e.type = (uint)SDL.SDL_EventType.SDL_EVENT_TEXT_INPUT;
+                        e.text.text = text;
+                        recording.Heard(in e);
+                        Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_Q, up: true);
+                    }
+
+                // Enter closes the box and goes up behind it.
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_RETURN);
+                EnbInputGadget.ActiveUI = null;
+                Key(recording, SDL.SDL_Scancode.SDL_SCANCODE_RETURN, up: true);
+                Move(recording, 7);
+            }
+
+            var all = Read(path).Where(static x => x.Kind == NextRecording.Kind.Event).ToArray();
+            Assert.Equal(stars ? 1 : 15, all.Length);
+            Assert.Equal((uint)SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, MemoryMarshal.Read<uint>(all[^1].What));
+        }
+        finally
+        {
+            EnbInputGadget.ActiveUI = before;
+            Directory.Delete(folder, true);
         }
     }
 

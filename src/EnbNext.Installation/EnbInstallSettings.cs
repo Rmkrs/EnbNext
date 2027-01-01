@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace EnbNext.Installation;
 
@@ -17,7 +18,7 @@ public sealed record EnbInstallSettings(string? EarthAndBeyondFolder = null, str
         if (path is null && OfThisProcess is { } own) return own;
         path ??= DefaultPath;
         if (!File.Exists(path)) return new();
-        try { return JsonSerializer.Deserialize<EnbInstallSettings>(File.ReadAllText(path)) ?? new(); }
+        try { return JsonSerializer.Deserialize(File.ReadAllText(path), EnbInstallJson.Default.EnbInstallSettings) ?? new(); }
         catch (JsonException ex) { throw new InvalidDataException($"Installation settings are invalid. Please correct or remove {path}.", ex); }
     }
 
@@ -27,6 +28,10 @@ public sealed record EnbInstallSettings(string? EarthAndBeyondFolder = null, str
     public void Save(string? path = null)
     {
         if (PlaceFor(path) is not { } place) return;
-        EnbWholeFile.Write(place, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        EnbWholeFile.Write(place, JsonSerializer.Serialize(this, EnbInstallJson.Default.EnbInstallSettings));
     }
 }
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(EnbInstallSettings))]
+internal sealed partial class EnbInstallJson : JsonSerializerContext;

@@ -233,6 +233,40 @@ public sealed unsafe class EnbPlayerTradeWindow : EnbMeshWindow
     /// <summary>What the other one lays down; when it is done, what that was.</summary>
     internal long Received => Client40?.GetObject1134() is { } other && StateD4 == 2 ? field = GetMoney(other.AuxDataTree, s_tradeMoney) : field;
 
+    // ---- for a click that moves an item into the first free box, or back into the first free slot of the hold: no field of retail's ----
+
+    /// <summary>For how many seconds a place that something was sent to is kept when nothing comes to lie in it: the server has refused it, or does not answer.</summary>
+    internal const float KeepsPlace = 2f;
+    private readonly float[] _keptBoxes = new float[6], _keptSlots = new float[40];
+
+    private EnbInventoryData? HoldItems => Client40?.GetSClient()?.PlayerWindows1284?.Hold?.Items;
+
+    /// <summary>The first box of the player, or slot of the hold, in which nothing lies and that is not kept for something on its way; -1 none.</summary>
+    internal int FindFree(bool ofHold)
+    {
+        if ((ofHold ? HoldItems : MineAC!.Items) is not { } items) return -1;
+        var kept = ofHold ? _keptSlots : _keptBoxes;
+        for (int i = 0; i < items.GetSlotCount(); i++)
+            if (items.GetKey(i) is var place && (uint)place < (uint)kept.Length && kept[place] <= 0f && items.Items54.GetItemId(place) == -1) return place;
+        return -1;
+    }
+
+    /// <summary>Something was sent to that place.</summary>
+    internal void Keep(bool ofHold, int place) => (ofHold ? _keptSlots : _keptBoxes)[place] = KeepsPlace;
+
+    private void StepKept()
+    {
+        var dx8 = EnbW3DAssetManager.Instance!.Dx8!;
+        float passed = EnbX87.MulU32(dx8.TextureClock - dx8.PreviousTextureClock, 0.001f);
+        Step(_keptBoxes, MineAC!.Items, passed);
+        Step(_keptSlots, HoldItems, passed);
+
+        static void Step(float[] kept, EnbInventoryData? items, float passed)
+        {
+            for (int i = 0; i < kept.Length; i++) if (kept[i] > 0f) kept[i] = items is null || items.Items54.GetItemId(i) == -1 ? kept[i] - passed : 0f;
+        }
+    }
+
     /// <summary>A button by its place.</summary>
     public EnbUiButtonGadget? GetButton(int place) => _buttonsBC[place];
 
@@ -316,6 +350,8 @@ public sealed unsafe class EnbPlayerTradeWindow : EnbMeshWindow
         try
         {
             StateD4 = 2;
+            Array.Clear(_keptBoxes);
+            Array.Clear(_keptSlots);
             PartnerName = "";
             Changes++;
             var sclient = Client40!.GetSClient()!;
@@ -384,6 +420,7 @@ public sealed unsafe class EnbPlayerTradeWindow : EnbMeshWindow
         MeCC?.Show(null, Client40!.PlayerId112C, null);
         OtherD0?.Show(null, Client40!.PartnerId1134, null);
         base.Step();
+        StepKept();
         if (!(ClosesD8 > 0f)) return;
         var dx8 = EnbW3DAssetManager.Instance!.Dx8!;
         ClosesD8 -= EnbX87.MulU32(dx8.TextureClock - dx8.PreviousTextureClock, 0.001f);

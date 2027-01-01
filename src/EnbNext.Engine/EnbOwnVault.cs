@@ -8,11 +8,11 @@ namespace EnbNext.Engine;
 
 /// <summary>Not in the original client: the vault in the Modern UI on the ported client: its slots a few rows at a time, a line to search in, the kinds, the sort. The client's own vault (<see cref="EnbVaultWindow"/>) stays open behind it: it sorts, keeps the kind
 /// that is chosen in the options, and sends what is moved. The hold opens beside it, and closes with it when it was closed before.</summary>
-internal sealed unsafe class EnbOwnVault : EnbOwnItemWindow
+internal sealed unsafe class EnbOwnVault : EnbOwnStock
 {
     /// <summary>Its places: the two buttons, the list of the kinds, a kind of it, the ground under the slots.</summary>
     internal const int KindButton = 2, SortButton = 3, KindList = 4, Kind = 5, Ground = 6;
-    private const int MostRows = 6;
+    private const int MostRows = 6, ListRows = 16;
 
     private static readonly EnbRgb s_chosen = new(1, 1, .3f), s_quiet = new(.7f, .75f, .85f), s_full = new(1, .55f, .4f);
 
@@ -84,12 +84,16 @@ internal sealed unsafe class EnbOwnVault : EnbOwnItemWindow
         var state = new State(vault, vault?.FilterE0?.SelectedE0 ?? 0, vault?.SortE4 ?? 0, IsPlaced ? null : _beside);
         bool changed = state != _state;
         _state = state;
-        return LookAtItems() | changed;
+        return LookAtItems() | LookAtRows() | changed;
     }
 
     // ---- how it looks
 
-    private bool Matches(EnbItemDefinition? item)
+    protected override EnbUiRect AsDragged(EnbUiRect slot) => IsList ? slot with { Width = _hold.Measured().Slot, Height = _hold.Measured().Slot } : slot;
+
+    protected override (int Kind, string Search) LookedFor => (_state.Kind, _search.Text.Trim());
+
+    protected override bool Matches(EnbItemDefinition? item)
     {
         if (item is null) return true;
         if (_state.Kind > 0 && !EnbOwnRings.Is(item, _state.Kind)) return false;
@@ -104,27 +108,29 @@ internal sealed unsafe class EnbOwnVault : EnbOwnItemWindow
         double u = Unit, text = 14 * u, gap = 4 * u, pad = 10 * u, row = 24 * u, slot = sizes.Slot;
         int columns = Math.Max(1, (int)((sizes.Content + gap) / (slot + gap))), all = Math.Max(1, (Items.Length + columns - 1) / columns), rows = Math.Min(MostRows, all);
         _first = Math.Clamp(_first, 0, Math.Max(0, all - rows));
-        double full = sizes.Content + (all > rows ? BarRoom : 0), width = full + pad * 2, height = pad * 2 + row * 3 + gap * 3 + rows * slot + (rows - 1) * gap;
+        double full = IsList ? ListRoom(sizes.Content) : sizes.Content + (all > rows ? BarRoom : 0), high = IsList ? row + 2 * u + ListRows * LineHeight : rows * slot + (rows - 1) * gap, width = full + pad * 2, height = pad * 2 + row * 3 + gap * 3 + high;
         var at = _state.Hold is { } hold ? PlaceAt(width, height, hold.X - width - 10 * u, hold.Bottom - height) : PlaceAt(width, height, (Desk.Size.Width - width) / 2, (Desk.Size.Height - height) * .5);
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
         Text("Vault", new(x, y, full - row, row), Title, 16 * u);
         Cross(new(at.X + width - pad - row, y, row, row));
+        ViewSwitch(new(x, y, full - row - gap * 2, row), text);
         y += row + gap;
-        double searchWidth = full - sizes.KindWidth - sizes.SortWidth - gap * 2;
+        double searchWidth = full - sizes.KindWidth - gap - (IsList ? 0 : sizes.SortWidth + gap);
         SearchBox(_search, new(x, y, searchWidth, row), text, "Search", "Search the vault by name");
         var kinds = new EnbUiRect(x + searchWidth + gap, y, sizes.KindWidth, row);
         Button(KindButton, 0, EnbOwnInventory.KindLabel(_state.Kind), kinds, text, "Show one kind of item");
-        Button(SortButton, 0, EnbOwnInventory.SortLabel(_windows()?.Cargo9C, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the vault sort.\nRight-click to reverse the sort order.");
+        if (!IsList) Button(SortButton, 0, EnbOwnInventory.SortLabel(_windows()?.Cargo9C, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the vault sort.\nRight-click to reverse the sort order.");
         y += row + gap;
         int used = 0;
         foreach (ref readonly var item in Items) if (item.IsThere) used++;
-        var grid = new EnbUiRect(x, y, full, rows * slot + (rows - 1) * gap);
-        Place(Ground, 0, grid);
+        var grid = new EnbUiRect(x, y, full, high);
+        if (IsList) ShowRows(x, y, full, ListRows, text);
+        else Place(Ground, 0, grid);
         (_shownFrom, _shownTo) = (_first * columns, (_first + rows) * columns);
-        for (int n = 0, first = _shownFrom; n < rows * columns && first + n < Items.Length; n++)
+        for (int n = 0, first = _shownFrom; !IsList && n < rows * columns && first + n < Items.Length; n++)
             Slot(first + n, new(Snap(x + n % columns * (slot + gap)), Snap(y + n / columns * (slot + gap)), slot, slot), !Matches(Items[first + n].Item));
-        ScrollBar(0, grid, all, rows, _first);
+        if (!IsList) ScrollBar(0, grid, all, rows, _first);
         y += grid.Height + gap;
         Text(string.Create(CultureInfo.InvariantCulture, $"{used} / {Items.Length} slots"), new(x, y, full, row), used >= Items.Length && Items.Length > 0 ? s_full : s_quiet, text, 2);
         if (_kinds) Kinds(kinds, text, gap);
@@ -146,17 +152,23 @@ internal sealed unsafe class EnbOwnVault : EnbOwnItemWindow
     }
 
     // The wheel can have taken the slot away from under the mouse.
-    private bool IsShown(int part, int index) => part != ItemSlot || index >= _shownFrom && index < _shownTo;
+    private bool IsShown(int part, int index) => IsList || part != ItemSlot || index >= _shownFrom && index < _shownTo;
     protected override string? Says(int part, int index) => IsShown(part, index) ? base.Says(part, index) : "";
     protected override EnbTooltipCard? CardOf(int part, int index) => IsShown(part, index) ? base.CardOf(part, index) : null;
 
     // ---- what a click does
 
-    protected override void Scroll(int bar, int first) => _first = first;
+    protected override void Scroll(int bar, int first)
+    {
+        if (IsList) ScrollRows(first);
+        else _first = first;
+    }
 
     protected override void Wheel(int part, int index, int by)
     {
-        if (part is not (Nothing or KindButton or KindList or Kind)) _first = Math.Max(0, _first - by);
+        if (part is Nothing or KindButton or KindList or Kind) return;
+        if (IsList) TurnRows(by);
+        else _first = Math.Max(0, _first - by);
     }
 
     protected override void Click(int part, int index, bool right)
@@ -169,6 +181,11 @@ internal sealed unsafe class EnbOwnVault : EnbOwnItemWindow
             return;
         }
         if (right) return;
+        if (ClickedList(part, index))
+        {
+            _kinds = false;
+            return;
+        }
         switch (part)
         {
             case KindButton:

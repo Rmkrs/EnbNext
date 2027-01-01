@@ -1010,6 +1010,7 @@ public sealed unsafe class EnbSClientSequenceTests : IDisposable
         var trade = Assert.IsType<EnbPlayerTradeWindow>(view.Interface1E4);
         Assert.Same(view, trade.View48);
         Assert.Equal((false, true), (trade.Open7C, asked.CanTrade));
+        Assert.Same(trade, asked.ShownTrade);
         void Say(byte type, int partner = 0)
         {
             var packet = new EnbTradePacket { PartnerId = partner, Type = type };
@@ -1038,6 +1039,7 @@ public sealed unsafe class EnbSClientSequenceTests : IDisposable
         client.ActiveView1350 = client.CockpitView135C = new EnbPacketTestClient.Cockpit();
         Assert.True(client.IsInAvatarPresentation);
         Assert.False(asked.CanTrade);
+        Assert.Null(asked.ShownTrade);
         Say(0, 81);
         Assert.Equal((false, 0u), (trade.Open7C, client.TradePartnerObjectId));
         client.CockpitView135C = null;

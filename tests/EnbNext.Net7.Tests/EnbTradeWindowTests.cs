@@ -987,6 +987,112 @@ public sealed unsafe class EnbTradeWindowTests : IDisposable
         Close(window);
     });
 
+    /// <summary>Not in the original client: with Shift all of it and with Ctrl one goes by the right button into the first free box, and back into the hold; a box is kept until the server has answered, or has not.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AClickWithAKeyPutsItIntoTheTrade(bool docked) => WithPartner((rig, world, view, windows) =>
+    {
+        world.IsStationShown = docked;
+        // Three piles and two free slots.
+        for (int i = 0; i < 40; i++) Put(world.Cargo(i), i < 3 ? 103 : i is 3 or 5 ? -1 : i == 4 ? 104 : -2, i < 3 ? 10 + i : i == 4 ? 1 : 0, 0);
+        var window = Trade(world, view);
+        world.ShownTrade = window;
+        Frame(rig, view);
+        var hold = windows.Cargo!;
+        Assert.True(hold.Open7C);
+        List<(int From, int FromSlot, int To, int ToSlot, int Count)> Click(EnbInventoryWindow on, int slot, ushort keys, bool right = true)
+        {
+            int place = Array.IndexOf(Slots(on), slot);
+            var sort = new EnbLocalInterfaceSort(on);
+            var e = new EnbInputEvent { Key = (ushort)(right ? 2 : 1), Flags = keys };
+            ((IEnbSlotListener)on).OnSlotEvent(on.GetGadget(place)!, ref e, right ? 0x10u : 1u);
+            e.Flags = 0x1000;
+            ((IEnbSlotListener)on).OnSlotEvent(on.GetGadget(place)!, ref e, right ? 0x40u : 4u);
+            sort.Close();
+            var sent = world.SentMoves.ToList();
+            world.SentMoves.Clear();
+            Frame(rig, view);
+            return sent;
+        }
+
+        // One behind the other, before the server has said anything.
+        Assert.Equal([(1, 0, 16, 0, 10)], Click(hold, 0, 0x100));
+        Assert.Equal([(1, 1, 16, 1, 11)], Click(hold, 1, 0x100));
+        Assert.Equal([(1, 2, 16, 2, 1)], Click(hold, 2, 0x200));
+        Assert.Empty(Click(hold, 3, 0x100));
+        Assert.Empty(Click(hold, 0, 0x100, right: false));
+        // The first two lie there, the third was refused.
+        Put(Offer(world.Ship!, 0), 103, 10, 0);
+        Put(Offer(world.Ship!, 1), 103, 11, 0);
+        Frame(rig, view);
+        Assert.Equal([(1, 2, 16, 3, 12)], Click(hold, 2, 0x100));
+        Frame(rig, view, 1700);
+        Assert.Equal([(1, 2, 16, 4, 12)], Click(hold, 2, 0x100));
+        Frame(rig, view, 300);
+        Assert.Equal([(1, 2, 16, 2, 12)], Click(hold, 2, 0x100));
+        // A box that was filled and taken empty is free at once.
+        Put(Offer(world.Ship!, 2), 103, 12, 0);
+        Frame(rig, view);
+        Put(Offer(world.Ship!, 2), -1, 0, 0);
+        Frame(rig, view);
+        Assert.Equal([(1, 2, 16, 2, 12)], Click(hold, 2, 0x100));
+
+        // Back.
+        Assert.Equal([(16, 1, 1, 3, 11)], Click(window.MineAC!, 1, 0x100));
+        Assert.Equal([(16, 1, 1, 5, 1)], Click(window.MineAC!, 1, 0x200));
+        // Both free slots are kept; without an answer they are free again.
+        Assert.Empty(Click(window.MineAC!, 1, 0x200));
+        Frame(rig, view, 2100);
+        Assert.Equal([(16, 1, 1, 3, 11)], Click(window.MineAC!, 1, 0x100));
+        // The hold is full.
+        foreach (int i in new[] { 3, 5 }) Put(world.Cargo(i), 104, 1, 0);
+        Frame(rig, view);
+        Assert.Empty(Click(window.MineAC!, 1, 0x100));
+        foreach (int i in new[] { 3, 5 }) Put(world.Cargo(i), -1, 0, 0);
+        Frame(rig, view);
+        Assert.Equal([(16, 1, 1, 3, 11)], Click(window.MineAC!, 1, 0x100));
+        Assert.Empty(Click(window.MineAC!, 5, 0x100));
+        Put(Offer(world.Partner!, 0), 103, 5, 0);
+        Frame(rig, view);
+        Assert.Empty(rig.Said);
+        Assert.Empty(Click(window.TheirsB0!, 0, 0x100));
+        // As in retail it is examined there, whatever key is held; its category here is none of the game's (line 0xD1).
+        Assert.True(window.TheirsB0!.Info9C!.Open7C);
+        window.TheirsB0.Info9C.Close();
+        Assert.Equal([$"{0xD1}"], rig.Said);
+        rig.Said.Clear();
+
+        // Full.
+        for (int i = 0; i < 6; i++) Put(Offer(world.Ship!, i), 104, 1, 0);
+        Frame(rig, view);
+        Assert.Empty(Click(hold, 0, 0x100));
+        // The credits are typed.
+        for (int i = 0; i < 6; i++) Put(Offer(world.Ship!, i), -1, 0, 0);
+        Frame(rig, view);
+        Act(window, 4);
+        Assert.Empty(Click(hold, 0, 0x100));
+        window.AmountB4!.OnAction(1);
+        Frame(rig, view);
+        Assert.Equal([(1, 0, 16, 0, 10)], Click(hold, 0, 0x100));
+        // Another trade keeps no box of the last one.
+        window.Close();
+        window.Open();
+        Frame(rig, view);
+        Assert.Equal([(1, 0, 16, 0, 10)], Click(hold, 0, 0x100));
+        // Done: nothing, until the window is gone.
+        window.SetDone();
+        Assert.Empty(Click(hold, 0, 0x100));
+        Assert.Empty(world.Chat);
+        window.Close();
+        hold.Open();
+        Frame(rig, view);
+        Assert.Equal(docked ? [(1, 0, 3, -1, 10)] : [], Click(hold, 0, 0x100));
+        world.ShownTrade = null;
+        Close(window);
+        Assert.Empty(rig.Said);
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void MoneyIsLaidDownAndTheServerIsTold() => WithPartner((rig, world, view, windows) =>
     {

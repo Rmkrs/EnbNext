@@ -108,8 +108,8 @@ public sealed unsafe partial class NextModernFramesTests
 
         // The two menus, which stand over their button, light it up while they are open, and are shut by it.
         var done = new List<string>();
-        (buttons.Commands, buttons.Wiki, buttons.Support, buttons.Friends, buttons.Guild, buttons.GroupFinder) = (() => done.Add("Commands"), () => done.Add("Wiki"), () => done.Add("GM"), () => done.Add("Friends"), () => done.Add("Guild"), () => done.Add("Finder"));
-        foreach (var (button, title, entries) in new[] { (EnbOwnButton.Help, "Help", "Commands, Net-7 Wiki, Contact a GM"), (EnbOwnButton.Social, "Social", "Friends list, Guild, Group finder"), (EnbOwnButton.Help, "Help", "Commands, Net-7 Wiki, Contact a GM, Send a report to the developer") })
+        (buttons.Commands, buttons.Wiki, buttons.Database, buttons.Support, buttons.Friends, buttons.Guild, buttons.GroupFinder) = (() => done.Add("Commands"), () => done.Add("Wiki"), () => done.Add("Database"), () => done.Add("GM"), () => done.Add("Friends"), () => done.Add("Guild"), () => done.Add("Finder"));
+        foreach (var (button, title, entries) in new[] { (EnbOwnButton.Help, "Help", "Commands, Net-7 Wiki, Net-7 Database, Contact a GM"), (EnbOwnButton.Social, "Social", "Friends list, Guild, Group finder"), (EnbOwnButton.Help, "Help", "Commands, Net-7 Wiki, Net-7 Database, Contact a GM, Send a report to the developer") })
         {
             buttons.Report = entries.Contains("report") ? () => done.Add("Report") : null;
             void Open()
@@ -137,7 +137,7 @@ public sealed unsafe partial class NextModernFramesTests
                 b.Press(1, up: true);
                 Assert.False(b.Desk.Menu.IsOpen);
                 Assert.Single(done);
-                Assert.StartsWith(new[] { "Commands", "Wiki", "GM", "Report", "Friends", "Guild", "Finder" }[button == EnbOwnButton.Social ? 4 + e : e], done[0]);
+                Assert.StartsWith(new[] { "Commands", "Wiki", "Database", "GM", "Report", "Friends", "Guild", "Finder" }[button == EnbOwnButton.Social ? 5 + e : e], done[0]);
             }
         }
     });

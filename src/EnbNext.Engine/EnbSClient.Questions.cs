@@ -58,6 +58,17 @@ public unsafe partial class EnbSClient
         return group == null || group->Object.Property.State == 0 ? null : group;
     }
 
+    /// <summary>Not in the original client: the player's own ship, or that of a member of the group as it is now.</summary>
+    internal bool IsOwnOrInGroup(uint id)
+    {
+        if (id == PlayerObjectId) return true;
+        var group = FindGroup();
+        if (group == null) return false;
+        for (var member = group->Members.Begin; member < group->Members.End; member++)
+            if ((uint)((EnbGroupMemberAuxData*)*member)->GameID.Value == id) return true;
+        return false;
+    }
+
     /// <summary>0074D730: some object attacks the player (its +0x130).</summary>
     public bool IsPlayerAttacked()
     {

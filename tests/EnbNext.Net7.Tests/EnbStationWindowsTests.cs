@@ -378,6 +378,7 @@ public sealed unsafe class EnbStationWindowsTests : IDisposable
         var trade = view.Trade1A4!;
         var other = (EnbPlayerTradeWindow)client.MainView1354!.Interface1E4!;
         Assert.True(view.Group1A8!.Open7C);
+        Assert.Same(trade, ((IEnbInterfaceClient)client).ShownTrade);
         Say(0, 77);
         Assert.Equal((true, false, 77u, true), (trade.Open7C, other.Open7C, client.TradePartnerObjectId, view.HasPanel));
         Assert.Equal(["doing 8 in 0"], client.Log);

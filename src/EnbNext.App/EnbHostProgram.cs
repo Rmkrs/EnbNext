@@ -69,7 +69,7 @@ internal sealed class EnbHostPlaces
     public Action<Func<EnbInstallSettings, EnbInstallSettings>> KeepFolders { get; init; } = static change => change(EnbInstallSettings.Load()).Save();
     public Func<EnbInstalledAssetPaths, string> PlayerFolder { get; init; } = static paths => paths.ClientOutputDirectory;
     public Func<EnbInstalledAssetPaths, string> PictureFolder { get; init; } = static paths => Path.Combine(Path.GetDirectoryName(paths.ClientExecutablePath)!, "Screenshots");
-    public Func<EnbInstalledAssetPaths, string?> OwnFolder { get; init; } = static paths => EnbHostFiles.OwnFolderFor(paths.RootDirectory);
+    public Func<EnbInstalledAssetPaths, string?> OwnFolder { get; init; } = static paths => EnbOwnPlaces.OfGame(paths.RootDirectory);
     /// <summary>One of <see cref="EnbHostProgram.Servers"/>.</summary>
     public Func<string, Net7ServerOptions> Server { get; init; } = static name => new Net7ServerOptions { Host = name };
     /// <summary>A secret the player has saved, by its key; null: there is none.</summary>
@@ -342,7 +342,7 @@ internal static class EnbHostProgram
             Group = group,
             LaunchPassword = () => PasswordOf(login, server, places, log),
             AccountPage = () => places.Browse(s_accounts),
-            MakePages = source is null ? null : (pointer, letGo) => pages = new EnbHostPages(source, game.ClientExecutablePath, () => host?.Session is { AvatarId: var id and not 0 } ? (uint)EnbHostLaunch.NumberOf((uint)id) : 0, places.Browse, pointer, letGo, log),
+            MakePages = source is null ? null : (pointer, letGo) => pages = new EnbHostPages(source, game.ClientExecutablePath, places.Browse, pointer, letGo, log),
             Clipboard = new SdlClipboard(),
             CrashFolder = places.CrashFolder,
             Login = (network, window) => own = new EnbHostLogin(network, Servers, server, new EnbHostLogin.Places

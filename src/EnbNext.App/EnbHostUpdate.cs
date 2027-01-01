@@ -26,12 +26,12 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
 
     public string Title { get; private set; } = "";
     public string Text { get; private set; } = "";
-    public bool IsOver => _says is Says.StartsAnew or Says.Failed or Says.TooNew or Says.AllRight or Says.Repaired;
+    public bool IsOver => _says is Says.StartsAnew or Says.Failed or Says.TooNew or Says.NoAnswer or Says.AllRight or Says.Repaired;
+    public bool HoldsNobody => _says == Says.NoAnswer;
     /// <summary>A repair can be left until it fetches.</summary>
     public bool CanStop => _repairs && _says is Says.Checks or Says.Waits or Says.Examines;
     public bool CanTryAgain => _says == Says.Cut;
     public bool EndsProgram => _says == Says.StartsAnew;
-    public bool IsLine => _says == Says.NoAnswer;
 
     /// <summary>What the login screen shows; null: nothing.</summary>
     public IEnbNextUpdate? Shown => _says == Says.Nothing ? null : this;
@@ -48,6 +48,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
         if (StartsAnew || _refused || !HasRead()) return false;
         // Whoever waits for it, he or a login by the arguments or of a group, goes on when he has read what came of it.
         Look();
+        if (HoldsNobody) Set(Says.Nothing); // what becomes of the login he sees at once
         if (IsOver) return false;
         _repairs = false;
         return _may = true;
@@ -61,7 +62,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
         return _read || _reads.IsFaulted;
     }
 
-    public bool CanRepair => !_wants && !StartsAnew && _says is Says.Nothing or Says.NoAnswer && update.CanRepair;
+    public bool CanRepair => !_wants && !StartsAnew && _says == Says.Nothing && update.CanRepair;
 
     public void Repair()
     {
@@ -152,7 +153,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
                 { End: EnbUpdateEnd.Failed or EnbUpdateEnd.Held } => Says.Failed,
                 { End: EnbUpdateEnd.TooNew, Tell: true } => Says.TooNew,
                 { End: EnbUpdateEnd.Unreachable } when _repairs => Says.Failed,
-                { End: EnbUpdateEnd.Unreachable, Why: not null } => Says.NoAnswer,
+                { End: EnbUpdateEnd.Unreachable, Why: not null } when _asked is null => Says.NoAnswer, // who waits for his login goes on at once
                 _ => Says.Nothing,
             });
             return;
@@ -202,7 +203,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
             Says.Failed => ("The game could not be updated.", WhyFailed(_seen!)),
             Says.Cut => (_repairs ? "The repair was not finished." : "The update was not finished.", WhyCut(_seen)),
             Says.TooNew => ("This update needs a newer EnbNext.", _repairs ? "Nothing was repaired. You can go on playing." : "You can go on playing."),
-            Says.NoAnswer => ("", _seen!.Why!),
+            Says.NoAnswer => (_seen!.Why == EnbGameUpdate.NoAnswer ? "The update server did not answer." : _seen.Why!, ""),
             _ => ("", ""),
         };
     }
@@ -214,10 +215,13 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
     {
         { End: EnbUpdateEnd.Held } => InUse + "\nYou can play. Close that program before the next start.",
         { Fault: EnbUpdateFault.Line } => "The new files could not be downloaded.\nYou can play. The next start tries again.",
+        { Fault: EnbUpdateFault.Wrong } => NotRight(result) + "\nYou can play. The next start tries again.",
         { Fault: EnbUpdateFault.Space } => "There is not enough free space on the disk.\nYou can play. Free some space before the next start.",
         { Fault: EnbUpdateFault.Rights } => NoRights + "\nYou can play. Allow it before the next start.",
         _ => "A file of the game could not be replaced.\nYou can play. The next start tries again.",
     };
+
+    private static string NotRight(EnbUpdateResult result) => $"Net-7 has a file that is not right: {result.File}.";
 
     private static string Repaired(EnbUpdateResult result) => result.Repaired == 0 ? "The game has been repaired." : result.Repaired == 1 ? "1 file was repaired." : result.Repaired.ToString(CultureInfo.InvariantCulture) + " files were repaired.";
 
@@ -227,6 +231,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
         { End: EnbUpdateEnd.Held } => InUse + "\nClose that program, then press Repair Game again.",
         { End: EnbUpdateEnd.Unreachable } => "The update server did not answer.\nPlease try again later.",
         { Fault: EnbUpdateFault.Line } => "The files could not be downloaded.\nPlease try again later.",
+        { Fault: EnbUpdateFault.Wrong } => NotRight(result) + "\nNothing was changed. Please try again later.",
         { Fault: EnbUpdateFault.Space } => "There is not enough free space on the disk.\nFree some space, then press Repair Game again.",
         { Fault: EnbUpdateFault.Rights } => NoRights + "\nAllow it, then press Repair Game again.",
         _ => "A file of the game could not be replaced.\nPlease press Repair Game again.",
@@ -237,6 +242,7 @@ internal sealed class EnbHostUpdate(EnbGameUpdate update, Action<Action> readAga
         _ when !update.AsksTheServer => "Updates are off for this start.\nStart EnbNext without " + Without + ".",
         { End: EnbUpdateEnd.Held } => InUse + "\nClose that program, then press Try again.",
         { Fault: EnbUpdateFault.Line } => "The update server did not answer.\nPress Try again in a moment.",
+        { Fault: EnbUpdateFault.Wrong } => NotRight(result) + "\nPress Try again later.",
         { Fault: EnbUpdateFault.Space } => "There is not enough free space on the disk.\nFree some space, then press Try again.",
         { Fault: EnbUpdateFault.Rights } => NoRights + "\nAllow it, then press Try again.",
         _ => "Another copy of the game may still be open.\nClose it, then press Try again.",

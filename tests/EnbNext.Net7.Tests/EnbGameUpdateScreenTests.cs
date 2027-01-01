@@ -288,39 +288,93 @@ public sealed unsafe partial class EnbGameUpdateScreenTests(Xunit.Abstractions.I
         Assert.True(seen);
     });
 
-    /// <summary>The server does not answer: one line, without a frame or a button, and he logs in as always.</summary>
-    [InstalledRetailFact(windowsOnly: true)]
-    public void WithoutAnAnswerThereIsOneLine() => EnbHostLoopTests.Alone(server =>
+    /// <summary>The server does not answer: retail's dialog with "OK", once, when the screen has come in. Behind it he logs in as always.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(0xD)]
+    [InlineData(0x1B)]
+    public void ThatTheServerDoesNotAnswerIsSaidOnce(int key) => EnbHostLoopTests.Alone(server =>
     {
         Install("320", s_first);
         var program = Make(server); // nothing is served
-        bool early = false;
+        bool early = false, again = false;
         Play(program,
             client =>
             {
-                early |= Screen(client) is { ComesCA: true } comes && Of(comes.UpdateLine) != "";
-                return Screen(client) is { ComesCA: false } screen && Of(screen.UpdateLine) != "";
+                early |= Screen(client) is { ComesCA: true, SaysUpdate: true };
+                return Screen(client) is { ComesCA: false, SaysUpdate: true };
             },
             Now(client =>
             {
-                var screen = Screen(client)!;
-                Assert.Equal(("The update server did not answer. Nothing was changed.", false), (Of(screen.UpdateLine), screen.SaysUpdate));
-                Assert.False(Question(client)!.Open7C);
-                var line = screen.UpdateLine!;
-                float half = line.Field2C4 * 320f / line.DisplayWidth;
-                Assert.True(line.Transform.M14 - half > -100f && line.Transform.M14 + half < 320f, $"{line.Transform.M14} {half}");
-                var update = ((IEnbNextLogin)client.Login!).Update;
-                EnbAllocations.None(100, () => _ = ((IEnbNextLogin)client.Login!).Update);
-                Assert.NotNull(update);
+                Assert.Equal(("The update server did not answer.", "", "OK"), Says(client));
+                Assert.True(Question(client)!.Open7C);
             }),
-            Presses, IsIn);
+            For(60), // it stands until he has read it
+            Now(client =>
+            {
+                Assert.True(Screen(client)!.SaysUpdate);
+                foreach (ushort released in (ushort[])[0, 0x1000])
+                {
+                    var e = new EnbInputEvent { Key = (ushort)key, Flags = released };
+                    EnbInputHandlers.PutEvent(ref e);
+                }
+            }),
+            client => Screen(client) is { SaysUpdate: false } && !Question(client)!.Open7C,
+            client => { again |= Screen(client)?.SaysUpdate == true; return Presses(client); },
+            client => { again |= Screen(client)?.SaysUpdate == true; return IsIn(client); });
         Assert.Equal(0, Run(program));
-        Assert.False(early);
+        Assert.Equal((false, false), (early, again));
+        Assert.Empty(program.Told);
+    });
+
+    /// <summary>A login that waits for the check goes on without a word when the server does not answer.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ALoginThatWasBegunIsNotHeldByIt() => EnbHostLoopTests.Alone(server =>
+    {
+        Install("320", s_first);
+        using var gate = new ManualResetEventSlim();
+        _web.Asking = _ => gate.Wait(TimeSpan.FromSeconds(60));
+        var program = Make(server);
+        bool told = false;
+        Play(program, Presses, For(5), Now(_ => gate.Set()), client =>
+        {
+            told |= Says(client).Title.Contains("did not answer", StringComparison.Ordinal);
+            return IsIn(client);
+        });
+        try { Assert.Equal(0, Run(program)); }
+        finally { gate.Set(); }
+        Assert.False(told);
+    });
+
+    /// <summary>The check ends while the login is being made: the login by the arguments goes on all the same, whatever came of the check.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TheCheckMayEndWhileALoginByTheArgumentsIsMade(bool answers) => EnbHostLoopTests.Alone(server =>
+    {
+        Install("320", s_first);
+        if (answers) Serve("Client", "320", s_first);
+        using var gate = new ManualResetEventSlim();
+        _web.Asking = _ => gate.Wait(TimeSpan.FromSeconds(60));
+        var program = Make(server);
+        Play(program,
+            Now(client =>
+            {
+                Assert.Null(Task(client)); // it is made in the turn that comes
+                gate.Set();
+            }),
+            client =>
+            {
+                Assert.DoesNotContain(program.Lines, static line => line.Contains("BY THE ARGUMENTS", StringComparison.Ordinal));
+                return client.Kernel!.Front04 is EnbGameTask;
+            });
+        try { Assert.Equal(0, Run(program, "--username", Name, "--character", EnbHostProgramTests.CharacterName, "--server", "ptr.net-7.org")); }
+        finally { gate.Set(); }
+        Assert.Empty(program.Told);
     });
 
     /// <summary>It holds no login, not even for the time in which others are read.</summary>
     [Fact]
-    public void TheLineHoldsNobody()
+    public void ThatTheServerDoesNotAnswerHoldsNobody()
     {
         Install("320", s_first);
         uint now = 1000;
@@ -330,8 +384,20 @@ public sealed unsafe partial class EnbGameUpdateScreenTests(Xunit.Abstractions.I
         update.Loaded();
         Assert.True(SpinWait.SpinUntil(() => update.Result is not null, TimeSpan.FromSeconds(60)));
         says.Before(null!);
-        Assert.Equal((true, false, false, ""), (says.Shown!.IsLine, says.IsOver, says.CanTryAgain, says.Title));
+        Assert.Equal((true, true, false, "The update server did not answer.", ""), (says.Shown!.HoldsNobody, says.IsOver, says.CanTryAgain, says.Title, says.Text));
         Assert.True(says.MayLogIn());
+        Assert.Null(says.Shown);
+        // Whoever waited already, also by the arguments or in a group, is not told at all.
+        var other = Update(static _ => { });
+        var waits = new EnbHostUpdate(other, static done => done(), () => now);
+        Assert.False(waits.MayLogIn());
+        other.Start();
+        other.Loaded();
+        Assert.True(SpinWait.SpinUntil(() => other.Result is not null, TimeSpan.FromSeconds(60)));
+        waits.Before(null!);
+        Assert.Null(waits.Shown);
+        Assert.True(waits.MayLogIn());
+        waits.End(TimeSpan.FromSeconds(10));
         EnbAllocations.None(300, () => says.Before(null!));
         says.End(TimeSpan.FromSeconds(10));
     }
@@ -538,7 +604,7 @@ public sealed unsafe partial class EnbGameUpdateScreenTests(Xunit.Abstractions.I
             update.Loaded();
             Assert.True(SpinWait.SpinUntil(() => update.Result is not null, TimeSpan.FromSeconds(60)));
             says.Before(null!);
-            Assert.Equal(!answers, says.Shown is { IsLine: true });
+            Assert.Equal(!answers, says.Shown is { HoldsNobody: true });
             Serve("Client", "321", s_second);
             _placing = _ =>
             {
@@ -550,7 +616,7 @@ public sealed unsafe partial class EnbGameUpdateScreenTests(Xunit.Abstractions.I
             Assert.True(reached.Wait(TimeSpan.FromSeconds(60)));
             Assert.False(says.MayLogIn());
             says.Before(null!);
-            Assert.Equal(!answers, says.Shown is { IsLine: true });
+            Assert.Equal(!answers, says.Shown is { HoldsNobody: true });
             now = 2000;
             Assert.False(says.MayLogIn());
             says.Before(null!);

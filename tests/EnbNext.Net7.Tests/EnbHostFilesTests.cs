@@ -4,6 +4,7 @@ using EnbNext.App;
 using EnbNext.Assets;
 using EnbNext.Engine;
 using EnbNext.RetailRender;
+using EnbNext.Installation;
 
 namespace EnbNext.Net7.Tests;
 
@@ -374,29 +375,25 @@ public sealed class EnbHostFilesTests : IDisposable
         Assert.DoesNotContain(names, name => client.AsSpan().IndexOf(Encoding.ASCII.GetBytes(name + "\0")) < 0);
     }
 
-    /// <summary>A file that retail wrote is the same, to the byte, when it was read and written here with nothing changed. The files are copies; nothing of them is told.</summary>
-    [InstalledRetailFact]
-    public void AFileOfRetailsIsWrittenAsRetailWroteIt()
+    /// <summary>A file as retail writes it, each line with 13 and 10 and an empty line behind each section, is the same, to the byte, when it was read and written here with nothing changed.</summary>
+    [InstalledRetailTheory]
+    [InlineData("keymap.ini", "[Default]\nUser=7\n\n[7]\n1_Fire All Weapons=F\n2_Fire All Weapons=\n1_Toggle Chat Window=\n1_Target Near Friendly=.\n1_Next Camera=^$F1\n\n[-8]\n1_Warp=Q\n\n")]
+    [InlineData("player7_options.ini", "[BOOL-000]\nOptionName=Show_Tooltips\nOptionValue=yes\n\n[INT-000]\nOptionName=Gamma\nOptionValue=-3\n\n[FLOAT-000]\nOptionName=Delay\nOptionValue=0.250000\n\n[STRING-000]\nOptionName=Tab Name\nOptionValue=\n\n")]
+    [InlineData("cam7.ini", "[Mode00]\nHeading=10.000000\nDistance=-20.500000\nTilt=5.000000\nFOV=80.000000\nElevationOffset=1.000000\n\n")]
+    [InlineData("player7_log-1.ini", "[Log]\nLine0=one /:, two\nLine1=three\n\n")]
+    public void AFileOfRetailsIsWrittenAsRetailWroteIt(string name, string text)
     {
-        string from = EnbInstalledAssetLocator.TryLocate()!.ClientOutputDirectory;
-        if (!Directory.Exists(from)) return;
         Directory.CreateDirectory(Output);
-        int seen = 0;
-        foreach (string path in Directory.GetFiles(from, "*.ini"))
+        byte[] bytes = Encoding.Latin1.GetBytes(text.Replace("\n", "\r\n"));
+        File.WriteAllBytes(Own(name), bytes);
+        var files = Files();
+        using (var ini = new EnbIniClass())
         {
-            byte[] bytes = File.ReadAllBytes(path);
-            // Retail ends each section with an empty line, and each line with 13 and 10.
-            if (!bytes.AsSpan().EndsWith("\r\n\r\n"u8) || bytes.AsSpan().Count((byte)10) != bytes.AsSpan().Count("\r\n"u8)) continue;
-            string name = "copy" + seen++ + (Path.GetFileName(path).Contains("_log-", StringComparison.Ordinal) ? "_log-1.ini" : ".ini");
-            File.WriteAllBytes(Own(name), bytes);
-            var files = Files();
-            using (var ini = new EnbIniClass())
-            {
-                ini.LoadFile(files, name);
-                ini.Save(files.Player, name);
-            }
-            Assert.True(bytes.AsSpan().SequenceEqual(File.ReadAllBytes(Own(name))), $"file {seen} of the output folder ({bytes.Length} bytes) is another one");
+            ini.LoadFile(files, name);
+            ini.Save(files.Player, name);
         }
+        Assert.Equal(text, Text(Own(name)));
+        Assert.Equal(bytes, File.ReadAllBytes(Own(name)));
     }
 
     // ---- another program holds the file
@@ -967,12 +964,12 @@ public sealed class EnbHostFilesTests : IDisposable
     public void TwoInstallationsHaveAFolderEach()
     {
         string user = Path.Combine(_root, "user");
-        string a = EnbHostFiles.OwnFolderFor(user, Path.Combine(_root, "one", "Earth & Beyond"))!, b = EnbHostFiles.OwnFolderFor(user, Path.Combine(_root, "two", "Earth & Beyond"))!;
+        string a = EnbOwnPlaces.OfGame(user, Path.Combine(_root, "one", "Earth & Beyond"))!, b = EnbOwnPlaces.OfGame(user, Path.Combine(_root, "two", "Earth & Beyond"))!;
         Assert.NotEqual(a, b);
         Assert.StartsWith(Path.Combine(user, "EnbNext", "Installations", "Earth & Beyond-"), a);
-        Assert.Equal(a, EnbHostFiles.OwnFolderFor(user, Path.Combine(_root, "one", "x", "..", "Earth & Beyond") + Path.DirectorySeparatorChar));
-        if (OperatingSystem.IsWindows()) Assert.EndsWith(a[^8..], EnbHostFiles.OwnFolderFor(user, Path.Combine(_root, "ONE", "EARTH & BEYOND")));
-        Assert.Null(EnbHostFiles.OwnFolderFor("", _root));
+        Assert.Equal(a, EnbOwnPlaces.OfGame(user, Path.Combine(_root, "one", "x", "..", "Earth & Beyond") + Path.DirectorySeparatorChar));
+        if (OperatingSystem.IsWindows()) Assert.EndsWith(a[^8..], EnbOwnPlaces.OfGame(user, Path.Combine(_root, "ONE", "EARTH & BEYOND")));
+        Assert.Null(EnbOwnPlaces.OfGame("", _root));
     }
 
     [Fact]

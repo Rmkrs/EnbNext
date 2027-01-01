@@ -243,7 +243,4 @@ public sealed class NextLoginDialogTests : IDisposable
         Assert.Null(login.NewsWindow);
         Assert.Empty(stage.Told);
     }, world: new World { Own = new Own() });
-
-    [Fact]
-    public void AnAddressInAComplaintOfAPageIsNotWrittenDown() => Assert.Equal("Failed at (address) in line 3", EnbHostPages.WithoutAddresses("Failed at https://a.example/x?key=1\nin line 3"));
 }

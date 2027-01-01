@@ -8,8 +8,8 @@ namespace EnbNext.Engine;
 /// inventories. It stays as long as that item lies in that slot.</summary>
 internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
 {
-    /// <summary>Its places: the head by which it is moved, a line with a tooltip, the button to the wiki, the tick of a weapon.</summary>
-    internal const int Head_ = 1, Attribute = 2, Special = 3, Description = 4, WikiButton = 5, AutoFire = 6;
+    /// <summary>Its places: the head by which it is moved, a line with a tooltip, the button to the wiki, the tick of a weapon, the button to the database.</summary>
+    internal const int Head_ = 1, Attribute = 2, Special = 3, Description = 4, WikiButton = 5, AutoFire = 6, DatabaseButton = 7;
     private const int DescriptionLines = 6;
 
     private static readonly EnbRgb s_label = new(.76f, .8f, .9f), s_kind = new(.55f, 1, .55f), s_orange = new(1, .78f, .45f), s_unmet = new(1, .45f, .45f);
@@ -30,6 +30,8 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
 
     /// <summary>The page of an item in the wiki.</summary>
     public Action<string>? Wiki;
+    /// <summary>The page of an item in the database of Net-7.</summary>
+    public Action<string>? Database;
 
     internal (EnbInventoryData? Data, int Slot) Shown => (_data, _slot);
     internal EnbOwnItemFacts FactsNow => _facts;
@@ -116,7 +118,9 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
         Frame(EnbOwnFrameKind.Window, Bounds, Body);
 
         double wiki = _facts.Name.Trim().Length > 0 ? Math.Ceiling(Measure("Wiki", small) + 18 * u) : 0, beside = wiki > 0 ? wiki + gap : 0;
-        Place(Head_, 0, new(x, y, width - pad - close - beside, pad + iconSize));
+        // Under the other one, where the kind of the item is short: beside it a long name would have no room.
+        double entry = wiki > 0 ? Math.Ceiling(Measure("Database", small) + 18 * u) : 0, low = Math.Round(18 * u);
+        Place(Head_, 0, new(x, y, width - pad - Math.Max(close + beside, entry), pad + iconSize));
         Cross(new(x + width - pad - close, y + pad, close, close));
         var icon = new EnbUiRect(x + pad, y + pad, iconSize, iconSize);
         if (item.ItemType0C != -1 && Desk.Rings.Of(item) is { } ring) Icon(ring, icon);
@@ -126,9 +130,10 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
             picture.ReleaseRef();
         }
         if (wiki > 0) Button(WikiButton, 0, "Wiki", new(x + width - pad - close - gap - wiki, y + pad, wiki, close), small, "Look this item up on the Net-7 Wiki.");
+        if (entry > 0) Button(DatabaseButton, 0, "Database", new(x + width - pad - entry, y + pad + iconSize - low, entry, low), small, "Look this item up in the Net-7 Database.");
         double tx = icon.Right + gap + 2 * u, tw = x + width - pad - close - gap - beside - tx;
         Cut(_facts.Name, new(tx, y + pad, tw, iconSize / 2), Plain, 16 * u);
-        Cut(_facts.Kind, new(tx, y + pad + iconSize / 2, tw, iconSize / 2), s_kind, small);
+        Cut(_facts.Kind, new(tx, y + pad + iconSize / 2, Math.Min(tw, x + width - pad - entry - gap - tx), iconSize / 2), s_kind, small);
 
         double cy = y + pad + iconSize;
         void Part(string title)
@@ -215,6 +220,7 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
     {
         if (right || _data is not { } data) return;
         if (part == WikiButton) Wiki?.Invoke(_facts.Name);
+        else if (part == DatabaseButton) Database?.Invoke(_facts.Name);
         else if (part == AutoFire && data.Client20?.GetSClient() is { } client)
         {
             _wanted = !IsOn;

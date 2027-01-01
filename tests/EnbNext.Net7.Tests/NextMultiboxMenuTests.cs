@@ -69,6 +69,8 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         public int NameSize { get; private set; } = 24;
         public void Set(bool on) => IsOn = on;
         public void SetNameSize(int size) => NameSize = size;
+        public void ShowNameSize(int size) => NameSize = size;
+        public void KeepSize() { }
     }
 
     private sealed class Keeper : IEnbNextChoicesKeeper
@@ -551,6 +553,68 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         client.Host.End();
         Assert.Empty(words);
         Assert.True((bool)Written(file)["FollowLeaderDock"]!);
+    });
+
+    /// <summary>The size of the names goes with the slider at once, and is kept once: when the button is let go, the menu closes, the loading map comes or the game ends.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheSizeOfTheNamesIsKeptWhenItIsDone() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: false));
+        EnbOwnThingsTests.Enters(client).SetMode(0);
+        var (own, menu, surface) = (client.Own, client.Own.Things!.Multibox, client.Surface);
+        own.Options.Keep(own.Options.Kept with { Multibox = new(true) });
+        var button = new Rect(300, 700, 24, 24);
+        void Send(SDL_EventType type, EnbUiPoint at)
+        {
+            SDL_Event e = default;
+            e.type = (uint)type;
+            (surface.X, surface.Y) = ((float)(at.X * own.Things!.Desk.Scale), (float)(at.Y * own.Things.Desk.Scale));
+            if (type == SDL_EventType.SDL_EVENT_MOUSE_MOTION) (e.motion.x, e.motion.y) = (surface.X, surface.Y);
+            else (e.button.button, e.button.down, e.button.x, e.button.y, e.button.clicks) = (1, type == SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, surface.X, surface.Y, 1);
+            surface.Events.Enqueue(e);
+            client.Until(() => surface.Events.Count == 0 && !EnbInputHandlers.PeekEvent(out _), "the mouse");
+            for (int i = 0; i < 4; i++) Assert.True(client.Host.Turn());
+        }
+
+        int Kept() => client.Host.Window.Preferences.FocusNameSize;
+        // The button stays down. What was kept before is kept yet.
+        int Drag(double to)
+        {
+            if (!menu.IsOpen) menu.Toggle(() => button);
+            for (int i = 0; i < 4; i++) Assert.True(client.Host.Turn());
+            int before = Kept();
+            var track = menu.Hits.Single(h => h.Part == EnbOwnMultiboxMenu.Track && h.Index == Array.FindIndex(EnbOwnMultiboxMenu.Rows, r => r.Key == "focusname")).Bounds;
+            EnbUiPoint At(double part) => new(track.X + track.Width * part, track.Center.Y);
+            Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, At(.5));
+            Send(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, At(.5));
+            var seen = new HashSet<int>();
+            foreach (double part in new[] { .3, .6, to })
+            {
+                Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, At(part));
+                seen.Add(own.Focus!.NameSize);
+                Assert.Equal(before, Kept());
+            }
+
+            Assert.Equal(3, seen.Count);
+            Assert.NotEqual(before, own.Focus!.NameSize);
+            return own.Focus.NameSize;
+        }
+
+        int size = Drag(.9);
+        Send(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP, new(surface.X / own.Things!.Desk.Scale, surface.Y / own.Things.Desk.Scale));
+        Assert.Equal(size, Kept());
+        foreach (var (to, ends) in new (double, Action)[] { (.1, () => menu.Toggle(() => button)), (.8, () => ((IEnbOwnWindow)menu).Rests(true)) })
+        {
+            size = Drag(to);
+            ends();
+            Assert.False(menu.IsOpen);
+            Assert.Equal(size, Kept());
+            Send(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP, new(5, 5));
+        }
+
+        size = Drag(.15);
+        client.Host.End();
+        Assert.Equal(size, (int)JsonNode.Parse(File.ReadAllText(Path.Combine(client.Folder, "startup.json")))!["FocusNameSize"]!);
     });
 
     /// <summary>Every row of the earlier client's menu is here, in its order.</summary>

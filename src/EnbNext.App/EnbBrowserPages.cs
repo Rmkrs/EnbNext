@@ -4,9 +4,9 @@ using EnbNext.Presentation;
 namespace EnbNext.App;
 
 /// <summary>The pages of the ported client in the browser (<see cref="IEnbBrowserHost"/>): each number has one page of its own, which lies over the picture where the client says. A page is shown when it has loaded; one that fails goes and says so, and one the
-/// player leaves with Escape goes too: the client's window closes behind it. What a page asks of the game (<see cref="IEnbInventoryBrowser.Requested"/>) is not listened to.</summary> <param name="create">makes a page: address, whose it is, what is sent
-/// along.</param> <param name="scale">how many pixels of the picture one unit of the window is, in which the browser has its places.</param> <param name="outside">shows a page in the player's own browser.</param> <param name="profile">whose pages these are: their
-/// store is apart for each character.</param> <param name="pointer">true while there is a page: the pointer of the system is shown, for the game hides its own; false when none is there any more.</param>
+/// player leaves with Escape goes too: the client's window closes behind it. What a page asks of the game (<see cref="IEnbInventoryBrowser.Requested"/>) is not listened to.</summary> <param name="create">makes a page: address, its store, what is sent
+/// along.</param> <param name="scale">how many pixels of the picture one unit of the window is, in which the browser has its places.</param> <param name="outside">shows a page in the player's own browser.</param> <param name="profile">the store
+/// they keep their cookies in.</param> <param name="pointer">true while there is a page: the pointer of the system is shown, for the game hides its own; false when none is there any more.</param>
 internal sealed class EnbBrowserPages(Func<Uri, string, string, IEnbInventoryBrowser> create, Func<double> scale, Action<Uri> outside, Func<string> profile, Action<bool>? pointer = null) : IEnbBrowserHost, IDisposable
 {
     private readonly IEnbInventoryBrowser?[] _pages = new IEnbInventoryBrowser?[EnbWebLinks.Count];

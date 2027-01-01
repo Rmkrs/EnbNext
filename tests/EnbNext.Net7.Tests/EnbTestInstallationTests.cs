@@ -60,7 +60,7 @@ public sealed class EnbTestInstallationTests : IDisposable
     private string Game(string name)
     {
         string root = Path.Combine(_folder, name);
-        foreach (var (file, text) in new[] { ("release/client.exe", "exe"), ("release/chat.log", "log"), ("Data/client/ini/basset.ini", "ini"), ("Data/client/mixfiles/a.mix", "mix"), ("Data/client/output/player1_options.ini", "one"), ("Data/common/x.ini", "x") })
+        foreach (var (file, text) in new[] { ("release/client.exe", "exe"), ("release/chat.log", "log"), ("Data/client/ini/basset.ini", "ini"), ("Data/client/mixfiles/a.mix", "mix"), ("Data/client/output/sector_1.pld", "one"), ("Data/common/x.ini", "x") })
         {
             string path = Path.Combine(root, file);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
@@ -98,6 +98,7 @@ public sealed class EnbTestInstallationTests : IDisposable
         EnbTestInstallation.Own(real, copy);
         Assert.True(LastPlayer(copy) == EnbTestInstallation.Player, "login.ini has another name than the tests'.");
         Assert.True(File.Exists(Path.Combine(copy, "release", "client.exe")));
+        Assert.DoesNotContain(Directory.GetFiles(Path.Combine(copy, "Data", "client", "output")), static file => Path.GetExtension(file) != ".pld" && Path.GetFileName(file) != "login.ini");
         if (!File.Exists(Path.Combine(real, "Data", "client", "output", "login.ini")) || LastPlayer(real) is not { Length: > 0 } own || own.Equals(EnbTestInstallation.Player, StringComparison.OrdinalIgnoreCase)) return; // nobody ever logged in
         Assert.NotEmpty(With(Path.Combine(real, "Data", "client", "output"), own)); // it is found where it is
         Assert.Empty(With(copy, own));
@@ -116,13 +117,14 @@ public sealed class EnbTestInstallationTests : IDisposable
             File.WriteAllText(path, "x" + account + " as " + character, file.EndsWith(".dmp", StringComparison.Ordinal) ? System.Text.Encoding.Unicode : System.Text.Encoding.Latin1);
         }
         File.WriteAllText(Path.Combine(output, "login.ini"), "[LOGIN_DATA]\r\nName=" + account + "\r\n\r\n");
-        File.WriteAllText(Path.Combine(output, "cam7.ini"), "camera");
+        foreach (string chosen in new[] { "cam7.ini", "keymap.ini", "player1_options.ini" }) File.WriteAllText(Path.Combine(output, chosen), "his choice");
+        File.WriteAllText(Path.Combine(real, "release", "tutorial.dat"), "he has played it");
         Assert.Equal(11, With(real, account, character).Length);
         var before = EnbTestInstallation.Look(real);
         EnbTestInstallation.Own(real, copy);
         Assert.Empty(With(copy, account, character));
         Assert.Equal(EnbTestInstallation.Player, LastPlayer(copy));
-        Assert.Equal(["cam7.ini", "client.exe", "login.ini", "player1_options.ini"], Directory.GetFiles(copy, "*", SearchOption.AllDirectories).Select(Path.GetFileName).Order(StringComparer.Ordinal)); // and what is no one's is there
+        Assert.Equal(["client.exe", "login.ini", "sector_1.pld"], Directory.GetFiles(copy, "*", SearchOption.AllDirectories).Select(Path.GetFileName).Order(StringComparer.Ordinal)); // what he has chosen is not there, what is no one's is
         Assert.Empty(EnbTestInstallation.Changes(before, EnbTestInstallation.Look(real))); // the player's own is only read
     }
 
@@ -137,7 +139,7 @@ public sealed class EnbTestInstallationTests : IDisposable
             change();
             return EnbTestInstallation.Changes(before, EnbTestInstallation.Look(root));
         }
-        string log = Path.Combine(root, "release", "chat.log"), options = Path.Combine(root, "Data", "client", "output", "player1_options.ini"), camera = Path.Combine(root, "Data", "client", "output", "cam77.ini");
+        string log = Path.Combine(root, "release", "chat.log"), options = Path.Combine(root, "Data", "client", "output", "sector_1.pld"), camera = Path.Combine(root, "Data", "client", "output", "cam77.ini");
         Assert.Empty(After(() => File.ReadAllText(log)));
         Assert.Equal([Path.GetRelativePath(root, log)], After(() => File.AppendAllText(log, "one line more")));
         Assert.Equal([Path.GetRelativePath(root, camera)], After(() => File.WriteAllText(camera, "")));
@@ -151,7 +153,7 @@ public sealed class EnbTestInstallationTests : IDisposable
     public void The_game_runs_meanwhile()
     {
         string real = Game("running"), below = Path.Combine(_folder, "beside");
-        string options = Path.Combine("Data", "client", "output", "player1_options.ini"), pictures = Path.Combine("Data", "client", "mixfiles", "global.th6");
+        string options = Path.Combine("Data", "client", "output", "sector_1.pld"), pictures = Path.Combine("Data", "client", "mixfiles", "global.th6");
         File.WriteAllText(Path.Combine(real, pictures), "th6");
         var held = new[] { pictures, options }.Select(f => new FileStream(Path.Combine(real, f), FileMode.Open, FileAccess.ReadWrite, FileShare.None)).ToArray();
         var game = new Thread(() =>
@@ -184,16 +186,16 @@ public sealed class EnbTestInstallationTests : IDisposable
         string first = EnbTestInstallation.Make(real, below, out var one), second = EnbTestInstallation.Make(real, below, out var two);
         Assert.NotEqual(first, second);
         string Read(string root, string file) => File.ReadAllText(Path.Combine(root, file));
-        Assert.Equal(("ini", "mix", "x", "one", "exe"), (Read(first, "Data/client/ini/basset.ini"), Read(first, "Data/client/mixfiles/a.mix"), Read(first, "Data/common/x.ini"), Read(first, "Data/client/output/player1_options.ini"), Read(first, "release/client.exe")));
+        Assert.Equal(("ini", "mix", "x", "one", "exe"), (Read(first, "Data/client/ini/basset.ini"), Read(first, "Data/client/mixfiles/a.mix"), Read(first, "Data/common/x.ini"), Read(first, "Data/client/output/sector_1.pld"), Read(first, "release/client.exe")));
         Assert.False(File.Exists(Path.Combine(first, "release", "chat.log")));
         File.WriteAllText(Path.Combine(first, "release", "chat.log"), "a test");
-        File.WriteAllText(Path.Combine(first, "Data", "client", "output", "player1_options.ini"), "changed");
-        Assert.Equal("one", Read(second, "Data/client/output/player1_options.ini"));
+        File.WriteAllText(Path.Combine(first, "Data", "client", "output", "sector_1.pld"), "changed");
+        Assert.Equal("one", Read(second, "Data/client/output/sector_1.pld"));
         Assert.Throws<UnauthorizedAccessException>(() => File.WriteAllText(Path.Combine(first, "Data", "client", "ini", "basset.ini"), "changed"));
         one.Dispose();
         // What is there already is not made again: somebody has a file of it open, which could not be replaced then.
         using (File.OpenRead(Path.Combine(first, "Data", "client", "mixfiles", "a.mix"))) Assert.Equal(first, EnbTestInstallation.Make(real, below, out one));
-        Assert.Equal("one", Read(first, "Data/client/output/player1_options.ini"));
+        Assert.Equal("one", Read(first, "Data/client/output/sector_1.pld"));
         Assert.False(File.Exists(Path.Combine(first, "release", "chat.log")));
         Assert.Empty(EnbTestInstallation.Changes(before, EnbTestInstallation.Look(real)));
         one.Dispose();
@@ -240,7 +242,7 @@ public sealed class EnbTestInstallationTests : IDisposable
     {
         var setter = typeof(EnbInstallSettings).GetProperty("OfThisProcess", BindingFlags.Static | BindingFlags.NonPublic)!.SetMethod!;
         Assert.True(setter.IsAssembly);
-        Assert.Equal(["EnbNext.RetailRender.Tests", "EnbNext.TestSupport"], typeof(EnbInstallSettings).Assembly.GetCustomAttributes<InternalsVisibleToAttribute>().Select(static a => a.AssemblyName).Order());
+        Assert.Equal(["EnbNext.RetailRender.Tests", "EnbNext.Setup.Tests", "EnbNext.Setup.Window.Tests", "EnbNext.TestSupport"], typeof(EnbInstallSettings).Assembly.GetCustomAttributes<InternalsVisibleToAttribute>().Select(static a => a.AssemblyName).Order());
         if (Sources() is not { } src) return; // the tests run without them
         Assert.Equal(["EnbInstallDiscovery.cs", "EnbInstallSettings.cs"], Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Where(static file => !file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) && File.ReadAllText(file).Contains("OfThisProcess", StringComparison.Ordinal)).Select(Path.GetFileName).Order());
         foreach (string file in new[] { "EnbInstallSettings.cs", "EnbInstallDiscovery.cs" }) Assert.DoesNotMatch(@"OfThisProcess\s*=(?!>)", File.ReadAllText(Path.Combine(src, "EnbNext.Installation", file)));

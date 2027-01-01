@@ -9,10 +9,11 @@ namespace EnbNext.Engine;
 
 /// <summary>Not in the original client: the hold in the Modern UI on the ported client: every slot at once, a line to search in, the kinds, the sort, the credits. The client's own hold (<see cref="EnbCargoWindow"/>) stays open behind it and is not
 /// seen: it sorts, keeps the kind that is chosen in the options, and sends what is moved.</summary>
-internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
+internal sealed unsafe class EnbOwnInventory : EnbOwnStock
 {
     /// <summary>Its places: the two buttons, the list of the kinds, a kind of it.</summary>
     internal const int KindButton = 2, SortButton = 3, KindList = 4, Kind = 5;
+    private const int ListRows = 14;
 
     private static readonly EnbRgb s_chosen = new(1, 1, .3f), s_quiet = new(.7f, .75f, .85f), s_full = new(1, .55f, .4f);
 
@@ -80,7 +81,7 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
         var state = new State(hold, hold?.FilterEC?.SelectedE0 ?? 0, hold?.SortF4 ?? 0, EnbCargoWindow.CreditsOf(tree), EnbPlayerSheetWindow.DebtOf(tree), IsPlaced ? null : Desk.ButtonsAt?.Invoke(), ToSell?.Invoke() ?? -1);
         bool changed = state != _state;
         _state = state;
-        return LookAtItems() | changed;
+        return LookAtItems() | LookAtRows() | changed;
     }
 
     // ---- how it looks
@@ -117,7 +118,12 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
         return new(columns, rows, slot, columns * slot + (columns - 1) * gap, kind, sort);
     }
 
-    private bool Matches(EnbItemDefinition? item)
+    protected override EnbUiRect AsDragged(EnbUiRect slot) => IsList ? slot with { Width = Measured().Slot, Height = Measured().Slot } : slot;
+    protected override bool IsChosen(in EnbOwnItem item) => item.Slot == _state.ToSell;
+
+    protected override (int Kind, string Search) LookedFor => (_state.Kind, _search.Text.Trim());
+
+    protected override bool Matches(EnbItemDefinition? item)
     {
         if (item is null) return true;
         if (_state.Kind > 0 && !EnbOwnRings.Is(item, _state.Kind)) return false;
@@ -128,8 +134,9 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
     protected override void Build()
     {
         var sizes = Measured();
-        double u = Unit, text = 14 * u, gap = 4 * u, pad = 10 * u, row = 24 * u, slot = sizes.Slot, content = sizes.Content;
-        double width = content + pad * 2, height = pad * 2 + row * 3 + gap * 3 + sizes.Rows * slot + (sizes.Rows - 1) * gap;
+        double u = Unit, text = 14 * u, gap = 4 * u, pad = 10 * u, row = 24 * u, slot = sizes.Slot, content = IsList ? ListRoom(sizes.Content) : sizes.Content;
+        double grid = IsList ? row + 2 * u + ListRows * LineHeight : sizes.Rows * slot + (sizes.Rows - 1) * gap;
+        double width = content + pad * 2, height = pad * 2 + row * 3 + gap * 3 + grid;
         // At the right, right over the row of small buttons.
         double right = _state.Anchor is { Width: > 0 } a ? a.Right : Desk.Size.Width - 12 * u, bottom = _state.Anchor is { Height: > 0 } b ? b.Y - 10 * u : Desk.Size.Height - 60 * u;
         var at = PlaceAt(width, height, right - width, bottom - height);
@@ -137,21 +144,24 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
         double x = at.X + pad, y = at.Y + pad;
         Text("Inventory", new(x, y, content - row, row), Title, 16 * u);
         Cross(new(at.X + width - pad - row, y, row, row));
+        ViewSwitch(new(x, y, content - row - gap * 2, row), text);
         y += row + gap;
-        double searchWidth = content - sizes.KindWidth - sizes.SortWidth - gap * 2;
+        double searchWidth = content - sizes.KindWidth - gap - (IsList ? 0 : sizes.SortWidth + gap);
         SearchBox(_search, new(x, y, searchWidth, row), text, "Search", "Search cargo by name");
         var kinds = new EnbUiRect(x + searchWidth + gap, y, sizes.KindWidth, row);
         Button(KindButton, 0, KindLabel(_state.Kind), kinds, text, "Show one kind of item");
-        Button(SortButton, 0, SortLabel(_state.Hold, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the cargo sort.\nRight-click to reverse the sort order.");
+        if (!IsList) Button(SortButton, 0, SortLabel(_state.Hold, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the cargo sort.\nRight-click to reverse the sort order.");
         y += row + gap;
         int used = 0;
         for (int i = 0; i < Items.Length; i++)
         {
             if (Items[i].IsThere) used++;
+            if (IsList) continue;
             var place = new EnbUiRect(Snap(x + i % sizes.Columns * (slot + gap)), Snap(y + i / sizes.Columns * (slot + gap)), slot, slot);
             Slot(i, place, !Matches(Items[i].Item), Items[i].IsThere && Items[i].Slot == _state.ToSell);
         }
-        y += sizes.Rows * slot + (sizes.Rows - 1) * gap + gap;
+        if (IsList) ShowRows(x, y, content, ListRows, text);
+        y += grid + gap;
         var foot = new EnbUiRect(x, y, content, row);
         Text("Credits: " + _state.Credits.ToString("N0", CultureInfo.InvariantCulture), foot, Plain, text);
         if (_state.Debt > 0) Text(EnbModernMeasures.DebtLine(_state.Debt), foot, s_full, text, 1);
@@ -177,6 +187,13 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
 
     // ---- what a click does
 
+    protected override void Scroll(int bar, int first) => ScrollRows(first);
+
+    protected override void Wheel(int part, int index, int by)
+    {
+        if (IsList && part is not (Nothing or KindButton or KindList or Kind)) TurnRows(by);
+    }
+
     protected override void Click(int part, int index, bool right)
     {
         Dirty();
@@ -187,6 +204,11 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnItemWindow
             return;
         }
         if (right) return;
+        if (ClickedList(part, index))
+        {
+            _kinds = false;
+            return;
+        }
         switch (part)
         {
             case KindButton:

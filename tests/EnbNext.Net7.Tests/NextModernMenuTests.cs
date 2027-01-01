@@ -108,7 +108,7 @@ public sealed class NextModernMenuTests : IDisposable
         Point(desk, 150, 150);
         Frame();
         Assert.Equal((1, 0), under.Hover);
-        EnbOwnWindow[] ends = [desk.Menu, desk.Details, desk.Abilities, desk.Dragged, desk.DraggedShortcut, new EnbOwnWiki(desk), new EnbOwnCircleChoice(desk)];
+        EnbOwnWindow[] ends = [desk.Menu, desk.Details, desk.Abilities, desk.Dragged, desk.DraggedShortcut, new EnbOwnWiki(desk), new EnbOwnDatabase(desk), new EnbOwnCircleChoice(desk)];
         Assert.True(Put(1));
         Assert.Same(under, desk.Holder);
         foreach (var one in ends) Assert.True(one.Open());
