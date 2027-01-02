@@ -62,6 +62,9 @@ public sealed unsafe partial class EnbOutgoingPacketTests : IDisposable
 
     private IEnbInterfaceClient Client => _client;
 
+    // In space the vault, the third inventory, is only looked at.
+    private void InAStation() => _client.ActiveView1350 = _client.CockpitView135C = new EnbPacketTestClient.Cockpit();
+
     [Fact]
     public void TheShipIsSteered()
     {
@@ -210,6 +213,7 @@ public sealed unsafe partial class EnbOutgoingPacketTests : IDisposable
     [Fact]
     public void ItemsAreMovedSortedAndUsed()
     {
+        InAStation();
         Client.SendInventoryTransaction(1, 2, 3, 4, 5);
         Client.SendInventorySort(1, 2, 3, 4, true);
         Client.SendInventorySort(1, -1, 0, 0, false);
@@ -339,6 +343,7 @@ public sealed unsafe partial class EnbOutgoingPacketTests : IDisposable
             Client.SendShipEmote(1);
             Client.LogOff0074BB50(0);
         }
+        InAStation();
         All();
         s_count = 0;
         long before = GC.GetAllocatedBytesForCurrentThread();

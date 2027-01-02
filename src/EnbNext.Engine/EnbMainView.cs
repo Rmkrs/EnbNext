@@ -446,6 +446,7 @@ public sealed partial class EnbMainView
     public void ReleaseRenderResources()
     {
         ReleaseClientViewRenderResources();
+        ReleaseNumbers();
         for (int i = 0; i < 4; i++)
         {
             Scene120!.RemoveRenderObject(Lights154[i]!);

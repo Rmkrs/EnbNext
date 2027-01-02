@@ -431,6 +431,7 @@ public sealed unsafe partial class EnbStarMapWindow : EnbInterfaceWindow
                 marks.ToggleAdding();
                 return true;
             case ActionBack:
+                if (EnbGadget.LastEvent.Key is 0x101 or 0x102 && (ShownA8 as EnbStarMapPip)?.TakesSize(EnbGadget.LastEvent.Key == 0x101 ? 1 : -1) == true) return true; // Not in the original client
                 if (EnbGadget.LastEvent.Key == 0x101) ZoomsFC++;
                 else if (EnbGadget.LastEvent.Key == 0x102) ZoomsFC--;
                 return true;

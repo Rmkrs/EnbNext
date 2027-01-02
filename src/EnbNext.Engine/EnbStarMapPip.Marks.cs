@@ -27,7 +27,7 @@ public sealed unsafe partial class EnbStarMapPip
     // In End.
     private void DrawMarks()
     {
-        if (_client34.OwnMarks is { } marks) (_drawing ??= new(Scene08!)).Show(this, marks);
+        if (_client34.OwnMarks is { } marks) (_drawing ??= new(Scene08!)).Show(this, marks, _client34);
         else DropMarks();
     }
 
@@ -38,7 +38,7 @@ public sealed unsafe partial class EnbStarMapPip
     }
 
     /// <summary>Not in the original client: a click on the map that was no drag; true: it was on something of the player's.</summary>
-    public bool TakesOwnClick(in Vector2 point, bool left) => HasBounds50 && _client34.OwnMarks is { } marks && marks.Click(PlaceAt(in point), !left);
+    public bool TakesOwnClick(in Vector2 point, bool left) => HasBounds50 && ((left ? TakesRouteClick() : TakesAvoidClick()) || _client34.OwnMarks is { } marks && marks.Click(PlaceAt(in point), !left));
 }
 
 /// <summary>Not in the original client: the markers, the waypoint, the dark beyond the sector and the line that says where to click, as objects in the scene of the star map.</summary>
@@ -52,8 +52,57 @@ internal sealed class EnbOwnMapDrawing(EnbSimpleSceneClass scene)
     private readonly List<EnbOwnMapPicture> _pictures = [];
     private readonly List<EnbInterfaceTextElementRenderObj> _texts = [];
     private readonly Dictionary<EnbTextureImage, EnbTextureClass> _textures = [];
-    private (int Version, bool Adding, (Vector2, Vector2)? Extent, Vector3 Eye, float Scale, float Width, float Height) _shown;
+    private (int Version, bool Adding, (Vector2, Vector2)? Extent, Vector3 Eye, float Scale, float Width, float Height, int Route, Vector2 End, int Avoided, uint Pointed) _shown;
     private int _picture, _text;
+    private readonly List<(EnbClientGameObject Nav, float Size)> _avoided = [];
+    // Half of the sign on an avoided nav: round its icon.
+    private const float Sign = 6f;
+    internal const string AvoidedNav = "You avoid this nav.", AvoidedMarker = "You avoid this marker.";
+    private static readonly EnbRgb s_avoided = new(1, .45f, .4f);
+
+    // The distance a warp keeps from each, as a thin circle.
+    private const int Parts = 72, Circles = 3;
+    private readonly List<EnbLine3DClass> _circles = [];
+    private int _circle;
+    internal int CircleCount => _circles.Count(static l => l.PeekScene() is not null) / Parts;
+
+    private void Circle(float x, float y, float radius)
+    {
+        var from = new Vector3(x + radius, y, 0f);
+        for (int i = 1; i <= Parts; i++)
+        {
+            var (sin, cos) = MathF.SinCos(i * MathF.Tau / Parts);
+            var to = new Vector3(x + radius * cos, y + radius * sin, 0f);
+            if (_circle == _circles.Count) _circles.Add(new(from, to, .5f, 1f, .25f, .2f, .55f) { SortLevel = Circles });
+            var line = _circles[_circle++];
+            line.SetEndpoints(from, to);
+            if (line.PeekScene() is null) line.AddToScene(scene);
+            from = to;
+        }
+    }
+
+    private void Around(Vector3 place, float size, float scale, Vector3 eye, float wide, float high)
+    {
+        float x = place.X * scale, y = place.Y * scale, radius = size * scale;
+        if (Math.Abs(x - eye.X) <= wide + radius && Math.Abs(y - eye.Y) <= high + radius) Circle(x, y, radius);
+    }
+
+    private bool Has(EnbClientGameObject thing)
+    {
+        foreach (var (nav, _) in _avoided) if (nav == thing) return true;
+        return false;
+    }
+
+    internal static string SizeWords(float size) => "Ctrl+wheel: size (" + (size / 1000).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "k)";
+
+    private void NoEntry(float x, float y, string? words, float size, float lower)
+    {
+        Picture(EnbModernIcons.NoEntry()).Place(x, y, 2 * Sign, 2 * Sign);
+        if (words is null) return;
+        Say(words, s_avoided, x, y - Sign - 1 - lower, false);
+        Say(SizeWords(size), s_avoided, x, y - Sign - 9 - lower, false);
+    }
+
     // The picture round the camera, as the client's own names have it (EnbStarMapPip.TellBounds): letters beyond it are not drawn, and a new text has those of a screen whose middle is 0.
     private (int Left, int Top, int Right, int Bottom) _edges;
 
@@ -61,33 +110,88 @@ internal sealed class EnbOwnMapDrawing(EnbSimpleSceneClass scene)
     internal IEnumerable<EnbInterfaceTextElementRenderObj> Texts => _texts.Where(t => t.PeekScene() is not null);
     internal IEnumerable<EnbRect3DRenderObj> Bands => _bands.OfType<EnbRect3DRenderObj>().Where(b => b.PeekScene() is not null);
 
-    internal void Show(EnbStarMapPip pip, EnbNextMapMarks marks)
+    private readonly List<(uint Id, string Numbers)> _numbers = [];
+    private int _numbered = -1;
+
+    // Each point of the way with its numbers: one that is flown to twice has two.
+    private int ReadRoute(EnbNextWarpRoute? route, EnbSClient client, out Vector2 end)
+    {
+        end = default;
+        if (route is not { Count: > 0 }) return -1;
+        if (client.FindClientObjectByObjectId(route.Points[^1]) is { } last) end = new(last.GetPosition().X, last.GetPosition().Y); // it may be a ship
+        if (_numbered == route.Way.Version1C) return _numbered;
+        _numbers.Clear();
+        for (int i = 0; i < route.Count; i++)
+        {
+            int at = _numbers.Count - 1;
+            while (at >= 0 && _numbers[at].Id != route.Points[i]) at--;
+            if (at < 0) _numbers.Add((route.Points[i], (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            else _numbers[at] = (_numbers[at].Id, _numbers[at].Numbers + ", " + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        return _numbered = route.Way.Version1C;
+    }
+
+    internal void Show(EnbStarMapPip pip, EnbNextMapMarks marks, EnbSClient client)
     {
         ref readonly var at = ref pip.Place14;
         var eye = pip.Eye68;
         EnbPixelGrid.Snap(ref eye.X, ref eye.Y);
         float scale = pip.Scale5C, wide = at.Width24 * .5f, high = at.Height28 * .5f;
-        var now = (marks.Version, marks.IsAdding, marks.Extent, eye, scale, at.Width24, at.Height28);
+        int avoided = client.OwnWarpPlan?.ReadShown(_avoided) ?? 0;
+        uint pointed = _avoided.Count > 0 && marks.Hovered is null && (client.MainView1354?.Radar80 as EnbRadarSystem)?.FindOnMap() is { } under && Has(under) ? under.ObjectId : 0;
+        var now = (marks.Version, marks.IsAdding, marks.Extent, eye, scale, at.Width24, at.Height28, ReadRoute(client.OwnWarpRoute, client, out var end), end, avoided, pointed);
         if (now == _shown) return;
         _shown = now;
         ShowDark(marks.Extent, eye, scale, wide, high);
         _edges = ((int)(eye.X - wide), (int)(high + eye.Y), (int)(wide + eye.X), (int)(eye.Y - high));
-        (_picture, _text) = (0, 0);
+        (_picture, _text, _circle) = (0, 0, 0);
         foreach (var mark in marks.All)
         {
             float x = mark.Place.X * scale, y = mark.Place.Y * scale;
             EnbPixelGrid.Snap(ref x, ref y);
             const float r = EnbNextMapMarks.Radius;
+            if (mark.IsAvoided) Around(mark.Place, mark.Size, scale, eye, wide, high);
             if (Math.Abs(x - eye.X) > wide + r || Math.Abs(y - eye.Y) > high + r) continue;
             bool hovered = marks.Hovered == mark.Id;
             var colour = EnbNextMapMarks.ColourOf(in mark, hovered);
+            // Its words make room for the ring.
+            float edge = r;
+            if (EnbNextMapMarks.RingOf(in mark, hovered) is { } ring)
+            {
+                edge = 1.5f * r;
+                Picture(ring).Place(x, y, 2 * edge, 2 * edge);
+            }
+
             Picture(EnbNextMapMarks.PictureOf(in mark, hovered)).Place(x, y, 2 * r, 2 * r);
-            Say(mark.Name, colour, x, y + r, true);
-            if (hovered && mark.Under.Length > 0) Say(mark.Under, new(1, 1, 1), x, y - r - 1, false);
+            if (hovered || marks.ShowsNames || mark.Id == EnbNextMapMarks.Pin) Say(mark.Name, colour, x, y + edge, true);
+            if (hovered && mark.Under.Length > 0) Say(mark.Under, new(1, 1, 1), x, y - edge - 1, false);
+            if (mark.IsAvoided) NoEntry(x, y, hovered ? AvoidedMarker : null, mark.Size, mark.Under.Length > 0 ? 8f : 0f);
         }
+
+        foreach (var (nav, size) in _avoided)
+        {
+            var place = nav.GetPosition();
+            Around(place, size, scale, eye, wide, high);
+            float x = place.X * scale, y = place.Y * scale;
+            EnbPixelGrid.Snap(ref x, ref y);
+            if (Math.Abs(x - eye.X) > wide + Sign || Math.Abs(y - eye.Y) > high + Sign) continue;
+            NoEntry(x, y, nav.ObjectId == pointed ? AvoidedNav : null, size, _shown.Route >= 0 ? 8f : 0f); // below the numbers of the player's own way, when there is one
+        }
+
+        if (_shown.Route >= 0)
+            foreach (var (id, numbers) in _numbers)
+            {
+                if (client.FindClientObjectByObjectId(id) is not { } obj) continue;
+                var place = obj.GetPosition();
+                float x = place.X * scale, y = place.Y * scale;
+                if (Math.Abs(x - eye.X) > wide || Math.Abs(y - eye.Y) > high) continue;
+                Say(numbers, new(EnbStarMapPip.RouteColour.X, EnbStarMapPip.RouteColour.Y, EnbStarMapPip.RouteColour.Z), x, y - 4f, false);
+            }
 
         if (marks.IsAdding) Say(EnbNextMapMarks.Hint, new(1, .95f, .3f), eye.X, eye.Y + high - 4, false);
         for (int i = _picture; i < _pictures.Count; i++) if (_pictures[i].PeekScene() is not null) _pictures[i].RemoveFromScene();
+        for (int i = _circle; i < _circles.Count; i++) if (_circles[i].PeekScene() is not null) _circles[i].RemoveFromScene();
         for (int i = _text; i < _texts.Count; i++) if (_texts[i].PeekScene() is not null) _texts[i].RemoveFromScene();
     }
 
@@ -170,7 +274,7 @@ internal sealed class EnbOwnMapDrawing(EnbSimpleSceneClass scene)
 
     internal void Destroy()
     {
-        foreach (var part in _bands.OfType<EnbRenderObjClass>().Concat(_pictures).Concat(_texts))
+        foreach (var part in _bands.OfType<EnbRenderObjClass>().Concat(_pictures).Concat(_texts).Concat(_circles))
         {
             if (part.PeekScene() is not null) part.RemoveFromScene();
             part.ReleaseRef();
@@ -179,6 +283,7 @@ internal sealed class EnbOwnMapDrawing(EnbSimpleSceneClass scene)
         Array.Clear(_bands);
         _pictures.Clear();
         _texts.Clear();
+        _circles.Clear();
         foreach (var texture in _textures.Values) texture.ReleaseRef();
         _textures.Clear();
     }

@@ -31,6 +31,9 @@ internal sealed class EnbOwnMaps
     /// <summary>The wiki opens with the page of a sector; none: there are no buttons for it.</summary>
     public Action<string>? OpenWiki;
 
+    /// <summary>The warp routes the player has saved, which his autopilot flies.</summary>
+    internal EnbNextSavedRoutes? Saved => (_client.OwnPilot as EnbNextAutopilot)?.SavedRoutes;
+
     internal EnbSClient Client => _client;
     internal EnbPlayerWindows? Windows => _client.Player1284 as EnbPlayerWindows;
 
@@ -103,8 +106,8 @@ internal sealed class EnbOwnMaps
 /// <summary>Not in the original client: what both maps have: the map at the left and beside it a panel with the title, a line to find something by its name, what is shown, and the route.</summary>
 internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage(desk)
 {
-    /// <summary>Its places: the map; the cross; what was found, by its row; the wiki, by the sector; the slider of the background; the route away; the corner.</summary>
-    internal const int Map = 1, Exit = 2, Match = 3, Wiki = 4, Background = 5, ClearRoute = 6, Sizing = 7;
+    /// <summary>Its places: the map; the cross; what was found, by its row; the wiki, by the sector; the route away; the corner.</summary>
+    internal const int Map = 1, Exit = 2, Match = 3, Wiki = 4, ClearRoute = 6, Sizing = 7;
 
     /// <summary>How solid the background is at the start.</summary>
     internal const double AtFirst = .59;
@@ -119,13 +122,9 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     private readonly List<Found> _known = [];
     private readonly List<string> _lines = [];
     private readonly char[] _letters = new char[96];
-    // So long after the last turn of the wheel the background is kept, in milliseconds.
-    private const uint StillFor = 500;
 
     private double _solid = AtFirst;
     private bool _isUnkept;
-    private uint _solidSince;
-    private EnbUiRect _track;
     private bool _findOpen, _wasTyping, _right, _held, _drags, _isNew, _isLate, _sizes, _sizing;
     private uint _pulseAt;
     private int _zooms;
@@ -142,7 +141,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     /// <summary>The map itself on the screen, on whole pixels.</summary>
     internal EnbUiRect Content { get; private set; }
 
-    /// <summary>How solid the background of the map is: 0, only the game is seen behind it, to 1, the frame of the Modern UI.</summary>
+    /// <summary>How solid the background of the map is: 0, only the game is seen behind it, to 1, only black is.</summary>
     public double Solid => _solid;
 
     /// <summary>A choice of the legend is another one: to be kept.</summary>
@@ -291,7 +290,6 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     protected override bool HasChanged()
     {
         uint now = Desk.Clock();
-        if (_isUnkept && Held.Part != Background && now - _solidSince >= StillFor) KeepSolid();
         var routes = Maps.Routes;
         var state = new State(routes?.Galaxy, routes?.CurrentSector(), routes?.Destination, routes?.Status ?? "", routes?.Route, routes?.Restriction ?? "", Maps.PlansRoutes, Maps.OpenWiki is not null);
         bool changed = state != _state;
@@ -323,6 +321,13 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
 
     // ---- laid out
 
+    /// <summary>In units: what the panel needs for all that always stands there, and how high it is at first at least.</summary>
+    protected virtual double LeastHeight => 430;
+    protected virtual double UsualHeight => 0;
+
+    /// <summary>So many lines of the help a panel of that height has; the first ones.</summary>
+    protected virtual int HelpIn(double units) => Help.Length;
+
     private (double Width, double Height) SizeNow
     {
         get
@@ -330,53 +335,53 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
             // A part of the screen, as it is kept.
             var kept = KeptSize;
             var screen = Desk.Size;
-            double u = Unit, panel = Math.Round(250 * u), leastWidth = Math.Round(320 * u), leastHeight = Math.Round(430 * u);
-            double height = kept is { } a ? a.Y * screen.Height : Math.Round(screen.Height * .48), width = kept is { } b ? b.X * screen.Width : Math.Round(height * 1.3);
+            double u = Unit, panel = Math.Round(250 * u), leastWidth = Math.Round(320 * u), leastHeight = Math.Round(LeastHeight * u);
+            double height = kept is { } a ? a.Y * screen.Height : Math.Max(Math.Round(screen.Height * .48), Math.Round(UsualHeight * u)), width = kept is { } b ? b.X * screen.Width : Math.Round(height * 1.3);
             return (Math.Round(Math.Clamp(width, leastWidth, Math.Max(leastWidth, screen.Width - panel - 8 * u))), Math.Round(Math.Clamp(height, leastHeight, Math.Max(leastHeight, screen.Height - 8 * u))));
         }
     }
 
     protected override void Build()
     {
-        double u = Unit, panelWidth = Math.Round(250 * u), pad = Math.Round(10 * u), head = Math.Round(26 * u), inset = Math.Round(3 * u);
+        double u = Unit, panelWidth = Math.Round(250 * u), pad = Math.Round(10 * u), head = Math.Round(26 * u);
         var (width, height) = SizeNow;
         double total = width + panelWidth;
         var bounds = PlaceAt(total, height, (Desk.Size.Width - total) / 2 + Aside * u, (Desk.Size.Height - height) * .4 + Aside * u);
-        var map = new EnbUiRect(bounds.X, bounds.Y, width, height);
-        var panel = new EnbUiRect(bounds.X + width, bounds.Y, panelWidth, height);
-        var content = new EnbUiRect(Snap(bounds.X + inset), Snap(bounds.Y + inset), width - 2 * inset, height - 2 * inset);
+        // On whole pixels, so that its ground, what is drawn on it and the panel beside it have the same edges.
+        double left = Snap(bounds.X), top = Snap(bounds.Y), right = Snap(bounds.X + width);
+        var map = new EnbUiRect(left, top, right - left, Snap(bounds.Bottom) - top);
+        var panel = new EnbUiRect(right, bounds.Y, bounds.Right - right, height);
         Place(Body, 0, bounds);
-        PutMap(content);
-        Place(Map, 0, content);
-        if (_solid < 1)
-        {
-            double edge = 1 / Desk.Scale;
-            // On its way to solid it takes on the colour of the frame, which then comes without a leap.
-            float blue = (float)Math.Max(0, (_solid - AtFirst) / (1 - AtFirst));
-            Picture(EnbModernIcons.Fill(new(.01f + .11f * blue, .02f + .14f * blue, .06f + .24f * blue), (byte)(_solid * 255)), map);
-            // Its edge is seen however thin the ground is.
-            var rim = EnbModernIcons.Fill(new(.45f, .58f, .9f), 200);
-            Picture(rim, new(map.X, map.Y, map.Width, edge));
-            Picture(rim, new(map.X, map.Bottom - edge, map.Width, edge));
-            Picture(rim, new(map.X, map.Y, edge, map.Height));
-        }
-        else Frame(EnbOwnFrameKind.Info, map);
+        PutMap(map);
+        Place(Map, 0, map);
+        double edge = 1 / Desk.Scale;
+        // It runs on under the rounded edge of the panel, or a line of space is seen there.
+        var ground = map with { Width = Snap(map.Right + Math.Round(6 * u)) - map.X };
+        Picture(EnbModernIcons.Fill(new(0f, 0f, 0f), (byte)(_solid * 255)), ground);
+        BuildMap(map);
+        // Its edge is seen however thin the ground is.
+        var rim = EnbModernIcons.Fill(new(.45f, .58f, .9f), 200);
+        Picture(rim, new(map.X, map.Y, ground.Width, edge));
+        Picture(rim, new(map.X, map.Bottom - edge, ground.Width, edge));
+        Picture(rim, new(map.X, map.Y, edge, map.Height));
         Frame(EnbOwnFrameKind.Window, panel);
-        BuildMap(content);
         BuildPulse();
 
         var routes = Maps.Routes;
         (_left, _wide, _y) = (panel.X + pad, panel.Width - pad * 2, panel.Y + pad);
-        _helpTop = panel.Bottom - pad - 2 * Math.Round(16 * u);
+        int helps = HelpIn(height / u);
+        _helpTop = panel.Bottom - pad - helps * Math.Round(16 * u);
         var cross = new EnbUiRect(Snap(panel.Right - pad - head + 2 * u), Snap(_y), head - 2 * u, head - 2 * u);
-        Say(Caption, new(_left, _y, cross.X - _left - 4 * u, head - 2 * u), Title, 16 * u);
+        Say(Caption, new(_left, _y, cross.X - GearRoom(cross.Width) - _left - 4 * u, head - 2 * u), Title, 16 * u);
         int pixels = (int)Math.Round(cross.Height * Desk.Scale);
         Picture(EnbModernIcons.CloseButton(pixels, Hover.Part == Exit), new(cross.X, cross.Y, pixels / Desk.Scale, pixels / Desk.Scale));
+        GearBeside(cross);
         Place(Exit, 0, cross, "Close");
         _y += head;
         if (Place(routes) is { } here)
         {
-            Say(here, new(_left, _y, _wide, Row), new(.75f, .82f, .95f), Small);
+            // The sector one is in, in the green it has on the plan of the galaxy.
+            Say(here, new(_left, _y, _wide, Row), new(.4f, 1, .45f), Small);
             _y += Row;
         }
         _y += 4 * u;
@@ -386,7 +391,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         BuildRoute(routes);
         string[] help = Help;
         double low = Math.Round(16 * u);
-        for (int i = 0; i < help.Length; i++) Say(help[i], new(_left, panel.Bottom - pad - (help.Length - i) * low, _wide, low), new(.6f, .66f, .82f), 11 * u);
+        for (int i = 0; i < helps; i++) Say(help[i], new(_left, panel.Bottom - pad - (helps - i) * low, _wide, low), new(.6f, .66f, .82f), 11 * u);
         var grip = new EnbUiRect(Snap(panel.Right - low - 2 * u), Snap(panel.Bottom - low - 2 * u), low, low);
         pixels = (int)Math.Round(low * Desk.Scale);
         Picture(EnbModernIcons.Grip(pixels, Hover.Part == Sizing || Held.Part == Sizing), new(grip.X, grip.Y, pixels / Desk.Scale, pixels / Desk.Scale));
@@ -408,7 +413,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
     private double Row => Math.Round(18 * Unit);
 
     /// <summary>There is room for so much over the help.</summary>
-    private bool Fits(double height) => _y + height <= _helpTop;
+    protected bool Fits(double height) => _y + height <= _helpTop;
 
     /// <summary>A line; what does not fit ends with dots.</summary>
     protected EnbInterfaceTextElement? Say(string text, EnbUiRect area, EnbRgb colour, double size, bool inTheMiddle = false)
@@ -423,15 +428,15 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         double u = Unit, edge = 1 / Desk.Scale;
         var box = new EnbUiRect(_left, Snap(_y), _wide, Math.Round(24 * u));
         Picture(EnbModernIcons.Fill(new(.02f, .03f, .08f), 210), box);
-        var rim = EnbModernIcons.Fill(Find.IsTyping || Hover.Part == Line ? new(.6f, .75f, 1) : new(.3f, .38f, .6f), 230);
+        var rim = EnbModernIcons.Fill(Find.IsTyping || Hover.Part is Line or ClearLine ? new(.6f, .75f, 1) : new(.3f, .38f, .6f), 230);
         Picture(rim, new(box.X, box.Y, box.Width, edge));
         Picture(rim, new(box.X, box.Bottom - edge, box.Width, edge));
         Picture(rim, new(box.X, box.Y, edge, box.Height));
         Picture(rim, new(box.Right - edge, box.Y, edge, box.Height));
-        string shown = Find.Shown.ToString();
-        Say(shown.Length > 0 ? shown : SearchFor, new(box.X + 6 * u, box.Y, box.Width - 12 * u, box.Height), shown.Length > 0 ? Plain : new(.5f, .55f, .7f), Letters);
-        Place(Line, 0, box, "Type a name; Enter goes to the first match.");
-        Find.Bounds = box;
+        var area = LineArea(Find, box, 6 * u, "Type a name; Enter goes to the first match.");
+        var shown = Fitting(Find, area.Width, Letters);
+        if (shown.IsEmpty) Say(SearchFor, area, new(.5f, .55f, .7f), Letters);
+        else Text(shown, area, Plain, Letters);
         _y += box.Height + 2 * u;
         Matches.Clear();
         if (Searches)
@@ -453,6 +458,18 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
             }
         }
         BuildFound(routes);
+    }
+
+    /// <summary>The height that is left over the help.</summary>
+    protected double Room => _helpTop - _y;
+
+    /// <summary>The next line, over the whole width; nothing when there is no room.</summary>
+    protected EnbUiRect? Next(double height)
+    {
+        if (!Fits(height)) return null;
+        var row = new EnbUiRect(_left, Snap(_y), _wide, height);
+        _y += height;
+        return row;
     }
 
     protected void Header(string label)
@@ -499,24 +516,14 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         Press(Wiki, (int)sector, name + " on the wiki", "Open the Net-7 Wiki page of " + name + ".");
     }
 
-    protected void BackgroundChoice()
-    {
-        if (!Fits(RowHeight)) return;
-        const string label = "Background";
-        double u = Unit, names = Math.Ceiling(Measure(label, Letters)) + 12 * u, value = Math.Round(44 * u);
-        var row = new EnbUiRect(_left, Snap(_y), _wide, RowHeight);
-        Say(label, row with { Width = names }, Plain, Letters);
-        SliderAt(Background, 0, row, row.X + names, row.Width - names - value, _solid, tip: "How solid the background of the map is. The lower, the more of the game is seen through it.");
-        Text(Math.Round(_solid * 100).ToString(CultureInfo.InvariantCulture) + "%", new(row.Right - value, row.Y, value, row.Height), Plain, Letters, 2);
-        _y += RowHeight;
-    }
+    // The panel beside the map stays as solid as its frame, and a map has no part in what is for all windows.
+    protected override double GroundSolid => 1;
+    protected override List<EnbModernMenuItem> Settings() => [BackgroundEntry(() => _solid, SetSolid, KeepSolid)];
 
-    // In whole per cent. It is seen at once, and kept when it is done: keeping it writes a file.
+    // It is seen at once, and kept when it is done: keeping it writes a file.
     private void SetSolid(double solid)
     {
-        solid = Math.Round(Math.Clamp(solid, 0, 1) * 100) / 100;
-        if (solid == _solid) return;
-        (_solid, _isUnkept, _solidSince) = (solid, true, Desk.Clock());
+        (_solid, _isUnkept) = (solid, true);
         Dirty();
     }
 
@@ -631,12 +638,6 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         _sizes = part == Sizing && !right;
         _sizing = false;
         if (_sizes) _sizeFrom = new(SizeNow.Width, SizeNow.Height);
-        if (part == Background && !right)
-        {
-            foreach (var hit in Hits) if (hit.Part == Background) _track = hit.Bounds;
-            SetSolid(Along(_track, PressPoint));
-            Desk.Sound?.Invoke("slider_bar_1.wav");
-        }
         if (part != Map) return;
         if (_isLate) EndClick();
         (_held, _right, _drags, _isNew) = (true, right, false, true);
@@ -646,7 +647,6 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
 
     protected override void Dragged(int part, int index, EnbUiPoint from, EnbUiPoint to)
     {
-        if (part == Background && !PressedRight) SetSolid(Along(_track, to));
         if (part == Map)
         {
             // A click with a hand that is not quite still is no drag: it is for what lay under the mouse when the button went down.
@@ -676,11 +676,6 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
             else EndClick();
             return true;
         }
-        if (part == Background)
-        {
-            KeepSolid();
-            return true;
-        }
         if (part != Sizing) return false;
         if (_sizing && KeptSize is { } size) Desk.Places?.Resized(Name, size);
         _sizes = _sizing = false;
@@ -694,11 +689,7 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
         Dirty();
     }
 
-    protected override void Wheel(int part, int index, int by)
-    {
-        if (part == Background) SetSolid(_solid + Math.Sign(by) * .01);
-        else Zoom(by * .1f);
-    }
+    protected override void Wheel(int part, int index, int by) => Zoom(by * .1f);
 
     protected override void Click(int part, int index, bool right)
     {
@@ -774,22 +765,30 @@ internal abstract class EnbOwnMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnPage
 /// <summary>Not in the original client: the sector map of the Modern UI, over the client's window of the maps, whose star map it shows in its own place.</summary>
 internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) : EnbOwnMap(desk, maps)
 {
-    /// <summary>Its own places: a kind whose names are shown; the place beside the mouse; the galaxy; a new marker.</summary>
-    internal const int Kind = 20, Coordinates = 21, ToGalaxy = 22, AddMarker = 23;
+    /// <summary>Its own places: a kind whose names are shown; the place beside the mouse; the galaxy; a new marker; the names of the markers; the end of his own way of the warp; what the panel lists; a saved route; the way of the warp saved; the kind of way to his target.</summary>
+    internal const int Kind = 20, Coordinates = 21, ToGalaxy = 22, AddMarker = 23, MarkerNames = 24, ClearWarp = 25, ShowNames = 26, ShowRoutes = 27, SavedRoute = 28, SaveWarp = 29, WarpKind = 30;
+
+    // In what is kept it says that the names of the markers are not shown: what was kept without it shows them.
+    private const int WithoutMarkerNames = 1 << 6;
+    // And that the map can be made smaller than its sector.
+    private const int Further = 1 << 7;
 
     internal static readonly (string Label, string Icon)[] Kinds =
         [("Planets", "m_planet"), ("Stations", "m_sbase"), ("Gates", "m_gate"), ("Navigation points", "m_deco"), ("Players", "m_pc"), ("Other", "m_npc")];
 
     private readonly EnbOwnSectorView _view = new();
     private EnbStarMapWindow? _theirs;
-    private bool _coordinates, _marks, _adding;
+    private bool _coordinates, _marks, _adding, _markerNames = true;
     private (Vector3, Vector3)? _place;
     private EnbUiPoint _placeAt;
+    private int _warp;
+    private EnbWarpKind _kind;
+    internal EnbOwnSavedList Saved => field ??= new(this);
 
     public override string Name => "Map";
 
-    /// <summary>The kinds whose names are shown, a bit for each.</summary>
-    public int ShownNames => _view.Names;
+    /// <summary>The kinds whose names are shown, a bit for each, whether those of the markers are not, and whether the map goes further out.</summary>
+    public int ShownNames => _view.Names | (_markerNames ? 0 : WithoutMarkerNames) | (_view.IsFurther ? Further : 0);
     public bool ShowsCoordinates => _coordinates;
 
     /// <summary>The galaxy map is asked for.</summary>
@@ -798,7 +797,8 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
     /// <summary>The choices kept in Next's preferences.</summary>
     public void Restore(int names, bool coordinates, double solid)
     {
-        (_view.Names, _coordinates) = (names, coordinates);
+        (_view.Names, _markerNames, _coordinates) = (names & ~(WithoutMarkerNames | Further), (names & WithoutMarkerNames) == 0, coordinates);
+        _view.IsFurther = (names & Further) != 0;
         RestoreGround(solid);
         Dirty();
     }
@@ -819,6 +819,7 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
             _theirs = theirs;
         }
         theirs?.StarMapA0.SetOwn(_view);
+        if (Client.OwnMarks is { } marks) marks.ShowsNames = _markerNames;
         base.Follow();
     }
 
@@ -826,15 +827,35 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
     internal new void Leave()
     {
         base.Leave();
+        if (Client.OwnMarks is { } marks) marks.ShowsNames = true; // the original window has no row for them
         if (_theirs is not { } theirs) return;
         theirs.StarMapA0.SetOwn(null);
         if (theirs is { Open7C: true, Frame88: { } frame }) theirs.StarMapA0.PlaceAgain(frame);
         _theirs = null;
     }
 
+    protected override List<EnbModernMenuItem> Settings() =>
+    [
+        .. base.Settings(),
+        new("Zoom out further", TurnFurther) { Checked = _view.IsFurther, Tip = "Lets you zoom out as far as in the original map. Otherwise the map stops when the whole sector fits." },
+    ];
+
+    private void TurnFurther()
+    {
+        _view.IsFurther = !_view.IsFurther;
+        Pip?.HoldZoom();
+        ChoiceChanged?.Invoke();
+        Dirty();
+    }
+
     protected override string Caption => "Sector Map";
+
+    // Without the help, which gives way when the map is low; the list of the routes takes what is left by itself.
+    protected override double LeastHeight => 498;
+    protected override double UsualHeight => LeastHeight + 16 * Help.Length;
+    protected override int HelpIn(double units) => Saved.IsShown ? Help.Length : Math.Clamp((int)((units - LeastHeight) / 16 + .01), 0, Help.Length);
     protected override string SearchFor => "Find a nav, station, gate or planet";
-    protected override string[] Help { get; } = ["Drag to move, wheel to zoom.", "Click to target, right-click to centre."];
+    protected override string[] Help { get; } = ["Drag to move, wheel to zoom.", "Click to target, right-click to centre.", "Ctrl+click navs to plan a warp route.", "Ctrl+right-click a nav or marker to avoid it."];
     protected override string? Place(EnbNextRoutes? routes) => routes?.Galaxy is not null && routes.CurrentSector() is { } here ? SectorName(routes, here) : null;
 
     // On the map, and known.
@@ -905,7 +926,12 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
         var at = place is null ? default : Desk.Pointer;
         var marks = Client.OwnMarks;
         bool can = marks is { CanAdd: true }, adding = can && marks!.IsAdding, changed = place != _place || at != _placeAt || can != _marks || adding != _adding;
-        (_place, _placeAt, _marks, _adding) = (place, at, can, adding);
+        int warp = Client.OwnWarpRoute?.Count ?? 0;
+        var kind = Client.OwnWarpPlan?.Kind ?? default;
+        changed |= kind != _kind;
+        _kind = kind;
+        changed |= warp != _warp | Saved.HasChanged(warp > 0 && _warp == 0);
+        (_place, _placeAt, _marks, _adding, _warp) = (place, at, can, adding, warp);
         return changed;
     }
 
@@ -916,10 +942,50 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
         if (_place is { } place) BuildPlace(place.Item1, place.Item2);
     }
 
+    // "Warp route" and the kind that is chosen, which opens the others.
+    private void BuildKind()
+    {
+        double u = Unit, height = Math.Round(24 * u), edge = 1 / Desk.Scale;
+        if (Client.OwnWarpPlan is null || Next(height) is not { } row) return;
+        double wide = Measure("Warp route", Letters), left = Snap(row.X + wide + 10 * u);
+        Say("Warp route", row with { Width = wide + 2 }, Words, Letters);
+        var box = new EnbUiRect(left, row.Y, Snap(row.Right) - left, height);
+        bool hot = Hover.Part == WarpKind;
+        Picture(EnbModernIcons.Fill(new(.02f, .03f, .08f), 210), box);
+        var rim = EnbModernIcons.Fill(hot ? new(.6f, .75f, 1) : new(.3f, .38f, .6f), 230);
+        Picture(rim, new(box.X, box.Y, box.Width, edge));
+        Picture(rim, new(box.X, box.Bottom - edge, box.Width, edge));
+        Picture(rim, new(box.X, box.Y, edge, box.Height));
+        Picture(rim, new(box.Right - edge, box.Y, edge, box.Height));
+        int pixels = Math.Max(8, (int)Math.Round(12 * u * Desk.Scale));
+        double side = pixels / Desk.Scale;
+        Picture(EnbModernIcons.Heading(pixels, new(.6f, .75f, 1), EnbModernIcons.Headings * 3 / 4), new(Snap(box.Right - side - 6 * u), Snap(box.Center.Y - side / 2), side, side));
+        // Another one than the game's own is in the colour of the titles, so that nobody forgets it.
+        Say(EnbWarpPlanner.Names[(int)_kind], new(box.X + 6 * u, box.Y, box.Width - side - 16 * u, box.Height), hot ? new(1, 1, .3f) : _kind == EnbWarpKind.Default ? Words : Title, Letters);
+        Place(WarpKind, 0, box, "How your way to a target in this sector is picked.\n" + EnbWarpPlanner.Names[(int)_kind] + ": " + EnbWarpPlanner.Abouts[(int)_kind]);
+        Space(6);
+    }
+
+    private void OpenKinds()
+    {
+        var box = Hits.Last(static h => h.Part == WarpKind).Bounds;
+        Desk.Menu.Show("mmap/kind", null, [.. EnbWarpPlanner.Names.Select((name, i) => new EnbModernMenuItem(name, () => Choose(i)) { Checked = (int)_kind == i, Tip = EnbWarpPlanner.Abouts[i] })], new(box.X, box.Bottom + 2), button: box);
+    }
+
+    private void Choose(int kind)
+    {
+        Desk.Menu.Close();
+        if (Client.OwnOptions is { } options) options.Keep(options.Kept with { Quality = options.Kept.Quality with { WarpRoute = kind } });
+        if (Client.OwnWarpPlan is { } plan) plan.Kind = (EnbWarpKind)kind;
+        Dirty();
+    }
+
     protected override void BuildChoices(EnbNextRoutes? routes)
     {
         double u = Unit;
-        Header("Names");
+        BuildKind();
+        if (Maps.Saved is null) Header("Names");
+        else if (Saved.BuildHead()) return;
         for (int i = 0; i < Kinds.Length; i++)
         {
             string label = Kinds[i].Label;
@@ -932,13 +998,271 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
             var design = icon.Design;
             Model(icon, new(middle.X + design.X * across, middle.Y + design.Y * down, design.Width * across, design.Height * down)).Colour = new(.8f, .88f, 1f);
         }
+        if (_marks && Choice(MarkerNames, 0, "Map markers", _markerNames, false, "Show the names of your map markers on the map.\nThe marker under the pointer always shows its name and its note.", 26 * u) is { } own)
+        {
+            double side = Math.Round(Math.Min(14 * u, own.Height) * Desk.Scale) / Desk.Scale;
+            Picture(EnbModernIcons.MapNote(EnbNextMapMarks.Usual), new(Snap(own.X + Math.Round(15 * u) + 15 * u - side / 2), Snap(own.Center.Y - side / 2), side, side));
+        }
+
         Space(6);
         Choice(Coordinates, 0, "Show coordinates", _coordinates, false, "Show the position under the pointer (or of the object there) beside the pointer.");
-        BackgroundChoice();
         Space(4);
         // It stays lit until the next click on the map, which places the marker (EnbNextMapMarks).
         if (_marks) Press(AddMarker, 0, _adding ? "Click the map to place it" : "Add map marker", EnbNextMapMarks.AddTip, _adding);
+        if (_warp > 0 && Maps.Saved is null)
+        {
+            Space(4);
+            Press(ClearWarp, 0, "Clear warp route (" + _warp.ToString(CultureInfo.InvariantCulture) + ")", "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order.");
+        }
+
         if (routes?.CurrentSector() is { } here) WikiOf(routes, here, 4);
+    }
+
+    protected override void Click(int part, int index, bool right)
+    {
+        if (part == SavedRoute) Saved.Click(index, right);
+        else base.Click(part, index, right);
+    }
+
+    protected override void Wheel(int part, int index, int by)
+    {
+        if (part is SavedRoute or ScrollTrack or ScrollThumb) Saved.Scroll(Saved.First - by);
+        else if (part != Map || Pip?.TakesSize(by) != true) base.Wheel(part, index, by);
+    }
+
+    protected override void Scroll(int bar, int first) => Saved.Scroll(first);
+
+    protected override void Closed()
+    {
+        Saved.Ask(false);
+        base.Closed();
+    }
+
+    /// <summary>"My routes" in the panel: the routes of this sector, and the line to name one.</summary>
+    internal sealed class EnbOwnSavedList(EnbOwnSectorMap map)
+    {
+        private readonly List<EnbSavedRoute> _listed = [];
+        private int _version = -1, _unknown, _whole;
+        private uint _sector, _lookedAt;
+        private EnbSavedRoute? _named;
+        private bool _asks, _isNew, _canPut;
+        private EnbOwnTextBox? _line;
+
+        /// <summary>The list is shown in place of the names.</summary>
+        public bool IsShown { get; private set; }
+        public int First { get; private set; }
+        public bool Asks => _asks;
+        internal EnbOwnTextBox NameLine => _line ??= MakeNameLine();
+        internal IReadOnlyList<EnbSavedRoute> Listed => _listed;
+
+        private EnbNextSavedRoutes? Routes => map.Maps.Saved;
+        private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
+
+        public void Turn(bool on)
+        {
+            if (on) Routes?.Book.Look?.Invoke();
+            else Ask(false);
+            IsShown = on;
+            map.Dirty();
+        }
+
+        public void Scroll(int first)
+        {
+            First = Math.Max(0, first); // no farther than its end when it is built
+            map.Dirty();
+        }
+
+        /// <summary>In each frame. <paramref name="begins"/>: the player has just begun a way of the warp, so the list is what he needs.</summary>
+        public bool HasChanged(bool begins)
+        {
+            if (Routes is not { } routes) return false;
+            bool changed = begins && !IsShown;
+            if (changed) Turn(true);
+            uint sector = map.Maps.Routes?.CurrentSector() ?? 0;
+            int whole = sector != 0 && map.Client.OwnWarpRoute is { IsKept: false } way ? way.WholeCount : 0;
+            bool canPut = map.Client.OwnWarpRoute?.CanPut == true;
+            changed |= whole != _whole | canPut != _canPut;
+            if (_asks && whole != _whole && !NameLine.IsTyping) map.Desk.Type(NameLine); // a click on the map took the keys from it
+            (_whole, _canPut) = (whole, canPut);
+            if (routes.Book.Version != _version || sector != _sector)
+            {
+                (_version, _sector, changed) = (routes.Book.Version, sector, true);
+                _listed.Clear();
+                foreach (var route in routes.Book.Routes) if (route.Sector == sector) _listed.Add(route);
+                if (_asks && !_isNew && !_listed.Exists(r => r.Id == _named?.Id)) Ask(false);
+            }
+
+            if (!IsShown || _listed.Count == 0 || map.Desk.Clock() - _lookedAt < 1000) return changed;
+            _lookedAt = map.Desk.Clock();
+            int unknown = 0;
+            foreach (var route in _listed) unknown = unknown * 31 + Missing(route);
+            changed |= unknown != _unknown;
+            _unknown = unknown;
+            return changed;
+        }
+
+        private bool CanUse(EnbSavedRoute route) => _canPut && Missing(route) < route.Points.Count;
+
+        private int Missing(EnbSavedRoute route)
+        {
+            int missing = 0;
+            foreach (var point in route.Points) if (Routes!.Find(point) is null) missing++;
+            return missing;
+        }
+
+        /// <summary>The two words over the list; true: the routes are shown, and nothing else of the panel's choices.</summary>
+        public bool BuildHead()
+        {
+            if (map.Next(map.RowHeight) is { } head)
+            {
+                double size = map.Letters, x = head.X;
+                void Word(int part, string text, bool on, string tip)
+                {
+                    double wide = map.Measure(text, size);
+                    var place = new EnbUiRect(x, head.Y, wide, head.Height);
+                    map.Say(text, place with { Width = wide + 2 }, on ? Title : map.Hover.Part == part ? new(1, 1, .3f) : new(.6f, .66f, .82f), size);
+                    if (on) map.Picture(EnbModernIcons.Fill(Title, 255), new(x, map.Snap(head.Bottom - 2 * map.Unit), wide, Math.Max(1, Math.Round(map.Unit * map.Desk.Scale)) / map.Desk.Scale));
+                    map.Place(part, 0, place, tip);
+                    x += wide + 18 * map.Unit;
+                }
+
+                Word(ShowNames, "Names", !IsShown, "Choose whose names stand on the map.");
+                Word(ShowRoutes, _listed.Count == 0 ? "My routes" : "My routes (" + Number(_listed.Count) + ")", IsShown, "The warp routes you saved in this sector.");
+            }
+
+            if (IsShown) Build();
+            return IsShown;
+        }
+
+        private void Build()
+        {
+            double u = map.Unit, row = map.RowHeight, button = Math.Round(24 * u), word = Math.Round(18 * u);
+            map.Space(2);
+            // All that stands under the list, with the spaces between, as it is laid out below.
+            double under = 4 * u + (_asks || _whole > 0 ? button : 0) + (_asks || _whole > 0 && map._warp == 0 ? word : 0) + (map._warp > 0 ? 4 * u + button : 0);
+            int visible = Math.Clamp((int)((map.Room - under - .01) / row), 0, _listed.Count); // the sum is not exact
+            First = Math.Clamp(First, 0, _listed.Count - visible);
+            if (_listed.Count == 0 && map.Next(row) is { } none) map.Say("No saved routes in this sector yet.", none, new(.6f, .65f, .8f), map.Small);
+            EnbUiRect? top = null;
+            bool bar = visible < _listed.Count;
+            for (int n = First; n < First + visible; n++)
+            {
+                if (map.Next(row) is not { } line) break;
+                top ??= line;
+                var route = _listed[n];
+                int missing = Missing(route);
+                bool can = CanUse(route);
+                if (bar) line = line with { Width = line.Width - map.BarRoom };
+                bool hot = map.Hover == (SavedRoute, n) || _asks && !_isNew && _named?.Id == route.Id;
+                if (hot) map.Picture(EnbModernIcons.Fill(new(.45f, .65f, 1), 60), line);
+                string count = missing > 0 ? Number(route.Points.Count - missing) + " of " + Number(route.Points.Count) : Number(route.Points.Count);
+                double wide = map.Measure(count, map.Small);
+                double room = line.Width - wide - 14 * u;
+                map.Say(route.Name, new(line.X + 4 * u, line.Y, room, line.Height), !can ? new(.42f, .45f, .56f) : hot ? new(1, 1, .3f) : Words, map.Letters);
+                map.Say(count, new(line.Right - wide - 4 * u, line.Y, wide + 2, line.Height), missing > 0 ? new(1, .55f, .3f) : new(.6f, .66f, .82f), map.Small);
+                string whole = map.Measure(route.Name, map.Letters) > room ? route.Name + "\n" : ""; // its end is cut off in the row
+                string ends = route.From is { } from && route.To is { } to ? from.Name + " to " + to.Name + ".\n" : "";
+                map.Place(SavedRoute, n, line, whole + ends + (missing > 0 ? "This character does not know all of its navs yet.\n" : "") + (can ? "Click to put it on the map, right-click for more." : "Right-click for more."));
+            }
+
+            if (bar && top is { } first) map.ScrollBar(0, first with { Height = visible * row }, _listed.Count, visible, First);
+            map.Space(4);
+            if (_asks)
+            {
+                if (map.Next(button) is { } box) map.SearchBox(NameLine, box, map.Letters, "Name of the route");
+                if (map.Next(word) is { } hint) map.Say(_isNew ? "Name the route. Enter saves it." : "Another name. Enter keeps it.", hint, new(.6f, .66f, .82f), 11 * u);
+            }
+            else if (map._warp > 0 && _whole > 0) map.Press(SaveWarp, 0, "Save this route", "Keep it for this sector, for all your characters.\nThe autopilot can fly it too, in either direction.");
+            else if (_whole > 0 && map._warp == 0)
+            {
+                // It is not on the map any more, and the button of the warp does not fly it again.
+                if (map.Next(word) is { } said) map.Say("You have flown your route. Keep it?", said, new(.6f, .66f, .82f), map.Small);
+                map.Press(SaveWarp, 0, "Save the route you flew (" + Number(_whole) + ")", "Keep it for this sector, for all your characters.\nIt is offered until you plan another one or leave the sector.");
+            }
+
+            if (map._warp == 0) return;
+            map.Space(4);
+            map.Press(ClearWarp, 0, "Clear warp route (" + Number(map._warp) + ")", "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order.");
+        }
+
+        public void Click(int index, bool right)
+        {
+            if (Routes is not { } routes || index >= _listed.Count) return;
+            var route = _listed[index];
+            if (!right)
+            {
+                if (!CanUse(route)) return;
+                Use(route);
+                map.Desk.Sound?.Invoke("TextClick03.wav");
+                return;
+            }
+
+            map.Desk.Menu.Show("mmap/route", route.Name, [new("Put on the map", () => Use(route), Enabled: CanUse(route)), new("Rename", () => Ask(true, route)), new("Delete", () => { routes.Book.Look?.Invoke(); routes.Book.Remove(route.Id); map.Client.OwnWarpRoute?.Lose(route.Id); map.Dirty(); })], map.Desk.Pointer);
+        }
+
+        private void Use(EnbSavedRoute route)
+        {
+            Ask(false); // it was about the way that goes now
+            var ids = Routes!.Read(route, out int missing);
+            if (map.Client.OwnWarpRoute?.Put(ids, route.Id) != true) return;
+            if (missing > 0) map.Client.SayPlain(0x13, "Your route \"" + route.Name + "\": " + (missing == 1 ? "1 nav is" : Number(missing) + " navs are") + " not known to this character yet and left out.");
+            map.Dirty();
+        }
+
+        /// <summary>The way of the warp that is on the map is to be saved: its name is asked for.</summary>
+        public void Save()
+        {
+            if (Routes is { } routes && _sector != 0 && map.Client.OwnWarpRoute is { WholeCount: > 0 } way && routes.Make(_sector, way.Whole, null, way.Start) is { } made) Ask(true, made, true);
+        }
+
+        public void Ask(bool asks, EnbSavedRoute? route = null, bool isNew = false)
+        {
+            if (!asks && !_asks) return;
+            (_asks, _named, _isNew) = (asks, route, isNew);
+            if (asks)
+            {
+                NameLine.Editor.Text = route!.Name;
+                NameLine.Editor.CaretIndex = NameLine.Text.Length;
+                map.Desk.Type(NameLine);
+            }
+            else if (_line is { IsTyping: true }) map.Desk.Type(null);
+            map.Dirty();
+        }
+
+        private void Keep()
+        {
+            if (Routes is { } routes && _named is { } route)
+            {
+                routes.Book.Look?.Invoke();
+                if (_isNew)
+                {
+                    // The route may have changed since the button was pressed.
+                    var way = map.Client.OwnWarpRoute;
+                    var now = route.Sector == _sector && way is { WholeCount: > 0 } ? routes.Make(_sector, way.Whole, null, way.Start) : null;
+                    string typed = NameLine.Text.Trim();
+                    var made = now ?? route;
+                    routes.Book.Add(typed.Length == 0 || typed == route.Name ? made : made with { Name = typed });
+                    if (now != null) way!.Keep(now.Id);
+                    First = int.MaxValue; // the last one
+                }
+                else if (NameLine.Text.Trim().Length > 0) routes.Book.Rename(route.Id, NameLine.Text);
+                map.Desk.Sound?.Invoke("TextClick03.wav");
+            }
+
+            Ask(false);
+        }
+
+        private EnbOwnTextBox MakeNameLine()
+        {
+            var line = map.MakeLine(EnbRouteBook.LongestName);
+            line.OtherKey = key =>
+            {
+                if (key == EnbInventoryKeys.Enter) Keep();
+                else if (key == EnbInventoryKeys.Escape) Ask(false);
+                map.Dirty();
+            };
+            return line;
+        }
     }
 
     protected override string NoRoute => "Plot a route to another sector on the galaxy map.";
@@ -955,9 +1279,22 @@ internal sealed unsafe class EnbOwnSectorMap(EnbOwnDesk desk, EnbOwnMaps maps) :
         switch (part)
         {
             case Kind: _view.Names ^= 1 << index; break;
+            case MarkerNames: _markerNames = !_markerNames; break;
             case Coordinates: _coordinates = !_coordinates; break;
             case ToGalaxy:
                 OpenGalaxy?.Invoke();
+                return true;
+            case WarpKind:
+                OpenKinds();
+                return true;
+            case ShowNames or ShowRoutes:
+                Saved.Turn(part == ShowRoutes);
+                return true;
+            case SaveWarp:
+                Saved.Save();
+                return true;
+            case ClearWarp:
+                Client.OwnWarpRoute?.Clear();
                 return true;
             case AddMarker:
                 Client.OwnMarks?.ToggleAdding();

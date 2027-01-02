@@ -19,9 +19,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -96,8 +97,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -132,9 +134,10 @@
   EnbOwnVault 354,378 327x345
   frame Window 354,378 327x345 by 0.75
   picture 34x18 #65b2fb45c17f 358,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 361.5,406.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 364,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -271,8 +274,9 @@
   picture 12x16 #4f475fb87f2a 377,649 12x16
   picture 64x17 #244fe1df1479 612,699 64x17
   place -1/0 354,378 327x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 361.5,406.5 104.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -319,36 +323,36 @@
 - ["a text of 36 #848c9ad8399e", "a text of 11 #bf2db5f913c1"]
 - ["Roll_Select02b.wav"]
 > "the sort, button 2"
-  =297
+  =301
 - null
 - False
 - "a text of 18 #ded763dff30a"
 - ["a text of 28 #c5a58b616612", "a text of 12 #496a2b0eb074"]
 - ["Roll_Select02b.wav"]
 > "the sort, button 2"
-  =297
+  =301
 - null
 - False
 - "a text of 18 #31c8d08cc1ef"
 - ["a text of 29 #bd972fadf2cb", "a text of 12 #496a2b0eb074"]
 - ["Roll_Select02b.wav"]
 > "the sort, button 1"
-  =124
+  =127
   picture 58x17 #d4184b4f885e 602,408 58x17
-  =172
+  =173
 - null
 - False
 - "the kinds, right"
 - []
 - []
-* "the kinds, right" 297 #7be1e566b024
+* "the kinds, right" 301 #aa451fba199d
 - null
 - False
 - "the frame of the list"
 - []
 - ["TextClick03.wav"]
-* "the frame of the list" 323 #f0e3d973a1b8
-* "beside the list" 297 #7be1e566b024
+* "the frame of the list" 327 #9fca237d5e87
+* "beside the list" 301 #aa451fba199d
 == TheSameClicksAndDragsDoTheSame
 --
 - True
@@ -356,9 +360,10 @@
   EnbOwnVault 344,378 337x345
   frame Window 344,378 337x345 by 0.75
   picture 34x18 #65b2fb45c17f 348,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 351.5,406.5 114.712x18 by 0.75
   picture 40x17 #e46e1b17d732 354,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -378,8 +383,7 @@
   icon "" 443.6,431.2 38.8x35.6
   picture 14x16 #0145fa54b8bd 456,425 14x16
   model -309.2,-53.2 38.4x38.4 at 486,428 42x42
-  model -309.2,-53.2 38.4x38.4 at 532,428 42x42 lit
-  picture 42x42 #d4acdbf3af04 532,428 42x42
+  model -309.2,-53.2 38.4x38.4 at 532,428 42x42
   model -309.2,-53.2 38.4x38.4 at 576,428 42x42
   icon "icon_red.tga" 576,428 42x42
   icon "" 577.6,431.2 38.8x35.6
@@ -426,10 +430,11 @@
   icon "" 487.6,521.2 38.8x35.6
   picture 9x16 #6971866fdc4a 502,515 9x16
   model -309.2,-53.2 38.4x38.4 at 532,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 576,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 576,518 42x42 lit
   icon "icon_red.tga" 576,518 42x42
   icon "" 577.6,521.2 38.8x35.6
   picture 9x16 #6971866fdc4a 592,515 9x16
+  picture 42x42 #d4acdbf3af04 576,518 42x42
   model -309.2,-53.2 38.4x38.4 at 622,518 42x42
   icon "icon_grey.tga" 622,518 42x42
   icon "" 623.6,521.2 38.8x35.6
@@ -504,8 +509,9 @@
   picture 6x175 #60553e17cf3f 666,430 6x175
   picture 65x17 #21963bce6ae1 612,699 65x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -554,13 +560,15 @@
   place 1/41 622,652 42x42 None
   place -5/0 664,430 10x263 None
   place -6/0 664,430 10x175 None
-  mouse on 1/4 "Empty Slot\n"
+  mouse on 1/19 "Rounds\n"
+  card "Rounds" #FFFFFF, "a text of 12 #dbd4ca584025" #8CFF8C, null, with its picture in a frame
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -635,8 +643,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -672,9 +681,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -749,8 +759,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -785,9 +796,10 @@
   EnbOwnVault 344,378 337x345
   frame Window 344,378 337x345 by 0.75
   picture 34x18 #65b2fb45c17f 348,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 351.5,406.5 114.712x18 by 0.75
   picture 40x17 #e46e1b17d732 354,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -807,7 +819,7 @@
   icon "" 443.6,431.2 38.8x35.6
   picture 14x16 #0145fa54b8bd 456,425 14x16
   model -309.2,-53.2 38.4x38.4 at 486,428 42x42
-  model -309.2,-53.2 38.4x38.4 at 532,428 42x42 colour 0.35 0.35 0.35
+  model -309.2,-53.2 38.4x38.4 at 532,428 42x42
   model -309.2,-53.2 38.4x38.4 at 576,428 42x42
   icon "icon_red.tga" 576,428 42x42
   icon "" 577.6,431.2 38.8x35.6
@@ -854,9 +866,9 @@
   icon "" 487.6,521.2 38.8x35.6
   picture 9x16 #6971866fdc4a 502,515 9x16
   model -309.2,-53.2 38.4x38.4 at 532,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 576,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 576,518 42x42 colour 0.35 0.35 0.35
   icon "icon_red.tga" 576,518 42x42
-  icon "" 577.6,521.2 38.8x35.6
+  icon "" 577.6,521.2 38.8x35.6 light 0.35
   picture 9x16 #6971866fdc4a 592,515 9x16
   model -309.2,-53.2 38.4x38.4 at 622,518 42x42
   icon "icon_grey.tga" 622,518 42x42
@@ -932,8 +944,9 @@
   picture 6x175 #60553e17cf3f 666,430 6x175
   picture 65x17 #21963bce6ae1 612,699 65x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -982,997 +995,989 @@
   place 1/41 622,652 42x42 None
   place -5/0 664,430 10x263 None
   place -6/0 664,430 10x175 None
-* "step 0 dragged" 313 #847dd511c32a
 - null
 - False
-- "a text of 28 #f41ee9cba0cb"
+- "a text of 29 #5efe3d7b7b44"
 - []
-- []
-* "step 0 let go" 313 #a1ad290c8090
-* "step 1 there" 316 #6f3de5e5dd11
-* "step 1 pressed" 313 #356b6d8c922d
-* "step 1 dragged" 320 #6a8c81c9cb8b
+- ["TextClick03.wav"]
+* "step 0 let go" 317 #d3f59eaa7c8b
+* "step 1 there" 319 #36afdc858272
+* "step 1 pressed" 317 #d600cd6325bc
+* "step 1 dragged" 317 #d600cd6325bc
 - null
 - False
-- "a text of 31 #9a161f2c72f7"
-- ["a text of 16 #0cae23ba6bff"]
+- "a text of 28 #0d3e42c14ead"
+- []
+- []
+* "step 1 let go" 317 #376cc85f8696
+* "step 2 there" 320 #709fba417615
+* "step 2 pressed" 317 #c741952151b7
+- null
+- False
+- "a text of 28 #62fe52d959ba"
+- []
+- ["TextClick03.wav"]
+* "step 2 let go" 317 #733f89c0ba16
+* "step 3 there" 322 #d6c4a8eab77d
+* "step 3 pressed" 317 #9f2fad4be8a0
+* "step 3 dragged" 323 #5e171090a377
+- null
+- False
+- "a text of 28 #e088100089b9"
+- ["a text of 14 #c79b8b9fdf2f"]
 - ["SR_ziprollover02.wav", "TextClick02.wav"]
-* "step 1 let go" 313 #a1ad290c8090
-* "step 2 there" 319 #5a313794e853
-* "step 2 pressed" 313 #0e0b0be33aa6
-* "step 2 dragged" 318 #1a131354820a
-- "throw away"
-- False
-- "a text of 31 #927a0b790948"
-- []
-- ["SR_ziprollover02.wav", "TextClick02.wav"]
-* "step 2 let go" 313 #a1ad290c8090
-* "step 3 there" 318 #08be140c559f
-* "step 3 pressed" 313 #4db6c16a9881
-* "step 3 dragged" 320 #ff2c5bb26bb7
-- "a text of 14 #add9edaa3023"
-- False
-- "a text of 27 #f20804d36332"
-- []
-- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
-* "step 3 let go" 313 #1fa3051b4915
-* "step 4 there" 316 #71b347c5b0b3
-* "step 4 pressed" 313 #d1041594abe4
-* "step 4 dragged" 317 #9ff58557e194
-- "throw away"
-- False
-- "a text of 31 #16ef24b1f4cd"
-- []
-- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
-* "step 4 let go" 313 #0554d7602486
-* "step 5 there" 316 #d52c4d28fa0a
-* "step 5 pressed" 313 #caa2578e9d7e
+* "step 3 let go" 317 #733f89c0ba16
+* "step 4 there" 323 #20b92e3d5d62
+* "step 4 pressed" 317 #035ab6fdac58
+* "step 4 dragged" 324 #aa17549acc57
 - null
 - False
-- "a text of 31 #f4c86351c115"
+- "a text of 31 #c751f01eac8e"
+- ["a text of 15 #60e415790808"]
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 4 let go" 317 #b1ed0ed0143a
+* "step 5 there" 319 #d92c5313e367
+* "step 5 pressed" 317 #945c32db4cea
+- null
+- False
+- "a text of 29 #c9ff8fab34ba"
+- []
+- []
+* "step 5 let go" 317 #733f89c0ba16
+* "step 6 there" 319 #5facbd63f1c4
+* "step 6 pressed" 317 #b79b05f2ccb1
+* "step 6 dragged" 317 #b79b05f2ccb1
+- null
+- False
+- "a text of 26 #1542424f5c05"
+- []
+- []
+* "step 6 let go" 317 #733f89c0ba16
+* "step 7 there" 320 #14b17eb8e4da
+* "step 7 pressed" 317 #a4c23ce3e871
+* "step 7 dragged" 323 #7ee78fbb273e
+- null
+- False
+- "a text of 29 #95f1ce0c781d"
+- ["a text of 14 #109dbad9e1e2"]
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 7 let go" 317 #b1ed0ed0143a
+* "step 8 there" 319 #d96c310a8430
+* "step 8 pressed" 317 #5dcc434ac70a
+* "step 8 dragged" 317 #5dcc434ac70a
+- null
+- False
+- "a text of 31 #b3dc3930ff0b"
+- []
+- []
+* "step 8 let go" 317 #b1ed0ed0143a
+* "step 9 there" 323 #cc9183e907fb
+* "step 9 pressed" 317 #41243d2f6e01
+- null
+- False
+- "a text of 30 #3d9212823740"
 - []
 - ["TextClick03.wav"]
-* "step 5 let go" 313 #0554d7602486
-* "step 6 there" 316 #3f19fc859f4e
-* "step 6 pressed" 313 #95197992d29c
+* "step 9 let go" 317 #b1ed0ed0143a
+* "step 10 there" 321 #4976036d7738
+* "step 10 pressed" 318 #402fee949a81
+* "step 10 dragged" 324 #f7b80de37556
 - null
 - False
-- "a text of 29 #e66e8cbe6766"
-- []
-- ["TextClick03.wav"]
-* "step 6 let go" 313 #0554d7602486
-* "step 7 there" 315 #4b6fdeab4324
-* "step 7 pressed" 313 #b60926c2edde
-- null
-- False
-- "a text of 27 #0914e9d32e5a"
-- []
-- []
-* "step 7 let go" 313 #3a20acec8941
-* "step 8 there" 317 #4dbf1390edd8
-* "step 8 pressed" 314 #132b23988490
-* "step 8 dragged" 318 #cb34fa573993
-- "throw away"
-- False
-- "a text of 29 #aa8cdcbe56c9"
-- []
+- "a text of 32 #afbf714972ab"
+- ["a text of 14 #d842b4a5dc1b"]
 - ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
-* "step 8 let go" 314 #f10b9a6941ad
-* "step 9 there" 316 #8992de63b90c
-* "step 9 pressed" 314 #39f7da67c288
+* "step 10 let go" 318 #7e96db6ee841
+* "step 11 there" 320 #c35997a88aa9
+* "step 11 pressed" 318 #c521d9aad286
 - null
 - False
-- "a text of 27 #c89cdc84efbb"
+- "a text of 29 #9698dcd0c0ff"
 - []
 - []
-* "step 9 let go" 314 #ea6ae8a19748
-* "step 10 there" 316 #c29d81dbd20e
-* "step 10 pressed" 314 #9699196d5714
+* "step 11 let go" 318 #871a9cb639cc
+* "step 12 there" 321 #bec19fa075fa
+* "step 12 pressed" 318 #4317883238a3
+* "step 12 dragged" 324 #88d56ebc208a
 - null
 - False
-- "a text of 29 #7955687481e8"
-- []
-- []
-* "step 10 let go" 314 #ea6ae8a19748
-* "step 11 there" 316 #844b0546cc78
-* "step 11 pressed" 314 #ea53da7d1c82
-* "step 11 dragged" 314 #ea53da7d1c82
+- "a text of 31 #3834acbcd174"
+- ["a text of 14 #927446c4302c"]
+- ["SR_ziprollover02.wav", "TextClick02.wav", "TextClick03.wav"]
+* "step 12 let go" 318 #7e96db6ee841
+* "step 13 there" 320 #b180e2b7164b
+* "step 13 pressed" 318 #3a508a1634a8
 - null
 - False
-- "a text of 29 #575dd58b9ed8"
+- "a text of 30 #078efe5d195d"
 - []
 - []
-* "step 11 let go" 314 #ea6ae8a19748
-* "step 12 there" 317 #1a5b3ae29dee
-* "step 12 pressed" 314 #70593dd54f8b
+* "step 13 let go" 318 #7e96db6ee841
+* "step 14 there" 321 #cb8589eb376c
+* "step 14 pressed" 318 #07c524738a95
 - null
 - False
-- "a text of 30 #533f248bf6f9"
+- "a text of 30 #9aa9947f8e95"
 - []
 - ["TextClick03.wav"]
-* "step 12 let go" 314 #f10b9a6941ad
-* "step 13 there" 316 #2a662ad08e4a
-* "step 13 pressed" 314 #0921ca4a0610
-* "step 13 dragged" 314 #0921ca4a0610
+* "step 14 let go" 318 #7e96db6ee841
+* "step 15 there" 320 #992fa4865a5d
+* "step 15 pressed" 318 #443fe90e098f
 - null
 - False
-- "a text of 30 #7067492b9a80"
+- "a text of 29 #99e51c72f9dc"
 - []
-- []
-* "step 13 let go" 314 #f10b9a6941ad
-* "step 14 there" 316 #b2920a2e288e
-* "step 14 pressed" 314 #47df4d5e0214
-* "step 14 dragged" 314 #47df4d5e0214
-- null
-- False
-- "a text of 29 #4e8f5cd6e036"
-- []
-- []
-* "step 14 let go" 314 #ea6ae8a19748
-* "step 15 there" 316 #c29d81dbd20e
-* "step 15 pressed" 314 #9699196d5714
-* "step 15 dragged" 314 #9699196d5714
-- null
-- False
-- "a text of 29 #884538ea493f"
-- []
-* "step 15 let go" 314 #ea6ae8a19748
-* "step 16 there" 317 #620744c474b9
-* "step 16 pressed" 314 #d5e4820e35ec
-* "step 16 let go" 314 #f10b9a6941ad
-* "step 17 there" 314 #f10b9a6941ad
-* "step 17 pressed" 314 #d5e4820e35ec
-* "step 17 let go" 314 #f10b9a6941ad
-* "step 18 there" 315 #748e79503206
-* "step 18 pressed" 312 #095f72f73286
-* "step 18 dragged" 319 #5045f856c1b5
-* "step 18 let go" 312 #eed6c7390ef2
-* "step 19 there" 318 #6638d441507f
-* "step 19 pressed" 312 #feb3b22bb90b
-* "step 19 dragged" 316 #15f2878f2faa
-* "step 19 let go" 312 #eed6c7390ef2
-* "step 20 there" 314 #02b86512c1f2
-* "step 20 pressed" 312 #e172220de521
-* "step 20 dragged" 312 #e172220de521
-* "step 20 let go" 312 #eed6c7390ef2
-* "step 21 there" 314 #a9dbb595e959
-* "step 21 pressed" 312 #61f8745ceb1c
-* "step 21 let go" 312 #dd02566fffeb
-* "step 22 there" 318 #88928013e230
-* "step 22 pressed" 312 #c7c505ff6ecb
-* "step 22 dragged" 318 #7d93048fee10
-* "step 22 let go" 312 #eed6c7390ef2
-* "step 23 there" 314 #9f3a0438aab1
-* "step 23 pressed" 312 #62a4a01245ef
-* "step 23 dragged" 312 #62a4a01245ef
-* "step 23 let go" 312 #dd02566fffeb
-* "step 24 there" 315 #bbc080208429
-* "step 24 pressed" 312 #2091dc561594
-* "step 24 dragged" 319 #590b3208263e
-* "step 24 let go" 312 #eed6c7390ef2
-* "step 25 there" 314 #5e620f010360
-* "step 25 pressed" 312 #1a56cec6c192
-* "step 25 dragged" 312 #1a56cec6c192
-* "step 25 let go" 312 #c12bad21dc8a
-* "step 26 there" 314 #5e620f010360
-* "step 26 pressed" 312 #1a56cec6c192
-* "step 26 let go" 312 #c12bad21dc8a
-* "step 27 there" 314 #e3bcc6067509
-* "step 27 pressed" 312 #ab6c15559ec1
-* "step 27 let go" 312 #c12bad21dc8a
-* "step 28 there" 310 #e8cbfb5bcf40
-* "step 28 pressed" 308 #58c16f8aaca5
-* "step 28 let go" 308 #a0f7732fb5e7
-* "step 29 there" 311 #ba05a829be01
-* "step 29 pressed" 308 #8e295bdb4c01
-* "step 29 dragged" 312 #d9aca9fd4693
-* "step 29 let go" 308 #a0f7732fb5e7
-* "step 30 there" 310 #98a7098541ea
-* "step 30 pressed" 308 #cf753452ae19
-* "step 30 let go" 308 #a0f7732fb5e7
-* "step 31 there" 314 #a8f8afb2dd65
-* "step 31 pressed" 312 #c773a9d0272a
-* "step 31 dragged" 312 #c773a9d0272a
-* "step 31 let go" 312 #96a82c53a3f4
-* "step 32 there" 314 #3968e04d5f79
-* "step 32 pressed" 312 #d38c197bf9f4
-* "step 32 let go" 312 #ad91868fa8d0
-* "step 33 there" 314 #2b2e0c887d22
-* "step 33 pressed" 312 #183d2bcc5934
-* "step 33 let go" 312 #96a82c53a3f4
-* "step 34 there" 314 #d147e9e8c6c0
-* "step 34 pressed" 312 #6ffe45b783ca
-* "step 34 dragged" 312 #6ffe45b783ca
-* "step 34 let go" 312 #ad91868fa8d0
-* "step 35 there" 315 #dafa230137e5
-* "step 35 pressed" 312 #1bef10ede5d5
-* "step 35 dragged" 316 #0b592e9f1da4
-* "step 35 let go" 312 #96a82c53a3f4
-* "step 36 there" 314 #186a89b3eed1
-* "step 36 pressed" 312 #cb181645ff5b
-* "step 36 dragged" 312 #cb181645ff5b
-* "step 36 let go" 312 #ad91868fa8d0
-* "step 37 there" 314 #e315151160a1
-* "step 37 pressed" 312 #c4e1dc561839
-* "step 37 let go" 312 #96a82c53a3f4
-* "step 38 there" 315 #447c4fa66d65
-* "step 38 pressed" 312 #b95fd7d068dc
-* "step 38 dragged" 318 #6be6462af9fb
-* "step 38 let go" 312 #96a82c53a3f4
-* "step 39 there" 318 #fb5c6ea50e2a
-* "step 39 pressed" 316 #80c45217c040
-* "step 39 let go" 316 #c5f6238274a2
-* "step 40 there" 318 #f88f3450c2de
-* "step 40 pressed" 316 #0350f8f76484
-* "step 40 dragged" 316 #0350f8f76484
-* "step 40 let go" 316 #c5f6238274a2
-* "step 41 there" 318 #0275171ca78b
-* "step 41 pressed" 316 #8e2dbc3bc0a8
-* "step 41 dragged" 316 #8e2dbc3bc0a8
-* "step 41 let go" 316 #c5f6238274a2
-* "step 42 there" 319 #b6fa5e57b9ee
-* "step 42 pressed" 316 #5be4142bdde8
-* "step 42 let go" 316 #c5f6238274a2
-* "step 43 there" 318 #9d4c18c37b09
-* "step 43 pressed" 316 #2c438997a910
-* "step 43 dragged" 316 #2c438997a910
-* "step 43 let go" 316 #e3b54d7ed4e7
-* "step 44 there" 322 #51c226742b70
-* "step 44 pressed" 316 #37e85ea4d4b8
-* "step 44 let go" 316 #c5f6238274a2
-* "step 45 there" 318 #383f1ad6ec91
-* "step 45 pressed" 316 #ec18d944c43b
-* "step 45 dragged" 316 #ec18d944c43b
-* "step 45 let go" 316 #e3b54d7ed4e7
-* "step 46 there" 318 #8ee378bc46c6
-* "step 46 pressed" 316 #0350f8f76484
-* "step 46 let go" 316 #c5f6238274a2
-* "step 47 there" 319 #5546e74cdad4
-* "step 47 pressed" 316 #6ecc57e2764c
-* "step 47 let go" 316 #c5f6238274a2
-* "step 48 there" 319 #0b9fae1c0d7d
-* "step 48 pressed" 316 #39e676f40ba5
-* "step 48 dragged" 323 #4152192622b1
-* "step 48 let go" 316 #c5f6238274a2
-* "step 49 there" 323 #a2a973b7532e
-* "step 49 pressed" 320 #21a30a3557c3
-* "step 49 dragged" 326 #8a7cd1fce7e7
-* "step 49 let go" 320 #d377347eef8f
-* "step 50 there" 323 #151f97a62382
-* "step 50 pressed" 320 #9896d229e4cf
-* "step 50 dragged" 327 #a52a4b835b2d
-* "step 50 let go" 320 #d377347eef8f
-* "step 51 there" 322 #8214dd3148cb
-* "step 51 pressed" 320 #138f641e6f46
-* "step 51 dragged" 320 #138f641e6f46
-* "step 51 let go" 320 #d377347eef8f
-* "step 52 there" 325 #e2f9dc1e9827
-* "step 52 pressed" 320 #c6682a7a9b9f
-* "step 52 dragged" 327 #13db344d2d7f
-* "step 52 let go" 320 #74d37fd453cd
-* "step 53 there" 318 #d88958303974
-* "step 53 pressed" 316 #053a36ca3f82
-* "step 53 dragged" 316 #053a36ca3f82
-* "step 53 let go" 316 #363af3ffbf83
-* "step 54 there" 319 #566d7ec6ff6f
-* "step 54 pressed" 316 #c25170e17187
-* "step 54 dragged" 322 #20d79a2dc716
-* "step 54 let go" 316 #6a3f1b624f73
-* "step 55 there" 318 #4f2bb03f8475
-* "step 55 pressed" 316 #1c61de472731
-* "step 55 dragged" 316 #1c61de472731
-* "step 55 let go" 316 #6a3f1b624f73
-* "step 56 there" 318 #71ea45d49888
-* "step 56 pressed" 316 #73a4298cc8dd
-* "step 56 dragged" 316 #73a4298cc8dd
-* "step 56 let go" 316 #6a3f1b624f73
-* "step 57 there" 319 #5225833f7d01
-* "step 57 pressed" 316 #c83ffaac3f7c
-* "step 57 dragged" 323 #c52bc045d2b6
-* "step 57 let go" 316 #6a3f1b624f73
-* "step 58 there" 319 #cc1f3841dd26
-* "step 58 pressed" 316 #eaddaf74f332
-* "step 58 dragged" 322 #19d6c4897c4d
-* "step 58 let go" 316 #6a3f1b624f73
-* "step 59 there" 319 #1ee6fa31ac5e
-* "step 59 pressed" 316 #f96081e44993
-* "step 59 dragged" 323 #f7131a4c58ff
-* "step 59 let go" 316 #6a3f1b624f73
-* "step 60 there" 318 #9b42c4a98a1c
-* "step 60 pressed" 316 #07df35c8d675
-* "step 60 dragged" 316 #07df35c8d675
-* "step 60 let go" 316 #6a3f1b624f73
-* "step 61 there" 322 #90b69fd7bc1b
-* "step 61 pressed" 316 #e4b135aa8300
-* "step 61 dragged" 322 #c2468e670c1d
-* "step 61 let go" 316 #6a3f1b624f73
-* "step 62 there" 322 #c906093e52a9
-* "step 62 pressed" 316 #4db8546f8370
-* "step 62 let go" 316 #6a3f1b624f73
-* "step 63 there" 322 #985f09e1e70f
-* "step 63 pressed" 320 #e1af08aaf3b7
-* "step 63 let go" 320 #3807971babf5
-* "step 64 there" 322 #09341de45b8f
-* "step 64 pressed" 320 #435c6de79349
-* "step 64 dragged" 320 #435c6de79349
-* "step 64 let go" 320 #fad7b5413184
-* "step 65 there" 322 #66c3a859f9a9
-* "step 65 pressed" 320 #491dce4bf7a4
-* "step 65 dragged" 320 #491dce4bf7a4
-* "step 65 let go" 320 #3807971babf5
-* "step 66 there" 323 #9d877b65df08
-* "step 66 pressed" 320 #b017dbd787f4
-* "step 66 let go" 320 #3807971babf5
-* "step 67 there" 323 #f9e10e447ff0
-* "step 67 pressed" 320 #faa5f82259dc
-* "step 67 let go" 320 #3807971babf5
-* "step 68 there" 322 #848cf3e932fb
-* "step 68 pressed" 320 #a5e09cb226f6
-* "step 68 dragged" 320 #a5e09cb226f6
-* "step 68 let go" 320 #cd51ae46e9ba
-* "step 69 there" 321 #8b5c14781d1c
-* "step 69 pressed" 320 #cd51ae46e9ba
-* "step 69 let go" 320 #cd51ae46e9ba
-* "step 70 there" 320 #cd51ae46e9ba
-* "step 70 pressed" 320 #cd51ae46e9ba
-* "step 70 let go" 320 #cd51ae46e9ba
-* "step 71 there" 326 #64c545ff09eb
-* "step 71 pressed" 320 #b9e3f2aece4f
-* "step 71 let go" 320 #cd51ae46e9ba
-* "step 72 there" 323 #e185b718a4cc
-* "step 72 pressed" 320 #aae215f73734
-* "step 72 dragged" 327 #279bd06dd2f8
-* "step 72 let go" 320 #cd51ae46e9ba
-* "step 73 there" 321 #3ff81051b6d2
-* "step 73 pressed" 320 #cd51ae46e9ba
-* "step 73 let go" 320 #beffa5c5d128
-* "step 74 there" 322 #2373a1276367
-* "step 74 pressed" 320 #37cb8b1d1c7d
-* "step 74 dragged" 320 #37cb8b1d1c7d
-* "step 74 let go" 320 #979e83eb4e04
-* "step 75 there" 320 #979e83eb4e04
-* "step 75 pressed" 320 #f8c910c0b09d
-* "step 75 let go" 320 #beffa5c5d128
-* "step 76 there" 323 #7d6dffecaf08
-* "step 76 pressed" 320 #9dc4d8613ab2
-* "step 76 dragged" 327 #a44d927a7805
-* "step 76 let go" 320 #979e83eb4e04
-* "step 77 there" 321 #7d3c16e46544
-* "step 77 pressed" 320 #9577341d04bc
-* "step 77 let go" 346 #21e2b14b8914
-* "step 78 there" 352 #136fd36c8bdc
-* "step 78 pressed" 346 #d9e779ade392
-* "step 78 dragged" 350 #7bd7cf8ef426
-* "step 78 let go" 346 #21e2b14b8914
-* "step 79 there" 349 #da05b9119f29
-* "step 79 pressed" 346 #1030b191a513
-* "step 79 dragged" 353 #570c1d2c1367
-* "step 79 let go" 346 #f4dd6d39f953
-* "step 80 there" 352 #e61709e17a80
-* "step 80 pressed" 346 #d9f759203fd1
-* "step 80 let go" 320 #77a384e063d7
-* "step 81 there" 322 #09a497f2f927
-* "step 81 pressed" 320 #6f4570639d37
-* "step 81 let go" 320 #77a384e063d7
-* "step 82 there" 323 #571fc82f8d0e
-* "step 82 pressed" 320 #d9d3dadd6af8
-* "step 82 dragged" 326 #afbbd2b8ecbf
-* "step 82 let go" 320 #97eab5d7ecd7
-* "step 83 there" 322 #430503fc2295
-* "step 83 pressed" 320 #47f1e32e325a
-* "step 83 dragged" 320 #47f1e32e325a
-* "step 83 let go" 320 #97eab5d7ecd7
-* "step 84 there" 322 #05862ee61ff7
-* "step 84 pressed" 320 #f38c78699e07
-* "step 84 let go" 320 #97eab5d7ecd7
-* "step 85 there" 322 #d99b378b7bb1
-* "step 85 pressed" 320 #2a3ab92169c4
-* "step 85 dragged" 320 #2a3ab92169c4
-* "step 85 let go" 320 #d2cffebaa200
-* "step 86 there" 322 #1b2567e3aa24
-* "step 86 pressed" 320 #292d8abaec60
-* "step 86 dragged" 320 #292d8abaec60
-* "step 86 let go" 320 #97eab5d7ecd7
-* "step 87 there" 322 #05ae0855f319
-* "step 87 pressed" 320 #8be7ea55b01e
-* "step 87 dragged" 320 #8be7ea55b01e
-* "step 87 let go" 320 #97eab5d7ecd7
-* "step 88 there" 326 #2599bc00fa5d
-* "step 88 pressed" 320 #ca8cdc2529be
-* "step 88 dragged" 326 #36e78206d0c1
-* "step 88 let go" 320 #d2cffebaa200
-* "step 89 there" 326 #b714ae8f69ec
-* "step 89 pressed" 320 #aba2287fdd07
-* "step 89 dragged" 327 #1a560dd47b75
-* "step 89 let go" 320 #97eab5d7ecd7
-* "step 90 there" 322 #a220a6e59dda
-* "step 90 pressed" 320 #e44030030724
-* "step 90 dragged" 320 #e44030030724
-* "step 90 let go" 320 #fdee564d66fb
-* "step 91 there" 326 #c31e1c683d00
-* "step 91 pressed" 320 #6e1ab0c11a34
-* "step 91 dragged" 326 #6abd472b5509
-* "step 91 let go" 320 #fdee564d66fb
-* "step 92 there" 322 #7e2263589c2f
-* "step 92 pressed" 320 #91df59bdcda4
-* "step 92 dragged" 320 #91df59bdcda4
-* "step 92 let go" 320 #fdee564d66fb
-* "step 93 there" 323 #eed3bdf105ad
-* "step 93 pressed" 320 #29602124164f
-* "step 93 dragged" 320 #29602124164f
-* "step 93 let go" 320 #fa126aa3300a
-* "step 94 there" 323 #d26470e17eca
-* "step 94 pressed" 320 #8d28d0a2d84d
-* "step 94 dragged" 327 #8f11359e4c34
-* "step 94 let go" 320 #fa126aa3300a
-* "step 95 there" 322 #a66329ea6fe3
-* "step 95 pressed" 320 #b62a49d726e4
-* "step 95 let go" 320 #fa126aa3300a
-* "step 96 there" 323 #d4d59a6dfbea
-* "step 96 pressed" 320 #675d8b5ae62c
-* "step 96 let go" 320 #fa126aa3300a
-* "step 97 there" 324 #a3ea908e7ae8
-* "step 97 pressed" 319 #50046b0ad694
-* "step 97 dragged" 325 #a6fde1818fc1
-* "step 97 let go" 319 #ce0aa4cd58e2
-* "step 98 there" 321 #ec552b735849
-* "step 98 pressed" 319 #540f7a19b1af
-* "step 98 dragged" 319 #540f7a19b1af
-* "step 98 let go" 319 #06b2bb84360a
-* "step 99 there" 322 #6f2214bc9ea4
-* "step 99 pressed" 319 #9a3f46b69fc5
-* "step 99 dragged" 326 #d602b4a5b040
-* "step 99 let go" 319 #ce0aa4cd58e2
-* "step 100 there" 322 #d51b8707affb
-* "step 100 pressed" 319 #424aba0f1d2d
-* "step 100 dragged" 325 #bb65bbd133f8
-* "step 100 let go" 319 #ce0aa4cd58e2
-* "step 101 there" 322 #62eccf06a153
-* "step 101 pressed" 319 #a4d4a7ef766e
-* "step 101 dragged" 324 #ea67a9493241
-* "step 101 let go" 319 #ce0aa4cd58e2
-* "step 102 there" 325 #75ca14fd098c
-* "step 102 pressed" 319 #8aedff23df83
-* "step 102 dragged" 325 #aed0a74ffe3f
-* "step 102 let go" 319 #ce0aa4cd58e2
-* "step 103 there" 321 #0aa2920e7b8b
-* "step 103 pressed" 319 #e4d8f4281b3f
-* "step 103 dragged" 319 #e4d8f4281b3f
-* "step 103 let go" 319 #06b2bb84360a
-* "step 104 there" 322 #66b9009d66f9
-* "step 104 pressed" 319 #731ac2a76a30
-* "step 104 dragged" 326 #c2994f73f7ab
-* "step 104 let go" 319 #ce0aa4cd58e2
-* "step 105 there" 321 #8436d5df990e
-* "step 105 pressed" 319 #1093a88d357a
-* "step 105 dragged" 319 #1093a88d357a
-* "step 105 let go" 319 #06b2bb84360a
-* "step 106 there" 322 #a37bacc8a971
-* "step 106 pressed" 319 #58076e828d46
-* "step 106 let go" 319 #7222e5703cdb
-* "step 107 there" 322 #6fc1b6a5288c
-* "step 107 pressed" 319 #1b6b8f6b386b
-* "step 107 dragged" 326 #ab6ddb09efc9
-* "step 107 let go" 319 #7222e5703cdb
-* "step 108 there" 322 #8bd578ee077c
-* "step 108 pressed" 319 #95e4828b36af
-* "step 108 let go" 319 #7222e5703cdb
-* "step 109 there" 322 #f7f875e55ff6
-* "step 109 pressed" 319 #ef75ed9273a9
-* "step 109 let go" 319 #7222e5703cdb
-* "step 110 there" 321 #3fe04a31eee8
-* "step 110 pressed" 319 #0220ba2ee6e4
-* "step 110 dragged" 319 #0220ba2ee6e4
-* "step 110 let go" 319 #c579088b21b1
-* "step 111 there" 325 #c71c64f843a4
-* "step 111 pressed" 323 #01f5165b2578
-* "step 111 let go" 323 #458f4b460321
-* "step 112 there" 328 #642e23031493
-* "step 112 pressed" 323 #ea3a4b124ca4
-* "step 112 dragged" 330 #f6ab8171947c
-* "step 112 let go" 323 #7701f9e72b2f
-* "step 113 there" 326 #2f633b9719d6
-* "step 113 pressed" 323 #03af0c1f7f92
-* "step 113 dragged" 329 #9f7bd6d856ac
-* "step 113 let go" 323 #458f4b460321
-* "step 114 there" 325 #736b1f3f36f6
-* "step 114 pressed" 323 #569b100344db
-* "step 114 let go" 323 #458f4b460321
-* "step 115 there" 326 #081c8ac50ddd
-* "step 115 pressed" 323 #dc7309830f24
-* "step 115 dragged" 330 #35783529cc2e
-* "step 115 let go" 323 #458f4b460321
-* "step 116 there" 326 #6d95ced93bf8
-* "step 116 pressed" 323 #37516a36cf50
-* "step 116 dragged" 329 #370bf7f98ca2
-* "step 116 let go" 323 #458f4b460321
-* "step 117 there" 326 #3b4df9fd8173
-* "step 117 pressed" 323 #17bea08c53c4
-* "step 117 let go" 323 #458f4b460321
-* "step 118 there" 326 #6d95ced93bf8
-* "step 118 pressed" 323 #37516a36cf50
-* "step 118 let go" 323 #458f4b460321
-* "step 119 there" 325 #49bfa54a3913
-* "step 119 pressed" 323 #b6c3a5b34186
-* "step 119 dragged" 323 #b6c3a5b34186
-* "step 119 let go" 323 #458f4b460321
-* "step 120 there" 325 #55fbbe6d4bfb
-* "step 120 pressed" 323 #4f759efd233d
-* "step 120 let go" 323 #458f4b460321
-* "step 121 there" 325 #7b2e9d52eba7
-* "step 121 pressed" 323 #b5a5ef25ac34
-* "step 121 dragged" 323 #b5a5ef25ac34
-* "step 121 let go" 323 #458f4b460321
-* "step 122 there" 324 #c3b8f0cbab1b
-* "step 122 pressed" 323 #458f4b460321
-* "step 122 let go" 323 #458f4b460321
-* "step 123 there" 326 #860cb44aa1ea
-* "step 123 pressed" 323 #5f8de4d64ce6
-* "step 123 dragged" 330 #79f3786ed7cf
-* "step 123 let go" 323 #458f4b460321
-* "step 124 there" 325 #df04084879b0
-* "step 124 pressed" 323 #d49a993e9210
-* "step 124 dragged" 323 #d49a993e9210
-* "step 124 let go" 323 #7701f9e72b2f
-* "step 125 there" 330 #3e9ce3034ddb
-* "step 125 pressed" 324 #de7ebeee8c6f
-* "step 125 dragged" 330 #df208083d73e
-* "step 125 let go" 324 #10a3717c4298
-* "step 126 there" 327 #c500badc63a0
-* "step 126 pressed" 324 #43193cacb31f
-* "step 126 dragged" 331 #3d342b2c4d8f
-* "step 126 let go" 324 #10a3717c4298
-* "step 127 there" 326 #fbda73e92b49
-* "step 127 pressed" 324 #1a0ac2e800a0
-* "step 127 dragged" 324 #1a0ac2e800a0
-* "step 127 let go" 324 #10a3717c4298
-* "step 128 there" 327 #28060da90046
-* "step 128 pressed" 324 #f6e32d8f5986
-* "step 128 let go" 324 #10a3717c4298
-* "step 129 there" 327 #76f94aba6280
-* "step 129 pressed" 324 #b0890345a73f
-* "step 129 dragged" 330 #2c0368095fa6
-* "step 129 let go" 324 #10a3717c4298
-* "step 130 there" 327 #28060da90046
-* "step 130 pressed" 324 #f6e32d8f5986
-* "step 130 dragged" 331 #0e62d694dc9d
-* "step 130 let go" 324 #10a3717c4298
-* "step 131 there" 327 #d7c4db13e31b
-* "step 131 pressed" 324 #1e8f013818c7
-* "step 131 dragged" 330 #906d2d409896
-* "step 131 let go" 324 #10a3717c4298
-* "step 132 there" 326 #a72159ec957c
-* "step 132 pressed" 324 #22749f63a79f
-* "step 132 dragged" 324 #22749f63a79f
-* "step 132 let go" 324 #623aa8eef17e
-* "step 133 there" 327 #28ebc451df4f
-* "step 133 pressed" 324 #1bc8cfa41e66
-* "step 133 dragged" 331 #7cf3bc27701d
-* "step 133 let go" 324 #10a3717c4298
-* "step 134 there" 326 #9eeec13c25dc
-* "step 134 pressed" 324 #2951fe9898db
-* "step 134 dragged" 324 #2951fe9898db
-* "step 134 let go" 324 #623aa8eef17e
-* "step 135 there" 327 #9636fc74498c
-* "step 135 pressed" 324 #d2fcb1b68e54
-* "step 135 let go" 324 #10a3717c4298
-* "step 136 there" 327 #d83c0a4f7c28
-* "step 136 pressed" 325 #89dc585fbfde
-* "step 136 dragged" 325 #89dc585fbfde
-* "step 136 let go" 325 #523f3b06ccfe
-* "step 137 there" 331 #e1ed55d8fe72
-* "step 137 pressed" 325 #4cb82e9eba55
-* "step 137 dragged" 331 #92d7a32ecd65
-* "step 137 let go" 325 #398dbd9f903a
-* "step 138 there" 327 #8009904fd628
-* "step 138 pressed" 325 #6d397b03c7f4
-* "step 138 dragged" 325 #6d397b03c7f4
-* "step 138 let go" 325 #523f3b06ccfe
-* "step 139 there" 330 #0eb4102966c3
-* "step 139 pressed" 325 #70357b97950d
-* "step 139 let go" 325 #523f3b06ccfe
-* "step 140 there" 331 #0f06a78b8206
-* "step 140 pressed" 325 #e534a2518243
-* "step 140 dragged" 330 #c0abe1419175
-* "step 140 let go" 325 #398dbd9f903a
-* "step 141 there" 327 #a046d4c3932d
-* "step 141 pressed" 325 #5b7b2bff7e2a
-* "step 141 dragged" 325 #5b7b2bff7e2a
-* "step 141 let go" 325 #523f3b06ccfe
-* "step 142 there" 331 #96cb3d1997ce
-* "step 142 pressed" 329 #725a360b3951
-* "step 142 let go" 329 #f340985a8def
-* "step 143 there" 333 #5209b1bb1f91
-* "step 143 pressed" 330 #453bc22caca7
-* "step 143 let go" 330 #eea747a6e532
-* "step 144 there" 333 #ec4dc5634901
-* "step 144 pressed" 330 #396494d5c7f2
-* "step 144 let go" 330 #eea747a6e532
-* "step 145 there" 333 #333fac02db23
-* "step 145 pressed" 330 #531b7f896066
-* "step 145 let go" 330 #eea747a6e532
-* "step 146 there" 336 #b1a08980a156
-* "step 146 pressed" 330 #8ef4c5c39dd2
-* "step 146 dragged" 337 #d857fc7746bf
-* "step 146 let go" 330 #eea747a6e532
-* "step 147 there" 332 #6f665c45414e
-* "step 147 pressed" 330 #be1059154e20
-* "step 147 let go" 330 #eea747a6e532
-* "step 148 there" 333 #48e85d0daebe
-* "step 148 pressed" 330 #0d51e05d5908
-* "step 148 dragged" 337 #b2882f950d6c
-* "step 148 let go" 330 #15260074f87a
-* "step 149 there" 332 #5e9eab016cb1
-* "step 149 pressed" 330 #19ae6749259a
-* "step 149 dragged" 330 #19ae6749259a
-* "step 149 let go" 330 #55bb5d661f42
-* "step 150 there" 332 #8f55599daa5a
-* "step 150 pressed" 330 #13c49109268f
-* "step 150 dragged" 330 #13c49109268f
-* "step 150 let go" 330 #55bb5d661f42
-* "step 151 there" 333 #15c60b9337f3
-* "step 151 pressed" 330 #d4b7305516ec
-* "step 151 let go" 330 #55bb5d661f42
-* "step 152 there" 337 #ce4e4af26aaa
-* "step 152 pressed" 331 #f27c2cc4f187
-* "step 152 dragged" 337 #83ab1145afff
-* "step 152 let go" 331 #28e66e5c7ccf
-* "step 153 there" 333 #b69efab19f85
-* "step 153 pressed" 331 #f21c47cb3498
-* "step 153 let go" 331 #28e66e5c7ccf
-* "step 154 there" 333 #c21e431277ed
-* "step 154 pressed" 331 #d4f98866c8b1
-* "step 154 let go" 331 #28e66e5c7ccf
-* "step 155 there" 336 #62065c9f7901
-* "step 155 pressed" 331 #b5a9ec7aed06
-* "step 155 dragged" 338 #5ce3f8755207
-* "step 155 let go" 331 #eca2d088b6e9
-* "step 156 there" 333 #ca3ab07fbd8d
-* "step 156 pressed" 331 #a2b0c894ed75
-* "step 156 let go" 331 #28e66e5c7ccf
-* "step 157 there" 331 #cd9661b34852
-* "step 157 pressed" 328 #e7797bf41140
-* "step 157 dragged" 333 #63234c495ee9
-* "step 157 let go" 328 #dc6cac26a600
-* "step 158 there" 332 #7f81b9648ef2
-* "step 158 pressed" 329 #13a9d119abae
-* "step 158 let go" 329 #3cfed18e50f8
-* "step 159 there" 331 #e9a50c1d3bea
-* "step 159 pressed" 329 #bf8cced542df
-* "step 159 let go" 329 #3cfed18e50f8
-* "step 160 there" 329 #41912974528e
-* "step 160 pressed" 326 #f398dd07b894
-* "step 160 let go" 326 #b625c0f7b03b
-* "step 161 there" 328 #fe154480c2a1
-* "step 161 pressed" 326 #544480075005
-* "step 161 dragged" 326 #544480075005
-* "step 161 let go" 326 #b844755fbf4c
-* "step 162 there" 328 #283791072318
-* "step 162 pressed" 326 #8703e92418ff
-* "step 162 dragged" 326 #8703e92418ff
-* "step 162 let go" 326 #b625c0f7b03b
-* "step 163 there" 329 #6f7aa0bedbda
-* "step 163 pressed" 326 #4aaf33994e39
-* "step 163 dragged" 331 #5b4db5d5a1aa
-* "step 163 let go" 326 #b625c0f7b03b
-* "step 164 there" 328 #21769a56532c
-* "step 164 pressed" 326 #6a2bf576077a
-* "step 164 dragged" 326 #6a2bf576077a
-* "step 164 let go" 326 #b625c0f7b03b
-* "step 165 there" 329 #03ca4d732c24
-* "step 165 pressed" 326 #8ff3372f61c5
-* "step 165 dragged" 332 #1be4aa06a526
-* "step 165 let go" 326 #b625c0f7b03b
-* "step 166 there" 329 #0804b181c480
-* "step 166 pressed" 326 #6004847f19b2
-* "step 166 dragged" 333 #5d917659c2c1
-* "step 166 let go" 326 #b844755fbf4c
-* "step 167 there" 328 #0eeb4d37d869
-* "step 167 pressed" 326 #40f1cd00bfbe
-* "step 167 let go" 326 #b625c0f7b03b
-* "step 168 there" 328 #60496ec6346f
-* "step 168 pressed" 326 #92b1f11b5015
-* "step 168 dragged" 326 #92b1f11b5015
-* "step 168 let go" 326 #b625c0f7b03b
-* "step 169 there" 328 #7edb660cce2d
-* "step 169 pressed" 326 #60de95866aaa
-* "step 169 let go" 326 #b625c0f7b03b
-* "step 170 there" 329 #29b8f862053c
-* "step 170 pressed" 327 #2bd835fe157d
-* "step 170 dragged" 327 #2bd835fe157d
-* "step 170 let go" 327 #fa7747ba3a96
-* "step 171 there" 329 #c3681e412a6f
-* "step 171 pressed" 327 #011fd12c3869
-* "step 171 dragged" 327 #011fd12c3869
-* "step 171 let go" 327 #72169a95aa22
-* "step 172 there" 330 #9076b6ffb0f0
-* "step 172 pressed" 327 #20284363dcdb
-* "step 172 let go" 327 #72169a95aa22
-* "step 173 there" 334 #ed4760b0d8f9
-* "step 173 pressed" 331 #d2227ba44a27
-* "step 173 let go" 331 #213cd8a120c0
-* "step 174 there" 334 #edf88fbb4606
-* "step 174 pressed" 331 #7aad3e522b01
-* "step 174 let go" 331 #213cd8a120c0
-* "step 175 there" 336 #087a4bc928eb
-* "step 175 pressed" 331 #153f435efd5b
-* "step 175 dragged" 338 #6f24072ec4f0
-* "step 175 let go" 331 #59c33dff41e3
-* "step 176 there" 334 #d8b88b6969a2
-* "step 176 pressed" 331 #f189016598be
-* "step 176 dragged" 338 #f7ee1e1a4fba
-* "step 176 let go" 331 #213cd8a120c0
-* "step 177 there" 334 #5b085a657661
-* "step 177 pressed" 331 #732376a1c304
-* "step 177 dragged" 338 #cfead0471b65
-* "step 177 let go" 331 #213cd8a120c0
-* "step 178 there" 333 #fa60ec64a382
-* "step 178 pressed" 331 #f66c98d502a1
-* "step 178 dragged" 331 #f66c98d502a1
-* "step 178 let go" 331 #213cd8a120c0
-* "step 179 there" 333 #85fe050f68cc
-* "step 179 pressed" 331 #2be91bb4ca43
-* "step 179 dragged" 331 #2be91bb4ca43
-* "step 179 let go" 331 #3654cc3e61a1
-* "step 180 there" 334 #5e693fdeea7c
-* "step 180 pressed" 331 #c6c6d17be700
-* "step 180 let go" 331 #08450ab958f1
-* "step 181 there" 333 #218afb2431ee
-* "step 181 pressed" 331 #fc9856c33e08
-* "step 181 dragged" 331 #fc9856c33e08
-* "step 181 let go" 331 #08450ab958f1
-* "step 182 there" 334 #2eba4b5cd76c
-* "step 182 pressed" 331 #638f6406c0a9
-* "step 182 dragged" 337 #120af70eafce
-* "step 182 let go" 331 #08450ab958f1
-* "step 183 there" 333 #b5436d854f19
-* "step 183 pressed" 331 #2e135a2cb001
-* "step 183 dragged" 331 #2e135a2cb001
-* "step 183 let go" 331 #3654cc3e61a1
-* "step 184 there" 333 #47867581d09f
-* "step 184 pressed" 331 #72e3ca0e5640
-* "step 184 dragged" 331 #72e3ca0e5640
-* "step 184 let go" 331 #90fc1249e6f4
-* "step 185 there" 333 #9accc2a79781
-* "step 185 pressed" 331 #e1b35f217682
-* "step 185 dragged" 331 #e1b35f217682
-* "step 185 let go" 331 #8a89192f0038
-* "step 186 there" 333 #0fd8fe9edd34
-* "step 186 pressed" 331 #9fd60f7924db
-* "step 186 let go" 331 #8a89192f0038
-* "step 187 there" 334 #70ee70429bb6
-* "step 187 pressed" 331 #7e9bb0aebd31
-* "step 187 dragged" 336 #9afeb936f3d7
-* "step 187 let go" 331 #8a89192f0038
-* "step 188 there" 334 #88f81b59677a
-* "step 188 pressed" 331 #dd841b943769
-* "step 188 let go" 331 #8a89192f0038
-* "step 189 there" 334 #0e8db439933c
-* "step 189 pressed" 331 #56433b889233
-* "step 189 dragged" 337 #ecebb9b96281
-* "step 189 let go" 331 #8a89192f0038
-* "step 190 there" 333 #a5383537d19e
-* "step 190 pressed" 331 #913f35dbbf69
-* "step 190 dragged" 331 #913f35dbbf69
-* "step 190 let go" 331 #5e7c425259af
-* "step 191 there" 337 #f42fac207acd
-* "step 191 pressed" 331 #366199133be8
-* "step 191 let go" 331 #8a89192f0038
-* "step 192 there" 333 #39f359f32d2a
-* "step 192 pressed" 331 #47cee5c9772c
-* "step 192 dragged" 331 #47cee5c9772c
-* "step 192 let go" 331 #5e7c425259af
-* "step 193 there" 333 #cc5f8d7954db
-* "step 193 pressed" 331 #7208672a605c
-* "step 193 dragged" 331 #7208672a605c
-* "step 193 let go" 331 #8a89192f0038
-* "step 194 there" 334 #bc4d6a5a16cd
-* "step 194 pressed" 331 #946193aaeab7
-* "step 194 let go" 331 #8a89192f0038
-* "step 195 there" 334 #240e295eb8c8
-* "step 195 pressed" 331 #57c24ef371d5
-* "step 195 dragged" 338 #d0d98b14d457
-* "step 195 let go" 331 #8a89192f0038
-* "step 196 there" 337 #c2674570a592
-* "step 196 pressed" 331 #e5e308f1c3dc
-* "step 196 let go" 331 #8a89192f0038
-* "step 197 there" 334 #d36c3be23473
-* "step 197 pressed" 331 #1440ca62ddd1
-* "step 197 let go" 331 #8a89192f0038
-* "step 198 there" 334 #baa857abdf8c
-* "step 198 pressed" 331 #b677415d30b8
-* "step 198 dragged" 338 #e4ab471bf186
-* "step 198 let go" 331 #8a89192f0038
-* "step 199 there" 332 #db2c56a28bd9
-* "step 199 pressed" 330 #3b2081756d4d
-* "step 199 dragged" 330 #3b2081756d4d
-* "step 199 let go" 330 #bdf5133c3b33
-* "step 200 there" 333 #4310891d0d46
-* "step 200 pressed" 330 #196a7bb2ef01
-* "step 200 dragged" 337 #5f1d6b8a8569
-* "step 200 let go" 330 #bdf5133c3b33
-* "step 201 there" 332 #7e82cf5bc8dd
-* "step 201 pressed" 330 #22c729d0f559
-* "step 201 dragged" 330 #22c729d0f559
-* "step 201 let go" 330 #bdf5133c3b33
-* "step 202 there" 332 #cbcb87e4b66e
-* "step 202 pressed" 330 #6486e47e3178
-* "step 202 let go" 330 #2b62ee2ff6af
-* "step 203 there" 332 #2e089fe03887
-* "step 203 pressed" 330 #c6eae1a8dee0
-* "step 203 let go" 330 #2b62ee2ff6af
-* "step 204 there" 332 #50e662bcb1ff
-* "step 204 pressed" 330 #3b2081756d4d
-* "step 204 dragged" 330 #3b2081756d4d
-* "step 204 let go" 330 #bdf5133c3b33
-* "step 205 there" 333 #5b1489bb931e
-* "step 205 pressed" 330 #502b9877bbde
-* "step 205 dragged" 335 #af0875412d6e
-* "step 205 let go" 330 #bdf5133c3b33
-* "step 206 there" 333 #9bc07a84deb0
-* "step 206 pressed" 330 #4e23e5376551
-* "step 206 dragged" 337 #c5655193f292
-* "step 206 let go" 330 #bdf5133c3b33
-* "step 207 there" 332 #78b78b95dafb
-* "step 207 pressed" 330 #9d935c9ea3f7
-* "step 207 dragged" 330 #9d935c9ea3f7
-* "step 207 let go" 330 #2b62ee2ff6af
-* "step 208 there" 335 #ede0cf83b95a
-* "step 208 pressed" 330 #86dd2cf6387d
-* "step 208 dragged" 336 #d5b6b7867bff
-* "step 208 let go" 330 #bdf5133c3b33
-* "step 209 there" 336 #cf4f4a6db4e4
-* "step 209 pressed" 330 #6105289d4e14
-* "step 209 dragged" 335 #2d3c457f5257
-* "step 209 let go" 330 #bdf5133c3b33
-* "step 210 there" 333 #5b1489bb931e
-* "step 210 pressed" 330 #502b9877bbde
-* "step 210 dragged" 337 #6b730f8bfbc2
-* "step 210 let go" 330 #bdf5133c3b33
-* "step 211 there" 332 #41ae7c89e56c
-* "step 211 pressed" 330 #82935298d99b
-* "step 211 let go" 330 #bdf5133c3b33
-* "step 212 there" 332 #480b8bdb4510
-* "step 212 pressed" 330 #c6eae1a8dee0
-* "step 212 dragged" 330 #c6eae1a8dee0
-* "step 212 let go" 330 #2b62ee2ff6af
-* "step 213 there" 332 #d08d5c6d98fb
-* "step 213 pressed" 330 #6174ae186983
-* "step 213 dragged" 330 #6174ae186983
-* "step 213 let go" 330 #bdf5133c3b33
-* "step 214 there" 336 #944c232c17fc
-* "step 214 pressed" 330 #14fb625d94cc
-* "step 214 dragged" 336 #7655da6a625e
-* "step 214 let go" 330 #14febd5f39c1
-* "step 215 there" 332 #9332d36fb7b0
-* "step 215 pressed" 330 #366e8bb0bc4e
-* "step 215 dragged" 330 #366e8bb0bc4e
-* "step 215 let go" 330 #14febd5f39c1
-* "step 216 there" 335 #a3484c3f2f32
-* "step 216 pressed" 330 #b479e7b04ac8
-* "step 216 let go" 330 #55569291f08c
-* "step 217 there" 336 #da0179237118
-* "step 217 pressed" 330 #637fe84f6400
-* "step 217 let go" 330 #55569291f08c
-* "step 218 there" 332 #94f3bd0d5d0d
-* "step 218 pressed" 330 #366e8bb0bc4e
-* "step 218 dragged" 330 #366e8bb0bc4e
-* "step 218 let go" 330 #14febd5f39c1
-* "step 219 there" 332 #ac158a49fefc
-* "step 219 pressed" 330 #2d1cbc80bb87
-* "step 219 dragged" 330 #2d1cbc80bb87
-* "step 219 let go" 330 #55569291f08c
-* "step 220 there" 333 #feea2672064a
-* "step 220 pressed" 330 #bb6360abc1b6
-* "step 220 let go" 330 #55569291f08c
-* "step 221 there" 335 #b5956339ede4
-* "step 221 pressed" 330 #b479e7b04ac8
-* "step 221 dragged" 336 #144cd4a1add1
-* "step 221 let go" 330 #55569291f08c
-* "step 222 there" 333 #0455969de9ee
-* "step 222 pressed" 330 #23791435d708
-* "step 222 dragged" 337 #a41993da5dbb
-* "step 222 let go" 330 #3bfe3795df60
-* "step 223 there" 333 #96665036afc5
-* "step 223 pressed" 330 #7e50574f0005
-* "step 223 let go" 330 #3bfe3795df60
-* "step 224 there" 332 #091511068276
-* "step 224 pressed" 330 #93548546cd05
-* "step 224 dragged" 330 #93548546cd05
-* "step 224 let go" 330 #3bfe3795df60
-* "step 225 there" 332 #05046b5bdba3
-* "step 225 pressed" 330 #740217f7a045
-* "step 225 dragged" 330 #740217f7a045
-* "step 225 let go" 330 #3bfe3795df60
-* "step 226 there" 332 #fb4e943bc525
-* "step 226 pressed" 330 #da0428b58b05
-* "step 226 let go" 330 #90eb2b65fdd4
-* "step 227 there" 332 #b95bcd61df6a
-* "step 227 pressed" 330 #d5826efa95a1
-* "step 227 let go" 330 #90eb2b65fdd4
-* "step 228 there" 333 #dcc1585ff29e
-* "step 228 pressed" 330 #7b19a7647348
-* "step 228 dragged" 337 #a9da62757593
-* "step 228 let go" 330 #90eb2b65fdd4
-* "step 229 there" 332 #d9aadb317c5f
-* "step 229 pressed" 330 #386d68be140f
-* "step 229 dragged" 330 #386d68be140f
-* "step 229 let go" 330 #90eb2b65fdd4
-* "step 230 there" 332 #05549604a6e5
-* "step 230 pressed" 330 #be62da289b5f
-* "step 230 let go" 330 #3bfe3795df60
-* "step 231 there" 333 #263fc349ccbd
-* "step 231 pressed" 330 #c34130c4c6f8
-* "step 231 dragged" 337 #9efff846f393
-* "step 231 let go" 330 #90eb2b65fdd4
-* "step 232 there" 332 #a8813bf6590c
-* "step 232 pressed" 330 #bcc55c8cfa5f
-* "step 232 let go" 330 #3bfe3795df60
-* "step 233 there" 333 #d13c0079a9b8
-* "step 233 pressed" 330 #93f31c4c004e
-* "step 233 dragged" 337 #b3f14867c1af
-* "step 233 let go" 330 #3bfe3795df60
-* "step 234 there" 333 #96f375792f78
-* "step 234 pressed" 330 #0d9ff0787f06
-* "step 234 dragged" 337 #7c70eccebecf
-* "step 234 let go" 330 #3bfe3795df60
-* "step 235 there" 332 #091511068276
-* "step 235 pressed" 330 #93548546cd05
-* "step 235 dragged" 330 #93548546cd05
-* "step 235 let go" 330 #3bfe3795df60
-* "step 236 there" 333 #2683ea2ff926
-* "step 236 pressed" 330 #932abd30b076
-* "step 236 let go" 330 #3bfe3795df60
-* "step 237 there" 336 #654a1e4a1417
-* "step 237 pressed" 334 #b052dcf03790
-* "step 237 dragged" 334 #b052dcf03790
-* "step 237 let go" 334 #64ae9059a95d
-* "step 238 there" 336 #23c8f3abd28d
-* "step 238 pressed" 334 #bf45ebc01a9a
-* "step 238 let go" 334 #64ae9059a95d
-* "step 239 there" 336 #8226cdb9d02a
-* "step 239 pressed" 334 #8f99813c5a29
-* "step 239 dragged" 334 #8f99813c5a29
-* "step 239 let go" 334 #9d74bf39f51d
-* "step 240 there" 337 #5250a9f030b4
-* "step 240 pressed" 334 #00adf5641f32
-* "step 240 dragged" 341 #327889ac79b5
-* "step 240 let go" 334 #9d74bf39f51d
-* "step 241 there" 337 #49067bc2563a
-* "step 241 pressed" 334 #d22c1e709a9b
-* "step 241 dragged" 341 #5e92292ef3d1
-* "step 241 let go" 334 #9d74bf39f51d
-* "step 242 there" 337 #9eafecd9567c
-* "step 242 pressed" 334 #a1bb932831d9
-* "step 242 dragged" 341 #1d090ebbce1b
-* "step 242 let go" 334 #9d74bf39f51d
-* "step 243 there" 337 #5029372c5542
-* "step 243 pressed" 334 #8741eb100cf0
-* "step 243 dragged" 341 #3ea0e6b1872b
-* "step 243 let go" 334 #64ae9059a95d
-* "step 244 there" 336 #5edc5b1d7180
-* "step 244 pressed" 334 #c11891459996
-* "step 244 let go" 334 #9d74bf39f51d
-* "step 245 there" 339 #cd65c2cd06d3
-* "step 245 pressed" 334 #88b0c2467e34
-* "step 245 dragged" 341 #d7d9bc489e97
-* "step 245 let go" 334 #64ae9059a95d
-* "step 246 there" 336 #4e9d7ce54031
-* "step 246 pressed" 334 #1821ee9ad28d
-* "step 246 dragged" 334 #1821ee9ad28d
-* "step 246 let go" 334 #9d74bf39f51d
-* "step 247 there" 337 #696e0181a848
-* "step 247 pressed" 334 #03ef5be66611
-* "step 247 dragged" 341 #966f9ede9e6a
-* "step 247 let go" 334 #9d74bf39f51d
-* "step 248 there" 339 #9452d3d712c1
-* "step 248 pressed" 334 #c278fc66ff08
-* "step 248 let go" 334 #64ae9059a95d
-* "step 249 there" 336 #b3815e9b784c
-* "step 249 pressed" 334 #8e995512f07c
-* "step 249 dragged" 334 #8e995512f07c
-* "step 249 let go" 334 #64ae9059a95d
-- 1187 more #88ea092b3cf7
+* "step 15 let go" 318 #871a9cb639cc
+* "step 16 there" 321 #46114d0a45ae
+* "step 16 pressed" 318 #8de784c66dfe
+* "step 16 let go" 318 #7e96db6ee841
+* "step 17 there" 318 #7e96db6ee841
+* "step 17 pressed" 318 #8de784c66dfe
+* "step 17 let go" 318 #7e96db6ee841
+* "step 18 there" 318 #7e96db6ee841
+* "step 18 pressed" 318 #8de784c66dfe
+* "step 18 let go" 318 #7e96db6ee841
+* "step 19 there" 321 #0af70821ba93
+* "step 19 pressed" 318 #2f85271a2a65
+* "step 19 let go" 318 #7e96db6ee841
+* "step 20 there" 320 #983f08dad048
+* "step 20 pressed" 318 #1b42e95903bb
+* "step 20 let go" 318 #7e96db6ee841
+* "step 21 there" 321 #c0736de15360
+* "step 21 pressed" 318 #d16792c67fa2
+* "step 21 let go" 318 #7e96db6ee841
+* "step 22 there" 320 #26e69c36302d
+* "step 22 pressed" 318 #5de6daff6fbb
+* "step 22 let go" 318 #871a9cb639cc
+* "step 23 there" 321 #b7b38c2178b1
+* "step 23 pressed" 318 #2cc20e225f5d
+* "step 23 dragged" 323 #d65de715d1d1
+* "step 23 let go" 318 #7e96db6ee841
+* "step 24 there" 321 #184a9ab401cd
+* "step 24 pressed" 318 #447985ff6600
+* "step 24 let go" 318 #cda6ba095e37
+* "step 25 there" 321 #ec2b58355be1
+* "step 25 pressed" 318 #47551f56a7ba
+* "step 25 dragged" 323 #dbb2791837ef
+* "step 25 let go" 318 #f727439dd2f0
+* "step 26 there" 320 #62017624d67e
+* "step 26 pressed" 318 #f96a0bf0309c
+* "step 26 let go" 318 #f727439dd2f0
+* "step 27 there" 323 #acd8092882d0
+* "step 27 pressed" 318 #9f967a6dbdeb
+* "step 27 dragged" 321 #d1f61f5ae61b
+* "step 27 let go" 318 #f727439dd2f0
+* "step 28 there" 319 #94426090a8cd
+* "step 28 pressed" 318 #f727439dd2f0
+* "step 28 let go" 318 #f727439dd2f0
+* "step 29 there" 320 #0bc7c53e5f96
+* "step 29 pressed" 318 #03958d47617e
+* "step 29 dragged" 318 #03958d47617e
+* "step 29 let go" 318 #f727439dd2f0
+* "step 30 there" 321 #6c82ba3b1d67
+* "step 30 pressed" 318 #77d38c33037e
+* "step 30 dragged" 324 #cd773a12b265
+* "step 30 let go" 318 #f727439dd2f0
+* "step 31 there" 320 #1bce19adde9c
+* "step 31 pressed" 318 #d71068051d40
+* "step 31 dragged" 318 #d71068051d40
+* "step 31 let go" 318 #f727439dd2f0
+* "step 32 there" 321 #6dfec302fe8c
+* "step 32 pressed" 318 #72691a654798
+* "step 32 dragged" 324 #132a5530ac08
+* "step 32 let go" 318 #f727439dd2f0
+* "step 33 there" 320 #992ddf6a53b8
+* "step 33 pressed" 318 #52df5558d37c
+* "step 33 let go" 318 #7871fbe60e92
+* "step 34 there" 321 #3b5ef697055d
+* "step 34 pressed" 318 #011a63c20e75
+* "step 34 dragged" 325 #c6454c85e8f1
+* "step 34 let go" 318 #f727439dd2f0
+* "step 35 there" 320 #e61e89276b0d
+* "step 35 pressed" 318 #35a94c5c3cf8
+* "step 35 dragged" 318 #35a94c5c3cf8
+* "step 35 let go" 318 #7871fbe60e92
+* "step 36 there" 321 #5f02239cba97
+* "step 36 pressed" 318 #47551f56a7ba
+* "step 36 dragged" 325 #1cc584f3347c
+* "step 36 let go" 318 #f727439dd2f0
+* "step 37 there" 321 #6dfec302fe8c
+* "step 37 pressed" 318 #72691a654798
+* "step 37 dragged" 324 #c12db06c913a
+* "step 37 let go" 318 #f727439dd2f0
+* "step 38 there" 321 #47fe324345a3
+* "step 38 pressed" 318 #08c47b0c16f3
+* "step 38 dragged" 325 #12558b79fdfa
+* "step 38 let go" 318 #f727439dd2f0
+* "step 39 there" 320 #5886302a2bcc
+* "step 39 pressed" 318 #974729a7daec
+* "step 39 dragged" 318 #974729a7daec
+* "step 39 let go" 318 #f727439dd2f0
+* "step 40 there" 318 #f727439dd2f0
+* "step 40 pressed" 318 #6200fe3c31a3
+* "step 40 let go" 318 #f727439dd2f0
+* "step 41 there" 320 #1bce19adde9c
+* "step 41 pressed" 318 #d71068051d40
+* "step 41 dragged" 318 #d71068051d40
+* "step 41 let go" 318 #f727439dd2f0
+* "step 42 there" 320 #500ea9f14969
+* "step 42 pressed" 318 #00cc14f3caaa
+* "step 42 let go" 318 #7871fbe60e92
+* "step 43 there" 321 #c1930ecc5e25
+* "step 43 pressed" 318 #77d38c33037e
+* "step 43 let go" 318 #f727439dd2f0
+* "step 44 there" 320 #500ea9f14969
+* "step 44 pressed" 318 #00cc14f3caaa
+* "step 44 let go" 318 #7871fbe60e92
+* "step 45 there" 323 #eaf059452c2f
+* "step 45 pressed" 318 #9c0cfa074d0a
+* "step 45 dragged" 324 #b46c01bf7cfb
+* "step 45 let go" 318 #f727439dd2f0
+* "step 46 there" 321 #7f26f660140a
+* "step 46 pressed" 318 #c22edee32fc2
+* "step 46 dragged" 325 #e13292e5bd7a
+* "step 46 let go" 318 #f727439dd2f0
+* "step 47 there" 323 #87eda376effc
+* "step 47 pressed" 318 #ee10264d554f
+* "step 47 let go" 318 #7871fbe60e92
+* "step 48 there" 321 #b00b62d4fb1b
+* "step 48 pressed" 318 #41adc04f3d23
+* "step 48 dragged" 325 #cff188122799
+* "step 48 let go" 318 #f727439dd2f0
+* "step 49 there" 324 #18568464f9d1
+* "step 49 pressed" 321 #dbb0d5f46de5
+* "step 49 dragged" 325 #9a880c47b2e8
+* "step 49 let go" 321 #2949347dff0e
+* "step 50 there" 324 #18568464f9d1
+* "step 50 pressed" 321 #dbb0d5f46de5
+* "step 50 dragged" 327 #7be0d8afe0db
+* "step 50 let go" 321 #2949347dff0e
+* "step 51 there" 326 #6974927f0b23
+* "step 51 pressed" 321 #4dc4c8d4ce76
+* "step 51 dragged" 328 #1d35ad951380
+* "step 51 let go" 321 #f8f0fc8f2f68
+* "step 52 there" 323 #fd46d634c094
+* "step 52 pressed" 321 #e3db83acc3d2
+* "step 52 dragged" 321 #e3db83acc3d2
+* "step 52 let go" 321 #2949347dff0e
+* "step 53 there" 326 #25686772db6e
+* "step 53 pressed" 321 #5fd11a9c5d20
+* "step 53 dragged" 327 #b2e20520fc20
+* "step 53 let go" 321 #2949347dff0e
+* "step 54 there" 324 #339d31519788
+* "step 54 pressed" 321 #7782b99edd4e
+* "step 54 dragged" 321 #7782b99edd4e
+* "step 54 let go" 321 #2949347dff0e
+* "step 55 there" 321 #2949347dff0e
+* "step 55 pressed" 321 #7782b99edd4e
+* "step 55 let go" 321 #2949347dff0e
+* "step 56 there" 324 #2efaba927626
+* "step 56 pressed" 322 #ab06f8122f07
+* "step 56 dragged" 322 #ab06f8122f07
+* "step 56 let go" 322 #9e8c65cdc446
+* "step 57 there" 327 #2a902ef6785e
+* "step 57 pressed" 322 #6fe74fd6e0d3
+* "step 57 dragged" 329 #3270cca28dc2
+* "step 57 let go" 322 #9e8c65cdc446
+* "step 58 there" 324 #cf4bba7c8c6f
+* "step 58 pressed" 322 #3711aebeebe8
+* "step 58 dragged" 322 #3711aebeebe8
+* "step 58 let go" 322 #9e8c65cdc446
+* "step 59 there" 325 #4a32782c81a4
+* "step 59 pressed" 322 #6b6b0da88fc0
+* "step 59 dragged" 328 #928157757d65
+* "step 59 let go" 322 #f45ed5bccda2
+* "step 60 there" 324 #b6eea6b956b0
+* "step 60 pressed" 322 #078ede26bc86
+* "step 60 let go" 322 #f45ed5bccda2
+* "step 61 there" 325 #62ff99f343f0
+* "step 61 pressed" 322 #3c8c87385023
+* "step 61 let go" 322 #f45ed5bccda2
+* "step 62 there" 324 #71372572e99d
+* "step 62 pressed" 322 #726cda95424f
+* "step 62 dragged" 322 #726cda95424f
+* "step 62 let go" 322 #b0c520e1dea6
+* "step 63 there" 324 #24dd12245050
+* "step 63 pressed" 322 #b9ac9af1fe35
+* "step 63 let go" 322 #b0c520e1dea6
+* "step 64 there" 324 #d42db54fdf5c
+* "step 64 pressed" 322 #345afe9b6dd4
+* "step 64 dragged" 322 #345afe9b6dd4
+* "step 64 let go" 322 #1c65a6cd0f47
+* "step 65 there" 325 #f9019d24a658
+* "step 65 pressed" 322 #2f6e25e37649
+* "step 65 let go" 322 #b0c520e1dea6
+* "step 66 there" 325 #0a4ceb1c805b
+* "step 66 pressed" 322 #fbcb24bf72b5
+* "step 66 dragged" 329 #a2c5fee4bbb4
+* "step 66 let go" 322 #b0c520e1dea6
+* "step 67 there" 325 #2ef1d5644e37
+* "step 67 pressed" 322 #7abff10ca7ba
+* "step 67 let go" 322 #b0c520e1dea6
+* "step 68 there" 324 #42fc220d5c29
+* "step 68 pressed" 322 #9ca4cc8a46f7
+* "step 68 dragged" 322 #9ca4cc8a46f7
+* "step 68 let go" 322 #b0c520e1dea6
+* "step 69 there" 324 #11dfa943d353
+* "step 69 pressed" 322 #110b6adbfdb5
+* "step 69 dragged" 322 #110b6adbfdb5
+* "step 69 let go" 322 #b0c520e1dea6
+* "step 70 there" 324 #966f62a8e0dd
+* "step 70 pressed" 322 #1b78c3b45e37
+* "step 70 let go" 322 #b0c520e1dea6
+* "step 71 there" 324 #1d8b40ee8f0a
+* "step 71 pressed" 322 #716390a8105b
+* "step 71 dragged" 322 #716390a8105b
+* "step 71 let go" 322 #b0c520e1dea6
+* "step 72 there" 327 #8cd8ae2f53f7
+* "step 72 pressed" 322 #6e7f546bc878
+* "step 72 dragged" 328 #eee74ee9181d
+* "step 72 let go" 322 #b0c520e1dea6
+* "step 73 there" 323 #4e3a267ea50e
+* "step 73 pressed" 322 #b0c520e1dea6
+* "step 73 let go" 348 #c7464b0be357
+* "step 74 there" 351 #1ae838aa29b3
+* "step 74 pressed" 348 #2fd387a861d0
+* "step 74 let go" 322 #b0c520e1dea6
+* "step 75 there" 325 #6b264212c21d
+* "step 75 pressed" 322 #8c46a5df452a
+* "step 75 dragged" 327 #5d8b344d8da3
+* "step 75 let go" 322 #1c65a6cd0f47
+* "step 76 there" 328 #9120e581507d
+* "step 76 pressed" 326 #fcc61cf17dbf
+* "step 76 dragged" 326 #fcc61cf17dbf
+* "step 76 let go" 326 #0da176735698
+* "step 77 there" 329 #8f46adfefc33
+* "step 77 pressed" 326 #3bd73874762c
+* "step 77 dragged" 330 #7219c25eb056
+* "step 77 let go" 326 #0da176735698
+* "step 78 there" 328 #bc0493ded046
+* "step 78 pressed" 326 #8e8633afc189
+* "step 78 let go" 326 #0da176735698
+* "step 79 there" 329 #244ec98d7c62
+* "step 79 pressed" 326 #60c164e04142
+* "step 79 dragged" 333 #3f5e38044baa
+* "step 79 let go" 326 #0da176735698
+* "step 80 there" 329 #33d6b457af7a
+* "step 80 pressed" 326 #c03b4e484e40
+* "step 80 dragged" 331 #abf1f7e76deb
+* "step 80 let go" 326 #0da176735698
+* "step 81 there" 329 #a62b653345fb
+* "step 81 pressed" 326 #93d0fa32da5f
+* "step 81 let go" 326 #0da176735698
+* "step 82 there" 327 #fe44313c5cff
+* "step 82 pressed" 326 #0da176735698
+* "step 82 let go" 326 #0da176735698
+* "step 83 there" 332 #26e36c72e047
+* "step 83 pressed" 326 #a1884f8e9f52
+* "step 83 dragged" 333 #202c3e04d391
+* "step 83 let go" 326 #0da176735698
+* "step 84 there" 328 #93f88b861174
+* "step 84 pressed" 326 #26ce885bb947
+* "step 84 let go" 326 #0da176735698
+* "step 85 there" 328 #80e1504eb869
+* "step 85 pressed" 326 #e8b8e8f69cbd
+* "step 85 dragged" 326 #e8b8e8f69cbd
+* "step 85 let go" 326 #2a5a605a39c3
+* "step 86 there" 328 #20d651d288e1
+* "step 86 pressed" 326 #f16b8cb0b97d
+* "step 86 dragged" 326 #f16b8cb0b97d
+* "step 86 let go" 326 #b9b9dff55bed
+* "step 87 there" 332 #2a96715bbb66
+* "step 87 pressed" 326 #bd8f5b3a4bdf
+* "step 87 dragged" 332 #95b24458e814
+* "step 87 let go" 326 #b9b9dff55bed
+* "step 88 there" 328 #84ae07534e89
+* "step 88 pressed" 326 #2c626d1345b6
+* "step 88 dragged" 326 #2c626d1345b6
+* "step 88 let go" 326 #b9b9dff55bed
+* "step 89 there" 331 #ca560148e64b
+* "step 89 pressed" 326 #0d6725e02623
+* "step 89 dragged" 329 #bec58decb9ca
+* "step 89 let go" 326 #ee0c5bdecf4a
+* "step 90 there" 329 #50c3961a4bda
+* "step 90 pressed" 326 #848d4efbede6
+* "step 90 let go" 326 #ee0c5bdecf4a
+* "step 91 there" 328 #2b92fa84821a
+* "step 91 pressed" 326 #56e394023d59
+* "step 91 dragged" 326 #56e394023d59
+* "step 91 let go" 326 #ee0c5bdecf4a
+* "step 92 there" 328 #186f8a6f140f
+* "step 92 pressed" 326 #30baad5aaab4
+* "step 92 let go" 326 #b9b9dff55bed
+* "step 93 there" 328 #9353e71bee01
+* "step 93 pressed" 326 #455b4db36297
+* "step 93 dragged" 326 #455b4db36297
+* "step 93 let go" 326 #ee0c5bdecf4a
+* "step 94 there" 328 #e58efee1a2c1
+* "step 94 pressed" 326 #d25480347b20
+* "step 94 dragged" 326 #d25480347b20
+* "step 94 let go" 326 #ee0c5bdecf4a
+* "step 95 there" 328 #e58efee1a2c1
+* "step 95 pressed" 326 #d25480347b20
+* "step 95 dragged" 326 #d25480347b20
+* "step 95 let go" 326 #ee0c5bdecf4a
+* "step 96 there" 328 #f491e0b8665d
+* "step 96 pressed" 326 #8dfd62a63b93
+* "step 96 dragged" 326 #8dfd62a63b93
+* "step 96 let go" 326 #ee0c5bdecf4a
+* "step 97 there" 331 #38691b9caf8a
+* "step 97 pressed" 326 #0d6725e02623
+* "step 97 let go" 326 #ee0c5bdecf4a
+* "step 98 there" 329 #78b35ce21125
+* "step 98 pressed" 326 #07dfecf3e3b7
+* "step 98 let go" 326 #ee0c5bdecf4a
+* "step 99 there" 329 #9de60904387e
+* "step 99 pressed" 327 #d4e42df91ef7
+* "step 99 let go" 327 #876465b88c48
+* "step 100 there" 329 #ba3e9e9de733
+* "step 100 pressed" 327 #dc3786464f98
+* "step 100 let go" 327 #e942169680db
+* "step 101 there" 329 #a861ad20cfbc
+* "step 101 pressed" 327 #564504aeee96
+* "step 101 let go" 327 #876465b88c48
+* "step 102 there" 329 #c4793c419841
+* "step 102 pressed" 327 #870ebd906909
+* "step 102 dragged" 327 #870ebd906909
+* "step 102 let go" 327 #876465b88c48
+* "step 103 there" 329 #f84ab8dedf66
+* "step 103 pressed" 327 #1ab2132b4cfe
+* "step 103 dragged" 327 #1ab2132b4cfe
+* "step 103 let go" 327 #e942169680db
+* "step 104 there" 329 #46cdec95319f
+* "step 104 pressed" 327 #c38b44337e98
+* "step 104 dragged" 327 #c38b44337e98
+* "step 104 let go" 327 #e942169680db
+* "step 105 there" 329 #76e66e4f5186
+* "step 105 pressed" 327 #b2e3230b370f
+* "step 105 dragged" 327 #b2e3230b370f
+* "step 105 let go" 327 #876465b88c48
+* "step 106 there" 330 #f7fc1d216633
+* "step 106 pressed" 327 #60e3d5fac238
+* "step 106 dragged" 333 #258793425be5
+* "step 106 let go" 327 #876465b88c48
+* "step 107 there" 334 #8a8a5308d583
+* "step 107 pressed" 331 #6355b0cc0d5b
+* "step 107 dragged" 338 #912cdf81c51c
+* "step 107 let go" 331 #1c75e1033e30
+* "step 108 there" 334 #4ba631aa917b
+* "step 108 pressed" 331 #25e0ece8bb54
+* "step 108 dragged" 338 #d95e0bd03112
+* "step 108 let go" 331 #da9f2c69de75
+* "step 109 there" 333 #bda47386de0b
+* "step 109 pressed" 331 #b50d6182515c
+* "step 109 let go" 331 #da9f2c69de75
+* "step 110 there" 333 #8f6e7aad6de0
+* "step 110 pressed" 331 #f394910783d3
+* "step 110 let go" 331 #da9f2c69de75
+* "step 111 there" 334 #45a02b93f6e4
+* "step 111 pressed" 331 #5d904578476d
+* "step 111 dragged" 338 #e4e774f78ec6
+* "step 111 let go" 331 #ec12c6b320a5
+* "step 112 there" 335 #f672d3378de7
+* "step 112 pressed" 332 #8f266bc6f491
+* "step 112 let go" 332 #3b5f317365fa
+* "step 113 there" 332 #3b5f317365fa
+* "step 113 pressed" 332 #8f266bc6f491
+* "step 113 let go" 332 #3b5f317365fa
+* "step 114 there" 334 #3cc040ac6ffb
+* "step 114 pressed" 332 #39d4778c9d79
+* "step 114 dragged" 332 #39d4778c9d79
+* "step 114 let go" 332 #3b5f317365fa
+* "step 115 there" 334 #ee58532504cf
+* "step 115 pressed" 332 #7d7150c9c00b
+* "step 115 dragged" 332 #7d7150c9c00b
+* "step 115 let go" 332 #3b5f317365fa
+* "step 116 there" 338 #d1f3ec8334af
+* "step 116 pressed" 336 #8a21c16fc2a8
+* "step 116 dragged" 336 #8a21c16fc2a8
+* "step 116 let go" 336 #8ed33d894ef3
+* "step 117 there" 338 #a263192b618e
+* "step 117 pressed" 336 #b115ce0f0579
+* "step 117 dragged" 336 #b115ce0f0579
+* "step 117 let go" 336 #8ed33d894ef3
+* "step 118 there" 339 #67580aae7afb
+* "step 118 pressed" 336 #2bad8771dfd2
+* "step 118 dragged" 343 #b623833e93eb
+* "step 118 let go" 336 #8ed33d894ef3
+* "step 119 there" 334 #e8cc51a98e06
+* "step 119 pressed" 332 #901d658a19be
+* "step 119 dragged" 332 #901d658a19be
+* "step 119 let go" 332 #e9bc039f3115
+* "step 120 there" 335 #0fb7657282bf
+* "step 120 pressed" 332 #46ea127858a5
+* "step 120 let go" 332 #e9bc039f3115
+* "step 121 there" 335 #9d5cbdc2a204
+* "step 121 pressed" 332 #0dfb547e7fb6
+* "step 121 dragged" 339 #e6957697fa8e
+* "step 121 let go" 332 #e9bc039f3115
+* "step 122 there" 335 #7bdca822166d
+* "step 122 pressed" 332 #c190c369a114
+* "step 122 let go" 332 #e9bc039f3115
+* "step 123 there" 334 #113f6aa9a3a6
+* "step 123 pressed" 332 #261c915aaaca
+* "step 123 dragged" 332 #261c915aaaca
+* "step 123 let go" 332 #e9bc039f3115
+* "step 124 there" 334 #48b416cf6ee2
+* "step 124 pressed" 332 #4428278e1dbc
+* "step 124 dragged" 332 #4428278e1dbc
+* "step 124 let go" 332 #6ef658a26345
+* "step 125 there" 334 #cb3a31a30e9b
+* "step 125 pressed" 332 #36876acb899c
+* "step 125 dragged" 332 #36876acb899c
+* "step 125 let go" 332 #6ef658a26345
+* "step 126 there" 334 #19b9f738df52
+* "step 126 pressed" 332 #dee4a590553f
+* "step 126 let go" 332 #6ef658a26345
+* "step 127 there" 335 #9cfc1a9dc5de
+* "step 127 pressed" 332 #376cf02a93c9
+* "step 127 dragged" 338 #24619d05179b
+* "step 127 let go" 332 #6ef658a26345
+* "step 128 there" 333 #ed4fe49cf44a
+* "step 128 pressed" 332 #6ef658a26345
+* "step 128 let go" 332 #6ef658a26345
+* "step 129 there" 335 #26f2f1a3c87e
+* "step 129 pressed" 332 #9d3670cae8e6
+* "step 129 dragged" 337 #8425bca46be8
+* "step 129 let go" 332 #6ef658a26345
+* "step 130 there" 335 #4de3d2dd0f28
+* "step 130 pressed" 332 #e25ea2beac74
+* "step 130 dragged" 339 #19f349a91f69
+* "step 130 let go" 332 #6ef658a26345
+* "step 131 there" 334 #48b416cf6ee2
+* "step 131 pressed" 332 #4428278e1dbc
+* "step 131 let go" 332 #6ef658a26345
+* "step 132 there" 335 #fd97ace91983
+* "step 132 pressed" 332 #340fe6736f2f
+* "step 132 let go" 332 #6ef658a26345
+* "step 133 there" 335 #9e87d02a819c
+* "step 133 pressed" 332 #7e4392e00107
+* "step 133 let go" 332 #59d14678e05e
+* "step 134 there" 334 #3bdd20ef6a0d
+* "step 134 pressed" 332 #3b3f1486d13e
+* "step 134 let go" 332 #59d14678e05e
+* "step 135 there" 335 #7e50f43a380a
+* "step 135 pressed" 332 #691eeee8a9f2
+* "step 135 let go" 332 #59d14678e05e
+* "step 136 there" 335 #1ee5deeef86b
+* "step 136 pressed" 332 #e9f1cf20af3d
+* "step 136 let go" 332 #59d14678e05e
+* "step 137 there" 333 #1c18aae1df11
+* "step 137 pressed" 332 #59d14678e05e
+* "step 137 let go" 332 #59d14678e05e
+* "step 138 there" 338 #b3514b3c0f88
+* "step 138 pressed" 332 #2b25266bacdf
+* "step 138 let go" 332 #bd296127f86d
+* "step 139 there" 335 #ab1b1625f85c
+* "step 139 pressed" 332 #b6ce71b4fbf8
+* "step 139 dragged" 338 #91d03ade83ec
+* "step 139 let go" 332 #59d14678e05e
+* "step 140 there" 335 #1ee5deeef86b
+* "step 140 pressed" 332 #e9f1cf20af3d
+* "step 140 dragged" 339 #6290446d01c3
+* "step 140 let go" 332 #59d14678e05e
+* "step 141 there" 335 #3d6880c20ad8
+* "step 141 pressed" 332 #9176fe10d8da
+* "step 141 dragged" 338 #9b0519a8244a
+* "step 141 let go" 332 #59d14678e05e
+* "step 142 there" 335 #53757751035d
+* "step 142 pressed" 332 #33e37ee9a10c
+* "step 142 dragged" 338 #01970b1de255
+* "step 142 let go" 332 #59d14678e05e
+* "step 143 there" 334 #0b91da370fd6
+* "step 143 pressed" 332 #969b6a237166
+* "step 143 dragged" 332 #969b6a237166
+* "step 143 let go" 332 #59d14678e05e
+* "step 144 there" 335 #5c2f767d552e
+* "step 144 pressed" 332 #1adb4c678371
+* "step 144 dragged" 338 #aac3da9426c3
+* "step 144 let go" 332 #59d14678e05e
+* "step 145 there" 334 #c2ca03e25bfc
+* "step 145 pressed" 332 #2c2f25319b0a
+* "step 145 dragged" 332 #2c2f25319b0a
+* "step 145 let go" 332 #bd296127f86d
+* "step 146 there" 334 #aa5d0b3bc543
+* "step 146 pressed" 332 #2c2f25319b0a
+* "step 146 let go" 332 #bd296127f86d
+* "step 147 there" 335 #90e966c2cc45
+* "step 147 pressed" 332 #63e149fbdcd0
+* "step 147 dragged" 339 #9a177be1ab87
+* "step 147 let go" 332 #59d14678e05e
+* "step 148 there" 335 #6fdfeb0488fa
+* "step 148 pressed" 332 #e21a18f17164
+* "step 148 let go" 332 #59d14678e05e
+* "step 149 there" 335 #30a04fbc3eb0
+* "step 149 pressed" 332 #23bc7fee2290
+* "step 149 let go" 332 #59d14678e05e
+* "step 150 there" 335 #254de1061ff0
+* "step 150 pressed" 332 #7d79637c53d4
+* "step 150 dragged" 338 #d641eb98e38f
+* "step 150 let go" 332 #59d14678e05e
+* "step 151 there" 335 #3d6880c20ad8
+* "step 151 pressed" 332 #9176fe10d8da
+* "step 151 dragged" 338 #0b367e4f60df
+* "step 151 let go" 332 #59d14678e05e
+* "step 152 there" 335 #30a04fbc3eb0
+* "step 152 pressed" 332 #23bc7fee2290
+* "step 152 dragged" 339 #ef41bd70b259
+* "step 152 let go" 332 #59d14678e05e
+* "step 153 there" 334 #0b91da370fd6
+* "step 153 pressed" 332 #969b6a237166
+* "step 153 dragged" 332 #969b6a237166
+* "step 153 let go" 332 #59d14678e05e
+* "step 154 there" 335 #6fdfeb0488fa
+* "step 154 pressed" 332 #e21a18f17164
+* "step 154 dragged" 338 #a812f879af57
+* "step 154 let go" 332 #59d14678e05e
+* "step 155 there" 334 #52b403fad628
+* "step 155 pressed" 332 #250bf45c5811
+* "step 155 dragged" 332 #250bf45c5811
+* "step 155 let go" 332 #bd296127f86d
+* "step 156 there" 333 #268d6fd63778
+* "step 156 pressed" 332 #59d14678e05e
+* "step 156 let go" 332 #59d14678e05e
+* "step 157 there" 335 #fa24b2e6b5e5
+* "step 157 pressed" 332 #e21dd6fe7100
+* "step 157 dragged" 339 #900eaea31aac
+* "step 157 let go" 332 #59d14678e05e
+* "step 158 there" 334 #f35fb56ec69e
+* "step 158 pressed" 332 #9cdc3ec51201
+* "step 158 dragged" 332 #9cdc3ec51201
+* "step 158 let go" 332 #59d14678e05e
+* "step 159 there" 334 #cbfbeaa556ee
+* "step 159 pressed" 332 #54557c0cb549
+* "step 159 dragged" 332 #54557c0cb549
+* "step 159 let go" 332 #bd296127f86d
+* "step 160 there" 334 #4faf94932060
+* "step 160 pressed" 332 #e28047e73433
+* "step 160 let go" 332 #bd296127f86d
+* "step 161 there" 334 #bc905bcc6337
+* "step 161 pressed" 332 #05b0ddbc6132
+* "step 161 dragged" 332 #05b0ddbc6132
+* "step 161 let go" 332 #bd296127f86d
+* "step 162 there" 337 #c3455cb357ba
+* "step 162 pressed" 332 #f38d16fdb375
+* "step 162 dragged" 336 #77a02cbfbeba
+* "step 162 let go" 332 #bd296127f86d
+* "step 163 there" 335 #29993aff7fe0
+* "step 163 pressed" 332 #75f4dc4f6a3c
+* "step 163 let go" 332 #59d14678e05e
+* "step 164 there" 335 #9e87d02a819c
+* "step 164 pressed" 332 #7e4392e00107
+* "step 164 dragged" 338 #34ee54ab6b4a
+* "step 164 let go" 332 #59d14678e05e
+* "step 165 there" 335 #30c8349740b5
+* "step 165 pressed" 332 #951b0ef33d9b
+* "step 165 let go" 332 #59d14678e05e
+* "step 166 there" 335 #bc00cbc66a20
+* "step 166 pressed" 332 #f309d5bb80f5
+* "step 166 let go" 332 #59d14678e05e
+* "step 167 there" 334 #04b4ad920c66
+* "step 167 pressed" 332 #84024c3be26a
+* "step 167 let go" 332 #59d14678e05e
+* "step 168 there" 334 #f086c722be22
+* "step 168 pressed" 332 #c04dc99e68d9
+* "step 168 let go" 332 #59d14678e05e
+* "step 169 there" 335 #fa24b2e6b5e5
+* "step 169 pressed" 332 #e21dd6fe7100
+* "step 169 let go" 332 #59d14678e05e
+* "step 170 there" 335 #c2fb6557b432
+* "step 170 pressed" 332 #4e60742b2ee1
+* "step 170 let go" 332 #bd296127f86d
+* "step 171 there" 335 #90e966c2cc45
+* "step 171 pressed" 332 #63e149fbdcd0
+* "step 171 let go" 332 #59d14678e05e
+* "step 172 there" 335 #e45a9c0aa3a2
+* "step 172 pressed" 333 #801a5bc3ee87
+* "step 172 dragged" 333 #801a5bc3ee87
+* "step 172 let go" 333 #10d08814c717
+* "step 173 there" 335 #3167dbf7637f
+* "step 173 pressed" 333 #36067a6d081c
+* "step 173 dragged" 333 #36067a6d081c
+* "step 173 let go" 333 #382f0ee14079
+* "step 174 there" 335 #b63813b60758
+* "step 174 pressed" 333 #36067a6d081c
+* "step 174 dragged" 333 #36067a6d081c
+* "step 174 let go" 333 #382f0ee14079
+* "step 175 there" 339 #44cd1ae8eebd
+* "step 175 pressed" 333 #2b3d480d3da3
+* "step 175 dragged" 340 #9f2af009de52
+* "step 175 let go" 333 #382f0ee14079
+* "step 176 there" 335 #b10225ae3694
+* "step 176 pressed" 333 #f37e62d9917a
+* "step 176 dragged" 333 #f37e62d9917a
+* "step 176 let go" 333 #10d08814c717
+* "step 177 there" 335 #af2e7e88e61c
+* "step 177 pressed" 333 #ffe256bb90aa
+* "step 177 let go" 333 #edb736da3afe
+* "step 178 there" 336 #e2c94446f5a1
+* "step 178 pressed" 333 #a634b95ba98b
+* "step 178 dragged" 340 #aa284ccd6713
+* "step 178 let go" 333 #edb736da3afe
+* "step 179 there" 338 #8d72ffeff81a
+* "step 179 pressed" 335 #439aebdbac9e
+* "step 179 dragged" 342 #85f3288310fa
+* "step 179 let go" 335 #b38b15f4869b
+* "step 180 there" 338 #2d74f91904d5
+* "step 180 pressed" 335 #c28e51fd5489
+* "step 180 let go" 335 #b38b15f4869b
+* "step 181 there" 338 #8d72ffeff81a
+* "step 181 pressed" 335 #439aebdbac9e
+* "step 181 dragged" 342 #07a474ca73b8
+* "step 181 let go" 335 #b38b15f4869b
+* "step 182 there" 337 #993341b01726
+* "step 182 pressed" 335 #8cd57f167c6e
+* "step 182 dragged" 335 #8cd57f167c6e
+* "step 182 let go" 335 #81eee42e96ea
+* "step 183 there" 337 #3003ac573bd5
+* "step 183 pressed" 335 #d8d4f8ba6d06
+* "step 183 let go" 335 #81eee42e96ea
+* "step 184 there" 337 #e094c00ef165
+* "step 184 pressed" 335 #de397822ddc3
+* "step 184 dragged" 335 #de397822ddc3
+* "step 184 let go" 335 #3441d6b08575
+* "step 185 there" 338 #1fcb9321ed3f
+* "step 185 pressed" 335 #11d779dacf93
+* "step 185 let go" 335 #81eee42e96ea
+* "step 186 there" 337 #fd2c3ed92ec4
+* "step 186 pressed" 335 #60a07b50f41a
+* "step 186 dragged" 335 #60a07b50f41a
+* "step 186 let go" 335 #81eee42e96ea
+* "step 187 there" 338 #4b7b74666800
+* "step 187 pressed" 335 #51792a2a33bf
+* "step 187 let go" 335 #3441d6b08575
+* "step 188 there" 337 #b46bebcc58c2
+* "step 188 pressed" 335 #de397822ddc3
+* "step 188 dragged" 335 #de397822ddc3
+* "step 188 let go" 335 #3441d6b08575
+* "step 189 there" 338 #b66b39447e12
+* "step 189 pressed" 335 #067166e911a9
+* "step 189 let go" 335 #81eee42e96ea
+* "step 190 there" 341 #4ed287fc5467
+* "step 190 pressed" 335 #54bd5e49ceed
+* "step 190 dragged" 342 #556d4de1743f
+* "step 190 let go" 335 #3441d6b08575
+* "step 191 there" 341 #cfa8919dce75
+* "step 191 pressed" 335 #2e8934c02918
+* "step 191 dragged" 342 #1bf9d29a9123
+* "step 191 let go" 335 #3441d6b08575
+* "step 192 there" 338 #58d59f0ca22f
+* "step 192 pressed" 335 #71145c14f40d
+* "step 192 dragged" 342 #044722861611
+* "step 192 let go" 335 #3441d6b08575
+* "step 193 there" 337 #de87c2f6fed8
+* "step 193 pressed" 335 #95377abc8b28
+* "step 193 let go" 335 #81eee42e96ea
+* "step 194 there" 338 #fe721c4fe6ff
+* "step 194 pressed" 335 #864b49e609de
+* "step 194 dragged" 342 #2b1aafa21fb6
+* "step 194 let go" 335 #81eee42e96ea
+* "step 195 there" 341 #8588128c0fbc
+* "step 195 pressed" 335 #b9b5304f530a
+* "step 195 dragged" 339 #e8e078eb73f0
+* "step 195 let go" 335 #81eee42e96ea
+* "step 196 there" 337 #fd2c3ed92ec4
+* "step 196 pressed" 335 #60a07b50f41a
+* "step 196 dragged" 335 #60a07b50f41a
+* "step 196 let go" 335 #81eee42e96ea
+* "step 197 there" 338 #0c2cd440c616
+* "step 197 pressed" 335 #067166e911a9
+* "step 197 let go" 335 #81eee42e96ea
+* "step 198 there" 336 #808251125a97
+* "step 198 pressed" 335 #07ad417a73eb
+* "step 198 let go" 361 #ebee6acf5165
+* "step 199 there" 363 #62fcc020eb21
+* "step 199 pressed" 361 #af9a31f07145
+* "step 199 dragged" 361 #af9a31f07145
+* "step 199 let go" 361 #0f624acfc2c8
+* "step 200 there" 363 #f9510e0fdc40
+* "step 200 pressed" 361 #bf302d8ac0d6
+* "step 200 let go" 361 #bf302d8ac0d6
+* "step 201 there" 363 #4df51abc11a9
+* "step 201 pressed" 361 #afb91386ddd0
+* "step 201 dragged" 361 #afb91386ddd0
+* "step 201 let go" 361 #bf302d8ac0d6
+* "step 202 there" 363 #2f4414c11b36
+* "step 202 pressed" 361 #1c4f9c70aa7e
+* "step 202 let go" 335 #4a8d304cad84
+* "step 203 there" 337 #00257b831817
+* "step 203 pressed" 335 #ee3b36f601e3
+* "step 203 dragged" 335 #ee3b36f601e3
+* "step 203 let go" 335 #4a8d304cad84
+* "step 204 there" 337 #0246c5823c63
+* "step 204 pressed" 335 #93470741535f
+* "step 204 let go" 335 #4a8d304cad84
+* "step 205 there" 338 #b4a3af874303
+* "step 205 pressed" 335 #658d3a62c291
+* "step 205 dragged" 342 #5d4a8a06a06d
+* "step 205 let go" 335 #4a8d304cad84
+* "step 206 there" 338 #5dccf99055eb
+* "step 206 pressed" 335 #56935593788a
+* "step 206 dragged" 342 #a89344186511
+* "step 206 let go" 335 #4a8d304cad84
+* "step 207 there" 337 #547509d7ac87
+* "step 207 pressed" 335 #19733e13c726
+* "step 207 dragged" 335 #19733e13c726
+* "step 207 let go" 335 #4d8f7fe546ac
+* "step 208 there" 338 #ad18e625ec49
+* "step 208 pressed" 335 #5a6311bf5f57
+* "step 208 dragged" 342 #1bb0100ae4bf
+* "step 208 let go" 335 #4a8d304cad84
+* "step 209 there" 337 #348e0c26794e
+* "step 209 pressed" 335 #04d105cbab3f
+* "step 209 let go" 335 #4a8d304cad84
+* "step 210 there" 338 #788d8534cab8
+* "step 210 pressed" 335 #7bced82ee7a1
+* "step 210 let go" 335 #4a8d304cad84
+* "step 211 there" 337 #1cd449e92a30
+* "step 211 pressed" 335 #db7ab0ec15b0
+* "step 211 dragged" 335 #db7ab0ec15b0
+* "step 211 let go" 335 #4a8d304cad84
+* "step 212 there" 338 #8346eaad11d3
+* "step 212 pressed" 335 #62bb16996207
+* "step 212 dragged" 342 #c5bfa8d99c0b
+* "step 212 let go" 335 #4a8d304cad84
+* "step 213 there" 337 #58fe54ae95dd
+* "step 213 pressed" 335 #cb7e15e2ad09
+* "step 213 dragged" 335 #cb7e15e2ad09
+* "step 213 let go" 335 #4a8d304cad84
+* "step 214 there" 338 #d946ce6f92dc
+* "step 214 pressed" 335 #618a426d94bd
+* "step 214 let go" 335 #4a8d304cad84
+* "step 215 there" 338 #686c309c07dd
+* "step 215 pressed" 335 #6346d02d6bbf
+* "step 215 dragged" 341 #4e99b2bcf8bd
+* "step 215 let go" 335 #4a8d304cad84
+* "step 216 there" 338 #034da49c6260
+* "step 216 pressed" 335 #ef11b5e129ec
+* "step 216 dragged" 342 #111e566e5faf
+* "step 216 let go" 335 #444367c19934
+* "step 217 there" 338 #4a19c79b7d0d
+* "step 217 pressed" 335 #10a5ea4e6ea6
+* "step 217 dragged" 342 #a3719fa743cc
+* "step 217 let go" 335 #1bc6d9379661
+* "step 218 there" 337 #527fd84b8589
+* "step 218 pressed" 335 #e4397366fc35
+* "step 218 let go" 335 #1bc6d9379661
+* "step 219 there" 338 #28431867c057
+* "step 219 pressed" 335 #910654c495dd
+* "step 219 dragged" 342 #2bc24d577a54
+* "step 219 let go" 335 #1bc6d9379661
+* "step 220 there" 337 #3d595fd42c66
+* "step 220 pressed" 335 #7c9e367ffed8
+* "step 220 dragged" 335 #7c9e367ffed8
+* "step 220 let go" 335 #1bc6d9379661
+* "step 221 there" 338 #e0503f8c3bb6
+* "step 221 pressed" 335 #49c6afa2843b
+* "step 221 let go" 335 #c8a62d7aa47b
+* "step 222 there" 337 #5744b53fbf5d
+* "step 222 pressed" 335 #e02f650c7ae5
+* "step 222 dragged" 335 #e02f650c7ae5
+* "step 222 let go" 335 #7e79df0ddbde
+* "step 223 there" 338 #4c08bcb16261
+* "step 223 pressed" 335 #301d16260ed9
+* "step 223 dragged" 342 #df7fe529fba9
+* "step 223 let go" 335 #387db64a12a4
+* "step 224 there" 338 #4ecc691d2f28
+* "step 224 pressed" 335 #6504d862141f
+* "step 224 dragged" 341 #312a9168afc1
+* "step 224 let go" 335 #387db64a12a4
+* "step 225 there" 338 #c6cd4bef4bbf
+* "step 225 pressed" 335 #31c1a8f49fa2
+* "step 225 let go" 335 #387db64a12a4
+* "step 226 there" 338 #7bf6fc7433d0
+* "step 226 pressed" 335 #8275e7e024bf
+* "step 226 dragged" 342 #71c60160d9df
+* "step 226 let go" 335 #387db64a12a4
+* "step 227 there" 338 #776231929271
+* "step 227 pressed" 335 #23c9e2d24686
+* "step 227 let go" 335 #387db64a12a4
+* "step 228 there" 337 #42ed3c16ccc7
+* "step 228 pressed" 335 #05b621b0aca5
+* "step 228 dragged" 335 #05b621b0aca5
+* "step 228 let go" 335 #387db64a12a4
+* "step 229 there" 338 #9a1aa5ed1050
+* "step 229 pressed" 335 #c20d0b91de13
+* "step 229 dragged" 342 #ab7573453e5c
+* "step 229 let go" 335 #387db64a12a4
+* "step 230 there" 338 #b58682aabb64
+* "step 230 pressed" 335 #ddcd3bd55f64
+* "step 230 dragged" 341 #42647867b36e
+* "step 230 let go" 335 #387db64a12a4
+* "step 231 there" 337 #99e7dab1eada
+* "step 231 pressed" 335 #b58134789224
+* "step 231 dragged" 335 #b58134789224
+* "step 231 let go" 335 #387db64a12a4
+* "step 232 there" 338 #c6cd4bef4bbf
+* "step 232 pressed" 335 #31c1a8f49fa2
+* "step 232 dragged" 342 #03c04f90c1e8
+* "step 232 let go" 335 #387db64a12a4
+* "step 233 there" 338 #4ecc691d2f28
+* "step 233 pressed" 335 #6504d862141f
+* "step 233 dragged" 341 #fd1ebbfe1218
+* "step 233 let go" 335 #387db64a12a4
+* "step 234 there" 340 #e3f7edcf6b6e
+* "step 234 pressed" 335 #f42a0d772353
+* "step 234 dragged" 341 #59501470056e
+* "step 234 let go" 335 #7e79df0ddbde
+* "step 235 there" 338 #c16ad7f8eb19
+* "step 235 pressed" 335 #de38b74b9617
+* "step 235 dragged" 342 #65e743047f46
+* "step 235 let go" 335 #387db64a12a4
+* "step 236 there" 338 #12fb279dbc8b
+* "step 236 pressed" 335 #1cd0f67476e6
+* "step 236 let go" 335 #387db64a12a4
+* "step 237 there" 337 #94a694f3f39d
+* "step 237 pressed" 335 #3a8f8283ef21
+* "step 237 let go" 335 #b3a2458b194b
+* "step 238 there" 338 #58fff7a7ce08
+* "step 238 pressed" 335 #49c5d55d2967
+* "step 238 dragged" 342 #d6c1e0d06421
+* "step 238 let go" 335 #b3a2458b194b
+* "step 239 there" 338 #87827dbb9ab5
+* "step 239 pressed" 335 #d7fa58d9b6a4
+* "step 239 dragged" 342 #84e56a159db1
+* "step 239 let go" 335 #b3a2458b194b
+* "step 240 there" 341 #d837d771a06c
+* "step 240 pressed" 339 #ac1536e1b25a
+* "step 240 dragged" 339 #ac1536e1b25a
+* "step 240 let go" 339 #e673c8c82d53
+* "step 241 there" 341 #d837d771a06c
+* "step 241 pressed" 339 #ac1536e1b25a
+* "step 241 dragged" 339 #ac1536e1b25a
+* "step 241 let go" 339 #e673c8c82d53
+* "step 242 there" 341 #9b8cce2ac6f4
+* "step 242 pressed" 339 #e2cf384efece
+* "step 242 dragged" 339 #e2cf384efece
+* "step 242 let go" 339 #18c52d9df847
+* "step 243 there" 342 #72b3a099585f
+* "step 243 pressed" 339 #d1f90ca987f5
+* "step 243 dragged" 346 #1af8dd4609fc
+* "step 243 let go" 339 #e673c8c82d53
+* "step 244 there" 341 #d837d771a06c
+* "step 244 pressed" 339 #ac1536e1b25a
+* "step 244 let go" 339 #e673c8c82d53
+* "step 245 there" 342 #b258aaf7c60c
+* "step 245 pressed" 339 #d1f90ca987f5
+* "step 245 dragged" 346 #355c3f3f32ba
+* "step 245 let go" 339 #e673c8c82d53
+* "step 246 there" 342 #9e890475d98f
+* "step 246 pressed" 339 #766a18184586
+* "step 246 dragged" 345 #230ac6804149
+* "step 246 let go" 339 #e673c8c82d53
+* "step 247 there" 341 #ccfa887d5de7
+* "step 247 pressed" 339 #b9bc3f3441fd
+* "step 247 dragged" 339 #b9bc3f3441fd
+* "step 247 let go" 339 #cfda315dd16c
+* "step 248 there" 342 #827542cce23b
+* "step 248 pressed" 339 #92b5db2a2f68
+* "step 248 dragged" 346 #88eb99da9da8
+* "step 248 let go" 339 #05df5af9926c
+* "step 249 there" 342 #d3ffd1b6a985
+* "step 249 pressed" 339 #8be63f8eee37
+* "step 249 dragged" 346 #6403bca3f4a0
+* "step 249 let go" 339 #05df5af9926c
+- 1190 more #3a20ad63438e
 == TheVaultLooksAsTodays
 --
 - True
@@ -1980,9 +1985,10 @@
   EnbOwnVault 138.4,224 337x345
   frame Window 138.4,224 337x345 by 0.75
   picture 41x21 #4bcb3111cc59 143.2,232.8 32.8x16.8
+  picture 16x16 #962d9aacf724 434.4,234.4 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 449.6,231.2 17.6x17.6
-  picture 50x22 #4c22336b55f1 404,231.2 40x17.6
-  picture 28x20 #c19b5a85a117 412.8,233.6 22.4x16
+  picture 50x22 #4c22336b55f1 385.6,231.2 40x17.6
+  picture 28x20 #c19b5a85a117 394.4,233.6 22.4x16
   frame Info 145.9,252.5 114.712x18 by 0.75
   picture 48x20 #7b0a36389fc3 149.6,254.4 38.4x16
   picture 145x22 #9bf8d00ce5c8 264,252.8 116x17.6
@@ -2148,8 +2154,9 @@
   picture 8x179 #24c97ff82665 459.2,275.2 6.4x143.2
   picture 78x20 #b2395beb56dc 408,545.6 62.4x16
   place -1/0 138.4,224 337x345 None
+  place -8/0 431.9,231.5 18x18 None "Window settings"
   place -2/0 449.9,231.5 18x18 None "Close"
-  place 10/0 404,231.2 40x17.6 None "Show the items as a list"
+  place 10/0 385.6,231.2 40x17.6 None "Show the items as a list"
   place -4/0 145.9,252.5 114.712x18 None "Search the vault by name"
   place 2/0 264,252.8 116x17.6 None "Show one kind of item"
   place 3/0 382.4,252.8 85.6x17.6 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -2201,9 +2208,10 @@
   EnbOwnInventory 483.2,314.4 327x255
   frame Window 483.2,314.4 327x255 by 0.75
   picture 70x21 #4251cf566667 488,323.2 56x16.8
+  picture 16x16 #962d9aacf724 769.6,324.8 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 784.8,321.6 17.6x17.6
-  picture 50x22 #4c22336b55f1 738.4,321.6 40x17.6
-  picture 28x20 #c19b5a85a117 747.2,324 22.4x16
+  picture 50x22 #4c22336b55f1 720.8,321.6 40x17.6
+  picture 28x20 #c19b5a85a117 729.6,324 22.4x16
   frame Info 490.7,342.9 104.712x18 by 0.75
   picture 48x20 #7b0a36389fc3 494.4,344.8 38.4x16
   picture 145x22 #9bf8d00ce5c8 598.4,343.2 116x17.6
@@ -2278,8 +2286,9 @@
   picture 62x20 #cd4fee71a896 488,545.6 49.6x16
   picture 77x20 #6a3aa6d2185b 743.2,545.6 61.6x16
   place -1/0 483.2,314.4 327x255 ModernInventory
+  place -8/0 766.7,321.9 18x18 ModernInventory "Window settings"
   place -2/0 784.7,321.9 18x18 ModernInventory "Close"
-  place 10/0 738.4,321.6 40x17.6 ModernInventory "Show the items as a list"
+  place 10/0 720.8,321.6 40x17.6 ModernInventory "Show the items as a list"
   place -4/0 490.7,342.9 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 598.4,343.2 116x17.6 ModernInventory "Show one kind of item"
   place 3/0 717.6,343.2 85.6x17.6 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -2312,7 +2321,7 @@
   place 1/26 716,499.2 42x42 ModernInventory
   place 1/27 760.8,499.2 42x42 ModernInventory
 > "mouse on mvault/frame"
-  =77
+  =78
   model -309.2,-53.2 38.4x38.4 at 280.8,363.2 42x42 lit
   =4
   picture 52x52 #a989ce705df6 280.8,363.2 42x42
@@ -2405,8 +2414,9 @@
   picture 8x179 #24c97ff82665 459.2,275.2 6.4x143.2
   picture 78x20 #b2395beb56dc 408,545.6 62.4x16
   place -1/0 138.4,224 337x345 None
+  place -8/0 431.9,231.5 18x18 None "Window settings"
   place -2/0 449.9,231.5 18x18 None "Close"
-  place 10/0 404,231.2 40x17.6 None "Show the items as a list"
+  place 10/0 385.6,231.2 40x17.6 None "Show the items as a list"
   place -4/0 145.9,252.5 114.712x18 None "Search the vault by name"
   place 2/0 264,252.8 116x17.6 None "Show one kind of item"
   place 3/0 382.4,252.8 85.6x17.6 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -2460,9 +2470,10 @@
   EnbOwnInventory 483.2,314.4 327x255
   frame Window 483.2,314.4 327x255 by 0.75
   picture 70x21 #4251cf566667 488,323.2 56x16.8
+  picture 16x16 #962d9aacf724 769.6,324.8 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 784.8,321.6 17.6x17.6
-  picture 50x22 #4c22336b55f1 738.4,321.6 40x17.6
-  picture 28x20 #c19b5a85a117 747.2,324 22.4x16
+  picture 50x22 #4c22336b55f1 720.8,321.6 40x17.6
+  picture 28x20 #c19b5a85a117 729.6,324 22.4x16
   frame Info 490.7,342.9 104.712x18 by 0.75
   picture 48x20 #7b0a36389fc3 494.4,344.8 38.4x16
   picture 145x22 #9bf8d00ce5c8 598.4,343.2 116x17.6
@@ -2537,8 +2548,9 @@
   picture 62x20 #cd4fee71a896 488,545.6 49.6x16
   picture 77x20 #6a3aa6d2185b 743.2,545.6 61.6x16
   place -1/0 483.2,314.4 327x255 ModernInventory
+  place -8/0 766.7,321.9 18x18 ModernInventory "Window settings"
   place -2/0 784.7,321.9 18x18 ModernInventory "Close"
-  place 10/0 738.4,321.6 40x17.6 ModernInventory "Show the items as a list"
+  place 10/0 720.8,321.6 40x17.6 ModernInventory "Show the items as a list"
   place -4/0 490.7,342.9 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 598.4,343.2 116x17.6 ModernInventory "Show one kind of item"
   place 3/0 717.6,343.2 85.6x17.6 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -2570,168 +2582,170 @@
   place 1/25 670.4,499.2 42x42 ModernInventory
   place 1/26 716,499.2 42x42 ModernInventory
   place 1/27 760.8,499.2 42x42 ModernInventory
-* "mouse on mvault/close" 335 #aeee5db7917c
-* "mouse on mvault/view" 335 #7b591f9d8b24
-* "mouse on mvault/search" 335 #d6a1a5044530
-* "mouse on mvault/filter" 335 #bc2d48d94137
-* "mouse on mvault/sort" 335 #822331521e06
-* "mouse on mvault/grid" 335 #0bdc84c167bd
-* "mouse on mvault/slot/0" 337 #2696b6e0c2e9
-* "mouse on mvault/slot/1" 337 #7a0ee53f7ede
-* "mouse on mvault/slot/2" 337 #cc10a4de6569
-* "mouse on mvault/slot/3" 339 #81a446b917f7
-* "mouse on mvault/slot/4" 336 #ed299aa78615
-* "mouse on mvault/slot/5" 337 #2ab5554dd686
-* "mouse on mvault/slot/6" 336 #7049a771df9e
-* "mouse on mvault/slot/7" 337 #15fd6bc40ba0
-* "mouse on mvault/slot/8" 337 #a6720a5deabd
-* "mouse on mvault/slot/9" 337 #70bc01505ab4
-* "mouse on mvault/slot/10" 337 #764e59316c93
-* "mouse on mvault/slot/11" 337 #dbeb6f90c4f3
-* "mouse on mvault/slot/12" 337 #70277ed7b125
-* "mouse on mvault/slot/13" 339 #94fb1f6be46f
-* "mouse on mvault/slot/14" 337 #a2be8a1145d1
-* "mouse on mvault/slot/15" 336 #4a73035f59f5
-* "mouse on mvault/slot/16" 337 #a26b1d5ef170
-* "mouse on mvault/slot/17" 337 #3a5e4c671830
-* "mouse on mvault/slot/18" 336 #03d60487b777
-* "mouse on mvault/slot/19" 339 #1fb12d4ba9cc
-* "mouse on mvault/slot/20" 340 #5af0796d5d45
-* "mouse on mvault/slot/21" 336 #df6c05fca92c
-* "mouse on mvault/slot/22" 337 #2ecbf01b1a8c
-* "mouse on mvault/slot/23" 337 #13b2a367e466
-* "mouse on mvault/slot/24" 337 #7a7a855c3046
-* "mouse on mvault/slot/25" 336 #d7ca6a453980
-* "mouse on mvault/slot/26" 337 #1c693f4d0794
-* "mouse on mvault/slot/27" 336 #25f02e753b20
-* "mouse on mvault/slot/28" 336 #0eba09e01b77
-* "mouse on mvault/slot/29" 337 #7da7169d0616
-* "mouse on mvault/slot/30" 336 #46c155f9538f
-* "mouse on mvault/slot/31" 337 #975fa27ed24e
-* "mouse on mvault/slot/32" 340 #6799289d923f
-* "mouse on mvault/slot/33" 337 #9a8c3741fb1d
-* "mouse on mvault/slot/34" 336 #70cab63a692f
-* "mouse on mvault/slot/35" 337 #3b7564a40e21
-* "mouse on mvault/slot/36" 337 #7b30387cc844
-* "mouse on mvault/slot/37" 337 #ac07fe3abb0c
-* "mouse on mvault/slot/38" 337 #72b27537373e
-* "mouse on mvault/slot/39" 337 #7ca7ab64430f
-* "mouse on mvault/slot/40" 337 #40205570d8f7
-* "mouse on mvault/slot/41" 337 #b6733a7c6fcc
-* "mouse on mvault/rows/scrollTrack" 335 #13cf275925cb
-* "mouse on mvault/rows/scrollThumb" 335 #13cf275925cb
-* "the kinds" 360 #ff12551c4b31
-* "on kind 11" 362 #b87532558efd
+* "mouse on ?-8/0" 339 #0ca5a413b24e
+* "mouse on mvault/close" 339 #dc4d0ef07e3c
+* "mouse on mvault/view" 339 #b74b110a4406
+* "mouse on mvault/search" 339 #7b9e8774cad7
+* "mouse on mvault/filter" 339 #a5ed7f4bdbd3
+* "mouse on mvault/sort" 339 #83a678de0804
+* "mouse on mvault/grid" 339 #e64e9b20169e
+* "mouse on mvault/slot/0" 341 #15154de1e466
+* "mouse on mvault/slot/1" 341 #9dfbdc3e3f57
+* "mouse on mvault/slot/2" 341 #c7206e690084
+* "mouse on mvault/slot/3" 343 #22e4cba36630
+* "mouse on mvault/slot/4" 340 #a4c59f08105a
+* "mouse on mvault/slot/5" 341 #437382df9bec
+* "mouse on mvault/slot/6" 340 #8723c0a45af4
+* "mouse on mvault/slot/7" 341 #8d2a481ef458
+* "mouse on mvault/slot/8" 341 #0266a6cbe18b
+* "mouse on mvault/slot/9" 341 #3100f4d161db
+* "mouse on mvault/slot/10" 341 #cbec1676f1d4
+* "mouse on mvault/slot/11" 341 #28f95dd0fa39
+* "mouse on mvault/slot/12" 341 #f738a226762a
+* "mouse on mvault/slot/13" 343 #75dbbaea30e3
+* "mouse on mvault/slot/14" 341 #f60538ac1e8f
+* "mouse on mvault/slot/15" 340 #f9af26eead2c
+* "mouse on mvault/slot/16" 341 #47ada7562e24
+* "mouse on mvault/slot/17" 341 #e88bea94017b
+* "mouse on mvault/slot/18" 340 #ae00ff26e3b8
+* "mouse on mvault/slot/19" 343 #ad3ed5ddef89
+* "mouse on mvault/slot/20" 344 #4175d779ac9c
+* "mouse on mvault/slot/21" 340 #3cc1ad0c3f6c
+* "mouse on mvault/slot/22" 341 #4086e029bc6c
+* "mouse on mvault/slot/23" 341 #efb1595dd4f2
+* "mouse on mvault/slot/24" 341 #81299d7723f2
+* "mouse on mvault/slot/25" 340 #88c5a46f8f37
+* "mouse on mvault/slot/26" 341 #5fe04119d78b
+* "mouse on mvault/slot/27" 340 #8147ee4f8a6f
+* "mouse on mvault/slot/28" 340 #5d4a2bb3f25c
+* "mouse on mvault/slot/29" 341 #f1894cf0c9a3
+* "mouse on mvault/slot/30" 340 #318517728e39
+* "mouse on mvault/slot/31" 341 #326cfb217e33
+* "mouse on mvault/slot/32" 344 #a19a7cef29b8
+* "mouse on mvault/slot/33" 341 #e627ec8ba962
+* "mouse on mvault/slot/34" 340 #c40f327ac9ae
+* "mouse on mvault/slot/35" 341 #5b042103c465
+* "mouse on mvault/slot/36" 341 #fe00db95c7eb
+* "mouse on mvault/slot/37" 341 #8b06e781c745
+* "mouse on mvault/slot/38" 341 #4d5c08014a5b
+* "mouse on mvault/slot/39" 341 #4be170742334
+* "mouse on mvault/slot/40" 341 #2093124ccbe8
+* "mouse on mvault/slot/41" 341 #fd6f02191571
+* "mouse on mvault/rows/scrollTrack" 339 #3fabf8f84230
+* "mouse on mvault/rows/scrollThumb" 339 #3fabf8f84230
+* "the kinds" 364 #2c967375fc29
+* "on kind 11" 366 #81c879dd6e14
 - null
 - False
 - "a text of 7 #c1b3e1b681f9"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 11" 334 #85345c8975bd
-* "the kinds" 360 #f590284c89f9
-* "on kind 10" 362 #b4e0790eadc2
+* "kind 11" 338 #57358f61ee2c
+* "the kinds" 364 #93c580fef2d7
+* "on kind 10" 366 #6863331b2e04
 - null
 - False
 - "a text of 7 #26f120f28444"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 10" 334 #87387da1a8cc
-* "the kinds" 360 #0225173539ed
-* "on kind 9" 362 #51db7a130441
+* "kind 10" 338 #213d9d1bb18f
+* "the kinds" 364 #143b82e0c393
+* "on kind 9" 366 #5ef71406d4be
 - null
 - False
 - "a text of 6 #cc562db1db94"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 9" 334 #4b622f5a48fc
-* "the kinds" 360 #611a542f66bd
-* "on kind 8" 362 #ea698bf6b76c
+* "kind 9" 338 #af63c2a26851
+* "the kinds" 364 #cfe0dd1d118b
+* "on kind 8" 366 #f4b0d1d1d51b
 - null
 - False
 - "kind 8"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 8" 334 #c393dcae6b96
-* "the kinds" 360 #34a2c3d2ce57
-* "on kind 7" 362 #141372bfe7e7
+* "kind 8" 338 #a99a6090ef0a
+* "the kinds" 364 #93701b368c62
+* "on kind 7" 366 #f6019954d8a2
 - null
 - False
 - "kind 7"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 7" 334 #f2795cf12999
-* "the kinds" 360 #ff5a5a7c818e
-* "on kind 6" 362 #df58e77a1fca
+* "kind 7" 338 #5f2bfdd9735b
+* "the kinds" 364 #4fcc44a19c68
+* "on kind 6" 366 #81ef2034ed59
 - null
 - False
 - "kind 6"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 6" 334 #e113e7285684
-* "the kinds" 360 #ed7ea88093d8
-* "on kind 5" 362 #bf649fd6ecf2
+* "kind 6" 338 #6fb0e46dcaab
+* "the kinds" 364 #c74ce82a9dca
+* "on kind 5" 366 #2a9d5a82216b
 - null
 - False
 - "kind 5"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 5" 334 #e2dcfd53a587
-* "the kinds" 360 #e602fc58dff1
-* "on kind 4" 362 #b3050ccfa816
+* "kind 5" 338 #1e14d9e9cb5a
+* "the kinds" 364 #28e7a0af6f04
+* "on kind 4" 366 #4672b01215a0
 - null
 - False
 - "kind 4"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 4" 334 #b5ff32a60d5a
-* "the kinds" 360 #058d21b40f7e
-* "on kind 3" 362 #395566ef5eba
+* "kind 4" 338 #d4d8b1756f02
+* "the kinds" 364 #0e046e3efa5e
+* "on kind 3" 366 #96e96c71764d
 - null
 - False
 - "kind 3"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 3" 334 #97ffc6d7b660
-* "the kinds" 360 #d456858ee102
-* "on kind 2" 362 #9d6cb9d95a22
+* "kind 3" 338 #384fa35ea302
+* "the kinds" 364 #055c48ecddcb
+* "on kind 2" 366 #ba26a491a230
 - null
 - False
 - "kind 2"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 2" 334 #1c86458a3671
-* "the kinds" 360 #9c5be6f163e5
-* "on kind 1" 362 #d38cc599204a
+* "kind 2" 338 #5b9167aea4fa
+* "the kinds" 364 #164eb19a2be2
+* "on kind 1" 366 #e9fdfa1de6ff
 - null
 - False
 - "kind 1"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 1" 334 #7cd4d9b27360
-* "the kinds" 360 #f7067a8cc0da
-* "on kind 0" 362 #39803eb7c98d
+* "kind 1" 338 #dbe952662f54
+* "the kinds" 364 #4206baef8146
+* "on kind 0" 366 #eef542c0629b
 - null
 - False
 - "kind 0"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 0" 334 #9ad98b22ab58
-* "typing" 334 #3bfc4acd1df1
-* "typed b" 334 #1c94e1eebce3
-* "typed be" 334 #8ef408bd84a6
-* "typed bea" 334 #ba66f365c33e
-* "typed beam" 334 #71a17d97fa7c
-* "Enter keeps it" 334 #05947ad644e0
-* "full" 347 #f3233f8ff064
+* "kind 0" 338 #6c79a09aae04
+* "typing" 338 #9ba3c35f906d
+* "typed b" 340 #080836c192ac
+* "typed be" 340 #9db3eb7f6e06
+* "typed bea" 340 #2c61e58fb668
+* "typed beam" 340 #7d14a7b8fc7e
+* "Enter keeps it" 340 #a1fa8097c363
+* "full" 353 #11ffd72e1694
 --
 - True
 > "opened"
   EnbOwnVault 344,378 337x345
   frame Window 344,378 337x345 by 0.75
   picture 34x18 #65b2fb45c17f 348,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 351.5,406.5 114.712x18 by 0.75
   picture 40x17 #e46e1b17d732 354,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -2900,8 +2914,9 @@
   picture 6x113 #3f316bb91ac7 666,430 6x113
   picture 63x17 #23b677763f38 614,699 63x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -2953,9 +2968,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -3030,8 +3046,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -3064,7 +3081,7 @@
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
 > "mouse on mvault/frame"
-  =74
+  =75
   model -309.2,-53.2 38.4x38.4 at 486,518 42x42 lit
   =4
   picture 42x42 #d4acdbf3af04 486,518 42x42
@@ -3163,8 +3180,9 @@
   picture 6x113 #3f316bb91ac7 666,430 6x113
   picture 63x17 #23b677763f38 614,699 63x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -3218,9 +3236,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -3295,8 +3314,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -3328,168 +3348,170 @@
   place 1/25 876,652 42x42 ModernInventory
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
-* "mouse on mvault/close" 338 #154ac1a80f49
-* "mouse on mvault/view" 338 #d87f1cf460d6
-* "mouse on mvault/search" 338 #f562eebcfc18
-* "mouse on mvault/filter" 338 #e577c47ce4fd
-* "mouse on mvault/sort" 338 #0ea9a6d6156f
-* "mouse on mvault/grid" 338 #bb30db65a5fb
-* "mouse on mvault/slot/0" 340 #0db79d0d61d2
-* "mouse on mvault/slot/1" 339 #1f2d120fec68
-* "mouse on mvault/slot/2" 340 #ef720d1903fd
-* "mouse on mvault/slot/3" 339 #f8f359026582
-* "mouse on mvault/slot/4" 340 #55a2dca0cf5d
-* "mouse on mvault/slot/5" 342 #6ac451833d9b
-* "mouse on mvault/slot/6" 340 #96c065870568
-* "mouse on mvault/slot/7" 340 #2584ddf1a908
-* "mouse on mvault/slot/8" 340 #04bb8993d294
-* "mouse on mvault/slot/9" 343 #b886044dc9e6
-* "mouse on mvault/slot/10" 342 #07cc94f5623c
-* "mouse on mvault/slot/11" 340 #6c27eda0ba7d
-* "mouse on mvault/slot/12" 339 #9c04f39cd8ff
-* "mouse on mvault/slot/13" 340 #deedbb7c7c08
-* "mouse on mvault/slot/14" 340 #da58dace8288
-* "mouse on mvault/slot/15" 342 #557d4db243c0
-* "mouse on mvault/slot/16" 340 #b64c44b68cef
-* "mouse on mvault/slot/17" 340 #7efd5c59b09e
-* "mouse on mvault/slot/18" 340 #d892fe0b890e
-* "mouse on mvault/slot/19" 342 #b518ad9369af
-* "mouse on mvault/slot/20" 340 #00d28c3e98b7
-* "mouse on mvault/slot/21" 339 #fbd8833720c8
-* "mouse on mvault/slot/22" 339 #ad37394e642e
-* "mouse on mvault/slot/23" 339 #d7fe4555146e
-* "mouse on mvault/slot/24" 340 #2aba780ca70d
-* "mouse on mvault/slot/25" 340 #ae9345dbf061
-* "mouse on mvault/slot/26" 340 #5d810bc514b5
-* "mouse on mvault/slot/27" 343 #02e26e95dfc4
-* "mouse on mvault/slot/28" 339 #541682fb7e73
-* "mouse on mvault/slot/29" 340 #bd9e1617cdc8
-* "mouse on mvault/slot/30" 340 #2b747ff57cf1
-* "mouse on mvault/slot/31" 340 #7696ed5f7b8c
-* "mouse on mvault/slot/32" 340 #26ec25a5403d
-* "mouse on mvault/slot/33" 340 #98a29e97a617
-* "mouse on mvault/slot/34" 343 #78cde6ca5d35
-* "mouse on mvault/slot/35" 340 #fd8a1bbfaa60
-* "mouse on mvault/slot/36" 340 #f6e970c9f568
-* "mouse on mvault/slot/37" 340 #ae52a22b6329
-* "mouse on mvault/slot/38" 340 #dc656a3246f6
-* "mouse on mvault/slot/39" 343 #29bb6353f64f
-* "mouse on mvault/slot/40" 340 #08020042cac6
-* "mouse on mvault/slot/41" 339 #43bd98e07684
-* "mouse on mvault/rows/scrollTrack" 338 #d603815db5c1
-* "mouse on mvault/rows/scrollThumb" 338 #06a0e451ad29
-* "the kinds" 363 #9ce28bb3bd47
-* "on kind 11" 365 #b0906a10bb4e
+* "mouse on ?-8/0" 342 #2d97f602287b
+* "mouse on mvault/close" 342 #e0d7be9a3c8c
+* "mouse on mvault/view" 342 #883935dace6a
+* "mouse on mvault/search" 342 #57b911b6f53b
+* "mouse on mvault/filter" 342 #e9a5f6068b55
+* "mouse on mvault/sort" 342 #8d047834e85b
+* "mouse on mvault/grid" 342 #26eacba17826
+* "mouse on mvault/slot/0" 344 #2cca42f540fb
+* "mouse on mvault/slot/1" 343 #69df3d73d643
+* "mouse on mvault/slot/2" 344 #1c1cb264f46e
+* "mouse on mvault/slot/3" 343 #33d0dfb65683
+* "mouse on mvault/slot/4" 344 #2b0263af5084
+* "mouse on mvault/slot/5" 346 #4a8c9d52ebd3
+* "mouse on mvault/slot/6" 344 #9fb78504f2c3
+* "mouse on mvault/slot/7" 344 #427689a04ade
+* "mouse on mvault/slot/8" 344 #3671954254f4
+* "mouse on mvault/slot/9" 347 #90aa49112692
+* "mouse on mvault/slot/10" 346 #e9476544cf95
+* "mouse on mvault/slot/11" 344 #ed3de747f466
+* "mouse on mvault/slot/12" 343 #a556b8a20a29
+* "mouse on mvault/slot/13" 344 #b8a24f1a765a
+* "mouse on mvault/slot/14" 344 #721387d20287
+* "mouse on mvault/slot/15" 346 #227223194818
+* "mouse on mvault/slot/16" 344 #4380aa8da3e7
+* "mouse on mvault/slot/17" 344 #1f4d15e1563e
+* "mouse on mvault/slot/18" 344 #f07831467b97
+* "mouse on mvault/slot/19" 346 #13bb0bb442d0
+* "mouse on mvault/slot/20" 344 #1e07a78fd3c7
+* "mouse on mvault/slot/21" 343 #c2404e3d79c5
+* "mouse on mvault/slot/22" 343 #2c6e9afff658
+* "mouse on mvault/slot/23" 343 #d0f9660004c3
+* "mouse on mvault/slot/24" 344 #448f37eba200
+* "mouse on mvault/slot/25" 344 #13cb6807a645
+* "mouse on mvault/slot/26" 344 #db54cc8b32f8
+* "mouse on mvault/slot/27" 347 #0ff9ce513148
+* "mouse on mvault/slot/28" 343 #3b420709a970
+* "mouse on mvault/slot/29" 344 #dfbe2f0d0f9b
+* "mouse on mvault/slot/30" 344 #9a5aa50b24b6
+* "mouse on mvault/slot/31" 344 #fcd97c3d89ce
+* "mouse on mvault/slot/32" 344 #24fcd507a271
+* "mouse on mvault/slot/33" 344 #fdc7f45989ca
+* "mouse on mvault/slot/34" 347 #8f68de9cf2d2
+* "mouse on mvault/slot/35" 344 #f4ba13ab594d
+* "mouse on mvault/slot/36" 344 #a1563df9ff8a
+* "mouse on mvault/slot/37" 344 #e2e654afca16
+* "mouse on mvault/slot/38" 344 #babe4d4cc90c
+* "mouse on mvault/slot/39" 347 #e54a1d135176
+* "mouse on mvault/slot/40" 344 #282178abf43a
+* "mouse on mvault/slot/41" 343 #344cc3633cde
+* "mouse on mvault/rows/scrollTrack" 342 #e474f23c396a
+* "mouse on mvault/rows/scrollThumb" 342 #c3423975c383
+* "the kinds" 367 #6a04e99aeff1
+* "on kind 11" 369 #fe8ec4d8a00b
 - null
 - False
 - "a text of 7 #c1b3e1b681f9"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 11" 337 #f241f0a246ad
-* "the kinds" 363 #cacf824a7974
-* "on kind 10" 365 #f6192aca677c
+* "kind 11" 341 #24f8c4605c97
+* "the kinds" 367 #a65fd5e562bc
+* "on kind 10" 369 #92f3d68d7eed
 - null
 - False
 - "a text of 7 #26f120f28444"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 10" 337 #f5cc9c155552
-* "the kinds" 363 #c133588fb587
-* "on kind 9" 365 #ad0394aff957
+* "kind 10" 341 #791aaa46523a
+* "the kinds" 367 #bd44b7b31430
+* "on kind 9" 369 #01c9a648682d
 - null
 - False
 - "a text of 6 #cc562db1db94"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 9" 337 #370bd8a32955
-* "the kinds" 363 #ab23187b4211
-* "on kind 8" 365 #c506352d8452
+* "kind 9" 341 #40d86537fe2a
+* "the kinds" 367 #00676838eab1
+* "on kind 8" 369 #f4fa74b2ae14
 - null
 - False
 - "kind 8"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 8" 337 #493b6eb07b4c
-* "the kinds" 363 #cb18a18647b9
-* "on kind 7" 365 #22e3222ded19
+* "kind 8" 341 #5beedc15ee47
+* "the kinds" 367 #6269338a5cc6
+* "on kind 7" 369 #2f496ad56d65
 - null
 - False
 - "kind 7"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 7" 337 #5ddde440dc52
-* "the kinds" 363 #69c702dfeaec
-* "on kind 6" 365 #5ce77982a420
+* "kind 7" 341 #1129beec4414
+* "the kinds" 367 #90ae7bfe68a8
+* "on kind 6" 369 #8b868d8760d9
 - null
 - False
 - "kind 6"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 6" 337 #0c3c4baff50b
-* "the kinds" 363 #247e1de44a41
-* "on kind 5" 365 #cc01a0938974
+* "kind 6" 341 #1586f29712ef
+* "the kinds" 367 #fe4a0e1e7804
+* "on kind 5" 369 #5282ad22df9c
 - null
 - False
 - "kind 5"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 5" 337 #ec5b5f05f7c0
-* "the kinds" 363 #46ec508a9558
-* "on kind 4" 365 #203abff2114a
+* "kind 5" 341 #dea05bc2db97
+* "the kinds" 367 #dc17ca90b722
+* "on kind 4" 369 #a72816386e20
 - null
 - False
 - "kind 4"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 4" 337 #1796abe16611
-* "the kinds" 363 #e68df2895fc9
-* "on kind 3" 365 #e12e73a1251c
+* "kind 4" 341 #2e1f540b63d8
+* "the kinds" 367 #b914da2b93d8
+* "on kind 3" 369 #0fa78bb26234
 - null
 - False
 - "kind 3"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 3" 337 #0f056eb8e7a1
-* "the kinds" 363 #59f2c5bbb93a
-* "on kind 2" 365 #ff838c50c924
+* "kind 3" 341 #d6dc05db6a89
+* "the kinds" 367 #a4c45db795f5
+* "on kind 2" 369 #f5e75a34c790
 - null
 - False
 - "kind 2"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 2" 337 #e249d567cd36
-* "the kinds" 363 #3371e2a61051
-* "on kind 1" 365 #064834d670b7
+* "kind 2" 341 #6b28bff31e10
+* "the kinds" 367 #573e50efed6f
+* "on kind 1" 369 #6209e47e9980
 - null
 - False
 - "kind 1"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 1" 337 #a3c4f697059e
-* "the kinds" 363 #9a47c486e724
-* "on kind 0" 365 #311818576804
+* "kind 1" 341 #18b7ff12b6a6
+* "the kinds" 367 #10049e5f8a10
+* "on kind 0" 369 #626d918e4131
 - null
 - False
 - "kind 0"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 0" 337 #47fb2353066d
-* "typing" 337 #78543e5ab94e
-* "typed b" 337 #323202d2af46
-* "typed be" 337 #e82e5290e922
-* "typed bea" 337 #6ed0398e6d0c
-* "typed beam" 337 #441e79c2e2b6
-* "Enter keeps it" 337 #b4c7d5079806
-* "full" 347 #7f492ca409fa
+* "kind 0" 341 #2a86ae21ae6b
+* "typing" 341 #46bd2257938e
+* "typed b" 343 #c16a933eea5d
+* "typed be" 343 #1d9f18fa4ba0
+* "typed bea" 343 #a57a07fd3387
+* "typed beam" 343 #30632c0742b6
+* "Enter keeps it" 343 #548be124ffe2
+* "full" 353 #df8dff9188e1
 --
 - True
 > "opened"
   EnbOwnVault 354,378 327x345
   frame Window 354,378 327x345 by 0.75
   picture 34x18 #65b2fb45c17f 358,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 361.5,406.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 364,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -3616,8 +3638,9 @@
   picture 12x16 #0402173faf25 377,649 12x16
   picture 64x17 #6c9cee0e5f70 612,699 64x17
   place -1/0 354,378 327x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 361.5,406.5 104.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -3661,9 +3684,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -3738,8 +3762,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -3772,7 +3797,7 @@
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
 > "mouse on mvault/frame"
-  =68
+  =69
   model -309.2,-53.2 38.4x38.4 at 496,518 42x42 lit
   picture 42x42 #d4acdbf3af04 496,518 42x42
   model -309.2,-53.2 38.4x38.4 at 542,518 42x42
@@ -3838,8 +3863,9 @@
   picture 12x16 #0402173faf25 377,649 12x16
   picture 64x17 #6c9cee0e5f70 612,699 64x17
   place -1/0 354,378 327x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 361.5,406.5 104.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -3884,9 +3910,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -3961,8 +3988,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -3994,160 +4022,162 @@
   place 1/25 876,652 42x42 ModernInventory
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
-* "mouse on mvault/close" 288 #89665113b137
-* "mouse on mvault/view" 288 #cad41da66c38
-* "mouse on mvault/search" 288 #2693193e69ba
-* "mouse on mvault/filter" 288 #e24035e93c00
-* "mouse on mvault/sort" 288 #7df96c9183aa
-* "mouse on mvault/grid" 288 #158c70ee0ed9
-* "mouse on mvault/slot/0" 289 #1beac75cace9
-* "mouse on mvault/slot/1" 290 #dd95c555e004
-* "mouse on mvault/slot/2" 292 #9a2c88499bef
-* "mouse on mvault/slot/3" 289 #4f97d2a6dc55
-* "mouse on mvault/slot/4" 290 #9d71bc081272
-* "mouse on mvault/slot/5" 290 #dfda5ebc8319
-* "mouse on mvault/slot/6" 289 #8bfae8cb1d23
-* "mouse on mvault/slot/7" 289 #04834d83aab3
-* "mouse on mvault/slot/8" 293 #71d2cd266e76
-* "mouse on mvault/slot/9" 292 #fffa792ac767
-* "mouse on mvault/slot/10" 292 #81748ee53c92
-* "mouse on mvault/slot/11" 290 #a520913383aa
-* "mouse on mvault/slot/12" 290 #115e7e31ff06
-* "mouse on mvault/slot/13" 289 #cff8a7054e90
-* "mouse on mvault/slot/14" 289 #790f3d2a8049
-* "mouse on mvault/slot/15" 290 #c3fb1135a52a
-* "mouse on mvault/slot/16" 290 #96d55ee36faa
-* "mouse on mvault/slot/17" 289 #08884347a79c
-* "mouse on mvault/slot/18" 290 #6389dc468d0d
-* "mouse on mvault/slot/19" 293 #49a31af04cb0
-* "mouse on mvault/slot/20" 289 #a786d485a2fa
-* "mouse on mvault/slot/21" 290 #87e6d6d60bad
-* "mouse on mvault/slot/22" 290 #4172fa55dbb6
-* "mouse on mvault/slot/23" 290 #884ad7d9da1f
-* "mouse on mvault/slot/24" 293 #90c5f546eb27
-* "mouse on mvault/slot/25" 289 #7a55ccb264dd
-* "mouse on mvault/slot/26" 289 #59f782894b6c
-* "mouse on mvault/slot/27" 290 #13df25745710
-* "mouse on mvault/slot/28" 290 #17562911a651
-* "mouse on mvault/slot/29" 289 #1f08458bf492
-* "mouse on mvault/slot/30" 290 #65d90c5feea6
-* "mouse on mvault/slot/31" 290 #b46285d1df96
-* "mouse on mvault/slot/32" 293 #99647c1ef8ef
-* "mouse on mvault/slot/33" 290 #409e83389b54
-* "mouse on mvault/slot/34" 289 #acacfd9ace73
-* "mouse on mvault/slot/35" 290 #aa6bf2869a8c
-* "the kinds" 313 #17846156d85d
-* "on kind 11" 315 #2ed383131073
+* "mouse on ?-8/0" 292 #c04240265f60
+* "mouse on mvault/close" 292 #550d858e7bf9
+* "mouse on mvault/view" 292 #8b2e875146cf
+* "mouse on mvault/search" 292 #5cc8d3c38d71
+* "mouse on mvault/filter" 292 #a819056ba3a0
+* "mouse on mvault/sort" 292 #b2537a6ccaa2
+* "mouse on mvault/grid" 292 #0306fe65bc7e
+* "mouse on mvault/slot/0" 293 #61679abe1cd5
+* "mouse on mvault/slot/1" 294 #525bd01f2f61
+* "mouse on mvault/slot/2" 296 #8abd634682c5
+* "mouse on mvault/slot/3" 293 #c1535beb9a51
+* "mouse on mvault/slot/4" 294 #031a2c987a29
+* "mouse on mvault/slot/5" 294 #4b3684539683
+* "mouse on mvault/slot/6" 293 #296de48568b0
+* "mouse on mvault/slot/7" 293 #484d1b3d44b6
+* "mouse on mvault/slot/8" 297 #ca2a2a8a32bf
+* "mouse on mvault/slot/9" 296 #70f4bae1b8eb
+* "mouse on mvault/slot/10" 296 #dcd8aba46e1a
+* "mouse on mvault/slot/11" 294 #bc67fbe69cf9
+* "mouse on mvault/slot/12" 294 #74844e922aad
+* "mouse on mvault/slot/13" 293 #c4836c902c5f
+* "mouse on mvault/slot/14" 293 #85d7ccb9d7ee
+* "mouse on mvault/slot/15" 294 #263eab114cfa
+* "mouse on mvault/slot/16" 294 #1397cf715499
+* "mouse on mvault/slot/17" 293 #1af1b70e6db5
+* "mouse on mvault/slot/18" 294 #67a913b84ee9
+* "mouse on mvault/slot/19" 297 #f825ac09ad51
+* "mouse on mvault/slot/20" 293 #9e3962d6202d
+* "mouse on mvault/slot/21" 294 #81201bfbedda
+* "mouse on mvault/slot/22" 294 #578e6adfee12
+* "mouse on mvault/slot/23" 294 #f256b5684bc2
+* "mouse on mvault/slot/24" 297 #7e4b7c0e2ef0
+* "mouse on mvault/slot/25" 293 #0c0da73f39ba
+* "mouse on mvault/slot/26" 293 #d41be9029186
+* "mouse on mvault/slot/27" 294 #b5df2cd41911
+* "mouse on mvault/slot/28" 294 #59581536e798
+* "mouse on mvault/slot/29" 293 #2303f1ce9133
+* "mouse on mvault/slot/30" 294 #04124dcefbf2
+* "mouse on mvault/slot/31" 294 #263a71e813a8
+* "mouse on mvault/slot/32" 297 #8ccc37d9d7cf
+* "mouse on mvault/slot/33" 294 #bf5c0669878a
+* "mouse on mvault/slot/34" 293 #20a1ccaf0fbd
+* "mouse on mvault/slot/35" 294 #bbf74c3700e2
+* "the kinds" 317 #3075cf485ee0
+* "on kind 11" 319 #d63b281468b9
 - null
 - False
 - "a text of 7 #c1b3e1b681f9"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 11" 287 #3f23722bdeb2
-* "the kinds" 313 #bef5183e8e33
-* "on kind 10" 315 #581ce5fd7568
+* "kind 11" 291 #93dea7703067
+* "the kinds" 317 #a0429f00dc1f
+* "on kind 10" 319 #eebb0f9b9c5f
 - null
 - False
 - "a text of 7 #26f120f28444"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 10" 287 #e1a45f8cf68a
-* "the kinds" 313 #c1812dbfb8c9
-* "on kind 9" 315 #e204a653045c
+* "kind 10" 291 #8656bc94a0a9
+* "the kinds" 317 #a686402324d4
+* "on kind 9" 319 #3a4a15f753ee
 - null
 - False
 - "a text of 6 #cc562db1db94"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 9" 287 #78adc49a3339
-* "the kinds" 313 #44147264469a
-* "on kind 8" 315 #697427577b87
+* "kind 9" 291 #1fb13106d407
+* "the kinds" 317 #47cf0323cc4a
+* "on kind 8" 319 #e26240e451bb
 - null
 - False
 - "kind 8"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 8" 287 #3ff0aad4f69c
-* "the kinds" 313 #975d19e39094
-* "on kind 7" 315 #0d8221a82f5b
+* "kind 8" 291 #2119b1df6ae9
+* "the kinds" 317 #71fd9b3a8de3
+* "on kind 7" 319 #ac5c61e81486
 - null
 - False
 - "kind 7"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 7" 287 #dc582c9b6f3c
-* "the kinds" 313 #3d6b1b561b94
-* "on kind 6" 315 #134cefec1ec3
+* "kind 7" 291 #ea969eaa0342
+* "the kinds" 317 #0f50f6ae4d0f
+* "on kind 6" 319 #3ac22db073e0
 - null
 - False
 - "kind 6"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 6" 287 #b032fdb63154
-* "the kinds" 313 #91b30a8ac8a2
-* "on kind 5" 315 #9fe3858eca56
+* "kind 6" 291 #38ecd1fe5ed2
+* "the kinds" 317 #41f74be4733a
+* "on kind 5" 319 #846947323269
 - null
 - False
 - "kind 5"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 5" 287 #fcacbf634191
-* "the kinds" 313 #66156e8fb592
-* "on kind 4" 315 #77aa500b209f
+* "kind 5" 291 #cb224753338b
+* "the kinds" 317 #5a9bb2be8304
+* "on kind 4" 319 #60dfeadac7d4
 - null
 - False
 - "kind 4"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 4" 287 #639d4794da64
-* "the kinds" 313 #e2e2231c07d1
-* "on kind 3" 315 #03cf81d96ac5
+* "kind 4" 291 #f675b3a4bea3
+* "the kinds" 317 #646e3fb61eec
+* "on kind 3" 319 #8f2adbd02308
 - null
 - False
 - "kind 3"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 3" 287 #a5aae6b040b4
-* "the kinds" 313 #b2f05e97b216
-* "on kind 2" 315 #1518890f1992
+* "kind 3" 291 #86ef318c1f73
+* "the kinds" 317 #e2c98bb83753
+* "on kind 2" 319 #6cd482a2168c
 - null
 - False
 - "kind 2"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 2" 287 #5d619d6c518d
-* "the kinds" 313 #4813af5f608c
-* "on kind 1" 315 #d314e9794e18
+* "kind 2" 291 #7c5bdeae8406
+* "the kinds" 317 #180b87ae27ec
+* "on kind 1" 319 #46a0ce8bf329
 - null
 - False
 - "kind 1"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 1" 287 #3a509a0be31d
-* "the kinds" 313 #8df7e39dd13c
-* "on kind 0" 315 #4b83be232a97
+* "kind 1" 291 #e10707feea5a
+* "the kinds" 317 #4ddbc835e589
+* "on kind 0" 319 #9ab0aec1f748
 - null
 - False
 - "kind 0"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 0" 287 #e1cc317e0ae5
-* "typing" 287 #7f915c595057
-* "typed b" 287 #bf98b7ce3b50
-* "typed be" 287 #26c36813fb6f
-* "typed bea" 287 #159f9fa74585
-* "typed beam" 287 #3379f6ed3a42
-* "Enter keeps it" 287 #fdb148243673
-* "full" 313 #0de9a6605656
+* "kind 0" 291 #b7f6de918aa2
+* "typing" 291 #69716edf6ea3
+* "typed b" 293 #0e80c859358b
+* "typed be" 293 #f9790ef13db7
+* "typed bea" 293 #76ca5606e52c
+* "typed beam" 293 #b2e65770c921
+* "Enter keeps it" 293 #3f47142cfeb7
+* "full" 319 #63f2e8093e27
 --
 - True
 > "opened"
   EnbOwnVault 354,603 327x120
   frame Window 354,603 327x120 by 0.75
   picture 34x18 #65b2fb45c17f 358,611 34x18
+  picture 13x13 #74dcbaa1d713 640,613 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,610 18x18
-  picture 40x18 #d4b821048425 610,610 40x18
-  picture 24x17 #f386f7beac4f 618,612 24x17
+  picture 40x18 #d4b821048425 592,610 40x18
+  picture 24x17 #f386f7beac4f 600,612 24x17
   frame Info 361.5,631.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 364,633 40x17
   picture 116x18 #6921160dbcfd 469,632 116x18
@@ -4176,8 +4206,9 @@
   picture 14x16 #4d6d9dad935a 556,649 14x16
   picture 54x17 #be3bff36ce40 622,699 54x17
   place -1/0 354,603 327x120 None
+  place -8/0 637.5,610.5 18x18 None "Window settings"
   place -2/0 655.5,610.5 18x18 None "Close"
-  place 10/0 610,610 40x18 None "Show the items as a list"
+  place 10/0 592,610 40x18 None "Show the items as a list"
   place -4/0 361.5,631.5 104.712x18 None "Search the vault by name"
   place 2/0 469,632 116x18 None "Show one kind of item"
   place 3/0 588,632 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -4190,9 +4221,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -4267,8 +4299,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -4301,7 +4334,7 @@
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
 > "mouse on mvault/frame"
-  =23
+  =24
   model -309.2,-53.2 38.4x38.4 at 496,652 42x42 lit
   =4
   picture 42x42 #d4acdbf3af04 496,652 42x42
@@ -4311,8 +4344,9 @@
   picture 14x16 #4d6d9dad935a 556,649 14x16
   picture 54x17 #be3bff36ce40 622,699 54x17
   place -1/0 354,603 327x120 None
+  place -8/0 637.5,610.5 18x18 None "Window settings"
   place -2/0 655.5,610.5 18x18 None "Close"
-  place 10/0 610,610 40x18 None "Show the items as a list"
+  place 10/0 592,610 40x18 None "Show the items as a list"
   place -4/0 361.5,631.5 104.712x18 None "Search the vault by name"
   place 2/0 469,632 116x18 None "Show one kind of item"
   place 3/0 588,632 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -4327,9 +4361,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -4404,8 +4439,149 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
+  place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
+  place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
+  place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
+  place 1/0 696,518 42x42 ModernInventory
+  place 1/1 740,518 42x42 ModernInventory
+  place 1/2 786,518 42x42 ModernInventory
+  place 1/3 830,518 42x42 ModernInventory
+  place 1/4 876,518 42x42 ModernInventory
+  place 1/5 920,518 42x42 ModernInventory
+  place 1/6 966,518 42x42 ModernInventory
+  place 1/7 696,562 42x42 ModernInventory
+  place 1/8 740,562 42x42 ModernInventory
+  place 1/9 786,562 42x42 ModernInventory
+  place 1/10 830,562 42x42 ModernInventory
+  place 1/11 876,562 42x42 ModernInventory
+  place 1/12 920,562 42x42 ModernInventory
+  place 1/13 966,562 42x42 ModernInventory
+  place 1/14 696,608 42x42 ModernInventory
+  place 1/15 740,608 42x42 ModernInventory
+  place 1/16 786,608 42x42 ModernInventory
+  place 1/17 830,608 42x42 ModernInventory
+  place 1/18 876,608 42x42 ModernInventory
+  place 1/19 920,608 42x42 ModernInventory
+  place 1/20 966,608 42x42 ModernInventory
+  place 1/21 696,652 42x42 ModernInventory
+  place 1/22 740,652 42x42 ModernInventory
+  place 1/23 786,652 42x42 ModernInventory
+  place 1/24 830,652 42x42 ModernInventory
+  place 1/25 876,652 42x42 ModernInventory
+  place 1/26 920,652 42x42 ModernInventory
+  place 1/27 966,652 42x42 ModernInventory
+> "mouse on ?-8/0"
+  =3
+  picture 13x13 #775d03086a60 640,613 13x13
+  =20
+  model -309.2,-53.2 38.4x38.4 at 496,652 42x42
+  =4
+  model -309.2,-53.2 38.4x38.4 at 542,652 42x42
+  icon "icon_grey.tga" 542,652 42x42
+  icon "" 543.6,655.2 38.8x35.6
+  picture 14x16 #4d6d9dad935a 556,649 14x16
+  picture 54x17 #be3bff36ce40 622,699 54x17
+  place -1/0 354,603 327x120 None
+  place -8/0 637.5,610.5 18x18 None "Window settings"
+  place -2/0 655.5,610.5 18x18 None "Close"
+  place 10/0 592,610 40x18 None "Show the items as a list"
+  place -4/0 361.5,631.5 104.712x18 None "Search the vault by name"
+  place 2/0 469,632 116x18 None "Show one kind of item"
+  place 3/0 588,632 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
+  place 6/0 361.5,652.5 312x42 None
+  place 1/0 362,652 42x42 None
+  place 1/1 406,652 42x42 None
+  place 1/2 452,652 42x42 None
+  place 1/3 496,652 42x42 None
+  place 1/4 542,652 42x42 None
+  mouse on -8/0 "Window settings"
+  EnbOwnInventory 688,468 327x255
+  frame Window 688,468 327x255 by 0.75
+  picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
+  picture 18x18 #a37277aab3a5 990,476 18x18
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
+  frame Info 695.5,496.5 104.712x18 by 0.75
+  picture 40x17 #e46e1b17d732 698,498 40x17
+  picture 116x18 #6921160dbcfd 803,496 116x18
+  picture 48x17 #f84a89aefb63 837,498 48x17
+  picture 85x18 #cbff0f6ef9d3 922,496 85x18
+  picture 74x17 #c66ea79675d3 928,498 74x17
+  model -309.2,-53.2 38.4x38.4 at 696,518 42x42
+  icon "icon_yellow.tga" 696,518 42x42
+  icon "" 697.6,521.2 38.8x35.6
+  picture 12x16 #0402173faf25 711,515 12x16
+  model -309.2,-53.2 38.4x38.4 at 740,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 786,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 830,518 42x42
+  icon "icon_red.tga" 830,518 42x42
+  icon "" 831.6,521.2 38.8x35.6
+  picture 17x16 #8b467e0c7a9c 842,515 17x16
+  picture 12x16 #372131fcf109 845,546 12x16
+  model -309.2,-53.2 38.4x38.4 at 876,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 920,518 42x42
+  model -309.2,-53.2 38.4x38.4 at 966,518 42x42
+  icon "icon_brown.tga" 966,518 42x42
+  icon "" 967.6,521.2 38.8x35.6
+  picture 17x16 #df39f3b85dd1 978,515 17x16
+  picture 11x16 #83c4a3bb9bf3 982,546 11x16
+  model -309.2,-53.2 38.4x38.4 at 696,562 42x42
+  model -309.2,-53.2 38.4x38.4 at 740,562 42x42
+  model -309.2,-53.2 38.4x38.4 at 786,562 42x42
+  icon "icon_green.tga" 786,562 42x42
+  icon "" 787.6,565.2 38.8x35.6
+  picture 15x16 #d4458259e009 800,590 15x16
+  model -309.2,-53.2 38.4x38.4 at 830,562 42x42
+  model -309.2,-53.2 38.4x38.4 at 876,562 42x42
+  model -309.2,-53.2 38.4x38.4 at 920,562 42x42
+  icon "icon_yellow.tga" 920,562 42x42
+  icon "" 921.6,565.2 38.8x35.6
+  picture 12x16 #0402173faf25 935,559 12x16
+  picture 14x16 #2962b72b6c32 934,590 14x16
+  model -309.2,-53.2 38.4x38.4 at 966,562 42x42
+  model -309.2,-53.2 38.4x38.4 at 696,608 42x42
+  model -309.2,-53.2 38.4x38.4 at 740,608 42x42
+  icon "icon_red.tga" 740,608 42x42
+  icon "" 741.6,611.2 38.8x35.6
+  picture 17x16 #8b467e0c7a9c 752,605 17x16
+  picture 14x16 #859b79e3cf71 754,636 14x16
+  model -309.2,-53.2 38.4x38.4 at 786,608 42x42
+  model -309.2,-53.2 38.4x38.4 at 830,608 42x42
+  model -309.2,-53.2 38.4x38.4 at 876,608 42x42
+  icon "icon_brown.tga" 876,608 42x42
+  icon "" 877.6,611.2 38.8x35.6
+  picture 17x16 #df39f3b85dd1 888,605 17x16
+  picture 14x16 #13420dbf424f 890,636 14x16
+  model -309.2,-53.2 38.4x38.4 at 920,608 42x42
+  model -309.2,-53.2 38.4x38.4 at 966,608 42x42
+  model -309.2,-53.2 38.4x38.4 at 696,652 42x42
+  icon "icon_green.tga" 696,652 42x42
+  icon "" 697.6,655.2 38.8x35.6
+  picture 16x16 #b8167c12ba61 709,680 16x16
+  model -309.2,-53.2 38.4x38.4 at 740,652 42x42
+  model -309.2,-53.2 38.4x38.4 at 786,652 42x42
+  model -309.2,-53.2 38.4x38.4 at 830,652 42x42
+  icon "icon_yellow.tga" 830,652 42x42
+  icon "" 831.6,655.2 38.8x35.6
+  picture 12x16 #0402173faf25 845,649 12x16
+  picture 16x16 #abd4fb1e9ec4 843,680 16x16
+  model -309.2,-53.2 38.4x38.4 at 876,652 42x42
+  model -309.2,-53.2 38.4x38.4 at 920,652 42x42
+  model -309.2,-53.2 38.4x38.4 at 966,652 42x42
+  icon "icon_red.tga" 966,652 42x42
+  icon "" 967.6,655.2 38.8x35.6
+  picture 17x16 #8b467e0c7a9c 978,649 17x16
+  picture 16x16 #d60308c3389e 979,680 16x16
+  picture 51x17 #9ddc1884d153 692,699 51x17
+  picture 63x17 #0b9973ef6f40 948,699 63x17
+  place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
+  place -2/0 989.5,475.5 18x18 ModernInventory "Close"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -4439,261 +4615,124 @@
   place 1/27 966,652 42x42 ModernInventory
 > "mouse on mvault/close"
   =3
+  picture 13x13 #74dcbaa1d713 640,613 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 656,610 18x18
-  =19
-  model -309.2,-53.2 38.4x38.4 at 496,652 42x42
-  =4
-  model -309.2,-53.2 38.4x38.4 at 542,652 42x42
-  icon "icon_grey.tga" 542,652 42x42
-  icon "" 543.6,655.2 38.8x35.6
-  picture 14x16 #4d6d9dad935a 556,649 14x16
-  picture 54x17 #be3bff36ce40 622,699 54x17
-  place -1/0 354,603 327x120 None
-  place -2/0 655.5,610.5 18x18 None "Close"
-  place 10/0 610,610 40x18 None "Show the items as a list"
-  place -4/0 361.5,631.5 104.712x18 None "Search the vault by name"
-  place 2/0 469,632 116x18 None "Show one kind of item"
-  place 3/0 588,632 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
-  place 6/0 361.5,652.5 312x42 None
-  place 1/0 362,652 42x42 None
-  place 1/1 406,652 42x42 None
-  place 1/2 452,652 42x42 None
-  place 1/3 496,652 42x42 None
-  place 1/4 542,652 42x42 None
+  =42
   mouse on -2/0 "Close"
-  EnbOwnInventory 688,468 327x255
-  frame Window 688,468 327x255 by 0.75
-  picture 57x18 #1c72b1d5281a 692,476 57x18
-  picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
-  frame Info 695.5,496.5 104.712x18 by 0.75
-  picture 40x17 #e46e1b17d732 698,498 40x17
-  picture 116x18 #6921160dbcfd 803,496 116x18
-  picture 48x17 #f84a89aefb63 837,498 48x17
-  picture 85x18 #cbff0f6ef9d3 922,496 85x18
-  picture 74x17 #c66ea79675d3 928,498 74x17
-  model -309.2,-53.2 38.4x38.4 at 696,518 42x42
-  icon "icon_yellow.tga" 696,518 42x42
-  icon "" 697.6,521.2 38.8x35.6
-  picture 12x16 #0402173faf25 711,515 12x16
-  model -309.2,-53.2 38.4x38.4 at 740,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 786,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 830,518 42x42
-  icon "icon_red.tga" 830,518 42x42
-  icon "" 831.6,521.2 38.8x35.6
-  picture 17x16 #8b467e0c7a9c 842,515 17x16
-  picture 12x16 #372131fcf109 845,546 12x16
-  model -309.2,-53.2 38.4x38.4 at 876,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 920,518 42x42
-  model -309.2,-53.2 38.4x38.4 at 966,518 42x42
-  icon "icon_brown.tga" 966,518 42x42
-  icon "" 967.6,521.2 38.8x35.6
-  picture 17x16 #df39f3b85dd1 978,515 17x16
-  picture 11x16 #83c4a3bb9bf3 982,546 11x16
-  model -309.2,-53.2 38.4x38.4 at 696,562 42x42
-  model -309.2,-53.2 38.4x38.4 at 740,562 42x42
-  model -309.2,-53.2 38.4x38.4 at 786,562 42x42
-  icon "icon_green.tga" 786,562 42x42
-  icon "" 787.6,565.2 38.8x35.6
-  picture 15x16 #d4458259e009 800,590 15x16
-  model -309.2,-53.2 38.4x38.4 at 830,562 42x42
-  model -309.2,-53.2 38.4x38.4 at 876,562 42x42
-  model -309.2,-53.2 38.4x38.4 at 920,562 42x42
-  icon "icon_yellow.tga" 920,562 42x42
-  icon "" 921.6,565.2 38.8x35.6
-  picture 12x16 #0402173faf25 935,559 12x16
-  picture 14x16 #2962b72b6c32 934,590 14x16
-  model -309.2,-53.2 38.4x38.4 at 966,562 42x42
-  model -309.2,-53.2 38.4x38.4 at 696,608 42x42
-  model -309.2,-53.2 38.4x38.4 at 740,608 42x42
-  icon "icon_red.tga" 740,608 42x42
-  icon "" 741.6,611.2 38.8x35.6
-  picture 17x16 #8b467e0c7a9c 752,605 17x16
-  picture 14x16 #859b79e3cf71 754,636 14x16
-  model -309.2,-53.2 38.4x38.4 at 786,608 42x42
-  model -309.2,-53.2 38.4x38.4 at 830,608 42x42
-  model -309.2,-53.2 38.4x38.4 at 876,608 42x42
-  icon "icon_brown.tga" 876,608 42x42
-  icon "" 877.6,611.2 38.8x35.6
-  picture 17x16 #df39f3b85dd1 888,605 17x16
-  picture 14x16 #13420dbf424f 890,636 14x16
-  model -309.2,-53.2 38.4x38.4 at 920,608 42x42
-  model -309.2,-53.2 38.4x38.4 at 966,608 42x42
-  model -309.2,-53.2 38.4x38.4 at 696,652 42x42
-  icon "icon_green.tga" 696,652 42x42
-  icon "" 697.6,655.2 38.8x35.6
-  picture 16x16 #b8167c12ba61 709,680 16x16
-  model -309.2,-53.2 38.4x38.4 at 740,652 42x42
-  model -309.2,-53.2 38.4x38.4 at 786,652 42x42
-  model -309.2,-53.2 38.4x38.4 at 830,652 42x42
-  icon "icon_yellow.tga" 830,652 42x42
-  icon "" 831.6,655.2 38.8x35.6
-  picture 12x16 #0402173faf25 845,649 12x16
-  picture 16x16 #abd4fb1e9ec4 843,680 16x16
-  model -309.2,-53.2 38.4x38.4 at 876,652 42x42
-  model -309.2,-53.2 38.4x38.4 at 920,652 42x42
-  model -309.2,-53.2 38.4x38.4 at 966,652 42x42
-  icon "icon_red.tga" 966,652 42x42
-  icon "" 967.6,655.2 38.8x35.6
-  picture 17x16 #8b467e0c7a9c 978,649 17x16
-  picture 16x16 #d60308c3389e 979,680 16x16
-  picture 51x17 #9ddc1884d153 692,699 51x17
-  picture 63x17 #0b9973ef6f40 948,699 63x17
-  place -1/0 688,468 327x255 ModernInventory
-  place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
-  place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
-  place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
-  place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
-  place 1/0 696,518 42x42 ModernInventory
-  place 1/1 740,518 42x42 ModernInventory
-  place 1/2 786,518 42x42 ModernInventory
-  place 1/3 830,518 42x42 ModernInventory
-  place 1/4 876,518 42x42 ModernInventory
-  place 1/5 920,518 42x42 ModernInventory
-  place 1/6 966,518 42x42 ModernInventory
-  place 1/7 696,562 42x42 ModernInventory
-  place 1/8 740,562 42x42 ModernInventory
-  place 1/9 786,562 42x42 ModernInventory
-  place 1/10 830,562 42x42 ModernInventory
-  place 1/11 876,562 42x42 ModernInventory
-  place 1/12 920,562 42x42 ModernInventory
-  place 1/13 966,562 42x42 ModernInventory
-  place 1/14 696,608 42x42 ModernInventory
-  place 1/15 740,608 42x42 ModernInventory
-  place 1/16 786,608 42x42 ModernInventory
-  place 1/17 830,608 42x42 ModernInventory
-  place 1/18 876,608 42x42 ModernInventory
-  place 1/19 920,608 42x42 ModernInventory
-  place 1/20 966,608 42x42 ModernInventory
-  place 1/21 696,652 42x42 ModernInventory
-  place 1/22 740,652 42x42 ModernInventory
-  place 1/23 786,652 42x42 ModernInventory
-  place 1/24 830,652 42x42 ModernInventory
-  place 1/25 876,652 42x42 ModernInventory
-  place 1/26 920,652 42x42 ModernInventory
-  place 1/27 966,652 42x42 ModernInventory
-> "mouse on mvault/view"
-  =3
-  picture 18x18 #a37277aab3a5 656,610 18x18
-  picture 40x18 #ac5b0dff03ab 610,610 40x18
-  picture 24x17 #80dd640d4264 618,612 24x17
-  =39
-  mouse on 10/0 "Show the items as a list"
-  =113
-* "mouse on mvault/search" 159 #0ebb8521e732
-* "mouse on mvault/filter" 159 #1a6e972702f3
-* "mouse on mvault/sort" 159 #38fd23ac24a4
-* "mouse on mvault/grid" 161 #38a6afdf88a3
-* "mouse on mvault/slot/0" 161 #8d0c7a182586
-* "mouse on mvault/slot/1" 160 #431941ea92c2
-* "mouse on mvault/slot/2" 161 #15323b5500db
-* "mouse on mvault/slot/3" 161 #38a6afdf88a3
-* "mouse on mvault/slot/4" 161 #9eae5f01d2b2
-* "the kinds" 184 #704e20094ed6
-* "on kind 11" 186 #8f6f48426f7a
+  =115
+* "mouse on mvault/view" 163 #cf3f4ceb19eb
+* "mouse on mvault/search" 163 #1b2dcbd70cf4
+* "mouse on mvault/filter" 163 #9c82ae3d42eb
+* "mouse on mvault/sort" 163 #d4dfc97404e6
+* "mouse on mvault/grid" 165 #6c2edcb89fe2
+* "mouse on mvault/slot/0" 165 #7d1859fd8d18
+* "mouse on mvault/slot/1" 164 #cbb28d9a99c3
+* "mouse on mvault/slot/2" 165 #81e5b02095ba
+* "mouse on mvault/slot/3" 165 #6c2edcb89fe2
+* "mouse on mvault/slot/4" 165 #0e132ff0b1a1
+* "the kinds" 188 #fbe0ad3458f2
+* "on kind 11" 190 #a910bb8abe19
 - null
 - False
 - "a text of 7 #c1b3e1b681f9"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 11" 158 #79af2b2931c9
-* "the kinds" 184 #6514f4634997
-* "on kind 10" 186 #4d7d9d22d225
+* "kind 11" 162 #64c1ae3cb265
+* "the kinds" 188 #da6eeb7939ff
+* "on kind 10" 190 #e6f4e5fb436e
 - null
 - False
 - "a text of 7 #26f120f28444"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 10" 158 #37fc2a301826
-* "the kinds" 184 #85b4d7d510a6
-* "on kind 9" 186 #7cff3b66a293
+* "kind 10" 162 #804750855f42
+* "the kinds" 188 #aae4fe17b46e
+* "on kind 9" 190 #7b2aa95bcd31
 - null
 - False
 - "a text of 6 #cc562db1db94"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 9" 158 #d46a584cc8ee
-* "the kinds" 184 #274759c98b28
-* "on kind 8" 186 #a0caeef30557
+* "kind 9" 162 #3c006cdd22f6
+* "the kinds" 188 #7ba59f9ceea4
+* "on kind 8" 190 #3f8cd24fd015
 - null
 - False
 - "kind 8"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 8" 158 #353f778d351e
-* "the kinds" 184 #583546fe0d64
-* "on kind 7" 186 #3b00bdbfc811
+* "kind 8" 162 #446c77290f3e
+* "the kinds" 188 #7dbdec819c9d
+* "on kind 7" 190 #8de8ee1fd960
 - null
 - False
 - "kind 7"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 7" 158 #495661b5a42d
-* "the kinds" 184 #d31d7a89aec4
-* "on kind 6" 186 #6c6a0d636573
+* "kind 7" 162 #d529a5fdf741
+* "the kinds" 188 #23a983bcd2dd
+* "on kind 6" 190 #dc3fad2bfc84
 - null
 - False
 - "kind 6"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 6" 158 #914137c60862
-* "the kinds" 184 #bec46fcecbfc
-* "on kind 5" 186 #c2f8ceaa8c0f
+* "kind 6" 162 #4522718baf1e
+* "the kinds" 188 #ca98f50ca12e
+* "on kind 5" 190 #7270b9c292a3
 - null
 - False
 - "kind 5"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 5" 158 #369f90006a14
-* "the kinds" 184 #5de5d73522b2
-* "on kind 4" 186 #f5f22c20dec5
+* "kind 5" 162 #b41cf4928843
+* "the kinds" 188 #ab0e1fd1acce
+* "on kind 4" 190 #59034959671a
 - null
 - False
 - "kind 4"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 4" 158 #768648a987f9
-* "the kinds" 184 #6b6e023e3a36
-* "on kind 3" 186 #545ffc4d4e6a
+* "kind 4" 162 #06e4430556a7
+* "the kinds" 188 #b7a8b7a3fc40
+* "on kind 3" 190 #30763d1acd41
 - null
 - False
 - "kind 3"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 3" 158 #0c2dd0ddd33a
-* "the kinds" 184 #b33dd6b3c6f2
-* "on kind 2" 186 #a573a25befab
+* "kind 3" 162 #dc7127677da4
+* "the kinds" 188 #1001f5f20742
+* "on kind 2" 190 #c0da2fd095cb
 - null
 - False
 - "kind 2"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 2" 158 #01628f29719c
-* "the kinds" 184 #62e8548d2c7f
-* "on kind 1" 186 #ddf6c2da0ad3
+* "kind 2" 162 #439c2d41fe41
+* "the kinds" 188 #268e593f1516
+* "on kind 1" 190 #945231eafb38
 - null
 - False
 - "kind 1"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 1" 158 #8772c35f1665
-* "the kinds" 184 #fd7dd37f5ec5
-* "on kind 0" 186 #a00b89b20ac5
+* "kind 1" 162 #dac0f1145876
+* "the kinds" 188 #40fe2f3cead4
+* "on kind 0" 190 #52b2b9dd50ad
 - null
 - False
 - "kind 0"
 - []
 - ["TextClick03.wav", "TextClick03.wav"]
-* "kind 0" 158 #04baee7dc1aa
-* "typing" 158 #d0e7ce263173
-* "typed b" 158 #0ab3df3864c2
-* "typed be" 158 #526c5333b910
-* "typed bea" 158 #4d57bc23a112
-* "typed beam" 158 #815c9baf4c97
-* "Enter keeps it" 158 #2a18cf9b85f8
-* "full" 158 #1f46d0bf1401
+* "kind 0" 162 #78edd995de69
+* "typing" 162 #56b70227963d
+* "typed b" 164 #41317ff573fa
+* "typed be" 164 #bd09d0bdf969
+* "typed bea" 164 #9868c4785ffe
+* "typed beam" 164 #e58244099e9a
+* "Enter keeps it" 164 #aac144c6669e
+* "full" 164 #e34ea30ee1a2
 == TheWheelAndTheBarShowTheOtherRows
 --
 - True
@@ -4701,9 +4740,10 @@
   EnbOwnVault 344,378 337x345
   frame Window 344,378 337x345 by 0.75
   picture 34x18 #65b2fb45c17f 348,386 34x18
+  picture 13x13 #74dcbaa1d713 640,388 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 656,386 18x18
-  picture 40x18 #d4b821048425 610,386 40x18
-  picture 24x17 #f386f7beac4f 618,387 24x17
+  picture 40x18 #d4b821048425 592,386 40x18
+  picture 24x17 #f386f7beac4f 600,387 24x17
   frame Info 351.5,406.5 114.712x18 by 0.75
   picture 40x17 #e46e1b17d732 354,408 40x17
   picture 116x18 #6921160dbcfd 469,406 116x18
@@ -4844,8 +4884,9 @@
   picture 6x113 #3f316bb91ac7 666,449 6x113
   picture 64x17 #177c85d572f5 612,699 64x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -4898,9 +4939,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -4975,8 +5017,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -5009,7 +5052,7 @@
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
 > "the wheel -1 on 1"
-  =13
+  =14
   icon "icon_blue.tga" 352,428 42x42
   =1
   picture 17x16 #df39f3b85dd1 364,425 17x16
@@ -5152,8 +5195,9 @@
   picture 6x113 #3f316bb91ac7 666,468 6x113
   picture 64x17 #177c85d572f5 612,699 64x17
   place -1/0 344,378 337x345 None
+  place -8/0 637.5,385.5 18x18 None "Window settings"
   place -2/0 655.5,385.5 18x18 None "Close"
-  place 10/0 610,386 40x18 None "Show the items as a list"
+  place 10/0 592,386 40x18 None "Show the items as a list"
   place -4/0 351.5,406.5 114.712x18 None "Search the vault by name"
   place 2/0 469,406 116x18 None "Show one kind of item"
   place 3/0 588,406 85x18 None "Left-click to change the vault sort.\nRight-click to reverse the sort order."
@@ -5206,9 +5250,10 @@
   EnbOwnInventory 688,468 327x255
   frame Window 688,468 327x255 by 0.75
   picture 57x18 #1c72b1d5281a 692,476 57x18
+  picture 13x13 #74dcbaa1d713 974,478 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,476 18x18
-  picture 40x18 #d4b821048425 944,476 40x18
-  picture 24x17 #f386f7beac4f 952,477 24x17
+  picture 40x18 #d4b821048425 926,476 40x18
+  picture 24x17 #f386f7beac4f 934,477 24x17
   frame Info 695.5,496.5 104.712x18 by 0.75
   picture 40x17 #e46e1b17d732 698,498 40x17
   picture 116x18 #6921160dbcfd 803,496 116x18
@@ -5283,8 +5328,9 @@
   picture 51x17 #9ddc1884d153 692,699 51x17
   picture 63x17 #0b9973ef6f40 948,699 63x17
   place -1/0 688,468 327x255 ModernInventory
+  place -8/0 971.5,475.5 18x18 ModernInventory "Window settings"
   place -2/0 989.5,475.5 18x18 ModernInventory "Close"
-  place 10/0 944,476 40x18 ModernInventory "Show the items as a list"
+  place 10/0 926,476 40x18 ModernInventory "Show the items as a list"
   place -4/0 695.5,496.5 104.712x18 ModernInventory "Search cargo by name"
   place 2/0 803,496 116x18 ModernInventory "Show one kind of item"
   place 3/0 922,496 85x18 ModernInventory "Left-click to change the cargo sort.\nRight-click to reverse the sort order."
@@ -5316,23 +5362,23 @@
   place 1/25 876,652 42x42 ModernInventory
   place 1/26 920,652 42x42 ModernInventory
   place 1/27 966,652 42x42 ModernInventory
-* "the wheel 1 on 1" 310 #54fb6cb57fb1
-* "the wheel -1 on 1" 319 #5cacb0b5885c
-* "the wheel -1 on -1" 315 #e7708de383a6
-* "the wheel -1 on -1" 314 #d86c08e36a8a
-* "the wheel 1 on -1" 315 #e7708de383a6
-* "the wheel -1 on -1" 314 #d86c08e36a8a
-* "the wheel -1 on 3" 314 #1944480cf269
-* "the wheel -1 on 3" 310 #ee1056a5df2a
-* "the wheel 1 on 3" 314 #1944480cf269
-* "the wheel -1 on 3" 310 #ee1056a5df2a
-* "the wheel -1 on 2" 310 #80421cfd5747
-* "the wheel -1 on 2" 310 #80421cfd5747
-* "the wheel 1 on 2" 310 #80421cfd5747
-* "the wheel -1 on 2" 310 #80421cfd5747
-* "the track" 309 #c4da75b016dd
-* "the first rows" 316 #efef71a24580
-* "the track with the right button" 313 #98aaf76765d5
-* "the last rows" 295 #e9f536644433
-* "fewer slots" 289 #f3250a7a3a85
-* "opened again" 316 #8d29bc19f59e
+* "the wheel 1 on 1" 314 #7c7d58c21ad8
+* "the wheel -1 on 1" 323 #bc1ad20a9f53
+* "the wheel -1 on -1" 319 #d3dced514157
+* "the wheel -1 on -1" 318 #6f89b1395171
+* "the wheel 1 on -1" 319 #d3dced514157
+* "the wheel -1 on -1" 318 #6f89b1395171
+* "the wheel -1 on 3" 318 #8f5701952b32
+* "the wheel -1 on 3" 314 #c9f421f33ae8
+* "the wheel 1 on 3" 318 #8f5701952b32
+* "the wheel -1 on 3" 314 #c9f421f33ae8
+* "the wheel -1 on 2" 314 #687cc40caf6e
+* "the wheel -1 on 2" 314 #687cc40caf6e
+* "the wheel 1 on 2" 314 #687cc40caf6e
+* "the wheel -1 on 2" 314 #687cc40caf6e
+* "the track" 313 #0cd20a10792e
+* "the first rows" 320 #16867b8de91a
+* "the track with the right button" 317 #1eddbc622392
+* "the last rows" 299 #cd1eaf9d22c9
+* "fewer slots" 293 #20d380fdb403
+* "opened again" 320 #76f963e872d1

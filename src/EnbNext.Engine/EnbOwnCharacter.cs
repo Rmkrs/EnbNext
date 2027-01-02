@@ -110,6 +110,7 @@ internal abstract class EnbOwnCharacterPage(EnbOwnDesk desk, EnbOwnCharacter all
 {
     /// <summary>The pane beside the list, and its cross.</summary>
     internal const int Pane = 20, PaneCross = 21;
+    protected override bool IsGround(int part) => part is Body or Pane;
 
     protected readonly EnbOwnCharacter All = all;
     protected IEnbInterfaceClient Client => All.Client;

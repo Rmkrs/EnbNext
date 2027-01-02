@@ -687,51 +687,54 @@
 - EnbUiRect(X 146.958, Y 530, Width 49, Height 22)
 - "a text of 14 #08f127f0aac2"
 - EnbUiRect(X 183, Y 749, Width 12, Height 12)
-- EnbUiRect(X 25.2, Y 510.379, Width 170.758, Height 232.421)
+- EnbUiRect(X 25.2, Y 453.537, Width 374.8, Height 232.421)
 - "a text of 133 #1275b8bebf5b"
 - 1
 > "EnbUiRect { X = 200, Y = 690, Width = 200, Height = 60, TopLeft = EnbUiPoint { X = 200, Y = 690 }, BottomRight = EnbUiPoint { X = 400, Y = 750 }, Right = 400, Bottom = 750, Left = 200, Top = 690, Center = EnbUiPoint { X = 300, Y = 720 }, Size = EnbUiSize { Width = 200, Height = 60 } } 330"
-  EnbOwnChatWindow 25,510 181.895x232.421
-  picture 1x1 #ad95131bc0b7 25,532 181.895x210.421 #000000 opacity 0.42
-  picture 1x1 #ad95131bc0b7 25,510 57x22 #000000 opacity 0.42
-  picture 1x1 #ad95131bc0b7 25,510 57x1.011 #46A0D2
-  picture 49x19 #fdb57c9c42a4 29.074,511.5 49x19
-  picture 1x1 #ad95131bc0b7 85.832,510 22x22 #121E34 opacity 0.6
-  picture 12x19 #2c0ecfa0a1d8 90.832,511.5 12x19
-  picture 1x1 #ad95131bc0b7 109.853,510 22x22 #121E34 opacity 0.6
-  picture 12x19 #5dd78b2e9245 114.853,511.5 12x19
-  picture 1x1 #ad95131bc0b7 133.874,510 22x22 #121E34 opacity 0.6
-  picture 13x19 #f4989895388e 138.374,511.5 13x19
-  picture 1x1 #ad95131bc0b7 157.895,510 49x22 #121E34 opacity 0.6
-  picture 41x19 #fb6934f95e69 161.895,511.5 41x19
-  picture 12x12 #9ea2f5973973 194,729 12x12
-  place 1/0 25,532 181.895x210.421 ModernChat
-  place 2/0 25,510 181.895x22 ModernChat
-  place 3/0 25,510 57x22 ModernChat
-  place 4/0 85.832,510 22x22 ModernChat
-  place 5/0 109.853,510 22x22 ModernChat
-  place 6/0 133.874,510 22x22 ModernChat
-  place 7/0 157.895,510 49x22 ModernChat
-  place 11/0 194,729 12x12 ModernChat
+  EnbOwnChatWindow 25,454 374.8x232.421
+  picture 1x1 #ad95131bc0b7 25,476 374.8x210.421 #000000 opacity 0.42
+  picture 1x1 #ad95131bc0b7 25,454 57x22 #000000 opacity 0.42
+  picture 1x1 #ad95131bc0b7 25,454 57x1.011 #46A0D2
+  picture 49x19 #fdb57c9c42a4 29.074,455.5 49x19
+  picture 1x1 #ad95131bc0b7 84.021,454 48x22 #121E34 opacity 0.6
+  picture 40x19 #7d47789c5531 88.095,455.5 40x19
+  picture 1x1 #ad95131bc0b7 134.042,454 56x22 #121E34 opacity 0.6
+  picture 48x19 #ce3eec9a43b5 138.116,455.5 48x19
+  picture 1x1 #ad95131bc0b7 192.063,454 55x22 #121E34 opacity 0.6
+  picture 47x19 #16a11aac7fe9 196.137,455.5 47x19
+  picture 1x1 #ad95131bc0b7 249.084,454 22x22 #121E34 opacity 0.6
+  picture 13x19 #f4989895388e 253.584,455.5 13x19
+  picture 1x1 #ad95131bc0b7 273.105,454 49x22 #121E34 opacity 0.6
+  picture 41x19 #fb6934f95e69 277.105,455.5 41x19
+  picture 12x12 #9ea2f5973973 387,673 12x12
+  place 1/0 25,476 374.8x210.421 ModernChat
+  place 2/0 25,454 374.8x22 ModernChat
+  place 3/0 25,454 57x22 ModernChat
+  place 3/1 84.021,454 48x22 ModernChat
+  place 3/2 134.042,454 56x22 ModernChat
+  place 3/3 192.063,454 55x22 ModernChat
+  place 6/0 249.084,454 22x22 ModernChat
+  place 7/0 273.105,454 49x22 ModernChat
+  place 11/0 387,673 12x12 ModernChat
 - "a text of 15 #ad278d824105"
-- EnbUiRect(X 25, Y 532, Width 181.895, Height 210.421)
+- EnbUiRect(X 25, Y 476, Width 374.8, Height 210.421)
 - "a text of 11 #e44bb635c05d"
-- EnbUiRect(X 25, Y 510, Width 181.895, Height 22)
+- EnbUiRect(X 25, Y 454, Width 374.8, Height 22)
 - "a text of 13 #e807d4e51e4b"
-- EnbUiRect(X 25, Y 510, Width 57, Height 22)
-- "a text of 12 #543f1bb744bd"
-- EnbUiRect(X 85.832, Y 510, Width 22, Height 22)
-- "a text of 13 #ac8cb8cef15b"
-- EnbUiRect(X 109.853, Y 510, Width 22, Height 22)
+- EnbUiRect(X 25, Y 454, Width 57, Height 22)
+- "a text of 13 #717a3b76fb6d"
+- EnbUiRect(X 84.021, Y 454, Width 48, Height 22)
+- "a text of 13 #fc4f7b242686"
+- EnbUiRect(X 134.042, Y 454, Width 56, Height 22)
+- "a text of 13 #6c1c3138e77c"
+- EnbUiRect(X 192.063, Y 454, Width 55, Height 22)
 - "a text of 11 #bbc46a92c474"
-- EnbUiRect(X 133.874, Y 510, Width 22, Height 22)
-- "a text of 13 #6b550e8a6a0b"
-- EnbUiRect(X 157.895, Y 510, Width 49, Height 22)
+- EnbUiRect(X 249.084, Y 454, Width 22, Height 22)
 * "EnbUiRect { X = 200, Y = 500, Width = 200, Height = 60, TopLeft = EnbUiPoint { X = 200, Y = 500 }, BottomRight = EnbUiPoint { X = 400, Y = 560 }, Right = 400, Bottom = 560, Left = 200, Top = 500, Center = EnbUiPoint { X = 300, Y = 530 }, Size = EnbUiSize { Width = 200, Height = 60 } } 120" 22 #c66b50548810
-* "EnbUiRect { X = 200, Y = 500, Width = 200, Height = 60, TopLeft = EnbUiPoint { X = 200, Y = 500 }, BottomRight = EnbUiPoint { X = 400, Y = 560 }, Right = 400, Bottom = 560, Left = 200, Top = 500, Center = EnbUiPoint { X = 300, Y = 530 }, Size = EnbUiSize { Width = 200, Height = 60 } } 120" 22 #ab32390d1611
+* "EnbUiRect { X = 200, Y = 500, Width = 200, Height = 60, TopLeft = EnbUiPoint { X = 200, Y = 500 }, BottomRight = EnbUiPoint { X = 400, Y = 560 }, Right = 400, Bottom = 560, Left = 200, Top = 500, Center = EnbUiPoint { X = 300, Y = 530 }, Size = EnbUiSize { Width = 200, Height = 60 } } 120" 25 #ba3ffde0bcf7
 * "EnbUiRect { X = 900, Y = 600, Width = 100, Height = 60, TopLeft = EnbUiPoint { X = 900, Y = 600 }, BottomRight = EnbUiPoint { X = 1000, Y = 660 }, Right = 1000, Bottom = 660, Left = 900, Top = 600, Center = EnbUiPoint { X = 950, Y = 630 }, Size = EnbUiSize { Width = 100, Height = 60 } } 330" 25 #75b792c68d39
 * "EnbUiRect { X = 900, Y = 600, Width = 100, Height = 60, TopLeft = EnbUiPoint { X = 900, Y = 600 }, BottomRight = EnbUiPoint { X = 1000, Y = 660 }, Right = 1000, Bottom = 660, Left = 900, Top = 600, Center = EnbUiPoint { X = 950, Y = 630 }, Size = EnbUiSize { Width = 100, Height = 60 } } 330" 25 #adb2f6e5539e
-- 82 more #185e303c21e1
+- 86 more #d7bd52ee7f1a
 == TheMenuOfATabChangesItAsToday
 --
 - True

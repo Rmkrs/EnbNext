@@ -51,6 +51,7 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         public int Chosen { get; set; }
         public void Start(int row) => Told.Add("start " + row);
         public void Invite(int row) => Told.Add("invite " + row);
+        public void Quit(int row) => Told.Add("quit " + row);
         public void Choose(int group) => Chosen = group;
         public void LookForGroups() => Groups = Names;
         public void Claim() => Told.Add("claim");
@@ -67,6 +68,9 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
     {
         public bool IsOn { get; private set; }
         public int NameSize { get; private set; } = 24;
+        public bool HidesInterface { get; private set; }
+        public bool IsHidden => false;
+        public void SetHidesInterface(bool on) => HidesInterface = on;
         public void Set(bool on) => IsOn = on;
         public void SetNameSize(int size) => NameSize = size;
         public void ShowNameSize(int size) => NameSize = size;
@@ -100,7 +104,7 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
             var lines = new EnbModernChatStore();
             Menu = new(Pair.Desk, () => options, new()
             {
-                Options = () => IsModern ? inModern : plain, Layout = null!, OpenLogFolder = null!, Scopes = Scope, Characters = Known, Focus = () => Focus, Scale = null!, Front = null!, Places = null!, Choices = null!, Markers = null!, Tracked = null!, Lines = lines, Music = null!, ChatTabs = null!, Title = null!, SetTitle = null!, Browser = null, OpenMusicFolder = null!, Connection = null!, Circles = null!, Setup = null!,
+                Options = () => IsModern ? inModern : plain, Layout = null!, OpenLogFolder = null!, Scopes = Scope, Characters = Known, Focus = () => Focus, Scale = null!, Front = null!, Places = null!, Choices = null!, Markers = null!, Tracked = null!, Lines = lines, Music = null!, ChatTabs = null!, Title = null!, SetTitle = null!, Browser = null, OpenMusicFolder = null!, Stations = new NextRadioStations(), Radio = static () => throw new InvalidOperationException("no radio"), Connection = null!, Circles = null!, Setup = null!,
             });
             Pair.Point(new(1, 1));
         }
@@ -185,6 +189,22 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         }
     });
 
+    /// <summary>In both looks each line says what it does, over its name and over its slider; one that needs no words says nothing.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EachLineSaysWhatItDoes(bool modern) => With(1, modern, both =>
+    {
+        both.Menu.Toggle(() => both.Button);
+        both.Pair.Pass();
+        foreach (var hit in both.Menu.Hits.Where(static h => h.Part >= EnbOwnMultiboxMenu.Switch).ToArray())
+        {
+            both.Pair.Point(hit.Part is EnbOwnMultiboxMenu.Switch or EnbOwnMultiboxMenu.Plain ? new(hit.Bounds.X + 30, hit.Bounds.Center.Y) : hit.Bounds.Center);
+            Assert.Equal((hit.Part, hit.Index), both.Menu.Hover);
+            Assert.Equal(EnbOptionAbouts.Multibox[EnbOwnMultiboxMenu.Rows[hit.Index].Key], both.Menu.Tip);
+        }
+    });
+
     /// <summary>Where the earlier client's does not fit over its button, in the original interface, the lines come closer together, each still with its own place; the button stays free.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void ItsButtonStaysFree() => With(1, false, both =>
@@ -265,6 +285,12 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         {
             Press(both.At(EnbOwnMultiboxMenu.Switch, "focus").Center);
             Assert.Equal(on, both.Focus.IsOn);
+        }
+
+        foreach (bool on in (bool[])[true, false])
+        {
+            Press(both.At(EnbOwnMultiboxMenu.Switch, "focushides").Center);
+            Assert.Equal(on, both.Focus.HidesInterface);
         }
 
         Press(both.At(EnbOwnMultiboxMenu.Higher, "focusname").Center);
@@ -483,6 +509,11 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
         // The names of focus mode are the window's own (its switch: EnbHostFocusTests).
         Click(EnbOwnMultiboxMenu.Higher, "focusname");
         Assert.Equal((25, 25), (own.Focus!.NameSize, client.Host.Window.Preferences.FocusNameSize));
+        foreach (bool on in new[] { true, false })
+        {
+            Click(EnbOwnMultiboxMenu.Switch, "focushides");
+            Assert.Equal((on, on), (own.Focus.HidesInterface, client.Host.Window.Preferences.FocusHidesInterface));
+        }
         if (modern)
         {
             var all = own.Things!.Modern!;
@@ -621,7 +652,7 @@ public sealed unsafe class NextMultiboxMenuTests : IDisposable
     [Fact]
     public void EveryRowOfTodaysIsHere()
     {
-        string[] today = ["scope", "panel", "group", "focus", "focusname", "presence", "invite", "target", "fire", "dock", "wormhole", "harvest", "reactor", "shortcuts", "formation", "launch", "inside", "spawn", "distance"];
+        string[] today = ["scope", "panel", "group", "focus", "focusname", "focushides", "presence", "invite", "target", "fire", "dock", "wormhole", "harvest", "reactor", "shortcuts", "formation", "launch", "inside", "spawn", "distance"];
         var here = EnbOwnMultiboxMenu.Rows.Where(static r => !r.IsHeading).Select(static r => r.Key).ToArray();
         Assert.Equal(today, here);
     }

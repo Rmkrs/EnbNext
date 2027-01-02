@@ -365,6 +365,34 @@ public sealed unsafe class NextModernLogTests : IDisposable
         Same(both, "no more");
     });
 
+    /// <summary>A click in the text finds its line and its letter, also when Edit mode has moved the window and made it larger.</summary>
+    [InstalledRetailFact]
+    public void AClickFindsItsLetterWhereverTheWindowIsPut() => With(1, both =>
+    {
+        Open(both);
+        Put(both, string.Join('\n', Enumerable.Range(10, 12).Select(static i => "the line with the number " + i)));
+        var desk = both.Stage.Desk;
+        var area = both.Social.Log.Hits.Single(static h => h.Part == EnbOwnLog.Writing).Bounds;
+        int Clicked(EnbUiPoint at)
+        {
+            both.Stage.Point(at);
+            NextModernSocialTests.Pass(both.Stage);
+            both.Stage.Put(1);
+            both.Stage.Put(1, 0x1000);
+            NextModernSocialTests.Pass(both.Stage);
+            var editor = both.Page<EnbCaptainsLogWindow>().TextBC!.Editor64;
+            return (int)(editor->Cursor18 - editor->Text00);
+        }
+
+        EnbUiPoint[] places = [new(area.X + 60, area.Y + 15), new(area.X + 110, area.Y + 90), new(area.X + 40, area.Y + 150)];
+        int[] letters = [.. places.Select(Clicked)];
+        Assert.Equal(3, letters.Distinct().Count());
+        EnbUiPlacement place = new(-.2, .05, 1.3);
+        NextModernSame.Put(desk, Path.Combine(_folder, "layouts"), EnbUiGroup.ModernLog, place);
+        NextModernSocialTests.Pass(both.Stage);
+        Assert.Equal(letters, places.Select(p => Clicked(place.Apply(p, desk.Size))));
+    });
+
     [InstalledRetailFact]
     public void AQuietLogMakesNothing() => With(1, both =>
     {
@@ -512,6 +540,7 @@ public sealed unsafe class NextModernLogTests : IDisposable
         public event Action? PageLoaded, CloseRequested;
         public event Action<Uri>? Requested;
         public void Script(string code) => Scripts.Add(code);
+        public string Begins { get; set; } = "";
         public void Dispose() => Gone = true;
         public void Load() => PageLoaded?.Invoke();
         public void Fail() => Failed?.Invoke("x");
@@ -609,6 +638,112 @@ public sealed unsafe class NextModernLogTests : IDisposable
         NextModernSocialTests.Pass(both.Stage);
         NextFixed.Window("no browser", site);
         site.Close();
+    });
+
+    /// <summary>Made small, the window is a tab with the name of its page: the very same page comes back with a click, and stays when the sector ends. The tab is dragged to a place of its own, and has the background of the window.</summary>
+    [InstalledRetailFact]
+    public void TheWikiIsMadeSmall() => With(1, both =>
+    {
+        using var elsewhere = EnbTestOwnPlaces.At(Path.Combine(Path.GetTempPath(), "enbnext-wiki"));
+        var desk = both.Stage.Desk;
+        var places = new NextModernMapTests.Places();
+        desk.Places = places;
+        List<Browser> here = [];
+        var wiki = new EnbOwnWiki(desk) { Browser = (address, profile, _) => { here.Add(new(address, profile)); return here[^1]; } };
+        void Frame() => NextModernSocialTests.Pass(both.Stage);
+        void Click(EnbUiPoint at, ushort button = 1)
+        {
+            both.Stage.Point(at);
+            both.Stage.Put(button);
+            both.Stage.Put(button, 0x1000);
+            both.Stage.Point(new(1, desk.Size.Height - 2));
+            Frame();
+        }
+
+        Assert.True(wiki.OpenPage("Ore"));
+        here[0].Load();
+        Frame();
+        var whole = wiki.Bounds;
+        var page = here[0].Bounds;
+        Assert.True(here[0].IsVisible);
+        Assert.Contains(wiki.Hits, static h => h.Part == EnbOwnWindow.Gear);
+        Click(wiki.Hits.Single(static h => h.Part == EnbOwnSite.Smaller).Bounds.Center);
+        Assert.True(wiki is { IsOpen: true, IsSmall: true } && here[0] is { IsVisible: false, Gone: false });
+        var tab = wiki.Bounds;
+        Assert.Equal(EnbModernMeasures.GutterDesign * desk.Size.Height / 480, tab.Y, 1.0);
+        Assert.True(tab.Height < 40 && tab.Width < 120 && Math.Abs(tab.Center.X - desk.Size.Width / 2) < 2, tab.ToString());
+        NextFixed.Window("small", wiki);
+
+        // Dragged, which is no click; the window has its own place.
+        both.Stage.Point(tab.Center);
+        both.Stage.Put(1);
+        both.Stage.Point(new(tab.Center.X - 200, tab.Center.Y + 60));
+        Frame();
+        both.Stage.Put(1, 0x1000);
+        Frame();
+        Assert.True(wiki.IsSmall);
+        Assert.Equal((tab.X - 200, tab.Y + 60), (wiki.Bounds.X, wiki.Bounds.Y));
+        Assert.Equal(["WikiTab"], places.At.Keys);
+
+        // Another sector; the page is not seen over the loading map either.
+        EnbOwnInterface.Draw(new EnbInitializationView());
+        Frame();
+        Assert.True(wiki is { IsOpen: true, IsSmall: true });
+        Click(wiki.Bounds.Center);
+        Assert.Equal((whole, page), (wiki.Bounds, here[0].Bounds));
+        Assert.True(!wiki.IsSmall && here[0] is { IsVisible: true, Gone: false } && here[0].Went.Count == 0);
+        EnbOwnInterface.Draw(new EnbInitializationView());
+        Assert.True(wiki.IsOpen && !here[0].IsVisible);
+        Frame();
+        Assert.True(here[0].IsVisible);
+
+        // One background for both, and the one for all windows reaches it. The page goes with it, and so does each that follows; at 100 per cent nothing is done to one.
+        Assert.Equal(("", 0), (here[0].Begins, here[0].Scripts.Count));
+        desk.Grounds.SetAll(.5);
+        Frame();
+        Frame();
+        Assert.Equal([EnbPageGround.Of(.5)], here[0].Scripts);
+        Assert.Equal(EnbPageGround.Of(.5), here[0].Begins);
+        desk.Grounds.SetAll(1);
+        Frame();
+        Assert.Equal((EnbPageGround.Of(1), ""), (here[0].Scripts[^1], here[0].Begins));
+        desk.Grounds.SetAll(.5);
+        Frame();
+        Assert.EndsWith("enbGround(0.5);", here[0].Scripts[^1]);
+        wiki.Resize();
+        Frame();
+        Assert.Equal(.5f, wiki.Elements.OfType<EnbInterfaceTextElement>().First().Opacity);
+
+        // Another page brings the window back, in the same browser.
+        Assert.True(wiki.OpenPage("Gas"));
+        Frame();
+        Assert.True(!wiki.IsSmall && here.Count == 1 && here[0].Went.Count == 1);
+        here[0].Load();
+        wiki.Resize();
+        Frame();
+        for (int i = 0; i < 40; i++) EnbOwnInterface.Draw(null!);
+        EnbAllocations.None(300, static () => EnbOwnInterface.Draw(null!));
+        Click(wiki.Bounds.Center, 2);
+        Assert.True(wiki.IsSmall && desk.Menu.IsOpen);
+        wiki.Resize(); // its key
+        Assert.False(wiki.IsSmall || desk.Menu.IsOpen);
+        wiki.Resize();
+        Frame();
+        Click(wiki.Bounds.Center, 2);
+        Assert.True(wiki.IsSmall && desk.Menu.IsOpen);
+        Click(desk.Menu.Entries.Single(static e => e.Label == "Close").Bounds.Center);
+        Assert.True(!wiki.IsOpen && here[0].Gone);
+        Assert.True(wiki.OpenHome());
+        Assert.Equal((EnbPageGround.Of(.5), 0), (here[1].Begins, here[1].Scripts.Count)); // before it is seen
+        // Chosen while it loads, when it has begun with the value before.
+        desk.Grounds.SetAll(.7);
+        Frame();
+        Frame();
+        Assert.Empty(here[1].Scripts);
+        here[1].Load();
+        Assert.Equal(EnbPageGround.Of(.7), here[1].Scripts[0]);
+        Assert.False(wiki.IsSmall);
+        wiki.Close();
     });
 
     [InstalledRetailTheory]

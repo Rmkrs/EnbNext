@@ -371,6 +371,35 @@ public sealed unsafe partial class NextModernFramesTests
         Directory.Delete(folder, true);
     }, scale, width, height);
 
+    /// <summary>A group the player has put somewhere stands still as others join it, with each scale of the interface.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(1)]
+    [InlineData(1.25)]
+    [InlineData(2)]
+    public void AGroupStandsStillAsOthersJoin(double scale) => WithCrew(c =>
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "enbnext-joins-" + Guid.NewGuid().ToString("N"));
+        var layout = new EnbUiLayoutProfiles(Path.Combine(folder, "layouts.json"));
+        (c.Desk.Factor, c.Desk.Layout) = (scale, layout);
+        layout.SetContext(false, c.Desk.Size, scale);
+        layout.Begin();
+        layout.Create("Mine", false);
+        layout.Set(EnbUiGroup.ModernGroup, new(-.3, -.1, 1));
+        Assert.True(layout.Save(), layout.Error);
+        EnbUiPoint? corner = null;
+        for (int count = 1; count <= 5; count++)
+        {
+            c.Members(false, "", false, [.. Enumerable.Range(0, count).Select(static i => ("Member" + i, (uint)(20 + i)))]);
+            c.Frame();
+            var rows = c.Group.Hits.Where(static h => h.Part == EnbOwnGroup.Member).Select(h => layout.Apply(EnbUiGroup.ModernGroup, h.Bounds)).ToList();
+            Assert.Equal(count, rows.Count);
+            corner ??= rows[0].BottomRight;
+            Assert.Equal(corner.Value, rows[0].BottomRight);
+        }
+
+        Directory.Delete(folder, true);
+    }, scale, 1920, 1080);
+
     /// <summary>Whom the client knows is shown by his first name.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void WhomTheClientKnowsHasHisFirstName()

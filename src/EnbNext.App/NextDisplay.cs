@@ -35,7 +35,7 @@ internal sealed class NextDisplay(EnbHostWindow window, IEnbDisplayWindow displa
     public void Commit()
     {
         window.Commit();
-        if (Now.UiScale != _scaleBefore) parts.Say("UI scale applied: " + EnbDisplayWords.Of(Now.UiScale, SystemScale) + ".");
+        if (Now.UiScale != _scaleBefore) parts.Say("UI scale applied: " + EnbDisplayWords.Of(Now.UiScale) + ".");
         if (Textures != _packBefore) parts.Say("Texture pack applied: " + EnbDisplayWords.OfPack(Textures) + ".");
     }
 
@@ -95,7 +95,6 @@ internal sealed class NextDisplay(EnbHostWindow window, IEnbDisplayWindow displa
         set => Fault = window.SetUiScale(value) ? null : "UI scale does not fit this window.";
     }
 
-    public double SystemScale => display.Screen.Scale;
     public IReadOnlyList<double?> UiScales => [.. s_scales.Where(s => s is not { } scale || display.PixelWidth / scale >= 640 && display.PixelHeight / scale >= 480)];
 
     /// <summary>What is on, or will be with the next turn: the pack of the choices may not be there, and who never chose one has "the files beside the folders", of which there are often none.</summary>

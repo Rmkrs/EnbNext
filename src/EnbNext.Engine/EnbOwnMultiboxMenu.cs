@@ -28,8 +28,8 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
     /// <summary>Neither is this one: which of his saved groups this client plays with. It starts and ends nobody.</summary>
     internal const string Saved = "group";
 
-    /// <summary>Nor these two: one client large and the others as small pictures, and how large their names stand in them (<see cref="IEnbOwnFocus"/>).</summary>
-    internal const string Focus = "focus", NameSize = "focusname";
+    /// <summary>Nor these three: one client large and the others as small pictures, how large their names stand in them, and whether these show no interface in space (<see cref="IEnbOwnFocus"/>).</summary>
+    internal const string Focus = "focus", NameSize = "focusname", Hides = "focushides";
 
     /// <summary>In their order.</summary>
     internal static readonly Row[] Rows =
@@ -40,6 +40,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
         new(Saved, static _ => "", Count: 1),
         Option(Focus, "Focus mode", static _ => false, static o => o),
         new(NameSize, static _ => "", Count: IEnbOwnFocus.BiggestName - IEnbOwnFocus.SmallestName + 1),
+        Option(Hides, "Hide interface in thumbnails", static _ => false, static o => o),
         Option("presence", "Combine Discord presence", static o => o.CombinePresence, static o => o with { CombinePresence = !o.CombinePresence }),
         Option("invite", "Invite all after group launch", static o => o.InviteAfterLaunch, static o => o with { InviteAfterLaunch = !o.InviteAfterLaunch }),
         Heading("Space"),
@@ -60,7 +61,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
 
     private readonly List<EnbOwnRetailText> _words = [];
     private readonly EnbOwnRetailText _ruler = new("FONT_SMALL");
-    private (EnbMultiboxOptions? Options, bool IsForAll, bool IsModern, EnbUiRect Button, IReadOnlyList<string>? Groups, int Chosen, bool HasFocus, int NameSize) _state;
+    private (EnbMultiboxOptions? Options, bool IsForAll, bool IsModern, EnbUiRect Button, IReadOnlyList<string>? Groups, int Chosen, bool HasFocus, int NameSize, bool Hides) _state;
     private Func<EnbUiRect>? _button;
     private int _word, _slides = -1;
     // Whose size of the names is another since the slider is held, and not kept yet: each keeping writes a file.
@@ -86,6 +87,15 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
             host.Characters.LookForGroups();
             if (Open()) Desk.Sound?.Invoke(Opens);
         }
+    }
+
+    /// <summary>The key of "My characters": as the line of this menu that shows the panel or not.</summary>
+    public void TogglePanel()
+    {
+        if (!HasButton || options() is not { } own) return;
+        own.Keep(own.Kept with { Multibox = own.Kept.Multibox with { ShowCharacterPanel = !own.Kept.Multibox.ShowCharacterPanel } });
+        host.Characters.Claim();
+        Desk.Sound?.Invoke(Opens);
     }
 
     private void Shut()
@@ -133,14 +143,14 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
     {
         if (options() is not { } own) return false;
         var focus = host.Focus();
-        var now = (own.Kept.Multibox, host.Scopes.IsForAll(IEnbOwnScopes.Multibox) == true, host.Options().ModernUi, _button!(), host.Characters.Groups, host.Characters.Chosen, focus is { IsOn: true }, focus?.NameSize ?? IEnbOwnFocus.SmallestName);
+        var now = (own.Kept.Multibox, host.Scopes.IsForAll(IEnbOwnScopes.Multibox) == true, host.Options().ModernUi, _button!(), host.Characters.Groups, host.Characters.Chosen, focus is { IsOn: true }, focus?.NameSize ?? IEnbOwnFocus.SmallestName, focus is { HidesInterface: true });
         if (now == _state) return false;
         _state = now;
         return true;
     }
 
     private int ValueOf(Row row) => row.Key switch { Scope => _state.IsForAll ? 1 : 0, Saved => _state.Chosen, NameSize => _state.NameSize - IEnbOwnFocus.SmallestName, _ => row.Value!(_state.Options!) };
-    private bool IsOn(Row row) => row.Key == Focus ? _state.HasFocus : row.Is!(_state.Options!);
+    private bool IsOn(Row row) => row.Key switch { Focus => _state.HasFocus, Hides => _state.Hides, _ => row.Is!(_state.Options!) };
     private int CountOf(Row row) => row.Key == Saved ? 1 + (_state.Groups?.Count ?? 0) : row.Count;
     private string TextOf(Row row) => row.Key switch
     {
@@ -160,6 +170,10 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
         {
             case Switch when row.Key == Focus:
                 host.Focus()?.Set(!_state.HasFocus);
+                Chosen();
+                break;
+            case Switch when row.Key == Hides:
+                host.Focus()?.SetHidesInterface(!_state.Hides);
                 Chosen();
                 break;
             case Switch:
@@ -292,7 +306,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
             y += row;
             bool lit = IsLit(i);
             if (lit) Frame(EnbOwnFrameKind.Option, line);
-            Place(its.Is is null ? Plain : Switch, i, line);
+            Place(its.Is is null ? Plain : Switch, i, line, EnbOptionAbouts.Multibox[its.Key]);
             if (its.Is is not null) Part("opt04a", "CHECK00", IsOn(its) ? "if_check_on.tga" : "if_check_off.tga", new(left, line.Center.Y - checkHigh / 2, checkWide, checkHigh));
             Write(TextOf(its), textX, line, lit ? s_yellow : s_white);
             if (its.Count == 0) continue;
@@ -312,9 +326,10 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
         var track = new EnbUiRect(lower.Right, middle - high / 2, way, high);
         var higher = new EnbUiRect(track.Right, lower.Y, arrow, arrowHigh);
         double length = ThumbLength(way, count);
-        Place(Lower, row, lower);
-        Place(Higher, row, higher);
-        Place(Track, row, track);
+        string? about = EnbOptionAbouts.Multibox[Rows[row].Key];
+        Place(Lower, row, lower, about);
+        Place(Higher, row, higher, about);
+        Place(Track, row, track, about);
         return (lower, track, higher, new(track.X + (way - length) * ValueOf(Rows[row]) / Math.Max(1, count - 1), track.Y, length, high));
     }
 
@@ -328,7 +343,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
 
     private void BuildModern()
     {
-        double u = Desk.Unit, text = 14 * u, pad = Math.Round(10 * u), gap = Math.Round(8 * u), row = Math.Round(24 * u), check = Math.Round(14 * u), arrow = Math.Round(16 * u), way = Math.Round(120 * u), high = Math.Round(12 * u);
+        double u = Unit, text = 14 * u, pad = Math.Round(10 * u), gap = Math.Round(8 * u), row = Math.Round(24 * u), check = Math.Round(14 * u), arrow = Math.Round(16 * u), way = Math.Round(120 * u), high = Math.Round(12 * u);
         double words = 0, height = pad * 2;
         foreach (var its in Rows) (words, height) = (Math.Max(words, Measure(TextOf(its), text)), height + (its.IsHeading ? row + Math.Round(2 * u) : row));
         double slider = arrow * 2 + way, width = Math.Ceiling(pad * 2 + check + gap + words + gap * 2 + slider);
@@ -349,7 +364,7 @@ internal sealed class EnbOwnMultiboxMenu(EnbOwnDesk desk, Func<EnbNextOptions?> 
             y += row;
             bool lit = IsLit(i);
             if (lit) Picture(EnbModernIcons.Fill(new(.45f, .65f, 1), 60), line);
-            Place(its.Is is null ? Plain : Switch, i, line);
+            Place(its.Is is null ? Plain : Switch, i, line, EnbOptionAbouts.Multibox[its.Key]);
             if (its.Is is not null) Symbol(EnbModernIcons.Check(Pixels(check), IsOn(its), lit), left, line.Center.Y - Units(Pixels(check)) / 2);
             Label(TextOf(its), line with { X = textX }, lit ? new(1, 1, .45f) : new(.9f, .93f, 1), text);
             if (its.Count == 0) continue;

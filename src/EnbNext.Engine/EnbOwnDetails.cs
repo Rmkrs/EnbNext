@@ -8,8 +8,8 @@ namespace EnbNext.Engine;
 /// inventories. It stays as long as that item lies in that slot.</summary>
 internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
 {
-    /// <summary>Its places: the head by which it is moved, a line with a tooltip, the button to the wiki, the tick of a weapon, the button to the database.</summary>
-    internal const int Head_ = 1, Attribute = 2, Special = 3, Description = 4, WikiButton = 5, AutoFire = 6, DatabaseButton = 7;
+    /// <summary>Its places: the head by which it is moved, a line with a tooltip, the button to the wiki, the tick of a weapon, the button to the database, the one that locks its slot.</summary>
+    internal const int Head_ = 1, Attribute = 2, Special = 3, Description = 4, WikiButton = 5, AutoFire = 6, DatabaseButton = 7, LockButton = 8;
     private const int DescriptionLines = 6;
 
     private static readonly EnbRgb s_label = new(.76f, .8f, .9f), s_kind = new(.55f, 1, .55f), s_orange = new(1, .78f, .45f), s_unmet = new(1, .45f, .45f);
@@ -24,8 +24,14 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
     private EnbUiPoint _at, _from;
     private bool? _wanted;
     private uint _state;
+    private bool _locked;
 
-    public override string Name => "Details";
+    // Only what lies in the hold or the vault; that the client alone knows of it.
+    private EnbNextLocks? Locks => !_ofAmmunition && _data is { } data && EnbNextLocks.CanBe((int)data.Kind50) ? data.Client20?.GetSClient()?.OwnLocks : null;
+
+    internal const string Called = "Details";
+    public override string Name => Called;
+    protected override List<EnbModernMenuItem> Settings() => [BackgroundEntry(() => GroundSolid, SetGround, KeepGround)];
     protected override bool EndsWithSector => true;
 
     /// <summary>The page of an item in the wiki.</summary>
@@ -73,9 +79,10 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
     {
         if (_data is not { } data) return false;
         _state = (uint)data.Items54.GetItemState(_slot);
+        bool changed = EnbOwnHud.Keep(ref _locked, Locks?.IsLocked((int)data.Kind50, _slot, _id) == true);
         // What he has learned changes the colour of what is asked of him.
         var client = data.Client20?.GetSClient();
-        return data.IsNew18() || (client is not null && client.PlayerTree12C0 != null && client.PlayerTree12C0->Property.State > 1);
+        return changed || data.IsNew18() || (client is not null && client.PlayerTree12C0 != null && client.PlayerTree12C0->Property.State > 1);
     }
 
     private bool IsOn
@@ -112,12 +119,12 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
         Wrap(_facts.Description, inner - BarRoom, small, _description);
         int shown = Math.Min(DescriptionLines, _description.Count);
         double height = pad + iconSize + (_facts.Attributes.Count > 0 ? gap + head + _facts.Attributes.Count * row : 0) + (_facts.Specials.Count > 0 ? gap + head + specialLines * line : 0) + (shown > 0 ? gap + head + shown * line : 0)
-            + (_facts.HasAutoFire ? gap + head : 0) + pad;
+            + (_facts.HasAutoFire ? gap + head : 0) + (Locks is null ? 0 : gap + close) + pad;
         double x = Snap(Math.Clamp(_at.X, 0, Math.Max(0, Desk.Size.Width - width))), y = Snap(Math.Clamp(_at.Y, 0, Math.Max(0, Desk.Size.Height - height)));
         Bounds = new(x, y, width, height);
         Frame(EnbOwnFrameKind.Window, Bounds, Body);
 
-        double wiki = _facts.Name.Trim().Length > 0 ? Math.Ceiling(Measure("Wiki", small) + 18 * u) : 0, beside = wiki > 0 ? wiki + gap : 0;
+        double wiki = _facts.Name.Trim().Length > 0 ? Math.Ceiling(Measure("Wiki", small) + 18 * u) : 0, beside = (wiki > 0 ? wiki + gap : 0) + GearRoom(close);
         // Under the other one, where the kind of the item is short: beside it a long name would have no room.
         double entry = wiki > 0 ? Math.Ceiling(Measure("Database", small) + 18 * u) : 0, low = Math.Round(18 * u);
         Place(Head_, 0, new(x, y, width - pad - Math.Max(close + beside, entry), pad + iconSize));
@@ -129,7 +136,7 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
             Icon(picture, new(icon.X + 2 * u, icon.Y + 3 * u, icon.Width - 4 * u, icon.Height - 6 * u));
             picture.ReleaseRef();
         }
-        if (wiki > 0) Button(WikiButton, 0, "Wiki", new(x + width - pad - close - gap - wiki, y + pad, wiki, close), small, "Look this item up on the Net-7 Wiki.");
+        if (wiki > 0) Button(WikiButton, 0, "Wiki", new(x + width - pad - close - GearRoom(close) - gap - wiki, y + pad, wiki, close), small, "Look this item up on the Net-7 Wiki.");
         if (entry > 0) Button(DatabaseButton, 0, "Database", new(x + width - pad - entry, y + pad + iconSize - low, entry, low), small, "Look this item up in the Net-7 Database.");
         double tx = icon.Right + gap + 2 * u, tw = x + width - pad - close - gap - beside - tx;
         Cut(_facts.Name, new(tx, y + pad, tw, iconSize / 2), Plain, 16 * u);
@@ -179,6 +186,13 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
             ScrollBar(0, area, _description.Count, DescriptionLines, _first);
             cy += area.Height;
         }
+        if (Locks is not null)
+        {
+            string word = _locked ? "Unlock slot" : "Lock slot";
+            Button(LockButton, 0, word, new(x + pad, cy + gap, Math.Ceiling(Measure("Unlock slot", small) + 18 * u), close), small, LockTip);
+            cy += gap + close;
+        }
+
         if (!_facts.HasAutoFire) return;
         double by = cy + gap;
         bool lit = Hover.Part == AutoFire;
@@ -189,6 +203,8 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
         Place(AutoFire, 0, new(check.X - 3 * u, by, check.Width + 10 * u + label, head), "When selected, weapon will fire automatically.");
         Text("Auto Fire", new(check.Right + 10 * u, by, label, head), lit ? Hot : new(.92f, .94f, 1), text);
     }
+
+    internal const string LockTip = "Protects this item against your own clicks.";
 
     // A line that something is said about when the mouse is on it.
     private bool Told(int part, int index, EnbUiRect r, string help)
@@ -221,6 +237,11 @@ internal sealed unsafe class EnbOwnDetails(EnbOwnDesk desk) : EnbOwnPage(desk)
         if (right || _data is not { } data) return;
         if (part == WikiButton) Wiki?.Invoke(_facts.Name);
         else if (part == DatabaseButton) Database?.Invoke(_facts.Name);
+        else if (part == LockButton)
+        {
+            Locks?.Toggle((int)data.Kind50, _slot);
+            Desk.Sound?.Invoke("TextClick03.wav");
+        }
         else if (part == AutoFire && data.Client20?.GetSClient() is { } client)
         {
             _wanted = !IsOn;

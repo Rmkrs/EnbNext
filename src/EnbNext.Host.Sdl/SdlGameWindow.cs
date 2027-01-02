@@ -51,7 +51,7 @@ internal sealed unsafe class SdlGameWindow : IDisposable
         {
             // Windows presents through EnbNext's own ANGLE device on SDL's window; Linux through SDL's EGL.
             NativePins.Load();var platform=OperatingSystem.IsWindows()?null:new LinuxEglPlatform();
-            platform?.ConfigureBeforeInit();NativePins.Check(SDL_Init((SDL_InitFlags)SDL_INIT_VIDEO),"initialize video");initialized=true;
+            platform?.ConfigureBeforeInit();if(!SDL_Init((SDL_InitFlags)SDL_INIT_VIDEO))throw new InvalidOperationException("There is no screen to draw on ("+SDL_GetError()+"). Please start EnbNext from a desktop.");initialized=true;
             // Wayland compositors own window placement; SDL refuses positions there.
             placeable=SDL_GetCurrentVideoDriver()!="wayland";
             if(platform is not null)

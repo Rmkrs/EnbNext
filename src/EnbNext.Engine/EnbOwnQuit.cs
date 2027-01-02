@@ -21,6 +21,7 @@ internal sealed class EnbOwnQuit(EnbOwnDesk desk, EnbSClient client) : EnbOwnPag
     public Action? Edit { get; set; }
 
     public override string Name => "Quit";
+    protected override bool HasSettings => false;
     protected internal override int Layer => OverAll;
 
     private EnbQuitWindow? Page => (client.ChatPanel as EnbChatPanel)?.Page104 is EnbQuitWindow { Open7C: true } page ? page : null;

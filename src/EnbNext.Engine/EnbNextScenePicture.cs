@@ -96,7 +96,7 @@ public sealed class EnbNextScenePicture(EnbGlApi context, EnbOpenGlDX8Device dev
         try
         {
             _target = _large.Complete(gl, _target);
-            if (_bloom.CompleteScene(gl, _target, _width, _height, Options.BloomActive) is { } failure) _failed = failure;
+            if (_bloom.CompleteScene(gl, _target, _width, _height, Options.BloomActive, Options.BloomPart) is { } failure) _failed = failure;
         }
         catch (Exception e)
         {

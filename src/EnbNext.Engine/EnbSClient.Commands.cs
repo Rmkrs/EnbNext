@@ -398,6 +398,8 @@ public unsafe partial class EnbSClient
             // 00765E40: each part 0 to 1.
             ChatColours13CC[kind] = new Vector3(Part(red), Part(green), Part(blue));
             AddChatMessage(kind, NewColour(kind), true);
+            // Only this one: another one may be tried in the options just now. Without that the others are there already as they are here.
+            KeepChatColour(kind);
         }
         else
         {
@@ -406,7 +408,6 @@ public unsafe partial class EnbSClient
             AddChatMessage(TipLine, ColourTypes, false);
             AddChatMessage(TipLine, "red, green & blue = numbers between 0.0 and 1.0."u8, false); // 00B99340
         }
-        KeepChatColours();
         return true;
 
         static float Part(byte* number)
@@ -502,6 +503,7 @@ public unsafe partial class EnbSClient
     };
 
     // 00765BE0
+    internal static ReadOnlySpan<Vector3> FirstChatColours => s_firstColours;
     private static readonly Vector3[] s_firstColours =
     [
         new(0.31f, 1f, 0f),

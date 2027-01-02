@@ -11,6 +11,8 @@ public sealed class EnbEnhancedGraphicsTests
     {
         var previous=JsonSerializer.Deserialize<EnbEnhancedGraphicsOptions>("{\"Enabled\":true,\"Bloom\":true}");
         Assert.True(previous.BloomActive);Assert.False(previous.HdrActive);Assert.False(previous.SupersamplingActive);Assert.False(previous.AnisotropicFiltering);
+        Assert.Equal((100,1f),(previous.BloomStrength,previous.BloomPart));
+        var none=previous with {BloomStrength=0};Assert.True(none.Bloom);Assert.False(none.BloomActive);Assert.Equal(none,JsonSerializer.Deserialize<EnbEnhancedGraphicsOptions>(JsonSerializer.Serialize(none)));
         var enabled=new EnbEnhancedGraphicsOptions(true,true,true,true,true);
         Assert.Equal(enabled,JsonSerializer.Deserialize<EnbEnhancedGraphicsOptions>(JsonSerializer.Serialize(enabled)));
         Assert.False(EnbEnhancedGraphicsOptions.Default.Enabled);

@@ -23,7 +23,9 @@ internal sealed class EnbOwnMenu : EnbOwnWindow
     public string? Owner => _menu.Owner;
 
     internal IEnumerable<(string Label, EnbUiRect Bounds)> Entries => _menu.Entries;
-    internal List<EnbInterfaceTextElement> Shown => _menu.Elements(Desk.Size, Desk.Scale);
+    internal (int Place, string? Tip) Told => _menu.Told;
+    internal EnbUiRect? TrackOf(string label) => _menu.TrackOf(label);
+    internal List<EnbInterfaceTextElement> Shown => _menu.Elements(Desk.Size, Desk.Scale, Desk.Factor);
 
     protected override void Build() { }
 
@@ -31,6 +33,7 @@ internal sealed class EnbOwnMenu : EnbOwnWindow
     public void Show(string owner, string? heading, IReadOnlyList<EnbModernMenuItem> entries, EnbUiPoint at, bool upward = false, EnbUiRect? button = null, Func<IReadOnlyList<EnbModernMenuItem>>? refresh = null)
     {
         if (entries.Count == 0) return;
+        SettingsShut();
         _menu.Show(owner, heading, entries, at, upward, button, refresh);
         if (!Open()) _menu.Close();
         else Desk.Sound?.Invoke(Opens);
@@ -43,7 +46,19 @@ internal sealed class EnbOwnMenu : EnbOwnWindow
         Desk.Sound?.Invoke(Shuts);
     }
 
-    protected override void Closed() => _menu.Close();
+    protected override void Closed()
+    {
+        _menu.Close();
+        SettingsShut();
+    }
+
+    // The window whose settings it showed draws its gear as before.
+    private void SettingsShut()
+    {
+        var window = Desk.SettingsOf;
+        Desk.SettingsOf = null;
+        window?.Dirty();
+    }
 
     internal override bool Contains(EnbUiPoint point) => _menu.Contains(point);
 
@@ -63,8 +78,14 @@ internal sealed class EnbOwnMenu : EnbOwnWindow
         if (!_menu.Open) Close();
     }
 
-    internal override void Released(ushort button, EnbUiPoint point) { }
-    internal override void Wheeled(int by, EnbUiPoint point) { }
+    internal override void Released(ushort button, EnbUiPoint point)
+    {
+        if (button != 1) return;
+        _menu.Pointer(point);
+        _menu.Release();
+    }
+
+    internal override void Wheeled(int by, EnbUiPoint point) => _menu.Wheel(point, by);
 
     protected internal override bool Key(in EnbInputEvent e)
     {
@@ -84,6 +105,7 @@ internal sealed class EnbOwnMenu : EnbOwnWindow
         }
         Desk.Surface.Begin(Desk.Size, Desk.Scale);
         Desk.Surface.Draw(Shown, EnbUiPlacement.Identity);
+        Bounds = _menu.Box; // a page of the browser leaves it free
         Desk.Surface.End();
     }
 }
@@ -94,7 +116,8 @@ internal sealed class EnbOwnTooltip(EnbOwnDesk desk) : EnbOwnWindow(desk)
     private readonly EnbModernTooltip _layout = new();
     private readonly EnbInterfaceTextElement _panel = new();
     private (EnbOwnWindow? Window, int Part, int Index) _on;
-    private uint _since;
+    private EnbUiPoint _mouse;
+    private uint _since, _delay;
     private bool _ready;
 
     public override string Name => "Tooltip";
@@ -108,7 +131,8 @@ internal sealed class EnbOwnTooltip(EnbOwnDesk desk) : EnbOwnWindow(desk)
     {
         Shown = null;
         if (Desk.Font is not { } font || !IsReady(out string? text, out var card) || card is null && string.IsNullOrEmpty(text)) return;
-        if (!_layout.Lay(card, text ?? "", Desk.Size, Desk.Scale, font)) return;
+        _layout.Factor = Desk.Factor;
+        if (!_layout.Lay(card, text ?? "", Desk.Size, Desk.Scale, font, Desk.Menu.IsOpen ? null : Desk.Hovered?.TipHint)) return;
         var at = _layout.PlaceFor(Desk.Pointer, null, card is not null, Desk.Size, Desk.Scale);
         var bounds = new EnbUiRect(at.X, at.Y, _layout.Width, _layout.Height);
         if (Desk.TooltipArea is { } area) bounds = Fixed(bounds, area, Desk.Size);
@@ -134,27 +158,37 @@ internal sealed class EnbOwnTooltip(EnbOwnDesk desk) : EnbOwnWindow(desk)
         return tooltip with { X = Math.Clamp(x, 0, Math.Max(0, screen.Width - tooltip.Width)), Y = Math.Clamp(y, 0, Math.Max(0, screen.Height - tooltip.Height)) };
     }
 
-    // Some time on the same place, or at once while Alt is held; and what Alt has shown stays until the mouse is on something else (006AB930).
+    // As the client's own (006AB930): the time of the option begins with the first picture in which the mouse stands still there, and goes on when it moves on the same place; or at once while Alt is held; and what Alt has shown stays until the mouse is on something else (006AB930).
     private bool IsReady(out string? text, out EnbTooltipCard? card)
     {
         text = null;
         card = null;
         var window = Desk.Hovered;
-        if (window is null || !window.IsOpen || window.Hover.Part == Nothing || Desk.Menu.IsOpen)
+        // Over an open menu only its entries say something.
+        var entry = Desk.Menu.IsOpen ? Desk.Menu.Told : default;
+        if (Desk.Menu.IsOpen ? entry.Tip is null : window is null || !window.IsOpen || window.Hover.Part == Nothing)
         {
             _on = default;
             return false;
         }
         uint now = Desk.Clock();
-        var on = (window, window.Hover.Part, window.Hover.Index);
+        (EnbOwnWindow?, int, int) on = entry.Tip is null ? (window, window!.Hover.Part, window.Hover.Index) : (Desk.Menu, entry.Place, 0);
         if (_on != on)
         {
+            var mouse = Desk.Pointer;
+            if (mouse != _mouse)
+            {
+                _mouse = mouse;
+                _on = default;
+                return false;
+            }
+
             _on = on;
-            _since = now;
+            (_since, _delay) = (now, EnbInterfaceTooltip.DelayNow);
             _ready = false;
         }
-        text = window.Tip;
-        card = window.CardNow;
-        return _ready |= now - _since >= Desk.TooltipDelay || EnbInputHandlers.Keyboard?.Query(0x12, 0) == true;
+        text = entry.Tip ?? window!.Tip;
+        card = entry.Tip is null ? window!.CardNow : null;
+        return _ready |= now - _since >= _delay || EnbInputHandlers.Keyboard?.Query(0x12, 0) == true;
     }
 }

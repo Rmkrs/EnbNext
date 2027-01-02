@@ -13,6 +13,8 @@ internal interface IEnbOwnChoices
     (bool Open, double Opacity, int Columns) Local { get; set; }
     (int Names, bool Coordinates, double Solid) Map { get; set; }
     (double Solid, bool IsFlat) Galaxy { get; set; }
+    /// <summary>How solid the backgrounds of the windows are, by their names (<see cref="EnbOwnGrounds"/>); null: nothing was chosen.</summary>
+    Dictionary<string, double>? Grounds { get; set; }
     /// <summary>The hold and the vault: as a list, the column it is in the order of, turned round (<see cref="EnbOwnStock.View"/>).</summary>
     (bool IsList, int By, bool Down) Hold { get; set; }
     (bool IsList, int By, bool Down) Vault { get; set; }
@@ -39,7 +41,13 @@ internal interface IEnbOwnFocus
     const int SmallestName = 12, BiggestName = 40;
     bool IsOn { get; }
     int NameSize { get; }
+    /// <summary>In space the small pictures show no interface: of this client, or while it runs of all.</summary>
+    bool HidesInterface { get; }
+    /// <summary>This client is a small picture that shows none.</summary>
+    bool IsHidden { get; }
     void Set(bool on);
+    /// <summary>Seen at once in every client, and kept for the next time.</summary>
+    void SetHidesInterface(bool on);
     /// <summary>Seen at once in every client, and kept for the next time.</summary>
     void SetNameSize(int size);
     /// <summary>The same while the player still looks for the size: it is kept with <see cref="KeepSize"/>.</summary>
@@ -54,6 +62,8 @@ internal sealed class EnbOwnThingsHost
     public required Func<EnbQualityOfLifeOptions> Options { get; init; }
     /// <summary>Pixels for one unit of the interface.</summary>
     public required Func<double> Scale { get; init; }
+    /// <summary>The same as far as the player chose it himself; 1 when it is the screen's, or that of a small picture of focus mode.</summary>
+    public Func<double> Chosen { get; init; } = static () => 1;
     /// <summary>The window of the game is in front.</summary>
     public required Func<bool> Front { get; init; }
     public required IEnbOwnPlaces Places { get; init; }
@@ -62,6 +72,12 @@ internal sealed class EnbOwnThingsHost
     public required EnbWaypointBook Markers { get; init; }
     /// <summary>The missions each of his characters follows.</summary>
     public required EnbTrackedBook Tracked { get; init; }
+    /// <summary>The slots each of his characters has locked.</summary>
+    public EnbLockBook Locks { get; init; } = new();
+    /// <summary>The player's saved warp routes, which all his characters share.</summary>
+    public EnbRouteBook SavedRoutes { get; init; } = new();
+    /// <summary>The navs the player avoids, likewise.</summary>
+    public EnbAvoidedBook Avoided { get; init; } = new();
     public required EnbModernChatStore Lines { get; init; }
     /// <summary>The music player: whether there is music of combat, the races he wants, and the folder with his own files.</summary>
     public required Func<(bool Combat, int Races, string Folder)> Music { get; init; }
@@ -78,6 +94,8 @@ internal sealed class EnbOwnThingsHost
     /// <summary>The title of the window, and what stands there now.</summary>
     public required Func<string> Title { get; init; }
     public required Action<string> SetTitle { get; init; }
+    /// <summary>The window shows a title bar now.</summary>
+    public Func<bool> HasTitle { get; init; } = static () => true;
     /// <summary>How the connection is; null: there is none.</summary>
     public required Func<Net7ConnectionSample?> Connection { get; init; }
     /// <summary>The shortcuts of the player's other clients; null: no session.</summary>
@@ -86,8 +104,13 @@ internal sealed class EnbOwnThingsHost
     public required Func<Uri, string, string, IEnbInventoryBrowser>? Browser { get; init; }
     /// <summary>The folder of the player's own music is shown to him; it is made when it is missing.</summary>
     public required Action<string> OpenMusicFolder { get; init; }
+    /// <summary>His radio stations, and who receives one of them.</summary>
+    public required IEnbRadioStations Stations { get; init; }
+    public required Func<IEnbRadioReceiver> Radio { get; init; }
     /// <summary>The folder with the logs of the chat is shown to him.</summary>
     public required Action OpenLogFolder { get; init; }
+    /// <summary>The time of the stopwatch, which goes on from one session to the next.</summary>
+    public EnbOwnTaken Taken { get; } = new();
     /// <summary>What is kept of "Quick Setup".</summary>
     public required IEnbQuickSetupHost Setup { get; init; }
 }
@@ -125,8 +148,12 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
     public readonly EnbOwnLayoutEditor Editor;
     /// <summary>The shortcuts of his other characters beside the original window of the group.</summary>
     public readonly EnbOwnClassicCircles Circles;
-    /// <summary>The counter of frames in the title ("/fps").</summary>
+    /// <summary>The counter of frames in the title ("/fps"), and its line on the picture while there is no title bar.</summary>
     public readonly EnbNextFrameTitle Title;
+    public readonly EnbOwnFrameRate FrameRate;
+    /// <summary>The clock and the stopwatch on the picture.</summary>
+    public readonly EnbOwnClock Clock;
+    public readonly EnbOwnStopwatch Stopwatch;
     /// <summary>How many frames a second it makes, for the tooltip of the connection indicator.</summary>
     public readonly EnbNextFrameRate Rate = new();
     /// <summary>"Hide user interface", by its key (Alt+Z).</summary>
@@ -155,7 +182,10 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
     {
         (Client, _host) = (client, host);
         Desk = new EnbOwnDesk(EnbW3DAssetManager.Instance!.Dx8!) { Scale = host.Scale(), Places = host.Places, Layout = host.Layout, Sound = Sound };
-        Play = new EnbNextPlay(client, host.Markers, host.Tracked);
+        Desk.Grounds.Restore(_grounds = host.Choices.Grounds);
+        Desk.Grounds.Kept = () => host.Choices.Grounds;
+        Desk.Grounds.Changed = all => host.Choices.Grounds = all;
+        Play = new EnbNextPlay(client, host.Markers, host.Tracked, host.SavedRoutes, host.Avoided);
         Hidden = new EnbNextHiddenInterface(client, Desk);
         Play.Keys.Give(EnbNextControls.HideInterface, Hidden.Toggle);
         UseTarget = new EnbNextUseTarget(client, () => Modern is null ? null : Harvests, Sound);
@@ -165,10 +195,30 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         Play.Damage.Show(Desk);
         Play.Missions.Show(Desk);
         _classic = new EnbOwnClassicLayout(host.Layout);
-        Editor = new EnbOwnLayoutEditor(Desk, host.Layout, () => client, host.Options);
+        Editor = new EnbOwnLayoutEditor(Desk, host.Layout, () => client, host.Options, () => FrameRate!.IsOpen);
         client.EditLayout = _edit = () => Editor.Begin(); // "Edit mode" in the client's own quit menu
         Multibox = new EnbOwnMultiboxMenu(Desk, () => client.OwnOptions, host);
         _multiboxButton = new EnbOwnMultiboxButton(Multibox);
+        // The keys of the windows that both interfaces have. Those of the client's chat are its own pages; the Modern UI has the commands in a window by itself.
+        void Page(string action, EnbChatPage page) => Play.Keys.Give(action, () => (client.ChatPanel as EnbChatPanel)?.TogglePage(page));
+        Page(EnbNextControls.Friends, EnbChatPage.Friends);
+        Page(EnbNextControls.Guild, EnbChatPage.Guild);
+        Page(EnbNextControls.GroupFinder, EnbChatPage.GroupFinder);
+        Play.Keys.Give(EnbNextControls.Commands, () =>
+        {
+            if (Modern is { } modern) modern.Chat.Commands.Toggle();
+            else (client.ChatPanel as EnbChatPanel)?.TogglePage(EnbChatPage.Commands);
+        });
+        Play.Keys.Give(EnbNextControls.DamageMeter, () =>
+        {
+            if (Play.Damage.HasButton) Play.Damage.Toggle();
+        });
+        Play.Keys.Give(EnbNextControls.Multibox, () =>
+        {
+            if (Modern is { } modern) modern.Screen.Press(EnbOwnButton.Multibox);
+            else (client.Player1284 as EnbPlayerWindows)?.OnAction(EnbPlayerWindows.MultiboxButton);
+        });
+        Play.Keys.Give(EnbNextControls.MyCharacters, Multibox.TogglePanel);
         Setup = new EnbNextQuickSetup(client, host.Setup, IsBusy);
         client.AskSetup = _askSetup = Setup.Ask;
         OptionPages = new EnbOwnOptionPages(client, () => IsModern, Sound, host.OpenLogFolder, host.Scopes);
@@ -177,7 +227,19 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         var player = Play.Music.Player;
         (player.CombatMusic, player.Races, player.Folder) = host.Music();
         player.Rescan(); // his folder, once for each session
-        Title = new EnbNextFrameTitle(client, () => IsModern, host.Title, host.SetTitle);
+        Play.Music.MakeRadio = host.Radio;
+        Title = new EnbNextFrameTitle(client, () => IsModern, host.Title, host.SetTitle, host.HasTitle);
+        FrameRate = new EnbOwnFrameRate(Desk, Title);
+        Clock = new EnbOwnClock(Desk, host.Options, Choose);
+        Stopwatch = new EnbOwnStopwatch(Desk, host.Taken, Choose) { Above = Clock };
+        Play.Keys.Give(EnbNextControls.Stopwatch, () =>
+        {
+            if (host.Options().Stopwatch) host.Taken.Toggle();
+        });
+        Play.Keys.Give(EnbNextControls.StopwatchReset, () =>
+        {
+            if (host.Options().Stopwatch) host.Taken.Reset();
+        });
         _commands = [Play.Waypoints, new EnbNextCommands(Title), Setup];
         Circles = new EnbOwnClassicCircles(Desk, client) { Circles = host.Circles };
         host.Lines.StartSession();
@@ -185,6 +247,15 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
     }
 
     public bool IsModern => _host.Options().ModernUi;
+
+    // An option that is chosen on the picture: kept at once, also while a page of the options is open, which stays as it stands.
+    private void Choose(Func<EnbQualityOfLifeOptions, EnbQualityOfLifeOptions> change)
+    {
+        if (Client.OwnOptions is not { } own) return;
+        var (now, kept) = (own.Now, own.Kept);
+        own.Keep(kept with { Quality = change(kept.Quality) });
+        if (!ReferenceEquals(now, kept.Quality)) own.Show(change(now));
+    }
 
     /// <summary>The route planner and the autopilot, as the player has them for this character.</summary>
     public EnbCharacterInterfaceSettings Character { get; private set; } = new();
@@ -203,11 +274,17 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         return false;
     }
 
+    // How solid the backgrounds of the windows are, as the desk has it.
+    private Dictionary<string, double>? _grounds;
+
     /// <summary>Once a frame, behind the client's own. A frame in which nothing changes makes nothing.</summary>
     public void Step()
     {
         Desk.Scale = _host.Scale();
-        _host.Layout.SetContext(Client.IsInAvatarPresentation, Desk.Size); // in a station another set of places than in space
+        Desk.Factor = IsModern ? _host.Chosen() : 1;
+        // Another client has changed them; not while the player has a slider of them open here.
+        if (Desk.SettingsOf is null && !ReferenceEquals(_grounds, _host.Choices.Grounds)) Desk.Grounds.Take(_grounds = _host.Choices.Grounds);
+        _host.Layout.SetContext(Client.IsInAvatarPresentation, Desk.Size, Desk.Factor); // in a station another set of places than in space
         _classic.Step();
         Editor.Step();
         bool front = _host.Front();
@@ -223,7 +300,7 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         Desk.TooltipArea = options.FixedTooltips ? _host.Layout.Apply(EnbUiGroup.Tooltip, EnbTooltipPlace.DefaultArea(Desk.Size)) : null; // Edit mode moves it
         (Client.MainView1354?.Interface1D0 as EnbCockpitWindow)?.OfferLootAll(options is { LootAll: true, ModernUi: false });
         Client.Targeting12A4?.Take(options);
-        Hidden.Step();
+        Hidden.Step(_host.Focus() is { IsHidden: true });
         if (Client.ActiveView1350 is EnbStationView { Manufacturing18C: { Open7C: true } laboratory }) laboratory.AskForAllLevels();
         Modern?.Step();
         OptionPages.Step();
@@ -232,12 +309,16 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         if (Client.Player1284 is EnbPlayerWindows windows) windows.OwnMultibox = _multiboxButton;
         Multibox.Step();
         Characters.Step();
-        long frame = Stopwatch.GetTimestamp();
+        long frame = System.Diagnostics.Stopwatch.GetTimestamp();
         Title.Step(frame);
+        FrameRate.Follow();
+        Clock.Follow(options.Clock, Client.IsLoading);
+        Stopwatch.Follow(options.Stopwatch, Client.IsLoading);
         Rate.Step(frame);
         // The route planner on the client's own maps; with the Modern UI its maps show the route.
         if (!Character.RoutePlanner && Play.Routes.Destination is not null) Play.Routes.Choose(null);
         if (Client.Player1284 is EnbPlayerWindows { StarMapA8: { } map }) map.OwnRoutes = Modern is null && Character.RoutePlanner ? Play.Routes : null;
+        UseTarget.Step();
         Play.Step();
         Setup.Step();
         _host.Lines.Update();
@@ -251,7 +332,9 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
     private void Take(EnbQualityOfLifeOptions options)
     {
         Play.Take(options);
-        (_host.Lines.KeepHistory, _host.Lines.SaveLog) = (options.ChatKeepHistory, options.ModernUi && options.ChatSaveLogs);
+        // Without it the kept lines are deleted, and no Cancel brings them back: so as it is kept, and not as it stands on an open page.
+        _host.Lines.KeepHistory = (Client.OwnOptions?.Kept.Quality ?? options).ChatKeepHistory;
+        _host.Lines.SaveLog = options.ModernUi && options.ChatSaveLogs;
         // The captain's log does not go over into the other interface: closed as by its own button, which keeps what was written.
         if (options.ModernUi != (Modern is not null) && (Client.ChatPanel as EnbChatPanel)?.PageF8 is EnbCaptainsLogWindow { Open7C: true } log) log.OnAction(EnbCaptainsLogWindow.ExitId);
         if (options.ModernUi)
@@ -262,6 +345,8 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         else
         {
             Circles.Open();
+            // The window of the music goes: nobody could end a station there, or a pause.
+            (Play.Music.Player.Station, Play.Music.Player.Paused) = (null, false);
             Modern?.GiveTheWindowsBack();
             Modern?.Leave();
             Modern = null;
@@ -283,6 +368,9 @@ internal sealed class EnbOwnThings : IEnbOwnCommands
         if (Client.Player1284 is EnbPlayerWindows { StarMapA8: { } map }) map.OwnRoutes = null;
         Play.Leave();
         if (ReferenceEquals(Client.ChatListener, _host.Lines)) Client.ChatListener = null;
+        FrameRate.Close();
+        Clock.Close();
+        Stopwatch.Close();
         Desk.Dispose();
         if (Client.Player1284 is EnbPlayerWindows windows && windows.OwnMultibox == _multiboxButton) windows.OwnMultibox = null;
         _classic.Leave();
@@ -333,11 +421,14 @@ internal sealed class EnbOwnModern
     /// <summary>Every item of the game.</summary>
     public readonly EnbOwnCatalogueWindow Items;
     public readonly EnbOwnMusicWindow Music;
+    /// <summary>The slots he has locked; they hold as long as he sees them, which is here.</summary>
+    public readonly EnbNextLocks Locks;
 
     public EnbOwnModern(EnbOwnThings all, EnbOwnThingsHost host)
     {
         (_client, _play, _desk) = (all.Client, all.Play, all.Desk);
         var desk = all.Desk;
+        _client.OwnLocks = Locks = new EnbNextLocks(_client, host.Locks);
         Chat = new EnbOwnChat(desk, host.Lines, _client) { TabsPath = host.ChatTabs, Character = () => _client.AvatarId is var id and not 0 ? (uint)id : null };
         Hold = new EnbOwnInventory(desk, () => (_client.Player1284 as EnbPlayerWindows)?.Cargo9C);
         Hold.Restore(host.Choices.Hold);
@@ -369,7 +460,7 @@ internal sealed class EnbOwnModern
         Chat.Person.OpenWiki = topic => Wiki.OpenPage(topic);
         Chat.Quit.Edit = () => all.Editor.Begin();
         Items = new EnbOwnCatalogueWindow(desk, _client, () => _play.Catalogue) { OpenWiki = topic => Wiki.OpenPage(topic), OpenDatabase = name => Database.OpenItem(name) };
-        Music = new EnbOwnMusicWindow(desk, _client, () => _play.Music.Player) { OpenFolder = host.OpenMusicFolder };
+        Music = new EnbOwnMusicWindow(desk, _client, () => _play.Music.Player) { OpenFolder = host.OpenMusicFolder, Stations = host.Stations };
         Music.ChoiceChanged = () => host.Choices.Music = (_play.Music.Player.CombatMusic, _play.Music.Player.Races);
 
         var (open, opacity, columns) = host.Choices.Local;
@@ -397,11 +488,20 @@ internal sealed class EnbOwnModern
         _play.Keys.Give(EnbNextControls.Items, () => Items.Toggle());
         _play.Keys.Give(EnbNextControls.Music, () => Music.Toggle());
         _play.Keys.Give(EnbNextControls.CaptainLog, () => (_client.ChatPanel as EnbChatPanel)?.ToggleLog());
+        void Site(string action, EnbOwnSite site, Func<bool> opens) => _play.Keys.Give(action, () =>
+        {
+            if (site.IsOpen) site.Resize(); // the page stays; its cross closes it
+            else opens();
+        });
+        Site(EnbNextControls.Wiki, Wiki, Wiki.OpenHome);
+        Site(EnbNextControls.Database, Database, Database.OpenHome);
+        _play.Keys.Give(EnbNextControls.Options, () => Screen!.Press(EnbOwnButton.Options));
 
         Chat.Terminals.Jobs.Named = NamedSectors;
         Chat.Terminals.Jobs.Route = PlanRoute;
         Screen = new EnbOwnScreen(desk, _client, host, Chat, Wiki, Database, Items, Music, all.Multibox);
         Know(all.Harvests);
+        Screen.Plates = [all.Clock, all.Stopwatch];
         Screen.Buttons.Performance = () => all.Rate.Now;
         for (int i = 0; i < EnbNextControls.ModernSlots.Length; i++)
         {
@@ -430,6 +530,7 @@ internal sealed class EnbOwnModern
     /// <summary>Once a frame. The client's hold, equipment and vault stand each by itself here (<see cref="EnbPlayerWindows.Apart"/>), from the first moment on when nothing waits for the bridge. What was open as in retail is closed first, for with it goes the turn of the bridge.</summary>
     public void Step()
     {
+        Locks.Step(_client.IsLoading);
         Screen.Step();
         Items.Follow();
         Music.Follow();
@@ -449,6 +550,7 @@ internal sealed class EnbOwnModern
 
     public void Leave()
     {
+        if (ReferenceEquals(_client.OwnLocks, Locks)) _client.OwnLocks = null;
         Screen.Leave();
         (_play.Damage.WantsLedger, _play.Missions.Opened) = (false, null);
         if (Wiki.IsOpen) Wiki.Close();

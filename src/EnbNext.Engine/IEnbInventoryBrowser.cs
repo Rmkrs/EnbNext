@@ -7,6 +7,8 @@ internal interface IEnbInventoryBrowser:IDisposable {
  event Action<Uri>? Requested;
  /// <summary>Runs a script in the page.</summary>
  void Script(string code);
+ /// <summary>What runs in each page that is loaded from now on, before anything of it is seen; empty: nothing.</summary>
+ string Begins {set{}}
  /// <summary>Goes on to another address in the same page. When only what is behind the # is another one, the page stays and is told by the browser; PageLoaded does not come then.</summary>
  void Go(Uri address);
  /// <summary>Whether it is to know which page of its history is shown (Step).</summary>

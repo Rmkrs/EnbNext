@@ -386,6 +386,8 @@ public unsafe partial class EnbChatPanel
     public ReadOnlySpan<byte> PrivateName => TextOf(in _private214);
     /// <summary>+0x1D8: who wrote last.</summary>
     internal ReadOnlySpan<byte> LastWriter => TextOf(in _lastWriter1D8);
+    /// <summary>Not in the original client: counts the private messages that came.</summary>
+    internal int TimesHeard { get; private set; }
     internal ReadOnlySpan<byte> Writer(int i) => _writers188[i].Span;
     internal ReadOnlySpan<byte> Place => TextOf(in _place238);
     internal ReadOnlySpan<byte> Label => TextOf(in _label1F4);
@@ -397,6 +399,7 @@ public unsafe partial class EnbChatPanel
     public void HeardFrom(byte* name)
     {
         _lastWriter1D8.Assign(name);
+        TimesHeard++;
         for (int i = 0; i < Writers; i++)
         {
             if (_writers188[i].Compare(name) != 0) continue;

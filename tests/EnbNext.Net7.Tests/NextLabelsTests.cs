@@ -481,6 +481,79 @@ public sealed unsafe class NextLabelsTests : IDisposable
         Same(both, "there again");
     });
 
+    /// <summary>Who cannot mine does not see what can be mined, when he wants it so: no model, no icon, no label, and the mouse does not find it. It can be his target all the same.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void AHarvestableIsNotSeenByWhoCannotMine() => Rig.With(rig =>
+    {
+        using var both = new Pair(rig, s_things);
+        var rock = both.Find(26);
+        var model = rig.Assets.CreateRenderObj("hud01a")!;
+        rock.SetRenderObj(model, 0, 1f);
+        model.ReleaseRef();
+        bool Seen(bool modern, bool hides, bool mines)
+        {
+            both.Set(true, modern: modern);
+            (both.Labels.HidesHarvestables, both.Labels.CanMine) = (hides, mines);
+            both.Pass(both.Time + 10);
+            bool shown = both.Here(26)?.Name1C?.PeekScene() is not null;
+            Assert.Equal(shown, !rock.RenderObject!.IsHidden());
+            Assert.True(both.Here(28)?.Name1C?.PeekScene() is not null && both.Here(20)?.Name1C?.PeekScene() is not null);
+            return shown;
+        }
+
+        Assert.True(Seen(true, false, false));
+        var at = both.Here(26)!;
+        both.PutMouse(new(at.MapPositionX, at.MapPositionY));
+        Assert.True(Seen(true, true, true));
+        Assert.Equal(26u, both.Radar.UnderMouse?.ObjectId);
+        Assert.False(Seen(true, true, false));
+        Assert.NotEqual(26u, both.Radar.UnderMouse?.ObjectId ?? 0);
+        both.SetTarget(26);
+        Assert.False(Seen(true, true, false));
+        Assert.Equal(26u, both.Radar.Target?.ObjectId);
+        Assert.True(Seen(false, true, false)); // the Modern UI's alone
+        Assert.False(Seen(true, true, false));
+        Assert.True(Seen(true, true, true)); // he has learned it
+    });
+
+    /// <summary>What cannot be mined and is not seen in space is not in the list "Local" either, and no target key comes to it; the target itself stays in the list. A wreck stays in both.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void AHiddenHarvestableIsInNoList() => Rig.With(rig =>
+    {
+        using var both = new Pair(rig, s_things);
+        var view = both.Client.MainView1354!;
+        var saved = view.Interface1D0;
+        var cockpit = new NextOwnWorld.Cockpit();
+        view.Interface1D0 = cockpit;
+        var local = new EnbOwnContacts(both.Client);
+        var keys = new EnbTargeting(both.Client);
+        (bool Local, bool Keys) Listed(uint id)
+        {
+            local.Read();
+            bool found = false;
+            EnbClientGameObject? at = null;
+            for (int i = 0; i < 40; i++) found |= (at = keys.FindNext(at))?.ObjectId == id;
+            return (local.Find(id) is not null, found);
+        }
+
+        both.Set(true, modern: true, corpses: true);
+        foreach (bool hides in new[] { false, true })
+            foreach (bool mines in new[] { false, true })
+            {
+                (both.Labels.HidesHarvestables, both.Labels.CanMine) = (hides, mines);
+                bool there = !hides || mines;
+                Assert.Equal((there, there), Listed(26));
+                Assert.Equal((true, true), Listed(28));
+            }
+
+        both.Labels.CanMine = false;
+        cockpit.ShownTarget = both.Find(26);
+        Assert.Equal((true, false), Listed(26));
+        both.Labels.IsModern = false;
+        Assert.Equal((true, true), Listed(26));
+        view.Interface1D0 = saved;
+    });
+
     /// <summary>What burns at a wreck that is not seen is not seen either, also when it begins there meanwhile; and it is there again with it, as long as its time is not over. In the client itself. (The earlier client's draws it.)</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void WhatBurnsAtAWreckGoesWithIt()

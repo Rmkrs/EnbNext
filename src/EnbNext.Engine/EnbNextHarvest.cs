@@ -28,6 +28,9 @@ public unsafe partial class EnbSClient
     /// <summary>What is mined: its window is open.</summary>
     public virtual EnbClientGameObject? Mined => CockpitWindow?.CurrentHarvest114;
 
+    /// <summary>The server has not closed that window yet, and so the asteroid is this client's alone; the button of the window lets go of <see cref="Mined"/> at once.</summary>
+    public virtual bool HoldsMined => CockpitWindow?.HarvestCC is { Open7C: true };
+
     /// <summary>The press on the button of that window: the mining ends.</summary>
     public virtual void EndMining() => CockpitWindow?.LeaveHarvest();
 

@@ -247,40 +247,42 @@
 == ItLooksAsTodays
 --
 > "as it opens"
-  EnbOwnMultiboxMenu 200,72 299x418
-  frame Window 200,72 299x418 by 0.75
-  picture 62x22 #f1e7d31ad9cd 206,84 41.333x14.667
-  picture 204x22 #0641f0618068 222,101.333 136x14.667
-  picture 18x18 #608c58c4f8cd 377.333,102.667 12x12
-  picture 18x18 #61652ca17421 478.667,102.667 12x12
-  picture 1x1 #4a784f46b2cc 389,104.5 90x9
-  picture 1x1 #078f1da391d6 389,104.5 90x0.667
-  picture 1x1 #078f1da391d6 389,112.833 90x0.667
-  picture 1x1 #078f1da391d6 389,104.5 0.667x9
-  picture 1x1 #078f1da391d6 478.333,104.5 0.667x9
-  picture 1x1 #ce18a308410d 389.333,104.5 45.333x9
-  picture 15x15 #c563155458b7 208,122 10x10
-  picture 195x22 #75922300a9fa 222,120 130x14.667
-  picture 94x22 #196350f912d6 222,137.333 62.667x14.667
-  picture 18x18 #608c58c4f8cd 377.333,138.667 12x12
-  picture 18x18 #61652ca17421 478.667,138.667 12x12
-  picture 1x1 #4a784f46b2cc 389,140.5 90x9
-  picture 1x1 #078f1da391d6 389,140.5 90x0.667
-  picture 1x1 #078f1da391d6 389,148.833 90x0.667
-  picture 1x1 #078f1da391d6 389,140.5 0.667x9
-  picture 1x1 #078f1da391d6 478.333,140.5 0.667x9
-  picture 1x1 #ce18a308410d 389.333,140.5 30x9
-  picture 15x15 #700ca629d812 208,158 10x10
-  picture 92x22 #9862d12a883c 222,156 61.333x14.667
-  picture 180x22 #6fdc1782afc4 222,173.333 120x14.667
-  picture 18x18 #608c58c4f8cd 377.333,174.667 12x12
-  picture 18x18 #61652ca17421 478.667,174.667 12x12
-  picture 1x1 #4a784f46b2cc 389,176.5 90x9
-  picture 1x1 #078f1da391d6 389,176.5 90x0.667
-  picture 1x1 #078f1da391d6 389,184.833 90x0.667
-  picture 1x1 #078f1da391d6 389,176.5 0.667x9
-  picture 1x1 #078f1da391d6 478.333,176.5 0.667x9
-  picture 1x1 #ce18a308410d 420.667,176.5 16x9
+  EnbOwnMultiboxMenu 200,54 299x436
+  frame Window 200,54 299x436 by 0.75
+  picture 62x22 #f1e7d31ad9cd 206,65.333 41.333x14.667
+  picture 204x22 #0641f0618068 222,84 136x14.667
+  picture 18x18 #608c58c4f8cd 377.333,85.333 12x12
+  picture 18x18 #61652ca17421 478.667,85.333 12x12
+  picture 1x1 #4a784f46b2cc 389,86.5 90x9
+  picture 1x1 #078f1da391d6 389,86.5 90x0.667
+  picture 1x1 #078f1da391d6 389,94.833 90x0.667
+  picture 1x1 #078f1da391d6 389,86.5 0.667x9
+  picture 1x1 #078f1da391d6 478.333,86.5 0.667x9
+  picture 1x1 #ce18a308410d 389.333,86.5 45.333x9
+  picture 15x15 #c563155458b7 208,104 10x10
+  picture 195x22 #75922300a9fa 222,101.333 130x14.667
+  picture 94x22 #196350f912d6 222,120 62.667x14.667
+  picture 18x18 #608c58c4f8cd 377.333,121.333 12x12
+  picture 18x18 #61652ca17421 478.667,121.333 12x12
+  picture 1x1 #4a784f46b2cc 389,122.5 90x9
+  picture 1x1 #078f1da391d6 389,122.5 90x0.667
+  picture 1x1 #078f1da391d6 389,130.833 90x0.667
+  picture 1x1 #078f1da391d6 389,122.5 0.667x9
+  picture 1x1 #078f1da391d6 478.333,122.5 0.667x9
+  picture 1x1 #ce18a308410d 389.333,122.5 30x9
+  picture 15x15 #700ca629d812 208,140 10x10
+  picture 92x22 #9862d12a883c 222,137.333 61.333x14.667
+  picture 180x22 #6fdc1782afc4 222,156 120x14.667
+  picture 18x18 #608c58c4f8cd 377.333,157.333 12x12
+  picture 18x18 #61652ca17421 478.667,157.333 12x12
+  picture 1x1 #4a784f46b2cc 389,158.5 90x9
+  picture 1x1 #078f1da391d6 389,158.5 90x0.667
+  picture 1x1 #078f1da391d6 389,166.833 90x0.667
+  picture 1x1 #078f1da391d6 389,158.5 0.667x9
+  picture 1x1 #078f1da391d6 478.333,158.5 0.667x9
+  picture 1x1 #ce18a308410d 420.667,158.5 16x9
+  picture 15x15 #700ca629d812 208,176 10x10
+  picture 205x22 #53dca3c8e2ed 222,173.333 136.667x14.667
   picture 15x15 #700ca629d812 208,194 10x10
   picture 196x22 #027f4ad585b7 222,192 130.667x14.667
   picture 15x15 #700ca629d812 208,212 10x10
@@ -332,111 +334,116 @@
   picture 1x1 #078f1da391d6 389,468.5 0.667x9
   picture 1x1 #078f1da391d6 478.333,468.5 0.667x9
   picture 1x1 #ce18a308410d 424.667,468.5 16x9
-  place 1/-1 200,72 299x418 None
-  place 6/1 204,100 291x18 None
-  place 3/1 377,103 12x12 None
-  place 4/1 479,103 12x12 None
-  place 5/1 389,104.5 90x9 None
-  place 2/2 204,118 291x18 None
-  place 6/3 204,136 291x18 None
-  place 3/3 377,139 12x12 None
-  place 4/3 479,139 12x12 None
-  place 5/3 389,140.5 90x9 None
-  place 2/4 204,154 291x18 None
-  place 6/5 204,172 291x18 None
-  place 3/5 377,175 12x12 None
-  place 4/5 479,175 12x12 None
-  place 5/5 389,176.5 90x9 None
-  place 2/6 204,190 291x18 None
-  place 2/7 204,208 291x18 None
-  place 2/9 204,246 291x18 None
-  place 2/10 204,264 291x18 None
-  place 2/11 204,282 291x18 None
-  place 2/12 204,300 291x18 None
-  place 2/13 204,318 291x18 None
-  place 2/14 204,336 291x18 None
-  place 6/15 204,354 291x18 None
-  place 3/15 377,357 12x12 None
-  place 4/15 479,357 12x12 None
-  place 5/15 389,358.5 90x9 None
-  place 6/16 204,372 291x18 None
-  place 3/16 377,375 12x12 None
-  place 4/16 479,375 12x12 None
-  place 5/16 389,376.5 90x9 None
-  place 2/18 204,410 291x18 None
-  place 2/19 204,428 291x18 None
-  place 2/20 204,446 291x18 None
-  place 6/21 204,464 291x18 None
-  place 3/21 377,467 12x12 None
-  place 4/21 479,467 12x12 None
-  place 5/21 389,468.5 90x9 None
+  place 1/-1 200,54 299x436 None
+  place 6/1 204,82 291x18 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 377,85 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 479,85 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 389,86.5 90x9 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 204,100 291x18 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 204,118 291x18 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 377,121 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 479,121 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 389,122.5 90x9 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 204,136 291x18 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 204,154 291x18 None
+  place 3/5 377,157 12x12 None
+  place 4/5 479,157 12x12 None
+  place 5/5 389,158.5 90x9 None
+  place 2/6 204,172 291x18 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 204,190 291x18 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 204,208 291x18 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 204,246 291x18 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 204,264 291x18 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 204,282 291x18 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 204,300 291x18 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 204,318 291x18 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 204,336 291x18 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 204,354 291x18 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 377,357 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 479,357 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 389,358.5 90x9 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 204,372 291x18 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 377,375 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 479,375 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 389,376.5 90x9 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 204,410 291x18 None "This character leaves the station when your leader does."
+  place 2/20 204,428 291x18 None "This character walks after your leader inside stations."
+  place 2/21 204,446 291x18 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 204,464 291x18 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 377,467 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 479,467 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 389,468.5 90x9 None "How close this character walks behind your leader. Lower is closer."
 - True
-- EnbUiRect(X 200, Y 72, Width 299, Height 418)
+- EnbUiRect(X 200, Y 54, Width 299, Height 436)
 - 0.733
-- ("as it opens", 83)
-- EnbUiRect(X 206, Y 84, Width 41.333, Height 14.667)
+- ("as it opens", 85)
+- EnbUiRect(X 206, Y 65.333, Width 41.333, Height 14.667)
 - 0.733
-- EnbUiRect(X 222, Y 101.333, Width 136, Height 14.667)
+- EnbUiRect(X 222, Y 84, Width 136, Height 14.667)
 - 0.733
-- EnbUiRect(X 377.333, Y 102.667, Width 12, Height 12)
+- EnbUiRect(X 377.333, Y 85.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 478.667, Y 102.667, Width 12, Height 12)
+- EnbUiRect(X 478.667, Y 85.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 389, Y 104.5, Width 90, Height 9)
+- EnbUiRect(X 389, Y 86.5, Width 90, Height 9)
 - 0.733
-- EnbUiRect(X 389, Y 104.5, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 86.5, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 112.833, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 94.833, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 104.5, Width 0.667, Height 9)
+- EnbUiRect(X 389, Y 86.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 478.333, Y 104.5, Width 0.667, Height 9)
+- EnbUiRect(X 478.333, Y 86.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 389.333, Y 104.5, Width 45.333, Height 9)
+- EnbUiRect(X 389.333, Y 86.5, Width 45.333, Height 9)
 - 0.733
-- EnbUiRect(X 208, Y 122, Width 10, Height 10)
+- EnbUiRect(X 208, Y 104, Width 10, Height 10)
 - 0.733
-- EnbUiRect(X 222, Y 120, Width 130, Height 14.667)
+- EnbUiRect(X 222, Y 101.333, Width 130, Height 14.667)
 - 0.733
-- EnbUiRect(X 222, Y 137.333, Width 62.667, Height 14.667)
+- EnbUiRect(X 222, Y 120, Width 62.667, Height 14.667)
 - 0.733
-- EnbUiRect(X 377.333, Y 138.667, Width 12, Height 12)
+- EnbUiRect(X 377.333, Y 121.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 478.667, Y 138.667, Width 12, Height 12)
+- EnbUiRect(X 478.667, Y 121.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 389, Y 140.5, Width 90, Height 9)
+- EnbUiRect(X 389, Y 122.5, Width 90, Height 9)
 - 0.733
-- EnbUiRect(X 389, Y 140.5, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 122.5, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 148.833, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 130.833, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 140.5, Width 0.667, Height 9)
+- EnbUiRect(X 389, Y 122.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 478.333, Y 140.5, Width 0.667, Height 9)
+- EnbUiRect(X 478.333, Y 122.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 389.333, Y 140.5, Width 30, Height 9)
+- EnbUiRect(X 389.333, Y 122.5, Width 30, Height 9)
 - 0.733
-- EnbUiRect(X 208, Y 158, Width 10, Height 10)
+- EnbUiRect(X 208, Y 140, Width 10, Height 10)
 - 0.733
-- EnbUiRect(X 222, Y 156, Width 61.333, Height 14.667)
+- EnbUiRect(X 222, Y 137.333, Width 61.333, Height 14.667)
 - 0.733
-- EnbUiRect(X 222, Y 173.333, Width 120, Height 14.667)
+- EnbUiRect(X 222, Y 156, Width 120, Height 14.667)
 - 0.733
-- EnbUiRect(X 377.333, Y 174.667, Width 12, Height 12)
+- EnbUiRect(X 377.333, Y 157.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 478.667, Y 174.667, Width 12, Height 12)
+- EnbUiRect(X 478.667, Y 157.333, Width 12, Height 12)
 - 0.733
-- EnbUiRect(X 389, Y 176.5, Width 90, Height 9)
+- EnbUiRect(X 389, Y 158.5, Width 90, Height 9)
 - 0.733
-- EnbUiRect(X 389, Y 176.5, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 158.5, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 184.833, Width 90, Height 0.667)
+- EnbUiRect(X 389, Y 166.833, Width 90, Height 0.667)
 - 0.733
-- EnbUiRect(X 389, Y 176.5, Width 0.667, Height 9)
+- EnbUiRect(X 389, Y 158.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 478.333, Y 176.5, Width 0.667, Height 9)
+- EnbUiRect(X 478.333, Y 158.5, Width 0.667, Height 9)
 - 0.733
-- EnbUiRect(X 420.667, Y 176.5, Width 16, Height 9)
+- EnbUiRect(X 420.667, Y 158.5, Width 16, Height 9)
+- 0.733
+- EnbUiRect(X 208, Y 176, Width 10, Height 10)
+- 0.733
+- EnbUiRect(X 222, Y 173.333, Width 136.667, Height 14.667)
 - 0.733
 - EnbUiRect(X 208, Y 194, Width 10, Height 10)
 - 0.733
@@ -446,12 +453,8 @@
 - 0.733
 - EnbUiRect(X 222, Y 209.333, Width 134, Height 14.667)
 - 0.733
-- EnbUiRect(X 206, Y 229.333, Width 32.667, Height 14.667)
-- 0.733
-- EnbUiRect(X 208, Y 250, Width 10, Height 10)
-- 0.733
 > "on a switch"
-  =43
+  =45
   picture 1x1 #6ed280cc99e3 204,282 291x18
   picture 15x15 #2d96d5c1ba02 208,286 10x10
   picture 216x22 #03679a66909d 222,284 144x14.667
@@ -495,47 +498,48 @@
   picture 1x1 #078f1da391d6 389,468.5 0.667x9
   picture 1x1 #078f1da391d6 478.333,468.5 0.667x9
   picture 1x1 #ce18a308410d 424.667,468.5 16x9
-  place 1/-1 200,72 299x418 None
-  place 6/1 204,100 291x18 None
-  place 3/1 377,103 12x12 None
-  place 4/1 479,103 12x12 None
-  place 5/1 389,104.5 90x9 None
-  place 2/2 204,118 291x18 None
-  place 6/3 204,136 291x18 None
-  place 3/3 377,139 12x12 None
-  place 4/3 479,139 12x12 None
-  place 5/3 389,140.5 90x9 None
-  place 2/4 204,154 291x18 None
-  place 6/5 204,172 291x18 None
-  place 3/5 377,175 12x12 None
-  place 4/5 479,175 12x12 None
-  place 5/5 389,176.5 90x9 None
-  place 2/6 204,190 291x18 None
-  place 2/7 204,208 291x18 None
-  place 2/9 204,246 291x18 None
-  place 2/10 204,264 291x18 None
-  place 2/11 204,282 291x18 None
-  place 2/12 204,300 291x18 None
-  place 2/13 204,318 291x18 None
-  place 2/14 204,336 291x18 None
-  place 6/15 204,354 291x18 None
-  place 3/15 377,357 12x12 None
-  place 4/15 479,357 12x12 None
-  place 5/15 389,358.5 90x9 None
-  place 6/16 204,372 291x18 None
-  place 3/16 377,375 12x12 None
-  place 4/16 479,375 12x12 None
-  place 5/16 389,376.5 90x9 None
-  place 2/18 204,410 291x18 None
-  place 2/19 204,428 291x18 None
-  place 2/20 204,446 291x18 None
-  place 6/21 204,464 291x18 None
-  place 3/21 377,467 12x12 None
-  place 4/21 479,467 12x12 None
-  place 5/21 389,468.5 90x9 None
-  mouse on 2/11
+  place 1/-1 200,54 299x436 None
+  place 6/1 204,82 291x18 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 377,85 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 479,85 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 389,86.5 90x9 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 204,100 291x18 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 204,118 291x18 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 377,121 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 479,121 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 389,122.5 90x9 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 204,136 291x18 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 204,154 291x18 None
+  place 3/5 377,157 12x12 None
+  place 4/5 479,157 12x12 None
+  place 5/5 389,158.5 90x9 None
+  place 2/6 204,172 291x18 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 204,190 291x18 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 204,208 291x18 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 204,246 291x18 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 204,264 291x18 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 204,282 291x18 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 204,300 291x18 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 204,318 291x18 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 204,336 291x18 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 204,354 291x18 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 377,357 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 479,357 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 389,358.5 90x9 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 204,372 291x18 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 377,375 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 479,375 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 389,376.5 90x9 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 204,410 291x18 None "This character leaves the station when your leader does."
+  place 2/20 204,428 291x18 None "This character walks after your leader inside stations."
+  place 2/21 204,446 291x18 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 204,464 291x18 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 377,467 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 479,467 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 389,468.5 90x9 None "How close this character walks behind your leader. Lower is closer."
+  mouse on 2/12 "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
 > "on an arrow"
-  =43
+  =45
   picture 15x15 #700ca629d812 208,286 10x10
   picture 216x22 #ab3a622d82e2 222,284 144x14.667
   picture 15x15 #700ca629d812 208,304 10x10
@@ -559,10 +563,10 @@
   picture 18x18 #8420abb32066 478.667,374.667 12x12
   =5
   picture 1x1 #14d3fd2c4afb 389.333,376.5 22.667x9
-  =54
-  mouse on 4/16
+  =55
+  mouse on 4/17 "The formation your leader makes after leaving a station or logging in."
 > "on a slider"
-  =60
+  =62
   picture 196x22 #b2572297e821 222,373.333 130.667x14.667
   picture 18x18 #608c58c4f8cd 377.333,374.667 12x12
   picture 18x18 #61652ca17421 478.667,374.667 12x12
@@ -583,405 +587,412 @@
   picture 189x22 #f868f2d260bf 222,465.333 126x14.667
   =7
   picture 1x1 #14d3fd2c4afb 424.667,468.5 16x9
-  =38
-  mouse on 5/21
-* "the other way round" 125 #d8cab67fd123
-* "in a corner" 123 #0b859fe14baf
-* "in a corner" 123 #f606718583fc
-- 1118 more #504cddc1e61c
+  =39
+  mouse on 5/22 "How close this character walks behind your leader. Lower is closer."
+* "the other way round" 128 #a917e43c1a62
+* "in a corner" 126 #c38f732dfa1a
+* "in a corner" 126 #e89456d90b45
+- 1146 more #157c7f6ceacc
 --
 > "as it opens"
   EnbOwnMultiboxMenu 300,0 494.2x736
   frame Window 300,0 494.2x736
   icon "" 313,22 64x64 #1AFF1A in 313,22 54x19
-  icon "" 348,54 128x128 #FFFFFF in 348,54 128x19
-  icon "" 476,35 128x128 #FFFFFF in 476,54 65x19
-  model -18,-7 166x3 at 602.2,50.982 153.6x25.6
-  model -1,-8 16x16 at 576.6,50.982 25.6x25.6
-  model -15,-8 16x16 at 755.8,50.982 25.6x25.6
-  model -1,-8 48.05x16 at 602.2,50.982 76.8x25.6
-  model -144,-101 16x16 at 312.8,82.836 25.6x25.6
-  icon "" 348,86 64x64 #FFFFFF in 348,86 64x19
-  icon "" 412,67 64x64 #FFFFFF in 412,86 64x19
-  icon "" 476,48 64x64 #FFFFFF in 476,86 64x19
-  icon "" 348,118 64x64 #FFFFFF in 348,118 64x19
-  icon "" 412,99 64x64 #FFFFFF in 412,118 23x19
-  model -18,-7 166x3 at 602.2,114.691 153.6x25.6
-  model -1,-8 16x16 at 576.6,114.691 25.6x25.6
-  model -15,-8 16x16 at 755.8,114.691 25.6x25.6
-  model -1,-8 32.025x16 at 602.2,114.691 51.2x25.6
-  model -144,-101 16x16 at 312.8,146.545 25.6x25.6
-  icon "" 348,150 64x64 #FFFFFF in 348,150 64x19
-  icon "" 412,131 64x64 #FFFFFF in 412,150 20x19
-  icon "" 348,182 64x64 #FFFFFF in 348,182 64x19
-  icon "" 412,163 64x64 #FFFFFF in 412,182 64x19
-  icon "" 476,144 64x64 #FFFFFF in 476,182 47x19
-  model -18,-7 166x3 at 602.2,178.4 153.6x25.6
-  model -1,-8 16x16 at 576.6,178.4 25.6x25.6
-  model -15,-8 16x16 at 755.8,178.4 25.6x25.6
-  model -1,-8 16x16 at 661.171,178.4 16x25.6
-  model -144,-101 16x16 at 312.8,210.255 25.6x25.6
-  icon "" 348,214 64x64 #FFFFFF in 348,214 64x19
-  icon "" 412,195 64x64 #FFFFFF in 412,214 64x19
-  icon "" 476,176 64x64 #FFFFFF in 476,214 57x19
-  model -144,-101 16x16 at 312.8,242.109 25.6x25.6
-  icon "" 348,245 128x128 #FFFFFF in 348,245 128x19
-  icon "" 476,226 128x128 #FFFFFF in 476,245 74x19
-  icon "" 313,280 64x64 #1AFF1A in 313,280 41x19
-  model -144,-101 16x16 at 312.8,309.018 25.6x25.6
-  icon "" 348,312 64x64 #FFFFFF in 348,312 64x19
-  icon "" 412,293 64x64 #FFFFFF in 412,312 64x19
-  icon "" 476,274 64x64 #FFFFFF in 476,312 28x19
-  model -144,-101 16x16 at 312.8,340.873 25.6x25.6
-  icon "" 348,344 64x64 #FFFFFF in 348,344 64x19
-  icon "" 412,325 64x64 #FFFFFF in 412,344 64x19
-  icon "" 476,306 64x64 #FFFFFF in 476,344 32x19
-  model -144,-101 16x16 at 312.8,372.727 25.6x25.6
-  icon "" 348,376 128x128 #FFFFFF in 348,376 128x19
-  icon "" 476,357 128x128 #FFFFFF in 476,376 86x19
-  model -144,-101 16x16 at 312.8,404.582 25.6x25.6
-  icon "" 348,408 64x64 #FFFFFF in 348,408 64x19
-  icon "" 412,389 64x64 #FFFFFF in 412,408 64x19
-  icon "" 476,370 64x64 #FFFFFF in 476,408 60x19
-  model -144,-101 16x16 at 312.8,436.436 25.6x25.6
-  icon "" 348,440 64x64 #FFFFFF in 348,440 64x19
-  icon "" 412,421 64x64 #FFFFFF in 412,440 62x19
-  model -144,-101 16x16 at 312.8,468.291 25.6x25.6
-  icon "" 348,472 64x64 #FFFFFF in 348,472 64x19
-  icon "" 412,453 64x64 #FFFFFF in 412,472 64x19
-  icon "" 476,434 64x64 #FFFFFF in 476,472 40x19
-  icon "" 348,503 64x64 #FFFFFF in 348,503 64x19
-  icon "" 412,484 64x64 #FFFFFF in 412,503 64x19
-  icon "" 476,465 64x64 #FFFFFF in 476,503 32x19
-  model -18,-7 166x3 at 602.2,500.145 153.6x25.6
-  model -1,-8 16x16 at 576.6,500.145 25.6x25.6
-  model -15,-8 16x16 at 755.8,500.145 25.6x25.6
-  model -1,-8 16x16 at 636.6,500.145 16x25.6
-  icon "" 348,535 64x64 #FFFFFF in 348,535 64x19
-  icon "" 412,516 64x64 #FFFFFF in 412,535 64x19
-  icon "" 476,497 64x64 #FFFFFF in 476,535 64x19
-  model -18,-7 166x3 at 602.2,532 153.6x25.6
-  model -1,-8 16x16 at 576.6,532 25.6x25.6
-  model -15,-8 16x16 at 755.8,532 25.6x25.6
-  model -1,-8 24.013x16 at 602.2,532 38.4x25.6
-  icon "" 313,570 64x64 #1AFF1A in 313,570 48x19
-  model -144,-101 16x16 at 312.8,598.909 25.6x25.6
-  icon "" 348,602 128x128 #FFFFFF in 348,602 128x19
-  icon "" 476,583 128x128 #FFFFFF in 476,602 81x19
-  model -144,-101 16x16 at 312.8,630.764 25.6x25.6
-  icon "" 348,634 128x128 #FFFFFF in 348,634 128x19
-  icon "" 476,615 128x128 #FFFFFF in 476,634 73x19
-  model -144,-101 16x16 at 312.8,662.618 25.6x25.6
-  icon "" 348,666 128x128 #FFFFFF in 348,666 128x19
-  icon "" 476,647 128x128 #FFFFFF in 476,666 91x19
+  icon "" 348,52 128x128 #FFFFFF in 348,52 128x19
+  icon "" 476,33 128x128 #FFFFFF in 476,52 65x19
+  model -18,-7 166x3 at 602.2,48.904 153.6x25.6
+  model -1,-8 16x16 at 576.6,48.904 25.6x25.6
+  model -15,-8 16x16 at 755.8,48.904 25.6x25.6
+  model -1,-8 48.05x16 at 602.2,48.904 76.8x25.6
+  model -144,-101 16x16 at 312.8,79.374 25.6x25.6
+  icon "" 348,83 64x64 #FFFFFF in 348,83 64x19
+  icon "" 412,64 64x64 #FFFFFF in 412,83 64x19
+  icon "" 476,45 64x64 #FFFFFF in 476,83 64x19
+  icon "" 348,113 64x64 #FFFFFF in 348,113 64x19
+  icon "" 412,94 64x64 #FFFFFF in 412,113 23x19
+  model -18,-7 166x3 at 602.2,109.843 153.6x25.6
+  model -1,-8 16x16 at 576.6,109.843 25.6x25.6
+  model -15,-8 16x16 at 755.8,109.843 25.6x25.6
+  model -1,-8 32.025x16 at 602.2,109.843 51.2x25.6
+  model -144,-101 16x16 at 312.8,140.313 25.6x25.6
+  icon "" 348,144 64x64 #FFFFFF in 348,144 64x19
+  icon "" 412,125 64x64 #FFFFFF in 412,144 20x19
+  icon "" 348,174 64x64 #FFFFFF in 348,174 64x19
+  icon "" 412,155 64x64 #FFFFFF in 412,174 64x19
+  icon "" 476,136 64x64 #FFFFFF in 476,174 47x19
+  model -18,-7 166x3 at 602.2,170.783 153.6x25.6
+  model -1,-8 16x16 at 576.6,170.783 25.6x25.6
+  model -15,-8 16x16 at 755.8,170.783 25.6x25.6
+  model -1,-8 16x16 at 661.171,170.783 16x25.6
+  model -144,-101 16x16 at 312.8,201.252 25.6x25.6
+  icon "" 348,205 128x128 #FFFFFF in 348,205 128x19
+  icon "" 476,186 128x128 #FFFFFF in 476,205 68x19
+  model -144,-101 16x16 at 312.8,231.722 25.6x25.6
+  icon "" 348,235 64x64 #FFFFFF in 348,235 64x19
+  icon "" 412,216 64x64 #FFFFFF in 412,235 64x19
+  icon "" 476,197 64x64 #FFFFFF in 476,235 57x19
+  model -144,-101 16x16 at 312.8,262.191 25.6x25.6
+  icon "" 348,265 128x128 #FFFFFF in 348,265 128x19
+  icon "" 476,246 128x128 #FFFFFF in 476,265 74x19
+  icon "" 313,299 64x64 #1AFF1A in 313,299 41x19
+  model -144,-101 16x16 at 312.8,326.33 25.6x25.6
+  icon "" 348,330 64x64 #FFFFFF in 348,330 64x19
+  icon "" 412,311 64x64 #FFFFFF in 412,330 64x19
+  icon "" 476,292 64x64 #FFFFFF in 476,330 28x19
+  model -144,-101 16x16 at 312.8,356.8 25.6x25.6
+  icon "" 348,360 64x64 #FFFFFF in 348,360 64x19
+  icon "" 412,341 64x64 #FFFFFF in 412,360 64x19
+  icon "" 476,322 64x64 #FFFFFF in 476,360 32x19
+  model -144,-101 16x16 at 312.8,387.27 25.6x25.6
+  icon "" 348,391 128x128 #FFFFFF in 348,391 128x19
+  icon "" 476,372 128x128 #FFFFFF in 476,391 86x19
+  model -144,-101 16x16 at 312.8,417.739 25.6x25.6
+  icon "" 348,421 64x64 #FFFFFF in 348,421 64x19
+  icon "" 412,402 64x64 #FFFFFF in 412,421 64x19
+  icon "" 476,383 64x64 #FFFFFF in 476,421 60x19
+  model -144,-101 16x16 at 312.8,448.209 25.6x25.6
+  icon "" 348,452 64x64 #FFFFFF in 348,452 64x19
+  icon "" 412,433 64x64 #FFFFFF in 412,452 62x19
+  model -144,-101 16x16 at 312.8,478.678 25.6x25.6
+  icon "" 348,482 64x64 #FFFFFF in 348,482 64x19
+  icon "" 412,463 64x64 #FFFFFF in 412,482 64x19
+  icon "" 476,444 64x64 #FFFFFF in 476,482 40x19
+  icon "" 348,512 64x64 #FFFFFF in 348,512 64x19
+  icon "" 412,493 64x64 #FFFFFF in 412,512 64x19
+  icon "" 476,474 64x64 #FFFFFF in 476,512 32x19
+  model -18,-7 166x3 at 602.2,509.148 153.6x25.6
+  model -1,-8 16x16 at 576.6,509.148 25.6x25.6
+  model -15,-8 16x16 at 755.8,509.148 25.6x25.6
+  model -1,-8 16x16 at 636.6,509.148 16x25.6
+  icon "" 348,543 64x64 #FFFFFF in 348,543 64x19
+  icon "" 412,524 64x64 #FFFFFF in 412,543 64x19
+  icon "" 476,505 64x64 #FFFFFF in 476,543 64x19
+  model -18,-7 166x3 at 602.2,539.617 153.6x25.6
+  model -1,-8 16x16 at 576.6,539.617 25.6x25.6
+  model -15,-8 16x16 at 755.8,539.617 25.6x25.6
+  model -1,-8 24.013x16 at 602.2,539.617 38.4x25.6
+  icon "" 313,577 64x64 #1AFF1A in 313,577 48x19
+  model -144,-101 16x16 at 312.8,603.757 25.6x25.6
+  icon "" 348,607 128x128 #FFFFFF in 348,607 128x19
+  icon "" 476,588 128x128 #FFFFFF in 476,607 81x19
+  model -144,-101 16x16 at 312.8,634.226 25.6x25.6
+  icon "" 348,638 128x128 #FFFFFF in 348,638 128x19
+  icon "" 476,619 128x128 #FFFFFF in 476,638 73x19
+  model -144,-101 16x16 at 312.8,664.696 25.6x25.6
+  icon "" 348,668 128x128 #FFFFFF in 348,668 128x19
+  icon "" 476,649 128x128 #FFFFFF in 476,668 91x19
   icon "" 348,698 64x64 #FFFFFF in 348,698 64x19
   icon "" 412,679 64x64 #FFFFFF in 412,698 64x19
   icon "" 476,660 64x64 #FFFFFF in 476,698 62x19
-  model -18,-7 166x3 at 602.2,694.473 153.6x25.6
-  model -1,-8 16x16 at 576.6,694.473 25.6x25.6
-  model -15,-8 16x16 at 755.8,694.473 25.6x25.6
-  model -1,-8 16x16 at 668.628,694.473 16x25.6
+  model -18,-7 166x3 at 602.2,695.165 153.6x25.6
+  model -1,-8 16x16 at 576.6,695.165 25.6x25.6
+  model -15,-8 16x16 at 755.8,695.165 25.6x25.6
+  model -1,-8 16x16 at 668.628,695.165 16x25.6
   place 1/-1 300,0 494.2x736 None
-  place 6/1 306.4,47.855 481.4x31.855 None
-  place 3/1 576.6,50.982 25.6x25.6 None
-  place 4/1 755.8,50.982 25.6x25.6 None
-  place 5/1 602.2,50.982 153.6x25.6 None
-  place 2/2 306.4,79.709 481.4x31.855 None
-  place 6/3 306.4,111.564 481.4x31.855 None
-  place 3/3 576.6,114.691 25.6x25.6 None
-  place 4/3 755.8,114.691 25.6x25.6 None
-  place 5/3 602.2,114.691 153.6x25.6 None
-  place 2/4 306.4,143.418 481.4x31.855 None
-  place 6/5 306.4,175.273 481.4x31.855 None
-  place 3/5 576.6,178.4 25.6x25.6 None
-  place 4/5 755.8,178.4 25.6x25.6 None
-  place 5/5 602.2,178.4 153.6x25.6 None
-  place 2/6 306.4,207.127 481.4x31.855 None
-  place 2/7 306.4,238.982 481.4x31.855 None
-  place 2/9 306.4,305.891 481.4x31.855 None
-  place 2/10 306.4,337.745 481.4x31.855 None
-  place 2/11 306.4,369.6 481.4x31.855 None
-  place 2/12 306.4,401.455 481.4x31.855 None
-  place 2/13 306.4,433.309 481.4x31.855 None
-  place 2/14 306.4,465.164 481.4x31.855 None
-  place 6/15 306.4,497.018 481.4x31.855 None
-  place 3/15 576.6,500.145 25.6x25.6 None
-  place 4/15 755.8,500.145 25.6x25.6 None
-  place 5/15 602.2,500.145 153.6x25.6 None
-  place 6/16 306.4,528.873 481.4x31.855 None
-  place 3/16 576.6,532 25.6x25.6 None
-  place 4/16 755.8,532 25.6x25.6 None
-  place 5/16 602.2,532 153.6x25.6 None
-  place 2/18 306.4,595.782 481.4x31.855 None
-  place 2/19 306.4,627.636 481.4x31.855 None
-  place 2/20 306.4,659.491 481.4x31.855 None
-  place 6/21 306.4,691.345 481.4x31.855 None
-  place 3/21 576.6,694.473 25.6x25.6 None
-  place 4/21 755.8,694.473 25.6x25.6 None
-  place 5/21 602.2,694.473 153.6x25.6 None
+  place 6/1 306.4,46.47 481.4x30.47 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 576.6,48.904 25.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 755.8,48.904 25.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 602.2,48.904 153.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 306.4,76.939 481.4x30.47 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 306.4,107.409 481.4x30.47 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 576.6,109.843 25.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 755.8,109.843 25.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 602.2,109.843 153.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 306.4,137.878 481.4x30.47 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 306.4,168.348 481.4x30.47 None
+  place 3/5 576.6,170.783 25.6x25.6 None
+  place 4/5 755.8,170.783 25.6x25.6 None
+  place 5/5 602.2,170.783 153.6x25.6 None
+  place 2/6 306.4,198.817 481.4x30.47 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 306.4,229.287 481.4x30.47 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 306.4,259.757 481.4x30.47 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 306.4,323.896 481.4x30.47 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 306.4,354.365 481.4x30.47 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 306.4,384.835 481.4x30.47 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 306.4,415.304 481.4x30.47 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 306.4,445.774 481.4x30.47 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 306.4,476.243 481.4x30.47 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 306.4,506.713 481.4x30.47 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 576.6,509.148 25.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 755.8,509.148 25.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 602.2,509.148 153.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 306.4,537.183 481.4x30.47 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 576.6,539.617 25.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 755.8,539.617 25.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 602.2,539.617 153.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 306.4,601.322 481.4x30.47 None "This character leaves the station when your leader does."
+  place 2/20 306.4,631.791 481.4x30.47 None "This character walks after your leader inside stations."
+  place 2/21 306.4,662.261 481.4x30.47 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 306.4,692.73 481.4x30.47 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 576.6,695.165 25.6x25.6 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 755.8,695.165 25.6x25.6 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 602.2,695.165 153.6x25.6 None "How close this character walks behind your leader. Lower is closer."
 - True
 - EnbUiRect(X 300, Y 0, Width 494.2, Height 736)
 - 1.1
 - ("as it opens", 1)
 - EnbUiRect(X 300, Y 0, Width 494.2, Height 736)
 - 1.1
-- ("as it opens", 37, 37)
-- EnbUiRect(X 602.2, Y 50.982, Width 153.6, Height 25.6)
+- ("as it opens", 38, 38)
+- EnbUiRect(X 602.2, Y 48.904, Width 153.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -18, Y -7, Width 166, Height 3)
-- EnbUiRect(X 576.6, Y 50.982, Width 25.6, Height 25.6)
+- EnbUiRect(X 576.6, Y 48.904, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 16, Height 16)
-- EnbUiRect(X 755.8, Y 50.982, Width 25.6, Height 25.6)
+- EnbUiRect(X 755.8, Y 48.904, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -15, Y -8, Width 16, Height 16)
-- EnbUiRect(X 602.2, Y 50.982, Width 76.8, Height 25.6)
+- EnbUiRect(X 602.2, Y 48.904, Width 76.8, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 48.05, Height 16)
-- EnbUiRect(X 312.8, Y 82.836, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 79.374, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 602.2, Y 114.691, Width 153.6, Height 25.6)
+- EnbUiRect(X 602.2, Y 109.843, Width 153.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -18, Y -7, Width 166, Height 3)
-- EnbUiRect(X 576.6, Y 114.691, Width 25.6, Height 25.6)
+- EnbUiRect(X 576.6, Y 109.843, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 16, Height 16)
-- EnbUiRect(X 755.8, Y 114.691, Width 25.6, Height 25.6)
+- EnbUiRect(X 755.8, Y 109.843, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -15, Y -8, Width 16, Height 16)
-- EnbUiRect(X 602.2, Y 114.691, Width 51.2, Height 25.6)
+- EnbUiRect(X 602.2, Y 109.843, Width 51.2, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 32.025, Height 16)
-- EnbUiRect(X 312.8, Y 146.545, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 140.313, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 602.2, Y 178.4, Width 153.6, Height 25.6)
+- EnbUiRect(X 602.2, Y 170.783, Width 153.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -18, Y -7, Width 166, Height 3)
-- EnbUiRect(X 576.6, Y 178.4, Width 25.6, Height 25.6)
+- EnbUiRect(X 576.6, Y 170.783, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 16, Height 16)
-- EnbUiRect(X 755.8, Y 178.4, Width 25.6, Height 25.6)
+- EnbUiRect(X 755.8, Y 170.783, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -15, Y -8, Width 16, Height 16)
-- EnbUiRect(X 661.171, Y 178.4, Width 16, Height 25.6)
+- EnbUiRect(X 661.171, Y 170.783, Width 16, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -1, Y -8, Width 16, Height 16)
-- EnbUiRect(X 312.8, Y 210.255, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 201.252, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 312.8, Y 242.109, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 231.722, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 312.8, Y 309.018, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 262.191, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 312.8, Y 340.873, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 326.33, Width 25.6, Height 25.6)
 - 1.1
 - False
 - EnbUiRect(X -144, Y -101, Width 16, Height 16)
-- EnbUiRect(X 312.8, Y 372.727, Width 25.6, Height 25.6)
+- EnbUiRect(X 312.8, Y 356.8, Width 25.6, Height 25.6)
 > "on a switch"
-  =45
-  frame Option 306.4,369.6 481.4x31.855
-  model -144,-101 16x16 at 312.8,372.727 25.6x25.6
-  icon "" 348,376 128x128 #FFFF1A in 348,376 128x19
-  icon "" 476,357 128x128 #FFFF1A in 476,376 86x19
-  model -144,-101 16x16 at 312.8,404.582 25.6x25.6
-  icon "" 348,408 64x64 #FFFFFF in 348,408 64x19
-  icon "" 412,389 64x64 #FFFFFF in 412,408 64x19
-  icon "" 476,370 64x64 #FFFFFF in 476,408 60x19
-  model -144,-101 16x16 at 312.8,436.436 25.6x25.6
-  icon "" 348,440 64x64 #FFFFFF in 348,440 64x19
-  icon "" 412,421 64x64 #FFFFFF in 412,440 62x19
-  model -144,-101 16x16 at 312.8,468.291 25.6x25.6
-  icon "" 348,472 64x64 #FFFFFF in 348,472 64x19
-  icon "" 412,453 64x64 #FFFFFF in 412,472 64x19
-  icon "" 476,434 64x64 #FFFFFF in 476,472 40x19
-  icon "" 348,503 64x64 #FFFFFF in 348,503 64x19
-  icon "" 412,484 64x64 #FFFFFF in 412,503 64x19
-  icon "" 476,465 64x64 #FFFFFF in 476,503 32x19
-  model -18,-7 166x3 at 602.2,500.145 153.6x25.6
-  model -1,-8 16x16 at 576.6,500.145 25.6x25.6
-  model -15,-8 16x16 at 755.8,500.145 25.6x25.6
-  model -1,-8 16x16 at 636.6,500.145 16x25.6
-  icon "" 348,535 64x64 #FFFFFF in 348,535 64x19
-  icon "" 412,516 64x64 #FFFFFF in 412,535 64x19
-  icon "" 476,497 64x64 #FFFFFF in 476,535 64x19
-  model -18,-7 166x3 at 602.2,532 153.6x25.6
-  model -1,-8 16x16 at 576.6,532 25.6x25.6
-  model -15,-8 16x16 at 755.8,532 25.6x25.6
-  model -1,-8 24.013x16 at 602.2,532 38.4x25.6
-  icon "" 313,570 64x64 #1AFF1A in 313,570 48x19
-  model -144,-101 16x16 at 312.8,598.909 25.6x25.6
-  icon "" 348,602 128x128 #FFFFFF in 348,602 128x19
-  icon "" 476,583 128x128 #FFFFFF in 476,602 81x19
-  model -144,-101 16x16 at 312.8,630.764 25.6x25.6
-  icon "" 348,634 128x128 #FFFFFF in 348,634 128x19
-  icon "" 476,615 128x128 #FFFFFF in 476,634 73x19
-  model -144,-101 16x16 at 312.8,662.618 25.6x25.6
-  icon "" 348,666 128x128 #FFFFFF in 348,666 128x19
-  icon "" 476,647 128x128 #FFFFFF in 476,666 91x19
+  =48
+  frame Option 306.4,384.835 481.4x30.47
+  model -144,-101 16x16 at 312.8,387.27 25.6x25.6
+  icon "" 348,391 128x128 #FFFF1A in 348,391 128x19
+  icon "" 476,372 128x128 #FFFF1A in 476,391 86x19
+  model -144,-101 16x16 at 312.8,417.739 25.6x25.6
+  icon "" 348,421 64x64 #FFFFFF in 348,421 64x19
+  icon "" 412,402 64x64 #FFFFFF in 412,421 64x19
+  icon "" 476,383 64x64 #FFFFFF in 476,421 60x19
+  model -144,-101 16x16 at 312.8,448.209 25.6x25.6
+  icon "" 348,452 64x64 #FFFFFF in 348,452 64x19
+  icon "" 412,433 64x64 #FFFFFF in 412,452 62x19
+  model -144,-101 16x16 at 312.8,478.678 25.6x25.6
+  icon "" 348,482 64x64 #FFFFFF in 348,482 64x19
+  icon "" 412,463 64x64 #FFFFFF in 412,482 64x19
+  icon "" 476,444 64x64 #FFFFFF in 476,482 40x19
+  icon "" 348,512 64x64 #FFFFFF in 348,512 64x19
+  icon "" 412,493 64x64 #FFFFFF in 412,512 64x19
+  icon "" 476,474 64x64 #FFFFFF in 476,512 32x19
+  model -18,-7 166x3 at 602.2,509.148 153.6x25.6
+  model -1,-8 16x16 at 576.6,509.148 25.6x25.6
+  model -15,-8 16x16 at 755.8,509.148 25.6x25.6
+  model -1,-8 16x16 at 636.6,509.148 16x25.6
+  icon "" 348,543 64x64 #FFFFFF in 348,543 64x19
+  icon "" 412,524 64x64 #FFFFFF in 412,543 64x19
+  icon "" 476,505 64x64 #FFFFFF in 476,543 64x19
+  model -18,-7 166x3 at 602.2,539.617 153.6x25.6
+  model -1,-8 16x16 at 576.6,539.617 25.6x25.6
+  model -15,-8 16x16 at 755.8,539.617 25.6x25.6
+  model -1,-8 24.013x16 at 602.2,539.617 38.4x25.6
+  icon "" 313,577 64x64 #1AFF1A in 313,577 48x19
+  model -144,-101 16x16 at 312.8,603.757 25.6x25.6
+  icon "" 348,607 128x128 #FFFFFF in 348,607 128x19
+  icon "" 476,588 128x128 #FFFFFF in 476,607 81x19
+  model -144,-101 16x16 at 312.8,634.226 25.6x25.6
+  icon "" 348,638 128x128 #FFFFFF in 348,638 128x19
+  icon "" 476,619 128x128 #FFFFFF in 476,638 73x19
+  model -144,-101 16x16 at 312.8,664.696 25.6x25.6
+  icon "" 348,668 128x128 #FFFFFF in 348,668 128x19
+  icon "" 476,649 128x128 #FFFFFF in 476,668 91x19
   icon "" 348,698 64x64 #FFFFFF in 348,698 64x19
   icon "" 412,679 64x64 #FFFFFF in 412,698 64x19
   icon "" 476,660 64x64 #FFFFFF in 476,698 62x19
-  model -18,-7 166x3 at 602.2,694.473 153.6x25.6
-  model -1,-8 16x16 at 576.6,694.473 25.6x25.6
-  model -15,-8 16x16 at 755.8,694.473 25.6x25.6
-  model -1,-8 16x16 at 668.628,694.473 16x25.6
+  model -18,-7 166x3 at 602.2,695.165 153.6x25.6
+  model -1,-8 16x16 at 576.6,695.165 25.6x25.6
+  model -15,-8 16x16 at 755.8,695.165 25.6x25.6
+  model -1,-8 16x16 at 668.628,695.165 16x25.6
   place 1/-1 300,0 494.2x736 None
-  place 6/1 306.4,47.855 481.4x31.855 None
-  place 3/1 576.6,50.982 25.6x25.6 None
-  place 4/1 755.8,50.982 25.6x25.6 None
-  place 5/1 602.2,50.982 153.6x25.6 None
-  place 2/2 306.4,79.709 481.4x31.855 None
-  place 6/3 306.4,111.564 481.4x31.855 None
-  place 3/3 576.6,114.691 25.6x25.6 None
-  place 4/3 755.8,114.691 25.6x25.6 None
-  place 5/3 602.2,114.691 153.6x25.6 None
-  place 2/4 306.4,143.418 481.4x31.855 None
-  place 6/5 306.4,175.273 481.4x31.855 None
-  place 3/5 576.6,178.4 25.6x25.6 None
-  place 4/5 755.8,178.4 25.6x25.6 None
-  place 5/5 602.2,178.4 153.6x25.6 None
-  place 2/6 306.4,207.127 481.4x31.855 None
-  place 2/7 306.4,238.982 481.4x31.855 None
-  place 2/9 306.4,305.891 481.4x31.855 None
-  place 2/10 306.4,337.745 481.4x31.855 None
-  place 2/11 306.4,369.6 481.4x31.855 None
-  place 2/12 306.4,401.455 481.4x31.855 None
-  place 2/13 306.4,433.309 481.4x31.855 None
-  place 2/14 306.4,465.164 481.4x31.855 None
-  place 6/15 306.4,497.018 481.4x31.855 None
-  place 3/15 576.6,500.145 25.6x25.6 None
-  place 4/15 755.8,500.145 25.6x25.6 None
-  place 5/15 602.2,500.145 153.6x25.6 None
-  place 6/16 306.4,528.873 481.4x31.855 None
-  place 3/16 576.6,532 25.6x25.6 None
-  place 4/16 755.8,532 25.6x25.6 None
-  place 5/16 602.2,532 153.6x25.6 None
-  place 2/18 306.4,595.782 481.4x31.855 None
-  place 2/19 306.4,627.636 481.4x31.855 None
-  place 2/20 306.4,659.491 481.4x31.855 None
-  place 6/21 306.4,691.345 481.4x31.855 None
-  place 3/21 576.6,694.473 25.6x25.6 None
-  place 4/21 755.8,694.473 25.6x25.6 None
-  place 5/21 602.2,694.473 153.6x25.6 None
-  mouse on 2/11
+  place 6/1 306.4,46.47 481.4x30.47 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 576.6,48.904 25.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 755.8,48.904 25.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 602.2,48.904 153.6x25.6 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 306.4,76.939 481.4x30.47 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 306.4,107.409 481.4x30.47 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 576.6,109.843 25.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 755.8,109.843 25.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 602.2,109.843 153.6x25.6 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 306.4,137.878 481.4x30.47 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 306.4,168.348 481.4x30.47 None
+  place 3/5 576.6,170.783 25.6x25.6 None
+  place 4/5 755.8,170.783 25.6x25.6 None
+  place 5/5 602.2,170.783 153.6x25.6 None
+  place 2/6 306.4,198.817 481.4x30.47 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 306.4,229.287 481.4x30.47 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 306.4,259.757 481.4x30.47 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 306.4,323.896 481.4x30.47 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 306.4,354.365 481.4x30.47 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 306.4,384.835 481.4x30.47 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 306.4,415.304 481.4x30.47 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 306.4,445.774 481.4x30.47 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 306.4,476.243 481.4x30.47 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 306.4,506.713 481.4x30.47 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 576.6,509.148 25.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 755.8,509.148 25.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 602.2,509.148 153.6x25.6 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 306.4,537.183 481.4x30.47 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 576.6,539.617 25.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 755.8,539.617 25.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 602.2,539.617 153.6x25.6 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 306.4,601.322 481.4x30.47 None "This character leaves the station when your leader does."
+  place 2/20 306.4,631.791 481.4x30.47 None "This character walks after your leader inside stations."
+  place 2/21 306.4,662.261 481.4x30.47 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 306.4,692.73 481.4x30.47 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 576.6,695.165 25.6x25.6 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 755.8,695.165 25.6x25.6 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 602.2,695.165 153.6x25.6 None "How close this character walks behind your leader. Lower is closer."
+  mouse on 2/12 "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
 > "on an arrow"
-  =45
-  model -144,-101 16x16 at 312.8,372.727 25.6x25.6
-  icon "" 348,376 128x128 #FFFFFF in 348,376 128x19
-  icon "" 476,357 128x128 #FFFFFF in 476,376 86x19
-  model -144,-101 16x16 at 312.8,404.582 25.6x25.6
-  icon "" 348,408 64x64 #FFFFFF in 348,408 64x19
-  icon "" 412,389 64x64 #FFFFFF in 412,408 64x19
-  icon "" 476,370 64x64 #FFFFFF in 476,408 60x19
-  model -144,-101 16x16 at 312.8,436.436 25.6x25.6
-  icon "" 348,440 64x64 #FFFFFF in 348,440 64x19
-  icon "" 412,421 64x64 #FFFFFF in 412,440 62x19
-  model -144,-101 16x16 at 312.8,468.291 25.6x25.6
-  icon "" 348,472 64x64 #FFFFFF in 348,472 64x19
-  icon "" 412,453 64x64 #FFFFFF in 412,472 64x19
-  icon "" 476,434 64x64 #FFFFFF in 476,472 40x19
-  icon "" 348,503 64x64 #FFFFFF in 348,503 64x19
-  icon "" 412,484 64x64 #FFFFFF in 412,503 64x19
-  icon "" 476,465 64x64 #FFFFFF in 476,503 32x19
-  model -18,-7 166x3 at 602.2,500.145 153.6x25.6
-  model -1,-8 16x16 at 576.6,500.145 25.6x25.6
-  model -15,-8 16x16 at 755.8,500.145 25.6x25.6
-  model -1,-8 16x16 at 636.6,500.145 16x25.6
-  frame Option 306.4,528.873 481.4x31.855
-  icon "" 348,535 64x64 #FFFF1A in 348,535 64x19
-  icon "" 412,516 64x64 #FFFF1A in 412,535 64x19
-  icon "" 476,497 64x64 #FFFF1A in 476,535 64x19
+  =48
+  model -144,-101 16x16 at 312.8,387.27 25.6x25.6
+  icon "" 348,391 128x128 #FFFFFF in 348,391 128x19
+  icon "" 476,372 128x128 #FFFFFF in 476,391 86x19
+  model -144,-101 16x16 at 312.8,417.739 25.6x25.6
+  icon "" 348,421 64x64 #FFFFFF in 348,421 64x19
+  icon "" 412,402 64x64 #FFFFFF in 412,421 64x19
+  icon "" 476,383 64x64 #FFFFFF in 476,421 60x19
+  model -144,-101 16x16 at 312.8,448.209 25.6x25.6
+  icon "" 348,452 64x64 #FFFFFF in 348,452 64x19
+  icon "" 412,433 64x64 #FFFFFF in 412,452 62x19
+  model -144,-101 16x16 at 312.8,478.678 25.6x25.6
+  icon "" 348,482 64x64 #FFFFFF in 348,482 64x19
+  icon "" 412,463 64x64 #FFFFFF in 412,482 64x19
+  icon "" 476,444 64x64 #FFFFFF in 476,482 40x19
+  icon "" 348,512 64x64 #FFFFFF in 348,512 64x19
+  icon "" 412,493 64x64 #FFFFFF in 412,512 64x19
+  icon "" 476,474 64x64 #FFFFFF in 476,512 32x19
+  model -18,-7 166x3 at 602.2,509.148 153.6x25.6
+  model -1,-8 16x16 at 576.6,509.148 25.6x25.6
+  model -15,-8 16x16 at 755.8,509.148 25.6x25.6
+  model -1,-8 16x16 at 636.6,509.148 16x25.6
+  frame Option 306.4,537.183 481.4x30.47
+  icon "" 348,543 64x64 #FFFF1A in 348,543 64x19
+  icon "" 412,524 64x64 #FFFF1A in 412,543 64x19
+  icon "" 476,505 64x64 #FFFF1A in 476,543 64x19
   =2
-  model -15,-8 16x16 at 755.8,532 25.6x25.6 lit
-  =56
-  mouse on 4/16
+  model -15,-8 16x16 at 755.8,539.617 25.6x25.6 lit
+  =57
+  mouse on 4/17 "The formation your leader makes after leaving a station or logging in."
 > "on a slider"
-  =66
-  icon "" 348,535 64x64 #FFFFFF in 348,535 64x19
-  icon "" 412,516 64x64 #FFFFFF in 412,535 64x19
-  icon "" 476,497 64x64 #FFFFFF in 476,535 64x19
-  model -18,-7 166x3 at 602.2,532 153.6x25.6
-  model -1,-8 16x16 at 576.6,532 25.6x25.6
-  model -15,-8 16x16 at 755.8,532 25.6x25.6
-  model -1,-8 24.013x16 at 602.2,532 38.4x25.6
-  icon "" 313,570 64x64 #1AFF1A in 313,570 48x19
-  model -144,-101 16x16 at 312.8,598.909 25.6x25.6
-  icon "" 348,602 128x128 #FFFFFF in 348,602 128x19
-  icon "" 476,583 128x128 #FFFFFF in 476,602 81x19
-  model -144,-101 16x16 at 312.8,630.764 25.6x25.6
-  icon "" 348,634 128x128 #FFFFFF in 348,634 128x19
-  icon "" 476,615 128x128 #FFFFFF in 476,634 73x19
-  model -144,-101 16x16 at 312.8,662.618 25.6x25.6
-  icon "" 348,666 128x128 #FFFFFF in 348,666 128x19
-  icon "" 476,647 128x128 #FFFFFF in 476,666 91x19
-  frame Option 306.4,691.345 481.4x31.855
+  =69
+  icon "" 348,543 64x64 #FFFFFF in 348,543 64x19
+  icon "" 412,524 64x64 #FFFFFF in 412,543 64x19
+  icon "" 476,505 64x64 #FFFFFF in 476,543 64x19
+  model -18,-7 166x3 at 602.2,539.617 153.6x25.6
+  model -1,-8 16x16 at 576.6,539.617 25.6x25.6
+  model -15,-8 16x16 at 755.8,539.617 25.6x25.6
+  model -1,-8 24.013x16 at 602.2,539.617 38.4x25.6
+  icon "" 313,577 64x64 #1AFF1A in 313,577 48x19
+  model -144,-101 16x16 at 312.8,603.757 25.6x25.6
+  icon "" 348,607 128x128 #FFFFFF in 348,607 128x19
+  icon "" 476,588 128x128 #FFFFFF in 476,607 81x19
+  model -144,-101 16x16 at 312.8,634.226 25.6x25.6
+  icon "" 348,638 128x128 #FFFFFF in 348,638 128x19
+  icon "" 476,619 128x128 #FFFFFF in 476,638 73x19
+  model -144,-101 16x16 at 312.8,664.696 25.6x25.6
+  icon "" 348,668 128x128 #FFFFFF in 348,668 128x19
+  icon "" 476,649 128x128 #FFFFFF in 476,668 91x19
+  frame Option 306.4,692.73 481.4x30.47
   icon "" 348,698 64x64 #FFFF1A in 348,698 64x19
   icon "" 412,679 64x64 #FFFF1A in 412,698 64x19
   icon "" 476,660 64x64 #FFFF1A in 476,698 62x19
-  =42
-  mouse on 5/21
-* "the other way round" 129 #966e97f12438
-* "in a corner" 127 #6997648778fe
-* "in a corner" 127 #5f138a06d964
-- 1013 more #904428d45338
+  =43
+  mouse on 5/22 "How close this character walks behind your leader. Lower is closer."
+* "the other way round" 133 #b58b01625fd6
+* "in a corner" 131 #8cd397a38bf4
+* "in a corner" 131 #8c943388db63
+- 1041 more #5f6a346204e4
 --
 > "as it opens"
-  EnbOwnMultiboxMenu 300,319 299x418
-  frame Window 300,319 299x418 by 0.75
-  picture 44x17 #ba7585404225 305,330 44x17
-  picture 138x17 #312710e46cbc 321,348 138x17
-  picture 12x12 #3cd563eced50 477,350 12x12
-  picture 12x12 #936745a11411 579,350 12x12
-  picture 1x1 #4a784f46b2cc 489,351.5 90x9
-  picture 1x1 #078f1da391d6 489,351.5 90x1
-  picture 1x1 #078f1da391d6 489,359.5 90x1
-  picture 1x1 #078f1da391d6 489,351.5 1x9
-  picture 1x1 #078f1da391d6 578,351.5 1x9
-  picture 1x1 #ce18a308410d 489,351.5 45x9
-  picture 10x10 #0ac756de3ce9 308,369 10x10
-  picture 132x17 #81507c264a3c 321,366 132x17
-  picture 65x17 #6b21ea527da0 321,384 65x17
-  picture 12x12 #3cd563eced50 477,386 12x12
-  picture 12x12 #936745a11411 579,386 12x12
-  picture 1x1 #4a784f46b2cc 489,387.5 90x9
-  picture 1x1 #078f1da391d6 489,387.5 90x1
-  picture 1x1 #078f1da391d6 489,395.5 90x1
-  picture 1x1 #078f1da391d6 489,387.5 1x9
-  picture 1x1 #078f1da391d6 578,387.5 1x9
-  picture 1x1 #ce18a308410d 489,387.5 30x9
-  picture 10x10 #566c6448be15 308,405 10x10
-  picture 63x17 #50b2b504aa5b 321,402 63x17
-  picture 122x17 #93da7a4a8fbc 321,420 122x17
-  picture 12x12 #3cd563eced50 477,422 12x12
-  picture 12x12 #936745a11411 579,422 12x12
-  picture 1x1 #4a784f46b2cc 489,423.5 90x9
-  picture 1x1 #078f1da391d6 489,423.5 90x1
-  picture 1x1 #078f1da391d6 489,431.5 90x1
-  picture 1x1 #078f1da391d6 489,423.5 1x9
-  picture 1x1 #078f1da391d6 578,423.5 1x9
-  picture 1x1 #ce18a308410d 521,423.5 16x9
+  EnbOwnMultiboxMenu 300,301 299x436
+  frame Window 300,301 299x436 by 0.75
+  picture 44x17 #ba7585404225 305,312 44x17
+  picture 138x17 #312710e46cbc 321,330 138x17
+  picture 12x12 #3cd563eced50 477,332 12x12
+  picture 12x12 #936745a11411 579,332 12x12
+  picture 1x1 #4a784f46b2cc 489,333.5 90x9
+  picture 1x1 #078f1da391d6 489,333.5 90x1
+  picture 1x1 #078f1da391d6 489,341.5 90x1
+  picture 1x1 #078f1da391d6 489,333.5 1x9
+  picture 1x1 #078f1da391d6 578,333.5 1x9
+  picture 1x1 #ce18a308410d 489,333.5 45x9
+  picture 10x10 #0ac756de3ce9 308,351 10x10
+  picture 132x17 #81507c264a3c 321,348 132x17
+  picture 65x17 #6b21ea527da0 321,366 65x17
+  picture 12x12 #3cd563eced50 477,368 12x12
+  picture 12x12 #936745a11411 579,368 12x12
+  picture 1x1 #4a784f46b2cc 489,369.5 90x9
+  picture 1x1 #078f1da391d6 489,369.5 90x1
+  picture 1x1 #078f1da391d6 489,377.5 90x1
+  picture 1x1 #078f1da391d6 489,369.5 1x9
+  picture 1x1 #078f1da391d6 578,369.5 1x9
+  picture 1x1 #ce18a308410d 489,369.5 30x9
+  picture 10x10 #566c6448be15 308,387 10x10
+  picture 63x17 #50b2b504aa5b 321,384 63x17
+  picture 122x17 #93da7a4a8fbc 321,402 122x17
+  picture 12x12 #3cd563eced50 477,404 12x12
+  picture 12x12 #936745a11411 579,404 12x12
+  picture 1x1 #4a784f46b2cc 489,405.5 90x9
+  picture 1x1 #078f1da391d6 489,405.5 90x1
+  picture 1x1 #078f1da391d6 489,413.5 90x1
+  picture 1x1 #078f1da391d6 489,405.5 1x9
+  picture 1x1 #078f1da391d6 578,405.5 1x9
+  picture 1x1 #ce18a308410d 521,405.5 16x9
+  picture 10x10 #566c6448be15 308,423 10x10
+  picture 139x17 #7fe9a544dce5 321,420 139x17
   picture 10x10 #566c6448be15 308,441 10x10
   picture 133x17 #d945c7468432 321,438 133x17
   picture 10x10 #566c6448be15 308,459 10x10
@@ -1033,111 +1044,116 @@
   picture 1x1 #078f1da391d6 489,715.5 1x9
   picture 1x1 #078f1da391d6 578,715.5 1x9
   picture 1x1 #ce18a308410d 525,715.5 16x9
-  place 1/-1 300,319 299x418 None
-  place 6/1 304,347 291x18 None
-  place 3/1 477,350 12x12 None
-  place 4/1 579,350 12x12 None
-  place 5/1 489,351.5 90x9 None
-  place 2/2 304,365 291x18 None
-  place 6/3 304,383 291x18 None
-  place 3/3 477,386 12x12 None
-  place 4/3 579,386 12x12 None
-  place 5/3 489,387.5 90x9 None
-  place 2/4 304,401 291x18 None
-  place 6/5 304,419 291x18 None
-  place 3/5 477,422 12x12 None
-  place 4/5 579,422 12x12 None
-  place 5/5 489,423.5 90x9 None
-  place 2/6 304,437 291x18 None
-  place 2/7 304,455 291x18 None
-  place 2/9 304,493 291x18 None
-  place 2/10 304,511 291x18 None
-  place 2/11 304,529 291x18 None
-  place 2/12 304,547 291x18 None
-  place 2/13 304,565 291x18 None
-  place 2/14 304,583 291x18 None
-  place 6/15 304,601 291x18 None
-  place 3/15 477,604 12x12 None
-  place 4/15 579,604 12x12 None
-  place 5/15 489,605.5 90x9 None
-  place 6/16 304,619 291x18 None
-  place 3/16 477,622 12x12 None
-  place 4/16 579,622 12x12 None
-  place 5/16 489,623.5 90x9 None
-  place 2/18 304,657 291x18 None
-  place 2/19 304,675 291x18 None
-  place 2/20 304,693 291x18 None
-  place 6/21 304,711 291x18 None
-  place 3/21 477,714 12x12 None
-  place 4/21 579,714 12x12 None
-  place 5/21 489,715.5 90x9 None
+  place 1/-1 300,301 299x436 None
+  place 6/1 304,329 291x18 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 477,332 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 579,332 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 489,333.5 90x9 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 304,347 291x18 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 304,365 291x18 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 477,368 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 579,368 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 489,369.5 90x9 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 304,383 291x18 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 304,401 291x18 None
+  place 3/5 477,404 12x12 None
+  place 4/5 579,404 12x12 None
+  place 5/5 489,405.5 90x9 None
+  place 2/6 304,419 291x18 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 304,437 291x18 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 304,455 291x18 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 304,493 291x18 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 304,511 291x18 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 304,529 291x18 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 304,547 291x18 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 304,565 291x18 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 304,583 291x18 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 304,601 291x18 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 477,604 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 579,604 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 489,605.5 90x9 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 304,619 291x18 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 477,622 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 579,622 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 489,623.5 90x9 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 304,657 291x18 None "This character leaves the station when your leader does."
+  place 2/20 304,675 291x18 None "This character walks after your leader inside stations."
+  place 2/21 304,693 291x18 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 304,711 291x18 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 477,714 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 579,714 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 489,715.5 90x9 None "How close this character walks behind your leader. Lower is closer."
 - True
-- EnbUiRect(X 300, Y 319, Width 299, Height 418)
+- EnbUiRect(X 300, Y 301, Width 299, Height 436)
 - 1.1
-- ("as it opens", 83)
-- EnbUiRect(X 305, Y 330, Width 44, Height 17)
+- ("as it opens", 85)
+- EnbUiRect(X 305, Y 312, Width 44, Height 17)
 - 1.1
-- EnbUiRect(X 321, Y 348, Width 138, Height 17)
+- EnbUiRect(X 321, Y 330, Width 138, Height 17)
 - 1.1
-- EnbUiRect(X 477, Y 350, Width 12, Height 12)
+- EnbUiRect(X 477, Y 332, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 579, Y 350, Width 12, Height 12)
+- EnbUiRect(X 579, Y 332, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 489, Y 351.5, Width 90, Height 9)
+- EnbUiRect(X 489, Y 333.5, Width 90, Height 9)
 - 1.1
-- EnbUiRect(X 489, Y 351.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 333.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 359.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 341.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 351.5, Width 1, Height 9)
+- EnbUiRect(X 489, Y 333.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 578, Y 351.5, Width 1, Height 9)
+- EnbUiRect(X 578, Y 333.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 489, Y 351.5, Width 45, Height 9)
+- EnbUiRect(X 489, Y 333.5, Width 45, Height 9)
 - 1.1
-- EnbUiRect(X 308, Y 369, Width 10, Height 10)
+- EnbUiRect(X 308, Y 351, Width 10, Height 10)
 - 1.1
-- EnbUiRect(X 321, Y 366, Width 132, Height 17)
+- EnbUiRect(X 321, Y 348, Width 132, Height 17)
 - 1.1
-- EnbUiRect(X 321, Y 384, Width 65, Height 17)
+- EnbUiRect(X 321, Y 366, Width 65, Height 17)
 - 1.1
-- EnbUiRect(X 477, Y 386, Width 12, Height 12)
+- EnbUiRect(X 477, Y 368, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 579, Y 386, Width 12, Height 12)
+- EnbUiRect(X 579, Y 368, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 489, Y 387.5, Width 90, Height 9)
+- EnbUiRect(X 489, Y 369.5, Width 90, Height 9)
 - 1.1
-- EnbUiRect(X 489, Y 387.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 369.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 395.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 377.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 387.5, Width 1, Height 9)
+- EnbUiRect(X 489, Y 369.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 578, Y 387.5, Width 1, Height 9)
+- EnbUiRect(X 578, Y 369.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 489, Y 387.5, Width 30, Height 9)
+- EnbUiRect(X 489, Y 369.5, Width 30, Height 9)
 - 1.1
-- EnbUiRect(X 308, Y 405, Width 10, Height 10)
+- EnbUiRect(X 308, Y 387, Width 10, Height 10)
 - 1.1
-- EnbUiRect(X 321, Y 402, Width 63, Height 17)
+- EnbUiRect(X 321, Y 384, Width 63, Height 17)
 - 1.1
-- EnbUiRect(X 321, Y 420, Width 122, Height 17)
+- EnbUiRect(X 321, Y 402, Width 122, Height 17)
 - 1.1
-- EnbUiRect(X 477, Y 422, Width 12, Height 12)
+- EnbUiRect(X 477, Y 404, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 579, Y 422, Width 12, Height 12)
+- EnbUiRect(X 579, Y 404, Width 12, Height 12)
 - 1.1
-- EnbUiRect(X 489, Y 423.5, Width 90, Height 9)
+- EnbUiRect(X 489, Y 405.5, Width 90, Height 9)
 - 1.1
-- EnbUiRect(X 489, Y 423.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 405.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 431.5, Width 90, Height 1)
+- EnbUiRect(X 489, Y 413.5, Width 90, Height 1)
 - 1.1
-- EnbUiRect(X 489, Y 423.5, Width 1, Height 9)
+- EnbUiRect(X 489, Y 405.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 578, Y 423.5, Width 1, Height 9)
+- EnbUiRect(X 578, Y 405.5, Width 1, Height 9)
 - 1.1
-- EnbUiRect(X 521, Y 423.5, Width 16, Height 9)
+- EnbUiRect(X 521, Y 405.5, Width 16, Height 9)
+- 1.1
+- EnbUiRect(X 308, Y 423, Width 10, Height 10)
+- 1.1
+- EnbUiRect(X 321, Y 420, Width 139, Height 17)
 - 1.1
 - EnbUiRect(X 308, Y 441, Width 10, Height 10)
 - 1.1
@@ -1147,12 +1163,8 @@
 - 1.1
 - EnbUiRect(X 321, Y 456, Width 136, Height 17)
 - 1.1
-- EnbUiRect(X 305, Y 476, Width 35, Height 17)
-- 1.1
-- EnbUiRect(X 308, Y 497, Width 10, Height 10)
-- 1.1
 > "on a switch"
-  =43
+  =45
   picture 1x1 #6ed280cc99e3 304,529 291x18
   picture 10x10 #aef4924f33d4 308,533 10x10
   picture 146x17 #9ed943debfe1 321,530 146x17
@@ -1196,47 +1208,48 @@
   picture 1x1 #078f1da391d6 489,715.5 1x9
   picture 1x1 #078f1da391d6 578,715.5 1x9
   picture 1x1 #ce18a308410d 525,715.5 16x9
-  place 1/-1 300,319 299x418 None
-  place 6/1 304,347 291x18 None
-  place 3/1 477,350 12x12 None
-  place 4/1 579,350 12x12 None
-  place 5/1 489,351.5 90x9 None
-  place 2/2 304,365 291x18 None
-  place 6/3 304,383 291x18 None
-  place 3/3 477,386 12x12 None
-  place 4/3 579,386 12x12 None
-  place 5/3 489,387.5 90x9 None
-  place 2/4 304,401 291x18 None
-  place 6/5 304,419 291x18 None
-  place 3/5 477,422 12x12 None
-  place 4/5 579,422 12x12 None
-  place 5/5 489,423.5 90x9 None
-  place 2/6 304,437 291x18 None
-  place 2/7 304,455 291x18 None
-  place 2/9 304,493 291x18 None
-  place 2/10 304,511 291x18 None
-  place 2/11 304,529 291x18 None
-  place 2/12 304,547 291x18 None
-  place 2/13 304,565 291x18 None
-  place 2/14 304,583 291x18 None
-  place 6/15 304,601 291x18 None
-  place 3/15 477,604 12x12 None
-  place 4/15 579,604 12x12 None
-  place 5/15 489,605.5 90x9 None
-  place 6/16 304,619 291x18 None
-  place 3/16 477,622 12x12 None
-  place 4/16 579,622 12x12 None
-  place 5/16 489,623.5 90x9 None
-  place 2/18 304,657 291x18 None
-  place 2/19 304,675 291x18 None
-  place 2/20 304,693 291x18 None
-  place 6/21 304,711 291x18 None
-  place 3/21 477,714 12x12 None
-  place 4/21 579,714 12x12 None
-  place 5/21 489,715.5 90x9 None
-  mouse on 2/11
+  place 1/-1 300,301 299x436 None
+  place 6/1 304,329 291x18 None "a text of 143 #0c1e8c2315fa"
+  place 3/1 477,332 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 4/1 579,332 12x12 None "a text of 143 #0c1e8c2315fa"
+  place 5/1 489,333.5 90x9 None "a text of 143 #0c1e8c2315fa"
+  place 2/2 304,347 291x18 None "A list of your characters and where they are, with buttons to start and invite them."
+  place 6/3 304,365 291x18 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 3/3 477,368 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 4/3 579,368 12x12 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 5/3 489,369.5 90x9 None "Which of your saved groups the panel shows. This does not start anyone."
+  place 2/4 304,383 291x18 None "Shows this character large and the others as small pictures. Click a picture to switch."
+  place 6/5 304,401 291x18 None
+  place 3/5 477,404 12x12 None
+  place 4/5 579,404 12x12 None
+  place 5/5 489,405.5 90x9 None
+  place 2/6 304,419 291x18 None "In space the small pictures show only space and the ship. The interface comes back by itself for 5 seconds when something opens, a private message arrives or the hull is hit, and as long as a question or a trade waits for you."
+  place 2/7 304,437 291x18 None "Shows all your characters as one on Discord. Turn it on for each of them."
+  place 2/8 304,455 291x18 None "Invites all your characters into a group once they are in the game. Set it on the one that starts the group."
+  place 2/10 304,493 291x18 None "This character takes the same target as your leader. They have to fly in a formation."
+  place 2/11 304,511 291x18 None "This character fires all weapons when your leader does. They have to fly in a formation."
+  place 2/12 304,529 291x18 None "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
+  place 2/13 304,547 291x18 None "This character goes through wormholes with your leader, and opens them if it has the skill."
+  place 2/14 304,565 291x18 None "Your leader can mine with this character's prospecting skill, from its own screen. Turn it on for both."
+  place 2/15 304,583 291x18 None "Shows the reactor energy of your other characters in the group frame. Turn it on for each of them."
+  place 6/16 304,601 291x18 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 3/16 477,604 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 4/16 579,604 12x12 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 5/16 489,605.5 90x9 None "How many round buttons your other characters get in the group frame. Put one of their shortcuts in each and use it from here. Only for the leader."
+  place 6/17 304,619 291x18 None "The formation your leader makes after leaving a station or logging in."
+  place 3/17 477,622 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 4/17 579,622 12x12 None "The formation your leader makes after leaving a station or logging in."
+  place 5/17 489,623.5 90x9 None "The formation your leader makes after leaving a station or logging in."
+  place 2/19 304,657 291x18 None "This character leaves the station when your leader does."
+  place 2/20 304,675 291x18 None "This character walks after your leader inside stations."
+  place 2/21 304,693 291x18 None "This character arrives in the station at the same spot as your leader."
+  place 6/22 304,711 291x18 None "How close this character walks behind your leader. Lower is closer."
+  place 3/22 477,714 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 4/22 579,714 12x12 None "How close this character walks behind your leader. Lower is closer."
+  place 5/22 489,715.5 90x9 None "How close this character walks behind your leader. Lower is closer."
+  mouse on 2/12 "This character docks and lands with your leader. They have to fly in a formation; the leader goes in last."
 > "on an arrow"
-  =43
+  =45
   picture 10x10 #566c6448be15 308,533 10x10
   picture 146x17 #3fe466ef46be 321,530 146x17
   picture 10x10 #566c6448be15 308,551 10x10
@@ -1260,10 +1273,10 @@
   picture 12x12 #a1b8914dc7d1 579,622 12x12
   =5
   picture 1x1 #14d3fd2c4afb 489,623.5 22x9
-  =54
-  mouse on 4/16
+  =55
+  mouse on 4/17 "The formation your leader makes after leaving a station or logging in."
 > "on a slider"
-  =60
+  =62
   picture 133x17 #da70a6d6da45 321,620 133x17
   picture 12x12 #3cd563eced50 477,622 12x12
   picture 12x12 #936745a11411 579,622 12x12
@@ -1284,9 +1297,9 @@
   picture 128x17 #8bc1447255b8 321,712 128x17
   =7
   picture 1x1 #14d3fd2c4afb 525,715.5 16x9
-  =38
-  mouse on 5/21
-* "the other way round" 125 #1c62ebb2b415
-* "in a corner" 123 #c7065f701a28
-* "in a corner" 123 #84a37e401f67
-- 1118 more #9ad819369703
+  =39
+  mouse on 5/22 "How close this character walks behind your leader. Lower is closer."
+* "the other way round" 128 #39f75a305fc2
+* "in a corner" 126 #67eb4ea3606b
+* "in a corner" 126 #2749e1f88694
+- 1146 more #b4730cb76bec

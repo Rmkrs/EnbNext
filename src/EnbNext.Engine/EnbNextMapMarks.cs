@@ -27,7 +27,23 @@ internal sealed class EnbNextMapMarks
     internal const string AddTip = "Add Map Marker\nClick, then click the map to place a marker.\nLeft-click a marker to point the waypoint arrow at it;\nclick it again to clear the arrow.\nRight-click a marker to edit or delete it.";
 
     /// <summary>One of them. <see cref="Under"/> is said below it while the mouse is on it.</summary>
-    internal readonly record struct Mark(Guid Id, Vector3 Place, string Name, string Under, bool IsActive);
+    internal readonly record struct Mark(Guid Id, Vector3 Place, string Name, string Under, bool IsActive, EnbRgb Colour = default, bool IsAvoided = false, float Size = EnbWarpPlanner.Berth);
+
+    /// <summary>A marker without a color of its own.</summary>
+    internal static readonly EnbRgb Usual = new(1, 140 / 255f, 26 / 255f);
+    internal static EnbRgb ColourOf(EnbMapNote note) => note.Color is { } code && EnbOwnColour.Read(code) is { } its ? its : Usual;
+
+    /// <summary>The names of the markers stand on the map all the time, not only under the mouse.</summary>
+    public bool ShowsNames
+    {
+        get;
+        set
+        {
+            if (field == value) return;
+            field = value;
+            Version++;
+        }
+    } = true;
 
     private readonly EnbNextWaypoints _own;
     private readonly EnbSClient _client;
@@ -89,9 +105,65 @@ internal sealed class EnbNextMapMarks
         if (sector == 0) return;
         if (_own.ShowsArrow && book.Active is { NoteId: null } pin && pin.Sector == sector)
             _marks.Add(new(Pin, pin.Position, pin.Label.Length > 0 ? pin.Label : "Waypoint", _own.ShowsMarkers ? "Right-click to save as marker" : "", false));
-        if (!_own.ShowsMarkers) return;
+        // One that is avoided stands there without the option too, or nobody would see what a warp keeps away from.
         foreach (var note in book.Notes)
-            if (note.Sector == sector) _marks.Add(new(note.Id, note.Position, note.Name, note.Note, _own.ShowsArrow && book.Active?.NoteId == note.Id));
+            if (note.Sector == sector && (_own.ShowsMarkers || note.Avoid)) _marks.Add(new(note.Id, note.Position, note.Name, note.Note, _own.ShowsArrow && book.Active?.NoteId == note.Id, ColourOf(note), note.Avoid, EnbWarpPlanner.SizeOf(note.AvoidSize)));
+    }
+
+    // ---- those a warp keeps away from
+
+    private readonly List<EnbAvoidedPlace> _avoided = [];
+    private (ImmutableList<EnbMapNote>? Notes, uint Sector) _avoidedOf;
+    private int _avoidedVersion;
+
+    /// <summary>The markers of this sector that the player avoids, whether markers are shown or not.</summary>
+    internal IReadOnlyList<EnbAvoidedPlace> Avoided
+    {
+        get
+        {
+            var (notes, sector) = (_own.Book.Notes, Sector ?? 0);
+            if (ReferenceEquals(notes, _avoidedOf.Notes) && sector == _avoidedOf.Sector) return _avoided;
+            _avoidedOf = (notes, sector);
+            int count = 0;
+            bool same = true;
+            foreach (var note in notes)
+                if (note.Avoid && note.Sector == sector) same &= count < _avoided.Count && _avoided[count++] == PlaceOf(note);
+            if (same && count == _avoided.Count) return _avoided;
+            _avoided.Clear();
+            foreach (var note in notes) if (note.Avoid && note.Sector == sector) _avoided.Add(PlaceOf(note));
+            _avoidedVersion++;
+            return _avoided;
+        }
+    }
+
+    private static EnbAvoidedPlace PlaceOf(EnbMapNote note) => new(note.Position, true, EnbWarpPlanner.SizeOf(note.AvoidSize));
+
+    /// <summary>Another size for the avoided marker the mouse is on. False: it is on none.</summary>
+    internal bool Resize(float by)
+    {
+        if (Hovered is not { } id || _own.Book.Notes.Find(n => n.Id == id) is not { Avoid: true }) return false;
+        Look();
+        if (_own.Book.Notes.Find(n => n.Id == id) is not { Avoid: true } note) return false;
+        float size = EnbWarpPlanner.SizeOf(EnbWarpPlanner.SizeOf(note.AvoidSize) + by);
+        if (size != note.AvoidSize) _own.Book.Update(note with { AvoidSize = size });
+        return true;
+    }
+
+    /// <summary>What another client has changed since is read.</summary>
+    internal void Look() => _own.Book.Look?.Invoke();
+
+    /// <summary>Another number when they are others.</summary>
+    internal int AvoidedVersion => Avoided is null ? 0 : _avoidedVersion;
+
+    /// <summary>Avoids the marker the mouse is on, or not any more. False: it is on none.</summary>
+    internal bool ToggleAvoided()
+    {
+        if (Hovered is not { } id || id == Pin) return false;
+        Look();
+        if (_own.Book.Notes.Find(n => n.Id == id) is not { } note) return false;
+        _own.Book.Update(note with { Avoid = !note.Avoid });
+        EnbRslSoundSystem.LoadAudioResource("TextClick01.wav"u8, 2);
+        return true;
     }
 
     /// <summary>The mouse is at this place of the map, whose units are so many of space, or not on it.</summary>
@@ -157,11 +229,16 @@ internal sealed class EnbNextMapMarks
 
     private static void Sound() => EnbRslSoundSystem.LoadAudioResource("TextClick03.wav"u8, 2);
 
-    internal static EnbRgb ColourOf(in Mark mark, bool hovered) => hovered ? new(1, .95f, .3f) : mark.Id == Pin ? new(.4f, .85f, 1) : mark.IsActive ? new(.3f, 1, .3f) : new(1, .55f, .1f);
+    /// <summary>Of its name. A marker keeps its color; under the mouse its name is white.</summary>
+    internal static EnbRgb ColourOf(in Mark mark, bool hovered) => mark.Id == Pin ? hovered ? new(1, .95f, .3f) : new(.4f, .85f, 1) : hovered ? new(1, 1, 1) : mark.Colour;
 
     internal static EnbTextureImage PictureOf(in Mark mark, bool hovered)
         => mark.Id == Pin ? EnbModernIcons.MapPin(hovered ? new(1, 242 / 255f, 77 / 255f) : new(.4f, 217 / 255f, 1))
-            : EnbModernIcons.MapNote(hovered ? new(1, 242 / 255f, 77 / 255f) : mark.IsActive ? new(77 / 255f, 1, 77 / 255f) : new(1, 140 / 255f, 26 / 255f));
+            : EnbModernIcons.MapNote(mark.Colour);
+
+    /// <summary>Round a marker: green while the arrow points to it, else white under the mouse; none otherwise.</summary>
+    internal static EnbTextureImage? RingOf(in Mark mark, bool hovered)
+        => mark.Id == Pin ? null : mark.IsActive ? EnbModernIcons.MapRing(new(77 / 255f, 1, 77 / 255f)) : hovered ? EnbModernIcons.MapRing(new(1, 1, 1)) : null;
 }
 
 /// <summary>Not in the original client: a marker as it is written or changed, behind the dialog that shows it.</summary>
@@ -196,7 +273,7 @@ internal sealed class EnbNextMarkerEdit(EnbNextWaypoints own)
     public void Close() => IsOpen = false;
 
     /// <summary>It is kept, and with <paramref name="waypoint"/> the arrow points to it.</summary>
-    public void Save(string name, string note, bool waypoint)
+    public void Save(string name, string note, bool waypoint, string? color = null)
     {
         if (!IsOpen) return;
         IsOpen = false;
@@ -204,10 +281,10 @@ internal sealed class EnbNextMarkerEdit(EnbNextWaypoints own)
         EnbMapNote kept;
         if (Known is { } known && book.Notes.Find(n => n.Id == known.Id) is { } old)
         {
-            book.Update(old with { Name = name, Note = note });
+            book.Update(old with { Name = name, Note = note, Color = color });
             kept = book.Notes.Find(n => n.Id == old.Id)!;
         }
-        else kept = book.Add(Sector, SectorName, Position, name, note);
+        else kept = book.Add(Sector, SectorName, Position, name, note, color);
         if (waypoint || FromWaypoint) book.Activate(kept);
     }
 
@@ -223,7 +300,14 @@ internal sealed class EnbNextMarkerEdit(EnbNextWaypoints own)
 internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
 {
     internal const int NameLength = 32, NoteLength = 80;
-    internal const int Save = 1, Waypoint = 2, Delete = 3, Cancel = 4, All = 5;
+    internal const int Save = 1, Waypoint = 2, Delete = 3, Cancel = 4, All = 5, Swatch = 6, More = 7, Disc = 8, Bright = 9;
+
+    /// <summary>The colors that one click chooses; the first is that of a marker without one.</summary>
+    internal static readonly EnbRgb[] Swatches =
+        [EnbNextMapMarks.Usual, new(1, .87f, .2f), new(.4f, .93f, .4f), new(.33f, .87f, 1), new(.4f, .53f, 1), new(.8f, .47f, 1), new(1, .47f, .8f), new(1, .27f, .2f), new(.93f, .93f, .93f)];
+    private readonly EnbOwnWheel _wheel = new();
+    private EnbRgb _colour = EnbNextMapMarks.Usual;
+    private bool _wheelIsOpen;
 
     private static readonly EnbRgb s_white = new(1, 1, 1), s_yellow = new(1, 1, .1f), s_green = new(.1f, 1, .1f), s_grey = new(.7f, .7f, .7f);
     private readonly EnbNextMarkerEdit _edit;
@@ -274,6 +358,8 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
         _opened = _edit.Opened;
         NameLine.Editor.Text = _edit.FirstName;
         NoteLine.Editor.Text = _edit.Known?.Note ?? "";
+        _colour = _edit.Known is { } known ? EnbNextMapMarks.ColourOf(known) : EnbNextMapMarks.Usual;
+        _wheelIsOpen = false;
         NameLine.Editor.CaretIndex = NameLine.Text.Length;
         NoteLine.Editor.CaretIndex = NoteLine.Text.Length;
         Open();
@@ -284,7 +370,7 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
 
     private void Keep(bool waypoint)
     {
-        _edit.Save(NameLine.Text, NoteLine.Text, waypoint);
+        _edit.Save(NameLine.Text, NoteLine.Text, waypoint, EnbOwnColour.Code(_colour) is var code && code != EnbOwnColour.Code(EnbNextMapMarks.Usual) ? code : null);
         Close();
     }
 
@@ -305,8 +391,8 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
         double wide = 0;
         for (int i = 0; i < count; i++) wide = Math.Max(wide, Wide(CaptionOf(buttons[i])));
         wide = Math.Max(54 * kx, wide + 14 * kx);
-        double captions = Math.Max(Wide("Name"), Wide("Note")) + 6 * kx, all = count * (wide + gap) - gap;
-        double width = Math.Max(Math.Max(260 * kx, Wide(_edit.Where) + pad * 2), all + pad * 2), height = pad * 2 + row * 5 + gap * 4;
+        double captions = Math.Max(Wide("Color"), Math.Max(Wide("Name"), Wide("Note"))) + 6 * kx, all = count * (wide + gap) - gap;
+        double width = Math.Max(Math.Max(260 * kx, Wide(_edit.Where) + pad * 2), all + pad * 2), across = 84 * ky, height = pad * 2 + row * 6 + gap * 5 + (_wheelIsOpen ? across + row + gap * 2 : 0);
         Bounds = new(Math.Round((Desk.Size.Width - width) / 2), Math.Round(Desk.Size.Height * .42 - height / 2), width, height);
         // Nothing behind it is pressed.
         Place(All, 0, new(0, 0, Desk.Size.Width, Desk.Size.Height));
@@ -319,7 +405,18 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
         Field("Name", NameLine, 0, new(left, y, inner, row), captions, kx);
         y += row + gap;
         Field("Note", NoteLine, 1, new(left, y, inner, row), captions, kx);
-        y += row + gap * 2;
+        y += row + gap;
+        Colours(new(left, y, inner, row), captions, kx, ky);
+        y += row + gap;
+        if (_wheelIsOpen)
+        {
+            _wheel.Disc = new(Snap(Bounds.Center.X - across / 2), Snap(y), Math.Round(across * Desk.Scale) / Desk.Scale, Math.Round(across * Desk.Scale) / Desk.Scale);
+            _wheel.Bar = new(_wheel.Disc.X, _wheel.Disc.Bottom + gap, _wheel.Disc.Width, row);
+            ShowWheel(_wheel, Disc, Bright, ky * 480 / 1080);
+            y += across + row + gap * 2;
+        }
+
+        y += gap;
         double x = Bounds.X + (width - all) / 2;
         for (int i = 0; i < count; i++)
         {
@@ -329,6 +426,53 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
             Frame(EnbOwnFrameKind.Option, place, buttons[i]);
             Say(caption, place.Center.X - Wide(caption) / 2, place, Hover.Part == buttons[i] ? s_yellow : s_white);
         }
+    }
+
+    private void Colours(EnbUiRect row, double captions, double kx, double ky)
+    {
+        Say("Color", row.X, row, s_white);
+        double side = Math.Round(12 * ky * Desk.Scale) / Desk.Scale, step = side + 5 * ky, x = row.X + captions, more = Wide("More...") + 12 * kx, rim = Math.Max(1, Math.Round(1.2 * ky * Desk.Scale)) / Desk.Scale;
+        bool any = false;
+        for (int i = 0; i < Swatches.Length; i++)
+        {
+            bool chosen = EnbOwnColour.Code(_colour) == EnbOwnColour.Code(Swatches[i]);
+            any |= chosen;
+            One(Swatches[i], chosen, Hover == (Swatch, i), new(Snap(x + i * step), Snap(row.Center.Y - side / 2), side, side));
+            Place(Swatch, i, new(x + i * step - 2 * ky, row.Y, step, row.Height));
+        }
+
+        // What the wheel has given stands beside them.
+        if (!any) One(_colour, true, false, new(Snap(x + Swatches.Length * step), Snap(row.Center.Y - side / 2), side, side));
+        var button = new EnbUiRect(row.Right - more, row.Y, more, row.Height);
+        Frame(EnbOwnFrameKind.Option, button, More);
+        Say("More...", button.Center.X - Wide("More...") / 2, button, _wheelIsOpen || Hover.Part == More ? s_yellow : s_white);
+
+        void One(EnbRgb colour, bool chosen, bool hot, EnbUiRect at)
+        {
+            double wide = chosen ? rim * 2 : rim;
+            Picture(EnbModernIcons.Fill(chosen ? new(1, 1, 1) : hot ? new(1, 1, .5f) : new(.1f, .1f, .15f), 255), new(at.X - wide, at.Y - wide, at.Width + wide * 2, at.Height + wide * 2));
+            if (chosen) Picture(EnbModernIcons.Fill(new(0, 0, 0), 255), new(at.X - rim, at.Y - rim, at.Width + rim * 2, at.Height + rim * 2));
+            Picture(EnbModernIcons.Fill(colour, 255), at);
+        }
+    }
+
+    protected override void Down(int part, int index, bool right)
+    {
+        if (!right) Choose(part, PressPoint);
+    }
+
+    protected override void Dragged(int part, int index, EnbUiPoint from, EnbUiPoint to)
+    {
+        if (!PressedRight) Choose(part, to);
+    }
+
+    private void Choose(int part, EnbUiPoint at)
+    {
+        if (part == Disc) _wheel.Colour = _wheel.OnDisc(at);
+        else if (part == Bright) _wheel.Colour = _wheel.OnBar(at);
+        else return;
+        _colour = _wheel.Colour.Rgb;
+        Dirty();
     }
 
     private void Field(string caption, EnbOwnTextBox line, int index, EnbUiRect row, double captions, double kx)
@@ -367,6 +511,16 @@ internal sealed class EnbOwnMarkerDialog : EnbOwnRetailWindow, IDisposable
                 Close();
                 break;
             case Cancel: Close(); break;
+            case Swatch:
+                _colour = Swatches[index];
+                _wheel.Colour = _wheel.Colour.At(_colour);
+                Dirty();
+                break;
+            case More:
+                _wheelIsOpen = !_wheelIsOpen;
+                _wheel.Colour = _wheel.Colour.At(_colour);
+                Dirty();
+                break;
         }
     }
 

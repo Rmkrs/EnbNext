@@ -88,7 +88,7 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
         Assert.True(idle.Length == 0, "named here without need:\n" + idle);
     }
 
-    private static readonly EnbQualityOfLifeOptions s_modern = new(ModernUi: true, WaypointArrow: true, MissionTracker: true);
+    private static readonly EnbQualityOfLifeOptions s_modern = new(ModernUi: true, WaypointArrow: true, MissionTracker: true, Clock: true, ClockSeconds: true, ClockDate: true, Stopwatch: true);
 
     internal static EnbSClient Enters(Whole client)
     {
@@ -167,9 +167,19 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
             Assert.Same(modern, things.Modern);
             Assert.Equal((15d, !s_modern.ChatTimes, true, true), (modern.Chat.TextSize, modern.Chat.Times, modern.Chat.Local.StaysWithEscape, modern.Loot.OffersAll));
             Assert.Same(client.Own.Box, modern.Loot.Others);
+            var player = things.Play.Music.Player;
+            if (round == 0)
+            {
+                things.Play.Music.MakeRadio = static () => new NextRadioFake();
+                player.Listen(new(Guid.NewGuid(), "One", "http://one/"));
+                player.Paused = true;
+            }
+
             client.Host.Window.Change(static p => p with { QualityOfLife = s_modern with { ModernUi = false } });
             for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
             Assert.Null(things.Modern);
+            Assert.Null(player.Station); // its window is gone, and the game's music comes back
+            Assert.False(player.Paused);
             Assert.Empty(modern.Chat.Windows);
             Assert.Empty(things.Desk.Followers);
             same = round >= 3 && round % 2 == 1 && Blocks == before;
@@ -284,7 +294,7 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
     [InstalledRetailFact(windowsOnly: true)]
     public void EachWindowHasItsPlaceInTheChoices() => EnbHostLoopTests.Alone(server =>
     {
-        string[] elsewhere = ["Abilities", "ActionBar", "Buttons", "Chat", "ChatDialog", "ChatReplies", "Circle", "ClassicCircles", "Details", "Dragged", "DraggedShortcut", "Edit mode", "Engine", "Experience", "FinderList", "Group", "GuildQuestion", "GuildTexts", "HowMany", "MapMarker", "Menu", "Multibox", "Player", "Question", "Quit", "Target", "TargetButtons", "Tooltip"];
+        string[] elsewhere = ["Abilities", "ActionBar", "Buttons", "Chat", "ChatDialog", "ChatReplies", "Circle", "ClassicCircles", "Details", "Dragged", "DraggedShortcut", "Edit mode", "Engine", "Experience", "FinderList", "FrameRate", "Group", "GuildQuestion", "GuildTexts", "HowMany", "MapMarker", "Menu", "Multibox", "Player", "Question", "Quit", "Target", "TargetButtons", "Tooltip"];
         using var client = new Whole(_root, server, choices: s_modern);
         Enters(client);
         var places = client.Own.Things!.Desk.Places!;
@@ -298,6 +308,7 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
             else Assert.Equal(new(at, at / 2), there);
             if (places.SizeOf(name) is null) places.Resized(name, new(300 + at, 200));
             if (name is "Local" or "LocalStation" or "Wiki" or "Database" or "Map" or "Galaxy" or "Items") Assert.Equal(new(300 + at, 200), places.SizeOf(name));
+            if (name is "Clock" or "Stopwatch") Assert.Equal(new(300 + at, 300 + at), places.SizeOf(name)); // one number
         }
 
         output.WriteLine(string.Join(" ", without.Order(StringComparer.Ordinal)));
@@ -312,6 +323,106 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
         Assert.Equal((true, .5, 3), (kept.ModernLocalOpen, kept.ModernLocalOpacity, kept.ModernLocalColumns));
         Assert.True(client.Host.Turn());
         Assert.Contains("\"ModernLocalOpacity\":0.5", File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", ""));
+    });
+
+    /// <summary>Which windows have the gear; the others stay as solid as they are. What was chosen for their backgrounds is there again, and what is for all is Local's too, which keeps it with its own choices.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBackgroundsAreKept() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: s_modern);
+        client.Host.Window.Change(static p => p with { ModernBackgrounds = new() { ["Skills"] = .25, ["*"] = .6 }, ModernLocalOpacity = .1 });
+        Enters(client);
+        var desk = client.Own.Things!.Desk;
+        var local = client.Own.Things.Modern!.Chat.Local;
+        Assert.Equal((.25, .6, .1), (desk.Grounds.Of("Skills"), desk.Grounds.Of("Inventory"), local.Opacity));
+        var has = typeof(EnbOwnWindow).GetProperty("HasSettings", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        string gears = string.Join(' ', Reach(client.Own).OfType<EnbOwnWindow>().Where(w => (bool)has.GetValue(w)!).Select(static w => w.Name).Distinct().Order(StringComparer.Ordinal));
+        output.WriteLine(gears);
+        Assert.Equal("Clock Commands Database Details Equipment Factions Finder FinderList Friends Galaxy Guild GuildTexts Inventory Items Local Log Loot Map Meter Missions Music Options Skills StationMap Stopwatch Talk Terminal Trade Vault Vendor Wiki", gears);
+
+        desk.Grounds.SetAll(.3);
+        Assert.Equal((.3, .3, .3), (desk.Grounds.Of("Skills"), desk.Grounds.Of("Inventory"), local.Opacity));
+        Assert.Equal(.59, client.Own.Things.Modern.Chat.Maps.Sector.Solid);
+        Assert.True(client.Host.Turn());
+        string file = File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Replace(" ", "");
+        Assert.Contains("\"ModernBackgrounds\":{\"*\":0.3}", file.Replace("\r", "").Replace("\n", ""));
+        Assert.Contains("\"ModernLocalOpacity\":0.3", file);
+    });
+
+    /// <summary>Two clients of the player: what one chooses for a window is seen in the other, and "Use for all windows" in one leaves nothing of what the other has chosen, and is seen there too, in "Local" as well. The details of an item keep what was chosen for them, also by the other client.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBackgroundsOfTwoClients() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: s_modern);
+        Enters(client);
+        var desk = client.Own.Things!.Desk;
+        string path = Path.Combine(client.Folder, "startup.json");
+        string File_()
+        {
+            try { return string.Join(' ', (System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!["ModernBackgrounds"] as System.Text.Json.Nodes.JsonObject ?? []).Select(static p => p.Key + "=" + p.Value)); }
+            catch (IOException) { return "held"; }
+        }
+
+        void Other(Action<Dictionary<string, double>> change)
+        {
+            var file = new EnbStartupPreferencesFile(path, static _ => { });
+            var kept = file.Read();
+            Dictionary<string, double> all = new(kept.ModernBackgrounds ?? []);
+            change(all);
+            Assert.True(file.Write(kept with { ModernBackgrounds = all }));
+        }
+
+        desk.Grounds.Set("Skills", .5);
+        desk.Grounds.Keep("Skills");
+        client.Until(() => File_() == "Skills=0.5", "the one of this client");
+        Other(static all => all["Inventory"] = .3);
+        client.Until(() => desk.Grounds.Of("Inventory") == .3, "the other one's here");
+        Assert.Equal(.5, desk.Grounds.Of("Skills"));
+        // While a gear is open here the desk waits with what the other one chooses, and what is kept behind it takes nothing of that away.
+        desk.SettingsOf = client.Own.Things.Modern!.Hold;
+        Other(static all => all["Inventory"] = .4);
+        client.Until(() => client.Host.Window.Preferences.ModernBackgrounds!["Inventory"] == .4, "the other one's in the choices");
+        Assert.Equal(.3, desk.Grounds.Of("Inventory"));
+        desk.Grounds.Set("Skills", .1);
+        desk.Grounds.Keep("Skills");
+        client.Until(() => File_() == "Skills=0.1 Inventory=0.4", "both");
+        desk.SettingsOf = null;
+        client.Until(() => desk.Grounds.Of("Inventory") == .4, "the other one's here behind it");
+        // Both choose for one window, the other one later, and for a second window too: the later one counts.
+        desk.Grounds.Set("Skills", .15);
+        desk.Grounds.Keep("Skills");
+        client.Until(() => File_().Contains("Skills=0.15", StringComparison.Ordinal), "this client's");
+        Other(static all => (all["Skills"], all["Inventory"]) = (.9, .8));
+        client.Until(() => desk.Grounds.Of("Inventory") == .8 && desk.Grounds.Of("Skills") == .9, "the later ones");
+        for (int i = 0; i < 50; i++) Assert.True(client.Host.Turn());
+        Assert.Equal("Skills=0.9 Inventory=0.8", File_());
+        // The other one sees what is chosen here and puts it back at once: that is a choice too.
+        desk.Grounds.Set("Skills", .45);
+        desk.Grounds.Keep("Skills");
+        client.Until(() => File_().Contains("Skills=0.45", StringComparison.Ordinal), "this client's again");
+        for (var since = System.Diagnostics.Stopwatch.StartNew(); since.ElapsedMilliseconds < 1200;) Assert.True(client.Host.Turn());
+        Other(static all => all["Skills"] = .9);
+        client.Until(() => desk.Grounds.Of("Skills") == .9, "put back");
+        desk.Grounds.SetAll(.7);
+        client.Until(() => File_() == "*=0.7", "one for all");
+        Other(static all =>
+        {
+            all.Clear();
+            all["*"] = .2;
+        });
+        client.Until(() => desk.Grounds.Of("Skills") == .2, "the other one's for all");
+        Assert.Equal(.2, client.Own.Things.Modern!.Chat.Local.Opacity);
+        Assert.Equal(.2, client.Host.Window.Preferences.ModernLocalOpacity);
+        for (int i = 0; i < 50; i++) Assert.True(client.Host.Turn());
+        Assert.Equal("*=0.2", File_());
+        Assert.Equal((1, .2), (desk.Grounds.Of("Details"), desk.Grounds.Of("Vault")));
+        desk.SettingsOf = client.Own.Things.Modern.Hold;
+        Other(static all => all["Details"] = .35);
+        client.Until(() => client.Host.Window.Preferences.ModernBackgrounds!.ContainsKey("Details"), "the other one's details");
+        desk.Grounds.SetAll(.6);
+        desk.SettingsOf = null;
+        client.Until(() => File_() == "*=0.6 Details=0.35", "one for all but them");
+        Assert.Equal((.35, .6), (desk.Grounds.Of("Details"), desk.Grounds.Of("Vault")));
     });
 
     /// <summary>Who has only the old choice of the maps, see-through or not, sees the same as before. The older versions read what the slider has set as that choice, and what they set counts here.</summary>
@@ -391,10 +502,10 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
         var map = client.Own.Things!.Modern!.Chat.Maps.Galaxy;
         for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
         map.Want(true);
-        client.Until(() => map.IsOpen && map.Hits.Any(static h => h.Part == EnbOwnMap.Background), "the map");
+        client.Until(() => map.IsOpen && map.Hits.Any(static h => h.Part == EnbOwnWindow.Gear), "the map");
         void Mouse(SDL.SDL_EventType type, double part)
         {
-            var track = map.Hits.Last(static h => h.Part == EnbOwnMap.Background).Bounds;
+            var track = map.Desk.Menu.TrackOf("Background") ?? map.Hits.Last(static h => h.Part == EnbOwnWindow.Gear).Bounds;
             (client.Surface.X, client.Surface.Y) = ((float)((track.X + track.Width * part) / map.Desk.Size.Width * client.Surface.PixelWidth), (float)(track.Center.Y / map.Desk.Size.Height * client.Surface.PixelHeight));
             SDL.SDL_Event e = default;
             e.type = (uint)type;
@@ -405,6 +516,10 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
             for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
         }
 
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, .5);
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, .5);
+        Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP, .5);
+        Assert.NotNull(map.Desk.Menu.TrackOf("Background"));
         Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, .5);
         Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, .5);
         Mouse(SDL.SDL_EventType.SDL_EVENT_MOUSE_MOTION, .25);
@@ -761,6 +876,19 @@ public sealed unsafe class EnbOwnThingsTests(ITestOutputHelper output) : IDispos
         Choose(EnbOptionDisplayWindow.Card, 2);
         Choose(EnbOptionDisplayWindow.Scale, 2);
         Assert.Equal((2L, (double?)1.25, 1.25), (client.Surface.OnCard, client.Surface.UiScale, client.Own.Things!.Desk.Scale));
+        // With the original interface nothing is larger by it; with the Modern UI it comes on top.
+        void Modern(bool on)
+        {
+            client.Own.Options.Show(client.Own.Options.Now with { ModernUi = on });
+            Turns();
+        }
+
+        bool before = client.Own.Options.Now.ModernUi;
+        Modern(true);
+        Assert.Equal(1.25, client.Own.Things!.Desk.Factor);
+        Modern(false);
+        Assert.Equal(1, client.Own.Things!.Desk.Factor);
+        Modern(before);
         page.OnAction(EnbOptionDisplayWindow.FirstRow); // the better graphics
         page.OnAction(EnbOptionDisplayWindow.Ok);
         Turns();

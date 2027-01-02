@@ -50,6 +50,16 @@ public abstract class EnbOptionPage : EnbChatPanelBase
         Keys4C.Add(in e, id);
     }
 
+    /// <summary>How far the sliders of a page lie below each other.</summary>
+    protected static float LineOf(EnbRenderObjClass model) => MathF.Abs(model.GetBoneTransform(model.GetBoneIndex("slider_00_min")).M24 - model.GetBoneTransform(model.GetBoneIndex("slider_01_min")).M24);
+
+    /// <summary>Not as in the original client: its pages have no region of the wheel for a slider, so each of them took it anywhere on the page, and one always got it. Here a slider has it on its own line, as wide as the window.</summary>
+    protected static void WheelOnItsLine(EnbSliderGadget slider, EnbRenderObjClass model, float high)
+    {
+        ref readonly var window = ref model.GetBoundingBox();
+        slider.SetWheelBox(new EnbAABoxClass { Center = new Vector3(window.Center.X, (slider.Top_B0 + slider.Bottom_A8) / 2, 0f), Extent = new Vector3(window.Extent.X, high / 2, 0f) }, true);
+    }
+
     protected static void PlayClick() => EnbRslSoundSystem.LoadAudioResource("Roll_Select02b.wav"u8, 2); // 00B79A78
     protected static void PlaySwitch() => EnbRslSoundSystem.LoadAudioResource("fontclick.wav"u8, 2);      // 00B7A2D8
 

@@ -211,6 +211,7 @@ public sealed unsafe class EnbInventoryWindowTests : IDisposable
         window.Step();
         Assert.Equal(35, window.Items.GetKey(29)); // the slot 6 is no longer one
         // While something is on its way: nothing.
+        world.IsStationShown = true;
         window.TransactionC4!.Start(1, 0, 5, false, 3, -1);
         window.Tell(window.GetGadget(1)!, ref down, Left);
         Assert.Equal((4, EnbMouseDrag.Inactive), (window.SelectedB4, drag.State10));
@@ -416,6 +417,7 @@ public sealed unsafe class EnbInventoryWindowTests : IDisposable
         Assert.Equal((EnbMouseDrag.Inactive, 0), (window.DragA0.State10, world.SentMoves.Count));
         EnbGadget.Destroy(spot);
 
+        world.IsStationShown = true;
         // Another slot of the window, of another window: with Shift or by the right button all, with Ctrl one.
         window.Choose(4);
         PutUnderMouse(world, window.GetGadget(2)!);

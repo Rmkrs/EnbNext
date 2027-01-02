@@ -20,7 +20,7 @@ internal sealed class EnbOwnChatTab(string name)
 
 /// <summary>Not in the original client: the chat of the Modern UI on the ported client: up to sixteen windows with the player's tabs, over the one store (<see cref="EnbModernChatStore"/>). What is typed is typed into the line of the ported chat
 /// (<see cref="EnbChatGadget"/>), so its keys, places and commands are retail's, and the packets too; here it is only shown. Tabs, windows and places are in their file.</summary>
-internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
+internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IEnbOwnChatKeys, IDisposable
 {
     public const int MostWindows = 16;
     private const int IdleTime = 6000, FadeTime = 700, Colours = 24;
@@ -53,8 +53,8 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     /// <summary>Who plays.</summary>
     public Func<uint?> Character = static () => null;
 
-    /// <summary>What the first window keeps clear of while the player has not placed it: the player's frame, and where the bar of actions begins.</summary>
-    public Func<(EnbUiRect PlayerFrame, double ClusterLeft)?>? Clearance;
+    /// <summary>What the first window keeps clear of while the player has not placed it: the player's frame, where the bar of actions begins, and whether that has the room under the frame.</summary>
+    public Func<(EnbUiRect PlayerFrame, double ClusterLeft, bool IsTaken)?>? Clearance;
 
     /// <summary>The mouse goes through the lines to what is behind them.</summary>
     public bool PassThrough { get => _passThrough; private set => Set(ref _passThrough, value); }
@@ -69,7 +69,6 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     /// <summary>What went wrong with the file of the tabs, for the player.</summary>
     public string? Error;
 
-    private readonly Dictionary<string, Action> _links = new(StringComparer.Ordinal);
     private bool _loaded, _open;
 
     /// <summary>There is a file of the tabs, but it could not be read (another client writes it): until then the ones everybody begins with stand there, and nothing is written over it.</summary>
@@ -113,6 +112,7 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     public void Dispose()
     {
         _open = false;
+        if (Client.OwnChatKeys == this) Client.OwnChatKeys = null;
         Maps.Leave();
         Quit.Leave();
         Person.Leave();
@@ -132,15 +132,37 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     {
         if (_open) return;
         _open = true;
+        Client.OwnChatKeys = this;
         _activeAt = Desk.Clock();
         Load();
         ShowWindows();
+    }
+
+    // ---- its keys, which are the client's own
+
+    /// <summary>The window the player did something with last; the keys scroll that one, and the first before there is one.</summary>
+    internal EnbOwnChatWindow? Used { get; set; }
+
+    /// <summary>Only the typed line is seen, and what the server offers.</summary>
+    internal bool IsHidden { get; private set; }
+
+    private EnbOwnChatWindow? Scrolled => Used is { } used && Windows.Contains(used) ? used : Windows.Count > 0 ? Windows[0] : null;
+    public void ScrollLines(int lines) => Scrolled?.ScrollBy(lines);
+    public void ScrollPages(int pages) => Scrolled?.ScrollBy(pages * Scrolled.Seen);
+
+    public void ToggleHidden()
+    {
+        EndDrag();
+        IsHidden = !IsHidden;
+        Touch();
+        Changed();
     }
 
     public void Close()
     {
         if (!_open) return;
         _open = false;
+        if (Client.OwnChatKeys == this) Client.OwnChatKeys = null;
         if (Client.OwnLabels is { } labels) labels.IsModern = false;
         EndDrag();
         Maps.Leave();
@@ -376,6 +398,7 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     internal void Select(EnbOwnChatWindow window, EnbOwnChatTab tab)
     {
         window.Active = tab;
+        Used = window;
         Save();
         Changed();
     }
@@ -601,20 +624,20 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
     /// <summary>A line that ends with this can be clicked, once.</summary>
     public void AddLink(string text, Action action)
     {
-        _links[text] = action;
+        Store.Links[text] = action;
         Changed();
     }
 
     internal string? LinkOf(ReadOnlySpan<char> line)
     {
-        if (_links.Count == 0) return null;
-        foreach (var (text, _) in _links) if (line.EndsWith(text, StringComparison.Ordinal)) return text;
+        if (Store.Links.Count == 0) return null;
+        foreach (var (text, _) in Store.Links) if (line.EndsWith(text, StringComparison.Ordinal)) return text;
         return null;
     }
 
     internal void FollowLink(string text)
     {
-        if (!_links.Remove(text, out var action)) return;
+        if (!Store.Links.Remove(text, out var action)) return;
         Changed();
         action();
     }
@@ -771,12 +794,15 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
 
     // ---- sizes
 
-    internal double Zoom => Math.Max(1, Desk.Size.Height / 760);
+    internal double Zoom => Desk.Zoom;
     internal float Pixels => (float)(TextSize * Zoom * Desk.Scale);
     internal double LineHeight => Math.Round(TextSize * Zoom * 1.35);
     public double Measure(ReadOnlySpan<char> text) => Desk.Font is { } font ? font.Measure(text, Pixels) / Desk.Scale : 0;
 
-    /// <summary>Where the first window stands until the player places it: at the bottom left, clear of the player's frame; on a narrow screen under that frame, as far as the bar of actions.</summary>
+    /// <summary>An older version placed the chat with the other parts of the layout: then it goes from the same place as there, and makes way for nobody else.</summary>
+    internal bool IsPlacedByLayout => Desk.Layout?.HasStored(EnbUiGroup.ModernChat) == true;
+
+    /// <summary>Where the first window stands until the player places it: at the bottom left, clear of the player's frame; on a narrow screen under that frame, as far as the bar of actions, or over it when the bar has that room.</summary>
     internal EnbUiRect FirstPlace
     {
         get
@@ -786,12 +812,33 @@ internal sealed unsafe class EnbOwnChat : IEnbModernChatFont, IDisposable
             double width = Math.Clamp(screen.Width / 2 - 400 * z - x - 8, 240 * z, 520 * z), height = Math.Min(screen.Height * .32, 230 * z);
             if (Clearance?.Invoke() is { } clear && x + width > clear.PlayerFrame.X - 4 * z)
             {
-                double bottom = screen.Height - y, top = clear.PlayerFrame.Bottom + 4 * z;
-                width = Math.Min(520 * z, clear.ClusterLeft - 8 * z - x);
-                // Too little room there: beside the frame, as high as otherwise.
-                if (bottom - top < 3 * LineHeight || width < 160 * z) width = Math.Max(120 * z, clear.PlayerFrame.X - 4 * z - x);
-                else height = bottom - top;
+                double edge = screen.Height - y, top = clear.PlayerFrame.Bottom + 4 * z, across = Math.Min(520 * z, clear.ClusterLeft - 8 * z - x);
+                bool isPut = IsPlacedByLayout, isUnder = edge - top >= (Desk.Factor > 1 && !isPut ? 6 : 3) * LineHeight && across >= 160 * z;
+                // As narrow as a window can be it would cover the bar or the frame: then it stands over that too.
+                if (clear.IsTaken || !isPut && x + EnbOwnChatWindow.LeastWidth * z > (isUnder ? clear.ClusterLeft : clear.PlayerFrame.X))
+                {
+                    y = screen.Height - clear.PlayerFrame.Y + 4 * z;
+                    // The meter stands over it.
+                    top = Desk.MeterRoom > 0 && !isPut ? Desk.MeterRoom + EnbModernMeasures.GutterDesign * screen.Height / 480 : 0;
+                    double over = clear.PlayerFrame.Y - 8 * z, under = edge - clear.PlayerFrame.Bottom - 4 * z;
+                    if (top > 0 && over - top < EnbOwnChatWindow.LeastHeight * z)
+                    {
+                        // No room for both, as in a small picture of focus mode: under the frame, be it narrow, and without room there over the meter.
+                        if (under >= EnbOwnChatWindow.LeastHeight * z && across >= 140 * z) (y, width, height) = (screen.Height - edge, across, under);
+                        else top = 0;
+                    }
+
+                    if (y != screen.Height - edge) (width, height) = (Math.Clamp(clear.PlayerFrame.Right - x, 240 * z, 520 * z), Math.Min(height, over - top));
+                }
+                else
+                {
+                    width = across;
+                    // Too little room there: beside the frame, as high as otherwise.
+                    if (!isUnder) width = Math.Max(120 * z, clear.PlayerFrame.X - 4 * z - x);
+                    else height = edge - top;
+                }
             }
+
             var place = new EnbUiRect(x, screen.Height - y - height, width, height);
             return Desk.Layout?.ApplyStored(EnbUiGroup.ModernChat, place) ?? place;
         }
@@ -892,8 +939,11 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
         double z = _chat.Zoom;
         var (screen, start) = (Desk.Size, _chat.FirstPlace);
         double width = Size is { } size ? size.X * z : start.Width, height = Size is { } kept ? kept.Y * z : start.Height;
-        width = Math.Clamp(width, Math.Min(LeastWidth * z, screen.Width), Math.Max(LeastWidth * z, screen.Width));
-        height = Math.Clamp(height, Math.Min(LeastHeight * z, screen.Height), Math.Max(LeastHeight * z, screen.Height));
+        bool isFree = Size is null && !_chat.IsPlacedByLayout;
+        double narrow = isFree ? Math.Min(LeastWidth * z, start.Width) : LeastWidth * z;
+        width = Math.Clamp(width, Math.Min(narrow, screen.Width), Math.Max(narrow, screen.Width));
+        double least = isFree && Desk.Factor > 1 ? Math.Min(LeastHeight * z, start.Height) : LeastHeight * z;
+        height = Math.Clamp(height, Math.Min(least, screen.Height), Math.Max(least, screen.Height));
         double x = Position is { } at ? at.X * screen.Width : start.X, y = Position is { } top ? top.Y * screen.Height : start.Y;
         return new(Snap(Math.Clamp(x, 0, Math.Max(0, screen.Width - width))), Snap(Math.Clamp(y, 0, Math.Max(0, screen.Height - height))), width, height);
     }
@@ -925,6 +975,17 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
         double rowHeight = Math.Round(line + 6 * z), inputHeight = typing ? Math.Round(line + 8 * z) : 0;
         TabRow = new(Bounds.X, Bounds.Y, Bounds.Width, rowHeight);
         var lines = new EnbUiRect(Bounds.X, TabRow.Bottom, Bounds.Width, Math.Max(line, Bounds.Height - rowHeight - inputHeight));
+        if (_chat.IsHidden)
+        {
+            Row.Clear();
+            if (IsFirst) BuildOfferAt(z);
+            if (!typing) return;
+            var written = new EnbUiRect(Bounds.X, lines.Bottom, Bounds.Width, inputHeight);
+            Flat(s_field, written, .42f);
+            BuildInput(written, z);
+            return;
+        }
+
         // A dark field that fades with the tabs; the text always stays.
         if (fade > 0) Flat(s_field, new(lines.X, lines.Y, lines.Width, lines.Height + inputHeight), .42f * fade);
         if (!_chat.PassThrough) Place(Lines, 0, lines);
@@ -1022,8 +1083,13 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
         if (!IsFirst) return;
         _emote = new(add.Right + gap, TabRow.Y, emote, button);
         Control(Emote, _emote, "Emote", fade);
-        // What the server offers stands above the window; under it when that is at the top of the screen.
-        double above = TabRow.Y - button - gap;
+        BuildOfferAt(z);
+    }
+
+    // What the server offers stands above the window; under it when that is at the top of the screen.
+    private void BuildOfferAt(double z)
+    {
+        double button = TabRow.Height, gap = 2 * z, above = TabRow.Y - button - gap;
         BuildOffer(new(Bounds.X, above >= 0 ? above : Bounds.Bottom + gap, 0, button), z);
     }
 
@@ -1077,7 +1143,7 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
         double line = _chat.LineHeight, pad = 4 * z;
         // With the times on each message begins behind its own, and its further rows stand under its text.
         double timeWidth = _chat.Times ? Math.Ceiling(_chat.Measure("00:00") + 6 * z) : 0, width = area.Width - 2 * pad - Math.Round(10 * z);
-        int visible = (int)Math.Max(1, (area.Height - pad) / line);
+        int visible = Seen = (int)Math.Max(1, (area.Height - pad) / line);
         _view.Fill(active.Filter, _chat, width, visible, timeWidth, 10 * z, _chat.Pixels);
         var rows = _view.Rows;
         double y = area.Bottom - pad / 2 - rows.Length * line;
@@ -1168,12 +1234,25 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
 
     private string? _hoveredLink;
 
+    /// <summary>How many lines it has room for.</summary>
+    internal int Seen { get; private set; } = 1;
+
+    /// <summary>So many lines towards the older ones.</summary>
+    internal void ScrollBy(int lines)
+    {
+        if (Active is not { } active) return;
+        active.Filter.Scroll = Math.Max(0, active.Filter.Scroll + lines);
+        _chat.Touch();
+        Dirty();
+    }
+
     protected override void Hovers(int part, int index) => _hoveredLink = part == Link && index < _linkTexts.Count ? _linkTexts[index] : null;
 
     // Everything here is done with the press; only a drag waits for the release.
     protected override void Down(int part, int index, bool right)
     {
         _grabbed = false;
+        _chat.Used = this;
         if (right)
         {
             if (part == Tab) _chat.OpenTabMenu(_tabs[index], BoundsOf(_tabs[index]));
@@ -1273,6 +1352,7 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
         else if (part is TabsRow or Lines or Link or ScrollTrack or ScrollThumb && Active is { } active)
         {
             active.Filter.Scroll = Math.Max(0, active.Filter.Scroll + 3 * by);
+            _chat.Used = this;
             _chat.Touch();
         }
     }
@@ -1281,6 +1361,7 @@ internal sealed class EnbOwnChatWindow : EnbOwnWindow
     {
         if (Bars.Count == 0 || Active is not { } active) return;
         active.Filter.Scroll = Math.Max(0, Bars[0].Total - Bars[0].Visible - first);
+        _chat.Used = this;
         _chat.Touch();
         Dirty();
     }

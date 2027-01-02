@@ -8,6 +8,11 @@ internal interface IEnbLayoutEdited
     bool ModernUi {get;}
     /// <summary>Tooltips stand in a place of their own (Quality of Life).</summary>
     bool HasFixedTooltip {get;}
+    /// <summary>The counter of frames stands on the picture (Modern UI).</summary>
+    bool HasFrameRate {get;}
+    /// <summary>The player has the clock, the stopwatch on the picture.</summary>
+    bool HasClock {get;}
+    bool HasStopwatch {get;}
     /// <summary>The windows of the Modern UI that the layout has are offered too (any group can be scaled); the earlier client does not.</summary>
     bool ScalesWindows {get;}
     /// <summary>The parts that are open now, when the editor opens.</summary>
@@ -32,7 +37,25 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
     internal bool Managing {get;private set;}
     internal bool ConfirmDelete {get;private set;}
     // The fixed tooltip area (Quality of Life option) is an element only while that option is on.
-    internal ReadOnlySpan<EnbUiGroup> Elements{get{bool tip=of.HasFixedTooltip;if(of.ModernUi&&of.ScalesWindows)return Layout.Docked?(tip?DockedAllTip:DockedAll):tip?ModernAllTip:ModernAll;return Layout.Docked?(of.ModernUi?(tip?DockedModernTip:DockedModern):tip?DockedTip:DockedSpace):of.ModernUi?(tip?ModernTip:ModernSpace):(tip?RetailTip:RetailSpace);}}
+    internal ReadOnlySpan<EnbUiGroup> Elements=>of.ModernUi&&EnbOwnHud.HasEngineInside(Layout,Layout.Wide)?WithoutEngine(Listed):Listed;
+    // The engine between the halves of the action bar belongs to that.
+    private (EnbUiGroup[]? All,EnbUiGroup[] Others) withoutEngine;
+    private EnbUiGroup[] WithoutEngine(EnbUiGroup[] all){if(withoutEngine.All!=all)withoutEngine=(all,Array.FindAll(all,static g=>g!=EnbUiGroup.Engine));return withoutEngine.Others;}
+    // The counter of frames, the clock and the stopwatch are elements only while they are there.
+    private (EnbUiGroup[]? All,bool Rate,bool Clock,bool Watch,EnbUiGroup[] More) withSome;
+    private EnbUiGroup[] Listed
+    {
+        get
+        {
+            var all=Always;
+            var (rate,clock,watch)=(of.ModernUi&&of.HasFrameRate,of.HasClock,of.HasStopwatch);
+            if(!rate&&!clock&&!watch)return all;
+            if(withSome.All!=all||(withSome.Rate,withSome.Clock,withSome.Watch)!=(rate,clock,watch))
+                withSome=(all,rate,clock,watch,[..all,..rate?[EnbUiGroup.FrameRate]:Array.Empty<EnbUiGroup>(),..clock?[EnbUiGroup.Clock]:Array.Empty<EnbUiGroup>(),..watch?[EnbUiGroup.Stopwatch]:Array.Empty<EnbUiGroup>()]);
+            return withSome.More;
+        }
+    }
+    private EnbUiGroup[] Always{get{bool tip=of.HasFixedTooltip;if(of.ModernUi&&of.ScalesWindows)return Layout.Docked?(tip?DockedAllTip:DockedAll):tip?ModernAllTip:ModernAll;return Layout.Docked?(of.ModernUi?(tip?DockedModernTip:DockedModern):tip?DockedTip:DockedSpace):of.ModernUi?(tip?ModernTip:ModernSpace):(tip?RetailTip:RetailSpace);}}
     private static readonly EnbUiGroup[] DockedSpace=[EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Friends,EnbUiGroup.Guild,EnbUiGroup.GroupFinder,EnbUiGroup.Target,EnbUiGroup.Cargo,EnbUiGroup.Equipment,EnbUiGroup.Character,EnbUiGroup.Vault,EnbUiGroup.Utility,EnbUiGroup.Options,EnbUiGroup.Map,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter],RetailSpace=[EnbUiGroup.Cockpit,EnbUiGroup.Buffs,EnbUiGroup.Scanner,EnbUiGroup.Target,EnbUiGroup.Chat,EnbUiGroup.Group,EnbUiGroup.Friends,EnbUiGroup.Guild,EnbUiGroup.GroupFinder,EnbUiGroup.Utility,EnbUiGroup.Cargo,EnbUiGroup.Equipment,EnbUiGroup.Character,EnbUiGroup.Loot,EnbUiGroup.Options,EnbUiGroup.Map,EnbUiGroup.Multibox,EnbUiGroup.DamageMeter];
     // Modern UI swaps the retail target panel and target portrait for its player and target frames.
     // Only the fixed elements: the Modern UI windows (inventory, equipment, skills, missions, factions, commands, friends,
@@ -43,7 +66,7 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
     // none of the retail station panels and none of the freely dragged windows (the chat windows among them).
     private static readonly EnbUiGroup[] DockedModern=[EnbUiGroup.ModernGroup,EnbUiGroup.CombatXp,EnbUiGroup.ExploreXp,EnbUiGroup.TradeXp,EnbUiGroup.Utility],DockedModernTip=[..DockedModern,EnbUiGroup.Tooltip];
     /// <summary>The windows of the Modern UI that can be scaled.</summary>
-    internal static readonly EnbUiGroup[] Windows=[EnbUiGroup.ModernSkills,EnbUiGroup.ModernInventory,EnbUiGroup.ModernEquipment,EnbUiGroup.ModernMissions,EnbUiGroup.ModernFactions,EnbUiGroup.ModernCommands];
+    internal static readonly EnbUiGroup[] Windows=[EnbUiGroup.ModernSkills,EnbUiGroup.ModernInventory,EnbUiGroup.ModernEquipment,EnbUiGroup.ModernMissions,EnbUiGroup.ModernFactions,EnbUiGroup.ModernCommands,EnbUiGroup.ModernLocal,EnbUiGroup.ModernItems,EnbUiGroup.ModernMusic,EnbUiGroup.ModernLog];
     private static readonly EnbUiGroup[] ModernAll=[..ModernSpace,..Windows],ModernAllTip=[..ModernAll,EnbUiGroup.Tooltip],DockedAll=[..DockedModern,..Windows],DockedAllTip=[..DockedAll,EnbUiGroup.Tooltip];
     /// <summary>Whether the current element list holds a group: only those get a layout preview.</summary>
     internal bool Lists(EnbUiGroup group){foreach(var listed in Elements)if(listed==group)return true;return false;}
@@ -89,6 +112,8 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
         (EnbUiGroup.ModernGroup,"ModernGroup/NameBeside","Name beside the bars","Show each member's name in the row with the bars, left of them, instead of on its own line above them."),
         (EnbUiGroup.ActionBar,EnbModernMeasures.BarOneRowOption,"One row of twelve","All twelve slots side by side.\nWith no choice, screens narrower than 16:9 get two rows."),
         (EnbUiGroup.ActionBar,EnbModernMeasures.BarTwoRowsOption,"Two rows of six","Slots 1-6 above A1-A6: half as wide, one row higher.\nWith no choice, screens narrower than 16:9 get two rows."),
+        (EnbUiGroup.ActionBar,EnbModernMeasures.BarHalvesOption,"Engine in the middle, twelve slots","Slots 1-6, the engine, then A1-A6.\nThe engine is moved and scaled with the bar."),
+        (EnbUiGroup.ActionBar,EnbModernMeasures.BarSixOption,"Engine in the middle, six slots","Slots 1-3, the engine, then 4-6, as in the original interface. Hold Alt to see the other six in their place, or switch each side with the round button at its end.\nThe engine is moved and scaled with the bar."),
         (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"1","One line","The buttons in one line.\nWith no choice: one line, two on screens narrower than 16:9."),
         (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"2","Two lines","The buttons in two lines: half as long."),
         (EnbUiGroup.Utility,EnbModernMeasures.MicroLinesOption+"3","Three lines","The buttons in three lines."),
@@ -98,7 +123,19 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
         (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"175","Buttons 175%","The target's action buttons three quarters bigger.\nWith no choice: normal size."),
         (EnbUiGroup.TargetFrame,EnbModernMeasures.VerbSizeOption+"200","Buttons 200%","The target's action buttons twice as big.\nWith no choice: normal size."),
         (EnbUiGroup.Utility,EnbModernMeasures.MicroVerticalOption,"Upright","The lines stand upright: columns instead of rows."),
+        (EnbUiGroup.Utility,EnbModernMeasures.MicroBackgroundOption,"Background","How solid this bar's background is."),
     ];
+    /// <summary>A row with a slider, and where that is in it. Its key ends with the "=" its number stands behind.</summary>
+    internal static bool IsSlider(string key)=>key[^1]=='=';
+    internal EnbUiRect SliderIn(EnbUiRect row)=>new(row.X+136*Unit,row.Center.Y-8*Unit,row.Width-148*Unit,16*Unit);
+    /// <summary>How long its thumb is.</summary>
+    internal double Thumb=>20*Unit;
+    private string? sliding;
+    private void Slide(EnbUiPoint point)
+    {
+        foreach(var (key,_,_,row) in OptionRows())if(key==sliding){var track=SliderIn(row);Layout.SetLevel(key,(point.X-track.X-Thumb/2)/Math.Max(1,track.Width-Thumb));return;}
+        sliding=null;
+    }
     internal static bool HasOptions(EnbUiGroup group){foreach(var o in PanelOptions)if(o.Group==group)return true;return false;}
     /// <summary>The panel whose options are listed under its scale bar, if any.</summary>
     internal EnbUiGroup OptionsOpen {get;private set;}
@@ -134,7 +171,7 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
         foreach(var group in Enum.GetValues<EnbUiGroup>())if(group!=EnbUiGroup.None&&Layout.Visible(group)&&!Elements.Contains(group))Layout.Toggle(group);
         Selected=EnbUiGroup.None;Naming=0;Dropdown=false;Managing=false;ConfirmDelete=false;Message=Layout.Error??"";}
     internal void Cancel(){if(ConfirmDelete)AnswerDelete(false);CancelDrag();Layout.Cancel();Naming=0;Dropdown=false;Managing=false;OptionsOpen=EnbUiGroup.None;}
-    internal void CancelDrag(){if(ConfirmDelete)of.RetireDelete();Dragging=false;draggingTool=-1;Pressed=false;BypassSnap=false;}
+    internal void CancelDrag(){if(ConfirmDelete)of.RetireDelete();Dragging=false;sliding=null;draggingTool=-1;Pressed=false;BypassSnap=false;}
     internal void Refresh()
     {
         bounds.Clear();of.Look(_add??=Add);
@@ -168,7 +205,9 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
         {
             foreach(var (key,_,_,row) in OptionRows())if(row.Contains(point))
             {
-                of.Click();Layout.SetOption(key,!Layout.Option(key));Message="";
+                of.Click();Message="";
+                if(!IsSlider(key))Layout.SetOption(key,!Layout.Option(key));
+                else if(point.X>=SliderIn(row).X-4*Unit){sliding=key;Slide(point);}
                 return;
             }
             if(!OptionsAction(OptionsOpen).Contains(point))OptionsOpen=EnbUiGroup.None;
@@ -236,7 +275,7 @@ internal sealed partial class EnbUiLayoutEditor(IEnbLayoutEdited of)
     internal void ClearName()=>Name="";
     internal void Move(EnbUiPoint point)
     {
-        Pointer=point;if(ConfirmDelete){of.DeleteInput(point,0,0,Pressed);return;}if(!Dragging)return;
+        Pointer=point;if(ConfirmDelete){of.DeleteInput(point,0,0,Pressed);return;}if(sliding is not null){Slide(point);return;}if(!Dragging)return;
         if(draggingTool>=0){toolPositions[draggingTool]=new(toolGrab.X+point.X-grab.X,toolGrab.Y+point.Y-grab.Y);return;}
         var moved=original with {X=original.X+(point.X-grab.X)/Layout.Size.Width,Y=original.Y+(point.Y-grab.Y)/Layout.Size.Height};
         if(SnapToGrid&&!BypassSnap&&TryBounds(Selected,out var r))moved=SnapPlacement(moved,r,Layout.Size,GridSpacing/DisplayScale);

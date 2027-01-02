@@ -168,6 +168,148 @@ public sealed unsafe class NextMusicTests : IDisposable
 
     private EnbMusicTrack Track(string name) => Player.Library.First(t => t.Component.ResourceName == name);
 
+    private static readonly EnbRadioStation s_one = new(Guid.NewGuid(), "One", "http://one/"), s_two = new(Guid.NewGuid(), "Two", "http://two/");
+    private int Loudest => _mix.Take(4410).Max(static s => Math.Abs((int)s));
+    private bool Listens => _m!.StationSound != null && _m.StationSound->Vt->IsPlaying(_m.StationSound);
+
+    private NextRadioFake Radio()
+    {
+        var radio = new NextRadioFake();
+        _next!.MakeRadio = () => radio;
+        return radio;
+    }
+
+    private void Hear(NextRadioFake radio, int milliseconds, EnbMusicType kind = EnbMusicType.Wander)
+    {
+        for (; milliseconds > 0; milliseconds -= 50)
+        {
+            radio.Send(1);
+            Pass(50, kind);
+        }
+    }
+
+    /// <summary>A station plays in place of the music of the game: through a fight, a planet, a gate, a station, another sector and a theme that would play alone; then the game's music comes back at once.</summary>
+    [Fact]
+    public void AStationPlaysInPlaceOfTheMusic()
+    {
+        var radio = Radio();
+        Start();
+        Player.Listen(s_one);
+        Pass(1000);
+        Assert.Equal("http://one/", radio.Address);
+        Assert.Null(Playing);
+        Assert.False(Listens);
+        Assert.Equal(0, Loudest);
+        radio.Plays(1);
+        Hear(radio, 1000);
+        Assert.True(Listens);
+        Assert.Equal("A song", Player.Radio.Title);
+        Assert.Null(Player.Current);
+        nint first = (nint)_m!.StationSound;
+        foreach (var kind in new[] { EnbMusicType.Combat, EnbMusicType.None, EnbMusicType.Planet, EnbMusicType.Stargate, EnbMusicType.Starbase, EnbMusicType.Wander })
+        {
+            Hear(radio, 800, kind);
+            Assert.Null(Playing);
+            Assert.InRange(Loudest, 7000, 9000);
+        }
+
+        _m.SetSector(42);
+        Hear(radio, 800);
+        _m.PlayAlone(9);
+        Hear(radio, 800);
+        Assert.Null(Playing);
+        Assert.InRange(Loudest, 7000, 9000);
+        Assert.Equal(first, (nint)_m.StationSound);
+        // The volume of the music is its own.
+        EnbWWAudioClass.SetMusicVolume(EnbWWAudio.Engine, 0);
+        Hear(radio, 200);
+        Assert.Equal(0, Loudest);
+        EnbWWAudioClass.SetMusicVolume(EnbWWAudio.Engine, 1);
+        Hear(radio, 200);
+        Assert.InRange(Loudest, 7000, 9000);
+
+        Player.Next();
+        Pass(100);
+        Assert.Null(radio.Address);
+        Assert.NotNull(Start());
+        Assert.False(Listens);
+        Assert.Null(Player.Station);
+    }
+
+    /// <summary>A pause leaves the station, and the next press comes back to it. One that has stopped is silent and is there again when it comes back, with its sound or a new one. Another one begins anew.</summary>
+    [Fact]
+    public void AStationPausesStopsAndChanges()
+    {
+        var radio = Radio();
+        Start();
+        Player.Listen(s_one);
+        Pass(100);
+        radio.Plays(1);
+        Hear(radio, 500);
+        Player.Paused = true;
+        Pass(1000);
+        Assert.Null(radio.Address);
+        Assert.False(Listens);
+        Assert.Null(Playing);
+        Assert.Equal(0, Loudest);
+        Player.Paused = false;
+        Pass(100);
+        Assert.Equal("http://one/", radio.Address);
+        radio.Plays(2);
+        Hear(radio, 500);
+        Assert.InRange(Loudest, 7000, 9000);
+
+        radio.Now = new(EnbRadioState.Waiting, Problem: "No answer.", Again: 2);
+        Pass(3000);
+        Assert.Equal(0, Loudest);
+        Assert.Null(Playing);
+        radio.Now = new(EnbRadioState.Playing, 2, 44100);
+        Hear(radio, 1000);
+        Assert.InRange(Loudest, 7000, 9000);
+
+        Player.Listen(s_two);
+        Pass(1000);
+        Assert.Equal("http://two/", radio.Address);
+        Assert.Equal(0, Loudest);
+        // Asked for again while it waits: at once.
+        radio.Now = new(EnbRadioState.Refused, Problem: "No.");
+        Pass(100);
+        int asked = radio.Tuned.Count;
+        Player.Listen(s_two);
+        Pass(50);
+        Assert.Equal([null, "http://two/"], radio.Tuned[asked..]);
+
+        // All sounds are stopped by the client: it begins again.
+        radio.Plays(3);
+        Hear(radio, 1200);
+        EnbWWAudioClass.FlushPlaylists(EnbWWAudio.Engine);
+        Hear(radio, 1500);
+        Assert.InRange(Loudest, 7000, 9000);
+        Player.Play(Track("Combat01.mp3"));
+        Pass(1000);
+        Assert.Equal("Combat01.mp3", Playing);
+        End();
+        Assert.True(radio.IsGone);
+    }
+
+    /// <summary>Its sound has no end, and nothing of it is garbage.</summary>
+    [Fact]
+    public void AStationGoesOnForEver()
+    {
+        var radio = Radio();
+        Player.Listen(s_one);
+        Pass(100);
+        radio.Plays(1);
+        Hear(radio, 1000);
+        EnbAllocations.None(100, () => Hear(radio, 50));
+        // Some twenty-five minutes, its file's length.
+        for (int i = 0; i < 31_000; i++)
+        {
+            Hear(radio, 50);
+            if (i % 20 == 0) Assert.InRange(Loudest, 7000, 9000);
+        }
+    }
+
     /// <summary>Left alone the music is retail's, piece for piece and at the same moments; the window sees what plays.</summary>
     [Fact]
     public void LeftAloneItIsRetails()

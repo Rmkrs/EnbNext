@@ -1,0 +1,705 @@
+== AClickDoesNotForgetWhatWasFlown
+--
+- False
+== ALowMapHasAllOfItsPanel
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+== AMarkerIsAvoidedLikeANav
+--
+- False
+== ARightClickWithCtrlAvoidsANav
+--
+- False
+== ASavedRouteIsUsed
+--
+- False
+> "one is not known"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 40x17 #d068b48036c7 762,210 40x17
+  picture 40x17 #0426c4f51522 698,232 40x17
+  picture 67x17 #f25e443609eb 745,232 67x17
+  picture 1x1 #a289ef9fd682 747.507,246 60.052x1
+  picture 68x17 #574f7be0e350 701,249 68x17
+  picture 28x15 #67b7c6a40bd3 845,249 28x15
+  picture 172x18 #83c69fc8f71d 701,270 172x18
+  picture 102x17 #fb8b5038f5e2 736,272 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 60.052x16 None "The warp routes you saved in this sector."
+  place 28/0 701,248 172x16 None "a text of 130 #2d7fe1b751c1"
+  place 25/0 701,270 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 25/0 "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+> "none"
+  =26
+  picture 53x17 #ceb78fbcd944 745,232 53x17
+  picture 1x1 #a289ef9fd682 747.507,246 46.614x1
+  picture 144x15 #b1312e407b29 698,249 144x15
+  picture 172x18 #18781ddc1bb5 701,268 172x18
+  picture 78x17 #116168b24734 748,270 78x17
+  picture 172x18 #18781ddc1bb5 701,288 172x18
+  picture 102x17 #c6982c80c183 736,290 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place 29/0 701,268 172x18 None "Keep it for this sector, for all your characters.\nThe autopilot can fly it too, in either direction."
+  place 25/0 701,288 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on -1/0
+== AfterAStopTheRestIsFlown
+--
+- False
+== AnotherTargetIsNotUnderTheMouseYet
+--
+- False
+== EachClickWithCtrlIsAPointMore
+--
+- False
+== ManyRoutesAreScrolled
+--
+- False
+> "many"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 40x17 #d068b48036c7 762,210 40x17
+  picture 40x17 #0426c4f51522 698,232 40x17
+  picture 75x17 #c0a2e0f10c80 745,232 75x17
+  picture 1x1 #a289ef9fd682 747.507,246 68.327x1
+  picture 43x17 #5c144a0060ce 701,249 43x17
+  picture 11x15 #5196aa533092 852,249 11x15
+  picture 40x17 #6c73c8f5fc64 701,265 40x17
+  picture 11x15 #5196aa533092 852,265 11x15
+  picture 42x17 #2367d746b37d 701,281 42x17
+  picture 11x15 #5196aa533092 852,281 11x15
+  picture 42x17 #773225fca412 701,297 42x17
+  picture 11x15 #5196aa533092 852,297 11x15
+  picture 43x17 #af07a7660a42 701,313 43x17
+  picture 11x15 #5196aa533092 852,313 11x15
+  picture 42x17 #40d25fbc40e6 701,329 42x17
+  picture 11x15 #5196aa533092 852,329 11x15
+  picture 42x17 #4ce1e271b466 701,345 42x17
+  picture 11x15 #5196aa533092 852,345 11x15
+  picture 42x17 #dbfbeb71d06b 701,361 42x17
+  picture 11x15 #5196aa533092 852,361 11x15
+  picture 43x17 #cb6b0702be01 701,377 43x17
+  picture 11x15 #5196aa533092 852,377 11x15
+  picture 42x17 #890bc410ab69 701,393 42x17
+  picture 11x15 #5196aa533092 852,393 11x15
+  picture 46x17 #bb8c36d42139 701,409 46x17
+  picture 11x15 #5196aa533092 852,409 11x15
+  picture 44x17 #3512e6dbb87c 701,425 44x17
+  picture 11x15 #5196aa533092 852,425 11x15
+  picture 46x17 #55bbfa83bd42 701,441 46x17
+  picture 11x15 #5196aa533092 852,441 11x15
+  picture 46x17 #5f7d1cbeab99 701,457 46x17
+  picture 11x15 #5196aa533092 852,457 11x15
+  picture 46x17 #9ddd25383286 701,473 46x17
+  picture 11x15 #5196aa533092 852,473 11x15
+  picture 6x236 #740a3d2e13cc 865,250 6x236
+  picture 6x88 #b78978ade34b 865,250 6x88
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 68.327x16 None "The warp routes you saved in this sector."
+  place 28/0 701,248 162x16 None "a text of 80 #4575f0c55735"
+  place 28/1 701,264 162x16 None "a text of 80 #4575f0c55735"
+  place 28/2 701,280 162x16 None "a text of 80 #4575f0c55735"
+  place 28/3 701,296 162x16 None "a text of 80 #4575f0c55735"
+  place 28/4 701,312 162x16 None "a text of 80 #4575f0c55735"
+  place 28/5 701,328 162x16 None "a text of 80 #4575f0c55735"
+  place 28/6 701,344 162x16 None "a text of 80 #4575f0c55735"
+  place 28/7 701,360 162x16 None "a text of 80 #4575f0c55735"
+  place 28/8 701,376 162x16 None "a text of 80 #4575f0c55735"
+  place 28/9 701,392 162x16 None "a text of 80 #4575f0c55735"
+  place 28/10 701,408 162x16 None "a text of 80 #4575f0c55735"
+  place 28/11 701,424 162x16 None "a text of 80 #4575f0c55735"
+  place 28/12 701,440 162x16 None "a text of 80 #4575f0c55735"
+  place 28/13 701,456 162x16 None "a text of 80 #4575f0c55735"
+  place 28/14 701,472 162x16 None "a text of 80 #4575f0c55735"
+  place -5/0 863,250 10x236 None
+  place -6/0 863,250 10x88 None
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 27/0 "The warp routes you saved in this sector."
+== OutAndBackIsAround
+--
+- False
+== TheButtonSendsItAsItWasClicked
+--
+- False
+== TheFlownRouteIsOffered
+--
+- False
+> "flown"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 40x17 #d068b48036c7 762,210 40x17
+  picture 40x17 #0426c4f51522 698,232 40x17
+  picture 53x17 #ceb78fbcd944 745,232 53x17
+  picture 1x1 #a289ef9fd682 747.507,246 46.614x1
+  picture 144x15 #b1312e407b29 698,249 144x15
+  picture 148x15 #48b2057b70a5 698,268 148x15
+  picture 172x18 #18781ddc1bb5 701,282 172x18
+  picture 133x17 #2d34632691d4 720,284 133x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place 29/0 701,282 172x18 None "Keep it for this sector, for all your characters.\nIt is offered until you plan another one or leave the sector."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 1/0
+== TheKindIsChosenOnTheMap
+--
+- False
+> "Direct"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 35x17 #34e084e2f1cd 762,210 35x17
+  picture 40x17 #3e032260271f 698,232 40x17
+  picture 1x1 #a289ef9fd682 701,246 33.007x1
+  picture 53x17 #935d50bfb582 745,232 53x17
+  picture 11x11 #fc66a3f0d791 701,250 11x11
+  picture 42x17 #e166cd901a3e 734,248 42x17
+  model -2.99,-2.99 5.98x5.98 at 718.466,250.216 9.568x9.568 colour 0.8 0.88 1
+  picture 11x11 #7471178c7bf5 701,266 11x11
+  picture 45x17 #28919289dfd3 734,264 45x17
+  model -2.99,-2.99 5.98x5.98 at 718.466,266.216 9.568x9.568 colour 0.8 0.88 1
+  picture 11x11 #7471178c7bf5 701,282 11x11
+  picture 33x17 #fa0157cae4e7 734,280 33x17
+  model -2.96,-4.428 5.92x5.896 at 718.514,279.915 9.472x9.434 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,298 11x11
+  picture 88x17 #712776c464d1 734,296 88x17
+  model -2.96,-4.428 5.92x5.896 at 718.514,295.915 9.472x9.434 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,314 11x11
+  picture 42x17 #fa75c8c23902 734,312 42x17
+  model -3.169,-4.848 6.338x9.697 at 719.002,312.5 8.497x13 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,330 11x11
+  picture 33x17 #51e456f2760e 734,328 33x17
+  model -2.936,-2.936 5.873x5.873 at 718.552,330.302 9.396x9.396 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,350 11x11
+  picture 91x17 #aff827077469 715,349 91x17
+  picture 172x18 #18781ddc1bb5 701,370 172x18
+  picture 92x17 #d153761b1efa 741,372 92x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 87 #8e5b4c4c7d65"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place 20/0 701,247 172x16 None "a text of 105 #56e02c9f3876"
+  place 20/1 701,263 172x16 None "a text of 106 #4d979045499d"
+  place 20/2 701,279 172x16 None "a text of 103 #10d3e7b4102b"
+  place 20/3 701,295 172x16 None "a text of 115 #79ae55f8096a"
+  place 20/4 701,311 172x16 None "a text of 105 #af2e7bf4ca5a"
+  place 20/5 701,327 172x16 None "a text of 103 #8b39cb8d328b"
+  place 21/0 701,348 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
+  place 4/1 701,370 172x18 None "a text of 35 #46e063adf67e"
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 20/0 "a text of 105 #56e02c9f3876"
+> "Scenic"
+  =24
+  picture 38x17 #56361d0b7afc 762,210 38x17
+  =3
+  picture 11x11 #7471178c7bf5 701,250 11x11
+  picture 42x17 #8d8ff04cb0fe 734,248 42x17
+  =1
+  picture 11x11 #fc66a3f0d791 701,266 11x11
+  picture 45x17 #ef3e05da639d 734,264 45x17
+  =27
+  place 30/0 761,208 112x18 None "a text of 122 #df4c179a659a"
+  =11
+  mouse on 20/1 "a text of 106 #4d979045499d"
+> "Grand tour"
+  =24
+  picture 57x17 #5536d3d882e1 762,210 57x17
+  =6
+  picture 11x11 #7471178c7bf5 701,266 11x11
+  picture 45x17 #28919289dfd3 734,264 45x17
+  =4
+  picture 11x11 #a8326e804b98 701,298 11x11
+  picture 88x17 #414d9e97f426 734,296 88x17
+  =21
+  place 30/0 761,208 112x18 None "a text of 189 #36313c0cfa10"
+  =11
+  mouse on 20/3 "a text of 115 #79ae55f8096a"
+> "Default"
+  =24
+  picture 40x17 #d068b48036c7 762,210 40x17
+  =12
+  picture 11x11 #b36b0b93f9ea 701,298 11x11
+  picture 88x17 #712776c464d1 734,296 88x17
+  =21
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  =11
+  mouse on -1/0
+--
+- False
+> "Direct"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 35x17 #34e084e2f1cd 762,210 35x17
+  picture 40x17 #3e032260271f 698,232 40x17
+  picture 1x1 #a289ef9fd682 701,246 33.007x1
+  picture 53x17 #935d50bfb582 745,232 53x17
+  picture 11x11 #fc66a3f0d791 701,250 11x11
+  picture 42x17 #e166cd901a3e 734,248 42x17
+  model -2.99,-2.99 5.98x5.98 at 718.466,250.216 9.568x9.568 colour 0.8 0.88 1
+  picture 11x11 #7471178c7bf5 701,266 11x11
+  picture 45x17 #28919289dfd3 734,264 45x17
+  model -2.99,-2.99 5.98x5.98 at 718.466,266.216 9.568x9.568 colour 0.8 0.88 1
+  picture 11x11 #7471178c7bf5 701,282 11x11
+  picture 33x17 #fa0157cae4e7 734,280 33x17
+  model -2.96,-4.428 5.92x5.896 at 718.514,279.915 9.472x9.434 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,298 11x11
+  picture 88x17 #712776c464d1 734,296 88x17
+  model -2.96,-4.428 5.92x5.896 at 718.514,295.915 9.472x9.434 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,314 11x11
+  picture 42x17 #fa75c8c23902 734,312 42x17
+  model -3.169,-4.848 6.338x9.697 at 719.002,312.5 8.497x13 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,330 11x11
+  picture 33x17 #51e456f2760e 734,328 33x17
+  model -2.936,-2.936 5.873x5.873 at 718.552,330.302 9.396x9.396 colour 0.8 0.88 1
+  picture 11x11 #b36b0b93f9ea 701,350 11x11
+  picture 91x17 #aff827077469 715,349 91x17
+  picture 172x18 #18781ddc1bb5 701,370 172x18
+  picture 92x17 #d153761b1efa 741,372 92x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 87 #8e5b4c4c7d65"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place 20/0 701,247 172x16 None "a text of 105 #56e02c9f3876"
+  place 20/1 701,263 172x16 None "a text of 106 #4d979045499d"
+  place 20/2 701,279 172x16 None "a text of 103 #10d3e7b4102b"
+  place 20/3 701,295 172x16 None "a text of 115 #79ae55f8096a"
+  place 20/4 701,311 172x16 None "a text of 105 #af2e7bf4ca5a"
+  place 20/5 701,327 172x16 None "a text of 103 #8b39cb8d328b"
+  place 21/0 701,348 172x16 None "Show the position under the pointer (or of the object there) beside the pointer."
+  place 4/1 701,370 172x18 None "a text of 35 #46e063adf67e"
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 20/0 "a text of 105 #56e02c9f3876"
+> "Scenic"
+  =24
+  picture 38x17 #56361d0b7afc 762,210 38x17
+  =3
+  picture 11x11 #7471178c7bf5 701,250 11x11
+  picture 42x17 #8d8ff04cb0fe 734,248 42x17
+  =1
+  picture 11x11 #fc66a3f0d791 701,266 11x11
+  picture 45x17 #ef3e05da639d 734,264 45x17
+  =27
+  place 30/0 761,208 112x18 None "a text of 122 #df4c179a659a"
+  =11
+  mouse on 20/1 "a text of 106 #4d979045499d"
+> "Grand tour"
+  =24
+  picture 57x17 #5536d3d882e1 762,210 57x17
+  =6
+  picture 11x11 #7471178c7bf5 701,266 11x11
+  picture 45x17 #28919289dfd3 734,264 45x17
+  =4
+  picture 11x11 #a8326e804b98 701,298 11x11
+  picture 88x17 #414d9e97f426 734,296 88x17
+  =21
+  place 30/0 761,208 112x18 None "a text of 189 #36313c0cfa10"
+  =11
+  mouse on 20/3 "a text of 115 #79ae55f8096a"
+> "Default"
+  =24
+  picture 40x17 #d068b48036c7 762,210 40x17
+  =12
+  picture 11x11 #b36b0b93f9ea 701,298 11x11
+  picture 88x17 #712776c464d1 734,296 88x17
+  =21
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  =11
+  mouse on -1/0
+== ThePlannedRouteIsSaved
+--
+- False
+> "planned"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 40x17 #d068b48036c7 762,210 40x17
+  picture 40x17 #0426c4f51522 698,232 40x17
+  picture 53x17 #ceb78fbcd944 745,232 53x17
+  picture 1x1 #a289ef9fd682 747.507,246 46.614x1
+  picture 144x15 #b1312e407b29 698,249 144x15
+  picture 172x18 #18781ddc1bb5 701,268 172x18
+  picture 78x17 #116168b24734 748,270 78x17
+  picture 172x18 #18781ddc1bb5 701,288 172x18
+  picture 102x17 #88be59463871 736,290 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place 29/0 701,268 172x18 None "Keep it for this sector, for all your characters.\nThe autopilot can fly it too, in either direction."
+  place 25/0 701,288 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 1/0
+> "its name"
+  =12
+  picture 1x1 #5565f8ff83cf 701,183 172x1
+  picture 1x1 #5565f8ff83cf 701,200 172x1
+  picture 1x1 #5565f8ff83cf 701,183 1x18
+  picture 1x1 #5565f8ff83cf 872,183 1x18
+  =13
+  frame Info 701,268 172x18 by 0.75
+  picture 11x11 #ca794f4055c9 858,272 11x11
+  picture 66x17 #270238dc0f62 704,270 66x17
+  picture 121x15 #aaec4b6f7920 698,286 121x15
+  picture 172x18 #18781ddc1bb5 701,302 172x18
+  picture 102x17 #88be59463871 736,304 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 46.614x16 None "The warp routes you saved in this sector."
+  place -4/1 701,268 172x18 None
+  place -7/1 855,268 18x18 None
+  place 25/0 701,302 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on -4/1
+> "saved"
+  =26
+  picture 67x17 #f25e443609eb 745,232 67x17
+  picture 1x1 #a289ef9fd682 747.507,246 60.052x1
+  picture 41x17 #18bda55a16a9 701,249 41x17
+  picture 11x15 #a863a58750ac 862,249 11x15
+  picture 172x18 #18781ddc1bb5 701,270 172x18
+  picture 102x17 #88be59463871 736,272 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 60.052x16 None "The warp routes you saved in this sector."
+  place 28/0 701,248 172x16 None "a text of 80 #4575f0c55735"
+  place 25/0 701,270 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on -4/1
+== TheTargetCanBeClickedToo
+--
+- False
+== TheWayToTheTargetIsShownWhenTheRouteEnds
+--
+- False
+== TheWholeOfItIsKept
+--
+- False
+== UnderALongListIsRoom
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+--
+- False
+== WhatCannotGoOnTheMapIsDim
+--
+- False
+> "flown"
+  EnbOwnSectorMap 144,138 737x422
+  picture 1x1 #beec8f916489 144,138 553x422
+  scene 144,138 549x422 100
+  picture 1x1 #f79a4fa66023 144,138 553x1
+  picture 1x1 #f79a4fa66023 144,559 553x1
+  picture 1x1 #f79a4fa66023 144,138 1x422
+  frame Window 693,138 188x422 by 0.75
+  picture 67x18 #2733be7bc7e7 698,147 67x18
+  picture 18x18 #a37277aab3a5 854,146 18x18
+  picture 13x13 #74dcbaa1d713 838,149 13x13 opacity 0.45
+  picture 34x15 #d8a62f074f17 698,166 34x15
+  picture 1x1 #fd1124666137 701,183 172x18
+  picture 1x1 #5510c2773e59 701,183 172x1
+  picture 1x1 #5510c2773e59 701,200 172x1
+  picture 1x1 #5510c2773e59 701,183 1x18
+  picture 1x1 #5510c2773e59 872,183 1x18
+  picture 162x17 #905927b382d7 702,185 162x17
+  picture 59x17 #41e9b53e5e3d 698,210 59x17
+  picture 1x1 #fd1124666137 761,208 112x18
+  picture 1x1 #5510c2773e59 761,208 112x1
+  picture 1x1 #5510c2773e59 761,225 112x1
+  picture 1x1 #5510c2773e59 761,208 1x18
+  picture 1x1 #5510c2773e59 872,208 1x18
+  picture 9x9 #dfca8039b4a0 860,212 9x9
+  picture 40x17 #d068b48036c7 762,210 40x17
+  picture 40x17 #0426c4f51522 698,232 40x17
+  picture 67x17 #f25e443609eb 745,232 67x17
+  picture 1x1 #a289ef9fd682 747.507,246 60.052x1
+  picture 41x17 #f28f54a49f19 701,249 41x17
+  picture 11x15 #5196aa533092 862,249 11x15
+  picture 172x18 #18781ddc1bb5 701,268 172x18
+  picture 78x17 #116168b24734 748,270 78x17
+  picture 172x18 #18781ddc1bb5 701,288 172x18
+  picture 102x17 #c6982c80c183 736,290 102x17
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 60.052x16 None "The warp routes you saved in this sector."
+  place 28/0 701,248 172x16 None "a text of 49 #932df4139d82"
+  place 29/0 701,268 172x18 None "Keep it for this sector, for all your characters.\nThe autopilot can fly it too, in either direction."
+  place 25/0 701,288 172x18 None "Forget the navs you chose with Ctrl+click.\nThe warp button flies them in this order."
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 1/0
+> "not known"
+  =28
+  picture 1x1 #6ed280cc99e3 701,248 172x16
+  picture 41x17 #f28f54a49f19 701,249 41x17
+  picture 29x15 #5a42ad723149 845,249 29x15
+  picture 116x15 #8dc99d0281ab 698,503 116x15
+  picture 138x15 #22eaa2e6d4da 698,515 138x15
+  picture 140x15 #e8fca534238d 698,527 140x15
+  picture 165x15 #9b41a1923c17 698,539 165x15
+  picture 12x12 #9ea2f5973973 868,546 12x12
+  place -1/0 144,138 737x422 None
+  place 1/0 144,138 549x422 None
+  place -8/0 835.5,146 18.5x18.5 None "Window settings"
+  place 2/0 854,146 18.5x18.5 None "Close"
+  place -4/0 701,183 172x18 None "Type a name; Enter goes to the first match."
+  place 30/0 761,208 112x18 None "a text of 83 #4e56ab2c0e77"
+  place 26/0 701,231 33.007x16 None "Choose whose names stand on the map."
+  place 27/0 747.507,231 60.052x16 None "The warp routes you saved in this sector."
+  place 28/0 701,248 172x16 None "a text of 99 #bcbffac08953"
+  place 7/0 868,546 12x12 None "Drag to resize the map."
+  mouse on 28/0 "a text of 77 #9f305099807a"
+== WhatStandsOnTheMapIsSaved
+--
+- False

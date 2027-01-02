@@ -68,7 +68,7 @@ public sealed unsafe class NextClicksTests : IDisposable
         hands.Click(page.Switch(1)!, "Auto Pilot");
         Assert.True(page.Now.AutoPilot);
         int size = page.Now.Quality.ArrowSizePercent;
-        hands.Click(page.Slide!, "a larger arrow", .97f);
+        hands.Click(page.Slide(Array.FindIndex(page.Rows, static r => r.Slides is { Unit: "%" }))!, "a larger arrow", .97f);
         client.Until(() => page.Now.Quality.ArrowSizePercent > size, "a larger arrow");
         Assert.False(options.Kept.RoutePlanner);
         hands.Click(Of(page, EnbOptionNextWindow.Ok), "Ok");
@@ -77,6 +77,30 @@ public sealed unsafe class NextClicksTests : IDisposable
 
         hands.Click(menu.Own(EnbOptionNextWindow.Quality)!, "Quality of Life");
         page = Page<EnbOptionNextWindow>(client, session);
+        // The wheel: over each of the two sliders it turns that one alone, and over a switch none.
+        hands.Click(page.Switch(2)!, "the damage meter");
+        var (pause, speed) = (page.Slide(3)!, page.Slide(Array.IndexOf(page.Rows, EnbOptionNextWindow.TurnSpeed))!);
+        (int, int) Sliders() => (page.Now.Multibox.EncounterPauseSeconds, page.Now.Quality.TurnSpeedPercent);
+        var was = Sliders();
+        Wheel(speed);
+        Assert.Equal(was.Item1, Sliders().Item1);
+        Assert.NotEqual(was.Item2, Sliders().Item2);
+        was = Sliders();
+        Wheel(pause);
+        Assert.NotEqual(was.Item1, Sliders().Item1);
+        Assert.Equal(was.Item2, Sliders().Item2);
+
+        void Wheel(EnbSliderGadget over)
+        {
+            float x = (over.Left_A4 + over.Right_AC) / 2, y = (over.Top_B0 + over.Bottom_A8) / 2;
+            (client.Surface.X, client.Surface.Y) = ((x + 320f) / 640f * client.Surface.PixelWidth, (240f - y) / 480f * client.Surface.PixelHeight);
+            SDL.SDL_Event e = default;
+            e.type = (uint)SDL.SDL_EventType.SDL_EVENT_MOUSE_WHEEL;
+            (e.wheel.y, e.wheel.integer_y, e.wheel.mouse_x, e.wheel.mouse_y) = (1f, 1, client.Surface.X, client.Surface.Y);
+            client.Surface.Events.Enqueue(e);
+            hands.Heard();
+        }
+
         hands.Click(page.Switch(4)!, "Loot all");
         Assert.True(options.Now.LootAll);
         hands.Click(Of(page, EnbOptionNextWindow.Cancel), "Cancel");
@@ -160,6 +184,73 @@ public sealed unsafe class NextClicksTests : IDisposable
         Assert.False(missions.IsTracked(500));
     });
 
+    private static int t_sent;
+    private static delegate* unmanaged<int, int, int, int, int, int, int, int, void*, void> t_send;
+
+    [System.Runtime.InteropServices.UnmanagedCallersOnly]
+    private static void Sent(int target, int level, int inner, int width, int height, int border, int format, int type, void* pixels)
+    {
+        t_sent++;
+        t_send(target, level, inner, width, height, border, format, type, pixels);
+    }
+
+    /// <summary>The list of the missions is dragged: each step moves it, and no texture is made and sent to the card for it. Measuring a text makes none at all, and a text that stays the same is not sent again.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheTrackerIsDraggedAndNothingIsSent() => With(new(MissionTracker: true), (client, session, hands) =>
+    {
+        var missions = client.Own.Things!.Play.Missions;
+        var list = &((EnbLocalPlayerAuxData*)session.LocalPlayer.Player)->Missions;
+        list->Property.State = 1;
+        for (int i = 0; i < 2; i++)
+        {
+            var mission = (EnbMissionAuxData*)list->Begin[i];
+            NextOwnWorld.Set(&mission->ID, 500 + i);
+            NextOwnWorld.Set(&mission->Name, "A long way");
+            NextOwnWorld.Set(&mission->StartTime, 10 + i);
+            NextOwnWorld.Set(&mission->Stage, 1);
+            NextOwnWorld.Set(&mission->StageCount, 1);
+            NextOwnWorld.Set(&mission->IsTimed, (byte)0);
+            NextOwnWorld.Set(&mission->IsComplete, (byte)0);
+            NextOwnWorld.Set(&((EnbMissionStageAuxData*)mission->Stages.Begin[0])->Text, "Travel to the station in the next sector and bring back what you are given there.");
+            missions.Toggle(500 + i);
+        }
+
+        var tracker = missions.Show(client.Own.Things.Desk);
+        client.Until(() => tracker.IsOpen && tracker.Hits.Count(static h => h.Part == EnbOwnMissionTracker.Mission) == 2, "the tracker");
+        var gl = (EnbNext.Rendering.OpenGL.EnbGlApi)typeof(EnbOpenGlDX8Device).GetProperty("_gl", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(EnbW3DAssetManager.Instance!.Dx8!.Device)!;
+        var send = typeof(EnbNext.Rendering.OpenGL.EnbGlApi).GetField("pTexImage2D", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        nint before = (nint)send.GetValue(gl)!;
+        t_send = (delegate* unmanaged<int, int, int, int, int, int, int, int, void*, void>)before;
+        send.SetValue(gl, (nint)(delegate* unmanaged<int, int, int, int, int, int, int, int, void*, void>)&Sent);
+        try
+        {
+            var at = tracker.Hits.First(static h => h.Part == EnbOwnMissionTracker.Mission).Bounds.Center;
+            hands.Move(tracker.Desk, at);
+            hands.Button(true);
+            hands.Move(tracker.Desk, new(at.X - 20, at.Y));
+            var (from, layouts) = (tracker.Bounds, tracker.Layouts);
+            t_sent = 0;
+            for (int i = 1; i <= 10; i++) hands.Move(tracker.Desk, new(at.X - 20 - i * 8, at.Y + i * 3));
+            Assert.Equal((-80, 30), (Math.Round(tracker.Bounds.X - from.X), Math.Round(tracker.Bounds.Y - from.Y)));
+            Assert.True(tracker.Layouts >= layouts + 10);
+            Assert.Equal(0, t_sent);
+            hands.Button(false);
+
+            using var text = new EnbOwnRetailText("FONT_SMALL");
+            t_sent = 0;
+            double wide = 0;
+            foreach (char c in "measured") wide += text.Set([c]) ? text.Width : 0;
+            Assert.True(text.Set("measured") && text.Width == wide && text.Height > 0);
+            Assert.Equal(0, t_sent);
+            Assert.NotNull(text.Texture);
+            int once = t_sent;
+            Assert.True(once > 0 && text.Set("measured"));
+            Assert.NotNull(text.Texture);
+            Assert.Equal(once, t_sent);
+        }
+        finally { send.SetValue(gl, before); }
+    });
+
     /// <summary>The button for a new marker in the client's own window of the maps.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void AMarkerIsAdded() => With(new(MapMarkers: true), (client, session, hands) =>
@@ -196,6 +287,46 @@ public sealed unsafe class NextClicksTests : IDisposable
             hands.Click(panel, Arrow());
             Assert.Equal(folded, panel.IsFolded);
         }
+    });
+
+    /// <summary>"Quit" on another of his clients, in both looks: that client is asked to leave, and this one stays.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AnotherClientIsAskedToQuit(bool modern) => With(new(ModernUi: modern), (client, session, hands) =>
+    {
+        var (options, things) = (client.Own.Options, client.Own.Things!);
+        var panel = things.Characters;
+        var characters = (IEnbOwnCharacters)typeof(EnbHostOwnThings).GetField("_characters", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(client.Own)!;
+        var ann = new MultiboxState(Guid.NewGuid(), client.Host.Server, default, 3, "Ann", 4711, null, false, false, [], "Luna", null, false) { Context = new(3, 4711, 4712, 1, 1) };
+        var other = new MultiboxPeer(client.Own.Others, ann);
+        try
+        {
+            options.Keep(options.Kept with { Multibox = new(true, ShowCharacterPanel: true) });
+            characters.Claim(); // this client shows it, and not the other one
+            int Row() => Array.FindIndex([.. characters.Rows], static r => r is { Name: "Ann", CanQuit: true });
+            client.Until(() => panel.IsOpen && Row() >= 0, "the panel with the two");
+            Assert.False(characters.Rows.Single(static r => r.Name != "Ann").CanQuit);
+            hands.Heard();
+            hands.Move(panel.Desk, panel.Hits.Last(h => h.Part == EnbOwnMyCharacters.Row && h.Index == Row()).Bounds.Center);
+            hands.Button(true, 3);
+            hands.Button(false, 3);
+            hands.Heard();
+            if (modern)
+            {
+                Assert.Equal("Quit", panel.Desk.Menu.Entries.Last().Label); // the last one, away from the others
+                hands.Move(panel.Desk, panel.Desk.Menu.Entries.Last().Bounds.Center);
+                hands.Button(true);
+                hands.Button(false);
+            }
+            else hands.Click(panel, panel.Hits.Last(static h => h.Part == EnbOwnMyCharacters.Leave));
+            MultiboxMessage? heard = null;
+            client.Until(() => other.TryReceive(out heard), "Ann hears of it");
+            Assert.Equal(("event", "leaveGame", 4711u), (heard!.Kind, heard.Action, heard.Command!.Target));
+            Assert.False(session.ShownQuestion is { Open7C: true });
+            Assert.Equal(0, session.LogoffKind138C);
+        }
+        finally { other.DisposeAsync().AsTask().Wait(); }
     });
 
     /// <summary>The menu of multibox: a switch in it, and a press beside it closes it.</summary>

@@ -17,6 +17,9 @@ public unsafe partial class EnbSClient
     /// <summary>+0x1378: 1 while the player is asked whether his ship shall be as new ("/resetship").</summary>
     public int ResetShip1378;
 
+    /// <summary>How many wait on the chat's button.</summary>
+    internal int ActionsOnTheButton => _asked11DC.Count;
+
     /// <summary>How many of them there are, over or not.</summary>
     internal int ActionCount => _asked11AC.Count + _asked11DC.Count + _over120C.Count + _over123C.Count;
 

@@ -17,7 +17,7 @@ struct Runtime {std::atomic<int64_t> due{0};std::string root,switches;std::map<s
 std::shared_ptr<Runtime> runtime;
 int64_t Now(){return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 struct Page {
- cef_browser_t* browser=nullptr;Event event;void* tag;int width=1,height=1;float scale=1;bool visible=false,closing=false,closeSent=false,closed=false,popup=false,silent=false,loadFailed=false;
+ cef_browser_t* browser=nullptr;Event event;void* tag;int width=1,height=1;float scale=1;bool visible=false,closing=false,closeSent=false,closed=false,popup=false,silent=false,loadFailed=false;std::string begins;
  cef_rect_t popupRect{};Frame frames[2];Resolve resolve;std::unique_ptr<Transfer> transfer;
  Page(Event e,void* t,Resolve resolver):event(e),tag(t),resolve(resolver),transfer(MakeTransfer(resolver)){}
  ~Page(){Drop(browser);if(transfer)for(auto& f:frames)transfer->Release(f);}
@@ -44,7 +44,7 @@ cef_life_span_handler_t* Life(PageHandle p){
 }
 cef_load_handler_t* Load(PageHandle p){auto h=new Handler<cef_load_handler_t,Page>(p);
  // A new main-frame load (a reload after a failure) may succeed again.
- h->api.on_load_start=[](cef_load_handler_t* s,cef_browser_t* b,cef_frame_t* f,cef_transition_type_t){Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};if(f->is_main(f))Handler<cef_load_handler_t,Page>::Get(s).loadFailed=false;};
+ h->api.on_load_start=[](cef_load_handler_t* s,cef_browser_t* b,cef_frame_t* f,cef_transition_type_t){Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};if(!f->is_main(f))return;auto& p=Handler<cef_load_handler_t,Page>::Get(s);p.loadFailed=false;if(!p.begins.empty()){Text text(p.begins.c_str()),where("about:blank");f->execute_java_script(f,&text.value,&where.value,0);}};
  h->api.on_load_end=[](cef_load_handler_t* s,cef_browser_t* b,cef_frame_t* f,int){Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};auto& p=Handler<cef_load_handler_t,Page>::Get(s);if(f->is_main(f)&&!p.loadFailed)p.Emit(1);};
  h->api.on_load_error=[](cef_load_handler_t* s,cef_browser_t* b,cef_frame_t* f,cef_errorcode_t e,const cef_string_t*,const cef_string_t*){Received<cef_browser_t> received{b};Received<cef_frame_t> frame{f};if(f->is_main(f)&&e!=ERR_ABORTED){auto& p=Handler<cef_load_handler_t,Page>::Get(s);p.loadFailed=true;std::string text="The web page could not be loaded (network error "+std::to_string(static_cast<int>(e))+").";p.Emit(2,text.c_str());}};return &h->api;
 }
@@ -116,7 +116,7 @@ ENB_EXPORT void enb_cef_pump(){if(!runtime)return;auto scheduled=runtime->due.lo
  // wakeups to 1000/30 ms; scheduled callbacks can request earlier work.
  auto due=runtime->due.load();auto latest=Now()+1000/30;while(due>latest&&!runtime->due.compare_exchange_weak(due,latest)){}}}
 ENB_EXPORT void enb_cef_shutdown(){if(runtime){for(auto& item:runtime->profiles)Drop(item.second);runtime->profiles.clear();cef_shutdown();runtime.reset();}}
-ENB_EXPORT void* enb_cef_create(const char* url,const char* profile,Event event,void* tag,Resolve resolver,void* parent,int silent){
+ENB_EXPORT void* enb_cef_create(const char* url,const char* profile,Event event,void* tag,Resolve resolver,void* parent,int silent,int clear){
  try{auto p=std::make_shared<Page>(event,tag,resolver);p->silent=silent!=0;auto client=Client(p);cef_window_info_t window{};window.size=sizeof(window);window.windowless_rendering_enabled=1;
 #ifdef _WIN32
  window.shared_texture_enabled=1;window.parent_window=static_cast<HWND>(parent);
@@ -125,7 +125,7 @@ ENB_EXPORT void* enb_cef_create(const char* url,const char* profile,Event event,
  // takes it for one of another kind), and with two cards it lies on the other one.
  window.parent_window=reinterpret_cast<uintptr_t>(parent);
 #endif
- cef_browser_settings_t settings{};settings.size=sizeof(settings);settings.windowless_frame_rate=60;settings.background_color=0xff000000;Text address(url);
+ cef_browser_settings_t settings{};settings.size=sizeof(settings);settings.windowless_frame_rate=60;settings.background_color=clear?0:0xff000000;Text address(url);
  auto& context=runtime->profiles[profile];if(!context){cef_request_context_settings_t contextSettings{};contextSettings.size=sizeof(contextSettings);Text cachePath((runtime->root+"/"+profile).c_str());contextSettings.cache_path=cachePath.value;context=cef_request_context_create_context(&contextSettings,nullptr);if(!context)throw std::runtime_error("CEF profile creation failed");}
  Retain(context);int accepted=cef_browser_host_create_browser(&window,client,&address.value,&settings,nullptr,context);
  if(!accepted)return nullptr;return new PageHandle(p);
@@ -133,6 +133,8 @@ ENB_EXPORT void* enb_cef_create(const char* url,const char* profile,Event event,
 }
 // Runs a script in the page's main frame (the Next wiki window's route buttons).
 ENB_EXPORT void enb_cef_script(void* handle,const char* code){auto& p=**static_cast<PageHandle*>(handle);if(!p.browser||p.closing)return;auto frame=p.browser->get_main_frame(p.browser);Text text(code),where("about:blank");frame->execute_java_script(frame,&text.value,&where.value,0);Drop(frame);}
+// What runs in each page of it from now on, before anything of the page is seen; empty: nothing.
+ENB_EXPORT void enb_cef_begins(void* handle,const char* code){(**static_cast<PageHandle*>(handle)).begins=code?code:"";}
 ENB_EXPORT void enb_cef_navigate(void* handle,const char* url){auto& p=**static_cast<PageHandle*>(handle);if(!p.browser||p.closing)return;auto frame=p.browser->get_main_frame(p.browser);Text text(url);frame->load_url(frame,&text.value);Drop(frame);}
 ENB_EXPORT void enb_cef_place(void* handle,int width,int height,float scale,int visible){auto& p=**static_cast<PageHandle*>(handle);if(p.closing)return;bool resized=p.width!=width||p.height!=height||p.scale!=scale;p.width=width;p.height=height;p.scale=scale;if(!p.browser){p.visible=visible!=0;return;}auto host=p.browser->get_host(p.browser);if(resized){host->notify_screen_info_changed(host);host->was_resized(host);}if(p.visible!=(visible!=0)){p.visible=visible!=0;host->was_hidden(host,!visible);}Drop(host);}
 ENB_EXPORT void enb_cef_focus(void* handle,int focus){auto& p=**static_cast<PageHandle*>(handle);if(!p.browser)return;auto h=p.browser->get_host(p.browser);if(!focus)h->send_capture_lost_event(h);h->set_focus(h,focus);Drop(h);}

@@ -105,7 +105,7 @@ internal unsafe partial struct EnbMp3Layer3
     private Place _at;
     private long _sampleCount;
     private int _encoderDelay, _encoderPadding;
-    private bool _eofFound, _delaySkipped;
+    private bool _eofFound, _delaySkipped, _live;
     private long _position;            // values given, all channels together
     private EnbFrameFloats<float> _readBuf;
     private int _readBufLength, _readBufOffset;
@@ -175,6 +175,9 @@ internal unsafe partial struct EnbMp3Layer3
 
     public readonly int SampleRate => _at.HasHead ? _at.HeadRate : _at.First.SampleRate;
     public readonly int Channels => _at.HasHead ? _at.HeadChannels : _at.First.Channels;
+    /// <summary>Those of the frame that was decoded last: a live file may go over to others.</summary>
+    public readonly int RateNow => _frame.SampleRate;
+    public readonly int ChannelsNow => _frame.Channels;
     /// <summary>Frames of sound, without what the encoder put before and behind it. Below 0 when a damaged file says so.</summary>
     public readonly long Length => _sampleCount - _encoderDelay - _encoderPadding;
 
@@ -195,10 +198,12 @@ internal unsafe partial struct EnbMp3Layer3
     }
 
     /// <summary>The same in memory of the caller's, which a test puts between two others.</summary>
-    internal static bool Start(EnbMp3Layer3* self, EnbMilesFile* file)
+    /// <param name="live">A file that comes while it is played: nobody knows its length, and it ends when it gives nothing more.</param>
+    internal static bool Start(EnbMp3Layer3* self, EnbMilesFile* file, bool live = false)
     {
         NativeMemory.Clear(self, (nuint)sizeof(EnbMp3Layer3));
         self->_file = file;
+        self->_live = live;
         return self->ReadStart();
     }
 
@@ -213,6 +218,12 @@ internal unsafe partial struct EnbMp3Layer3
         if (found == Found.Nothing || FindNextFrame() != Found.Frame) return false;
         _at.Current = _at.First;
         _at.HasCurrent = _at.HasNext = true;
+        if (_live)
+        {
+            (_encoderDelay, _encoderPadding, _sampleCount) = (0, 0, long.MaxValue / 8);
+            return true;
+        }
+
         if (_at.HasHead)
         {
             if (_at.HeadDelay > 0) _encoderDelay = _at.HeadDelay;
@@ -285,11 +296,31 @@ internal unsafe partial struct EnbMp3Layer3
         return layer != 3 && ReadAt(_at.ReadOffset + length, next) == 4 && ((BinaryPrimitives.ReadUInt32BigEndian(next) ^ mark) & 0xFFFE0C00) == 0;
     }
 
+    // A live file begins in the middle of a frame, where anything may look like a head: one is a head when two more of its kind stand where the next ones have to.
+    private bool IsFollowed(uint mark)
+    {
+        Span<byte> next = stackalloc byte[4];
+        long at = _at.ReadOffset;
+        for (int i = 0; i < 2; i++)
+        {
+            at += LengthOf(new Frame { SyncBits = (int)mark });
+            if (ReadAt(at, next) != 4) return false;
+            uint other = BinaryPrimitives.ReadUInt32BigEndian(next);
+            if (!IsFrameHead(other) || ((other ^ mark) & 0xFFFE0C00) != 0 || (other >> 6 & 3) == 3 != ((mark >> 6 & 3) == 3)) return false;
+            mark = other;
+        }
+
+        return true;
+    }
+
+    private static int LengthOf(in Frame frame) => frame.SampleCount / 8 * frame.BitRate / frame.SampleRate + (frame.SyncBits >> 9 & 1);
+
     /// <summary>The next frame or tag behind ReadOffset; what is neither is skipped byte by byte. A frame becomes the last one.</summary>
     private Found FindNextFrame()
     {
         if (_at.EndFound) return Found.Nothing;
         Span<byte> sync = stackalloc byte[4];
+        bool follows = _at.HasFirst;     // where the last frame ends the next one begins
         if (ReadAt(_at.ReadOffset, sync) == 4)
         {
             do
@@ -310,10 +341,10 @@ internal unsafe partial struct EnbMp3Layer3
                         return Found.Tag;
                     }
                 }
-                if (IsFrameHead(mark))
+                if (IsFrameHead(mark) && (!_live || follows || IsFollowed(mark)))
                 {
                     var frame = new Frame { SyncBits = (int)mark, Offset = _at.ReadOffset };
-                    frame.Length = frame.SampleCount / 8 * frame.BitRate / frame.SampleRate + (frame.SyncBits >> 9 & 1);
+                    frame.Length = LengthOf(frame);
                     if (frame.HasCrc && !IsCrcRight(frame))
                     {
                         frame.IsMuted = true;
@@ -338,7 +369,8 @@ internal unsafe partial struct EnbMp3Layer3
                     _at.HasNext = true;
                     return Found.Frame;
                 }
-                if (!_at.HasFirst && IsOfAnotherKind(mark)) break;
+                if (!_live && !_at.HasFirst && IsOfAnotherKind(mark)) break;
+                follows = false;
                 _at.ReadOffset++;
                 sync[1..].CopyTo(sync);
             }

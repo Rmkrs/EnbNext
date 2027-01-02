@@ -34,6 +34,12 @@ public sealed unsafe class EnbVaultWindow : EnbInventoryWindow
 
     /// <summary>A button by its place in the row.</summary>
     public EnbUiButtonGadget? GetButton(int place) => _buttonsD4[place];
+    /// <summary>Not in the original client: it is open in space, where it is only looked at (<see cref="EnbInventoryTransaction.IsShut"/>).</summary>
+    internal bool IsOnlyLookedAt => EnbInventoryTransaction.IsShut(Client40?.GetSClient(), InventoryC0, InventoryC0);
+
+    /// <summary>Nothing is taken out of it or put into it then.</summary>
+    internal override bool IsDragged => base.IsDragged && !IsOnlyLookedAt;
+
     /// <summary>For Next's own window over it: as the two buttons of the sort.</summary>
     internal void SortBy(bool reverse) => OnAction(reverse ? Reverse : Sort);
 
@@ -197,7 +203,7 @@ public sealed unsafe class EnbVaultWindow : EnbInventoryWindow
     /// <summary>ChangeVaultSortSettings 00657DA0(the other way round) (RET 4; decompile): as in the hold.</summary>
     private void SortItems(bool reverse)
     {
-        if (Client40?.OptionsManager is not { } options) return;
+        if (IsOnlyLookedAt || Client40?.OptionsManager is not { } options || Client40.GetSClient()?.OwnLocks?.RefusesToSort(InventoryC0) == true) return;
         if (reverse) ReverseE8 = !ReverseE8;
         else SortE4 = (SortE4 + 1) % 3;
         EnbCargoWindow.SendSort(Client40, options, 3, SortE4, ReverseE8, ReverseE8 ? "Reverse Sorting Vault by %s\0"u8 : "Sorting Vault by %s\0"u8);

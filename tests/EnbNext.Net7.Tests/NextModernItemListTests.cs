@@ -119,6 +119,35 @@ public sealed unsafe class NextModernItemListTests : IDisposable
         return all;
     }
 
+    /// <summary>With the option at 0 the card of an item is there as soon as the mouse stands still, over an icon and over a row, in the hold and in the vault.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheCardOfAnItemWaitsForNothing(bool list) => NextModernVaultTests.With(both =>
+    {
+        var (pair, hold, vault) = (both.Pair, both.Pair.Here, both.Vault);
+        EnbClientStart.Options!.FindFloat("Interface_Tooltip_Delay"u8)->Value = 0f;
+        pair.Desk.Clock = static () => 5000; // no time goes by
+        Fill(both);
+        both.Toggle();
+        See(hold, list);
+        See(vault, list);
+        both.Frames();
+        foreach (var (window, slot) in new (EnbOwnStock, int)[] { (hold, 3), (hold, 9), (vault, 6), (vault, 11) })
+        {
+            pair.Point(new(3, 3));
+            pair.Frame();
+            Assert.Null(pair.Desk.Tooltip.Shown);
+            pair.Point(Middle(window, Slot, slot));
+            pair.Frame();
+            pair.Frame();
+            Assert.Equal((Slot, slot), (window.Hover.Part, window.Hover.Index));
+            Assert.NotNull(pair.Desk.Tooltip.Shown);
+        }
+
+        pair.Rig.Said.Clear();
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void ARowDoesWhatItsSlotDoes() => NextModernVaultTests.With(both =>
     {

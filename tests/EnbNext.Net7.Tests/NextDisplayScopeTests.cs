@@ -358,7 +358,7 @@ public sealed class NextDisplayScopeTests : IDisposable
             name => { did.Add("pack " + name); pack = name; }, options => did.Add("show " + options.Bloom), did.Add), () => "Somebody");
         display.Begin();
         Assert.Equal(new EnbDisplayChoice(1600, 900, EnbDisplayMode.Windowed), display.Size);
-        Assert.Equal((null, 1.0, "", false), (display.UiScale, display.SystemScale, display.Textures, display.IsCardAtRestart));
+        Assert.Equal((null, "", false), (display.UiScale, display.Textures, display.IsCardAtRestart));
         Assert.Equal([null, 1, 1.25, 1.5, 1.75], display.UiScales);
         display.Size = new(1024, 768, EnbDisplayMode.Windowed);
         Assert.Equal((1024, 1024), (display.Size.Width, _window.Normal.Width));

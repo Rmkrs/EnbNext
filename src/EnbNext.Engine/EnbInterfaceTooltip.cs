@@ -136,10 +136,13 @@ public sealed unsafe class EnbInterfaceTooltip
     private uint DelayOf(EnbGadget gadget, int times)
     {
         int time = ((gadget.Flags2C >> 6 & 1) != 0 ? ShortDelay : Delay) * times;
-        if (NoOption0F) return (uint)time;
-        float option = Options?.GetFloat("Interface_Tooltip_Delay") ?? 0f;
-        return unchecked((uint)(int)EnbX87.Ftol((float)(option * time) * 0.01f));
+        return NoOption0F ? (uint)time : PartOf(time);
     }
+
+    private static uint PartOf(int time) => unchecked((uint)(int)EnbX87.Ftol((float)((Options?.GetFloat("Interface_Tooltip_Delay") ?? 0f) * time) * 0.01f));
+
+    /// <summary>So many milliseconds it takes now, for the tooltips of Next's own windows: 12 for each step of the option.</summary>
+    internal static uint DelayNow => PartOf(Delay);
 
     /// <summary>What 006AB5B0, 006AB930 and 006AB850 have of their own: the rows let go, out of the scene, the gadget's flag 0x100 clear.</summary>
     private void Hide()

@@ -120,6 +120,15 @@ public sealed class EnbHostToldTests : IDisposable
         if (modern)
         {
             asked.SayWithLink("Click me", () => clicked++);
+            var options = client.Own.Options;
+            foreach (bool on in new[] { false, true })
+            {
+                options.Keep(options.Kept with { Quality = options.Kept.Quality with { ModernUi = on } }); // the original interface for a while
+                for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+                Assert.Equal(on, client.Own.Things!.Modern is not null);
+            }
+
+            Assert.Equal("Click me", client.Own.Things!.Modern!.Chat.LinkOf("Click me"));
             client.Own.Things!.Modern!.Chat.FollowLink("Click me");
             Assert.Equal(1, clicked);
         }

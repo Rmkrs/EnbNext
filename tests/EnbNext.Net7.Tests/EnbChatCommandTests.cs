@@ -661,6 +661,25 @@ public sealed unsafe class EnbChatCommandTests : IDisposable
         Goes(client, "/fps");
         Pass(1, 10);
         Assert.Equal((false, false, "EnbNext: Jenna"), (title.IsShown, client.Byte1155, titles[^1]));
+        // Without a title bar it stands on the picture, and what was counted goes along.
+        bool hasTitle = false;
+        title = new EnbNextFrameTitle(client, () => modern, static () => "EnbNext: Jenna", titles.Add, () => hasTitle);
+        client.OwnCommands = new EnbNextCommands(title);
+        titles.Clear();
+        Goes(client, "/fps");
+        Pass(51, 10);
+        Assert.Equal(("100 FPS | 10.00 ms", "EnbNext: Jenna"), (title.OnPicture, Assert.Single(titles)));
+        long between = GC.GetAllocatedBytesForCurrentThread();
+        Pass(49, 10);
+        Assert.Equal(between, GC.GetAllocatedBytesForCurrentThread());
+        hasTitle = true;
+        Pass(1, 10);
+        Assert.Equal((null, "EnbNext: Jenna — 100.0 FPS | 10.00 ms"), (title.OnPicture, titles[^1]));
+        hasTitle = false;
+        Pass(1, 10);
+        Assert.Equal(("100 FPS | 10.00 ms", "EnbNext: Jenna"), (title.OnPicture, titles[^1]));
+        Goes(client, "/fps");
+        Assert.Equal((null, false), (title.OnPicture, title.IsShown));
         // None is shown: nothing is made.
         long before = GC.GetAllocatedBytesForCurrentThread();
         Pass(1000, 10);

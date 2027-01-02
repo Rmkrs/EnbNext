@@ -12,7 +12,7 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
     /// <summary>How often it looks, and how often the others hear of the reactor at most; milliseconds.</summary>
     public const uint HarvestEvery = 200, ReactorEvery = 250, ReactorPause = 500, NotesLast = 15000;
     /// <summary>"Prospect" in the list of the skills.</summary>
-    public const int ProspectSkill = 41;
+    public const int ProspectSkill = EnbNextRouteTravel.Prospect;
     private const int LongestNote = 512;
     private const string Computer = "COMPUTER: ";
 
@@ -75,8 +75,12 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
     private readonly List<MultiboxState> _harvests = [];
     private readonly Queue<(EnbMultiboxInput Note, Guid To)> _notes = [];
     private MultiboxState[]? _peers;
+    private readonly EnbNextHoldRoom _hold = new();
+    private ulong _fits;
+    private uint? _holds;
     private MultiboxHarvest? _harvest;
     private int? _reactor;
+    private bool _isShort;
     private uint _harvestAt, _reactorAt, _announcedAt, _commandAt;
     private bool _tellsHarvest, _tellsReactor;
     private Task _announcing = Task.CompletedTask;
@@ -100,8 +104,9 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
         if (now - _reactorAt >= ReactorEvery)
         {
             _reactorAt = now;
-            int? reactor = Options.SharedReactor ? FindReactor() : null;
-            if (reactor != _reactor) (_reactor, _tellsReactor, another) = (reactor, true, true);
+            int? energy = FindReactor(), reactor = Options.SharedReactor ? energy : null;
+            bool isShort = energy < EnbNextAutopilot.WarpEnergy * 100f;
+            if (reactor != _reactor || isShort != _isShort) (_reactor, _isShort, _tellsReactor, another) = (reactor, isShort, true, true);
         }
         if (another) TellOfItself(bus);
         if (!_tellsHarvest && !(_tellsReactor && now - _announcedAt >= ReactorPause) || !_announcing.IsCompleted) return;
@@ -112,7 +117,7 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
     private void StopSharing()
     {
         _notes.Clear();
-        (_harvest, _reactor, _harvestLeader, _peers) = (null, null, null, null);
+        (_harvest, _reactor, _isShort, _harvestLeader, _peers) = (null, null, false, null, null);
     }
 
     // The reactor in whole percent, as the gauge shows it; null out of space or while the server has not told it.
@@ -125,15 +130,22 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
     // The same object as before while nothing of it is another.
     private MultiboxHarvest? LookAtHarvest()
     {
-        if (!Options.SharedHarvest || Context == null || EnbNextRouteTravel.FindLevel(client, ProspectSkill) == 0) return null;
+        if (!Options.SharedHarvest || Context == null || EnbNextRouteTravel.FindLevel(client, ProspectSkill) is not (> 0 and var skill)) return null;
         var target = client.GetMainViewTarget() is { } shown && shown.IsHarvestable() ? shown : null;
         var mined = client.Mined;
+        _holds = mined?.ObjectId ?? (client.HoldsMined ? _holds : null);
         if ((target ?? mined) is not { } of) return null;
         bool another = _shown.Look(client, target) | _mined.Look(client, mined);
         uint verb = target == null ? 0 : client.FindVerb(target.ObjectId, EnbVerbs.Prospect) ?? 0;
         int level = target == null ? 0 : Math.Max(0, ((EnbHarvestableAuxData*)target.AuxDataTree)->TechLevel.Value);
-        if (!another && _harvest is { } last && last.Target == of.ObjectId && last.Verb == verb && last.Open == mined?.ObjectId && last.TechLevel == level) return last;
-        return new(of.ObjectId, target == null ? [] : LinesOf(_shown), verb, mined?.ObjectId, ThingsOf(_mined), level);
+        _hold.Look(client);
+        bool? room = _hold.HasRoomFor(client, of);
+        ulong fits = 0;
+        for (int i = 0; i < _mined.Things.Count; i++) if (_hold.Takes(client, _mined.Things[i].Id, _mined.Things[i].Count)) fits |= 1ul << i;
+        another |= fits != _fits;
+        _fits = fits;
+        if (!another && _harvest is { } last && last.Target == of.ObjectId && last.Verb == verb && last.Open == mined?.ObjectId && last.TechLevel == level && last.Skill == skill && last.HasRoom == room && last.Holds == _holds) return last;
+        return new(of.ObjectId, target == null ? [] : LinesOf(_shown), verb, mined?.ObjectId, ThingsOf(_mined, fits), level, skill, room, _holds);
     }
 
     // As the scanner lists them.
@@ -148,15 +160,15 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
 
     private static string NameOf(EnbItemDefinition? kind) => kind == null ? "Null Item" : EnbNextGalaxy.TextOf(kind.Name14.CStr());
 
-    private static MultiboxHarvestItem[] ThingsOf(Lode lode)
+    private static MultiboxHarvestItem[] ThingsOf(Lode lode, ulong fits)
     {
         var things = new MultiboxHarvestItem[lode.Things.Count];
         for (int i = 0; i < things.Length; i++)
         {
             var (slot, id, count, kind) = lode.Things[i];
             things[i] = kind == null
-                ? new(slot, id, NameOf(null), 0, 0, 0, 0, -1, count, "")
-                : new(slot, id, NameOf(kind), (uint)kind.Category04, (uint)kind.Subcategory08, (uint)kind.ItemType0C, kind.TechLevel48, kind.IconAsset, count, EnbNextGalaxy.TextOf(kind.Text24.CStr()));
+                ? new(slot, id, NameOf(null), 0, 0, 0, 0, -1, count, "", (fits >> i & 1) != 0)
+                : new(slot, id, NameOf(kind), (uint)kind.Category04, (uint)kind.Subcategory08, (uint)kind.ItemType0C, kind.TechLevel48, kind.IconAsset, count, EnbNextGalaxy.TextOf(kind.Text24.CStr()), (fits >> i & 1) != 0);
         }
         return things;
     }
@@ -165,14 +177,23 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
 
     private bool Shares(MultiboxState peer) => Options.Enabled && Options.SharedHarvest && Bus != null && client.IsGroupLeader() && peer.Harvest != null && Context is { } context && peer.Context?.Sector == context.Sector;
 
-    /// <summary>His own that know something of that asteroid or have the button for it, by name. The list is the same one each time.</summary>
+    /// <summary>His own that know something of that asteroid or have the button for it: who has room in his hold before who has none, then the higher level of Prospect, then by name. The list is the same one each time.</summary>
     public IReadOnlyList<MultiboxState> HarvestsAt(uint target)
     {
         _harvests.Clear();
         foreach (var peer in _own)
-            if (Shares(peer) && peer.Harvest is { } harvest && harvest.Target == target && (harvest.Verb != 0 || harvest.Contents.Length > 0)) _harvests.Add(peer);
+            if (Shares(peer) && peer.Harvest is { } harvest && harvest.Target == target && (harvest.Verb != 0 || harvest.Contents.Length > 0))
+            {
+                // _own is by name already.
+                int at = _harvests.Count;
+                while (at > 0 && IsBetter(harvest, _harvests[at - 1].Harvest!)) at--;
+                _harvests.Insert(at, peer);
+            }
         return _harvests;
     }
+
+    internal static bool IsBetter(MultiboxHarvest one, MultiboxHarvest other)
+        => (one.HasRoom == false) != (other.HasRoom == false) ? other.HasRoom == false : one.Skill > other.Skill;
 
     /// <summary>The first of his own that has the window of the leader's target open; null: none.</summary>
     public MultiboxState? HarvestWindow
@@ -197,6 +218,9 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
 
     /// <summary>That client presses its button "Prospect" for this asteroid, takes what lies in that slot of its window, or closes it. False: it does not share it, or has no such thing.</summary>
     public bool AskToProspect(Guid pilot, uint target) => Ask("harvest", pilot, target, 0);
+    /// <summary>The same, and a window that is open there by now stays.</summary>
+    public bool AskToProspectAgain(Guid pilot, uint target) => Ask("harvest", pilot, target, OnlyOpens);
+    private const int OnlyOpens = 1;
     public bool AskToTake(Guid pilot, uint target, int slot) => Ask("harvestItem", pilot, target, slot);
     public bool AskToClose(Guid pilot, uint target) => Ask("harvestClose", pilot, target, 0);
 
@@ -222,6 +246,7 @@ internal sealed unsafe partial class NextMultibox : IEnbOwnEars
         bool mines = client.Mined?.ObjectId == target;
         switch (input.Action)
         {
+            case "harvest" when mines && input.Slot == OnlyOpens: break;
             case "harvest" when mines:
             case "harvestClose" when mines:
                 client.EndMining();

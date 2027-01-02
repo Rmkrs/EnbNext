@@ -1,6 +1,6 @@
 namespace EnbNext.Presentation;
 
-public enum EnbUiGroup { None, Cockpit, Buffs, Scanner, Chat, Group, Target, Cargo, Equipment, Character, Utility, Vault, Friends, Guild, GroupFinder, Options, Map, Loot, Multibox, DamageMeter, PlayerFrame, TargetFrame, ActionBar, Engine, CombatXp, ExploreXp, TradeXp, TargetButtons, Tooltip, ModernChat, ModernInventory, ModernEquipment, ModernSkills, ModernMissions, ModernFactions, ModernCommands, ModernGroup }
+public enum EnbUiGroup { None, Cockpit, Buffs, Scanner, Chat, Group, Target, Cargo, Equipment, Character, Utility, Vault, Friends, Guild, GroupFinder, Options, Map, Loot, Multibox, DamageMeter, PlayerFrame, TargetFrame, ActionBar, Engine, CombatXp, ExploreXp, TradeXp, TargetButtons, Tooltip, ModernChat, ModernInventory, ModernEquipment, ModernSkills, ModernMissions, ModernFactions, ModernCommands, ModernGroup, ModernLocal, ModernItems, ModernMusic, ModernLog, FrameRate, Clock, Stopwatch }
 
 // Coordinates are in the owner's existing logical viewport. Identity preserves
 // the original arithmetic, including its rounding at the GPU boundary.

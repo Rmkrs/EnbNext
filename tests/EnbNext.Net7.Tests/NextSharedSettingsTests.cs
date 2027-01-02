@@ -163,6 +163,61 @@ public sealed unsafe class NextSharedSettingsTests : IDisposable
         Assert.Equal(2, JsonNode.Parse(Text(files[3]))!["Tabs"]!.AsArray().Count);
     });
 
+    /// <summary>The colours of the chat belong to the game options: one that another client changed is seen here too, and when he changes another one here the first is not put back for all.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void AColourOfTheChatComesFromAnotherClient() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: true));
+        client.Enter().IsLoading = false;
+        var session = client.Host.Session!;
+        session.SetMode(0);
+        client.Own.SetForAll(IEnbOwnScopes.Game, true);
+        string all = Path.Combine(client.Folder, "all-characters", "game-options.ini");
+        System.Numerics.Vector3 green = new(.25f, .75f, .5f), red = new(1, .25f, .25f), other = session.ChatColours13CC[3];
+        string Of(string name) => System.Text.RegularExpressions.Regex.Match(Text(all), "OptionName=" + name + "\\s+OptionValue=(\\S+)").Groups[1].Value;
+        for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());
+        Write(all, Text(all) + "\r\n\r\n[VECTOR3-900]\r\nOptionName=Color_Guild\r\nOptionValue=0.25,0.75,0.5\r\n"); // replaced below when it is there already
+        Write(all, System.Text.RegularExpressions.Regex.Replace(Text(all), "(OptionName=Color_Guild\\s+OptionValue=)\\S+", "${1}0.250000,0.750000,0.500000"));
+        client.Until(() => session.Options!.GetVector("Color_Guild"u8) == green, "the option");
+        Assert.Equal((green, other), (session.ChatColours13CC[8], session.ChatColours13CC[3]));
+        fixed (byte* line = "/setcolor group 1 0.25 0.25\0"u8) Assert.True(session.RunCommand34(line));
+        session.Options!.Save(EnbGameFiles.Factory, EnbIniClass.WritingFiles!);
+        client.Until(() => Of("Color_Group").StartsWith("1.0", StringComparison.Ordinal), "his own goes to all");
+        Assert.Equal((green, red), (session.ChatColours13CC[8], session.ChatColours13CC[4]));
+        Assert.StartsWith("0.25", Of("Color_Guild"));
+    });
+
+    /// <summary>A color that is only tried on the page never goes to the other clients, though he types /setcolor meanwhile and another client changes one: with Cancel it is gone, and the two that were chosen stay everywhere.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ATriedColourStaysHere() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: true));
+        var session = NextTypingTests.Enters(client, false);
+        client.Own.SetForAll(IEnbOwnScopes.Game, true);
+        var pages = client.Own.Things!.OptionPages;
+        string all = Path.Combine(client.Folder, "all-characters", "game-options.ini");
+        System.Numerics.Vector3 first = session.ChatColours13CC[7], tried = new(.2f, .4f, .6f), red = new(1, .25f, .25f), green = new(.25f, .75f, .5f);
+        string Of(string name) => System.Text.RegularExpressions.Regex.Match(Text(all), "OptionName=" + name + "\\s+OptionValue=(\\S+)").Groups[1].Value;
+        session.Options!.Save(EnbGameFiles.Factory, EnbIniClass.WritingFiles!);
+        client.Until(() => Of("Color_Guild").Length > 0, "all of his options in the file");
+        ((EnbChatPanel)session.ChatPanel!).SetNextOptionsPage(1);
+        client.Until(() => pages.IsOpen, "the options");
+        pages.Select("chatcolors");
+        pages.Paint("chatcolors/7", new(tried.X, tried.Y, tried.Z));
+        fixed (byte* line = "/setcolor group 1 0.25 0.25\0"u8) Assert.True(session.RunCommand34(line));
+        Write(all, System.Text.RegularExpressions.Regex.Replace(Text(all), "(OptionName=Color_Guild\\s+OptionValue=)\\S+", "${1}0.250000,0.750000,0.500000"));
+        client.Until(() => session.ChatColours13CC[8] == green, "the color of the other client");
+        client.Until(() => Of("Color_Group").StartsWith("1.0", StringComparison.Ordinal), "his own goes to all");
+        Assert.Equal((tried, red), (session.ChatColours13CC[7], session.ChatColours13CC[4]));
+        Assert.DoesNotContain("0.200000,0.400000,0.600000", Text(all));
+        pages.Cancel();
+        client.Until(() => !pages.IsOpen, "the game");
+        for (var since = System.Diagnostics.Stopwatch.StartNew(); since.Elapsed < TimeSpan.FromSeconds(1.5);) Assert.True(client.Host.Turn());
+        Assert.Equal((first, red, green), (session.ChatColours13CC[7], session.ChatColours13CC[4], session.ChatColours13CC[8]));
+        Assert.Equal(("1.000000,0.250000,0.250000", "0.250000,0.750000,0.500000"), (Of("Color_Group"), Of("Color_Guild")));
+        Assert.DoesNotContain("0.200000,0.400000,0.600000", Text(all));
+    });
+
     /// <summary>One who has never changed his tabs has no file of them; for all are then those he sees.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void TheTabsOfTheBeginningGoToAll() => EnbHostLoopTests.Alone(server =>

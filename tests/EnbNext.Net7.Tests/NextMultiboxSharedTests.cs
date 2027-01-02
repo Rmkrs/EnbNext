@@ -314,6 +314,103 @@ public sealed class NextMultiboxSharedTests
         Assert.Empty(ann.World.TakeSent());
     }
 
+    // So many slots can be used: a kind and how many, or free.
+    private static unsafe void Hold(Seat seat, params (int Id, int Count)[] slots)
+    {
+        var cargo = &((EnbShipAuxData*)seat.World.Client.GetShipObject()!.AuxDataTree)->Inventory.Cargo;
+        cargo->Property.State = 1;
+        for (int i = 0; i < cargo->End - cargo->Begin; i++)
+        {
+            var item = (EnbItemAuxData*)cargo->Begin[i];
+            var (id, count) = i < slots.Length ? slots[i] : (-2, 0);
+            NextOwnWorld.Set(&item->ItemTemplateID, id);
+            NextOwnWorld.Set(&item->StackCount, count);
+        }
+    }
+
+    /// <summary>Who has room in his hold stands first, then the better one, then by name; one of an older version, that tells neither, behind those that do and before the full ones.</summary>
+    [Fact]
+    public void TheBestStandsFirst()
+    {
+        static MultiboxHarvest Of(int skill, bool? room) => new(Rock, [], Prospect, null, [], 1, skill, room);
+        MultiboxHarvest best = Of(6, true), good = Of(3, true), unknown = Of(3, null), old = Of(0, null), full = Of(7, false), fuller = Of(2, false);
+        MultiboxHarvest[] order = [best, good, old, full, fuller];
+        for (int i = 0; i < order.Length; i++)
+            for (int j = 0; j < order.Length; j++) Assert.Equal(i < j, NextMultibox.IsBetter(order[i], order[j]));
+        Assert.False(NextMultibox.IsBetter(good, unknown) || NextMultibox.IsBetter(unknown, good));
+    }
+
+    /// <summary>Each tells its level and whether something of the asteroid goes into its hold, also when that fills up; and its window for as long as the server has not closed it.</summary>
+    [Fact]
+    public void EachTellsHowWellItMinesAndWhetherItHasRoom()
+    {
+        using var t = Miners();
+        var (ann, bo) = (t.Seats[1], t.Seats[2]);
+        IEnbOwnFarHarvests far = t.Leader.Box;
+        string Order() => string.Join(" ", far.At(Rock).Select(static p => p.Name + (p.HasRoom switch { true => "+", false => "-", _ => "" })));
+        bo.World.SetPilot((0, 0));
+        bo.World.SetSkill(NextMultibox.ProspectSkill, 5);
+        bo.World.Client.VerbsNow = [EnbVerbs.Scan, Prospect];
+        Look(bo, Rock);
+        t.Until(() => Order() == "Bo Ann"); // the server has not told of a hold
+        bo.World.SetSkill(NextMultibox.ProspectSkill, 3);
+        t.Until(() => Order() == "Ann Bo");
+        bo.World.SetSkill(NextMultibox.ProspectSkill, 5);
+        foreach (var seat in new[] { ann, bo })
+        {
+            Kind(seat, 500, "Iron Ore", "");
+            Kind(seat, 501, "Ice", "");
+            Put(seat, 0, 500, 5);
+            Put(seat, 1, 501, 2);
+            Hold(seat, (900, 1), (-1, 0));
+        }
+
+        t.Until(() => Order() == "Bo+ Ann+");
+        // No free slot, and a stack of seven at most: five more go onto two, and not onto three.
+        Hold(bo, (900, 1), (500, 2));
+        for (int i = 0; i < 20; i++) t.Step(20);
+        Assert.Equal("Bo+ Ann+", Order());
+        Hold(bo, (900, 1), (500, 3));
+        t.Until(() => Order() == "Ann+ Bo-");
+        Hold(bo, (501, 6), (500, 3), (501, 6));
+        t.Until(() => Order() == "Bo+ Ann+"); // the ice goes onto two of them
+
+        // He mines, and fills up half way.
+        bo.World.Client.MinedNow = bo.World.Client.FindClientObjectByObjectId(Rock);
+        t.Until(() => far.Open is { Pilot: "Bo", Items: [{ Id: 500, Fits: false }, { Id: 501, Fits: true }] });
+        Assert.True(far.IsHeld(Rock));
+        Assert.False(far.IsHeld(Base));
+        Hold(bo, (501, 7), (500, 3), (501, 7));
+        t.Until(() => far.Open is { Items: [{ Fits: false }, { Fits: false }] });
+        Assert.Equal("Ann+ Bo-", Order());
+
+        // The button lets go of it at once, the server later.
+        bo.World.Client.Holding = true;
+        far.Close(far.Open!);
+        t.Until(() => far.Open is null);
+        for (int i = 0; i < 20; i++) t.Step(20);
+        Assert.True(far.IsHeld(Rock));
+        bo.World.Client.Holding = false;
+        t.Until(() => !far.IsHeld(Rock));
+
+        // Asked once more: a window that has come by then stays open.
+        ann.World.TakeSent();
+        far.ProspectAgain(far.At(Rock)[0], Rock);
+        t.Until(() => ann.World.Sent.Count > 0);
+        Assert.Equal([Action(Ann, 0x11, Rock)], ann.World.TakeSent());
+        ann.World.Client.MinedNow = ann.World.Client.FindClientObjectByObjectId(Rock);
+        t.Until(() => far.Open is { Pilot: "Ann" });
+        far.ProspectAgain(far.At(Rock)[0], Rock);
+        for (int i = 0; i < 40; i++)
+        {
+            t.Step(1);
+            Thread.Sleep(5);
+        }
+
+        Assert.Empty(ann.World.TakeSent());
+        Assert.Equal(0, ann.World.Client.Ended);
+    }
+
     [Fact]
     public void WhoDoesNotShareAnyMoreDoesNothing()
     {
@@ -480,6 +577,7 @@ public sealed class NextMultiboxSharedTests
         var ann = t.Seats[1];
         Kind(ann, 500, "Iron Ore", "Rusty.");
         Put(ann, 0, 500, 5);
+        Hold(ann, (500, 1), (900, 1));
         ann.World.Client.MinedNow = ann.World.Client.FindClientObjectByObjectId(Rock);
         Reactor(ann, 0.5f);
         t.Until(() => t.Leader.Box.HarvestWindow != null && t.Leader.Box.ReactorOf(Ann) == 50);

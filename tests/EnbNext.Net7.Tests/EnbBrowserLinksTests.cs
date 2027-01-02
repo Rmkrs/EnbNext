@@ -145,6 +145,27 @@ public sealed unsafe class EnbBrowserLinksTests : IDisposable
         finally { (dx8.ResolutionWidth, dx8.ResolutionHeight) = (width, height); }
     });
 
+    /// <summary>The installed client cannot be read: no page, and the log says what Windows says of it.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void WhyAnAddressCannotBeRead()
+    {
+        string file = Path.Combine(Path.GetTempPath(), "enb-address-" + Guid.NewGuid().ToString("N") + ".exe");
+        try
+        {
+            List<string> said = [];
+            var browser = new Browser();
+            var links = new EnbBrowserLinks(browser.Host, file) { Log = said.Add };
+            links.Open(EnbWebLinks.StationNews, in s_box, default);
+            using (new FileStream(file, FileMode.Create, FileAccess.ReadWrite, FileShare.None)) links.Open(EnbWebLinks.StationNews, in s_box, default);
+            Assert.Empty(browser.Pages);
+            Assert.Equal(2, said.Count);
+            Assert.StartsWith("BROWSER: the address of page 3 could not be read out of client.exe: FileNotFoundException 0x80070002, ", said[0], StringComparison.Ordinal);
+            Assert.StartsWith("BROWSER: the address of page 3 could not be read out of client.exe: IOException 0x80070020, ", said[1], StringComparison.Ordinal);
+            Assert.All(said, line => Assert.DoesNotContain("enb-address", line, StringComparison.Ordinal));
+        }
+        finally { File.Delete(file); }
+    }
+
     /// <summary>Which page a number is, and what is no page: nothing of this PC, whatever a server names.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void WhichPagesThereAre() => Rig.With(rig =>

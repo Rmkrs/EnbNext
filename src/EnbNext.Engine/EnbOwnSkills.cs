@@ -10,8 +10,8 @@ namespace EnbNext.Engine;
 /// button "Upgrade" there trains.</summary>
 internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) : EnbOwnCharacterPage(desk, all)
 {
-    /// <summary>Its places: the line of a skill, by its number; one of its dots (<see cref="RankOf"/>); the sign of the next level; an ability he has, and one he has not yet, by their numbers; the button that trains.</summary>
-    internal const int Row = 1, Rank = 2, Up = 3, Ability = 4, Locked = 5, Upgrade = 6;
+    /// <summary>Its places: the line of a skill, by its number; one of its dots (<see cref="RankOf"/>); the sign of the next level; an ability he has, and one he has not yet, by their numbers; the button that trains; one of the three bars at the top; the station he is registered at, when it is cut.</summary>
+    internal const int Row = 1, Rank = 2, Up = 3, Ability = 4, Locked = 5, Upgrade = 6, Learning = 7, Station = 8;
     private const int MostRanks = 11, MostAbilities = 7;
 
     /// <summary>The place of a dot: 0 for the first level.</summary>
@@ -63,10 +63,19 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
     protected override void Closed()
     {
         base.Closed();
+        _face.Release();
+        _person = null;
         if (Desk.DraggedShortcut.IsOf(this)) Desk.DraggedShortcut.End();
         if (_card is null) return;
         _card = null;
         Desk.Cards.Pictures.Begin();
+    }
+
+    // While the client loads nothing of it is drawn, and whoever is in the next sector is another object.
+    internal override void Rest(bool first)
+    {
+        base.Rest(first);
+        if (first) _face.Leave();
     }
 
     // ---- what the player has
@@ -85,7 +94,104 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
         bool changed = state != _state || learned != null && learned->Skills.Property.State > 1;
         _state = state;
         if (changed) _card = null;
-        return changed;
+        return changed | (ShowsPerson && (ReadPerson() | ReadRegistration()));
+    }
+
+    // ---- who he is
+
+    /// <summary>The earlier client's window does not have the top, and has the points in one colour: a test that compares both leaves that out.</summary>
+    internal bool ShowsPerson = true;
+
+    private readonly EnbOwnFace _face = new();
+    private readonly EnbOwnLearned _learned = new();
+    private EnbClientAvatarObject? _person;
+    private bool _hasFace;
+    private string _name = "", _kind = "";
+    private uint _kindOf = uint.MaxValue;
+
+    private bool ReadPerson()
+    {
+        bool changed = _learned.Read(Client.PlayerTree12C0) | EnbOwnHud.Keep(ref _hasFace, Client.PlayerId112C is var id and not 0 && _face.Read(Client, id));
+        if (_face.Person is { } person && person != _person)
+        {
+            byte* name = stackalloc byte[2 * EnbClientAvatarData.NameSize + 2];
+            EnbClientAvatarData.FullName(person.AvatarData, name);
+            changed |= EnbOwnHud.Keep(ref _name, EnbGadget.TextOf(name));
+        }
+
+        _person = _face.Person;
+        if (!EnbOwnHud.Keep(ref _kindOf, _state.Kind)) return changed;
+        _kind = _kindOf < EnbSkillNames.PlayerKinds ? Encoding.Latin1.GetString(EnbSkillNames.RaceName(_kindOf / 3)) + " " + Encoding.Latin1.GetString(EnbSkillNames.KindName((int)_kindOf)) : "";
+        return true;
+    }
+
+    // ---- where he is registered
+
+    private string _station = "", _sector = "";
+
+    private bool ReadRegistration()
+    {
+        var all = (EnbLocalPlayerAuxData*)Client.PlayerTree12C0;
+        return EnbOwnHud.Keep(ref _station, Said(all == null ? null : &all->RegistrationStarbase)) | EnbOwnHud.Keep(ref _sector, Said(all == null ? null : &all->RegistrationStarbaseSector));
+    }
+
+    private static ReadOnlySpan<byte> Said(EnbAuxDataString* text) => text == null || text->Property.State == 0 || text->Value == null ? default : EnbGadget.TextOf(text->Value);
+
+    /// <summary>The station the server brings him to, as it says it; empty while it has not.</summary>
+    private string Registration => !ShowsPerson || _station.Length == 0 ? "" : _station + (_sector.Length == 0 ? "" : ", " + _sector);
+    private const string RegistrationLabel = "Registered at: ";
+
+    private void PutRegistration(string where, EnbUiRect at, double size)
+    {
+        double label = Measure(RegistrationLabel, size);
+        var rest = at with { X = at.X + label, Width = Math.Max(0, at.Width - label) };
+        string shown = Cut(where, rest.Width, size);
+        Text(RegistrationLabel, at, Muted, size);
+        Text(shown, rest, Title, size);
+        if (shown != where) Place(Station, 0, at, where);
+    }
+
+    private string LevelText() => Of("Level ", _state.Combat + _state.Explore + _state.Trade);
+    private double PersonHeight => ShowsPerson ? 60 * Unit : 0;
+
+    // What the top needs beside each other.
+    private double PersonWidth()
+    {
+        if (!ShowsPerson) return 0;
+        double u = Unit, face = 68 * u, name = Measure(_name, 16 * u), kind = Measure(_kind, 14 * u), level = Measure(LevelText(), 14 * u);
+        return Math.Ceiling(face + Math.Max(name, Math.Max(kind, level)) + 16 * u + LabelWidth() + 8 * u + 190 * u);
+    }
+
+    private double LabelWidth()
+    {
+        double wide = 0;
+        foreach (string level in Levels) wide = Math.Max(wide, Measure(level, 14 * Unit));
+        return wide;
+    }
+
+    private void BuildPerson(EnbUiRect r)
+    {
+        double u = Unit, text = 14 * u, large = 16 * u, side = r.Height, left = r.X + side + 8 * u, wide = r.Right - left;
+        var lining = new EnbUiRect(Snap(r.X), Snap(r.Y), side, side);
+        Frame(EnbOwnFrameKind.Info, lining);
+        if (_hasFace) _face.Put(this, Inset(lining, 2 * u));
+        var levels = Levels;
+        double column = Math.Max(Measure(_name, large), Math.Max(Measure(_kind, text), Measure(LevelText(), text))) + 16 * u, label = LabelWidth() + 8 * u;
+        Text(_name, new(left, r.Y, column, 21 * u), Title, large);
+        Text(_kind, new(left, r.Y + 21 * u, column, 19 * u), Muted, text);
+        Text(LevelText(), new(left, r.Y + 40 * u, column, 19 * u), Title, text);
+        for (int i = 0; i < 3; i++)
+        {
+            var part = new EnbUiRect(left + column, r.Y + i * 20 * u, wide - column, 20 * u);
+            Text(levels[i], part with { Width = label }, EnbOwnLearned.Colours[i], text);
+            PutBar(i, part, new(part.X + label, part.Center.Y - 6 * u, part.Width - label - 4 * u, 12 * u));
+        }
+    }
+
+    private void PutBar(int i, EnbUiRect part, EnbUiRect bar)
+    {
+        Place(Learning, i, part);
+        if (_learned.Put(this, i, bar)) Text(_learned.OnTheBar(this, i, bar.Width, 11 * Unit, true, true), bar, Plain, 11 * Unit, 1);
     }
 
     private void Read()
@@ -131,15 +237,9 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
 
     // ---- how it looks
 
-    /// <summary>The earlier client's window does not have the levels, and has the points in one colour: a test that compares both leaves that out.</summary>
-    internal bool ShowsLevels = true;
-
-    /// <summary>The level of the player and what it is made of, which the levels of the skills ask for.</summary>
-    private string LevelsText => ShowsLevels && _state.Tree != 0 ? string.Concat(Levels) : "";
-
-    // Each in the colour of its bar at the bottom of the screen.
-    private string[] Levels => [Of("Level ", _state.Combat + _state.Explore + _state.Trade, ":  "), Of("Combat ", _state.Combat, "  "), Of("Exploration ", _state.Explore, "  "), Of("Trade ", _state.Trade, "")];
-    private static string Of(string name, int level, string behind) => name + level.ToString(CultureInfo.InvariantCulture) + behind;
+    // The names and levels of the bars.
+    private string[] Levels => [Of("Combat ", _state.Combat), Of("Exploration ", _state.Explore), Of("Trade ", _state.Trade)];
+    private static string Of(string name, int level) => name + level.ToString(CultureInfo.InvariantCulture);
 
     private const string PointsLabel = "Skill points available: ";
     private static readonly EnbRgb s_points = new(1, .82f, .35f);
@@ -148,7 +248,7 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
     // How many there are, in a colour of its own.
     private void PointsLine(EnbUiRect at, double size)
     {
-        if (!ShowsLevels)
+        if (!ShowsPerson)
         {
             Text(PointsText, at, Muted, size);
             return;
@@ -175,19 +275,37 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
         }
         double pipsWidth = pips * pip + Math.Max(0, pips - 1) * pipGap, iconsWidth = icons * icon + Math.Max(0, icons - 1) * iconGap;
         double rowWidth = Math.Ceiling(8 * u + names + column + pipsWidth + (icons > 0 ? column + iconsWidth : 0) + column + arrow + 8 * u);
-        string levels = LevelsText;
-        double levelsWidth = levels.Length > 0 ? Math.Ceiling(Measure(levels, text)) : 0;
-        double content = Math.Max(rowWidth, Math.Max(Measure("Skills", title) + head + 40 * u, Measure(PointsText, text) + 16 * u + (levelsWidth > 0 ? levelsWidth + 2 * column : 0)));
-        double width = pad * 2 + content, height = pad * 2 + head + gap + _skills.Count * rowHeight + gap + head;
+        double content = Math.Max(rowWidth, Math.Max(Measure("Skills", title) + head + 40 * u, Measure(PointsText, text) + 16 * u));
+        content = Math.Max(content, PersonWidth());
+        string registration = Registration;
+        double person = PersonHeight, above = gap, where = registration.Length > 0 ? 22 * u : 0, under = person > 0 ? 2 * gap : 0, width = pad * 2 + content, height = pad * 2 + head + above + person + under + _skills.Count * rowHeight + gap + head;
+        // Where the screen has no line for it, it stands beside the points.
+        bool isBeside = where > 0 && height + where - above - under > Desk.Size.Height;
+        if (isBeside) where = 0;
+        height += where;
+        // On a small screen the room around the top gives way first, that under it before that over it.
+        if (person > 0 && height > Desk.Size.Height)
+        {
+            double less = Math.Min(height - Desk.Size.Height, above + under), lower = Math.Min(less, under);
+            (above, under, height) = (above - (less - lower), under - lower, height - less);
+        }
+
         var at = PlaceAt(width, height, (Desk.Size.Width - width) / 2, (Desk.Size.Height - height) * .4);
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
         Text("Skills", new(x, y, content - head, head), Title, title);
         Cross(new(at.X + width - pad - head, y, head, head));
-        y += head + gap;
+        y += head + above;
+        if (person > 0)
+        {
+            BuildPerson(new(x, y, content, person));
+            if (where > 0) PutRegistration(registration, new(x + 2 * u, y + person + 2 * u, content - 4 * u, where - 2 * u), text);
+            y += person + where + under;
+        }
+
         Frame(EnbOwnFrameKind.Info, new(x, y, content, _skills.Count * rowHeight));
         double namesX = x + 8 * u, pipsX = namesX + names + column, iconsX = pipsX + pipsWidth + column, arrowX = x + content - 8 * u - arrow;
-        int under = Hover.Part switch { Row or Up => Hover.Index, Rank => Hover.Index / 16, Ability or Locked => EnbSkillAbilities.Get(Hover.Index).Skill14, _ => -1 };
+        int lit = Hover.Part switch { Row or Up => Hover.Index, Rank => Hover.Index / 16, Ability or Locked => EnbSkillAbilities.Get(Hover.Index).Skill14, _ => -1 };
         for (int i = 0; i < _skills.Count; i++)
         {
             var skill = _skills[i];
@@ -195,7 +313,7 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
             Place(Row, skill.Id, row);
             bool chosen = skill.Id == _chosen;
             Band(Row, skill.Id, row, i % 2 == 1, chosen, false);
-            if (chosen || skill.Id == under) Picture(EnbModernIcons.SlotHighlight((int)Math.Round(row.Width * Desk.Scale), (int)Math.Round(row.Height * Desk.Scale)), row);
+            if (chosen || skill.Id == lit) Picture(EnbModernIcons.SlotHighlight((int)Math.Round(row.Width * Desk.Scale), (int)Math.Round(row.Height * Desk.Scale)), row);
             var colour = EnbOwnCards.SkillColour(skill.Id);
             // One he does not have yet is dark.
             if (skill.Level <= 0) colour = new(colour.R * .5f + .1f, colour.G * .5f + .1f, colour.B * .5f + .12f);
@@ -216,16 +334,10 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
         }
         y += _skills.Count * rowHeight + gap;
         PointsLine(new(x + 8 * u, y, content - 16 * u, head), text);
-        if (levelsWidth > 0)
+        if (isBeside)
         {
-            double from = x + content - 8 * u - levelsWidth;
-            var parts = Levels;
-            for (int i = 0; i < parts.Length; i++)
-            {
-                double wide = Measure(parts[i], text);
-                Text(parts[i], new(from, y, wide + 1, head), i == 0 ? Title : EnbOwnExperience.Colours[i - 1], text);
-                from += wide;
-            }
+            double points = Measure(PointsText, text) + 32 * u;
+            PutRegistration(registration, new(x + points, y, content - points - 8 * u, head), text);
         }
 
         if (Find(_chosen, out var beside)) BuildPane(beside);
@@ -307,6 +419,8 @@ internal sealed unsafe class EnbOwnSkills(EnbOwnDesk desk, EnbOwnCharacter all) 
         return _card = part == Row ? Desk.Cards.Skill(number, skill.Level, _state.Kind, skill.IsAtTheTop, "Click for details.", skill.Most)
             : Desk.Cards.Ability(index, skill.Level, _state.Kind, skill.IsAtTheTop, part == Ability ? "Drag this icon to your shortcut bar to activate or configure." : null);
     }
+
+    protected override string? Says(int part, int index) => part == Learning ? _learned.Tip(index) : base.Says(part, index);
 
     // ---- what a click does
 

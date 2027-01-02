@@ -76,6 +76,7 @@ public sealed class NextOwnListTests
         S68 EnbTradeWindowTests.AClickWithAKeyPutsItIntoTheTrade NextModernTradeTests.AClickWithAKeyPutsItIntoTheTrade
         S69 EnbWarpTunnelTests
         S70 NextModernLogTests.TheDatabaseHasAWindow NextSkillDragTests.TheMenuHelpOpensThePagesOfNet7
+        S71 NextUnderWindowsTests.TheNumbersOfTheDamageLieUnderTheWindows NextDamageNamesTests.InTheClientTheyGoWithTheShip
         K01 NextKeysTests.TheyHaveTodaysKeys NextKeysTests.TheyAreSavedAsToday
         K02 NextKeysTests.TheyHaveTodaysKeys
         K03 EnbHostMessagesTests.ThePointerIsShownWhereRetailShowsItAndNeverLocked

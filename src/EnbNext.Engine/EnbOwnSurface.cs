@@ -218,7 +218,7 @@ internal sealed class EnbOwnSurface : IDisposable
     /// <summary>A frame of the interface: its model has the size already, and here it gets its place.</summary>
     public void Draw(EnbOwnFrame frame, EnbOwnFrameArt art, EnbUiPlacement placement)
     {
-        if (art.Texture is not { } texture || !Place(placement.Apply(frame.Bounds, _size), null, _scale, 1, out var quad)) return;
+        if (frame.Opacity <= 0 || art.Texture is not { } texture || !Place(placement.Apply(frame.Bounds, _size), null, _scale, 1, out var quad)) return;
         art.Place(frame);
         Add(texture, Over, frame, art, in quad);
         if (frame.Shines) Add(texture, Adds, frame, art, in quad); // once more, and its colour is added
@@ -230,10 +230,11 @@ internal sealed class EnbOwnSurface : IDisposable
         var group = GroupFor(texture, shader, false, quad.Left, quad.Top, quad.Right, quad.Bottom, EnbOwnFrameArt.Corners, triangles.Length);
         int first = group.Corners.Count;
         var uvs = art.UVs;
+        uint colour = (uint)Math.Round(frame.Opacity * 255) << 24 | 0xFFFFFF; // the model gives its own white light
         for (int i = 0; i < EnbOwnFrameArt.Corners; i++)
         {
             var at = frame.Places[i];
-            Put(group, quad.Left + at.X * (quad.Right - quad.Left), quad.Top + at.Y * (quad.Bottom - quad.Top), uvs[i].X, uvs[i].Y, 0xFFFFFFFF); // the model gives its own white light and no other
+            Put(group, quad.Left + at.X * (quad.Right - quad.Left), quad.Top + at.Y * (quad.Bottom - quad.Top), uvs[i].X, uvs[i].Y, colour);
         }
         foreach (ushort corner in triangles) group.Indices.Add((ushort)(first + corner));
     }

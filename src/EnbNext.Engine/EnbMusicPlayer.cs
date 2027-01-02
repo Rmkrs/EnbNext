@@ -43,9 +43,18 @@ internal sealed class EnbMusicPlayer
     internal EnbMusicTrack? Chosen;
     internal double? Seek;
     internal bool RescanRequested = true;
-    public void Next() { Step = 1; Paused = false; }
-    public void Previous() { Step = -1; Paused = false; }
-    public void Play(EnbMusicTrack track) { Chosen = track; Step = 0; Paused = false; }
+    public void Next() { Step = 1; Paused = false; Station = null; }
+    public void Previous() { Step = -1; Paused = false; Station = null; }
+    public void Play(EnbMusicTrack track) { Chosen = track; Step = 0; Paused = false; Station = null; }
+
+    /// <summary>The radio station that plays in place of the music of the game, until something else is chosen. Kept nowhere.</summary>
+    public EnbRadioStation? Station { get; internal set; }
+    /// <summary>He has asked for it again: one that waits or was refused is tried at once.</summary>
+    internal bool Again;
+    public void Listen(EnbRadioStation station) { (Station, Chosen, Step, Seek) = (station, null, 0, null); Paused = false; Again = true; }
+    /// <summary>What it is doing.</summary>
+    public EnbRadioNow Radio { get; internal set; } = EnbRadioNow.Off;
+
     public void SeekTo(double seconds) => Seek = Math.Max(0, seconds);
     public void Rescan() => RescanRequested = true;
 

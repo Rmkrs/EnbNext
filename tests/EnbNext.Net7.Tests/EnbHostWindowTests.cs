@@ -457,14 +457,29 @@ public sealed class EnbHostWindowTests
         Assert.Equal(1024, host.Preferences.DisplayWidth);
     }
 
+    /// <summary>What the two pages of the graphics have goes back with Cancel; what was changed elsewhere meanwhile, such as the place of a window of the Modern UI, stays.</summary>
+    [Fact]
+    public void CancelTakesBackWhatItsPagesHave()
+    {
+        var host = Open(new() { X = 100, Y = 100, TexturePack = "mine", GameplayFps = 200 });
+        host.Begin();
+        var before = host.Preferences;
+        host.Apply(Sized(1024, 768));
+        Assert.True(host.SetUiScale(1.25));
+        host.Change(p => p with { TexturePack = "", TextureOverrides = false, GraphicsAdapter = "x", EnhancedGraphics = new(true, true), FpsCap = false, GameplayFps = 60, BackgroundFpsCap = true, BackgroundGameplayFps = 30 });
+        host.Change(p => p with { ModernInventoryX = .3, FocusNameSize = 30, QualityOfLife = new(LootAll: true), IntroductoryTutorialCompleted = true });
+        host.Cancel();
+        Assert.Equal(before with { ModernInventoryX = .3, FocusNameSize = 30, QualityOfLife = new(LootAll: true), IntroductoryTutorialCompleted = true }, host.Preferences);
+    }
+
     [Fact]
     public void AScaleNeedsRoomForTheInterface()
     {
         var host = Open(new());
         foreach (double bad in (double[])[0.9, 2.1, double.NaN, double.PositiveInfinity, 1.6]) Assert.False(host.SetUiScale(bad)); // 720 / 1.6 is under 480
-        Assert.Null(host.Preferences.UiScale);
+        Assert.Equal((null, 1.0), (host.Preferences.UiScale, host.ChosenScale));
         Assert.True(host.SetUiScale(1.5));
-        Assert.Equal((1.5, 1.5), (host.Preferences.UiScale, _window.UiScale));
+        Assert.Equal((1.5, 1.5, 1.5), (host.Preferences.UiScale, _window.UiScale, host.ChosenScale));
         Assert.Equal(3, host.Choices().Count);
         _window.Normal = (1920, 1080);
         Assert.True(host.SetUiScale(2));

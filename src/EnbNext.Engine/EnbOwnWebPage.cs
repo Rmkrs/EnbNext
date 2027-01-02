@@ -13,6 +13,7 @@ internal sealed class EnbOwnWebPage(EnbOwnDesk desk, EnbSClient client) : EnbOwn
     private readonly List<EnbUiRect> _over = [];
 
     public override string Name => "Page";
+    protected override bool HasSettings => false;
     protected override EnbUiPoint LeastSize => new(380, 260);
 
     internal EnbPopupBrowserWindow? Page => EnbPopupBrowserWindow.OpenOf(client);

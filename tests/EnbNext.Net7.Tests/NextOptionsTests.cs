@@ -41,7 +41,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
     private static readonly EnbNextChoices s_plain = new(new(), new(), new(), false, false);
     private static readonly EnbNextChoices s_all = new(new(AutoAcceptGroupInvites: true, AutoAcceptTrade: true, AutoFormUp: true, LootAll: true, MapSectorShading: true, MapMarkers: true, WaypointArrow: true, WaypointArrowSize: 150, WaypointArrowDistance: false, WaypointArrowHeight: true,
         MissionTracker: true, MissionTrackerStations: true, MissionTrackerBackground: false, MissionTrackerAutoTrack: true, ModernUi: true, FixedTooltips: true, ModernChatTextSize: 15, AlwaysShowLabels: true, LabelKinds: 5, BarPercentages: true, ExperiencePercentages: true, ExperienceValues: true,
-        RightClickCancelsTarget: true, HideCorpses: true, KeepLocalOnEscape: true, StationFreeMovement: true, ConnectionIndicator: true, AttackerNames: true, RouteWormholes: true, LagReports: true, LagReportsAutomatic: true, BlackBox: true, BlackBoxAutomatic: true, StrictTargeting: true, StrictHarvestTypes: true, StrictEnemyNames: true, HideWarpTunnel: true),
+        RightClickCancelsTarget: true, HideCorpses: true, KeepLocalOnEscape: true, StationFreeMovement: true, ConnectionIndicator: true, AttackerNames: true, RouteWormholes: true, LagReports: true, LagReportsAutomatic: true, BlackBox: true, BlackBoxAutomatic: true, StrictTargeting: true, StrictHarvestTypes: true, StrictEnemyNames: true, HideWarpTunnel: true, StationLetterKeys: false, OwnPortrait: false, Clock: true, Stopwatch: true, HideHarvestables: true),
         new() { Enabled = true, IncludeCharacterName = true }, new() { Enabled = true, EnableDamageMeter = true, EncounterPauseSeconds = 25 }, true, true);
 
     // The places of the model as those of the earlier client's page: from the upper left corner of 640 x 480.
@@ -116,7 +116,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
         Assert.True(EnbCharacterInterfaceSettings.Load(client.Host.Account, client.Host.Character, Path.Combine(client.Folder, "characters")).AutoPilotAvailable);
         Assert.True(client.Host.Turn());
         page = Page(EnbOptionNextWindow.Quality);
-        page.OnAction(EnbOptionNextWindow.FirstRow + 11);
+        page.OnAction(EnbOptionNextWindow.FirstRow + 13);
         Assert.True(client.Host.Turn());
         Assert.True(play.Walk.FreeMovement && client.Host.Window.Preferences.QualityOfLife!.StationFreeMovement == false); // at once
         Assert.False(arrow.IsOpen); // only with the options of the navigation
@@ -129,7 +129,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
         Assert.True(client.Host.Window.Preferences.QualityOfLife is { LootAll: true, WaypointArrow: true });
         Assert.True(client.Host.Turn());
         page = Page(EnbOptionNextWindow.Quality);
-        page.OnAction(EnbOptionNextWindow.FirstRow + 11);
+        page.OnAction(EnbOptionNextWindow.FirstRow + 13);
         Assert.True(client.Host.Turn());
         Assert.True(play.Walk.FreeMovement);
 
@@ -240,9 +240,9 @@ public sealed unsafe class NextOptionsTests : IDisposable
         {
             for (int i = 0; i < window.Rows.Length; i++)
             {
-                NextFixed.Is(i, TextOf(window.Word(i)!), window.Word(i)!.Field2FC, window.Switch(i)?.IsEnabled(), window.Switch(i)?.On64, window.Switch(i) is { } box ? RectOf(box.Object30!.GetBoundingBox()) : null, window.Slide?.IsEnabled());
+                NextFixed.Is(i, TextOf(window.Word(i)!), window.Word(i)!.Field2FC, window.Switch(i)?.IsEnabled(), window.Switch(i)?.On64, window.Switch(i) is { } box ? RectOf(box.Object30!.GetBoundingBox()) : null, Slide(window)?.IsEnabled());
                 if (window.Switch(i) is { } its) Assert.True(Seen(its));
-                else Assert.NotNull(window.Slide);
+                else Assert.NotNull(window.Slide(i));
             }
 
             NextFixed.Is((window.Now.Quality, window.Now.Discord, window.Now.Multibox, window.Now.RoutePlanner, window.Now.AutoPilot));
@@ -250,7 +250,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
         }
 
         Compare("as it opens");
-        if (window.Slide is { } slider)
+        if (Slide(window) is not null)
         {
             Same(RectOf(window, "track00"), "track");
         }
@@ -271,16 +271,19 @@ public sealed unsafe class NextOptionsTests : IDisposable
         s.Client.OwnOptions = null;
     });
 
+    private static EnbSliderGadget? Slide(EnbOptionNextWindow window) => window.Slide(Array.FindIndex(window.Rows, static r => r.Slides is not null));
+
     /// <summary>The sliders: the number beside the name goes with them, each step is one of the earlier client's, and one that is off stands still.</summary>
     [InstalledRetailTheory(windowsOnly: true)]
-    [InlineData(EnbOptionNextWindow.Navigation, 6, 16, "Arrow size (50%)", "Arrow size (200%)")]
+    [InlineData(EnbOptionNextWindow.Navigation, 8, 16, "Arrow size (50%)", "Arrow size (200%)")]
     [InlineData(EnbOptionNextWindow.Quality, 3, 60, "Encounter pause (1s)", "Encounter pause (60s)")]
+    [InlineData(EnbOptionNextWindow.Quality, 15, 59, "Camera turn speed (10%)", "Camera turn speed (300%)")]
     [InlineData(EnbOptionNextWindow.Modern, 1, 11, "Chat text size (10)", "Chat text size (20)")]
     public void TheSliders(int what, int row, int count, string least, string most) => With(s =>
     {
         s.Client.OwnOptions = new(new Keeper(s_all));
         var window = Page<EnbOptionNextWindow>(s, EnbChatPanel.OwnPages + what);
-        var slider = window.Slide!;
+        var slider = window.Slide(row)!;
         Assert.Equal((float)count, slider.Count_C0);
         string first = TextOf(window.Word(row)!);
         window.Step();
@@ -296,10 +299,53 @@ public sealed unsafe class NextOptionsTests : IDisposable
 
         Assert.Equal((most, count), (TextOf(window.Word(row)!), said.Count));
         Assert.Equal(window.Now.Quality, s.Client.OwnOptions.Now);
-        Assert.Equal((200, 60, 20), (what == 1 ? window.Now.Quality.WaypointArrowSize : 200, what == 2 ? window.Now.Multibox.EncounterPauseSeconds : 60, what == 3 ? window.Now.Quality.ModernChatTextSize : 20));
+        Assert.Equal((200, 60, 20), (what == 1 ? window.Now.Quality.WaypointArrowSize : 200, what == 2 && row == 3 ? window.Now.Multibox.EncounterPauseSeconds : 60, what == 3 ? window.Now.Quality.ModernChatTextSize : 20));
         EnbAllocations.None(50, window.Step);
         s.Client.OwnOptions = null;
     });
+
+    /// <summary>The wheel belongs to the slider on whose line the mouse is, and to none anywhere else: on Next's pages and on those of the original client (the graphics, the sound, the interface).</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(EnbChatPanel.OwnPages + EnbOptionNextWindow.Navigation, 1)]
+    [InlineData(EnbChatPanel.OwnPages + EnbOptionNextWindow.Quality, 2)]
+    [InlineData(EnbChatPanel.OwnPages + EnbOptionNextWindow.Modern, 1)]
+    [InlineData(5, 2)]
+    [InlineData(6, 2)]
+    [InlineData(7, 1)]
+    public void TheWheelTurnsTheSliderUnderTheMouse(int page, int least) => With(s =>
+    {
+        s.Client.OwnOptions = new(new Keeper(s_all));
+        EnbInterfaceWindow window = page < EnbChatPanel.OwnPages ? Page<EnbOptionSliderWindow>(s, page) : Page<EnbOptionNextWindow>(s, page);
+        EnbSliderGadget[] sliders = window switch
+        {
+            EnbOptionSliderWindow own => [.. Enumerable.Range(0, EnbOptionSliderWindow.Sliders).Select(i => own.Slider(i)!)],
+            EnbOptionNextWindow next => [.. Enumerable.Range(0, next.Rows.Length).Select(i => next.Slide(i)).OfType<EnbSliderGadget>()],
+            _ => [],
+        };
+        Assert.InRange(sliders.Length, least, 5);
+        EachHasItsWheel(sliders);
+        s.Client.OwnOptions = null;
+    });
+
+    internal static void EachHasItsWheel(EnbSliderGadget[] sliders)
+    {
+        var before = EnbGadget.LastEvent;
+        try
+        {
+            foreach (ushort key in (ushort[])[0x101, 0x102])
+            {
+                EnbGadget.LastEvent = new EnbInputEvent { Key = key };
+                foreach (var slider in sliders)
+                    foreach (float across in (float[])[slider.Left_A4 + 1f, (slider.Left_A4 + slider.Right_AC) / 2, slider.Right_AC - 1f])
+                        foreach (float from in (float[])[.1f, .5f, .9f])
+                            Assert.Equal([slider], sliders.Where(x => Hit(x, across, slider.Bottom_A8 + (slider.Top_B0 - slider.Bottom_A8) * from)));
+                Assert.DoesNotContain(sliders, x => Hit(x, sliders[0].Left_A4, sliders.Max(static y => y.Top_B0) + 40f));
+            }
+        }
+        finally { EnbGadget.LastEvent = before; }
+
+        static bool Hit(EnbSliderGadget slider, float x, float y) => slider.HitTest((x + 320f) / 640f, (240f - y) / 480f);
+    }
 
     /// <summary>"Mute audio in background" stands on the page of the sound where the earlier client's does; only "Ok" keeps it, with retail's own choices, and without Next the page is retail's.</summary>
     [InstalledRetailFact(windowsOnly: true)]
@@ -356,7 +402,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
         {
             var page = Page<EnbOptionNextWindow>(s, EnbChatPanel.OwnPages + EnbOptionNextWindow.Quality);
             page.OnAction(EnbOptionNextWindow.FirstRow + 4);
-            page.OnAction(EnbOptionNextWindow.FirstRow + 10);
+            page.OnAction(EnbOptionNextWindow.FirstRow + 12);
             Assert.True(own.Now is { LootAll: true, FixedTooltips: true });
             Assert.Equal((0, s_plain.Quality), (keeper.Times, keeper.Kept.Quality));
             s.Sounds.Clear();
@@ -409,7 +455,7 @@ public sealed unsafe class NextOptionsTests : IDisposable
                 page.OnAction(EnbOptionNextWindow.FirstRow + 4); // the same as the other way did
                 page.OnAction(EnbOptionNextWindow.FirstRow + 6);
                 page.OnAction(EnbOptionNextWindow.FirstRow + 6); // and back
-                page.Slide!.SetValue(6, false);
+                Slide(page)!.SetValue(6, false);
                 page.Step();
                 wanted = other with { Quality = other.Quality with { AutoFormUp = false }, Multibox = other.Multibox with { EncounterPauseSeconds = 7 } };
             }

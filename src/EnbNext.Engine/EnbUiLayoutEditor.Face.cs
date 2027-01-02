@@ -5,8 +5,8 @@ namespace EnbNext.Engine;
 /// <summary>What the editor shows, for whoever draws it.</summary>
 internal sealed partial class EnbUiLayoutEditor
 {
-    /// <summary>A button, or a plate (one with a label only lays that over what lies there).</summary>
-    internal readonly record struct Piece(EnbUiRect Bounds,string Label,bool Button,bool Heading,bool Hover,bool Pressed,bool Enabled,bool Ellipsis);
+    /// <summary>A button, a plate (one with a label only lays that over what lies there), or a slider that stands at <paramref name="Slider"/>, 0 to 1.</summary>
+    internal readonly record struct Piece(EnbUiRect Bounds,string Label,bool Button,bool Heading,bool Hover,bool Pressed,bool Enabled,bool Ellipsis,double? Slider=null);
 
     /// <summary>Everything from the back to the front; the question about a profile comes with <paramref name="dialog"/>.</summary>
     internal void Lay(Action<Piece> put,Action? dialog)
@@ -25,7 +25,13 @@ internal sealed partial class EnbUiLayoutEditor
             if(HasOptions(pair.Key))Control(OptionsAction(pair.Key),"Options",selected:OptionsOpen==pair.Key);
         }
         // The open panel's layout options under its scale bar, each with its state.
-        foreach(var (key,label,_,row) in OptionRows())Control(row,label+": "+(Layout.Option(key)?"On":"Off"),selected:Layout.Option(key));
+        foreach(var (key,label,_,row) in OptionRows())if(IsSlider(key))
+        {
+            double level=Layout.Level(key);var track=SliderIn(row);
+            Control(row,"");Control(new(row.X+4*u,row.Y,track.X-row.X-8*u,row.Height),$"{label}: {level*100:0}%",false);
+            put(new(track,"",false,false,false,false,true,false,level));
+        }
+        else Control(row,label+": "+(Layout.Option(key)?"On":"Off"),selected:Layout.Option(key));
         foreach(int tool in ToolOrder)
         {
             if(!ToolVisible(tool))continue;toolOwner=tool;var t=ToolRect(tool);Control(t,"",false);
@@ -71,14 +77,14 @@ internal sealed partial class EnbUiLayoutEditor
     internal string? Tip()
     {
         string? tip=null;
-        if(!Dropdown&&!Dragging&&!ConfirmDelete)
+        if(!Dropdown&&!Dragging&&sliding is null&&!ConfirmDelete)
         {
             for(int i=0;i<=20;i++)if(ActiveAction(i)&&ActionTool(i)==(Managing?3:ToolAt(Pointer))&&Action(i).Contains(Pointer))tip=i switch {
                 0=>"Select a saved layout. Default is locked.",1=>"Create a profile from Default.",2=>"Copy this profile, including both scenes.",3=>"Rename the selected profile.",4=>"Save all changes and leave edit mode.",5=>"Discard changes and leave edit mode.",8=>"Ctrl+A clears the name; Enter applies it.",9=>"Apply this profile name.",10=>"Create, duplicate, rename or delete profiles.",11=>"Delete the selected profile. Default cannot be deleted.",12=>"Return to layout editing.",13=>"Show or hide the Panels tool.",14=>"Show or hide the Grid tool.",15=>"Show grid guides behind the UI.",16=>"Snap a moved panel to the grid. Hold Shift to bypass.",17 or 18=>"Change grid spacing in screen pixels.",19 or 20=>"Hide this tool. Reopen it from Edit mode.",_=>null};
             if(!Managing&&tip is null)
             {
                 if(ToolAt(Pointer)==1)for(int row=0;row<Elements.Length;row++)if(ElementRow(row).Contains(Pointer))tip="Show or hide "+ElementName(Elements[row])+" during editing only.";
-                if(tip is null&&ToolAt(Pointer)<0)foreach(var (_,_,optionTip,row) in OptionRows())if(row.Contains(Pointer))tip=optionTip+" Applies to every profile.";
+                if(tip is null&&ToolAt(Pointer)<0)foreach(var (key,_,optionTip,row) in OptionRows())if(row.Contains(Pointer))tip=optionTip+" Applies to every profile."+(!EnbOwnHud.HasRoomFor(key,Layout.Wide)?"\nThere is no room for it on this screen.":"");
                 if(tip is null&&ToolAt(Pointer)<0)foreach(var pair in Groups)if(HasOptions(pair.Key)&&OptionsAction(pair.Key).Contains(Pointer))tip="Layout options for "+ElementName(pair.Key)+".";
                 if(tip is null&&ToolAt(Pointer)<0)foreach(var pair in Groups)if(ScaleBar(pair.Key).Contains(Pointer))tip=Layout.Locked?"Default is locked. Make a profile in Manage first.":ResetAction(pair.Key).Contains(Pointer)?"Reset "+pair.Key+" to its original position and 100% size.":"Resize "+pair.Key+" with - / +. Drag the percentage to move.";
                 if(tip is null&&ToolAt(Pointer)>=0)tip="Drag this title to move the tool window.";

@@ -98,6 +98,55 @@ public sealed unsafe class NextMultiboxTravelTests
         play.Leave();
     });
 
+    /// <summary>Somebody can mine: the player himself, or one of his own in the group, wherever that one is. While his skills are not known nothing is hidden.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void WhoCanMineIsKnown() => Rig.With(rig =>
+    {
+        using var world = new NextOwnWorld(rig.Files);
+        var play = new EnbNextPlay(world.Client);
+        var crew = new Crew();
+        bool Mines()
+        {
+            world.Client.FrameTime += 1000;
+            play.Step();
+            return play.Labels.CanMine;
+        }
+
+        world.SetPilot(null);
+        Assert.True(EnbNextRouteTravel.Mines(world.Client) is null && Mines());
+        world.SetPilot((1, 2));
+        Assert.Equal(NextMultibox.ProspectSkill, Skill("Prospect\0"u8));
+        world.SetSkill(NextMultibox.ProspectSkill, 0);
+        Assert.True(EnbNextRouteTravel.Mines(world.Client) is null && Mines()); // not one of them is told yet
+        world.SetSkill(0, 1);
+        Assert.False(Mines());
+        world.SetSkill(NextMultibox.ProspectSkill, 1);
+        Assert.True(Mines());
+        world.SetSkill(NextMultibox.ProspectSkill, 0);
+        play.Crew = crew;
+        Assert.False(Mines());
+        crew.Members.Add(new("Ann", false, 0, 0, false));
+        Assert.False(Mines());
+        crew.Members.Add(new("Bo", false, 0, 0, false, false, true));
+        Assert.True(Mines());
+        crew.Members.RemoveAt(1);
+        Assert.False(Mines());
+        play.Leave();
+
+        // Each tells the others of it.
+        var box = new NextMultibox(world.Client, NextMultiboxPilot.Of("Sunrise", "somebody", 7, "Jenna"), Guid.NewGuid());
+        Assert.False(box.Capture()!.Mines);
+        world.SetSkill(NextMultibox.ProspectSkill, 1);
+        var now = box.Capture()!;
+        Assert.True(now.Mines);
+        Assert.Same(now, box.Capture());
+
+        static int Skill(ReadOnlySpan<byte> name)
+        {
+            fixed (byte* p = name) return EnbSkillNames.Find(p);
+        }
+    });
+
     /// <summary>Into Smuggler's Run only when all of the player's own have the standing; other players do not count.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void SmugglersRunIsForAllOrNone() => Rig.With(rig =>
@@ -260,6 +309,207 @@ public sealed unsafe class NextMultiboxTravelTests
         Assert.Equal((84u, true), (play.Routes.Gate, play.Autopilot.IsOn));
         Assert.StartsWith("17 ", leader.World.TakeSent()[0]);
     }
+
+    private static readonly Vector3[] s_places = [new(30000, 40000, 0), new(60000, 45000, 0), new(90000, 40000, 0)];
+
+    private static void TourNav(Seat seat, uint id, Vector3 at) => NextOwnWorld.Navigate(seat.World.AddObject(id, 0x25, at, "Nav " + id));
+
+    private static void TourShip(Seat leader, int state)
+    {
+        var ship = (EnbShipAuxData*)leader.World.Client.GetPlayerObject()!.AuxDataTree;
+        NextOwnWorld.Set(&ship->PrivateWarpState, state);
+        NextOwnWorld.Set(&ship->WarpAvailable, 2);
+        NextOwnWorld.Set(&ship->MaxSpeed, 100f);
+    }
+
+    private static void TourAnswer(Seat leader, uint id)
+    {
+        Table.Answer(leader, id);
+        leader.World.Radar.SetTarget(leader.World.Client.FindClientObjectByObjectId(id));
+    }
+
+    /// <summary>A leader and two others in his formation in sector 3; he knows three navs, they know none, and the gate 83 leads to 4.</summary>
+    private static EnbNextPlay Tour(Table t, bool saved)
+    {
+        var (leader, world) = (t.Leader, t.Leader.World);
+        foreach (var seat in t.Seats)
+        {
+            seat.Box.Play = new(seat.World.Client);
+            seat.Box.Options = new(true, FollowLeaderTarget: true, FollowLeaderFire: true, FollowLeaderDock: true, FollowLeaderWormhole: true);
+            Enter(seat, 3, 6);
+            seat.World.Client.PutMode(0);
+            seat.World.AddGate(83, "Gate to Beta", new(120000, 0, 0));
+            seat.World.AddGate(84, "Gate to Gamma", new(2000, 0, 0));
+        }
+
+        for (uint i = 0; i < 3; i++) TourNav(leader, 31 + i, s_places[i]);
+        See(leader);
+        foreach (uint id in (uint[])[Ann, Bo]) Put(leader, id);
+        t.Publish(() => t.Seats.All(static s => s.Box.Bus!.Peers.All(static p => p.InFormation)));
+        world.Client.FrameTime += 1000;
+        t.Until(() => leader.Box.Own.Count == 2);
+        world.SetPlace("", "");
+        world.AddSystem(100, "Far");
+        world.AddSector(3, 100, "Alpha");
+        world.AddSector(4, 100, "Beta");
+        world.AddWay(3, 4);
+        world.SetPilot((0, 0));
+        TourShip(leader, 0);
+        var play = leader.Box.Play!;
+        // All of them have the same file.
+        if (saved && play.SavedRoutes.Make(3, [31, 32, 33], "Tour") is { } route) foreach (var seat in t.Seats) seat.Box.Play!.SavedRoutes.Book.Add(route);
+        play.Autopilot.IsAllowed = true;
+        play.Routes.Choose(4);
+        play.Routes.Step();
+        foreach (var seat in t.Seats) seat.World.TakeSent();
+        return play;
+    }
+
+    private static bool HasWarped(Table t) => t.Leader.World.Sent.Any(static s => s.StartsWith("9B "));
+
+    private static void StartTour(Table t)
+    {
+        Assert.True(t.Leader.Box.Play!.Autopilot.Start());
+        GoOn(t);
+    }
+
+    // First all have their places in the formation, as ever.
+    private static void GoOn(Table t)
+    {
+        for (int i = 0; i < 100 && !HasWarped(t) && t.Leader.Box.Play!.Autopilot.IsOn; i++)
+        {
+            TourAnswer(t.Leader, 83);
+            t.Step(100);
+        }
+    }
+
+    /// <summary>One who flies along has not the energy for a warp: the leader waits for him with a word, and not for ever. Who leaves the formation is not waited for.</summary>
+    [Theory]
+    [InlineData("gets it"), InlineData("does not"), InlineData("leaves")]
+    public void OneWithoutEnergyIsWaitedFor(string what)
+    {
+        using var t = new Table();
+        var play = Tour(t, false);
+        var ann = t.Seats[1];
+        void Energy(float part)
+        {
+            NextAutopilotRouteTests.SetEnergy(ann.World.Client.GetShipObject()!, part);
+            t.Step(600);
+            t.Until(() => t.Leader.Box.Bus!.Peers.Any(p => p.Avatar == Ann && p.ShortOfEnergy == part < .3f));
+        }
+
+        NextAutopilotRouteTests.SetEnergy(t.Leader.World.Client.GetShipObject()!, .1f); // his own is enough as long as the server takes the warp
+        Energy(.1f);
+        StartTour(t);
+        string[] Lines() => [.. t.Leader.World.Client.Lines];
+        Assert.False(HasWarped(t));
+        Assert.Equal(["19 Autopilot waits: Ann has not enough energy for the warp yet."], Lines());
+        if (what == "does not")
+        {
+            for (int i = 0; i < 60; i++) t.Step(1000);
+            Assert.Equal((false, "Out of energy"), (play.Autopilot.IsOn, play.Autopilot.StopReason));
+            Assert.Equal("19 Autopilot stopped: Ann does not get enough energy for the warp.", Lines()[^1]);
+            Assert.False(HasWarped(t));
+            return;
+        }
+
+        if (what == "gets it") Energy(.5f);
+        else
+        {
+            Enter(ann, 3, 0);
+            t.Publish(() => t.Leader.Box.Bus!.Peers.Any(static p => p.Avatar == Ann && !p.InFormation));
+        }
+
+        GoOn(t);
+        Assert.True(HasWarped(t));
+        Assert.Single(Lines());
+    }
+
+    /// <summary>The leader knows the way and takes others along in his formation who know none of its navs: nobody asks what they know. He flies his saved route, or the client's own way, and nobody waits for a nav or says a word of it; the navs they discover on the way change nothing, and none of their clients sends a warp or ends anything.</summary>
+    [Theory]
+    [InlineData(true), InlineData(false)]
+    public void WhoFliesAlongNeedsToKnowNoNav(bool saved)
+    {
+        using var t = new Table();
+        var (leader, world) = (t.Leader, t.Leader.World);
+        var play = Tour(t, saved);
+        void Ship(int state) => TourShip(leader, state);
+        void Answer(uint id) => TourAnswer(leader, id);
+        StartTour(t);
+        string warp = Assert.Single(world.TakeSent(), static s => s.StartsWith("9B "));
+        Assert.Equal(saved, warp.EndsWith("1F000000" + "20000000" + "21000000" + "53000000"));
+        string[] lines = [.. world.Client.Lines];
+        Assert.Equal(saved ? 1 : 0, lines.Length);
+        for (int i = 0; i < 30; i++) { t.Step(1); Thread.Sleep(2); } // what goes to the others is there
+        foreach (var seat in t.Seats[1..]) Assert.DoesNotContain(seat.World.TakeSent(), static s => s.StartsWith("9B "));
+
+        Ship(2);
+        for (uint i = 0; i < 3; i++)
+        {
+            Answer(31 + i);
+            world.Radar.PassWarpPoint(i);
+            foreach (var seat in t.Seats[1..]) TourNav(seat, 31 + i, s_places[i]);
+            TourNav(leader, 200 + i, new(i * 1000, 50000, 0));
+            for (int k = 0; k < 20; k++) t.Step(300);
+            Assert.True(play.Autopilot.IsOn && !((IEnbNextCrew)leader.Box).Waits);
+            Assert.All(t.Seats, static s => Assert.DoesNotContain(s.World.TakeSent(), static p => p.StartsWith("9B ") || p.StartsWith("BC ")));
+        }
+
+        Assert.Equal(lines, world.Client.Lines);
+        Assert.All(t.Seats[1..], static s => Assert.Empty(s.World.Client.Lines));
+        Assert.All(t.Seats[1..], static s => Assert.False(s.Box.Play!.Autopilot.IsOn));
+    }
+
+    /// <summary>At the gate of the route the others go first, each by its own button, and the autopilot last. They come out before him, and behind the gate the formation is made once more.</summary>
+    [Fact]
+    public void ThroughTheGateTogether()
+    {
+        using var t = new Table();
+        var (leader, world) = (t.Leader, t.Leader.World);
+        var play = Tour(t, false);
+        foreach (var seat in t.Seats) seat.Box.Options = new(true);
+        t.Publish(() => leader.Box.Bus!.Peers.All(static p => !p.FollowDock));
+        // As the real button: the player's and the autopilot's press is asked about first.
+        var pressed = world.Client.Pressed!;
+        world.Client.Pressed = verb =>
+        {
+            if (world.Client.PlayersDeeds?.Holds(83, verb) != true) pressed(verb);
+        };
+        StartTour(t);
+        foreach (var seat in t.Seats) seat.World.Client.VerbsNow = [EnbVerbs.Gate];
+        TourShip(leader, 2);
+        t.Step(1);
+        TourShip(leader, 0); // the warp is over, and he is at the gate
+        for (int i = 0; i < 400 && t.Pressed.Count < 3; i++)
+        {
+            TourAnswer(leader, 83);
+            t.Step(50);
+            Thread.Sleep(5);
+            foreach (var seat in t.Seats[1..])
+            {
+                if (seat.World.Client.Targeting12A4!.IsPending10) Table.Answer(seat, 83);
+                if (t.Pressed.Any(p => p.StartsWith(seat.Box.Pilot.Name, StringComparison.Ordinal))) Lock(seat);
+            }
+        }
+
+        string press = " " + EnbVerbs.Gate.ToString("X");
+        Assert.Equal(["Ann" + press, "Bo" + press], t.Pressed.Take(2).Order());
+        Assert.Equal("Jenna" + press, Assert.Single(t.Pressed.Skip(2)));
+        Assert.True(play.Autopilot.IsOn && play.Autopilot.IsLeaving);
+        foreach (var seat in t.Seats[1..]) Enter(seat, 4, 0);
+        t.Publish(() => leader.Box.Bus!.Peers.All(static p => p.Context?.Sector == 4));
+        for (int i = 0; i < 10; i++) t.Step(200);
+        Assert.True(play.Autopilot.IsOn);
+        world.TakeSent();
+        Enter(leader, 4, 0);
+        See(leader);
+        for (int i = 0; i < 20; i++) t.Step(200);
+        Assert.Equal("Destination reached", play.Autopilot.StopReason);
+        Assert.Equal([Ask(Me, 6)], world.TakeSent());
+        Assert.Equal(3, t.Pressed.Count);
+    }
+
+    private static void Lock(Seat seat) => NextOwnWorld.Set(&((EnbShipAuxData*)seat.World.Client.GetPlayerObject()!.AuxDataTree)->LockSpeed, (byte)1);
 
     /// <summary>From a planet too, by the leader himself or by one of his own: that one opens it, all expect it, and the leader waits behind it.</summary>
     [Theory]

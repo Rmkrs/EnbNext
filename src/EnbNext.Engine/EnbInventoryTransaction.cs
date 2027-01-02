@@ -27,7 +27,10 @@ public sealed class EnbInventoryTransaction
     private static ReadOnlySpan<byte> DumpItem => "UI_TRANSACTION_DUMP_ITEM"u8;
 
     /// <summary>The kinds of inventory of the packet that are looked at here: the hold (1), away with it (0xB), and two that ask no question (0xC and 0xE).</summary>
-    private const int Hold = 1, Away = 0xB, NoQuestionC = 0xC, NoQuestionE = 0xE;
+    private const int Hold = 1, Vault = 3, Away = 0xB, NoQuestionC = 0xC, NoQuestionE = 0xE;
+
+    /// <summary>Not in the original client, whose vault opens in a station alone: in space it is only looked at, and nothing goes into it, out of it or about in it. Asked where a move begins and once more where a packet is made.</summary>
+    internal static bool IsShut(IEnbInterfaceClient? client, int from, int to) => (from == Vault || to == Vault) && client is { IsStationShown: false };
 
     /// <summary>+0: 0 nothing, 1 the number is asked, 2 the question, 3 the server is told.</summary>
     public int State00 { get; private set; }
@@ -76,7 +79,8 @@ public sealed class EnbInventoryTransaction
     /// there are without all (0x7C), from nowhere (0x7D), a slot below 0 (0x7E). Not as in retail: another number below 0 is reported as in line 0x7C, for the number bar would never end with it.</summary>
     public bool Start(int from, int fromSlot, int count, bool all, int to, int toSlot)
     {
-        if (View04 is null) return false;
+        var client = View04?.Client4C?.GetSClient();
+        if (View04 is null || IsShut(client, from, to) || client?.OwnLocks?.Refuses(from, fromSlot, to, toSlot) == true) return false;
         if (count == 0) return Refuse(0x00B90758, 0x7B);
         if (!all && count < 0) return Refuse(0x00B90738, 0x7C);
         if (from == 0) return Refuse(0x00B9071C, 0x7D);

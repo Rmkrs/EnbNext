@@ -1,4 +1,5 @@
 using System.Numerics;
+using EnbNext.Assets;
 using EnbNext.Engine;
 using EnbNext.Presentation;
 using EnbNext.RetailRender;
@@ -143,8 +144,30 @@ public sealed unsafe class NextHideInterfaceTests : IDisposable
         }
     }
 
+    // He stands on the main deck of a station, with somebody of the station and another player in it.
+    private void InAStation(bool modern, Action<Play, EnbStationView, EnbStationRoom> body) => In(new(ModernUi: modern), play =>
+    {
+        var session = play.Session;
+        EnbSClientSequenceTests.Meet(session, (int)session.PlayerObjectId, "Jenna", "Vale");
+        EnbSClientSequenceTests.Meet(session, 77, "Loric", "Vale");
+        EnbStationTestWorld.Dock(session);
+        EnbStationRoomTests.TellAll(session, 0, [], [(1, 0, 3)], [new(1, 2, 3, 0, "Trader", "Ann", ""), new(1, 0, 8, 0, "Barkeeper", "Moe", "")]);
+        play.Turns(5);
+        var view = (EnbStationView)session.CockpitView135C!;
+        view.ChangeRoom(1);
+        play.Turns(5);
+        var room = (EnbStationRoom)view.Shown60!;
+        (room.Byte1FC, room.Byte1FD) = (false, false);
+        play.Until(() => room.PlayerCC?.Person04 is { Way318.Count: 0 }, "he is in the room");
+        EnbStationTestWorld.Packet(session, 0x9E, new EnbPacketTestFrame().Int(77).Float(0f, 1f, 2f, 0f).Int(0, 1));
+        play.Turns(5);
+        Assert.True(room.RoomAC == 1 && session.IsInAvatarPresentation && room.FindOther(77) is not null);
+        body(play, view, room);
+    });
+
     internal void In(EnbQualityOfLifeOptions? choices, Action<Play> body) => EnbHostLoopTests.Alone(server =>
     {
+        EnbControlKeysManager.Forget(); // as at the start of the program: another test may have read control_keys.ini without Next's
         using var client = new Whole(_root, server, choices: choices);
         client.Login();
         var session = client.Enter();
@@ -195,6 +218,159 @@ public sealed unsafe class NextHideInterfaceTests : IDisposable
         Assert.False(play.Hidden.IsHidden);
         if (Directory.Exists(_root)) play.Hidden.Toggle(); // hidden when the session ends
     });
+
+    /// <summary>The windows without a key of retail's open and close with the one the player gives them, in space and in a station, in both interfaces; who types in the chat opens none.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false, false), InlineData(false, true), InlineData(true, false), InlineData(true, true)]
+    public void TheWindowsHaveKeys(bool modern, bool station)
+    {
+        if (station) InAStation(modern, (play, _, _) => Keys(play));
+        else In(new(ModernUi: modern), Keys);
+
+        void Keys(Play play)
+        {
+            var (things, session) = (play.Things, play.Session);
+            var own = session.OwnOptions!;
+            own.Keep(own.Kept with { Multibox = own.Kept.Multibox with { Enabled = true, EnableDamageMeter = true, ShowDamageMeter = false, ShowCharacterPanel = false } });
+            play.Turns(3);
+            var chat = (EnbChatPanel)session.ChatPanel!;
+            var all = new List<(string Action, Func<bool> IsOpen)>
+            {
+                (EnbNextControls.Friends, () => chat.PageF8 is EnbFriendsWindow { Open7C: true }), (EnbNextControls.Guild, () => chat.PageF8 is EnbGuildWindow { Open7C: true }),
+                (EnbNextControls.GroupFinder, () => chat.PageF8 is EnbGroupFinderWindow { Open7C: true }),
+                (EnbNextControls.Commands, () => things.Modern?.Chat.Commands.IsOpen ?? chat.PageF8 is EnbCommandsWindow { Open7C: true }),
+                (EnbNextControls.DamageMeter, () => things.Play.Damage.IsShown), (EnbNextControls.Multibox, () => things.Multibox.IsOpen), (EnbNextControls.MyCharacters, () => own.Kept.Multibox.ShowCharacterPanel),
+            };
+            if (things.Modern is { } its) all.AddRange([(EnbNextControls.Wiki, () => its.Wiki is { IsOpen: true, IsSmall: false }), (EnbNextControls.Database, () => its.Database is { IsOpen: true, IsSmall: false }), (EnbNextControls.Options, () => things.Options.IsOpen)]);
+            var keys = EnbControlKeysManager.Find(session)!;
+            for (int i = 0; i < all.Count; i++)
+                foreach (ref var mapping in keys.Keys) if (mapping.Definition->Name.ToString() == all[i].Action) mapping.First = EnbControlKeysManager.ChordOf("@^" + Letter(i));
+            keys.Save(EnbGameFiles.Factory, EnbIniClass.WritingFiles!);
+            static char Letter(int i) => "FGHJKLNPRT"[i];
+
+            void Press(int i)
+            {
+                var (place, sign, both) = ((SDL_Scancode)((int)SDL_Scancode.SDL_SCANCODE_A + Letter(i) - 'A'), (uint)(Letter(i) + 32), SDL_Keymod.SDL_KMOD_LALT | SDL_Keymod.SDL_KMOD_LCTRL);
+                play.Key(place, sign, true, both);
+                play.Key(place, sign, false, both);
+                play.Turns(3);
+            }
+
+            for (int i = 0; i < all.Count; i++)
+                foreach (bool open in new[] { true, false })
+                {
+                    Press(i);
+                    Assert.Equal((all[i].Action, open), (all[i].Action, all[i].IsOpen()));
+                    if (chat.PageF8 is not EnbGuildWindow { LongC0: { Open7C: true } name }) continue;
+                    Press(i); // without a guild it asks for the name of a new one, and who writes there has no key for the page
+                    Assert.True(all[i].IsOpen());
+                    name.Close();
+                }
+
+            if (things.Modern is { } small) Assert.True(small.Wiki is { IsOpen: true, IsSmall: true } && small.Database is { IsOpen: true, IsSmall: true }); // their pages stay
+
+            // What the player has not switched on has a key that does nothing.
+            own.Keep(own.Kept with { Multibox = own.Kept.Multibox with { Enabled = false, EnableDamageMeter = false } });
+            play.Turns(3);
+            for (int i = 4; i < 7; i++)
+            {
+                Press(i);
+                Assert.Equal((all[i].Action, false), (all[i].Action, all[i].IsOpen()));
+            }
+
+            // A letter alone: with the line of the chat open it is written there.
+            foreach (ref var mapping in keys.Keys) if (mapping.Definition->Name.ToString() == EnbNextControls.Friends) mapping.First = EnbControlKeysManager.ChordOf("J");
+            keys.Save(EnbGameFiles.Factory, EnbIniClass.WritingFiles!);
+            void J()
+            {
+                foreach (bool down in new[] { true, false }) play.Key(SDL_Scancode.SDL_SCANCODE_J, 'j', down);
+                play.Turns(3);
+            }
+
+            foreach (bool down in new[] { true, false }) play.Key(SDL_Scancode.SDL_SCANCODE_RETURN, 13, down);
+            Assert.True(chat.Window138!.IsTyping);
+            J();
+            Assert.False(all[0].IsOpen());
+            play.Escape();
+            Assert.False(chat.Window138!.IsTyping);
+            J();
+            Assert.True(all[0].IsOpen());
+            J();
+            Assert.False(all[0].IsOpen());
+        }
+    }
+
+    /// <summary>The client's keys for the chat in the Modern UI, in space and in a station: they scroll the window that was used last by lines and pages, and hide and show all of them but for the typed line; in the original interface they are its own chat's.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(true, false), InlineData(true, true), InlineData(false, false)]
+    public void TheKeysOfTheChat(bool modern, bool station)
+    {
+        if (station) InAStation(modern, (play, _, _) => Keys(play));
+        else In(new(ModernUi: modern), Keys);
+
+        void Keys(Play play)
+        {
+            var window = ((EnbChatPanel)play.Session.ChatPanel!).Window138!;
+            string[] actions = ["Chat Page Up", "Chat Page Down", "Scroll Chat Up", "Scroll Chat Down", "Toggle Chat Window"];
+            var keys = EnbControlKeysManager.Find(play.Session)!;
+            for (int i = 0; i < actions.Length; i++)
+                foreach (ref var mapping in keys.Keys) if (mapping.Definition->Name.ToString() == actions[i]) mapping.First = EnbControlKeysManager.ChordOf("@^" + "FGHJK"[i]);
+            keys.Save(EnbGameFiles.Factory, EnbIniClass.WritingFiles!);
+            void Press(int i)
+            {
+                var (place, both) = ((SDL_Scancode)((int)SDL_Scancode.SDL_SCANCODE_A + "FGHJK"[i] - 'A'), SDL_Keymod.SDL_KMOD_LALT | SDL_Keymod.SDL_KMOD_LCTRL);
+                foreach (bool down in new[] { true, false }) play.Key(place, (uint)("FGHJK"[i] + 32), down, both);
+                play.Turns(2);
+            }
+
+            if (play.Things.Modern is not { Chat: var chat })
+            {
+                Press(4);
+                Assert.True(window.HiddenE4);
+                Press(4);
+                Assert.False(window.HiddenE4);
+                return;
+            }
+
+            for (int i = 0; i < 200; i++) chat.Store.Add(2, "Line " + i, default, false, default, false);
+            play.Turns(3);
+            var first = chat.Windows[0];
+            int At() => first.Active!.Filter.Scroll;
+            Assert.Equal(0, At());
+            Press(2);
+            Press(2);
+            Assert.Equal(2, At());
+            Press(3);
+            Assert.Equal(1, At());
+            Press(0);
+            Assert.True(first.Seen > 3 && At() == 1 + first.Seen);
+            Press(1);
+            Press(1);
+            Assert.Equal(0, At());
+
+            // Another window, once the player has used it.
+            chat.NewTab(0);
+            (chat.DraggedTab, chat.DragPoint) = (chat.Tabs[^1], new(first.Bounds.Right + 50, first.Bounds.Y - 150));
+            chat.Drop(first);
+            play.Turns(3);
+            var second = chat.Windows[1];
+            chat.Select(second, second.Active!);
+            play.Turns(2);
+            Press(2);
+            Assert.Equal((0, 1), (At(), second.Active!.Filter.Scroll));
+
+            Assert.All(chat.Windows, static w => Assert.NotEmpty(w.Hits));
+            Press(4);
+            Assert.All(chat.Windows, static w => Assert.Empty(w.Hits));
+            foreach (bool down in new[] { true, false }) play.Key(SDL_Scancode.SDL_SCANCODE_RETURN, 13, down);
+            play.Turns(2);
+            Assert.Contains(first.Hits, static h => h.Part == EnbOwnChatWindow.Input); // what he types is seen
+            play.Escape();
+            Press(4);
+            Assert.All(chat.Windows, static w => Assert.NotEmpty(w.Hits));
+            Assert.False(window.HiddenE4);
+        }
+    }
 
     private sealed class Deeds : IEnbOwnDeeds
     {
@@ -362,7 +538,158 @@ public sealed unsafe class NextHideInterfaceTests : IDisposable
         void Hit() => EnbSClientChatLineTests.Packet(play.Session, 0x64, new EnbPacketTestFrame().Float(57f, 0f).Int(0, 0, (int)play.Session.PlayerObjectId, 80));
     });
 
-    /// <summary>A window that opens brings it back, one that is open already does not; nor is it hidden while a sector is loaded or in a station.</summary>
+    /// <summary>In a station too: the room and who stands in it is all that is seen, no name over anybody either. The mouse and the keys walk as always, nobody and nothing can be clicked on, and the key brings all of it back.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void OnlyTheRoomIsSeenInAStation(bool modern) => InAStation(modern, (play, view, room) =>
+    {
+        int parts = 0;
+        int shown = play.Polygons();
+        // A place that something of the interface has.
+        Vector2? taken = null;
+        for (float y = -220f; y < 230f && taken is null; y += 55f)
+            for (float x = -300f; x < 310f && taken is null; x += 75f)
+            {
+                play.Point(new(x, y));
+                if (EnbGadget.FrontGadget != room.FloorB8) taken = new(x, y);
+            }
+
+        Assert.NotNull(taken);
+        play.AltZ();
+        Assert.True(play.Hidden.IsHidden);
+        var window = new Window();
+        EnbOwnInterface.Open(window);
+        play.Turns(3);
+        Assert.Equal(0, window.Drawn);
+        int hidden = play.Polygons();
+        Assert.True(hidden < shown, $"{hidden} of {shown}");
+
+        // Wherever the mouse is, the floor has it: no person, no door, no terminal and no window.
+        for (float y = -220f; y < 230f; y += 55f)
+            for (float x = -300f; x < 310f; x += 75f)
+            {
+                play.Point(new(x, y));
+                Assert.Same(room.FloorB8, EnbGadget.FrontGadget);
+                foreach (var gadget in room.People13C.Select(static p => p?.Gadget14).Concat(room.TerminalsF8).Concat(room.Doors118).Append(room.FindOther(77)!.Gadget14))
+                    if (gadget is not null) { parts++; Assert.Equal(0u, gadget.Flags2C & 4); }
+            }
+
+        Assert.True(parts > 100);
+        // A click does nothing; the right button and the keys walk.
+        play.Point(new(5f, 5f));
+        play.Press(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN);
+        play.Press(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP);
+        Assert.True(play.Hidden.IsHidden && room.SpeakerC4 < 0 && room.ChosenC0 < 0 && !view.HasPanel && room.Signs1F8 is not { Open7C: true });
+        play.Press(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, true);
+        Assert.True(room.Key21A);
+        play.Press(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP, true);
+        Assert.False(room.Key21A);
+        var person = room.PlayerCC!.Person04!;
+        Assert.Equal(0, person.F2F8 & 0xF);
+        play.Key(SDL_Scancode.SDL_SCANCODE_A, 'a', true);
+        Assert.True(room.Key214 && (person.F2F8 & 0xF) == 1); // he goes ahead
+        play.Key(SDL_Scancode.SDL_SCANCODE_A, 'a', false);
+        Assert.True(!room.Key214 && play.Hidden.IsHidden);
+        play.Turns(1);
+        Assert.Equal(0, person.F2F8 & 0xF);
+
+        play.AltZ();
+        Assert.False(play.Hidden.IsHidden);
+        play.Turns(3);
+        Assert.True(window.Drawn >= 3);
+        EnbOwnInterface.Close(window);
+        play.Point(taken.Value);
+        Assert.NotSame(room.FloorB8, EnbGadget.FrontGadget);
+        play.AltZ();
+        play.Escape();
+        Assert.False(play.Hidden.IsHidden);
+    });
+
+    /// <summary>What begins in a station and is for the player brings it back, in both interfaces: a question, a trade, a talk and a terminal; what was open already does not. So do the way into a station and the way out.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WhatWaitsForThePlayerBringsItBack(bool modern) => InAStation(modern, (play, view, room) =>
+    {
+        void Hides()
+        {
+            play.Hidden.Toggle();
+            play.Turns(3);
+            Assert.True(play.Hidden.IsHidden);
+        }
+
+        void Comes(string what)
+        {
+            play.Turns(3);
+            Assert.False(play.Hidden.IsHidden, what);
+        }
+
+        Hides();
+        var question = (IEnbViewQuestion)view.Object34!;
+        question.Ask("GROUP_INVITE\0"u8, "Somebody invites you.\0"u8, 0x140);
+        Comes("a question");
+        Hides(); // it is open, and stays
+        question.Close();
+        play.Turns(3);
+        Assert.True(play.Hidden.IsHidden);
+
+        view.Trade1A4!.Open();
+        Comes("a trade");
+        Hides();
+        view.Trade1A4.Close();
+        play.Turns(3);
+        Assert.True(play.Hidden.IsHidden);
+
+        view.OpenWindow(EnbStationView.Jobs, 0);
+        Comes("a terminal");
+        Hides();
+        view.CloseWindow();
+        play.Turns(3);
+        Assert.True(play.Hidden.IsHidden);
+
+        view.OpenWindow(EnbStationView.Talk, 502);
+        view.Talk190!.Open();
+        Comes("a talk");
+        view.CloseWindow();
+        play.Turns(3);
+
+        // Out of the station, and into it.
+        Hides();
+        play.Session.CloseStation(false, play.Session.StationId1324, 0); // as the server answers
+        Assert.False(play.Session.IsInAvatarPresentation);
+        Comes("the way out");
+        play.Turns(5);
+        Hides();
+        EnbStationTestWorld.Dock(play.Session);
+        Comes("the way in");
+    });
+
+    /// <summary>A question and a trade bring it back in space as well.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AQuestionInSpaceBringsItBack(bool modern) => In(new(ModernUi: modern), play =>
+    {
+        play.Hidden.Toggle();
+        play.Turns(3);
+        Assert.True(play.Hidden.IsHidden);
+        IEnbViewQuestion question = play.Session.ShownQuestion!;
+        question.Ask("GROUP_INVITE\0"u8, "Somebody invites you.\0"u8, 0x140);
+        play.Turns(3);
+        Assert.False(play.Hidden.IsHidden);
+        question.Close();
+        play.Turns(3);
+        play.Hidden.Toggle();
+        play.Turns(3);
+        Assert.True(play.Hidden.IsHidden);
+        play.Session.ShownTrade!.Open();
+        play.Turns(3);
+        Assert.False(play.Hidden.IsHidden);
+        play.Session.ShownTrade!.Close();
+    });
+
+    /// <summary>A window that opens brings it back, one that is open already does not; nor is it hidden while a sector is loaded.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void AWindowThatOpensBringsItBack() => In(null, play =>
     {
@@ -459,7 +786,8 @@ public sealed unsafe class NextHideInterfaceTests : IDisposable
         play.Hidden.Toggle();
         play.Turns(5);
         long before = GC.GetAllocatedBytesForCurrentThread();
-        for (int i = 0; i < 100; i++) play.Hidden.Step();
+        for (int i = 0; i < 100; i++) play.Hidden.Step(false);
+        for (int i = 0; i < 100; i++) play.Hidden.Step(true);
         Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
         Assert.True(play.Hidden.IsHidden);
     });

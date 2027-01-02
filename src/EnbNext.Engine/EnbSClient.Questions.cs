@@ -26,6 +26,8 @@ public unsafe partial class EnbSClient
         return avatar;
     }
 
+    bool IEnbInterfaceClient.HasAvatar(uint id, EnbClientAvatarObject person) => ReferenceEquals(Avatars.Find(id)?.Avatar, person);
+
     /// <summary>FindAvatarAppearanceByObjectId 0074C960: how the avatar looks (its +0xF8), or null.</summary>
     public EnbClientAvatarData? FindAvatarData(uint id) => Avatars.Find(id)?.Avatar?.AvatarData;
 
@@ -61,6 +63,7 @@ public unsafe partial class EnbSClient
     /// <summary>Not in the original client: the player's own ship, or that of a member of the group as it is now.</summary>
     internal bool IsOwnOrInGroup(uint id)
     {
+        if (id == 0) return false; // that of an empty place of the group
         if (id == PlayerObjectId) return true;
         var group = FindGroup();
         if (group == null) return false;
@@ -130,7 +133,8 @@ public unsafe partial class EnbSClient
     /// <summary>SClientRegisterEffect 00727780 (vt+0x48) with the scene and the camera of the main view (its vt+0x64 and vt+0x7C).</summary>
     public virtual void AddEffect(EnbEffectBase effect) => Effects.Register(effect, MainView1354?.GetWorldScene(), MainView1354?.GetCamera());
 
-    void Packets.IEnbPacketSClient.AddEffectOverInterface(EnbEffectBase effect) => Effects.Register(effect, MainView1354?.Scene24, MainView1354?.GetCamera());
+    void Packets.IEnbPacketSClient.AddEffectOverInterface(EnbEffectBase effect)
+        => Effects.Register(effect, OwnLabels is { IsModern: true } ? MainView1354?.NumbersUnderWindows : MainView1354?.Scene24, MainView1354?.GetCamera());
 
     /// <summary>SClientAddGameObjectAndNotify 00744B90 (vt+0x40): the main view hears of it too.</summary>
     public override void AddGameObject(EnbClientGameObject obj)

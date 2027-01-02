@@ -11,6 +11,8 @@ public static unsafe class EnbNextRouteTravel
 {
     /// <summary>The standing with The Red Dragon that opens his gates.</summary>
     public const int Standing = 2000;
+    /// <summary>"Prospect" in the list of the skills.</summary>
+    public const int Prospect = 41;
 
     /// <summary>The player's standing with The Red Dragon; null while the server has not told it.</summary>
     public static float? FindRedDragon(EnbSClient client)
@@ -53,6 +55,17 @@ public static unsafe class EnbNextRouteTravel
     {
         var tree = (EnbLocalPlayerAuxData*)client.LocalPlayer.Player;
         return tree == null || tree->RPGInfo.Object.Property.State == 0 ? 0 : Level(&tree->RPGInfo.Skills, skill);
+    }
+
+    /// <summary>The player has the skill to mine; null while the server has not told his skills.</summary>
+    public static bool? Mines(EnbSClient client)
+    {
+        var tree = (EnbLocalPlayerAuxData*)client.LocalPlayer.Player;
+        if (tree == null || tree->RPGInfo.Object.Property.State == 0) return null;
+        var skills = &tree->RPGInfo.Skills;
+        if (Level(skills, Prospect) > 0) return true;
+        for (int i = 0; i < skills->Count; i++) if (Level(skills, i) > 0) return false;
+        return null; // nobody is without any skill
     }
 
     private static int Create => Find("Create Wormhole\0"u8);

@@ -140,6 +140,7 @@ internal abstract class EnbOwnPage(EnbOwnDesk desk) : EnbOwnWindow(desk)
 
     /// <summary>The client's window is open.</summary>
     protected abstract bool Stands { get; }
+    protected override bool HasSettings => true;
     internal bool IsDue => Stands;
 
     /// <summary>The player closes this one, so the client's closes as with its own cross.</summary>

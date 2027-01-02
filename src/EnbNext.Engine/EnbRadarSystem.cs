@@ -172,7 +172,7 @@ public sealed unsafe class EnbRadarSystem : IEnbMainViewRadar
                 continue;
             }
 
-            // Next's own, a wreck that the player does not want to see.
+            // Next's own, a wreck or an asteroid that the player does not want to see.
             bool hides = _client00.OwnLabels?.Hides(obj) == true;
             if (hides || obj.IsHiddenByNext) obj.HideByNext(hides);
             if (hides) gutter?.Hide(obj);
@@ -268,9 +268,39 @@ public sealed unsafe class EnbRadarSystem : IEnbMainViewRadar
         data.Choose(EnbRadarChoice.Target);
         EnbGutterData.FindOrCreate(obj, false)?.ShowArrows(false, null);
         if (Warp40.List.Contains(obj.ObjectId, true)) return;
+        if (_client00.OwnWarpRoute?.Has(obj.ObjectId) == true) return; // Not in the original client: the map shows the player's own way
         var player = _client00.GetPlayerObject();
-        if (!(_client00.Mode == 1 ? Shown3C.SetEnds(player, obj) : Shown3C.Build(ScanRange44, player, obj)))
+        if (!(_client00.Mode == 1 ? Shown3C.SetEnds(player, obj) : Build(Shown3C, player, obj, false)))
             EnbRslSoundSystem.LoadAudioResource("starmap_path_statement_1.wav"u8, 2);
+    }
+
+    /// <summary>Not in the original client: the player's own way has ended, and <see cref="SetTarget"/> showed none to a target that was on it.</summary>
+    internal void ShowWayToTarget()
+    {
+        if (Target is { } target && Shown3C.List.Ids.Count == 0 && !Warp40.List.Contains(target.ObjectId, true)) Build(Shown3C, _client00.GetPlayerObject(), target, false);
+    }
+
+    /// <summary>Not in the original client: the player has chosen another kind of way, or has marked a nav to avoid.</summary>
+    internal void ShowWayAnew()
+    {
+        if (Target is not { } target || _client00.Mode != 0 || _client00.OwnWarpRoute?.Has(target.ObjectId) == true) return;
+        Warp40.Clear();
+        Shown3C.Clear();
+        Build(Shown3C, _client00.GetPlayerObject(), target, false);
+    }
+
+    // Not in the original client: by the player's choice; without one as it always was.
+    private bool Build(EnbNavigationRoute way, EnbClientGameObject? from, EnbClientGameObject? to, bool isSent)
+        => _client00.OwnWarpPlan?.Make(way, ScanRange44, from, to, isSent) == true || way.Build(ScanRange44, from, to);
+
+    /// <summary>Not in the original client: what is under the mouse on the map, the target too, which <see cref="UnderMouse"/> never is; of the two the nearer one.</summary>
+    internal EnbClientGameObject? FindOnMap()
+    {
+        if (!IsMouseInStarMap4C || Target is not { } target || _resolver.Current != target || _resolver.CurrentKind == 0) return UnderMouse;
+        if (UnderMouse is not { } other || _resolver.CurrentKind > _resolver.BestKind) return target;
+        return _resolver.CurrentKind == _resolver.BestKind && Distance(target) < Distance(other) ? target : other;
+
+        float Distance(EnbClientGameObject obj) => EnbStarMapObjectPresentation.FindOrCreate(obj, false) is { } at ? Math.Abs(at.MapPositionX - _resolver.X) + Math.Abs(at.MapPositionY - _resolver.Y) : float.MaxValue;
     }
 
     /// <summary>RadarSystemSetSelectedObject 007BD860(object) (RET 4; raw): what is under the mouse.</summary>
@@ -285,17 +315,37 @@ public sealed unsafe class EnbRadarSystem : IEnbMainViewRadar
     /// <summary>007BD920(index) (RET 4; raw), for the packet 0x9C (0073A7F0): the warp has passed a point, with a sound, and goes to that one now. No such one: the way is over.</summary>
     public void PassWarpPoint(uint index)
     {
+        _client00.OwnWarpRoute?.Passed(index);
+        _client00.OwnWarpPlan?.Passed(index);
+        (_client00.OwnPilot as EnbNextAutopilot)?.Passed(index);
         EnbRslSoundSystem.LoadAudioResource("starmap_pass_buoy_1.wav"u8, 2);
         if (!Warp40.List.SetCurrent(index)) Warp40.Clear();
     }
 
+    /// <summary>Not in the original client: that way in place of the one <see cref="PrepareWarp"/> has made.</summary>
+    internal void TakeWay(IReadOnlyList<uint> way)
+    {
+        Warp40.Clear();
+        foreach (uint id in way) Warp40.List.Ids.Append(id);
+        _client00.OwnWarpPlan?.Drop(Warp40);
+        Shown3C.Assign(Warp40);
+    }
+
     /// <summary>IsWarpPathReady 007BD980 (raw), before the warp: its way to the target anew, which is the way shown too. False while the server has not named the target that was asked for. No targeting is
     /// asserted (00B765E4, line 0x1D0). That there is no way is not told.</summary>
-    public bool PrepareWarp()
+    public bool PrepareWarp(bool byButton = false)
     {
         if (_client00.Targeting12A4 is not { } targeting) EnbRetailReport.ReportAssertionFailure(0x00B765E4, File, 0x1D0);
         else if (targeting.IsPending10) return false;
-        Warp40.Build(ScanRange44, _client00.GetPlayerObject(), Target);
+        // Not in the original client: the way the player put together, when it is he who presses the button. The map shows that one by itself.
+        if (_client00.OwnWarpRoute?.GiveTo(Warp40, Target, byButton) == true)
+        {
+            _client00.OwnWarpPlan?.Drop(Warp40);
+            Shown3C.Clear();
+            return true;
+        }
+
+        Build(Warp40, _client00.GetPlayerObject(), Target, true);
         Shown3C.Assign(Warp40);
         return true;
     }

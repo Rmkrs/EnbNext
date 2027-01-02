@@ -17,6 +17,9 @@ public unsafe partial class EnbSClient
     /// <summary>+0x13BC: the gate the ship flies through (00739FF0).</summary>
     public uint GateTargetId13BC;
 
+    /// <summary>Not in the original client: how far control and the mouse turn the camera (the player's option); 1 is as it is at first.</summary>
+    public float CameraTurnSpeed { get; set; } = 1f;
+
     void IEnbInterfaceClient.SetLandingTarget13B8(uint id) => LandingTargetId13B8 = id;
 
     bool IEnbInterfaceClient.IsCameraOptionOn(int cameraEvent) => (Camera as EnbCameraManager)?.IsEnabled(cameraEvent) ?? false;

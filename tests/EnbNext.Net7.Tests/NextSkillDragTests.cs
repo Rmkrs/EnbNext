@@ -13,7 +13,7 @@ namespace EnbNext.Net7.Tests;
 
 /// <summary>What goes from one window of the Modern UI to another, in the whole client as the program makes it: an ability dragged from the skills onto the action bar, "Show faction" in the menu of the target, and the wiki in the menu Help.</summary>
 [Collection(EnbSharedGlobalsCollection.Name)]
-public sealed unsafe class NextSkillDragTests : IDisposable
+public sealed unsafe partial class NextSkillDragTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "enb-drag-" + Guid.NewGuid().ToString("N"));
 

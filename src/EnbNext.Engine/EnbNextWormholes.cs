@@ -117,7 +117,9 @@ public sealed class EnbNextPlay
 
     /// <param name="book">The player's markers, which are the same in each session; none: his are not known.</param>
     /// <param name="tracked">The missions he follows, likewise.</param>
-    public EnbNextPlay(EnbSClient client, EnbWaypointBook? book = null, EnbTrackedBook? tracked = null)
+    /// <param name="routes">His saved warp routes, likewise.</param>
+    /// <param name="avoided">The navs he avoids, likewise.</param>
+    public EnbNextPlay(EnbSClient client, EnbWaypointBook? book = null, EnbTrackedBook? tracked = null, EnbRouteBook? routes = null, EnbAvoidedBook? avoided = null)
     {
         _client = client;
         Routes = new(client);
@@ -129,10 +131,13 @@ public sealed class EnbNextPlay
         Damage = new(client, Routes);
         Missions = new(client, Waypoints, tracked ?? new());
         Formation = new(client);
+        SavedRoutes = new(client, routes ?? new());
         Autopilot = new(client, Routes)
         {
+            SavedRoutes = SavedRoutes,
             OpenWormhole = hole => Crew is { } crew ? crew.Open(hole, Wormholes) : hole.Caster.Length == 0 && Wormholes.Open(hole.AbilityId),
             Waits = () => Crew?.Waits == true || Formation.IsMending,
+            ShortOfEnergy = () => Crew?.ShortOfEnergy,
         };
         Walk = new(client);
         client.OwnWalk = Walk;
@@ -140,10 +145,21 @@ public sealed class EnbNextPlay
         client.OwnMeter = Damage;
         client.OwnMarks = Waypoints.Marks;
         client.OwnMissions = Missions;
+        client.OwnWarpRoute = WarpRoute = new(client);
+        client.OwnWarpPlan = WarpPlan = new(client, avoided ?? new(), Routes.CurrentSector);
         client.QuestionListener = Wormholes;
         client.OwnLabels = Labels;
         client.OwnAnswers = Answers;
     }
+
+    /// <summary>The warp routes the player has saved.</summary>
+    public EnbNextSavedRoutes SavedRoutes { get; }
+
+    /// <summary>The kind of way the client picks to his target, and the navs he avoids.</summary>
+    internal EnbNextWarpPlan WarpPlan { get; }
+
+    /// <summary>The way of the warp that the player puts together on the map.</summary>
+    internal EnbNextWarpRoute WarpRoute { get; }
 
     /// <summary>The client ends, or another one plays.</summary>
     public void Leave()
@@ -156,6 +172,8 @@ public sealed class EnbNextPlay
         Music.Leave();
         Damage.Leave();
         Missions.Leave();
+        WarpRoute.Leave();
+        if (ReferenceEquals(_client.OwnWarpRoute, WarpRoute)) _client.OwnWarpRoute = null;
         if (ReferenceEquals(_client.OwnMissions, Missions)) _client.OwnMissions = null;
         if (ReferenceEquals(_client.OwnWalk, Walk)) _client.OwnWalk = null;
         if (ReferenceEquals(_client.OwnPilot, Autopilot)) _client.OwnPilot = null;
@@ -183,33 +201,41 @@ public sealed class EnbNextPlay
         Music.Step();
         Damage.Step();
         Missions.Step();
+        WarpRoute.Step();
+        WarpPlan.Step();
     }
 
     /// <summary>What of the player's options is for this.</summary>
     public void Take(EnbNext.Presentation.EnbQualityOfLifeOptions options)
     {
         UsesWormholes = options.RouteWormholes;
+        Autopilot.PrefersSavedRoutes = options.PreferSavedRoutes;
+        WarpPlan.Kind = (EnbWarpKind)options.WarpRoute;
         _modern = options.ModernUi;
         Waypoints.Take(options);
-        (Labels.AlwaysShown, Labels.Kinds, Labels.HidesStrip, Labels.HiddenIcons, Labels.HidesCorpses, Labels.AttackerNames) = (options.AlwaysShowLabels, options.LabelKinds, options.HideGutterRail, options.HiddenIconKinds, options.HideCorpses, options.AttackerNames);
+        (Labels.AlwaysShown, Labels.Kinds, Labels.HidesStrip, Labels.HiddenIcons, Labels.HidesCorpses, Labels.HidesHarvestables, Labels.AttackerNames) = (options.AlwaysShowLabels, options.LabelKinds, options.HideGutterRail, options.HiddenIconKinds, options.HideCorpses, options.HideHarvestables, options.AttackerNames);
         (Answers.TakesInvitations, Answers.TakesTrades, Formation.JoinsByItself) = (options.AutoAcceptGroupInvites, options.AutoAcceptTrade, options.AutoFormUp);
         Damage.IsModern = options.ModernUi;
         Missions.Take(options);
-        (Walk.FreeMovement, Walk.LookSpeed) = (options.StationFreeMovement, options.LookSpeedPercent / 100f);
+        (Walk.FreeMovement, Walk.LetterKeys, Walk.LookSpeed) = (options.StationFreeMovement, options.StationLetterKeys, options.LookSpeedPercent / 100f);
+        _client.CameraTurnSpeed = options.TurnSpeedPercent / 100f;
     }
 
     // Once a second; another value only when something of it is another. Into Smuggler's Run go all of the player's own, or none; a wormhole needs one who can, and all others that follow him who leads.
     private void FindTravel()
     {
         int count = Crew?.Count ?? 0;
+        bool mines = EnbNextRouteTravel.Mines(_client) != false;
         bool run = EnbNextRouteTravel.FindRedDragon(_client) >= EnbNextRouteTravel.Standing, follow = true, same = _crew.Count == count;
         for (int i = 0; i < count; i++)
         {
             var member = Crew![i];
+            mines |= member.Mines;
             run &= member.SmugglersRun;
             follow &= member.Follows || !member.IsHere;
             same = same && _crew[i] == member;
         }
+        Labels.CanMine = mines;
         bool opens = UsesWormholes && (count == 0 || Crew!.Leads && follow);
         var (create, extended) = opens ? EnbNextRouteTravel.FindRanks(_client) : (0, 0);
         var own = (run, create, extended);

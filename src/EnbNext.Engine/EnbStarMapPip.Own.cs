@@ -9,6 +9,9 @@ internal sealed class EnbOwnSectorView
     /// <summary>So much of the sector is free on every side, so that no icon is cut at the edge.</summary>
     public const float Margin = .06f;
 
+    /// <summary>It can be made as small as in the original window.</summary>
+    public bool IsFurther { get; set; }
+
     private int _names = 7;
     private uint _gate, _found;
 
@@ -98,8 +101,14 @@ public sealed unsafe partial class EnbStarMapPip
         own.Changed = true;
     }
 
-    // All of the sector is the smallest it gets.
-    private float Least => Own is null ? Smallest : 1f;
+    // All of the sector is the smallest it gets, or what the original window shows at its smallest, which has no margin round the sector.
+    private float Least => Own is null ? Smallest : Own.IsFurther ? Smallest * (1f + 2f * EnbOwnSectorView.Margin) : 1f;
+
+    /// <summary>Not in the original client: it is no smaller than it can be now.</summary>
+    internal void HoldZoom()
+    {
+        if (HasBounds50 && Zoom58 < Least) SetZoom(Least);
+    }
 
     // The picture stays within the sector; in its middle where it is larger.
     private Vector2 KeepInside(Vector2 place)

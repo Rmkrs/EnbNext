@@ -294,6 +294,105 @@ public sealed class NextOptionKeysTests : IDisposable
         }
     });
 
+    /// <summary>The slider "Tool Tip Delay" with the mouse: as it is at first 600 ms, at the left end none, kept as 0 in his file; and the original interface of the next session has it from there.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheTooltipsWaitAsTheSliderSays() => EnbHostLoopTests.Alone(server =>
+    {
+        string folder, kept = Path.Combine(_root, "his files");
+        using (var client = new Whole(_root, server, choices: new(ModernUi: true), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None }))
+        {
+            var session = NextTypingTests.Enters(client, false);
+            var hands = new NextTypingTests.Hands(client);
+            client.Until(() => client.Own.Things?.Modern is not null, "the windows of the Modern UI");
+            hands.Turns(5);
+            var (window, pages, desk) = (client.Own.Things!.Options, client.Own.Things.OptionPages, client.Own.Things.Desk);
+            var at = PlaceWithTip(hands, desk);
+            (float, float) place = ((float)(at.X / desk.Size.Width), (float)(at.Y / desk.Size.Height));
+            var (_, first) = Wait(client, hands, place, () => desk.Tooltip.Shown is not null);
+            Assert.InRange(first, 590, 1000);
+
+            ((EnbChatPanel)session.ChatPanel!).SetNextOptionsPage(1);
+            client.Until(() => window.IsOpen && window.Hits.Count > 0, "the options");
+            EnbOwnWindow.Hit Place(int part, int index = 0) => window.Hits.Single(h => (h.Part, h.Index) == (part, index));
+            hands.Click(window, Place(EnbOwnOptions.Category, pages.Categories.Select(static c => c.Key).ToList().IndexOf("interface")));
+            hands.Turns(3);
+            Assert.Equal("50", Assert.Single(pages.Rows, static r => r.Kind == EnbModernOptionKind.Slider).ValueText);
+            var track = window.Hits.Single(static h => h.Part == EnbOwnOptions.Slider).Bounds;
+            hands.Move(desk, track.Center);
+            hands.Button(true);
+            hands.Move(desk, new(track.X - 40, track.Center.Y)); // farther than it goes
+            hands.Button(false);
+            hands.Turns(3);
+            Assert.Equal("0", Assert.Single(pages.Rows, static r => r.Kind == EnbModernOptionKind.Slider).ValueText);
+            hands.Click(window, Place(EnbOwnOptions.Ok));
+            client.Until(() => !window.IsOpen, "the game");
+            hands.Turns(3);
+            Assert.Equal(0f, session.Options!.GetFloat("Interface_Tooltip_Delay"u8));
+            var (pictures, _) = Wait(client, hands, place, () => desk.Tooltip.Shown is not null);
+            Assert.InRange(pictures, 1, 4);
+            Assert.Empty(client.Told);
+            folder = client.Folder;
+        }
+
+        foreach (string file in Directory.EnumerateFiles(Path.Combine(folder, "output"), "*", SearchOption.AllDirectories))
+        {
+            string there = Path.Combine(kept, Path.GetRelativePath(Path.Combine(folder, "output"), file));
+            Directory.CreateDirectory(Path.GetDirectoryName(there)!);
+            File.Copy(file, there, true);
+        }
+
+        Assert.Matches(@"OptionName=Interface_Tooltip_Delay\s+OptionValue=0\.0+\s", string.Concat(Directory.GetFiles(kept, "player*_options.ini").Select(File.ReadAllText)));
+        using (var client = new Whole(_root, server, before: c => { Directory.CreateDirectory(Path.Combine(c.Folder, "output")); foreach (string file in Directory.GetFiles(kept)) File.Copy(file, Path.Combine(c.Folder, "output", Path.GetFileName(file)), true); }, options: server.Options with { ProxyFeatures = Net7FeatureFlags.None }))
+        {
+            var session = NextTypingTests.Enters(client, false);
+            var hands = new NextTypingTests.Hands(client);
+            hands.Turns(20);
+            var play = new NextHideInterfaceTests.Play(client, session, server);
+            var at = play.PlaceWithTooltip();
+            (float, float) place = ((at.X + 320f) / 640f, (240f - at.Y) / 480f);
+            var (pictures, _) = Wait(client, hands, place, () => play.Tooltip.IsShown);
+            Assert.InRange(pictures, 1, 4);
+            Set(session, 50f);
+            var (_, then) = Wait(client, hands, place, () => play.Tooltip.IsShown);
+            Assert.InRange(then, 590, 1000);
+        }
+
+        static unsafe void Set(EnbSClient session, float value) => session.Options!.FindFloat("Interface_Tooltip_Delay"u8)->Value = value;
+    });
+
+    // From the event of the mouse on: the pictures, and the milliseconds.
+    private static (int Pictures, double Milliseconds) Wait(Whole client, NextTypingTests.Hands hands, (float X, float Y) place, Func<bool> shown)
+    {
+        hands.Move(.5f, .42f);
+        hands.Turns(3);
+        Assert.False(shown());
+        (client.Surface.X, client.Surface.Y) = (place.X * client.Surface.PixelWidth, place.Y * client.Surface.PixelHeight);
+        SDL_Event e = default;
+        e.type = (uint)SDL_EventType.SDL_EVENT_MOUSE_MOTION;
+        (e.motion.x, e.motion.y) = (client.Surface.X, client.Surface.Y);
+        client.Surface.Events.Enqueue(e);
+        int before = client.Surface.Presented;
+        var time = System.Diagnostics.Stopwatch.StartNew();
+        client.Until(shown, "the tooltip");
+        return (client.Surface.Presented - before, time.Elapsed.TotalMilliseconds);
+    }
+
+    // The middle of a place of one of Next's windows that says something.
+    private static EnbUiPoint PlaceWithTip(NextTypingTests.Hands hands, EnbOwnDesk desk)
+    {
+        var windows = new HashSet<EnbOwnWindow>();
+        for (double y = 5; y < desk.Size.Height; y += 10)
+            for (double x = 5; x < desk.Size.Width; x += 10)
+                if (desk.WindowAt(new(x, y)) is { } window) windows.Add(window);
+        foreach (var at in windows.SelectMany(static w => w.Hits).Where(static h => h.Part != EnbOwnWindow.Body).Select(static h => h.Bounds.Center).ToArray())
+        {
+            hands.Move(desk, at);
+            if (desk.Hovered is { Hover.Part: not EnbOwnWindow.Nothing } window && !string.IsNullOrEmpty(window.Tip)) return at;
+        }
+
+        throw new InvalidOperationException("nothing says anything");
+    }
+
     // The wheel over the lines, as Windows sends it, until that line is there.
     private static void See(Whole client, NextTypingTests.Hands hands, EnbOwnOptions window, int row, int part, int each = 1)
     {

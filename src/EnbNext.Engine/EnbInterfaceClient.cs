@@ -27,6 +27,10 @@ public unsafe interface IEnbInterfaceClient
     EnbClientBridge? Bridge128C { get; }
     /// <summary>+0x12A8: the camera (camera_manager.cpp).</summary>
     IEnbInterfaceCamera Camera12A8 { get; }
+    /// <summary>Not in the original client: how far the mouse turns the camera; 1 is as it is at first.</summary>
+    float CameraTurnSpeed => 1f;
+    /// <summary>Not in the original client: the slots of the hold and the vault that the player has locked; null: none can be.</summary>
+    EnbNextLocks? OwnLocks => null;
     /// <summary>+0x12B0 and +0x12B4: the time the player turned the camera last, and a 0 with it.</summary>
     void SetCameraTurned(uint time12B0, int field12B4);
     /// <summary>+0x12E8 / +0x12EC: the avatar's id.</summary>
@@ -67,6 +71,8 @@ public unsafe interface IEnbInterfaceClient
     EnbAuxDataObject* PlayerTree12C0 => null;
     /// <summary>0074C7B0: the person of the id, counted for the caller. EnbSClient.TakeAvatar; none for a client without people.</summary>
     EnbClientAvatarObject? TakeAvatar(uint id) => null;
+    /// <summary>Not in retail: that is the person of this id still. Nothing is made ready for it.</summary>
+    bool HasAvatar(uint id, EnbClientAvatarObject person) => true;
     /// <summary>+0x12A0 (EnbGalaxyMapClient.Construct, 007A4830): the galaxy as the client has it. EnbSClient has it; none for a client without one.</summary>
     EnbGalaxyMapClient* Galaxy12A0 => null;
     /// <summary>+0x1138: the id the last start packet brought (<see cref="Packets.IEnbPacketSClient"/>); the galaxy's packet 0x98 takes it for its channel. EnbSClient has it.</summary>

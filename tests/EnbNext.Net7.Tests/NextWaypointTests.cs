@@ -106,12 +106,13 @@ public sealed unsafe class NextWaypointTests : IDisposable
         string path = Path.Combine(_root, "map-markers.json");
         // As SdlApplication.Waypoints writes it.
         var first = new EnbMapNote(Guid.NewGuid(), 11, "Luna", new(1, 2, 3), "Ore", "much");
-        File.WriteAllText(path, JsonSerializer.Serialize(new { Notes = new[] { first }, Active = new EnbWaypoint(11, "Luna", new(1, 2, 3), "Ore", first.Id) }, new JsonSerializerOptions { IncludeFields = true, WriteIndented = true }));
+        File.WriteAllText(path, JsonSerializer.Serialize(new { Notes = new[] { new { first.Id, first.Sector, first.SectorName, first.Position, first.Name, first.Note } }, Active = new EnbWaypoint(11, "Luna", new(1, 2, 3), "Ore", first.Id) }, new JsonSerializerOptions { IncludeFields = true, WriteIndented = true }));
         var log = new List<string>();
         NextMarkerFile one = new(_root, log.Add), two = new(_root, log.Add);
         Assert.Equal([first], one.Book.Notes);
         Assert.Equal(first.Id, one.Book.Active!.NoteId);
-        var mine = one.Book.Add(11, "Luna", new(4, 5, 6), "Mine");
+        Assert.Null(one.Book.Notes[0].Color); // what was written before there were colors
+        var mine = one.Book.Add(11, "Luna", new(4, 5, 6), "Mine", "", "#55DDFF");
         var its = two.Book.Add(10, "Earth", new(7, 8, 9), "Its");
         Assert.Equal(new[] { first, mine, its }.OrderBy(n => n.Id), new NextMarkerFile(_root, log.Add).Book.Notes.OrderBy(n => n.Id));
         one.Book.Remove(mine.Id);

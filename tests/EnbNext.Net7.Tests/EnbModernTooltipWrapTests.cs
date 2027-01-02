@@ -9,8 +9,14 @@ public sealed class EnbModernTooltipWrapTests
 {
     private sealed class Widths : IEnbModernTextRenderer
     {
+        public readonly List<(string Text, EnbRgb Color)> Drawn = [];
         public float Measure(string text, float pixelSize) { float w = 0; foreach (char c in text) w += c == 'W' ? pixelSize : c == ' ' ? pixelSize * .3f : pixelSize * .5f; return w; }
-        public EnbTextureImage? Render(EnbNext.Rendering.EnbModernTextSlot slot, ReadOnlySpan<char> text, float pixelSize, EnbRgb color) => null;
+        public EnbTextureImage? Render(EnbNext.Rendering.EnbModernTextSlot slot, ReadOnlySpan<char> text, float pixelSize, EnbRgb color)
+        {
+            Drawn.Add((text.ToString(), color));
+            return null;
+        }
+
         public float Padding(float pixelSize) => 0;
         public float InkCenterOffset(string text, float pixelSize) => 0;
     }
@@ -32,6 +38,22 @@ public sealed class EnbModernTooltipWrapTests
         }
         while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
         return lines;
+    }
+
+    /// <summary>A text of several paragraphs begins with its title. One with a hint has none: the text as ever, and the hint in grey under it.</summary>
+    [Fact]
+    public void AHintStandsInGreyUnderTheText()
+    {
+        EnbRgb title = new(1, .85f, .3f), body = new(.9f, .93f, 1), hint = new(.62f, .67f, .78f);
+        var (renderer, tooltip, screen) = (new Widths(), new EnbModernTooltip(), new EnbUiSize(1920, 1080));
+        Assert.True(tooltip.Lay(null, "one\ntwo", screen, 1, renderer));
+        Assert.Equal([("one", title), ("two", body)], renderer.Drawn);
+        renderer.Drawn.Clear();
+        Assert.True(tooltip.Lay(null, "one\ntwo", screen, 1, renderer, "needs"));
+        Assert.Equal([("one", body), ("two", body), ("needs", hint)], renderer.Drawn);
+        renderer.Drawn.Clear();
+        Assert.True(tooltip.Lay(null, "one\ntwo", screen, 1, renderer, "needs"));
+        Assert.Empty(renderer.Drawn); // it stands already
     }
 
     [Theory]

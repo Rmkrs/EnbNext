@@ -20,6 +20,28 @@ internal sealed unsafe partial class EnbOwnGroup(EnbOwnDesk desk, Func<EnbSClien
     public override string Name => "Group";
     protected override EnbUiGroup Part => EnbUiGroup.ModernGroup;
     protected override int Arrangement => IsChosen(NameBeside) ? 1 : 0;
+
+    // Where the whole group would cover another part at its first place it stands beside or over that, and where there is no room for all over each other in two columns.
+    private (double Right, double Bottom, int Rows) Columns(double width, double step)
+    {
+        var (right, bottom) = Desk.IsAtFirst ? Corner(window()) : _corner;
+        if (Desk.IsAtFirst || Desk.IsPut(Part)) return (right, bottom, _all.Length);
+        double high = _all.Length * step - Between, top = _beside.ClockBottom / Zoom;
+        // The round buttons of the player's other characters stand at its left, and can be higher than a row.
+        int circles = Math.Clamp(Circles?.Invoke()?.Count ?? 0, 0, Most);
+        double aside = circles == 0 ? 0 : RoomOf(circles), deep = circles == 0 ? 0 : Math.Max(0, (_retailHigh * Room.Height / 480 - step + Between) / 2);
+        if (bottom - high < top) bottom = top + Between + high;
+        if (_beside.Buttons is { } buttons && buttons.Y / Zoom < bottom && buttons.X / Zoom < right) right = buttons.X / Zoom - Between;
+        if (_beside.Target is not { } target || right - width - aside >= target.Right / Zoom || bottom + deep <= target.Y / Zoom) return (right, bottom, _all.Length);
+        bottom = target.Y / Zoom - 2 * Between - deep;
+        return (right, bottom, bottom - high >= top ? _all.Length : (_all.Length + 1) / 2);
+    }
+
+    private double RoomOf(int circles) => Between + Math.Min(circles, 6) * (circles > 6 ? 21 : 16.5) * Room.Width / 640;
+
+    private EnbOwnDesk.Others _beside;
+    private EnbUiRect _whole;
+    protected override EnbUiRect WholeOf(EnbUiGroup part) => _whole;
     public override bool Replaces(nuint key) => window()?.Key == key;
 
     /// <summary>Next's option: how full the bars are stands on them.</summary>
@@ -67,6 +89,7 @@ internal sealed unsafe partial class EnbOwnGroup(EnbOwnDesk desk, Func<EnbSClien
         _time = now;
         var theirs = client();
         var group = window();
+        if (Keep(ref _beside, Desk.OthersNow)) Dirty();
         if (Desk.Samples(Part)) return ReadSamples(group);
         bool sampled = _samples;
         if (sampled)
@@ -151,7 +174,7 @@ internal sealed unsafe partial class EnbOwnGroup(EnbOwnDesk desk, Func<EnbSClien
     /// <summary>Where the client's window has its first row: ours stand on it and grow upwards, as its do.</summary>
     private (double Right, double Bottom) Corner(EnbGroupWindow? group)
     {
-        double zoom = Math.Max(1, Desk.Size.Height / 760);
+        double zoom = Desk.Zoom;
         if (group?.Mesh84?.Model1C is not { } model || Desk.Models["tsi03a_frame", "GROUP"] is not { } art)
             return (Desk.Size.Width / zoom * (1 - EnbModernMeasures.GutterDesign / 640), Math.Round(Desk.Size.Height / zoom * .64));
         var bone = model.GetBoneTransform("GROUP00");
@@ -167,17 +190,24 @@ internal sealed unsafe partial class EnbOwnGroup(EnbOwnDesk desk, Func<EnbSClien
         if (_count == 0) return;
         bool beside = IsChosen(NameBeside);
         double width = beside ? WideBeside : Wide1, height = beside || _inStation ? Low : High, step = height + Between, room = beside ? NameRoom : width - 2 * Pad;
-        double x = _corner.Right - width, top = _corner.Bottom - _count * step + Between;
-        Bounds = Up(new(x, top, width, _corner.Bottom - top));
+        var (right, bottom, rows) = Columns(width, step);
+        // Beside each row of the right column the circles have room, also while nobody is there to have them.
+        int circles = Math.Clamp(Circles?.Invoke()?.Count ?? 0, 0, Most);
+        double apart = Between + (circles == 0 ? 0 : Between + RoomOf(circles));
+        EnbUiRect At(int i) => new(right - width - i / rows * (width + apart), bottom - (i % rows + 1) * step + Between, width, height);
+        var last = At(_all.Length - 1);
+        _whole = Up(new(last.X, At(rows - 1).Y, right - last.X, bottom - At(rows - 1).Y));
+        double top = At(Math.Min(_count, rows) - 1).Y, x = At(_count - 1).X;
+        Bounds = Up(new(x, top, right - x, bottom - top));
         if (_calls)
         {
             // The leader has chosen a formation, and the player does not fly in it.
-            var line = new EnbUiRect(x, top - Plate - 2, width, Plate);
+            var line = new EnbUiRect(right - width, top - Plate - 2, width, Plate);
             Say("Formation ready", line, new(1, .85f, .3f), Letters);
             Spot(Formation, 0, line);
         }
-        for (int i = 0; i < _count; i++) PutOne(i, new(x, _corner.Bottom - (i + 1) * step + Between, width, height), beside, room);
-        for (int i = 0; i < _count; i++) PutCircles(i, new(x, _corner.Bottom - (i + 1) * step + Between, width, height));
+        for (int i = 0; i < _count; i++) PutOne(i, At(i), beside, room);
+        for (int i = 0; i < _count; i++) PutCircles(i, At(i));
     }
 
     private void PutOne(int i, EnbUiRect box, bool beside, double room)

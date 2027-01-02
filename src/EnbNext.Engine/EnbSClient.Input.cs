@@ -45,6 +45,7 @@ public unsafe partial class EnbSClient
             for (int i = 0; i < EventsInAFrame; i++)
             {
                 var e = EnbGadget.RunInput(gadgets);
+                LetGo();
                 HandleEvent(ref e);
                 if ((EnbGadget.EventFlags & 0x1100) == 0) return;
             }
@@ -56,9 +57,26 @@ public unsafe partial class EnbSClient
         HandleEvent(ref one);
     }
 
+    // Not in the original client: what was held down with each key when its press came here, and one more; 0: it is not held.
+    private readonly ushort[] _heldKeys = new ushort[0x100];
+
+    // Who walks or flies with a key and lets it go in a line he types in stops, as anywhere else.
+    private void LetGo()
+    {
+        for (int i = 0; i < EnbGadget.LetGoElsewhere.Count; i++)
+        {
+            var e = EnbGadget.LetGoElsewhere[i];
+            if (_heldKeys[e.Key] == 0) continue;
+            e.Flags = (ushort)(_heldKeys[e.Key] - 1 | 0x1000);
+            HandleEvent(ref e);
+        }
+    }
+
     /// <summary>00743380(event), and in 00742B60.</summary>
     public void HandleEvent(ref EnbInputEvent e)
     {
+        if (e.Key is > 4 and < 0x100) _heldKeys[e.Key] = (ushort)((e.Flags & 0x1000) != 0 ? 0 : (e.Flags & 0x700) + 1);
+        if (OwnWalk?.Take(in e) == true) return;
         if (Keys1270?.Dispatch(ref e) == true || (ActiveView1350 as EnbView)?.Dispatcher04.Dispatch(ref e) == true) return;
         if (ScriptedFilmView is { } film) (film as IEnbKeyView)?.TakeKey(in e);
         else HandleKey(ref e);

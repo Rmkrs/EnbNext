@@ -408,11 +408,17 @@ public unsafe partial class EnbStationView : EnbClientView, IEnbCockpitView, IEn
         View1C!.Scene.CheckVisibility(Camera20!);
         Scene24!.CheckVisibility(Camera28!);
         EnbPredictiveLodOptimizer.Optimize(Polygons * 0.67f);       // 00AFD370
-        if (Behind is null) EnbWW3D.RenderScene(Scene70, Camera6C!, false, false, Vector3.Zero);
+        // Not in the original client: the player may see the room alone; the picture behind a window goes with the window.
+        bool hidden = EnbOwnInterface.IsHidden;
+        if (Behind is null || hidden) EnbWW3D.RenderScene(Scene70, Camera6C!, false, false, Vector3.Zero);
         else EnbWW3D.RenderScene(Scene78!, Camera74!, false, false, Vector3.Zero);
-        EnbOwnInterface.Begin(this);
-        EnbMainView.UpdateSceneCameraBinding(View1C, Camera20);
-        EnbOwnInterface.Draw(this);
+        if (!hidden)
+        {
+            EnbOwnInterface.Begin(this);
+            EnbMainView.UpdateSceneCameraBinding(View1C, Camera20);
+            EnbOwnInterface.Draw(this);
+        }
+
         EnbWW3D.RenderScene(Scene24, Camera28!, false, false, Vector3.Zero);
         ShowDebugText();
         EnbWW3D.EndRender(true);

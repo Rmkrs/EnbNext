@@ -22,9 +22,66 @@ internal sealed class NextMarkerFile
         Book.Load(there.Notes ?? [], there.Active);
         Book.SaveNotes = _ => Keep();
         Book.SaveActive = _ => Keep();
+        Book.Look = Look;
+    }
+
+    // The markers; what the arrow of this client points to stays, unless that marker is gone.
+    private void Look()
+    {
+        var mine = Book.Active;
+        _file.Look(there => there with { Active = mine is { NoteId: { } id } && there.Notes?.Exists(n => n.Id == id) != true ? null : mine });
     }
 
     private void Keep() => _file.Keep(new([.. Book.Notes], Book.Active));
+
+    public void Step() => _file.Step();
+    public void Finish(TimeSpan limit) => _file.Finish(limit);
+}
+
+/// <summary>Not in the original client: the player's saved warp routes in Next's file (warp-routes.json beside startup.json), which all characters and all clients share.</summary>
+internal sealed class NextRouteFile
+{
+    // The name is that of the file.
+    internal sealed record Content(List<EnbSavedRoute> Routes);
+
+    private static readonly JsonSerializerOptions s_form = new() { IncludeFields = true, WriteIndented = true };
+    private readonly NextFileWriter<Content> _file;
+
+    public EnbRouteBook Book { get; } = new();
+
+    public NextRouteFile(string folder, Action<string> log)
+    {
+        _file = new(new(Path.Combine(folder, "warp-routes.json"), static () => new([]), log, s_form), there => Book.Load(there.Routes));
+        Book.Load(_file.Read().Routes);
+        Book.Changed = () => _file.Keep(new([.. Book.Routes]));
+        Book.Look = Look;
+    }
+
+    /// <summary>What another client has saved since.</summary>
+    public void Look() => _file.Look();
+
+    public void Step() => _file.Step();
+    public void Finish(TimeSpan limit) => _file.Finish(limit);
+}
+
+/// <summary>Not in the original client: the navs the player avoids in Next's file (avoided-navs.json beside startup.json), which all characters and all clients share.</summary>
+internal sealed class NextAvoidedFile
+{
+    // The name is that of the file.
+    internal sealed record Content(List<EnbAvoidedNav> Navs);
+
+    private static readonly JsonSerializerOptions s_form = new() { IncludeFields = true, WriteIndented = true };
+    private readonly NextFileWriter<Content> _file;
+
+    public EnbAvoidedBook Book { get; } = new();
+
+    public NextAvoidedFile(string folder, Action<string> log)
+    {
+        _file = new(new(Path.Combine(folder, "avoided-navs.json"), static () => new([]), log, s_form), there => Book.Load(there.Navs));
+        Book.Load(_file.Read().Navs);
+        Book.Changed = () => _file.Keep(new([.. Book.Navs]));
+        Book.Look = () => _file.Look();
+    }
 
     public void Step() => _file.Step();
     public void Finish(TimeSpan limit) => _file.Finish(limit);
@@ -59,6 +116,35 @@ internal sealed class NextTrackerFile
     public void Finish(TimeSpan limit) => _file.Finish(limit);
 }
 
+/// <summary>Not in the original client: the slots each character has locked, in Next's file (slot-locks.json beside startup.json).</summary>
+internal sealed class NextLockFile
+{
+    private static readonly JsonSerializerOptions s_form = new() { WriteIndented = true };
+    private readonly NextFileWriter<Dictionary<uint, List<EnbLockedSlot>>> _file;
+
+    public EnbLockBook Book { get; } = new();
+
+    public NextLockFile(string folder, Action<string> log)
+    {
+        _file = new(new(Path.Combine(folder, "slot-locks.json"), static () => [], log, s_form), there => Book.Load(Copy(there)), Join);
+        Book.Load(Copy(_file.Read()));
+        Book.Changed = () => _file.Keep(Copy(Book.Characters));
+    }
+
+    // Those of before, and then those he made while nobody could know them.
+    private static Dictionary<uint, List<EnbLockedSlot>> Join(Dictionary<uint, List<EnbLockedSlot>> there, Dictionary<uint, List<EnbLockedSlot>> mine)
+    {
+        var all = Copy(there);
+        foreach (var (character, locks) in mine) all[character] = [.. all.GetValueOrDefault(character, []).Union(locks)];
+        return all;
+    }
+
+    private static Dictionary<uint, List<EnbLockedSlot>> Copy(Dictionary<uint, List<EnbLockedSlot>> from) => from.ToDictionary(static c => c.Key, static c => new List<EnbLockedSlot>(c.Value ?? []));
+
+    public void Step() => _file.Step();
+    public void Finish(TimeSpan limit) => _file.Finish(limit);
+}
+
 /// <summary>A file that is written when something changes; one that could not be written is tried again, once a second. So is one that somebody held when it was to be read: until then the client goes on with what it has without a file.</summary>
 /// <param name="late">Hears what stands in it as soon as it can be read, with what was changed meanwhile.</param>
 /// <param name="join">What stands in it with what is to be written, where the one would go over the other. Without it what is to be written goes in value by value, only what is another than without a file, and the file is read behind that.</param>
@@ -76,6 +162,22 @@ internal sealed class NextFileWriter<T>(EnbOwnFile<T> file, Action<T>? late = nu
     {
         (_waits, _next) = (now, 0);
         Step();
+    }
+
+    /// <summary>What another client has written since is heard, unless something of this one still waits. Without a whole file this client goes on with what it has, and writes all of it the next time.</summary>
+    /// <param name="own">Puts into it what this client has for itself; that is not written for it.</param>
+    public void Look(Func<T, T>? own = null)
+    {
+        if (_waits is not null) return;
+        var there = file.Read(file.InPlay);
+        if (file.Found != EnbOwnFile<T>.State.Whole) return;
+        if (own is not null)
+        {
+            there = own(there);
+            file.Took(_ => there);
+        }
+
+        late?.Invoke(there);
     }
 
     public void Step()

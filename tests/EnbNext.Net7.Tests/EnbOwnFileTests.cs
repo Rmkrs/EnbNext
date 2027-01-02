@@ -33,6 +33,44 @@ public sealed class EnbOwnFileTests : IDisposable
         Assert.Equal(Mine with { X = 200, Y = 100 }, There);
     }
 
+    /// <summary>The history of the chat is deleted when its option is off. A file of the options that says nothing does not say that.</summary>
+    [Theory]
+    [InlineData("")]
+    [InlineData("{ \"X\": 5")]
+    [InlineData("{ \"QualityOfLife\": 5 }")]
+    [InlineData("held")]
+    public void AHistoryThatIsThereIsKeptWithoutTheFile(string file)
+    {
+        string history = Path.Combine(Directory.CreateDirectory(Path.Combine(_folder, "modern-chat")).FullName, "someone.history.jsonl");
+        bool isHeld = file == "held";
+        if (isHeld) Client().Write(Mine with { QualityOfLife = new(ChatKeepHistory: true) });
+        else if (file.Length != 0) File.WriteAllText(_path, file);
+        Assert.NotEqual(true, isHeld ? null : Client().Read().QualityOfLife?.ChatKeepHistory);
+        File.WriteAllText(history, "");
+        var client = Client();
+        EnbStartupPreferences read;
+        using (isHeld ? Hold() : null) read = client.Read();
+        Assert.True(read.QualityOfLife?.ChatKeepHistory);
+        if (file.Contains("Quality")) return; // whole, with a value that is not understood: it stays as it is
+        Assert.True(client.Write(read with { X = 200 }));
+        Assert.Equal((200, true), (There.X, There.QualityOfLife!.ChatKeepHistory));
+        Assert.True(client.Write(read with { X = 200, QualityOfLife = read.QualityOfLife! with { ChatKeepHistory = false } }));
+        Assert.False(Client().Read().QualityOfLife!.ChatKeepHistory); // the player's own word counts
+    }
+
+    /// <summary>The choices of a part (Quality of Life, the graphics, Discord) that could not be read: one of them is changed, and the others stay in the file.</summary>
+    [Fact]
+    public void OneChoiceOfAPartThatWasNeverReadLeavesTheOthers()
+    {
+        var all = Mine with { QualityOfLife = new(LootAll: true, MapMarkers: true), EnhancedGraphics = new(true, true), DiscordPresence = new() { Enabled = true, IncludeCharacterName = true } };
+        Client().Write(all);
+        var file = Client();
+        EnbStartupPreferences read;
+        using (Hold()) read = file.Read();
+        Assert.True(file.Write(read with { QualityOfLife = (read.QualityOfLife ?? new()) with { HideCorpses = true } }));
+        Assert.Equal(all with { QualityOfLife = all.QualityOfLife with { HideCorpses = true } }, There);
+    }
+
     [Fact]
     public void WhoNeverLookedWritesOnlyWhatHeWants()
     {

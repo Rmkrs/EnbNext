@@ -9,10 +9,13 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
 {
     internal const int Panel = 1, Row = 2, Period = 3, Direction = 4, Scope = 5, Reset = 6, Elsewhere = 7;
     private const int Kinds = 7, Emp = 4;
+
+    /// <summary>So wide it is with six rows, in units of <see cref="EnbOwnDesk.Zoom"/>.</summary>
+    internal const double WholeWidth = 260;
     private static readonly string[] s_kinds = ["Impact", "Explosive", "Plasma", "Energy", "EMP", "Chemical", "Other"];
     private static readonly EnbRgb s_yellow = new(1, 1, 0), s_white = new(1, 1, 1);
 
-    private readonly record struct State(EnbCombatMeter Meter, long Revision, uint Sector, bool Modern, bool Edited);
+    private readonly record struct State(EnbCombatMeter Meter, long Revision, uint Sector, bool Modern, bool Edited, EnbUiRect? Frame, EnbUiRect? Chat);
     private readonly List<(EnbCombatMeter.Member? Member, string Name, double Value)> _rows = [];
     private readonly List<double> _rates = [];
     private readonly List<EnbOwnRetailText> _words = [];
@@ -26,7 +29,10 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
     private EnbUiPoint _menuAt;
 
     public override string Name => "Meter";
+    protected override bool HasSettings => own.IsModern;
+    protected override bool IsGround(int part) => part == Panel;
     protected internal override int Layer => OnTheScreen;
+    protected internal override EnbUiGroup AsAWhole => EnbUiGroup.DamageMeter;
     protected override bool ClosesWithEscape => false;
 
     /// <summary>What it shows: the damage taken and not dealt, since the client began and not of this fight, on the target alone.</summary>
@@ -37,13 +43,19 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
     protected override bool HasChanged()
     {
         _now = own.Now;
-        var now = new State(Meter, Meter.Revision, own.Sector, own.IsModern, Desk.IsEdited);
+        var others = own.IsModern ? Desk.OthersNow : default;
+        var now = new State(Meter, Meter.Revision, own.Sector, own.IsModern, Desk.IsEdited, others.Player, others.Chat);
         long time = Meter.Duration(_session, _now);
         if (now == _state && (time == _built || !TimeTells(_built, time))) return false;
         if (now.Modern != _state.Modern) _menu = false;
         _state = now;
         return true;
     }
+
+    // So long that it would cover the player's frame or the chat at its first place, it grows upwards.
+    private double ClearOf(EnbUiRect? other, double x, double down, double width, double height, double gap)
+        => !Desk.IsAtFirst && !Desk.IsPut(EnbUiGroup.DamageMeter) && other is { } at && at.X < x + width && at.Right > x && at.Y < down + height && at.Bottom > down
+            ? Math.Max(EnbModernMeasures.GutterDesign * Desk.Size.Height / 480, at.Y - gap - height) : down;
 
     // Whether a text that goes by the time is another one.
     private bool TimeTells(long shown, long now)
@@ -59,7 +71,6 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
 
     protected override void Build()
     {
-        Group = EnbUiGroup.DamageMeter;
         _word = 0;
         _built = Meter.Duration(_session, _now);
         _rates.Clear();
@@ -242,14 +253,18 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
     private void BuildModern()
     {
         // Its sizes go by the height of the screen, from 760 on.
-        double z = Math.Max(1, Desk.Size.Height / 760), pad = Math.Round(7 * z), row = Math.Round(19 * z), head = Math.Round(20 * z), sub = Math.Round(15 * z), body = 12.5 * z, title = 13.5 * z, small = 11 * z;
+        double z = Desk.Zoom, pad = Math.Round(7 * z), row = Math.Round(19 * z), head = Math.Round(20 * z), sub = Math.Round(15 * z), body = 12.5 * z, title = 13.5 * z, small = 11 * z;
         double largest = 0, names = Measure("Character 6", body), seconds = _built / 1000d;
         foreach (var r in _rows) (largest, names) = (Math.Max(largest, r.Value), Math.Max(names, Measure(r.Name, body)));
         bool sum = _rows.Count > 1;
         double number = Measure("999.9M", body) + 6 * z, rate = Measure("999.9M/s", body) + 6 * z;
         double width = Math.Ceiling(Math.Max(Math.Max(210 * z, Measure("Damage dealt  00:00:00", title) + pad * 2), names + number + rate + pad * 2 + 10 * z)), height = pad + head + sub + 4 * z + _rows.Count * row + (sum ? row + 3 * z : 0) + pad;
         // Under the player's own characters, and clear of the chat.
-        PlaceAt(width, height, EnbModernMeasures.GutterDesign * Desk.Size.Width / 640, Math.Round(Desk.Size.Height * .26 + 175 * z));
+        double down = Math.Round(Desk.Size.Height * .26 + 175 * z);
+        double left0 = EnbModernMeasures.GutterDesign * Desk.Size.Width / 640;
+        down = ClearOf(_state.Chat, left0, ClearOf(_state.Frame, left0, down, width, height, 6 * z), width, height, 6 * z);
+        Desk.MeterRoom = IsPlaced || Desk.IsPut(EnbUiGroup.DamageMeter) ? 0 : 196 * z;
+        PlaceAt(width, height, left0, down);
         Frame(EnbOwnFrameKind.Window, Bounds, Panel);
         double x = Bounds.X + pad, content = width - pad * 2, y = Bounds.Y + pad;
         Span<char> text = stackalloc char[40];
@@ -259,6 +274,7 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
         Text(text[..written], new(x, y, content, head), new(.75f, .8f, .9f), body, 2);
         Text((_session, _target) switch { (true, true) => "Session, current target", (true, false) => "Session, all targets", (false, true) => "Encounter, current target", _ => "Encounter, all targets" }, new(x, y + head, content, sub), new(.6f, .68f, .82f), small);
         Place(Body, 0, new(Bounds.X, Bounds.Y, width, pad + head + sub));
+        if (ShowsGear) GearAt(new(x + content - row, y + head + (sub - row) / 2, row, row));
         y += head + sub + 4 * z;
         void Line(int index, string name, double value, EnbUiRect area, EnbRgb colour, Span<char> text)
         {
@@ -330,7 +346,7 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
 
         if (right)
         {
-            if (own.IsModern) Desk.Menu.Show(Name, "Damage meter", Choices(), PressPoint);
+            if (own.IsModern) Desk.Menu.Show(Name, "Damage meter", Choices(), PressPoint, refresh: Choices);
             else (_menu, _menuAt) = (true, PressPoint);
             return;
         }
@@ -352,7 +368,10 @@ internal sealed class EnbOwnDamageMeter(EnbOwnDesk desk, EnbNextDamage own) : En
         new("Reset", () => { StartOver(); Dirty(); }),
     ];
 
-    protected override void Closed() => _menu = false;
+    // With six rows and the sum.
+    protected override EnbUiRect WholeOf(EnbUiGroup part) => own.IsModern ? new(Bounds.X, Bounds.Y, WholeWidth * Desk.Zoom, 196 * Desk.Zoom) : base.WholeOf(part);
+
+    protected override void Closed() => (_menu, Desk.MeterRoom) = (false, 0);
 
     public void Dispose()
     {

@@ -144,7 +144,7 @@ internal sealed unsafe class EnbOwnVendor(EnbOwnDesk desk, Func<EnbVendorWindow?
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
         string who = speaker();
-        Text(Cut(who.Length > 0 ? "Trade: " + who : "Trade", content - head - gap, title), new(x, y, content - head - gap, head), Title, title);
+        Text(Cut(who.Length > 0 ? "Trade: " + who : "Trade", content - head - GearRoom(head) - gap, title), new(x, y, content - head - GearRoom(head) - gap, head), Title, title);
         Cross(new(at.X + width - pad - head, y, head, head), 1, "Close the trade");
         y += head + gap * 2;
 

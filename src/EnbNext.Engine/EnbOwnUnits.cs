@@ -51,7 +51,7 @@ internal abstract unsafe class EnbOwnUnit(EnbOwnDesk desk, Func<IEnbInterfaceCli
     protected readonly EnbRetailGaugeTrail HullTrail = new(), ShieldTrail = new(), EnergyTrail = new();
     private uint _time;
     private uint _shownId;
-    private EnbAvatarPip? _face;
+    private readonly EnbOwnFace _face = new();
 
     protected static float Full(float now, float most) => most >= 1 ? Math.Clamp(now / most, 0, 1) : 0;
 
@@ -73,6 +73,20 @@ internal abstract unsafe class EnbOwnUnit(EnbOwnDesk desk, Func<IEnbInterfaceCli
     {
         return new(right ? Room.Width / 2 + 130 : Room.Width / 2 - Width - 130, SlotAt(0).Y - 4 - BuffArea - Height - Lift, Width, Height);
     }
+
+    protected abstract bool IsRight { get; }
+
+    /// <summary>What it takes of the screen with its buffs, wherever the player has moved it, also while nobody is shown.</summary>
+    internal EnbUiRect Kept
+    {
+        get
+        {
+            Measure();
+            return Up(Place(IsRight) with { Height = Height + BuffArea + Lift });
+        }
+    }
+
+    protected override EnbUiRect WholeOf(EnbUiGroup part) => Kept;
 
     protected double Lift => Math.Max(0, 2 * (VerbSize * VerbScale + VerbGap) - BuffArea);
 
@@ -130,7 +144,7 @@ internal abstract unsafe class EnbOwnUnit(EnbOwnDesk desk, Func<IEnbInterfaceCli
     protected bool ShowNobody()
     {
         _shownId = 0;
-        _face?.Clear();
+        _face.Leave();
         return Keep(ref _isThere, false);
     }
 
@@ -142,35 +156,13 @@ internal abstract unsafe class EnbOwnUnit(EnbOwnDesk desk, Func<IEnbInterfaceCli
     // ---- the face
 
     /// <summary>The person of that id, who breathes and looks round; false when the client has none.</summary>
-    protected bool ReadFace(uint id)
-    {
-        if (Client is not { } theirs) return false;
-        if (_face is null || _face.Client00 != theirs || _faceId != id)
-        {
-            _face ??= new EnbAvatarPip();
-            _face.InitAlone(theirs, true);
-            _faceId = id;
-        }
-        _face.Show(null, id, null);
-        return _face.Person2C is not null;
-    }
-
-    private uint _faceId;
-
-    protected void LeaveFace()
-    {
-        if (_face is { Client00: not null }) _face.Clear();
-    }
-
-    protected void PutFace(EnbUiRect r)
-    {
-        if (_face is { Person2C: not null, Scene0C: { } scene, Camera08: { } camera }) SceneView(scene, camera, Up(r), _face.Polygons);
-    }
+    protected bool ReadFace(uint id) => _face.Read(Client, id);
+    protected void LeaveFace() => _face.Leave();
+    protected void PutFace(EnbUiRect r) => _face.Put(this, Up(r));
 
     protected override void Closed()
     {
-        _face?.Release();
-        _face = null;
+        _face.Release();
         _shownId = 0;
         _isThere = false;
     }
@@ -294,17 +286,22 @@ internal sealed unsafe class EnbOwnPlayer(EnbOwnDesk desk, Func<IEnbInterfaceCli
     private static readonly byte* s_combat = EnbInternedText.Intern("RPGInfo.CombatLevel"u8), s_explore = EnbInternedText.Intern("RPGInfo.ExploreLevel"u8), s_trade = EnbInternedText.Intern("RPGInfo.TradeLevel"u8);
 
     public override string Name => "Player";
+
+    /// <summary>Next's option: his face stands beside the bars. Without it the frame ends at the left where the bars begin, which stay where they are.</summary>
+    public bool ShowsPortrait
+    {
+        get;
+        set
+        {
+            if (field == value) return;
+            field = value;
+            Dirty();
+        }
+    } = true;
+
     protected override EnbUiGroup Part => EnbUiGroup.PlayerFrame;
 
-    /// <summary>What it takes of the screen with its buffs, wherever the player has moved it, also while nobody is shown.</summary>
-    internal EnbUiRect Kept
-    {
-        get
-        {
-            Measure();
-            return Up(Place(false) with { Height = Height + BuffArea + Lift });
-        }
-    }
+    protected override bool IsRight => false;
 
     // The row of the buffs in space; that of a station is not seen either (EnbOwnScreen.HideBuffs).
     public override bool Replaces(nuint window) => IsThere && (Client as EnbSClient)?.MainView1354?.Interface1D4 is EnbInterfaceWindow buffs && buffs.Key == window;
@@ -320,7 +317,8 @@ internal sealed unsafe class EnbOwnPlayer(EnbOwnDesk desk, Func<IEnbInterfaceCli
         changed |= Keep(ref Level, level);
         changed |= Keep(ref Called, FindText(player.AuxDataTree, EnbAuxDataNames.Owner));
         changed |= Keep(ref Rank, FindText(player.AuxDataTree, EnbAuxDataNames.Rank));
-        changed |= Keep(ref _hasFace, ReadFace(player.ObjectId));
+        if (!ShowsPortrait) LeaveFace();
+        changed |= Keep(ref _hasFace, ShowsPortrait && ReadFace(player.ObjectId));
         if (Desk.Samples(Part)) return changed | Buffs.ReadSamples(theirs.FrameTime10BC);
         changed |= Buffs.Read(player.AuxDataTree, theirs.FrameTime10BC);
         Gave.Look(Buffs);
@@ -349,14 +347,23 @@ internal sealed unsafe class EnbOwnPlayer(EnbOwnDesk desk, Func<IEnbInterfaceCli
     {
         if (!IsThere) return;
         var r = Place(false);
-        Bounds = Up(r);
         var face = FaceOf(r);
+        double left = face.Right + Pad, right = r.Right - Pad - 2;
+        if (!ShowsPortrait)
+        {
+            // The bars stand as far from its left edge as from its right one.
+            double edge = r.Right - right;
+            r = r with { X = left - edge, Width = r.Right - left + edge };
+        }
+
+        Bounds = Up(r);
         var box = new EnbUiRect(r.X, face.Center.Y - High / 2, r.Width, High);
-        double left = face.Right + Pad, right = box.Right - Pad - 2;
         var lining = new EnbUiRect(face.X - 2, face.Y - 2, face.Width + 4, face.Height + 4);
+        var whole = ShowsPortrait ? box.Union(lining) : box;
+        double name = ShowsPortrait ? face.X : left;
         Box(EnbOwnFrameKind.Window, box);
-        Spot(Whole, 0, box.Union(lining));
-        NameLine(new(face.X, r.Y, right - face.X, Plate), s_name);
+        Spot(Whole, 0, whole);
+        NameLine(new(name, r.Y, right - name, Plate), s_name);
         var bars = new EnbUiRect(left, box.Y + (High - 2 * Thick - 4) / 2, right - left, Thick);
         HullAndShield(bars);
         var energy = new EnbUiRect(left, bars.Bottom + 4, right - left, Thick);
@@ -367,7 +374,8 @@ internal sealed unsafe class EnbOwnPlayer(EnbOwnDesk desk, Func<IEnbInterfaceCli
         Stops(fill);
         if (ShowsPercent) Percent(now, fill, 10);
         Spot(Energy, 0, energy);
-        PutBuffs(left, Math.Max(box.Bottom, lining.Bottom), right);
+        PutBuffs(left, whole.Bottom, right);
+        if (!ShowsPortrait) return;
         Box(EnbOwnFrameKind.Info, lining);
         if (_hasFace) PutFace(face);
     }
@@ -387,6 +395,7 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
 
     public override string Name => "Target";
     protected override EnbUiGroup Part => EnbUiGroup.TargetFrame;
+    protected override bool IsRight => true;
 
     /// <summary>Next's option: the right button lets go of the target instead of opening the menu.</summary>
     public bool RightLetsGo;
@@ -398,6 +407,21 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
     /// <summary>The player's other clients: of an asteroid they lend the leader its level, what is in it, and each his own button "Prospect"; null: none.</summary>
     public IEnbOwnFarHarvests? Others { get; set; }
     private EnbOwnFarPilot[] _others = [];
+
+    // The player's own hold takes nothing of this asteroid: the others lend their buttons though he has one. Looked at four times in a second.
+    private readonly EnbNextHoldRoom _hold = new();
+    private bool _isFull;
+    private uint _lookedAt;
+
+    private bool IsFull(IEnbInterfaceClient theirs, EnbClientGameObject target, bool isNew)
+    {
+        uint now = theirs.FrameTime10BC;
+        if (!isNew && now - _lookedAt < 250) return _isFull;
+        _lookedAt = now;
+        if (theirs.GetSClient() is not EnbSClient client) return false;
+        _hold.Look(client);
+        return _hold.HasRoomFor(client, target) == false;
+    }
 
     private EnbClientGameObject? _target;
     private EnbRgb _colour;
@@ -424,7 +448,7 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
             _isSample = false;
             return ShowNobody();
         }
-        bool changed = ShowSomebody() | _target != target | Keep(ref _isSample, false);
+        bool isNew = _target != target, changed = ShowSomebody() | isNew | Keep(ref _isSample, false);
         _target = target;
         changed |= ReadBars(target, theirs.FrameTime10BC);
         EnbHeapString name = default;
@@ -438,9 +462,12 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
         var others = target.ObjectType == 0x26 && Others is { } far ? far.At(target.ObjectId) : [];
         if (!ReferenceEquals(others, _others))
         {
+            isNew |= _others.Length == 0;
             (_others, _allContents) = (others, null);
             changed = true;
         }
+
+        changed |= Keep(ref _isFull, others.Length > 0 && IsFull(theirs, target, isNew));
 
         for (int i = 0; level <= 0 && i < others.Length; i++) level = others[i].Level;
         changed |= Keep(ref Level, level);
@@ -545,14 +572,14 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
         }
     }
 
-    // The buttons: his own, and behind them those of the others while he has none of that kind. 0: that one lends none.
+    // The buttons: his own, and behind them those of the others while he has none of that kind, or no room. 0: that one lends none.
     private int ButtonCount => _verbs.Count + _others.Length;
     private EnbOwnFarPilot? LenderOf(int index) => index >= _verbs.Count && index < ButtonCount ? _others[index - _verbs.Count] : null;
 
     private uint ButtonAt(int index)
     {
         if (LenderOf(index) is not { } other) return _verbs[index];
-        foreach (uint verb in _verbs) if ((verb & EnbVerbs.KindMask) == EnbVerbs.Prospect) return 0;
+        if (!_isFull) foreach (uint verb in _verbs) if ((verb & EnbVerbs.KindMask) == EnbVerbs.Prospect) return 0;
         return other.Verb;
     }
 
@@ -617,19 +644,21 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
         Say(arrival, line with { X = line.X + at, Width = Math.Max(0, line.Width - at) }, s_readout, Large);
     }
 
-    // Two in a row under the picture; Follow stands beside the action bar. Its right edge.
+    // Two in a row under the picture, and more of them when they would need a third row, which would lie over the slots of the bar; Follow stands beside the action bar. Its right edge.
     private double Verbs(EnbUiRect lining)
     {
         int count = 0, n = 0;
         for (int i = 0; i < ButtonCount; i++) if (ButtonAt(i) is var verb && verb != 0 && (verb & EnbVerbs.KindMask) != EnbVerbs.Follow) count++;
+        int across = Math.Max(2, (count + 1) / 2);
         double size = VerbSize * VerbScale, edge = lining.X;
+        bool isWide = across > 2 && across * size + (across - 1) * VerbGap > lining.Width;
         for (int i = 0; i < ButtonCount; i++)
         {
             uint verb = ButtonAt(i);
             if (verb == 0 || (verb & EnbVerbs.KindMask) == EnbVerbs.Follow) continue;
-            int inRow = Math.Min(2, count - n / 2 * 2);
-            double row = inRow * size + (inRow - 1) * VerbGap, x = row > lining.Width ? lining.X : lining.Center.X - row / 2;
-            var place = new EnbUiRect(x + n % 2 * (size + VerbGap), lining.Bottom + 3 + n / 2 * (size + VerbGap), size, size);
+            int inRow = Math.Min(across, count - n / across * across);
+            double row = inRow * size + (inRow - 1) * VerbGap, x = isWide || row > lining.Width ? lining.X : lining.Center.X - row / 2;
+            var place = new EnbUiRect(x + n % across * (size + VerbGap), lining.Bottom + 3 + n / across * (size + VerbGap), size, size);
             n++;
             edge = Math.Max(edge, place.Right);
             PutVerb(verb, i, place);
@@ -643,7 +672,8 @@ internal sealed unsafe class EnbOwnTarget(EnbOwnDesk desk, Func<IEnbInterfaceCli
         {
             var model = Model(art, Up(r));
             bool held = Held == (Verb, index) && PressedButton == 1 && _overHeld;
-            bool can = (verb & ~EnbVerbs.KindMask) == 0;
+            // One whose hold is full is dark as well; a press on it still goes there, and the server says why not.
+            bool can = (verb & ~EnbVerbs.KindMask) == 0 && !(LenderOf(index) is { } lender ? lender.HasRoom == false : _isFull && (verb & EnbVerbs.KindMask) == EnbVerbs.Prospect);
             if (!can || held) model.Colour = EnbOwnModel.Dim;
             // What cannot be done now stays dark under the mouse.
             model.Lit = can && (Hover == (Verb, index) || held);

@@ -83,6 +83,9 @@ public sealed class EnbBrowserLinks(IEnbBrowserHost host, string clientExecutabl
     public Func<bool>? Over { get; init; }
     public bool? OverPage => Over?.Invoke();
 
+    /// <summary>Hears why the address of a page could not be read.</summary>
+    public Action<string>? Log { get; init; }
+
     public void Cover(int number, IReadOnlyList<EnbNext.Presentation.EnbUiRect> windows)
     {
         if (Is(number)) host.Cover(number, windows);
@@ -132,7 +135,13 @@ public sealed class EnbBrowserLinks(IEnbBrowserHost host, string clientExecutabl
         if (page.IsEmpty)
         {
             try { return EnbWebLinks.AddressOf(clientExecutable, number); }
-            catch (Exception fault) when (fault is IOException or InvalidDataException or BadImageFormatException) { return null; }
+            catch (Exception fault) when (fault is IOException or UnauthorizedAccessException or InvalidDataException or BadImageFormatException)
+            {
+                // What Windows says of a code of its own, without the name of the folder.
+                string why = (uint)fault.HResult >> 16 == 0x8007 ? new System.ComponentModel.Win32Exception(fault.HResult & 0xFFFF).Message : fault.Message;
+                Log?.Invoke(string.Create(CultureInfo.InvariantCulture, $"BROWSER: the address of page {number} could not be read out of client.exe: {fault.GetType().Name} 0x{fault.HResult:X8}, {why}"));
+                return null;
+            }
         }
         if (page.StartsWith("about:<"u8)) return new Uri("data:text/html;charset=iso-8859-1;base64," + Convert.ToBase64String(page["about:"u8.Length..]));
         return WebPage(page);

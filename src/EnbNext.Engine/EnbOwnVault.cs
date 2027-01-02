@@ -7,7 +7,7 @@ using EnbNext.RetailMath;
 namespace EnbNext.Engine;
 
 /// <summary>Not in the original client: the vault in the Modern UI on the ported client: its slots a few rows at a time, a line to search in, the kinds, the sort. The client's own vault (<see cref="EnbVaultWindow"/>) stays open behind it: it sorts, keeps the kind
-/// that is chosen in the options, and sends what is moved. The hold opens beside it, and closes with it when it was closed before.</summary>
+/// that is chosen in the options, and sends what is moved. The hold opens beside it, and closes with it when it was closed before. In space it is only looked at: nothing is dragged and nothing sorted on the server, and the hold stays as it is.</summary>
 internal sealed unsafe class EnbOwnVault : EnbOwnStock
 {
     /// <summary>Its places: the two buttons, the list of the kinds, a kind of it, the ground under the slots.</summary>
@@ -16,7 +16,7 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
 
     private static readonly EnbRgb s_chosen = new(1, 1, .3f), s_quiet = new(.7f, .75f, .85f), s_full = new(1, .55f, .4f);
 
-    private readonly record struct State(EnbVaultWindow? Vault, int Kind, int Sort, EnbUiRect? Hold);
+    private readonly record struct State(EnbVaultWindow? Vault, int Kind, int Sort, EnbUiRect? Hold, bool Looks);
 
     private readonly Func<EnbPlayerWindows?> _windows;
     private readonly EnbOwnInventory _hold;
@@ -46,6 +46,7 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
     protected override EnbInventoryWindow? Client => Theirs;
     internal string SearchText => _search.Text;
     internal bool KindsOpen => _kinds;
+    private bool OnlyLooks => Theirs is { IsOnlyLookedAt: true };
 
     // ---- open and closed
 
@@ -77,11 +78,11 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
         if (!_stands)
         {
             _stands = true;
-            _openedHold = _windows() is { } windows && !windows.IsOpen(EnbPlayerWindows.Cargo) && windows.Open(EnbPlayerWindows.Cargo);
+            _openedHold = !OnlyLooks && _windows() is { } windows && !windows.IsOpen(EnbPlayerWindows.Cargo) && windows.Open(EnbPlayerWindows.Cargo);
         }
         if (_hold.IsOpen) _beside = PlaceOfHold;
         var vault = Theirs;
-        var state = new State(vault, vault?.FilterE0?.SelectedE0 ?? 0, vault?.SortE4 ?? 0, IsPlaced ? null : _beside);
+        var state = new State(vault, vault?.FilterE0?.SelectedE0 ?? 0, vault?.SortE4 ?? 0, IsPlaced ? null : _beside, OnlyLooks);
         bool changed = state != _state;
         _state = state;
         return LookAtItems() | LookAtRows() | changed;
@@ -104,6 +105,7 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
     protected override void Build()
     {
         // Slots of the size the hold has.
+        bool sorts = !IsList && !_state.Looks;
         var sizes = _hold.Measured();
         double u = Unit, text = 14 * u, gap = 4 * u, pad = 10 * u, row = 24 * u, slot = sizes.Slot;
         int columns = Math.Max(1, (int)((sizes.Content + gap) / (slot + gap))), all = Math.Max(1, (Items.Length + columns - 1) / columns), rows = Math.Min(MostRows, all);
@@ -112,15 +114,15 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
         var at = _state.Hold is { } hold ? PlaceAt(width, height, hold.X - width - 10 * u, hold.Bottom - height) : PlaceAt(width, height, (Desk.Size.Width - width) / 2, (Desk.Size.Height - height) * .5);
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
-        Text("Vault", new(x, y, full - row, row), Title, 16 * u);
+        Text(_state.Looks ? "Vault (view only)" : "Vault", new(x, y, full - row, row), Title, 16 * u);
         Cross(new(at.X + width - pad - row, y, row, row));
-        ViewSwitch(new(x, y, full - row - gap * 2, row), text);
+        ViewSwitch(new(x, y, full - row - GearRoom(row) - gap * 2, row), text);
         y += row + gap;
-        double searchWidth = full - sizes.KindWidth - gap - (IsList ? 0 : sizes.SortWidth + gap);
+        double searchWidth = full - sizes.KindWidth - gap - (sorts ? sizes.SortWidth + gap : 0);
         SearchBox(_search, new(x, y, searchWidth, row), text, "Search", "Search the vault by name");
         var kinds = new EnbUiRect(x + searchWidth + gap, y, sizes.KindWidth, row);
         Button(KindButton, 0, EnbOwnInventory.KindLabel(_state.Kind), kinds, text, "Show one kind of item");
-        if (!IsList) Button(SortButton, 0, EnbOwnInventory.SortLabel(_windows()?.Cargo9C, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the vault sort.\nRight-click to reverse the sort order.");
+        if (sorts) Button(SortButton, 0, EnbOwnInventory.SortLabel(_windows()?.Cargo9C, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, HasLock ? LockedTip : "Left-click to change the vault sort.\nRight-click to reverse the sort order.", !HasLock);
         y += row + gap;
         int used = 0;
         foreach (ref readonly var item in Items) if (item.IsThere) used++;
@@ -132,7 +134,8 @@ internal sealed unsafe class EnbOwnVault : EnbOwnStock
             Slot(first + n, new(Snap(x + n % columns * (slot + gap)), Snap(y + n / columns * (slot + gap)), slot, slot), !Matches(Items[first + n].Item));
         if (!IsList) ScrollBar(0, grid, all, rows, _first);
         y += grid.Height + gap;
-        Text(string.Create(CultureInfo.InvariantCulture, $"{used} / {Items.Length} slots"), new(x, y, full, row), used >= Items.Length && Items.Length > 0 ? s_full : s_quiet, text, 2);
+        if (Items.Length == 0) Text("Waiting for your vault from the server.", grid, s_quiet, text, 1);
+        else Text(string.Create(CultureInfo.InvariantCulture, $"{used} / {Items.Length} slots"), new(x, y, full, row), used >= Items.Length && Items.Length > 0 ? s_full : s_quiet, text, 2);
         if (_kinds) Kinds(kinds, text, gap);
     }
 

@@ -144,13 +144,13 @@ internal sealed unsafe class EnbOwnInventory : EnbOwnStock
         double x = at.X + pad, y = at.Y + pad;
         Text("Inventory", new(x, y, content - row, row), Title, 16 * u);
         Cross(new(at.X + width - pad - row, y, row, row));
-        ViewSwitch(new(x, y, content - row - gap * 2, row), text);
+        ViewSwitch(new(x, y, content - row - GearRoom(row) - gap * 2, row), text);
         y += row + gap;
         double searchWidth = content - sizes.KindWidth - gap - (IsList ? 0 : sizes.SortWidth + gap);
         SearchBox(_search, new(x, y, searchWidth, row), text, "Search", "Search cargo by name");
         var kinds = new EnbUiRect(x + searchWidth + gap, y, sizes.KindWidth, row);
         Button(KindButton, 0, KindLabel(_state.Kind), kinds, text, "Show one kind of item");
-        if (!IsList) Button(SortButton, 0, SortLabel(_state.Hold, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, "Left-click to change the cargo sort.\nRight-click to reverse the sort order.");
+        if (!IsList) Button(SortButton, 0, SortLabel(_state.Hold, _state.Sort), new(kinds.Right + gap, y, sizes.SortWidth, row), text, HasLock ? LockedTip : "Left-click to change the cargo sort.\nRight-click to reverse the sort order.", !HasLock);
         y += row + gap;
         int used = 0;
         for (int i = 0; i < Items.Length; i++)

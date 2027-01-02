@@ -121,16 +121,61 @@ public sealed unsafe partial class EnbControlKeysManager
     }
 
     /// <summary>Whether the options have this one now: what only one of the two interfaces uses is not shown in the other.</summary>
-    internal static bool IsShown(EnbKeyDefinition* definition) => Own is not { } own || definition == null || EnbNextControls.Shown(definition->Name.ToString(), own.IsModern);
+    internal static bool IsShown(EnbKeyDefinition* definition)
+    {
+        if (Own is not { } own || definition == null) return true;
+        string name = definition->Name.ToString();
+        return name == EnbNextControls.ShiftShortcuts && own.IsModern ? SwapsShortcuts?.Invoke() == true : EnbNextControls.Shown(name, own.IsModern);
+    }
+
+    /// <summary>The action bar of the Modern UI shows six slots, and the other six while Alt is held.</summary>
+    internal static Func<bool>? SwapsShortcuts;
+
+    /// <summary>Which window of the Modern UI the key opens, as a place in <see cref="EnbNextControls.Windows"/>; -1: none, or the player has retail's interface.</summary>
+    internal static int WindowOf(EnbKeyDefinition* definition)
+    {
+        if (Own is not { IsModern: true } || definition == null) return -1;
+        string name = definition->Name.ToString();
+        for (int i = 0; i < EnbNextControls.Windows.Length; i++) if (EnbNextControls.Windows[i].Action == name) return i;
+        return -1;
+    }
+}
+
+/// <summary>Not in the original client: a chat that is seen in place of the client's own, which still has the keys for it.</summary>
+internal interface IEnbOwnChatKeys
+{
+    /// <summary>So many lines further up, or down.</summary>
+    void ScrollLines(int lines);
+    void ScrollPages(int pages);
+    /// <summary>Only the typed line is seen, or all again.</summary>
+    void ToggleHidden();
+}
+
+public unsafe partial class EnbSClient
+{
+    /// <summary>Null: the client's own chat is seen.</summary>
+    internal IEnbOwnChatKeys? OwnChatKeys { get; set; }
 }
 
 public unsafe partial class EnbChatPanel
 {
     /// <summary>Not in the original client: the captain's log opens as from the chat's menu, or it goes as with its own "Exit", with what was written.</summary>
-    internal void ToggleLog()
+    internal void ToggleLog() => TogglePage(EnbChatPage.CaptainsLog);
+
+    /// <summary>Not in the original client: the same for the others of the chat's menus.</summary>
+    internal void TogglePage(EnbChatPage page)
     {
-        if (PageF8 is EnbCaptainsLogWindow page) page.OnAction(EnbCaptainsLogWindow.ExitId);
-        else OpenPage(EnbChatPage.CaptainsLog);
+        int exit = (page, PageF8) switch
+        {
+            (EnbChatPage.CaptainsLog, EnbCaptainsLogWindow) => EnbCaptainsLogWindow.ExitId,
+            (EnbChatPage.Friends, EnbFriendsWindow) => EnbFriendsWindow.Exit,
+            (EnbChatPage.Guild, EnbGuildWindow) => EnbGuildWindow.Exit,
+            (EnbChatPage.GroupFinder, EnbGroupFinderWindow) => EnbGroupFinderWindow.Exit,
+            (EnbChatPage.Commands, EnbCommandsWindow) => EnbCommandsWindow.Exit,
+            _ => 0,
+        };
+        if (exit != 0) PageF8!.OnAction(exit);
+        else OpenPage(page);
     }
 }
 

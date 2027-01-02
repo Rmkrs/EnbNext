@@ -9,10 +9,13 @@ namespace EnbNext.App;
 /// <summary>What makes the pages and shows them: the browser that comes with Next (<see cref="EnbCefPages"/>), or one of a test.</summary>
 internal interface IEnbPageSource
 {
-    /// <summary>address, the store it keeps its cookies in, what is sent along.</summary>
-    IEnbInventoryBrowser Create(Uri page, string profile, string query);
+    /// <summary>address, the store it keeps its cookies in, what is sent along; <paramref name="clear"/>: where the page has no ground of its own one sees through it, else it is black there.</summary>
+    IEnbInventoryBrowser Create(Uri page, string profile, string query, bool clear);
     /// <summary>A page takes the keys.</summary>
     Action? FocusTaken { set; }
+    /// <summary>The browser does not run yet: a page that is made now is on its way, and <see cref="Made"/> says when it is there, with its server and how long it took.</summary>
+    bool Starts => false;
+    Action<string, string>? Made { set { } }
     /// <summary>Pixels of the picture for one unit of the window.</summary>
     double Scale { get; }
     /// <summary>One is there, or on its way.</summary>
@@ -47,8 +50,10 @@ internal sealed unsafe class EnbCefPages : IEnbPageSource
         _service = new CefBrowserService(window, _layers, _said.Enqueue) { OwnsText = false };
     }
 
-    public IEnbInventoryBrowser Create(Uri page, string profile, string query) => _service.Create(page, profile, query);
+    public IEnbInventoryBrowser Create(Uri page, string profile, string query, bool clear) => _service.Create(page, profile, query, clear: clear);
     public Action? FocusTaken { set => _service.FocusTaken = value; }
+    public bool Starts => _service.Starts;
+    public Action<string, string>? Made { set => _service.Made = value; }
     public double Scale => _window.Scale;
     public bool Any => !_layers.Empty;
     public bool Over => _shape is not null;
@@ -127,24 +132,28 @@ internal sealed class EnbHostPages : IEnbHostPages
     {
         (_source, _pointer, _log) = (source, pointer, log);
         source.FocusTaken = letGo;
-        _links = new EnbBrowserLinks(new EnbBrowserPages(Create, () => source.Scale, page =>
+        source.Made = (host, what) => log("BROWSER " + host + ": " + what);
+        _links = new EnbBrowserLinks(new EnbBrowserPages((page, profile, query) => Make(page, profile, query, false), () => source.Scale, page =>
         {
             try { outside(page); }
             catch (Exception fault) when (fault is System.ComponentModel.Win32Exception or InvalidOperationException or IOException) { log("BROWSER: " + fault.Message); }
-        }, static () => EnbOwnSite.Store), clientExecutable) { Over = () => _shown };
+        }, static () => EnbOwnSite.Store), clientExecutable) { Over = () => _shown, Log = log };
     }
 
     public IEnbBrowserLinks Links => _links;
 
     /// <summary>A page for one of Next's own windows.</summary>
-    public IEnbInventoryBrowser Create(Uri page, string profile, string query)
+    public IEnbInventoryBrowser Create(Uri page, string profile, string query) => Make(page, profile, query, true);
+
+    private IEnbInventoryBrowser Make(Uri page, string profile, string query, bool clear)
     {
         if (_ended) throw new InvalidOperationException("The client ends.");
         long since = Stopwatch.GetTimestamp();
         string host = page.Host;
         void Say(string what) => _log(FormattableString.Invariant($"BROWSER {host}: {what} {Stopwatch.GetElapsedTime(since).TotalMilliseconds:0} ms after it was asked for"));
         IEnbInventoryBrowser made;
-        try { made = _source.Create(page, profile, query); }
+        bool later = _source.Starts;
+        try { made = _source.Create(page, profile, query, clear); }
         catch (Exception fault)
         {
             // The window says only that it could not be opened.
@@ -154,7 +163,7 @@ internal sealed class EnbHostPages : IEnbHostPages
             throw;
         }
 
-        Say("made");
+        if (!later) Say("made");
         made.PageLoaded += () => Say("loaded");
         made.Failed += why => _log("BROWSER " + host + ": " + why);
         return made;

@@ -17,7 +17,7 @@ internal sealed partial class EnbModernTooltip
 {
     // What the kept layout shows: a card, or else a text; compared in place against each request.
     private EnbTooltipCard? _card;
-    private string? _text;
+    private string? _text, _hint;
     private bool _laidOut;
     private EnbUiSize _viewport;
     private double _scale, _width, _height;
@@ -33,17 +33,49 @@ internal sealed partial class EnbModernTooltip
     internal EnbTextureImage? Background => _background;
     internal IReadOnlyList<EnbInterfaceTextElement> Lines => _lines;
 
-    /// <summary>Lays out the card, or else the text; what stands already is kept. False: there is nothing to show.</summary>
-    internal bool Lay(EnbTooltipCard? card, string text, EnbUiSize viewport, double scale, IEnbModernTextRenderer renderer)
+    /// <summary>Lays out the card, or else the text; what stands already is kept. False: there is nothing to show.</summary> <param name="hint">Stands under the text, in the grey of what is said beside; then the text has no title.</param>
+    internal bool Lay(EnbTooltipCard? card, string text, EnbUiSize viewport, double scale, IEnbModernTextRenderer renderer, string? hint = null)
     {
-        if (Holds(card, text, viewport, scale)) return true;
+        if (Holds(card, text, viewport, scale, hint)) return true;
         _laidOut = false;
-        bool laidOut = card is not null ? LayoutCard(card, viewport, scale, renderer) : Layout(text, viewport, scale, renderer);
-        if (!laidOut) return false;
-        if (card is { Compare.Length: > 0 }) AddCompared(card, viewport, scale);
-        Keep(card, text, viewport, scale);
+        Share = 1;
+        for (int i = 0; ; i++)
+        {
+            bool laidOut = card is not null ? LayoutCard(card, viewport, scale, renderer) : Layout(text, hint, viewport, scale, renderer);
+            if (!laidOut) return false;
+            if (card is { Compare.Length: > 0 }) AddCompared(card, viewport, scale);
+            double over = Math.Max(_width / viewport.Width, _height / viewport.Height);
+            if (i == 3 || over <= 1 || Factor * Share <= 1) break;
+            Share = Math.Max(1 / Factor, Share * .99 / over);
+        }
+
+        Keep(card, text, viewport, scale, hint);
         return true;
     }
+
+    /// <summary>How much larger than by itself the player wants it.</summary>
+    internal double Factor
+    {
+        get;
+        set
+        {
+            if (field == value) return;
+            field = value;
+            _laidOut = false;
+        }
+    } = 1;
+
+    /// <summary>What of that it has: 1, or less when it would be larger than the screen, or than the window it is a part of.</summary>
+    internal double Share
+    {
+        get;
+        set
+        {
+            if (field == value) return;
+            field = value;
+            _laidOut = false;
+        }
+    } = 1;
 
     /// <summary>So many pixels of the screen it reaches below the tip of the pointer: it touches it, and no letter lies under it.</summary>
     internal const int Touch = 2;
@@ -64,16 +96,16 @@ internal sealed partial class EnbModernTooltip
         return new(Math.Round(Math.Clamp(x, 0, Math.Max(0, viewport.Width - _width)) * scale) / scale, Math.Round(Math.Clamp(y, 0, Math.Max(0, viewport.Height - _height)) * scale) / scale);
     }
 
-    private bool Holds(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale)
+    private bool Holds(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale, string? hint = null)
         => _laidOut && viewport == _viewport && scale == _scale &&
-           (card is not null ? EnbTooltipCard.SameContent(card, _card) : _card is null && text == _text);
+           (card is not null ? EnbTooltipCard.SameContent(card, _card) : _card is null && text == _text && hint == _hint);
 
-    private void Keep(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale)
+    private void Keep(EnbTooltipCard? card, string? text, EnbUiSize viewport, double scale, string? hint = null)
     {
-        _card = card; _text = card is null ? text : null; _laidOut = true; _viewport = viewport; _scale = scale;
+        _card = card; (_text, _hint) = card is null ? (text, hint) : (null, null); _laidOut = true; _viewport = viewport; _scale = scale;
     }
 
-    private static double Unit(EnbUiSize viewport) => Math.Max(.75, viewport.Height / 1080);
+    private double Unit(EnbUiSize viewport) => EnbOwnDesk.UnitOf(viewport, Factor) * Share;
 
     /// <summary>The compared cards to the right of the main one, each on its own panel, under one transparent backdrop.</summary>
     private void AddCompared(EnbTooltipCard card, EnbUiSize viewport, double scale)
@@ -85,6 +117,7 @@ internal sealed partial class EnbModernTooltip
         _compare ??= [new(), new()];
         for (int i = 0; i < Math.Min(_compare.Length, card.Compare.Length); i++)
         {
+            (_compare[i].Factor, _compare[i].Share) = (Factor, Share);
             if (_compare[i].CardLayout(card.Compare[i], viewport, scale) is not { } other) continue;
             x += gap;
             if (other.Background is { } panel) lines.Add(new(panel, new(x, 0, other.Width, other.Height)));
@@ -159,7 +192,7 @@ internal sealed partial class EnbModernTooltip
         return lines;
     }
 
-    private bool Layout(string text, EnbUiSize viewport, double scale, IEnbModernTextRenderer renderer)
+    private bool Layout(string text, string? hint, EnbUiSize viewport, double scale, IEnbModernTextRenderer renderer)
     {
         double u = Unit(viewport), size = 14 * u, pad = Math.Round(9 * u * scale) / scale, maxText = Math.Round(380 * u);
         float px = (float)(size * scale);
@@ -183,7 +216,9 @@ internal sealed partial class EnbModernTooltip
         if (lines.Count > 20) lines.RemoveRange(20, lines.Count - 20);
         if (lines.Count == 0) return false;
         // A one-paragraph tooltip is all body text; a longer one has its first paragraph as the title.
-        if (paragraphs < 2 || titleLines >= lines.Count || emptyTitle) titleLines = 0;
+        if (paragraphs < 2 || titleLines >= lines.Count || emptyTitle || hint is not null) titleLines = 0;
+        int hinted = lines.Count;
+        if (hint is not null) lines.AddRange(Wrap(renderer, hint, px, scale, maxText));
         double lineHeight = Math.Round(19 * u * scale) / scale, textWidth = 0;
         foreach (string line in lines) textWidth = Math.Max(textWidth, renderer.Measure(line, px) / scale);
         _width = Math.Ceiling((textWidth + pad * 2) * scale) / scale;
@@ -193,7 +228,7 @@ internal sealed partial class EnbModernTooltip
         for (int i = 0; i < lines.Count; i++)
         {
             if (lines[i].Length == 0) continue;
-            var color = i < titleLines ? new EnbRgb(1, .85f, .3f) : new EnbRgb(.9f, .93f, 1);
+            var color = i < titleLines ? new EnbRgb(1, .85f, .3f) : i >= hinted ? new EnbRgb(.62f, .67f, .78f) : new EnbRgb(.9f, .93f, 1);
             if (renderer.Render(_textElements.UpcomingText(), lines[i], px, color) is not { } texture) continue;
             double width = texture.Width / scale, height = texture.Height / scale;
             double centre = pad - Math.Round(u) + i * lineHeight + lineHeight / 2;

@@ -30,9 +30,13 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
         public SDL_Event? Heard;
         public bool OpenAtTheEnd;
 
-        public IEnbInventoryBrowser Create(Uri page, string profile, string query)
+        /// <summary>The last page was asked for with a clear ground.</summary>
+        public bool Clear;
+
+        public IEnbInventoryBrowser Create(Uri page, string profile, string query, bool clear)
         {
             if (Fault is { } fault) throw fault;
+            Clear = clear;
             var made = new Page(page, profile, query);
             Pages.Add(made);
             return made;
@@ -78,6 +82,7 @@ public sealed unsafe class EnbHostPagesTests : IDisposable
 
         Assert.True(wiki.OpenPage("Made Up?secret"));
         var first = Assert.Single(source.Pages);
+        Assert.True(source.Clear);
         Assert.EndsWith(Path.Combine("EnbNext", "Browser", "Pages"), first.Profile);
         first.Loads();
         for (int i = 0; i < 3; i++) Assert.True(client.Host.Turn());

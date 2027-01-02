@@ -27,9 +27,8 @@ internal interface IEnbNextDisplay
     EnbDisplayChoice Size { get; set; }
     IReadOnlyList<EnbDisplayChoice> Sizes { get; }
 
-    /// <summary>The scale of the interface; null: the screen's, which is <see cref="SystemScale"/>.</summary>
+    /// <summary>The scale of the interface; null: as 1, but never smaller than the system says for the screen.</summary>
     double? UiScale { get; set; }
-    double SystemScale { get; }
     IReadOnlyList<double?> UiScales { get; }
 
     /// <summary>The pack of textures: a folder's name, null for the files beside the folders, "" for none.</summary>
@@ -134,7 +133,7 @@ internal static class EnbDisplayWords
     internal static readonly Vector3 Yellow = new(1f, 1f, 0f), White = Vector3.One, Grey = new(.7f), Red = new(1f, .3f, .3f);
 
     public static string Of(EnbDisplayChoice size) => size.Mode == EnbDisplayMode.BorderlessFullscreen ? "Borderless" : string.Create(CultureInfo.InvariantCulture, $"{size.Width} x {size.Height}");
-    public static string Of(double? scale, double system) => scale is { } value ? string.Create(CultureInfo.InvariantCulture, $"{value * 100:0}%") : string.Create(CultureInfo.InvariantCulture, $"System ({system * 100:0}%)");
+    public static string Of(double? scale) => scale is { } value ? string.Create(CultureInfo.InvariantCulture, $"{value * 100:0}%") : "System";
     public static string OfPack(string? pack) => pack is null ? "Legacy pack" : pack.Length == 0 ? "Original" : pack;
 }
 
@@ -266,10 +265,10 @@ public sealed unsafe partial class EnbOptionSliderWindow
     }
 }
 
-/// <summary>Not in the original client: the page Advanced Graphics, on the model of retail's sliders as the earlier client's: the better graphics, the limit for the background on the last slider, and at its foot the scale of the interface, the pack of textures and the card, and below them the limit while the game is in front.</summary>
+/// <summary>Not in the original client: the page Advanced Graphics, on the model of retail's sliders as the earlier client's: the better graphics, with the strength of the bloom on the first slider, the limit for the background on the last one, and at its foot the scale of the interface, the pack of textures and the card, and below them the limit while the game is in front.</summary>
 internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
 {
-    internal const int Ok = 2, Cancel = 3, Resolution = 4, SliderId = 6, FirstRow = 0x20, Limit = 5, FirstList = 0x30, FirstLine = 0x40, Most = 40;
+    internal const int Ok = 2, Cancel = 3, Resolution = 4, SliderId = 6, StrengthId = 7, FirstRow = 0x20, Glow = 1, Limit = 5, FirstList = 0x30, FirstLine = 0x40, Most = 40;
     internal const int Scale = 0, Textures = 1, Card = 2, Rate = 3;
     /// <summary>What the player can choose while the game is in front.</summary>
     internal static readonly int[] Rates = [.. new[] { 30, 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 300, 360, 480, 600, 800 }.Where(static r => r < EnbNext.Client.EnbFrameRatePolicy.Highest), EnbNext.Client.EnbFrameRatePolicy.Highest];
@@ -277,6 +276,9 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
     internal static readonly string NoLimit = string.Create(CultureInfo.InvariantCulture, $"off (at most {EnbNext.Client.EnbFrameRatePolicy.Highest})");
     private static readonly int?[] s_rates = [null, .. Rates.Select(static r => (int?)r)];
     internal static readonly int[] Caps = [10, 15, 20, 24, 30, 40, 50, 60, 75, 90, 120, 144];
+    /// <summary>The strength of the bloom goes from 0 to 100% by so much, in so many places of its slider.</summary>
+    internal const int StrengthStep = 5, Strengths = 100 / StrengthStep + 1;
+    internal static int StrengthOf(in EnbEnhancedGraphicsOptions its) => (int)MathF.Round(Math.Clamp(its.BloomStrength, 0, 100) / (float)StrengthStep);
     private const float SetIn = 24f, Shorter = 40f, Gap = 8f, Foot = 6f;
     private static readonly string[] s_rows = ["Enhanced Graphics", "Bloom", "HDR & Tone Mapping", "Supersampling (200%)", "Anisotropic Filtering (16x)", "Background FPS cap"];
 
@@ -286,13 +288,14 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
     private readonly EnbInterfaceTextElementRenderObj?[] _words = new EnbInterfaceTextElementRenderObj?[s_rows.Length];
     private readonly (EnbUiButtonGadget Button, EnbInterfaceTextElementRenderObj Word, EnbOwnDropdown List, float X, float Wide)?[] _lists = new (EnbUiButtonGadget, EnbInterfaceTextElementRenderObj, EnbOwnDropdown, float, float)?[4];
     private EnbInterfaceTextElementRenderObj? _fault;
-    private EnbSliderGadget? _slider;
+    private EnbSliderGadget? _slider, _strength;
     private bool _holds;
     private (string? Card, string? Fault) _said;
 
     internal EnbCheckGadget? Switch(int row) => _switches[row];
     internal EnbInterfaceTextElementRenderObj? Word(int row) => _words[row];
     internal EnbSliderGadget? Slide => _slider;
+    internal EnbSliderGadget? StrengthSlide => _strength;
     internal EnbInterfaceTextElementRenderObj? Reason => _fault;
     internal EnbOwnDropdown? List(int which) => _lists[which]?.List;
     internal EnbInterfaceTextElementRenderObj? ListWord(int which) => _lists[which]?.Word;
@@ -305,6 +308,7 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
     {
         CloseBase();
         _slider?.Detach();
+        _strength?.Detach();
         base.Destruct();
         foreach (var part in _parts) part.ReleaseRef();
         _parts.Clear();
@@ -342,16 +346,22 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
             EnbOwnParts.Put(word, check.Center.X + x + text, check.Center.Y + y);
         }
 
-        // The slider of the limit stands where retail's last one does, its name before it.
-        EnbOwnParts.Shorten(model, "track04", Shorter, 0f);
-        EnbOwnParts.Move(model, "slider_04_min", Shorter, 0f);
-        for (int i = 0; i < 4; i++) Hide(string.Create(CultureInfo.InvariantCulture, $"track{i:00}"));
+        // The slider of the bloom stands where retail's first one does and that of the limit where its last one does, their names before them.
+        foreach (string place in (string[])["00", "04"])
+        {
+            EnbOwnParts.Shorten(model, "track" + place, Shorter, 0f);
+            EnbOwnParts.Move(model, "slider_" + place + "_min", Shorter, 0f);
+        }
+
+        for (int i = 1; i < 4; i++) Hide(string.Create(CultureInfo.InvariantCulture, $"track{i:00}"));
         Hide("check00");
         Hide("resolution");
         _slider = AddSlider(SliderId, false);
         _slider.Attach(model, true, 4);
+        _strength = AddSlider(StrengthId, false);
+        _strength.Attach(model, true, 0);
         // Retail's lie over everything; an open list lies over these.
-        foreach (var part in (EnbRenderObjClass?[])[_slider.MinArrow64, _slider.MaxArrow68, _slider.Thumb6C]) if (part is not null) EnbOwnParts.SetLevel(part, level);
+        foreach (var part in (EnbRenderObjClass?[])[_slider.MinArrow64, _slider.MaxArrow68, _slider.Thumb6C, _strength.MinArrow64, _strength.MaxArrow68, _strength.Thumb6C]) if (part is not null) EnbOwnParts.SetLevel(part, level);
 
         // The foot: where "Ok" and "Cancel" stood, which go down by as much.
         float high = 2 * face.Extent.Y, line = high + Foot, down = 2 * line, left = EnbOwnParts.Left(ok), all = EnbOwnParts.Right(cancel) - left, y0 = EnbOwnParts.Top(ok) - face.Extent.Y;
@@ -401,7 +411,7 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
         part?.ReleaseRef();
     }
 
-    private string RowText(int row) => row == Limit ? string.Create(CultureInfo.InvariantCulture, $"{s_rows[row]} ({Caps[CapOf(_display.Background.PerSecond)]})") : s_rows[row];
+    private string RowText(int row) => row == Limit ? string.Create(CultureInfo.InvariantCulture, $"{s_rows[row]} ({Caps[CapOf(_display.Background.PerSecond)]})") : row == Glow ? string.Create(CultureInfo.InvariantCulture, $"{s_rows[row]} ({StrengthOf(_display.Enhanced) * StrengthStep}%)") : s_rows[row];
 
     // The nearest of the limits there are.
     internal static int CapOf(int perSecond)
@@ -430,6 +440,8 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
             for (int i = 0; i < s_rows.Length; i++) _switches[i]?.SetOn(IsOn(i));
             _slider?.SetRange(Caps.Length, 1f, true);
             _slider?.SetValue(CapOf(_display.Background.PerSecond), true);
+            _strength?.SetRange(Strengths, 1f, true);
+            _strength?.SetValue(StrengthOf(_display.Enhanced), true);
             Show();
         }
         finally { sort.Close(); }
@@ -466,12 +478,14 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
         }
 
         if (_slider is { } slider && slider.IsEnabled() != limited) slider.SetEnabled(limited);
+        bool glows = better && _display.Enhanced.Bloom;
+        if (_strength is { } strength && strength.IsEnabled() != glows) strength.SetEnabled(glows);
         for (int i = 0; i < _lists.Length; i++)
         {
             if (_lists[i] is not { } list) continue;
             string says = i switch
             {
-                Scale => "UI Scale: " + EnbDisplayWords.Of(_display.UiScale, _display.SystemScale),
+                Scale => "UI Scale: " + EnbDisplayWords.Of(_display.UiScale),
                 Textures => "Textures: " + EnbDisplayWords.OfPack(_display.Textures) + "  v",
                 Rate => "Frame rate cap: " + RateText(_display.Foreground.On ? _display.Foreground.PerSecond : null) + "  v",
                 _ => "Card: " + CardName(_display.Card) + (_display.IsCardAtRestart ? " (after restart)" : "") + "  v",
@@ -503,7 +517,14 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
     {
         base.Step();
         if (Value98 == 0 && _said != (_display.Card, _display.Fault)) Show();   // another card is taken between two turns, or not
-        if (Value98 != 0 || _slider is not { } slider || !slider.IsEnabled()) return;
+        if (Value98 != 0) return;
+        if (_strength is { } strength && strength.IsEnabled() && Math.Clamp((int)MathF.Round(strength.Value_D4), 0, Strengths - 1) is var part && part != StrengthOf(_display.Enhanced))
+        {
+            _display.Enhanced = _display.Enhanced with { BloomStrength = part * StrengthStep };
+            _words[Glow]!.SetTextWidgetText(EnbOwnParts.Named(RowText(Glow)), 0);
+        }
+
+        if (_slider is not { } slider || !slider.IsEnabled()) return;
         int now = Caps[Math.Clamp((int)MathF.Round(slider.Value_D4), 0, Caps.Length - 1)];
         if (now == Caps[CapOf(_display.Background.PerSecond)]) return;
         _display.Background = (_display.Background.On, now);
@@ -550,7 +571,7 @@ internal sealed unsafe class EnbOptionDisplayWindow : EnbOptionPage
                 else
                     switch (id - FirstList)
                     {
-                        case Scale: Lines(list.List, _display.UiScales, s => EnbDisplayWords.Of(s, _display.SystemScale), _display.UiScale); break;
+                        case Scale: Lines(list.List, _display.UiScales, EnbDisplayWords.Of, _display.UiScale); break;
                         case Textures: Lines(list.List, _display.TexturePacks, EnbDisplayWords.OfPack, _display.Textures); break;
                         case Rate: Lines(list.List, s_rates, RateText, _display.Foreground.On ? Rates[RateOf(_display.Foreground.PerSecond)] : null); break;
                         default: Lines(list.List, [.. _display.Cards.Select(static c => c.Key)], CardName, _display.Card); break;

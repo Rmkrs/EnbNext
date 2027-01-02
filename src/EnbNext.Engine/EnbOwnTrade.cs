@@ -107,7 +107,7 @@ internal sealed unsafe class EnbOwnTrade(EnbOwnDesk desk, Func<EnbPlayerTradeWin
         double x = at.X + pad, y = at.Y + pad, right = x + column + between;
         bool active = _state.Active;
         string partner = trade.PartnerName;
-        Text(Cut(partner.Length > 0 ? "Trade with " + partner : "Trade", content - row - gap, title), new(x, y, content - row - gap, row), Title, title);
+        Text(Cut(partner.Length > 0 ? "Trade with " + partner : "Trade", content - row - GearRoom(row) - gap, title), new(x, y, content - row - GearRoom(row) - gap, row), Title, title);
         if (active) Cross(new(at.X + width - pad - row, y, row, row), 1, "Cancel the trade");
         y += row + gap * 2;
 
@@ -150,10 +150,10 @@ internal sealed unsafe class EnbOwnTrade(EnbOwnDesk desk, Func<EnbPlayerTradeWin
         Frame(EnbOwnFrameKind.Window, new(left, top, width, height));
         double x = left + pad, y = top + pad;
         Text("Offer credits", new(x, y, content - row - gap, row), Title, title);
-        Cross(new(left + width - pad - row, y, row, row), 1, "Keep the current offer");
+        Cross(new(left + width - pad - row, y, row, row), 1, "Keep the current offer", false);
         y += row + gap * 2;
         var field = new EnbUiRect(x, y, content, button);
-        Frame(EnbOwnFrameKind.Info, field);
+        Frame(EnbOwnFrameKind.Info, field, least: 1);
         string typed = Encoding.Latin1.GetString(line->Text00, EnbStringEditor.StrLen(line->Text00));
         Text(typed.Insert(Math.Clamp(_state.Caret, 0, typed.Length), _state.Insert ? "|" : "_"), field, Plain, text, 1);
         y += button + gap * 3;

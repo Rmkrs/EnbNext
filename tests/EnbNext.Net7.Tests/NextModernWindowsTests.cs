@@ -57,7 +57,8 @@ public sealed unsafe class NextModernWindowsTests : IDisposable
         public int Built;
         public nuint Stands;
         public EnbUiPoint Least = new(120, 80);
-        public bool Stays, TakesDrops, WantsKeys;
+        public bool Stays, TakesDrops, WantsKeys, HasGear;
+        protected override bool HasSettings => HasGear;
         public int In_ = Windows;
         protected internal override int Layer => In_;
         public EnbUiGroup Part_;
@@ -160,7 +161,7 @@ public sealed unsafe class NextModernWindowsTests : IDisposable
         public void Frame()
         {
             EnbOwnInterface.Draw(null!);
-            Assert.Null(_fault); // a window that throws is only closed
+            Assert.True(_fault is null, _fault?.ToString()); // a window that throws is only closed
         }
     }
 
@@ -820,6 +821,86 @@ public sealed unsafe class NextModernWindowsTests : IDisposable
         }
     }
 
+    /// <summary>While something is typed there is a small cross in the right end of the line, and no letter reaches it, however long the text is. A click empties the line, tells whoever searches, and the player types on.</summary>
+    [InstalledRetailTheory]
+    [InlineData(1)]
+    [InlineData(1.25)]
+    [InlineData(1.5)]
+    public void TheCrossInALineEmptiesIt(double scale) => EnbInstalledInterfaceRig.With(rig =>
+    {
+        var host = EnbInputHandlers.Host;
+        EnbInputHandlers.Host = new Host();
+        try { Go(new Stage(rig.Assets.Dx8!, scale)); }
+        finally { EnbInputHandlers.Host = host; }
+
+        void Go(Stage made)
+        {
+            using var stage = made;
+            var window = new Sample(stage.Desk);
+            window.NewLine(3); // it is not the first one
+            var line = window.NewLine(40);
+            int changes = 0;
+            line.Changed = () => changes++;
+            var box = new Rect(110, 110, 150, 24);
+            window.Layout = w =>
+            {
+                w.Frames(EnbOwnFrameKind.Window, w.At(300, 200, 100, 100), EnbOwnWindow.Body);
+                w.Search(line, box, 14, "Search");
+            };
+            window.Open();
+            void Frame() { window.Dirty(); stage.Frame(); }
+            void Nothing() => Assert.DoesNotContain(window.Hits, static h => h.Part == EnbOwnWindow.ClearLine);
+            Frame();
+            Nothing();
+            stage.Desk.Type(line);
+            Frame();
+            Nothing(); // only the caret
+            foreach (string text in new[] { "a", "a text that is far too long for this line" })
+                foreach (bool typing in new[] { true, false })
+                    foreach (int caret in new[] { 0, text.Length / 2, text.Length })
+                    {
+                        line.Editor.Text = text[..Math.Min(40, text.Length)];
+                        stage.Desk.Type(typing ? line : null);
+                        for (int i = 0; typing && i < text.Length - caret; i++) stage.Put(0x25);
+                        Frame();
+                        var cross = window.Hits.Single(static h => h.Part == EnbOwnWindow.ClearLine);
+                        Assert.Equal((1, box.Right, box.Y, box.Height), (cross.Index, cross.Bounds.Right, cross.Bounds.Y, cross.Bounds.Height));
+                        var pictures = window.Elements.OfType<EnbInterfaceTextElement>().ToArray();
+                        Assert.Equal(2, pictures.Length); // the cross, and what is typed
+                        var (sign, words) = (pictures[0].Bounds, pictures[1].Bounds);
+                        Assert.True(sign.X >= cross.Bounds.X && sign.Right <= box.Right && sign.Y > box.Y && sign.Bottom < box.Bottom && Math.Abs(sign.Width - sign.Height) < .01, $"{sign} in {box}");
+                        Assert.True(words.X >= box.X && words.Right <= sign.X, $"{words} beside {sign}, {text}, {typing}, {caret}");
+                        Assert.Same(EnbModernIcons.CloseButton((int)Math.Round(sign.Width * scale), false), pictures[0].Texture);
+                    }
+
+            // Pressed and left it does nothing; a click empties it, also when nobody types there.
+            changes = 0;
+            foreach (bool typing in new[] { true, false })
+            {
+                line.Editor.Text = "abc";
+                stage.Desk.Type(typing ? line : null);
+                Frame();
+                var at = window.Hits.Single(static h => h.Part == EnbOwnWindow.ClearLine).Bounds.Center;
+                stage.Press(at.X, at.Y);
+                stage.Release(at.X, 290);
+                Assert.Equal(("abc", 0), (line.Text, changes));
+                stage.Desk.Type(typing ? line : null);
+                Frame();
+                stage.Press(at.X, at.Y);
+                Assert.Equal("abc", line.Text);
+                stage.Release(at.X, at.Y);
+                Assert.Equal(("", 1, true), (line.Text, changes, line.IsTyping));
+                Frame();
+                Nothing();
+                stage.Put(0x30);
+                changes = 0;
+            }
+
+            Assert.DoesNotContain(window.Did, static d => d.StartsWith("click", StringComparison.Ordinal));
+            Assert.True(window.IsOpen);
+        }
+    });
+
     [InstalledRetailFact]
     public void ALineThatIsTypedInHasTheKeys() => EnbInstalledInterfaceRig.With(rig =>
     {
@@ -932,7 +1013,8 @@ public sealed unsafe class NextModernWindowsTests : IDisposable
         using var stage = new Stage(rig.Assets.Dx8!);
         for (int n = 0; n < 3; n++)
         {
-            var window = new Sample(stage.Desk, "w" + n);
+            var window = new Sample(stage.Desk, "w" + n) { HasGear = true };
+            stage.Desk.Grounds.Set("w0", .5);
             var line = window.NewLine(20);
             double x = 100 + n * 150;
             window.Layout = w =>
@@ -959,6 +1041,130 @@ public sealed unsafe class NextModernWindowsTests : IDisposable
             _ = EnbOwnInterface.Replaces(5);
             stage.Frame();
         });
+    });
+
+    /// <summary>The gear beside the cross folds out the background of its window: the ground, what is sunk in it and the line to search in go with the slider at once, a question stays as it is, and it is kept once when the mouse lets go. "Use for all windows" gives it to the others, also to one that opens later.</summary>
+    [InstalledRetailTheory]
+    [InlineData(1)]
+    [InlineData(1.5)]
+    public void TheGearHasTheBackground(double scale) => EnbInstalledInterfaceRig.With(rig =>
+    {
+        using var stage = new Stage(rig.Assets.Dx8!, scale);
+        uint now = 1000;
+        stage.Desk.Clock = () => now;
+        List<Dictionary<string, double>> kept = [];
+        stage.Desk.Grounds.Changed = kept.Add;
+        Sample Make(string name, double x, double y)
+        {
+            var window = new Sample(stage.Desk, name) { HasGear = true };
+            var line = window.NewLine(20);
+            window.Layout = w =>
+            {
+                w.Frames(EnbOwnFrameKind.Window, w.At(300, 200, x, y), EnbOwnWindow.Body);
+                w.Frames(EnbOwnFrameKind.Info, new(x + 10, y + 70, 280, 60), 3);
+                w.Search(line, new(x + 10, y + 40, 150, 24), 14, "Search");
+                w.Frames(EnbOwnFrameKind.Window, new(x + 10, y + 140, 100, 40), 4);
+                w.Crosses(new(x + 266, y + 10, 24, 24), 1);
+            };
+            window.Open();
+            stage.Frame();
+            return window;
+        }
+
+        void Click(Sample window, int part)
+        {
+            var at = window.Hits.Single(h => h.Part == part).Bounds.Center;
+            stage.Point(at.X, at.Y);
+            stage.Frame();
+            stage.Put(1);
+            stage.Frame();
+            stage.Put(1, 0x1000);
+            stage.Frame();
+        }
+
+        void Solid(Sample window, float ground, float sunk, float search) =>
+            Assert.Equal([ground, sunk, search, 1f], window.Elements.OfType<EnbOwnFrame>().Select(static f => f.Opacity));
+        int Dim(Sample window) => window.Elements.OfType<EnbInterfaceTextElement>().Count(static e => e.Opacity == .45f);
+        int Edges(Sample window) => window.Elements.OfType<EnbInterfaceTextElement>().Count(static e => e.Opacity == .55f);
+
+        var (one, two) = (Make("One", 20, 20), Make("Two", stage.Desk.Size.Width - 300, stage.Desk.Size.Height - 200));
+        var menu = stage.Desk.Menu;
+        var cross = one.Hits.Single(static h => h.Part == EnbOwnWindow.CloseButton).Bounds;
+        Assert.Equal(cross with { X = cross.X - cross.Width }, one.Hits.Single(static h => h.Part == EnbOwnWindow.Gear).Bounds);
+        Solid(one, 1, 1, 1);
+        Assert.Equal((1, 0), (Dim(one), Edges(one)));
+        Click(one, EnbOwnWindow.Gear);
+        Assert.Equal(["Background", "Use for all windows"], menu.Entries.Select(static e => e.Label));
+        Assert.Equal((0, "Window settings"), (Dim(one), one.Hits.Single(static h => h.Part == EnbOwnWindow.Gear).Tip));
+
+        // What the entry under the resting mouse is for.
+        var track = menu.TrackOf("Background")!.Value;
+        stage.Point(track.Center.X, track.Center.Y);
+        stage.Frame();
+        stage.Frame();
+        Assert.Null(stage.Desk.Tooltip.Shown);
+        now += 5000;
+        stage.Frame();
+        Assert.NotNull(stage.Desk.Tooltip.Shown);
+        Assert.Equal(EnbOwnWindow.BackgroundTip, menu.Told.Tip);
+
+        stage.Put(1);
+        stage.Frame();
+        Assert.Null(stage.Desk.Tooltip.Shown);
+        Solid(one, .5f, .5f, .5f);
+        stage.Point(track.X - 90, track.Bottom + 60);
+        stage.Frame();
+        stage.Frame(); // the menu is drawn behind the windows
+        Solid(one, 0, 0, .35f);
+        Assert.Equal(4, Edges(one));
+        Assert.Empty(kept);
+        stage.Put(1, 0x1000);
+        stage.Frame();
+        Assert.Equal([new("One", 0)], Assert.Single(kept));
+        Assert.True(menu.IsOpen);
+        Solid(two, 1, 1, 1);
+
+        // The wheel turns it by one per cent, and the gear shuts the menu again: then that is kept.
+        stage.Point(track.Center.X, track.Center.Y);
+        stage.Put(0x101);
+        stage.Put(0x101);
+        stage.Frame();
+        Solid(one, .02f, .02f, .35f);
+        Assert.Single(kept);
+        Click(one, EnbOwnWindow.Gear);
+        Assert.False(menu.IsOpen);
+        Assert.Equal(.02, kept[^1]["One"]);
+        stage.Point(1, 1);
+        stage.Frame();
+        Assert.Equal(1, Dim(one));
+
+        // In the corner of the screen the menu is all on it. It closes with its window.
+        Click(two, EnbOwnWindow.Gear);
+        Assert.All(menu.Entries, e => Assert.True(e.Bounds.X > 0 && e.Bounds.Right < stage.Desk.Size.Width && e.Bounds.Y > 0 && e.Bounds.Bottom < stage.Desk.Size.Height, e.ToString()));
+        two.Close();
+        Assert.False(menu.IsOpen);
+        two.Open();
+        stage.Frame();
+
+        Click(one, EnbOwnWindow.Gear);
+        var all = menu.Entries.Single(static e => e.Label == "Use for all windows").Bounds.Center;
+        stage.Press(all.X, all.Y);
+        stage.Release(all.X, all.Y);
+        stage.Frame();
+        Assert.Equal((false, 3), (menu.IsOpen, kept.Count));
+        Assert.Equal([new("*", .02)], kept[^1]);
+        Solid(one, .02f, .02f, .35f);
+        Solid(two, .02f, .02f, .35f);
+        Solid(Make("Three", 30, 30), .02f, .02f, .35f);
+
+        // One of its own again, and as it is read the next time.
+        stage.Desk.Grounds.Set("Two", .6);
+        stage.Desk.Grounds.Keep("Two");
+        EnbOwnGrounds next = new();
+        next.Restore(kept[^1]);
+        Assert.Equal((.02, .6), (next.Of("One"), next.Of("Two")));
+        next.Restore(new Dictionary<string, double> { ["One"] = 7, ["Two"] = double.NaN });
+        Assert.Equal((1, 1), (next.Of("One"), next.Of("Two")));
     });
 
     [InstalledRetailFact]

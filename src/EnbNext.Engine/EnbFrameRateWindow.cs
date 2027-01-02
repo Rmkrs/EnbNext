@@ -5,15 +5,12 @@ namespace EnbNext.Engine;
 
 /// <summary>The rate of the frames (0x90 bytes, constructor 0053E970, vtable 00AEED2C; frameint.cpp 0053E970..0053F340): the first window of the main view, without a look of its own. It counts all the time; with "/fps" it writes the rate among the
 /// texts for those who made the game. <para>Left out: the memory (page 4 of the sclient's +0x14EC), which nothing in client.exe can bring up (only the constructor and "/fps" write that number, 0 and 1); the line of the log for each frame (0053F003,
-/// which only the log of a debug build takes). The bytes that are free (00926E60, GetAvailableTextureMem) are a fixed number here, <see cref="BytesFree"/>.</para> Managed with the other windows. Type: base +0x84, +0x90.</summary>
+/// which only the log of a debug build takes); the second line of "/fps", the bytes that are free (00926E60, GetAvailableTextureMem): OpenGL has no number for it, and with the memory of today's cards retail's runs over and is below 0.</para> Managed with the other windows. Type: base +0x84, +0x90.</summary>
 public sealed class EnbFrameRateWindow : EnbInterfaceWindow
 {
     /// <summary>00B790A4: frameint.cpp.</summary>
     private const uint File = 0x00B790A4;
     private const float NoLeast = 99.4f; // 42C6CCCD
-
-    /// <summary>Not measured, for OpenGL has no number for it: what retail shows with a card of much memory, 0xFE700000 in a signed number.</summary>
-    internal const int BytesFree = -26214400;
 
     /// <summary>+0x84: frames in a second, smoothed; +0x88 and +0x8C: the least and the most of it.</summary>
     internal float Rate84 { get; private set; }
@@ -40,14 +37,13 @@ public sealed class EnbFrameRateWindow : EnbInterfaceWindow
         if (Rate84 > Most8C) Most8C = Rate84;
     }
 
-    /// <summary>0053EEC0..0053EFB8 (raw): the two white lines, as one text. A station of Next's shows them too (<see cref="EnbStationView"/>).</summary>
+    /// <summary>0053EEC0..0053EFB8 (raw): the white line. A station of Next's shows them too (<see cref="EnbStationView"/>).</summary>
     internal static void Write(IEnbDebugTextObject texts, float rate)
     {
         Span<byte> line = stackalloc byte[0x80];
         line.Clear();
-        var text = new EnbCrtSnprintf(line, "FPS = %4.0f\n%d bytes free (AGP + Video)\n"u8); // 00B79110, 00B790EC
+        var text = new EnbCrtSnprintf(line, "FPS = %4.0f\n"u8); // 00B79110
         text.Float(rate);
-        text.Int(BytesFree);
         text.End();
         texts.AddText(line, 0xFFFFFFFF);
     }

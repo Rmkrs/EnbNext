@@ -143,7 +143,7 @@ internal sealed unsafe class EnbOwnFriends(EnbOwnDesk desk, EnbSClient client) :
         string add = Label("ADD_TSI28A", "Add New");
         double adds = WidthOf(add), cancels = WidthOf("Cancel");
         var box = new EnbUiRect(x, y, wide - adds - cancels - gap * 2, head);
-        Frame(EnbOwnFrameKind.Info, box);
+        SearchFrame(box);
         Place(Field, 0, box, "Type the name of the player to add.");
         string shown = _typed.WithCaret();
         Text(shown.Length > 0 ? shown : "Player name", new(box.X + 8 * u, y, box.Width - 16 * u, head), shown.Length > 0 ? Plain : Empty, text);
@@ -318,7 +318,7 @@ internal sealed unsafe class EnbOwnGuild : EnbOwnPage
         }
         double confirms = WidthOf("Confirm"), cancels = WidthOf("Cancel");
         var box = new EnbUiRect(x, y, wide - confirms - cancels - gap * 2, head);
-        Frame(EnbOwnFrameKind.Info, box);
+        SearchFrame(box);
         Place(Field, 0, box, EnbOwnWords.Tip(LineTips, "VALUE_BUTTON"));
         Text(Cut(_typed.WithCaret(), box.Width - 16 * u, text), new(box.X + 8 * u, y, box.Width - 16 * u, head), Plain, text);
         Button(EntryPress, EntryConfirm, "Confirm", new(box.Right + gap, y, confirms, head), text, EnbOwnWords.Tip(LineTips, "CONFIRM"));
@@ -371,6 +371,7 @@ internal sealed unsafe class EnbOwnGuildTexts(EnbOwnDesk desk, EnbOwnGuild guild
     private EnbUiRect _beside;
 
     public override string Name => "GuildTexts";
+    protected override bool IsGround(int part) => part == Back;
     private EnbGuildTextsWindow? Page => guild.Page?.TextsBC is { Open7C: true } page ? page : null;
     protected override bool Stands => Page is not null;
     protected override object? About => Page;
@@ -415,6 +416,7 @@ internal sealed unsafe class EnbOwnGuildQuestion(EnbOwnDesk desk, EnbSClient cli
     private int _seen;
 
     public override string Name => "GuildQuestion";
+    protected override bool HasSettings => false;
 
     /// <summary>The client's window with that question.</summary>
     internal EnbQuestionWindow? Theirs => client.ShownQuestion is { Open7C: true } question && question.Name18C.StartsWith("GUILD_"u8) ? question : null;
@@ -613,6 +615,7 @@ internal sealed unsafe class EnbOwnFound(EnbOwnDesk desk, EnbOwnFinder finder) :
     private EnbUiRect _beside;
 
     public override string Name => "FinderList";
+    protected override bool IsGround(int part) => part == Back;
     private EnbFoundPlayersWindow? Page => finder.Page?.FoundA8 is { Open7C: true } page ? page : null;
     protected override bool Stands => Page is not null;
     protected override object? About => Page;

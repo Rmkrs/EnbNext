@@ -41,9 +41,26 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
             try { read = there.Deserialize(_type); }
             catch (JsonException ex) { why = ex.Message; } // whole, but a value in it is not understood: it stays as it is, only changes go in
         if (read is null && Found != State.NotThere) Tell("read", why);
-        _last = read ?? nothing();
+        _last = read ?? Without();
         _from = NodeOf(_last);
         return _last;
+    }
+
+    /// <summary>What the client goes on with when the file has told nothing.</summary>
+    protected virtual T Without() => nothing();
+
+    /// <summary>A value with all its parts, each as the client has it while the file has none; null: there is no such part.</summary>
+    protected virtual T? Filled => null;
+
+    // A part that is null here and stands in the file was not read: of what the client has made of it since, only what differs from its beginning was changed.
+    private JsonNode? Before(JsonNode? mine, JsonNode? now)
+    {
+        if (_from is not JsonObject from || mine is not JsonObject all || now is not JsonObject there || Filled is not { } filled) return _from;
+        var parts = (JsonObject)NodeOf(filled)!;
+        var before = (JsonObject)from.DeepClone();
+        foreach (var (name, value) in all)
+            if (value is JsonObject && there[name] is JsonObject && before[name] is null && parts[name] is { } first) before[name] = first.DeepClone();
+        return before;
     }
 
     /// <summary>What this client has taken over from another one is no change of its own: it is not written, so what is there by then stays.</summary>
@@ -136,7 +153,7 @@ internal class EnbOwnFile<T>(string path, Func<T> nothing, Action<string> log, J
         var found = Look(InPlay, out var now, out string why);
         if (found == State.Held) throw new IOException(why);
         if (found == State.Damaged) File.Copy(_path, _path + Damaged, true); // perhaps the player can still make something of it
-        string text = (found == State.Whole ? Merge(_from, mine, now) : mine)!.ToJsonString(options);
+        string text = (found == State.Whole ? Merge(Before(mine, now), mine, now) : mine)!.ToJsonString(options);
         string unfinished = $"{_path}.{Guid.NewGuid():N}{Unfinished}";
         try
         {

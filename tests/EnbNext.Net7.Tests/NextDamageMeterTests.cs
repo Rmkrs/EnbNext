@@ -110,7 +110,7 @@ public sealed unsafe class NextDamageMeterTests : IDisposable
         body(both);
     });
 
-    private static readonly Dictionary<int, string> s_parts = new() { [EnbOwnDamageMeter.Period] = "period", [EnbOwnDamageMeter.Direction] = "direction", [EnbOwnDamageMeter.Scope] = "scope", [EnbOwnWindow.Body] = "title" };
+    private static readonly Dictionary<int, string> s_parts = new() { [EnbOwnDamageMeter.Period] = "period", [EnbOwnDamageMeter.Direction] = "direction", [EnbOwnDamageMeter.Scope] = "scope", [EnbOwnWindow.Body] = "title", [EnbOwnWindow.Gear] = "gear" };
 
     // The same place, the same places to click, the same frames, and in the Modern UI the same pictures and texts.
     private static void Same(Both both, string what)
@@ -212,6 +212,7 @@ public sealed unsafe class NextDamageMeterTests : IDisposable
             both.Frame(0);
             Assert.Equal((EnbOwnDamageMeter.Row, i), both.Window.Hover);
             Same(both, "kinds of " + i);
+            Assert.Equal(modern, both.Window.Hits.Any(static h => h.Part == EnbOwnWindow.Gear)); // only while the mouse is on it
             Assert.Equal(modern ? 2 : 3, both.Window.Elements.OfType<EnbOwnFrame>().Count());
             Assert.Equal(modern ? 0 : 1, both.Window.Elements.OfType<EnbOwnFrame>().Count(f => f.Shines));
         }
@@ -227,6 +228,12 @@ public sealed unsafe class NextDamageMeterTests : IDisposable
             both.Pair.Put(1, 0x1000);
             both.Move(new(1, 1));
             Same(both, "moved");
+            Assert.DoesNotContain(both.Window.Hits, static h => h.Part == EnbOwnWindow.Gear);
+            both.Move(both.Window.Hits.First(static h => h.Part == EnbOwnWindow.Body).Bounds.Center);
+            both.Click(both.Window.Hits.Single(static h => h.Part == EnbOwnWindow.Gear).Bounds.Center);
+            Assert.NotNull(both.Pair.Desk.Menu.TrackOf("Background"));
+            both.Pair.Desk.Menu.Close();
+            both.Move(new(1, 1));
             Assert.True(both.Pair.Kept.At.ContainsKey("Meter"));
         }
 

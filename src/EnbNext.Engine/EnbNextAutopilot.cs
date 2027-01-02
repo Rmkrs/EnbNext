@@ -73,6 +73,16 @@ public unsafe partial class EnbSClient
         return true;
     }
 
+    /// <summary>The same press for a way of the player's own, whose last point is the target.</summary>
+    public virtual bool? StartWarpAlong(IReadOnlyList<uint> way)
+    {
+        if (Mode != 0 || MainView1354 is not { Radar80: EnbRadarSystem radar } view) return false;
+        if (!radar.PrepareWarp()) return null;
+        radar.TakeWay(way);
+        BeginWarp(view);
+        return true;
+    }
+
     /// <summary>The same press while the ship warps: the warp ends.</summary>
     public virtual void StopWarp()
     {
@@ -99,6 +109,14 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
     /// <summary>After this time without a move of the ship the player is told; it waits on, for the server may still answer.</summary>
     public const uint StillTime = 20000;
     private const float Moved = 1f;
+    /// <summary>The server begins to charge a warp within 700 milliseconds and refuses one within 120. After this time without either the way was not taken.</summary>
+    public const uint AnswerTime = 3000;
+    /// <summary>All navs of a sector come within 700 milliseconds.</summary>
+    public const uint NavTime = 2000;
+    /// <summary>A warp takes its energy when it begins to charge: a fifth of what the ship can have, in 1 of 106 a quarter, in some less. This much is enough.</summary>
+    public const float WarpEnergy = .3f;
+    /// <summary>It comes back at 1.3 to 2.8 percent in a second. Who has not enough after this time does not get it.</summary>
+    public const uint EnergyTime = 60000;
 
     private readonly EnbSClient _client;
     private readonly EnbNextRoutes _routes;
@@ -120,9 +138,32 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
     public Func<EnbRouteWormhole, bool>? OpenWormhole { get; set; }
     /// <summary>True: it waits (for the player's other clients, behind a wormhole).</summary>
     public Func<bool>? Waits { get; set; }
+    /// <summary>Who flies along and has not the energy for a warp yet; null: none.</summary>
+    public Func<string?>? ShortOfEnergy { get; set; }
 
     /// <summary>The player pressed the button of the warp (false) or the key "Stop" (true) while this pilot is off. True: the group flies by the pilot of another client of his, which has been told.</summary>
     public Func<bool, bool>? PressedOnTheWay { get; set; }
+
+    /// <summary>The player's saved routes; null: there are none.</summary>
+    public EnbNextSavedRoutes? SavedRoutes { get; init; }
+    /// <summary>The player's option: a saved route that leads from where the ship has come in to the gate goes before the client's own way.</summary>
+    public bool PrefersSavedRoutes { get; set; } = true;
+    public Action<string>? Log { get; set; }
+
+    // What is left of the saved route in this sector, the gate behind it, and its name. After a stop the rest is flown.
+    private readonly List<uint> _own = [];
+    private uint _ownGate, _cameAt;
+    private string _ownName = "";
+    private int _ownAt;
+    // It was sent and nothing is heard of it yet; it is flown; the server did not take it, so it is not tried again in this sector.
+    private bool _ownAsked, _ownFlies, _ownRefused, _saidUnknown;
+    // A warp was sent and has not begun; the server refused it for want of energy, and it is sent again with this much (0: it was not); since when it waits for that (0: it does not), and for whom it has said so ("": the ship itself).
+    private bool _isSent;
+    // That warp goes over a way of the kind the player has chosen on the map, and nothing is heard of it yet.
+    private bool _planAsked;
+    private float _needed;
+    private uint _lacksSince;
+    private string? _saidLacks;
 
     public bool IsOn => _phase != Phase.Off;
     /// <summary>It is about to leave the sector: the gate has the ship, or the wormhole is asked for.</summary>
@@ -166,6 +207,11 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
         (_destination, _gate, _sector, _avatar) = (_routes.Destination!.Value, _routes.Gate ?? 0, _routes.CurrentSector()!.Value, _client.AvatarId);
         StopReason = null;
         _waited = false;
+        if (PrefersSavedRoutes) SavedRoutes?.Book.Look?.Invoke();
+        (_cameAt, _ownAsked, _ownFlies, _ownRefused, _saidUnknown) = (_client.FrameTime, false, false, false, false);
+        ForgetEnergy();
+        _planAsked = false;
+        _client.OwnWarpPlan?.Begin();
         Go(Phase.Select);
         return true;
     }
@@ -185,6 +231,7 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
         words ??= WordsOf(reason);
         _phase = Phase.Off;
         StopReason = reason;
+        (_ownAsked, _planAsked) = (false, false); // the rest stays until another warp begins
         if (words.Length > 0) _client.SayPlain(0x13, "Autopilot stopped: " + words);
     }
 
@@ -245,7 +292,143 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
     void IEnbOwnPilot.ServerSaid(int kind, ReadOnlySpan<byte> text)
     {
         if (_waited) return; // behind a jump, for the others: none of it is about a step of this pilot
+        if (_phase == Phase.Warp && _isSent && kind == 17 && text.IndexOf("warp"u8) >= 0)
+        {
+            // Without energy the client's own way would be refused as well. The same warp again when there is enough; refused with nearly all of it, or not known: it waits for the player.
+            if (text.IndexOf("energy"u8) >= 0)
+            {
+                (_isSent, _ownAsked, _planAsked) = (false, false, false);
+                float now = FindEnergy();
+                if (now is < 0f or > .75f) return;
+                _needed = Math.Max(WarpEnergy, now + .2f);
+                Go(Phase.Selected);
+            }
+            else if (_ownAsked) LeaveOwnWay("refused");
+            else if (_planAsked) LeavePlan("refused");
+            return;
+        }
+        if (_lacksSince != 0 && _phase == Phase.Selected) return; // it only waits, so none of it is about a step of this pilot
+
         if (kind is 17 or 18 or 19 or 21 && _phase is Phase.Select or Phase.Selected or Phase.Gate or Phase.Wormhole) Stop(System.Text.Encoding.Latin1.GetString(text));
+    }
+
+    // ---- the player's own way through the sector
+
+    /// <summary>The server says which point of the warp the ship heads for now, counted from 0; none: the warp is over.</summary>
+    internal void Passed(uint index)
+    {
+        if (!_ownAsked && !_ownFlies || (int)index <= _ownAt) return;
+        (_ownAsked, _ownFlies) = (false, true);
+        _own.RemoveRange(0, Math.Min((int)index - _ownAt, Math.Max(0, _own.Count - 1)));
+        _ownAt = (int)index;
+    }
+
+    // True: there is one, in _own. Null: one of its navs is not there yet and may still come. Only who flies is asked what he knows: those who fly along in his formation need to know none of them.
+    private bool? FindOwnWay()
+    {
+        if (SavedRoutes is not { } saved || !PrefersSavedRoutes || _ownRefused) return false;
+        if (saved.FindWay(_sector, _gate) is { } way)
+        {
+            if (way.IsKnown)
+            {
+                _own.Clear();
+                _own.AddRange(way.Ids);
+                (_ownGate, _ownName) = (_gate, way.Route.Name);
+                return _own.Count > 1; // the gate alone is the client's own way
+            }
+
+            if (_client.FrameTime - _cameAt < NavTime) return null;
+            if (!_saidUnknown) _client.SayPlain(0x13, "Autopilot: your route \"" + way.Route.Name + "\" has a nav this character does not know yet. Taking the game's own way.");
+            _saidUnknown = true;
+            return false;
+        }
+
+        return _own.Count > 1 && _ownGate == _gate && saved.CanGoOn(_own);
+    }
+
+    private void StartWarp()
+    {
+        if (LacksEnergy() || !IsOn) return;
+        bool? own = FindOwnWay();
+        if (own == null) return;
+        switch (own == true ? _client.StartWarpAlong(_own) : _client.StartWarp())
+        {
+            case true:
+                Go(Phase.Warp);
+                _isSent = true;
+                (_ownAsked, _ownFlies, _ownAt) = (own == true, false, 0);
+                _planAsked = own != true && _client.OwnWarpPlan?.IsSent == true;
+                if (own != true) break;
+                _client.SayPlain(0x13, "Autopilot: flying your route \"" + _ownName + "\".");
+                Log?.Invoke($"Autopilot: a saved route, {_own.Count} points sent");
+                break;
+            case false: Stop("Warp route unavailable"); break;
+        }
+    }
+
+    private float FindEnergy()
+        => _client.GetPlayerObject() is { AuxDataTree: not null } ship && EnbShipHealthGauges.TryGetFraction(ship.AuxDataTree, EnbAuxDataNames.EnergyPercent, _client.FrameTime, out float part) && float.IsFinite(part) ? part : -1f;
+
+    private void ForgetEnergy() => (_isSent, _needed, _lacksSince, _saidLacks) = (false, 0f, 0, null);
+
+    // Before each warp: whether those who fly along have the energy for it, and after a refusal the ship itself. It says for whom it waits, once for each, and does not wait for ever.
+    private bool LacksEnergy()
+    {
+        string? who = _needed > 0f && FindEnergy() < _needed ? "" : ShortOfEnergy?.Invoke();
+        if (who == null)
+        {
+            (_lacksSince, _saidLacks) = (0, null);
+            return false;
+        }
+
+        uint now = _client.FrameTime;
+        if (_lacksSince == 0) _lacksSince = Math.Max(1, now);
+        (_stillSince, _hasSaid) = (now, false); // it is known why the ship stays
+        string name = who.Length == 0 ? "your ship" : who;
+        if (now - _lacksSince > EnergyTime) Stop("Out of energy", name + " does not get enough energy for the warp.");
+        else if (_saidLacks != who)
+        {
+            _saidLacks = who;
+            _client.SayPlain(0x13, "Autopilot waits: " + name + " has not enough energy for the warp yet.");
+        }
+
+        return true;
+    }
+
+    // The rest is only for the stay in the sector in which it was flown, and only until another warp begins, with the pilot on or off.
+    private void LookAtTheRest()
+    {
+        if (_own.Count == 0) return;
+        if (_client.IsLoading || _client.IsInAvatarPresentation || _client.Mode != 0)
+        {
+            _own.Clear();
+            return;
+        }
+
+        var ship = FindShip();
+        if (ship == null) return;
+        if (!InWarp(ship)) _ownFlies = false;
+        else if (!_ownAsked && !_ownFlies) _own.Clear();
+    }
+
+    // The warp does not begin: once the client's own way. Nothing is sent a second time as long as the first could still begin.
+    private void LeaveOwnWay(string why)
+    {
+        (_ownAsked, _ownRefused) = (false, true);
+        _own.Clear();
+        _client.SayPlain(0x13, "Autopilot: the server did not take your route \"" + _ownName + "\". Taking the game's own way.");
+        Log?.Invoke("Autopilot: a saved route was not taken: " + why);
+        Go(Phase.Select);
+    }
+
+    // The same for a way of the kind the player has chosen on the map.
+    private void LeavePlan(string why)
+    {
+        _planAsked = false;
+        var plan = _client.OwnWarpPlan!;
+        if (plan.Leave()) _client.SayPlain(0x13, "Autopilot: the server did not take the \"" + EnbWarpPlanner.Names[(int)plan.Kind] + "\" route. Taking the game's own way.");
+        Log?.Invoke("Autopilot: a picked route was not taken: " + why);
+        Go(Phase.Select);
     }
 
     private void Go(Phase phase)
@@ -273,6 +456,7 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
     /// <summary>Once a frame, behind <see cref="EnbNextRoutes.Step"/>.</summary>
     public void Step()
     {
+        LookAtTheRest();
         if (!IsOn) return;
         if (_client.IsConnectionLost) { Stop("Session ended"); return; }
         if (!IsAllowed || _routes.Destination != _destination || _avatar != _client.AvatarId || _routes.Restriction.Length > 0) { Stop("Route or character changed"); return; }
@@ -291,6 +475,11 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
         if (here != _sector)
         {
             (_sector, _gate) = (here, 0);
+            if (PrefersSavedRoutes) SavedRoutes?.Book.Look?.Invoke();
+            _own.Clear();
+            (_cameAt, _ownAsked, _ownFlies, _ownRefused, _saidUnknown) = (_client.FrameTime, false, false, false, false);
+            ForgetEnergy();
+            _planAsked = false;
             Go(Phase.Select);
         }
         if (_phase != Phase.Wormhole) LookAtTheShip(); // a wormhole has a time of its own
@@ -323,7 +512,26 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
         }
         if (_phase == Phase.Warp && WarpState(ship) is 4 or 5 or 6 or 7 or 9 or 10 or 11) { Stop("Warp interrupted"); return; }
         // During the warp the server takes the points of the way as targets; the gate again behind it.
-        if (InWarp(ship)) return;
+        if (InWarp(ship))
+        {
+            ForgetEnergy();
+            _planAsked = false;
+            if (_ownAsked) (_ownAsked, _ownFlies) = (false, true);
+            return;
+        }
+
+        if (_ownAsked)
+        {
+            if (_client.FrameTime - _since > AnswerTime && WarpState(ship) is 0 or -1) LeaveOwnWay("no answer");
+            return;
+        }
+
+        if (_planAsked)
+        {
+            if (_client.FrameTime - _since > AnswerTime && WarpState(ship) is 0 or -1) LeavePlan("no answer");
+            return;
+        }
+
         if (_client.GetMainViewTarget()?.ObjectId != gate)
         {
             if (_phase == Phase.Warp && _client.Targeting12A4?.IsPending10 != true) Target(); // once, until the server has answered
@@ -336,11 +544,7 @@ public sealed unsafe class EnbNextAutopilot : IEnbAutopilot
             return;
         }
         if (_phase != Phase.Selected || !CanWarp(ship)) return;
-        switch (_client.StartWarp())
-        {
-            case true: Go(Phase.Warp); break;
-            case false: Stop("Warp route unavailable"); break;
-        }
+        StartWarp();
     }
 
     private void Target()

@@ -210,6 +210,7 @@ internal sealed class NextMultiboxFile(string folder, Action<string> log) : IDis
     {
         ShortcutButtons = Math.Clamp(its.ShortcutButtons, 0, 12), EncounterPauseSeconds = Math.Clamp(its.EncounterPauseSeconds, 1, 60),
         AutoFormation = Math.Clamp(its.AutoFormation, 0, 3), StationFollowDistance = Math.Clamp(its.StationFollowDistance, 1, 30),
+        ReactorMessagePercent = its.ReactorMessageLevel,
     };
 
     // An old file has only "Show damage meter", which was the one switch then.

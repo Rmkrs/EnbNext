@@ -290,7 +290,7 @@ public sealed unsafe class EnbCargoWindow : EnbInventoryWindow
     /// nothing.</summary>
     private void SortItems(bool reverse)
     {
-        if (Client40?.OptionsManager is not { } options) return;
+        if (Client40?.OptionsManager is not { } options || Client40.GetSClient()?.OwnLocks?.RefusesToSort(InventoryC0) == true) return;
         if (reverse) ReverseF8 = !ReverseF8;
         else SortF4 = (SortF4 + 1) % 3;
         SendSort(Client40, options, 1, SortF4, ReverseF8, ReverseF8 ? "Reverse Sorting Cargo by %s\0"u8 : "Sorting Cargo by %s\0"u8);

@@ -140,7 +140,7 @@ public sealed unsafe class NextKeysTests : IDisposable
             own += mine.Count(m => EnbNextControls.IsNext(m.Split('|')[0]));
         }
 
-        Assert.Equal(modern ? EnbNextControls.Definitions.Length : 2, own);
+        Assert.Equal(modern ? EnbNextControls.Definitions.Length : 11, own);
         list.Destruct();
     }
 

@@ -112,6 +112,7 @@ public sealed unsafe class EnbOptionFontsWindow : EnbOptionPage
         }
 
         Span<byte> room = stackalloc byte[0x40];
+        float line = LineOf(Model84!);
         for (int i = 0; i < Sliders; i++)
         {
             var text = texts.Get(Named(string.Create(CultureInfo.InvariantCulture, $"slider_text_opt_font_{i:00}"), room), Model84); // 00B83350
@@ -119,6 +120,7 @@ public sealed unsafe class EnbOptionFontsWindow : EnbOptionPage
             _textsDC[i] = text;
             var slider = _slidersB4[i] = AddSlider(i + FirstSlider, false);
             slider.Attach(Model84, true, i);
+            WheelOnItsLine(slider, Model84!, line);
             _tracksC8[i] = Model84!.GetSubObjectByName(string.Create(CultureInfo.InvariantCulture, $"track{i:00}")); // 00B83344
             Show(i, true);
         }

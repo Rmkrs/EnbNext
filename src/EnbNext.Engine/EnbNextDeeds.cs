@@ -9,6 +9,8 @@ public interface IEnbOwnDeeds
     void FiredAll();
     /// <summary>He pressed that button of the scanner for this target, and nothing went out yet. True: it is held back, and pressed again later (<see cref="EnbSClient.UseVerbQuietly"/>).</summary>
     bool Holds(uint target, uint verb);
+    /// <summary>He steers the ship, or sets its speed.</summary>
+    void Steered() { }
     /// <summary>He goes to his ship and leaves the station.</summary>
     void Launched();
 }

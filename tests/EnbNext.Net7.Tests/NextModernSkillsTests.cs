@@ -57,7 +57,7 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
         {
             Pair = pair;
             Person = new(pair.Desk, World) { Tracked = _here, OpenWiki = Wiki.Add };
-            if (!levels) Person.Skills.ShowsLevels = false; // the earlier client's window does not have them
+            if (!levels) Person.Skills.ShowsPerson = false; // the earlier client's window does not have them
             Person.Follow();
             pair.Desk.Followers.Add(Person.Skills);
             pair.Desk.Followers.Add(Person.Missions);
@@ -402,7 +402,7 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
             }
 
             if (random.Next(4) == 0) Update();
-            var hits = both.Skills.Hits.Where(h => h.Part != EnbOwnWindow.CloseButton && h.Part != EnbOwnWindow.Body).ToArray();
+            var hits = both.Skills.Hits.Where(h => h.Part != EnbOwnWindow.CloseButton && h.Part != EnbOwnWindow.Gear && h.Part != EnbOwnWindow.Body).ToArray();
             // The button more often than one of some hundred places.
             var hit = random.Next(3) == 0 && hits.Any(h => h.Part == EnbOwnSkills.Upgrade) ? hits.Single(h => h.Part == EnbOwnSkills.Upgrade) : hits[random.Next(hits.Length)];
             both.Point(both.Skills, hit.Part, hit.Index);
@@ -476,7 +476,7 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
         finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
     });
 
-    /// <summary>The level of the player stands beside his points, and follows the server; the window is made wide enough for both. Nothing else of it is another then.</summary>
+    /// <summary>The level of the player and what it is made of stand at the top, each once, and follow the server; at the bottom are his points alone.</summary>
     [InstalledRetailTheory(windowsOnly: true)]
     [InlineData(1)]
     [InlineData(1.5)]
@@ -488,8 +488,6 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
         const System.Reflection.BindingFlags Own = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
         (string Text, EnbUiRect At, float Size, EnbRgb Colour)[] Texts() => [.. both.Skills.Elements.OfType<EnbInterfaceTextElement>().Where(e => e.TextStorage.Texture is { } own && ReferenceEquals(own, e.Texture)).Select(e => (new string((char[])typeof(EnbModernTextSlot).GetField("_text", Own)!.GetValue(e.TextStorage)!, 0, (int)typeof(EnbModernTextSlot).GetField("_length", Own)!.GetValue(e.TextStorage)!), e.Bounds, e.TextStorage.Size, e.TextStorage.Color))];
         // A new player is at level 0, and sees that.
-        string[] before = [.. Texts().Select(e => e.Text).SkipLast(4)];
-        Assert.Equal(["Skill points available: ", "12"], before[^2..]);
         var rpg = both.World.Rpg;
         foreach (var (combat, explore, trade) in new[] { (0, 0, 0), (0, 3, 0), (12, 10, 9), (12, 10, 10), (50, 50, 50) })
         {
@@ -497,15 +495,14 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
             EnbItemsTestWorld.Set(&rpg->ExploreLevel, explore);
             EnbItemsTestWorld.Set(&rpg->TradeLevel, trade);
             both.Pair.Frame();
-            string[] words = [$"Level {combat + explore + trade}:", $"Combat {combat}", $"Exploration {explore}", $"Trade {trade}"];
-            Assert.Equal([.. before, .. words], Texts().Select(e => e.Text.TrimEnd()).Zip(before.Concat(words), static (now, wanted) => now == wanted.TrimEnd() ? wanted : now));
-            var line = Texts()[^6..];
-            Assert.All(line, e => Assert.Equal((line[0].At.Y, line[0].At.Height, line[0].Size), (e.At.Y, e.At.Height, e.Size)));
-            // All whole, beside each other and in the window; the levels in the colours of the bars at the bottom of the screen, the number of the points in its own.
-            Assert.True(line[0].At.X >= both.Skills.Bounds.X && line[1].At.Right + 10 < line[2].At.X && line[5].At.Right <= both.Skills.Bounds.Right, $"{line[1].At} {line[2].At} {both.Skills.Bounds}");
-            for (int i = 1; i < 6; i++) Assert.True(line[i].At.X > line[i - 1].At.X && line[i].At.X >= line[i - 1].At.Right - 8, $"{i}: {line[i - 1].At} {line[i].At}");
-            Assert.Equal(EnbOwnExperience.Colours, line[3..].Select(static e => e.Colour));
-            Assert.Equal(6, line.Select(static e => e.Colour).Distinct().Count());
+            var all = Texts();
+            double row = both.Skills.Hits.First(static h => h.Part == EnbOwnSkills.Row).Bounds.Y;
+            string[] words = [$"Level {combat + explore + trade}", $"Combat {combat}", $"Exploration {explore}", $"Trade {trade}"];
+            var line = words.Select(w => Assert.Single(all, e => e.Text == w)).ToArray();
+            Assert.All(line, e => Assert.True(e.At.Bottom < row && e.At.X > both.Skills.Bounds.X && e.At.Right < both.Skills.Bounds.Right, $"{e.Text} {e.At}"));
+            Assert.Equal(EnbOwnExperience.Colours, line[1..].Select(static e => e.Colour));
+            Assert.Equal(["Skill points available: ", "12"], all[^2..].Select(static e => e.Text));
+            Assert.NotEqual(all[^2].Colour, all[^1].Colour);
         }
 
         for (int i = 0; i < 5; i++) both.Pair.Frame();
@@ -513,6 +510,126 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
         for (int i = 0; i < 5; i++) both.Pair.Frame();
         Assert.Equal(laidOut, both.Skills.Layouts);
     }, scale, levels: true);
+
+    /// <summary>Where he is registered stands on a line of its own under the head, as the server says it, and not at all before it has; what is too long is cut, and the tooltip has all of it. The window is one line higher for it and no wider.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(1)]
+    [InlineData(1.5)]
+    public void WhereHeIsRegistered(double scale) => With(both =>
+    {
+        both.Say(1, 4, 1, 9, costs: 2);
+        both.Points(12);
+        both.OpenSkills();
+        const System.Reflection.BindingFlags Own = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        (string Text, EnbUiRect At)[] Texts() => [.. both.Skills.Elements.OfType<EnbInterfaceTextElement>().Where(e => e.TextStorage.Texture is { } own && ReferenceEquals(own, e.Texture)).Select(e => (new string((char[])typeof(EnbModernTextSlot).GetField("_text", Own)!.GetValue(e.TextStorage)!, 0, (int)typeof(EnbModernTextSlot).GetField("_length", Own)!.GetValue(e.TextStorage)!), e.Bounds))];
+        Assert.DoesNotContain(Texts(), static t => t.Text.StartsWith("Registered", StringComparison.Ordinal));
+        var tree = (EnbLocalPlayerAuxData*)both.World.Tree;
+        var before = both.Skills.Bounds;
+        foreach (var (station, sector, said) in new[] { ("Friendship 7", "Glenn", "Friendship 7, Glenn"), ("Net-7 SOL", "", "Net-7 SOL"), ("A station with a name that is longer than any other station", "A sector with a name that is as long as that", "A station with a name that is longer than any other station, A sector with a name that is as long as that") })
+        {
+            EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbase, station);
+            EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbaseSector, sector);
+            both.Pair.Frame();
+            var all = Texts();
+            var label = Assert.Single(all, static t => t.Text == "Registered at: ");
+            var line = Assert.Single(all, t => t != label && Math.Abs(t.At.Center.Y - label.At.Center.Y) < 3);
+            bool isCut = line.Text != said;
+            Assert.Equal(station.Length > 20, isCut);
+            Assert.True(!isCut || line.Text[^1] == '\u2026' && said.StartsWith(line.Text[..^1], StringComparison.Ordinal), line.Text);
+            var (rows, window) = (both.Skills.Hits.First(static h => h.Part == EnbOwnSkills.Row).Bounds, both.Skills.Bounds);
+            var bars = both.Skills.Hits.Where(static h => h.Part == EnbOwnSkills.Learning).ToArray();
+            Assert.True(line.At.X > label.At.X && line.At.Right < window.Right && label.At.Bottom <= rows.Y + 2 && bars.All(b => b.Bounds.Bottom <= label.At.Y + 4), $"{line} {label} {rows} {window}");
+            Assert.Equal((before.Width, 22 * both.Pair.Desk.Unit), (window.Width, Math.Round(window.Height - before.Height, 6)));
+            Assert.Equal(isCut ? [said] : [], both.Skills.Hits.Where(static h => h.Part == EnbOwnSkills.Station).Select(static h => h.Tip));
+        }
+
+        int laidOut = both.Skills.Layouts;
+        for (int i = 0; i < 5; i++) both.Pair.Frame();
+        Assert.Equal(laidOut, both.Skills.Layouts);
+        EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbase, "");
+        EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbaseSector, "");
+    }, scale, levels: true);
+
+    /// <summary>At the top stand his face, his name, race and profession and level, and the three bars, which say what those at the bottom of the screen say. It is there only while the window is, and a quiet frame lays nothing out.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(1)]
+    [InlineData(1.5)]
+    public void TheTopSaysWhoHeIs(double scale) => With(both =>
+    {
+        both.World.PlayerId112C = 7;
+        var person = both.World.People[7] = EnbSkillPageTests.Person(1, 2, "Jenna");
+        both.Kind(1, 2);
+        both.Say(1, 4, 1, 9, costs: 2);
+        EnbItemsTestWorld.Set(&both.World.Rpg->ExploreLevel, 37);
+        EnbItemsTestWorld.Set(&both.World.Rpg->ExploreExp, .31f);
+        int held = person.RefCount;
+        both.OpenSkills();
+        var skills = both.Skills;
+        var face = Assert.Single(skills.Elements.OfType<EnbOwnView>());
+        var bars = skills.Elements.OfType<EnbOwnModel>().ToArray();
+        Assert.Equal([0f, .31f, 0f], bars.Select(static b => b.Filled));
+        double rows = skills.Hits.First(static h => h.Part == EnbOwnSkills.Row).Bounds.Y;
+        Assert.All(bars.Select(static b => b.Bounds).Append(face.Bounds), at => Assert.True(at.Y > skills.Bounds.Y && at.Bottom < rows && at.X > skills.Bounds.X && at.Right < skills.Bounds.Right, $"{at} in {skills.Bounds}"));
+        var row = new EnbOwnExperience(both.Pair.Desk, () => both.World);
+        Assert.True(row.Open());
+        both.Frame();
+        for (int i = 0; i < 3; i++)
+        {
+            both.Point(skills, EnbOwnSkills.Learning, i);
+            string? here = skills.Tip;
+            Assert.StartsWith(i == 1 ? "Exploration level 37\n" : i == 0 ? "Combat level 0\n" : "Trade level 0\n", here);
+            both.Point(row, EnbOwnExperience.Kind, i);
+            Assert.Equal(here, row.Tip);
+        }
+
+        row.Close();
+        both.Pair.Point(new(1, 1));
+        for (int i = 0; i < 5; i++) both.Pair.Frame();
+        int laidOut = skills.Layouts;
+        for (int i = 0; i < 5; i++) both.Pair.Frame();
+        Assert.Equal(laidOut, skills.Layouts);
+        skills.Close();
+        Assert.Equal(held, person.RefCount);
+        both.World.People.Clear();
+        both.World.PlayerId112C = 0;
+        person.ReleaseRef();
+    }, scale, levels: true);
+
+    /// <summary>On the smallest screen, with the most skills a player can have, the window is whole: the room around the top gives way, and nothing of it gets smaller.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void OnTheSmallestScreenItIsWhole() => With(both =>
+    {
+        const uint Kind = 5;
+        both.Kind((int)Kind / 3, (int)Kind % 3);
+        for (int i = 0; i < EnbSkillNames.Count; i++) if (EnbSkillNames.GetMostLevel(i, Kind) is > 0 and var most) both.Say(i, 4, 1, most, costs: 2);
+        both.World.PlayerId112C = 7;
+        var person = both.World.People[7] = EnbSkillPageTests.Person(1, 2, "Jenna");
+        both.Person.Toggle(both.Skills);
+        both.Frame();
+        var skills = both.Skills;
+        Assert.Equal(480, both.Pair.Desk.Size.Height);
+        Assert.Equal(19, skills.Hits.Count(static h => h.Part == EnbOwnSkills.Row));
+        Assert.True(skills.Bounds.Y >= 0 && skills.Bounds.Bottom <= 480, skills.Bounds.ToString());
+        double unit = both.Pair.Desk.Unit;
+        Assert.Equal(56 * unit, Assert.Single(skills.Elements.OfType<EnbOwnView>()).Bounds.Height, 1);
+        // There is no line for the station: it stands beside the points.
+        var tree = (EnbLocalPlayerAuxData*)both.World.Tree;
+        var without = skills.Bounds;
+        EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbase, "A station with a name that is longer than any other station");
+        both.Frame();
+        Assert.Equal(without, skills.Bounds);
+        var station = Assert.Single(skills.Hits, static h => h.Part == EnbOwnSkills.Station);
+        Assert.True(station.Bounds.Y >= skills.Hits.Last(static h => h.Part == EnbOwnSkills.Row).Bounds.Bottom && station.Bounds.Right <= without.Right, station.ToString());
+        EnbAnalyzeWindowTests.SetText(&tree->RegistrationStarbase, "");
+        both.Frame();
+        var rows = skills.Hits.Where(static h => h.Part == EnbOwnSkills.Row).Select(static h => h.Bounds).ToArray();
+        Assert.All(rows, r => Assert.Equal(Math.Round(26 * unit), r.Height));
+        Assert.All(skills.Hits.Where(static h => h.Part == EnbOwnSkills.Learning), h => Assert.True(h.Bounds.Bottom <= rows[0].Y + 1, $"{h.Bounds} {rows[0]}"));
+        skills.Close();
+        both.World.People.Clear();
+        both.World.PlayerId112C = 0;
+        person.ReleaseRef();
+    }, 1.6, levels: true);
 
     [InstalledRetailFact(windowsOnly: true)]
     public void AnotherSkillUnderAHeldButtonIsNotTrained() => With(both =>
@@ -627,7 +744,7 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
             both.World.Now += (uint)random.Next(3000);
             if (random.Next(4) == 0) Give(both, random, random.Next(8));
             both.Frame();
-            var hits = both.Missions.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Body or EnbOwnMissions.Wiki)).ToArray();
+            var hits = both.Missions.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Gear or EnbOwnWindow.Body or EnbOwnMissions.Wiki)).ToArray();
             if (hits.Length == 0) continue;
             var others = hits.Where(h => h.Part != EnbOwnMissions.Row).ToArray();
             var hit = others.Length > 0 && random.Next(4) != 0 ? others[random.Next(others.Length)] : hits[random.Next(hits.Length)];
@@ -766,6 +883,58 @@ public sealed unsafe class NextModernSkillsTests : IDisposable
         Assert.Null(windows.OwnCharacter);
         Assert.False(both.Missions.IsOpen);
         both.Person.Follow();
+    });
+
+    /// <summary>The right button on a line of the missions does what "Track" and "Untrack" do, and the line shows it; the text beside the list stays as it is. Nothing of a mission that is over, and nothing at all without the tracker.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ARightClickTracksAMission() => With(both =>
+    {
+        for (int i = 0; i < 3; i++) both.Give(i, 700 + i, "Mission " + i, 5 - i, steps: "Go");
+        both.End(2, 1);
+        both.OpenMissions();
+        var tracked = both.Person.Tracked!;
+        string TipOf(int mission) => both.Missions.Hits.Single(h => h.Part == EnbOwnMissions.Row && h.Index == mission).Tip!;
+        int Things()
+        {
+            both.Pair.Point(new(1, 1)); // no light on a line
+            both.Frame();
+            return both.Missions.Elements.Count();
+        }
+
+        both.Point(both.Missions, EnbOwnMissions.Row, 700);
+        both.Frame();
+        int plain = Things();
+        Assert.EndsWith("\nRight-click to track", TipOf(700));
+        both.Pair.Sounds.Clear();
+        both.On(both.Missions, EnbOwnMissions.Row, 700, 2);
+        both.Frame();
+        Assert.Equal((true, false, -1), (tracked.IsTracked(700), tracked.IsTracked(701), both.Missions.Chosen));
+        Assert.Equal(["TextClick03.wav"], both.Pair.Sounds);
+        Assert.EndsWith("\nRight-click to stop tracking", TipOf(700));
+        Assert.Equal(plain + 1, Things()); // its sign
+        both.On(both.Missions, EnbOwnMissions.Row, 700, 2);
+        both.Frame();
+        Assert.False(tracked.IsTracked(700));
+        Assert.Equal(plain, Things());
+
+        // Another one while the first is read, and tracked from elsewhere.
+        both.On(both.Missions, EnbOwnMissions.Row, 700);
+        both.On(both.Missions, EnbOwnMissions.Row, 701, 2);
+        Assert.Equal((700, true), (both.Missions.Chosen, tracked.IsTracked(701)));
+        tracked.Toggle(701);
+        both.Frame();
+        Assert.EndsWith("\nRight-click to track", TipOf(701));
+
+        both.Pair.Sounds.Clear();
+        both.On(both.Missions, EnbOwnMissions.Row, 702, 2);
+        Assert.False(tracked.IsTracked(702));
+        Assert.EndsWith("\nClick for details", TipOf(702));
+        both.Person.Tracked = null;
+        both.Frame();
+        both.On(both.Missions, EnbOwnMissions.Row, 700, 2);
+        Assert.False(tracked.IsTracked(700));
+        Assert.EndsWith("\nClick for details", TipOf(700));
+        Assert.Empty(both.Pair.Sounds);
     });
 
     [InstalledRetailFact(windowsOnly: true)]

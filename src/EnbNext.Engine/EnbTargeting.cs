@@ -201,6 +201,7 @@ public sealed unsafe partial class EnbTargeting
                 continue;
             }
             if (!obj.CanBeTargeted() || !(_isStrictStep ? IsAlike(obj) : Filter08 == EnbTargetKinds.None || (GetKinds(obj) & Filter08) == Filter08)) continue;
+            if ((_client04 as EnbSClient)?.OwnLabels?.HidesEverywhere(obj) == true) continue; // Not in the original client
             found.Append(new Candidate { Object = obj.Address, Distance = EnbClientDistance.BetweenSurfacesSquared(player, obj) });
         }
         Sort(found.First, found.Last);

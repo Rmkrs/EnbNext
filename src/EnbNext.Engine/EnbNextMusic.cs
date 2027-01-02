@@ -17,7 +17,7 @@ internal sealed unsafe class EnbNextMusic
     /// <summary>So many pieces "Previous" can go back.</summary>
     internal const int Remembered = 50;
 
-    private const string OwnName = "enbnext-music-";
+    private const string OwnName = "enbnext-music-", RadioName = "enbnext-radio-";
     private static readonly string[] s_kinds = ["Wander", "Combat", "Planet", "Starbase", "Stargate"];
 
     private readonly Func<EnbMusicManager?> _music;
@@ -33,6 +33,13 @@ internal sealed unsafe class EnbNextMusic
     private OwnFiles? _files;
     private int _races, _race = -1;
     private bool _changed;
+    private IEnbRadioReceiver? _radio;
+
+    /// <summary>Who receives a radio station: made with the first one the player chooses.</summary>
+    internal Func<IEnbRadioReceiver>? MakeRadio;
+
+    /// <summary>The station in place of the music of the game; null: there is none.</summary>
+    internal EnbRadioNow? Station => Player.Station is null ? null : Player.Radio;
 
     /// <summary>What the window shows and asks for.</summary>
     public EnbMusicPlayer Player { get; } = new() { RescanRequested = false };
@@ -44,7 +51,9 @@ internal sealed unsafe class EnbNextMusic
     /// <summary>Once a frame behind the client's.</summary>
     public void Step()
     {
-        if (_music() is not { } manager)
+        var there = _music();
+        StepRadio(there is not null);
+        if (there is not { } manager)
         {
             _manager = null;
             (Player.Current, Player.Category, Player.Position, Player.Duration) = (null, "", 0, 0);
@@ -59,6 +68,27 @@ internal sealed unsafe class EnbNextMusic
         if (_manager != manager) (_manager, manager.Own, _changed) = (manager, this, _changed || ChoosesAny());
         Publish(manager);
     }
+
+    // Whoever makes a pause leaves the station, and comes back to what it sends then.
+    private void StepRadio(bool there)
+    {
+        string? address = there && !Player.Paused ? Player.Station?.Address : null;
+        bool again = Player.Again;
+        Player.Again = false;
+        if (_radio is null)
+        {
+            if (address is null || MakeRadio is null) return;
+            _radio = MakeRadio();
+            Files().Radio = _radio.Sound;
+        }
+
+        if (again && _radio.Now.State is EnbRadioState.Waiting or EnbRadioState.Refused) _radio.Tune(null);
+        _radio.Tune(address);
+        Player.Radio = _radio.Now;
+    }
+
+    /// <summary>The sound of the station, as the sound engine finds it.</summary>
+    internal static string NameOf(EnbRadioNow now) => FormattableString.Invariant($"{RadioName}{now.Generation}-{now.Rate}.wav");
 
     private bool ChoosesAny()
     {
@@ -124,10 +154,15 @@ internal sealed unsafe class EnbNextMusic
         Player.OwnCount = own.Count;
         if (own.Count == 0 && _own.Count == 0) return;
         _own = own;
-        if (_files is null) EnbWWAudioClass.OwnFiles = _files = new(EnbWWAudioClass.OwnFiles);
-        _files.Take(own);
+        Files().Take(own);
         _changed = true;
         List();
+    }
+
+    private OwnFiles Files()
+    {
+        if (_files is null) EnbWWAudioClass.OwnFiles = _files = new(EnbWWAudioClass.OwnFiles);
+        return _files;
     }
 
     private void List()
@@ -140,11 +175,14 @@ internal sealed unsafe class EnbNextMusic
     // The sound engine knows a file of the player's by this name: his path may have letters that no name in the game has.
     private string NameOf(EnbRetailMusicComponent component) => _files?.NameOf(component.ResourceName) ?? component.ResourceName;
 
-    // Between the sound engine and the files of the game stand those of the player. The mixing thread asks too.
+    // Between the sound engine and the files of the game stand those of the player, and his radio. The mixing thread asks too.
     private sealed class OwnFiles(IEnbFileFactory? others) : IEnbFileFactory
     {
         private readonly Dictionary<string, string> _names = new(StringComparer.Ordinal);
         private volatile string[] _paths = [];
+        private volatile EnbRadioRing? _radio;
+
+        public EnbRadioRing? Radio { set => _radio = value; }
 
         public IEnbFileFactory? Others => others;
 
@@ -168,15 +206,18 @@ internal sealed unsafe class EnbNextMusic
 
         public IEnbFileClass? GetFile(string name)
         {
+            int end = name.IndexOf('.');
+            if (name.StartsWith(RadioName, StringComparison.Ordinal) && _radio is { } radio && name.IndexOf('-', RadioName.Length) is var line && line > 0 && end > line
+                && int.TryParse(name.AsSpan(RadioName.Length, line - RadioName.Length), NumberStyles.None, CultureInfo.InvariantCulture, out int generation)
+                && int.TryParse(name.AsSpan(line + 1, end - line - 1), NumberStyles.None, CultureInfo.InvariantCulture, out int rate)) return new EnbRadioFile(radio, generation, rate);
             if (!name.StartsWith(OwnName, StringComparison.Ordinal)) return Next.GetFile(name);
             var paths = _paths;
-            int end = name.IndexOf('.');
             return end > 0 && int.TryParse(name.AsSpan(OwnName.Length, end - OwnName.Length), NumberStyles.None, CultureInfo.InvariantCulture, out int i) && i < paths.Length ? new EnbRawFileClass(EnbNext.Installation.EnbPathCase.Resolve(paths[i])) { ReadShare = FileShare.ReadWrite | FileShare.Delete } : null;
         }
 
         public void ReturnFile(IEnbFileClass file)
         {
-            if (file is EnbRawFileClass) file.Close();
+            if (file is EnbRawFileClass or EnbRadioFile) file.Close();
             else Next.ReturnFile(file);
         }
     }
@@ -266,6 +307,8 @@ internal sealed unsafe class EnbNextMusic
     {
         if (_music() is { } manager && manager.Own == this) manager.Own = null;
         _manager = null;
+        _radio?.Dispose();
+        _radio = null;
         if (_files is not null && ReferenceEquals(EnbWWAudioClass.OwnFiles, _files)) EnbWWAudioClass.OwnFiles = _files.Others;
         _files = null;
         foreach (nint theme in _themes.Values)

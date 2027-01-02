@@ -22,6 +22,8 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
     private readonly List<Mission> _missions = [];
     // What the time shows of each line, -1 nothing.
     private readonly int[] _times = new int[Most];
+    // Those that are followed, by their line.
+    private readonly bool[] _tracked = new bool[Most];
     private (nint Tree, bool Talks, bool Tracks, bool Tracked, bool Wiki) _state;
     private int _count, _chosen = -1, _first;
     private bool _asks;
@@ -97,9 +99,15 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
             int left = EnbMissionWindow.TimeLeft(list[i], Client.FrameTime10BC), shown = left < 1 ? -1 : EnbPlayerMissions.TimerDisplay(left, 0);
             changed |= shown != _times[i];
             _times[i] = shown;
+            bool tracked = CanTrack(list[i]) && All.Tracked!.IsTracked(list[i]->ID.Value);
+            changed |= tracked != _tracked[i];
+            _tracked[i] = tracked;
         }
         return changed;
     }
+
+    // As the button for it: not without the tracker, and not one that is over.
+    private bool CanTrack(EnbMissionAuxData* mission) => All.Tracked is not null && !EnbMissionWindow.IsOver(mission);
 
     private void Read()
     {
@@ -165,8 +173,9 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
             var row = new EnbUiRect(x, Snap(y + i * rowHeight), content, rowHeight);
             bool chosen = mission.Id == _chosen;
             if (chosen && shown < 0) shown = i;
-            Place(Row, mission.Id, row, Tell(mission));
+            Place(Row, mission.Id, row, Tell(mission) + (!_state.Tracks || mission.IsOver ? "" : _tracked[i] ? "\nRight-click to stop tracking" : "\nRight-click to track"));
             Band(Row, mission.Id, row, i % 2 == 1, chosen, true);
+            if (_tracked[i]) Picture(EnbModernIcons.Fill(Title, 255), new(Snap(row.X + 2 * u), Snap(row.Y + 4 * u), 3 * u, row.Height - 8 * u));
             Text((i + 1).ToString(CultureInfo.InvariantCulture), new(numberX, row.Y, numbers, row.Height), Title, text, 2);
             Text(Cut(mission.Name, names, text), new(nameX, row.Y, names, row.Height), mission.IsOver ? s_over : s_open, text);
             Text(mission.Counter, new(counterX, row.Y, counters, row.Height), Muted, text);
@@ -227,6 +236,12 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
 
     // ---- what a click does
 
+    private void Turn(int mission)
+    {
+        Desk.Sound?.Invoke("TextClick03.wav");
+        All.Tracked!.Toggle(mission);
+    }
+
     protected override void Scroll(int bar, int first) => _first = first;
 
     protected override void Wheel(int part, int index, int by)
@@ -236,7 +251,11 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
 
     protected override void Click(int part, int index, bool right)
     {
-        if (right) return;
+        if (right)
+        {
+            if (part == Row && Find(index) is var line && line != null && CanTrack(line)) Turn(index);
+            return;
+        }
         switch (part)
         {
             case PaneCross:
@@ -257,9 +276,8 @@ internal sealed unsafe class EnbOwnMissions(EnbOwnDesk desk, EnbOwnCharacter all
         if (mission == null) return;
         switch (part)
         {
-            case Track when All.Tracked is { } tracked:
-                Desk.Sound?.Invoke("TextClick03.wav");
-                tracked.Toggle(index);
+            case Track when All.Tracked is not null:
+                Turn(index);
                 break;
             case Wiki:
                 All.OpenWiki?.Invoke(System.Text.Encoding.Latin1.GetString(EnbGadget.TextOf(mission->Name.Value)));

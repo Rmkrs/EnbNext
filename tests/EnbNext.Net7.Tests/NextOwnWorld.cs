@@ -73,6 +73,9 @@ internal sealed unsafe class NextOwnWorld : IDisposable
         public EnbClientGameObject? MinedNow;
         public int Ended;
         public override EnbClientGameObject? Mined => MinedNow;
+        /// <summary>The server has not closed the window yet, though its button was pressed.</summary>
+        public bool Holding;
+        public override bool HoldsMined => MinedNow is not null || Holding;
         public override void EndMining()
         {
             MinedNow = null;

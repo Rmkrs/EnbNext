@@ -166,7 +166,7 @@ internal abstract unsafe class EnbOwnDialogue(EnbOwnDesk desk, EnbOwnTalks all) 
         var at = PlaceAt(width, height, (Desk.Size.Width - width) / 2, Math.Max(0, Desk.Size.Height * .1));
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
-        Text(Cut(Speaker, width - pad * 2 - close - gap, title), new(x, y, width - pad * 2 - close - gap, head), Title, title);
+        Text(Cut(Speaker, width - pad * 2 - close - GearRoom(close) - gap, title), new(x, y, width - pad * 2 - close - GearRoom(close) - gap, head), Title, title);
         Cross(new(at.X + width - pad - close, y + (head - close) / 2, close, close));
         y += head + gap;
         if (face is not null)

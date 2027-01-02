@@ -131,7 +131,11 @@ public sealed unsafe partial class EnbStationRoom
     private bool MayAct(IEnbInterfaceClient sclient, EnbClientAvatarObject person)
         => person.F380 == 0 && !Byte1FC && !Byte1FD && !Byte1FE && !Byte1FF && !Byte200 && !Byte201 && person.Way318.Count == 0 && !ViewB0.HasPanel && Signs1F8 is not { Open7C: true } && sclient.IsStateCurrent();
 
-    private void ForgetKeys() => Key214 = Key215 = Key216 = Key217 = Key218 = Key219 = false;
+    private void ForgetKeys()
+    {
+        Key214 = Key215 = Key216 = Key217 = Key218 = Key219 = false;
+        OwnWalk?.ForgetKeys();
+    }
 
     /// <summary>0063A100: the player does what the keys say, or, with the right button down (<see cref="Key21A"/>), the place of the mouse. Not while something else moves him or a window is open. No sclient: reported ("sclient" 00B766B4, line 0x7D4).</summary>
     public void Steer()
@@ -161,7 +165,7 @@ public sealed unsafe partial class EnbStationRoom
         bool runs = (sclient.OptionsManager as EnbOptionsManager)?.GetBoolean("Starbase_Default_Run"u8) == true;        // 00B8B444
         if (OwnWalk?.Steer(this, person, aside, runs, types) == true)
         {
-            ShowPlainMouseAgain(sclient, browses);
+            if (OwnWalk is not { LooksRound: true }) ShowPlainMouseAgain(sclient, browses);
             return;
         }
 

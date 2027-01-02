@@ -46,6 +46,7 @@ public sealed unsafe class EnbInventoryInterfaceTests : IDisposable
             EnbItemsTestWorld.Set(&Kept(world, i)->StackCount, i + 1);
         }
         world.Gadgets1278 = view.Gadgets2C;
+        world.IsStationShown = true; // in space the vault is only looked at
         world.OptionsManager = EnbOptionsManager.Load(9, default, new EnbControlKeysTests.Disk());
         rig.Said.Clear();
         s_sounds.Clear();

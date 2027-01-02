@@ -1,5 +1,6 @@
 using System.Reflection;
 using EnbNext.Assets;
+using EnbNext.Presentation;
 using EnbNext.RetailMath;
 using EnbNext.RetailRender.Tests;
 using Pair = EnbNext.Net7.Tests.NextModernInventoryTests.Pair;
@@ -272,6 +273,30 @@ public sealed unsafe class NextModernMusicTests : IDisposable
             both.Same($"after {part}/{index}");
             return asked;
         }
+    });
+
+    /// <summary>The bar of the piece plays from where the mouse is on it, also when Edit mode has moved the window and made it larger.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBarIsPressedWhereverTheWindowIsPut() => With(both =>
+    {
+        both.Open();
+        both.Tell(p => (p.Library, p.Category, p.Current, p.Position, p.Duration) = (s_all, "Wander", s_all[0], 12, 200));
+        string folder = Path.Combine(Path.GetTempPath(), "enbnext-music-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            EnbUiPlacement place = new(-.5, .1, 1.3);
+            NextModernSame.Put(both.Pair.Desk, folder, EnbUiGroup.ModernMusic, place);
+            both.Frame();
+            var bar = both.Here.Hits.Single(static h => h.Part == EnbOwnMusicWindow.Seek).Bounds;
+            foreach (double part in new[] { .25, .8 })
+            {
+                both.Pair.Point(place.Apply(new EnbUiPoint(bar.X + bar.Width * part, bar.Center.Y), both.Pair.Desk.Size));
+                both.Pair.Press(1);
+                both.Pair.Release();
+                Assert.Equal(200 * part, both.Mine.Seek!.Value, 0);
+            }
+        }
+        finally { Directory.Delete(folder, true); }
     });
 
     /// <summary>The wheel; a piece that another list has put under the hand when the button goes up is not played.</summary>

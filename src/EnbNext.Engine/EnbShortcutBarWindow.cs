@@ -305,7 +305,12 @@ public sealed unsafe class EnbShortcutBar : IEnbShortcutBar, IEnbShortcutOwner
                 Places10[place].SetTarget(gadget);
                 SetTooltip(Places10[place]);
             }
-            if (show) SetGroup(group);
+            if (show && gadget is not null && Shows is { } shows)
+            {
+                SetGroup(group, false);
+                shows(group);
+            }
+            else if (show) SetGroup(group);
             else if (gadget is not null) Toggle40.SetEnabled(true);
             return true;
         }
@@ -337,7 +342,12 @@ public sealed unsafe class EnbShortcutBar : IEnbShortcutBar, IEnbShortcutOwner
 
     /// <summary>ShortcutBar_SetCurrentGroup 00611F60(bank) (RET 4; decompile): there are as many banks to show as have something in them, and one behind the last of those; the number goes round them. Another one is heard, and its contents come into the places. The
     /// button works while there is more than one.</summary>
-    public void SetGroup(int group)
+    public void SetGroup(int group) => SetGroup(group, true);
+
+    /// <summary>Not in the original client: nothing lies in either bank, so there is one to show.</summary>
+    internal bool IsEmpty => _counts34[0] == 0 && _counts34[1] == 0;
+
+    internal void SetGroup(int group, bool isHeard)
     {
         var sort = new EnbLocalInterfaceSort(_window04);
         try
@@ -350,7 +360,7 @@ public sealed unsafe class EnbShortcutBar : IEnbShortcutBar, IEnbShortcutOwner
             {
                 Group4C = group;
                 Toggle40.SetGroup(group);
-                EnbBridgeInterfaceMesh.PlaySound(group == 0 ? "bank_toggle_b_sn_1.wav\0"u8 : "bank_toggle_a_sn_1.wav\0"u8);
+                if (isHeard) EnbBridgeInterfaceMesh.PlaySound(group == 0 ? "bank_toggle_b_sn_1.wav\0"u8 : "bank_toggle_a_sn_1.wav\0"u8);
                 _window04.Mesh84.Model1C!.Bits |= EnbRenderObjBits.SubObjectTransformsDirty;
                 for (int i = 0; i < PlaceCount; i++)
                 {
@@ -442,6 +452,9 @@ public sealed unsafe class EnbShortcutBar : IEnbShortcutBar, IEnbShortcutOwner
         EnbGadget.StickyLeft = holder;
         Used?.Invoke(target);
     }
+
+    /// <summary>Not in the original client: the client has put something into that bank and shows it. Who hears of it says which one is seen, and with what sound.</summary>
+    internal Action<int>? Shows;
 
     /// <summary>Not in the original client: hears of what was used, by its key or from the action bar.</summary>
     internal Action<EnbRenderObjectGadget>? Used;

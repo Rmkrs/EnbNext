@@ -167,6 +167,26 @@ public sealed unsafe class NextTypingTests(ITestOutputHelper output) : IDisposab
             client.Surface.Events.Enqueue(e);
         }
 
+        /// <summary>Shift, Ctrl or Alt goes down or up; what comes meanwhile is pressed and let go with it.</summary>
+        public void With(SDL_Scancode place, uint sign, SDL_Keymod held, bool down)
+        {
+            client.Surface.Modifiers = _with = down ? held : default;
+            Key(place, sign, down);
+            Heard();
+        }
+
+        public void Down(SDL_Scancode place, uint sign, bool again = false)
+        {
+            Key(place, sign, true, again);
+            Heard();
+        }
+
+        public void Up(SDL_Scancode place, uint sign)
+        {
+            Key(place, sign, false);
+            Heard();
+        }
+
         /// <summary>A key as Windows sends it: down, the letter it types, up.</summary>
         public void Press(SDL_Scancode place, uint sign, char letter = '\0', Action? held = null)
         {
@@ -333,6 +353,213 @@ public sealed unsafe class NextTypingTests(ITestOutputHelper output) : IDisposab
             Assert.Equal((false, "", there), (line.Active3C, TextOf(line), Windows()));
         }
 
+        Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
+    });
+
+    /// <summary>In a station the letters that walk are letters in the line of the chat and in a search, and walk again behind it.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheLettersThatWalkAreTyped(bool modern) => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: modern, StationFreeMovement: true), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None });
+        var session = Enters(client, true);
+        var hands = new Hands(client);
+        var person = OnTheDeck(client, session, hands).PlayerCC!.Person04!;
+        int walks = 0;
+        void Count() => walks += (person.F2F8 & 0xF) != 0 ? 1 : 0;
+        void Walks()
+        {
+            walks = 0;
+            foreach (char c in "wasd") hands.Press(Hands.PlaceOf(c), c, c, Count);
+            Assert.Equal(4, walks);
+            walks = 0;
+        }
+
+        Walks();
+        var line = ((EnbChatPanel)session.ChatPanel!).Input140!;
+        hands.Enter();
+        Assert.True(line.Active3C);
+        hands.Type("wasd swad", Count);
+        Assert.Equal(("wasd swad", 0), (TextOf(line), walks));
+        hands.Escape();
+        Assert.False(line.Active3C);
+        Walks();
+        if (!modern) return;
+        hands.Press(Hands.PlaceOf('o'), 'o', 'o');
+        var window = Open().OfType<EnbOwnInventory>().Single();
+        // He holds one while he clicks into the line, and lets it go there.
+        hands.Press(Hands.PlaceOf('w'), 'w', 'w', () => hands.Click(window, window.Hits.First(static h => h.Part == EnbOwnWindow.Line)));
+        Assert.NotNull(client.Own.Things!.Desk.Typing);
+        hands.Turns(2);
+        Assert.Equal(0, person.F2F8 & 0xF);
+        hands.Type("wasd", Count);
+        Assert.Equal(0, walks);
+        hands.Escape();
+        Assert.Null(client.Own.Things.Desk.Typing);
+        Walks();
+    });
+
+    // The room he stands in, on the main deck.
+    private static EnbStationRoom OnTheDeck(Whole client, EnbSClient session, Hands hands)
+    {
+        EnbSClientSequenceTests.Meet(session, (int)session.PlayerObjectId, "Jenna", "Vale");
+        EnbStationRoomTests.TellAll(session, 0, [], [], []);
+        hands.Turns(5);
+        var view = (EnbStationView)session.CockpitView135C!;
+        view.ChangeRoom(1);
+        hands.Turns(5);
+        var room = (EnbStationRoom)view.Shown60!;
+        (room.Byte1FC, room.Byte1FD) = (false, false);
+        client.Until(() => room.PlayerCC?.Person04 is { Way318.Count: 0 }, "he is in the room");
+        return room;
+    }
+
+    // What the keys do now: the ship, or the person in the room.
+    private static Func<string> Movement(EnbSClient session, EnbStationRoom? room)
+    {
+        var cockpit = (EnbCockpitWindow)session.MainView1354!.Interface1D0!;
+        var still = cockpit.Way144;
+        return () => room is null
+            ? $"{(cockpit.Way144 == still ? "" : "flies ")}{(cockpit.Turn134 == 0 ? "" : "turns ")}{(cockpit.Tilt138 == 0 ? "" : "tilts")}"
+            : $"{((room.PlayerCC!.Person04!.F2F8 & 0xF) == 0 ? "" : "walks ")}{(room.Key214 || room.Key215 || room.Key216 || room.Key217 || room.Key218 || room.Key219 ? "holds" : "")}";
+    }
+
+    private static readonly (SDL_Scancode Place, uint Sign)[] s_moving = [(SDL_Scancode.SDL_SCANCODE_A, 'a'), (SDL_Scancode.SDL_SCANCODE_Z, 'z'), (SDL_Scancode.SDL_SCANCODE_LEFT, 0x40000050), (SDL_Scancode.SDL_SCANCODE_RIGHT, 0x4000004F), (SDL_Scancode.SDL_SCANCODE_UP, 0x40000052), (SDL_Scancode.SDL_SCANCODE_DOWN, 0x40000051)];
+    private static readonly (SDL_Scancode Place, uint Sign)[] s_letters = [(SDL_Scancode.SDL_SCANCODE_W, 'w'), (SDL_Scancode.SDL_SCANCODE_S, 's'), (SDL_Scancode.SDL_SCANCODE_D, 'd')];
+    private static readonly (SDL_Scancode Place, uint Sign, SDL_Keymod Held)[] s_beside = [(SDL_Scancode.SDL_SCANCODE_LSHIFT, 0x400000E1, SDL_Keymod.SDL_KMOD_LSHIFT), (SDL_Scancode.SDL_SCANCODE_LCTRL, 0x400000E0, SDL_Keymod.SDL_KMOD_LCTRL), (SDL_Scancode.SDL_SCANCODE_LALT, 0x400000E2, SDL_Keymod.SDL_KMOD_LALT)];
+
+    /// <summary>A key that walks or flies is let go while Shift, Ctrl or Alt is held that came after it: he stands then, and the ship does. With that one first the key means something else, or nothing, and moves nothing and stops nothing, in whatever order the two are let go.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false, false, false), InlineData(false, true, false)]
+    [InlineData(true, false, false), InlineData(true, true, false), InlineData(true, false, true), InlineData(true, true, true)]
+    public void AKeyIsLetGoBesideAnother(bool station, bool modern, bool free) => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: modern, StationFreeMovement: free), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None });
+        var session = Enters(client, station);
+        var hands = new Hands(client);
+        var moves = Movement(session, station ? OnTheDeck(client, session, hands) : null);
+        List<string> wrong = [];
+        foreach (var (place, sign) in free ? [.. s_moving, .. s_letters] : s_moving)
+            foreach (var (beside, its, held) in s_beside)
+            {
+                string what = $"{place}, then {beside}: ";
+                hands.Down(place, sign);
+                Assert.NotEqual("", moves());
+                hands.With(beside, its, held, true);
+                Assert.NotEqual("", moves());
+                hands.Up(place, sign);
+                hands.Turns(2);
+                if (moves() is { Length: > 0 } goes) wrong.Add(what + goes);
+                hands.With(beside, its, held, false);
+                hands.Press(place, sign);
+                hands.Turns(2);
+                Assert.Equal(what, what + moves());
+
+                // The other way round.
+                foreach (bool first in new[] { false, true })
+                {
+                    hands.With(beside, its, held, true);
+                    hands.Down(place, sign);
+                    Assert.Equal(what + "the other way", what + "the other way" + moves());
+                    if (first) hands.With(beside, its, held, false);
+                    hands.Up(place, sign);
+                    if (!first) hands.With(beside, its, held, false);
+                    hands.Turns(2);
+                    Assert.Equal(what + "the other way", what + "the other way" + moves());
+                }
+            }
+
+        Assert.Empty(wrong);
+        if (!station)
+        {
+            // What flies by itself flies on.
+            var cockpit = (EnbCockpitWindow)session.MainView1354!.Interface1D0!;
+            foreach (bool first in new[] { true, false })
+            {
+                cockpit.OnAction(EnbCockpitWindow.LockForward);
+                Assert.NotEqual("", moves());
+                var (beside, its, held) = s_beside[0];
+                hands.With(beside, its, held, true);
+                hands.Down(SDL_Scancode.SDL_SCANCODE_A, 'a');
+                if (first) hands.With(beside, its, held, false);
+                hands.Up(SDL_Scancode.SDL_SCANCODE_A, 'a');
+                if (!first) hands.With(beside, its, held, false);
+                hands.Turns(2);
+                Assert.Equal("flies ", moves());
+                cockpit.OnAction(EnbCockpitWindow.Stop);
+            }
+        }
+
+        Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
+    });
+
+    /// <summary>A key that walks or flies is held, and let go only when somebody types in a line: he stands then, and the ship does; the line of the chat, one of the client's windows and a search of Next's, for each key, also one that came again and again in the line. What is typed there moves nothing.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false, false, false), InlineData(false, true, false)]
+    [InlineData(true, false, false), InlineData(true, true, false), InlineData(true, false, true), InlineData(true, true, true)]
+    public void AKeyIsLetGoInALine(bool station, bool modern, bool free) => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: modern, StationFreeMovement: free), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None });
+        var session = Enters(client, station);
+        var hands = new Hands(client);
+        var panel = (EnbChatPanel)session.ChatPanel!;
+        var Moves = Movement(session, station ? OnTheDeck(client, session, hands) : null);
+        (SDL_Scancode Place, uint Sign)[] keys = free ? [.. s_moving, .. s_letters] : s_moving;
+        EnbTextEditorGadget Log() => ((EnbCaptainsLogWindow)panel.PageF8!).TextBC!;
+        (string Name, Action Begins, Action Ends)[] lines =
+        [
+            ("the chat", () => panel.Input140!.SetActive(true), () => panel.Input140!.SetActive(false)),
+            ("the log", () =>
+            {
+                if (modern) hands.Click(Open().OfType<EnbOwnLog>().Single(), Open().OfType<EnbOwnLog>().Single().Hits.First(static h => h.Part == EnbOwnLog.Writing));
+                else hands.Click(Log(), "the log");
+                Assert.True(Log().IsActive);
+            }, () =>
+            {
+                // A press beside it ends it.
+                hands.Move(.01f, .6f);
+                hands.Button(true);
+                hands.Button(false);
+                Assert.False(Log().IsActive);
+            }),
+            .. modern ? [("a search", () =>
+            {
+                var window = Open().OfType<EnbOwnInventory>().Single();
+                hands.Click(window, window.Hits.First(static h => h.Part == EnbOwnWindow.Line));
+            }, hands.Escape)] : Array.Empty<(string, Action, Action)>(),
+        ];
+        List<string> wrong = [];
+        foreach (var (name, begins, ends) in lines)
+        {
+            if (name == "the log") panel.Choose("Captain's Log"u8);
+            if (name == "a search") hands.Press(Hands.PlaceOf('o'), 'o', 'o');
+            hands.Turns(5);
+            if (name == "the log" && Log().IsActive) hands.Escape(); // he writes in it at once
+            foreach (var (place, sign) in keys)
+                foreach (bool again in new[] { false, true })
+                {
+                    string what = $"{name}, {place}{(again ? " again and again" : "")}: ";
+                    Assert.Equal(what, what + Moves());
+                    hands.Down(place, sign);
+                    Assert.NotEqual(what, what + Moves());
+                    begins();
+                    hands.Heard();
+                    if (again) hands.Down(place, sign, true);
+                    hands.Up(place, sign);
+                    hands.Turns(2);
+                    if (Moves() is { Length: > 0 } moves) wrong.Add(what + moves);
+                    // A letter there is a letter.
+                    hands.Press(Hands.PlaceOf('a'), 'a', 'a', () => { if (wrong.Count == 0) Assert.Equal(what, what + Moves()); });
+                    ends();
+                    hands.Heard();
+                    // From here on as if nothing had been.
+                    hands.Press(place, sign);
+                    hands.Turns(2);
+                }
+        }
+
+        Assert.Empty(wrong);
         Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
     });
 

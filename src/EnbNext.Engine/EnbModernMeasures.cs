@@ -18,9 +18,12 @@ internal static class EnbModernMeasures
     /// upright; with no line count chosen, two lines on screens narrower than 16:9.</summary>
     internal const string MicroLinesOption = "Utility/Lines=", MicroVerticalOption = "Utility/Vertical";
 
-    /// <summary>Panel layout options for the action bar (one row of twelve, or two rows of six); with neither chosen,
+    /// <summary>How solid the ground behind the small buttons is, in whole per cent ("Utility/Background=50"); with none chosen it is as its frame is.</summary>
+    internal const string MicroBackgroundOption = "Utility/Background=";
+
+    /// <summary>Panel layout options for the action bar (one row of twelve, two rows of six, or two halves with the engine between them); with none chosen,
     /// two rows on screens narrower than 16:9, where one row leaves the chat and the micro menu no room.</summary>
-    internal const string BarOneRowOption = "ActionBar/Rows=1", BarTwoRowsOption = "ActionBar/Rows=2";
+    internal const string BarOneRowOption = "ActionBar/Rows=1", BarTwoRowsOption = "ActionBar/Rows=2", BarHalvesOption = "ActionBar/Rows=6+6", BarSixOption = "ActionBar/Rows=3+3";
     /// <summary>Target frame panel option: its action buttons enlarged ("TargetFrame/Verbs=125" ... "=200", percent).</summary>
     internal const string VerbSizeOption = "TargetFrame/Verbs=";
     // Bottom-right micro menu: small square buttons with Modern UI symbols drawn in code (EnbModernSymbols).

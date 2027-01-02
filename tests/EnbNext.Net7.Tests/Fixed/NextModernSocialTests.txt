@@ -5,6 +5,7 @@
   EnbOwnFriends 320,200 383x268
   frame Window 320,200 383x268 by 0.75
   picture 70x18 #54eb7c5481ea 324,208 70x18
+  picture 13x13 #74dcbaa1d713 662,210 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 678,208 18x18
   picture 34x17 #199134204650 330,230 34x17
   picture 47x17 #24c11382669c 490,230 47x17
@@ -35,6 +36,7 @@
   picture 50x18 #11f520febc2f 646,440 50x18
   picture 38x17 #df6567194bea 652,441 38x17
   place -1/0 320,200 383x268 None
+  place -8/0 659.5,207.5 18x18 None "Window settings"
   place -2/0 677.5,207.5 18x18 None "a text of 20 #225aa212489b"
   place 3/6 333.5,228.5 150x18 None "a text of 26 #9786dc90cb2c"
   place 3/7 492.5,228.5 197x18 None "a text of 37 #d0307e6dd706"
@@ -52,25 +54,30 @@
   place 6/3 582,440 61x18 None "Add this player to your friends list."
   place 6/1 646,440 50x18 None "Do not add a player."
 - 3
-- 28
-- "friends/frame"
+- 29
+- "a text of 13 #d082eb699dd2"
 - EnbUiRect(X 320, Y 200, Width 383, Height 268)
-- "friends/Close"
+- "a text of 11 #b80814b02012"
+- EnbUiRect(X 659.5, Y 207.5, Width 18, Height 18)
+- "a text of 11 #b80814b02012"
+- "a text of 11 #b80814b02012"
+- ("a text of 11 #b80814b02012", "Window settings")
+- "a text of 13 #8fddd6188389"
 - EnbUiRect(X 677.5, Y 207.5, Width 18, Height 18)
-- "friends/Close"
-- "friends/Close"
-- ("friends/Close", "a text of 20 #225aa212489b")
-- "friends/Name"
+- "a text of 13 #8fddd6188389"
+- "a text of 13 #8fddd6188389"
+- ("a text of 13 #8fddd6188389", "a text of 20 #225aa212489b")
+- "a text of 12 #1e7ac36797f7"
 - EnbUiRect(X 333.5, Y 228.5, Width 150, Height 18)
-- "friends/Name"
-- "friends/Name"
-- ("friends/Name", "a text of 26 #9786dc90cb2c")
-- "friends/Location"
+- "a text of 12 #1e7ac36797f7"
+- "a text of 12 #1e7ac36797f7"
+- ("a text of 12 #1e7ac36797f7", "a text of 26 #9786dc90cb2c")
+- "a text of 16 #f12f34395b66"
 - EnbUiRect(X 492.5, Y 228.5, Width 197, Height 18)
-- "friends/Location"
-- "friends/Location"
-- ("friends/Location", "a text of 37 #d0307e6dd706")
-- "friends/List"
+- "a text of 16 #f12f34395b66"
+- "a text of 16 #f12f34395b66"
+- ("a text of 16 #f12f34395b66", "a text of 37 #d0307e6dd706")
+- "a text of 12 #0c014e702e84"
 - EnbUiRect(X 327.5, Y 246.5, Width 368, Height 128)
 - "a text of 13 #65035198a769"
 - EnbUiRect(X 327.5, Y 246, Width 368, Height 16)
@@ -82,108 +89,106 @@
 - "a text of 13 #60370fd6c912"
 - "a text of 13 #60370fd6c912"
 - ("a text of 13 #60370fd6c912", "Ann\nOffline\n\nDouble-click to send a message")
-- "friends/Add"
+- "a text of 11 #feadd89f105a"
 - EnbUiRect(X 328, Y 380, Width 61, Height 18)
-- "friends/Add"
-- "friends/Add"
-- ("friends/Add", "a text of 30 #b3e42866c589")
-- "friends/Remove"
+- "a text of 11 #feadd89f105a"
+- "a text of 11 #feadd89f105a"
+- ("a text of 11 #feadd89f105a", "a text of 30 #b3e42866c589")
+- "a text of 14 #0cbe305f662b"
 - EnbUiRect(X 392, Y 380, Width 57, Height 18)
-- "friends/Remove"
-- "friends/Remove"
-- ("friends/Remove", "a text of 33 #78b57a29df94")
-- "friends/AddTarget"
+- "a text of 14 #0cbe305f662b"
+- "a text of 14 #0cbe305f662b"
+- ("a text of 14 #0cbe305f662b", "a text of 33 #78b57a29df94")
+- "a text of 17 #9ab68ce66e0d"
 - EnbUiRect(X 452, Y 380, Width 69, Height 18)
-- "friends/AddTarget"
-- "friends/AddTarget"
-- ("friends/AddTarget", "a text of 39 #3601e6c20eb1")
-- "friends/AddGroup"
+- "a text of 17 #9ab68ce66e0d"
+- "a text of 17 #9ab68ce66e0d"
+- ("a text of 17 #9ab68ce66e0d", "a text of 39 #3601e6c20eb1")
+- "a text of 16 #f1b5d5b04052"
 - EnbUiRect(X 524, Y 380, Width 68, Height 18)
-- "friends/AddGroup"
-- "friends/AddGroup"
-- ("friends/AddGroup", "a text of 57 #85ed30a4bf33")
-- "friends/Message"
+- "a text of 16 #f1b5d5b04052"
+- "a text of 16 #f1b5d5b04052"
+- ("a text of 16 #f1b5d5b04052", "a text of 57 #85ed30a4bf33")
+- "a text of 15 #b9a0cdec25cc"
 - EnbUiRect(X 594, Y 380, Width 87, Height 18)
-- "friends/Message"
-- "friends/Message"
-- ("friends/Message", "a text of 40 #d10821bee9b1")
-- "friends/Unrestricted"
+- "a text of 15 #b9a0cdec25cc"
+- "a text of 15 #b9a0cdec25cc"
+- ("a text of 15 #b9a0cdec25cc", "a text of 40 #d10821bee9b1")
+- "a text of 20 #4f8e3f0e2138"
 - EnbUiRect(X 327.5, Y 404.5, Width 368, Height 16)
-- "friends/Restricted"
+- "a text of 18 #6bbd4ca09bb6"
 - EnbUiRect(X 327.5, Y 420.5, Width 368, Height 16)
-- "friends/Input"
+- "a text of 13 #90ecbc5a4f52"
 - EnbUiRect(X 327.5, Y 439.5, Width 251, Height 18)
-- "friends/Input"
-- "friends/Input"
-- ("friends/Input", "Type the name of the player to add.")
-- "friends/Submit"
+- "a text of 13 #90ecbc5a4f52"
+- "a text of 13 #90ecbc5a4f52"
+- ("a text of 13 #90ecbc5a4f52", "Type the name of the player to add.")
+- "a text of 14 #fd62117882ee"
 - EnbUiRect(X 582, Y 440, Width 61, Height 18)
-- "friends/Submit"
-- "friends/Submit"
-- ("friends/Submit", "Add this player to your friends list.")
-- "friends/Cancel"
+- "a text of 14 #fd62117882ee"
+- "a text of 14 #fd62117882ee"
+- ("a text of 14 #fd62117882ee", "Add this player to your friends list.")
+- "a text of 14 #205f5099a355"
 - EnbUiRect(X 646, Y 440, Width 50, Height 18)
-- "friends/Cancel"
-- "friends/Cancel"
-- ("friends/Cancel", "Do not add a player.")
+- "a text of 14 #205f5099a355"
+- "a text of 14 #205f5099a355"
 > "types, mouse on friends/frame"
-  =49
+  =51
   mouse on -1/0
-- 3
-- 28
-- "friends/frame"
-- EnbUiRect(X 320, Y 200, Width 383, Height 268)
+> "types, mouse on friends/?-8"
+  =3
+  picture 13x13 #775d03086a60 662,210 13x13
+  =47
+  mouse on -8/0 "Window settings"
 > "types, mouse on friends/Close"
   =3
+  picture 13x13 #74dcbaa1d713 662,210 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 678,208 18x18
-  =45
+  =46
   mouse on -2/0 "a text of 20 #225aa212489b"
-> "types, mouse on friends/Name"
-  =3
-  picture 18x18 #a37277aab3a5 678,208 18x18
-  picture 34x17 #d1b27db2674d 330,230 34x17
-  =44
-  mouse on 3/6 "a text of 26 #9786dc90cb2c"
-* "types, mouse on friends/Location" 50 #1f6bdede2cbc
-* "types, mouse on friends/List" 50 #2b185c3d45b3
-* "types, mouse on friends/Row/0" 50 #2b185c3d45b3
-* "types, mouse on friends/Row/1" 50 #8b26611c596e
-* "types, mouse on friends/Add" 50 #3aad497f68f9
-* "types, mouse on friends/Remove" 50 #156dc6f31e5c
-* "types, mouse on friends/AddTarget" 50 #cc74431934af
-* "types, mouse on friends/AddGroup" 50 #1a59a34cbb06
-* "types, mouse on friends/Message" 50 #ae869e7c9957
-* "types, mouse on friends/Unrestricted" 50 #4a6f81a3ad21
-* "types, mouse on friends/Restricted" 50 #851c4e7a4be9
-* "types, mouse on friends/Input" 50 #b66a236eca66
-* "types, mouse on friends/Submit" 50 #e0e354f9fe69
-* "types, mouse on friends/Cancel" 50 #3c9fc3f77540
-* "typed" 49 #fcaf51e86f4e
-* "cancel" 40 #5aaf2b0ebe29
-* "add" 40 #5aaf2b0ebe29
-* "enter" 40 #5aaf2b0ebe29
-* "target and group" 42 #b66ab5fc4a07
-* "target and group, mouse on friends/frame" 43 #91fb03f2f06d
-* "target and group, mouse on friends/Close" 43 #fa10b8b985d5
-* "target and group, mouse on friends/Name" 43 #eb876de45d56
-* "target and group, mouse on friends/Location" 43 #166e17dda7af
-* "target and group, mouse on friends/List" 43 #2ea0863f7761
-* "target and group, mouse on friends/Row/0" 43 #2ea0863f7761
-* "target and group, mouse on friends/Row/1" 44 #a66533a870d6
-* "target and group, mouse on friends/Add" 43 #84ee9bef9604
-* "target and group, mouse on friends/Remove" 43 #93b73b9aa6ca
-* "target and group, mouse on friends/AddTarget" 43 #139c77843305
-* "target and group, mouse on friends/AddGroup" 43 #c9be37923235
-* "target and group, mouse on friends/Message" 43 #bcf4ced07624
-* "target and group, mouse on friends/Unrestricted" 43 #90a2386f9424
-* "target and group, mouse on friends/Restricted" 43 #9f202820fbec
-- 2439 more #c83ff5bb7cdf
+* "types, mouse on friends/Name" 52 #e8750cb702c0
+* "types, mouse on friends/Location" 52 #b22b1b067269
+* "types, mouse on friends/List" 52 #793370a3f7a7
+* "types, mouse on friends/Row/0" 52 #793370a3f7a7
+* "types, mouse on friends/Row/1" 52 #52983ad3d794
+* "types, mouse on friends/Add" 52 #f3ce8e2eaca9
+* "types, mouse on friends/Remove" 52 #6988c7369364
+* "types, mouse on friends/AddTarget" 52 #6b71ea38ab3c
+* "types, mouse on friends/AddGroup" 52 #9331b0969c77
+* "types, mouse on friends/Message" 52 #0533ef260068
+* "types, mouse on friends/Unrestricted" 52 #7e3933e304a8
+* "types, mouse on friends/Restricted" 52 #31f62b4390db
+* "types, mouse on friends/Input" 52 #574180e287f9
+* "types, mouse on friends/Submit" 52 #4bd20c8de810
+* "types, mouse on friends/Cancel" 52 #c6c948e04d48
+* "typed" 51 #3b502df0b4af
+* "cancel" 42 #3c93d49fc997
+* "add" 42 #3c93d49fc997
+* "enter" 42 #3c93d49fc997
+* "target and group" 44 #a857b521704b
+* "target and group, mouse on friends/frame" 45 #ac28cf757d56
+* "target and group, mouse on friends/?-8" 45 #28ecdc11ac43
+* "target and group, mouse on friends/Close" 45 #7a676e78d7e2
+* "target and group, mouse on friends/Name" 45 #69b0e99341c1
+* "target and group, mouse on friends/Location" 45 #2d27cd4413a4
+* "target and group, mouse on friends/List" 45 #b19a24a5440e
+* "target and group, mouse on friends/Row/0" 45 #b19a24a5440e
+* "target and group, mouse on friends/Row/1" 46 #0b2acc91da18
+* "target and group, mouse on friends/Add" 45 #0d96e80cf8e1
+* "target and group, mouse on friends/Remove" 45 #220ea573e330
+* "target and group, mouse on friends/AddTarget" 45 #6f918fb80655
+* "target and group, mouse on friends/AddGroup" 45 #65e1806f7dcf
+* "target and group, mouse on friends/Message" 45 #394399a85280
+* "target and group, mouse on friends/Unrestricted" 45 #e7f795e4969c
+* "target and group, mouse on friends/Restricted" 45 #d93751787da3
+- 2769 more #4d4be3868bc4
 == ANewGuildIsAsToday
 --
 > "no guild"
   EnbOwnGuild 264,171 497x339.5
   frame Window 264,171 497x339.5 by 0.75
   picture 99x18 #494ca7118460 268,179 99x18
+  picture 13x13 #74dcbaa1d713 720,181 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 736,178 18x18
   picture 58x15 #a1d6d980719e 268,199 58x15
   picture 34x17 #199134204650 274,215 34x17
@@ -223,6 +228,7 @@
   picture 50x18 #11f520febc2f 704,485 50x18
   picture 38x17 #df6567194bea 710,487 38x17
   place -1/0 264,171 497x339.5 None
+  place -8/0 717.5,178.5 18x18 None "Window settings"
   place -2/0 735.5,178.5 18x18 None "a text of 21 #9de9f4cfa840"
   place 9/0 271.5,231 345x192 None
   place 2/13 626,213 128x18 None "a text of 27 #390043f5dfec"
@@ -241,15 +247,20 @@
   place 4/3 644,485 56x18 None "a text of 34 #e48e2b53be55"
   place 4/1 704,485 50x18 None "a text of 13 #42eae94dea55"
 - 3
-- 37
-- "guild/frame"
+- 38
+- "a text of 11 #1c85804ed1f5"
 - EnbUiRect(X 264, Y 171, Width 497, Height 339.5)
-- "guild/Close"
+- "a text of 9 #f58974b49fc4"
+- EnbUiRect(X 717.5, Y 178.5, Width 18, Height 18)
+- "a text of 9 #f58974b49fc4"
+- "a text of 9 #f58974b49fc4"
+- ("a text of 9 #f58974b49fc4", "Window settings")
+- "a text of 11 #216e8320bb5c"
 - EnbUiRect(X 735.5, Y 178.5, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
-- ("guild/Close", "a text of 21 #9de9f4cfa840")
-- "guild/List"
+- "a text of 11 #216e8320bb5c"
+- "a text of 11 #216e8320bb5c"
+- ("a text of 11 #216e8320bb5c", "a text of 21 #9de9f4cfa840")
+- "a text of 10 #ea7a90f3b9c4"
 - EnbUiRect(X 271.5, Y 231, Width 345, Height 192)
 - "a text of 11 #3efd14024589"
 - EnbUiRect(X 626, Y 213, Width 128, Height 18)
@@ -311,45 +322,42 @@
 - "a text of 13 #c09f3275d07c"
 - "a text of 13 #c09f3275d07c"
 - ("a text of 13 #c09f3275d07c", "a text of 30 #f3cf6c0eeab3")
-- "guild/Input"
+- "a text of 11 #8ceb2b5f68ec"
 - EnbUiRect(X 271.5, Y 485, Width 370, Height 18)
-- "guild/Input"
-- "guild/Input"
-- ("guild/Input", "a text of 55 #c610c85c2c8d")
-- "guild/Submit"
-- EnbUiRect(X 644, Y 485, Width 56, Height 18)
-- "guild/Submit"
-- "guild/Submit"
+- "a text of 11 #8ceb2b5f68ec"
+- "a text of 11 #8ceb2b5f68ec"
 > "no guild, mouse on guild/frame"
-  =59
+  =61
   mouse on -1/0
+> "no guild, mouse on guild/?-8"
+  =3
+  picture 13x13 #775d03086a60 720,181 13x13
+  =57
+  mouse on -8/0 "Window settings"
 > "no guild, mouse on guild/Close"
   =3
+  picture 13x13 #74dcbaa1d713 720,181 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 736,178 18x18
-  =55
+  =56
   mouse on -2/0 "a text of 21 #9de9f4cfa840"
-> "no guild, mouse on guild/List"
-  =3
-  picture 18x18 #a37277aab3a5 736,178 18x18
-  =55
-  mouse on 9/0
-* "no guild, mouse on guild/Stats" 60 #5dc66068126d
-* "no guild, mouse on guild/Contributions" 60 #cfb86299453f
-* "no guild, mouse on guild/Leave" 60 #9503023bef8b
-* "no guild, mouse on guild/Recruit" 60 #e2ba8d291bad
-* "no guild, mouse on guild/Remove" 60 #67736225c48a
-* "no guild, mouse on guild/Promote" 60 #9bbe3ff15cd4
-* "no guild, mouse on guild/Demote" 60 #d020181de0d7
-* "no guild, mouse on guild/Disband" 60 #486880a0ddd1
-* "no guild, mouse on guild/Tag" 60 #29453cb541ea
-* "no guild, mouse on guild/Message" 60 #0bc06f5dbe0e
-* "no guild, mouse on guild/Public" 60 #73384248338d
-* "no guild, mouse on guild/Private" 60 #b1a51a9d25e4
-* "no guild, mouse on guild/Input" 60 #63cb45117e3a
-* "no guild, mouse on guild/Submit" 60 #0975a704abb4
-* "no guild, mouse on guild/Cancel" 60 #092285ee9443
-* "typed" 60 #88f880f73c37
-- 1641 more #20758dab0415
+* "no guild, mouse on guild/List" 62 #991c39a950d7
+* "no guild, mouse on guild/Stats" 62 #6811de7e4105
+* "no guild, mouse on guild/Contributions" 62 #d6ba065dfb70
+* "no guild, mouse on guild/Leave" 62 #39d4fc31e5c0
+* "no guild, mouse on guild/Recruit" 62 #2080885cbc22
+* "no guild, mouse on guild/Remove" 62 #2bc12a851eea
+* "no guild, mouse on guild/Promote" 62 #1b9ef81ba325
+* "no guild, mouse on guild/Demote" 62 #4cf4dd9b68ac
+* "no guild, mouse on guild/Disband" 62 #1f9b5ef0eff0
+* "no guild, mouse on guild/Tag" 62 #da06c1acd86e
+* "no guild, mouse on guild/Message" 62 #47d5ad8100b8
+* "no guild, mouse on guild/Public" 62 #320b0f0663da
+* "no guild, mouse on guild/Private" 62 #0424dd6a75c6
+* "no guild, mouse on guild/Input" 62 #95cd127dd9e2
+* "no guild, mouse on guild/Submit" 62 #7445e48e9c54
+* "no guild, mouse on guild/Cancel" 62 #d6d9e4381c97
+* "typed" 62 #8673abb6d9e8
+- 1832 more #22625c469a2b
 == AQuestionAboutTheGuildIsAsToday
 --
 > "alone"
@@ -369,57 +377,57 @@
   mouse on 1/1
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 819.2, Height 614.4)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 252, Y 209.6, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 260.8, Y 273.6, Width 35.2, Height 17.6)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 299.2, Y 273.6, Width 32, Height 17.6)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/ModalBlock"
   =14
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 819.2, Height 614.4)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 252, Y 209.6, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 260.8, Y 273.6, Width 35.2, Height 17.6)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 299.2, Y 273.6, Width 32, Height 17.6)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/Question"
   =13
   mouse on 1/0
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 819.2, Height 614.4)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 252, Y 209.6, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 260.8, Y 273.6, Width 35.2, Height 17.6)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 299.2, Y 273.6, Width 32, Height 17.6)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/Accept"
   =5
   picture 44x22 #18e0fe850ccc 260.8,273.6 35.2x17.6
@@ -428,61 +436,62 @@
   mouse on 5/0 ""
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 819.2, Height 614.4)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 252, Y 209.6, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 260.8, Y 273.6, Width 35.2, Height 17.6)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 299.2, Y 273.6, Width 32, Height 17.6)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 * "alone, mouse on guild/Reject" 14 #105c179d8ba0
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 819.2, Height 614.4)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 252, Y 209.6, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 260.8, Y 273.6, Width 35.2, Height 17.6)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 299.2, Y 273.6, Width 32, Height 17.6)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 * "another one" 13 #0f832e0e626e
-* "in the window" 61 #f01260246ee8
-* "in the window, mouse on guild/frame" 62 #8bdea8de3179
-* "in the window, mouse on guild/Close" 62 #20ce689e93be
-* "in the window, mouse on guild/List" 62 #641761e69753
-* "in the window, mouse on guild/Member/0" 62 #641761e69753
-* "in the window, mouse on guild/Stats" 62 #9dbdd6b3f6d1
-* "in the window, mouse on guild/Contributions" 62 #459319f8c1a1
-* "in the window, mouse on guild/Leave" 62 #2af00fd5a835
-* "in the window, mouse on guild/Recruit" 62 #165b4b489c0a
-* "in the window, mouse on guild/Remove" 62 #2748d3042a75
-* "in the window, mouse on guild/Promote" 62 #48f2ce491790
-* "in the window, mouse on guild/Demote" 62 #fe3f096b662c
-* "in the window, mouse on guild/Disband" 62 #145b235d4968
-* "in the window, mouse on guild/Tag" 62 #fd01e0a1216d
-* "in the window, mouse on guild/Message" 62 #0727387284f6
-* "in the window, mouse on guild/Public" 62 #23c70ca4726c
-* "in the window, mouse on guild/Private" 62 #d076ac4046e1
-* "in the window, mouse on guild/Accept" 62 #145c98c4a2ff
-* "in the window, mouse on guild/Reject" 62 #468952322050
-* "nothing else is done before the answer" 61 #f01260246ee8
-* "no question any more" 54 #5c817503ea34
-* "a question into the open window" 61 #0c284bdb44e3
-- 1899 more #fd9c54da86e5
+* "in the window" 63 #01135045598a
+* "in the window, mouse on guild/frame" 64 #a49ff3bcb90e
+* "in the window, mouse on guild/?-8" 64 #823a9ab0927d
+* "in the window, mouse on guild/Close" 64 #01469b2a8aca
+* "in the window, mouse on guild/List" 64 #3b0214aeb9b2
+* "in the window, mouse on guild/Member/0" 64 #3b0214aeb9b2
+* "in the window, mouse on guild/Stats" 64 #a99a2b709fb8
+* "in the window, mouse on guild/Contributions" 64 #87087ff353da
+* "in the window, mouse on guild/Leave" 64 #fb83c113e334
+* "in the window, mouse on guild/Recruit" 64 #55b85d4f78cf
+* "in the window, mouse on guild/Remove" 64 #d0bfdef43a79
+* "in the window, mouse on guild/Promote" 64 #2620cebe329d
+* "in the window, mouse on guild/Demote" 64 #6ce6b5ddb7b4
+* "in the window, mouse on guild/Disband" 64 #10e14a56db49
+* "in the window, mouse on guild/Tag" 64 #800b67c32324
+* "in the window, mouse on guild/Message" 64 #73ca016e08b8
+* "in the window, mouse on guild/Public" 64 #513da004b86f
+* "in the window, mouse on guild/Private" 64 #a94ba9acb75a
+* "in the window, mouse on guild/Accept" 64 #2c9b65df8863
+* "in the window, mouse on guild/Reject" 64 #08b2e90f97d0
+* "nothing else is done before the answer" 63 #01135045598a
+* "no question any more" 56 #6c30a3695a29
+* "a question into the open window" 63 #173f1617271e
+- 2100 more #f8cedd8edd43
 --
 > "alone"
   EnbOwnGuildQuestion 354,271 315x91
@@ -501,57 +510,57 @@
   mouse on 1/1
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 1024, Height 768)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 354, Y 271, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 363, Y 335, Width 35, Height 18)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 401, Y 335, Width 32, Height 18)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/ModalBlock"
   =14
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 1024, Height 768)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 354, Y 271, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 363, Y 335, Width 35, Height 18)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 401, Y 335, Width 32, Height 18)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/Question"
   =13
   mouse on 1/0
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 1024, Height 768)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 354, Y 271, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 363, Y 335, Width 35, Height 18)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 401, Y 335, Width 32, Height 18)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 > "alone, mouse on guild/Accept"
   =5
   picture 35x18 #4ce0af77b8c6 363,335 35x18
@@ -560,67 +569,69 @@
   mouse on 5/0 ""
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 1024, Height 768)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 354, Y 271, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 363, Y 335, Width 35, Height 18)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 401, Y 335, Width 32, Height 18)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 * "alone, mouse on guild/Reject" 14 #6f535f1939e4
 - 1
 - 7
-- "guild/ModalBlock"
+- "a text of 16 #429f3fb1a311"
 - EnbUiRect(X 0, Y 0, Width 1024, Height 768)
-- "guild/Question"
+- "a text of 14 #1bbb640840d5"
 - EnbUiRect(X 354, Y 271, Width 315, Height 91)
-- "guild/Accept"
+- "a text of 12 #174f09193722"
 - EnbUiRect(X 363, Y 335, Width 35, Height 18)
-- "guild/Accept"
-- "guild/Accept"
-- ("guild/Accept", "")
-- "guild/Reject"
+- "a text of 12 #174f09193722"
+- "a text of 12 #174f09193722"
+- ("a text of 12 #174f09193722", "")
+- "a text of 12 #9a8344de174f"
 - EnbUiRect(X 401, Y 335, Width 32, Height 18)
-- "guild/Reject"
-- "guild/Reject"
-- ("guild/Reject", "")
+- "a text of 12 #9a8344de174f"
+- "a text of 12 #9a8344de174f"
+- ("a text of 12 #9a8344de174f", "")
 * "another one" 13 #516e89b19f9c
-* "in the window" 61 #e793d74e9132
-* "in the window, mouse on guild/frame" 62 #ae94dd195b3d
-* "in the window, mouse on guild/Close" 62 #1509bc17f70e
-* "in the window, mouse on guild/List" 62 #d2bed1e25734
-* "in the window, mouse on guild/Member/0" 62 #d2bed1e25734
-* "in the window, mouse on guild/Stats" 62 #112b824b8f7a
-* "in the window, mouse on guild/Contributions" 62 #07584c251831
-* "in the window, mouse on guild/Leave" 62 #d0b80d067109
-* "in the window, mouse on guild/Recruit" 62 #5cabf147af25
-* "in the window, mouse on guild/Remove" 62 #96dfcfe8bafd
-* "in the window, mouse on guild/Promote" 62 #d85a444cdea0
-* "in the window, mouse on guild/Demote" 62 #a766d2694fc0
-* "in the window, mouse on guild/Disband" 62 #b58ce0a81752
-* "in the window, mouse on guild/Tag" 62 #728ff8360ebe
-* "in the window, mouse on guild/Message" 62 #9a903c26d94b
-* "in the window, mouse on guild/Public" 62 #16c0d1e5af19
-* "in the window, mouse on guild/Private" 62 #282d6ba077c6
-* "in the window, mouse on guild/Accept" 62 #ce313039a51d
-* "in the window, mouse on guild/Reject" 62 #162f838c50d2
-* "nothing else is done before the answer" 61 #e793d74e9132
-* "no question any more" 54 #9d7f77eda79d
-* "a question into the open window" 61 #2464d7b3e5f6
-- 1899 more #2ebaa5e884ea
+* "in the window" 63 #bb611b994450
+* "in the window, mouse on guild/frame" 64 #8e47674e4e0d
+* "in the window, mouse on guild/?-8" 64 #f6695e1260e4
+* "in the window, mouse on guild/Close" 64 #57209f6b5fd6
+* "in the window, mouse on guild/List" 64 #98ec06b6d1c2
+* "in the window, mouse on guild/Member/0" 64 #98ec06b6d1c2
+* "in the window, mouse on guild/Stats" 64 #f41ffd001bbf
+* "in the window, mouse on guild/Contributions" 64 #0e423d2ddd21
+* "in the window, mouse on guild/Leave" 64 #17a1e58288cb
+* "in the window, mouse on guild/Recruit" 64 #7c0b2f28705a
+* "in the window, mouse on guild/Remove" 64 #15eb9dc7823b
+* "in the window, mouse on guild/Promote" 64 #2c4e1595ed2d
+* "in the window, mouse on guild/Demote" 64 #807135329b13
+* "in the window, mouse on guild/Disband" 64 #202c864bc0db
+* "in the window, mouse on guild/Tag" 64 #8f21e8748e76
+* "in the window, mouse on guild/Message" 64 #78b40f41a039
+* "in the window, mouse on guild/Public" 64 #7e6d7a7aa642
+* "in the window, mouse on guild/Private" 64 #54a175989ad7
+* "in the window, mouse on guild/Accept" 64 #5f13645f4888
+* "in the window, mouse on guild/Reject" 64 #31115fae85c9
+* "nothing else is done before the answer" 63 #bb611b994450
+* "no question any more" 56 #3c36b861a0ca
+* "a question into the open window" 63 #ebe55ad0da18
+- 2100 more #afd9181b80c3
 == AWindowIsMovedAndGoesWithTheModernUi
 --
 > "moved"
   EnbOwnGuild 64,248 497x298.5
   frame Window 64,248 497x298.5 by 0.75
   picture 99x18 #494ca7118460 68,256 99x18
+  picture 13x13 #74dcbaa1d713 520,258 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 536,256 18x18
   picture 58x15 #a1d6d980719e 68,276 58x15
   picture 34x17 #199134204650 74,292 34x17
@@ -653,6 +664,7 @@
   picture 128x18 #dac09615b426 426,521 128x18 opacity 0.55
   picture 73x17 #97bc6c0d7d20 453,523 73x17
   place -1/0 64,248 497x298.5 None
+  place -8/0 517.5,255.5 18x18 None "Window settings"
   place -2/0 535.5,255.5 18x18 None "a text of 21 #9de9f4cfa840"
   place 9/0 71.5,308 345x192 None
   place 2/13 426,290 128x18 None "a text of 27 #390043f5dfec"
@@ -670,20 +682,27 @@
   EnbOwnGuildTexts 564,248 315x123
   frame Window 564,248 315x123 by 0.75
   picture 76x18 #bcce1d99bec7 570,258 76x18
+  picture 13x13 #74dcbaa1d713 836,260 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 852,257 18x18
   picture 24x17 #457911e88bff 570,278 24x17
   place 1/0 564,248 315x123 None
+  place -8/0 834,257 18x18 None "Window settings"
   place -2/0 852,257 18x18 None "Close"
 - 3
-- 34
-- "guild/frame"
+- 36
+- "a text of 11 #1c85804ed1f5"
 - EnbUiRect(X 64, Y 248, Width 497, Height 298.5)
-- "guild/Close"
+- "a text of 9 #f58974b49fc4"
+- EnbUiRect(X 517.5, Y 255.5, Width 18, Height 18)
+- "a text of 9 #f58974b49fc4"
+- "a text of 9 #f58974b49fc4"
+- ("a text of 9 #f58974b49fc4", "Window settings")
+- "a text of 11 #216e8320bb5c"
 - EnbUiRect(X 535.5, Y 255.5, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
-- ("guild/Close", "a text of 21 #9de9f4cfa840")
-- "guild/List"
+- "a text of 11 #216e8320bb5c"
+- "a text of 11 #216e8320bb5c"
+- ("a text of 11 #216e8320bb5c", "a text of 21 #9de9f4cfa840")
+- "a text of 10 #ea7a90f3b9c4"
 - EnbUiRect(X 71.5, Y 308, Width 345, Height 192)
 - "a text of 11 #3efd14024589"
 - EnbUiRect(X 426, Y 290, Width 128, Height 18)
@@ -745,13 +764,11 @@
 - "a text of 13 #c09f3275d07c"
 - "a text of 13 #c09f3275d07c"
 - ("a text of 13 #c09f3275d07c", "a text of 30 #f3cf6c0eeab3")
-- "guild/Display"
+- "a text of 13 #bf108d4fa045"
 - EnbUiRect(X 564, Y 248, Width 315, Height 123)
-- "guild/DisplayClose"
-- EnbUiRect(X 852, Y 257, Width 18, Height 18)
-- "guild/DisplayClose"
-- "guild/DisplayClose"
-- ("guild/DisplayClose", "Close")
+- "a text of 13 #bf108d4fa045"
+- EnbUiRect(X 834, Y 257, Width 18, Height 18)
+- 8 more #d27cd3c5a58d
 == TheFriendsAreAsToday
 --
 - ["24 -|-|"]
@@ -759,6 +776,7 @@
   EnbOwnFriends 218.4,148 383x244
   frame Window 218.4,148 383x244 by 0.75
   picture 86x21 #1aa1a3627b3d 223.2,156.8 68.8x16.8
+  picture 16x16 #962d9aacf724 560.8,158.4 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 576,155.2 17.6x17.6
   picture 41x20 #1f5e9b105d06 229.6,178.4 32.8x16
   picture 57x20 #47dc9872b175 388.8,178.4 45.6x16
@@ -779,6 +797,7 @@
   picture 13x13 #23d58e2d352b 228.8,371.2 10.4x10.4
   picture 190x20 #c96aa0a6f91f 243.2,369.6 152x16
   place -1/0 218.4,148 383x244 None
+  place -8/0 557.9,155.5 18x18 None "Window settings"
   place -2/0 575.9,155.5 18x18 None "a text of 20 #225aa212489b"
   place 3/6 231.9,176.5 150x18 None "a text of 26 #9786dc90cb2c"
   place 3/7 390.9,176.5 197x18 None "a text of 37 #d0307e6dd706"
@@ -791,252 +810,255 @@
   place 4/10 225.9,352.5 368x16 None
   place 4/11 225.9,368.5 368x16 None
 - 2
-- 19
-- "friends/frame"
+- 20
+- "a text of 13 #d082eb699dd2"
 - EnbUiRect(X 218.4, Y 148, Width 383, Height 244)
-- "friends/Close"
+- "a text of 11 #b80814b02012"
+- EnbUiRect(X 557.9, Y 155.5, Width 18, Height 18)
+- "a text of 11 #b80814b02012"
+- "a text of 11 #b80814b02012"
+- ("a text of 11 #b80814b02012", "Window settings")
+- "a text of 13 #8fddd6188389"
 - EnbUiRect(X 575.9, Y 155.5, Width 18, Height 18)
-- "friends/Close"
-- "friends/Close"
-- ("friends/Close", "a text of 20 #225aa212489b")
-- "friends/Name"
+- "a text of 13 #8fddd6188389"
+- "a text of 13 #8fddd6188389"
+- ("a text of 13 #8fddd6188389", "a text of 20 #225aa212489b")
+- "a text of 12 #1e7ac36797f7"
 - EnbUiRect(X 231.9, Y 176.5, Width 150, Height 18)
-- "friends/Name"
-- "friends/Name"
-- ("friends/Name", "a text of 26 #9786dc90cb2c")
-- "friends/Location"
+- "a text of 12 #1e7ac36797f7"
+- "a text of 12 #1e7ac36797f7"
+- ("a text of 12 #1e7ac36797f7", "a text of 26 #9786dc90cb2c")
+- "a text of 16 #f12f34395b66"
 - EnbUiRect(X 390.9, Y 176.5, Width 197, Height 18)
-- "friends/Location"
-- "friends/Location"
-- ("friends/Location", "a text of 37 #d0307e6dd706")
-- "friends/List"
+- "a text of 16 #f12f34395b66"
+- "a text of 16 #f12f34395b66"
+- ("a text of 16 #f12f34395b66", "a text of 37 #d0307e6dd706")
+- "a text of 12 #0c014e702e84"
 - EnbUiRect(X 225.9, Y 194.5, Width 368, Height 128)
-- "friends/Add"
+- "a text of 11 #feadd89f105a"
 - EnbUiRect(X 225.6, Y 328.8, Width 60.8, Height 17.6)
-- "friends/Add"
-- "friends/Add"
-- ("friends/Add", "a text of 30 #b3e42866c589")
-- "friends/Remove"
+- "a text of 11 #feadd89f105a"
+- "a text of 11 #feadd89f105a"
+- ("a text of 11 #feadd89f105a", "a text of 30 #b3e42866c589")
+- "a text of 14 #0cbe305f662b"
 - EnbUiRect(X 289.6, Y 328.8, Width 56.8, Height 17.6)
-- "friends/Remove"
-- "friends/Remove"
-- ("friends/Remove", "a text of 33 #78b57a29df94")
-- "friends/AddTarget"
+- "a text of 14 #0cbe305f662b"
+- "a text of 14 #0cbe305f662b"
+- ("a text of 14 #0cbe305f662b", "a text of 33 #78b57a29df94")
+- "a text of 17 #9ab68ce66e0d"
 - EnbUiRect(X 349.6, Y 328.8, Width 68.8, Height 17.6)
-- "friends/AddTarget"
-- "friends/AddTarget"
-- ("friends/AddTarget", "a text of 39 #3601e6c20eb1")
-- "friends/AddGroup"
+- "a text of 17 #9ab68ce66e0d"
+- "a text of 17 #9ab68ce66e0d"
+- ("a text of 17 #9ab68ce66e0d", "a text of 39 #3601e6c20eb1")
+- "a text of 16 #f1b5d5b04052"
 - EnbUiRect(X 421.6, Y 328.8, Width 68, Height 17.6)
-- "friends/AddGroup"
-- "friends/AddGroup"
-- ("friends/AddGroup", "a text of 57 #85ed30a4bf33")
-- "friends/Message"
+- "a text of 16 #f1b5d5b04052"
+- "a text of 16 #f1b5d5b04052"
+- ("a text of 16 #f1b5d5b04052", "a text of 57 #85ed30a4bf33")
+- "a text of 15 #b9a0cdec25cc"
 - EnbUiRect(X 492.8, Y 328.8, Width 87.2, Height 17.6)
-- "friends/Message"
-- "friends/Message"
-- ("friends/Message", "a text of 40 #d10821bee9b1")
-- "friends/Unrestricted"
+- "a text of 15 #b9a0cdec25cc"
+- "a text of 15 #b9a0cdec25cc"
+- ("a text of 15 #b9a0cdec25cc", "a text of 40 #d10821bee9b1")
+- "a text of 20 #4f8e3f0e2138"
 - EnbUiRect(X 225.9, Y 352.5, Width 368, Height 16)
-- "friends/Restricted"
+- "a text of 18 #6bbd4ca09bb6"
 - EnbUiRect(X 225.9, Y 368.5, Width 368, Height 16)
 > "nobody, mouse on friends/frame"
-  =34
+  =36
   mouse on -1/0
 - 2
-- 19
-- "friends/frame"
+- 20
+- "a text of 13 #d082eb699dd2"
 - EnbUiRect(X 218.4, Y 148, Width 383, Height 244)
-- "friends/Close"
+- "a text of 11 #b80814b02012"
+- EnbUiRect(X 557.9, Y 155.5, Width 18, Height 18)
+- "a text of 11 #b80814b02012"
+- "a text of 11 #b80814b02012"
+- ("a text of 11 #b80814b02012", "Window settings")
+- "a text of 13 #8fddd6188389"
 - EnbUiRect(X 575.9, Y 155.5, Width 18, Height 18)
-- "friends/Close"
-- "friends/Close"
-- ("friends/Close", "a text of 20 #225aa212489b")
-- "friends/Name"
+- "a text of 13 #8fddd6188389"
+- "a text of 13 #8fddd6188389"
+- ("a text of 13 #8fddd6188389", "a text of 20 #225aa212489b")
+- "a text of 12 #1e7ac36797f7"
 - EnbUiRect(X 231.9, Y 176.5, Width 150, Height 18)
-- "friends/Name"
-- "friends/Name"
-- ("friends/Name", "a text of 26 #9786dc90cb2c")
-- "friends/Location"
+- "a text of 12 #1e7ac36797f7"
+- "a text of 12 #1e7ac36797f7"
+- ("a text of 12 #1e7ac36797f7", "a text of 26 #9786dc90cb2c")
+- "a text of 16 #f12f34395b66"
 - EnbUiRect(X 390.9, Y 176.5, Width 197, Height 18)
-- "friends/Location"
-- "friends/Location"
-- ("friends/Location", "a text of 37 #d0307e6dd706")
-- "friends/List"
-- EnbUiRect(X 225.9, Y 194.5, Width 368, Height 128)
-- "friends/Add"
-- EnbUiRect(X 225.6, Y 328.8, Width 60.8, Height 17.6)
-- "friends/Add"
-- "friends/Add"
-- ("friends/Add", "a text of 30 #b3e42866c589")
-- "friends/Remove"
-- EnbUiRect(X 289.6, Y 328.8, Width 56.8, Height 17.6)
-- "friends/Remove"
+- "a text of 16 #f12f34395b66"
+- "a text of 16 #f12f34395b66"
+- ("a text of 16 #f12f34395b66", "a text of 37 #d0307e6dd706")
+> "nobody, mouse on friends/?-8"
+  =3
+  picture 16x16 #2013d0f918e7 560.8,158.4 12.8x12.8
+  =32
+  mouse on -8/0 "Window settings"
 > "nobody, mouse on friends/Close"
   =3
+  picture 16x16 #962d9aacf724 560.8,158.4 12.8x12.8 opacity 0.45
   picture 22x22 #c900a71fce21 576,155.2 17.6x17.6
-  =30
+  =31
   mouse on -2/0 "a text of 20 #225aa212489b"
-> "nobody, mouse on friends/Name"
-  =3
-  picture 22x22 #ec192853a134 576,155.2 17.6x17.6
-  picture 41x20 #40a75ce30301 229.6,178.4 32.8x16
-  =29
-  mouse on 3/6 "a text of 26 #9786dc90cb2c"
-* "nobody, mouse on friends/Location" 35 #32eda4e8e0c3
-* "nobody, mouse on friends/List" 35 #a19866f2c65e
-* "nobody, mouse on friends/Add" 35 #194eaa763716
-* "nobody, mouse on friends/Remove" 35 #11ba4e1d174b
-* "nobody, mouse on friends/AddTarget" 35 #313540af5cd0
-* "nobody, mouse on friends/AddGroup" 35 #990c9d52af19
-* "nobody, mouse on friends/Message" 35 #d7483207e672
-* "nobody, mouse on friends/Unrestricted" 35 #64901765e1df
-* "nobody, mouse on friends/Restricted" 35 #bdd21bed18e8
-* "five" 50 #472469c00e97
-* "five, mouse on friends/frame" 51 #32e49c109c8e
-* "five, mouse on friends/Close" 51 #6203c96d0389
-* "five, mouse on friends/Name" 51 #48c437e09332
-* "five, mouse on friends/Location" 51 #c781f9751b77
-* "five, mouse on friends/List" 52 #30c0c6f1f92f
-* "five, mouse on friends/Row/0" 52 #30c0c6f1f92f
-* "five, mouse on friends/Row/1" 52 #34fd6c4006e7
-* "five, mouse on friends/Row/2" 52 #56224e4fabb0
-* "five, mouse on friends/Row/3" 52 #9ee8c1c172f8
-* "five, mouse on friends/Row/4" 52 #891733223228
-* "five, mouse on friends/Add" 51 #dce004fb4a1f
-* "five, mouse on friends/Remove" 51 #a9a856353acf
-* "five, mouse on friends/AddTarget" 51 #b2bea9a65503
-* "five, mouse on friends/AddGroup" 51 #cc0a2a63c82b
-* "five, mouse on friends/Message" 51 #b43fe40c7b0d
-* "five, mouse on friends/Unrestricted" 51 #3fdb1b11aa1a
-* "five, mouse on friends/Restricted" 51 #2162b0b1ebbd
-* "step 0: row" 52 #29904f570224
-* "step 1: sorted" 50 #472469c00e97
-* "step 2: list" 57 #5347016c1bcc
-* "step 3: button" 57 #5347016c1bcc
-* "step 4: list" 57 #8cf7f619111e
-* "step 5: list" 86 #6e17e0732fc1
-* "step 6: seen" 86 #6e17e0732fc1
-* "step 7: row" 88 #8c0370673661
-* "step 8: wheel" 90 #a295f688d2a9
-* "step 9: sorted" 86 #6e17e0732fc1
-* "step 10: row" 88 #8c0370673661
-* "step 11: wheel" 89 #29520ea6529c
-* "step 12: button" 88 #5b86a18df2ec
-* "step 13: row" 88 #68569d343bd6
-* "step 14: button" 88 #68569d343bd6
-* "step 15: sorted" 86 #7f800d7c1bee
-* "step 16: wheel" 87 #2f743195158a
-* "step 17: seen" 86 #b92a8239bc59
-* "step 18: seen" 86 #b92a8239bc59
-* "step 19: row" 88 #9146c969f67b
-* "step 20: row" 88 #58a653812337
-* "step 21: sorted" 86 #cb30d457ce3e
-* "step 22: wheel" 87 #b3cef8f16202
-* "step 23: seen" 86 #d816edd1009c
-* "step 24: list" 82 #4b38c9eaaf54
-* "step 25: seen" 82 #43d701568f73
-* "step 26: seen" 82 #43d701568f73
-* "step 27: sorted" 82 #82d3d46b809f
-* "step 28: wheel" 84 #8e6824b74cf1
-* "step 29: sorted" 82 #82d3d46b809f
-* "step 30: row" 84 #da372a299e74
-* "step 31: button" 84 #da372a299e74
-* "step 32: row" 84 #b75f06666dd1
-* "step 33: row" 84 #fd4ee32c1431
-* "step 34: row" 84 #0d96d84b07ab
-* "step 35: sorted" 82 #43d701568f73
-* "step 36: list" 86 #f475542a2689
-* "step 37: wheel" 87 #85955078e3c9
-* "step 38: wheel" 87 #1bfd0249c9cd
-* "step 39: list" 59 #ed72f9b300f7
-* "step 40: sorted" 57 #d699379954e2
-* "step 41: row" 59 #2ee674b6f5e9
-* "step 42: wheel" 61 #510f0cc00cde
-* "step 43: button" 59 #2ee674b6f5e9
-* "step 44: list" 86 #19ce9f2c168e
-* "step 45: button" 86 #19ce9f2c168e
-* "step 46: sorted" 86 #12f2319581fc
-* "step 47: row" 88 #bc22e83977d3
-* "step 48: button" 88 #bc22e83977d3
-* "step 49: button" 88 #bc22e83977d3
-* "step 50: button" 88 #bc22e83977d3
-* "step 51: wheel" 90 #155bf72921e7
-* "step 52: wheel" 89 #4e3ba270e63d
-* "step 53: list" 87 #f499f532dab4
-* "step 54: sorted" 86 #3cf12818463a
-* "step 55: button" 86 #3cf12818463a
-* "step 56: button" 86 #3cf12818463a
-* "step 57: wheel" 88 #1ea87f54aebd
-* "step 58: sorted" 86 #207987c31303
-* "step 59: row" 88 #e13fca77bdc2
-* "step 60: sorted" 86 #207987c31303
-* "step 61: button" 86 #207987c31303
-* "step 62: wheel" 87 #97f5a6667110
-* "step 63: row" 88 #ac767c3f345d
-* "step 64: button" 88 #ac767c3f345d
-* "step 65: list" 78 #b8cc16ccf387
-* "step 66: wheel" 80 #798b82ea335b
-* "step 67: row" 80 #b732069f93fa
-* "step 68: wheel" 82 #e2b45e98ba11
-* "step 69: row" 80 #d2750f163d5b
-* "step 70: list" 86 #b66365768e50
-* "step 71: button" 86 #b66365768e50
-* "step 72: button" 86 #b66365768e50
-* "step 73: wheel" 88 #87d69b0fd118
-* "step 74: list" 73 #ae01239d7cb5
-* "step 75: button" 71 #c9ffd5ab34c0
-* "step 76: list" 61 #1feb2b7b4e11
-* "step 77: wheel" 63 #b456d6f549ab
-* "step 78: wheel" 63 #b456d6f549ab
-* "step 79: row" 63 #362abc8f0970
-* "step 80: wheel" 65 #6fe3185bf302
-* "step 81: row" 63 #362abc8f0970
-* "step 82: seen" 63 #362abc8f0970
-* "step 83: list" 82 #abc71e9603fb
-* "step 84: row" 84 #f1d891774d25
-* "step 85: row" 84 #7e5310c0dd13
-* "step 86: sorted" 82 #abc71e9603fb
-* "step 87: row" 84 #78149c20f35c
-* "step 88: wheel" 86 #d16cdd8f67b2
-* "step 89: button" 84 #78149c20f35c
-* "step 90: wheel" 86 #d16cdd8f67b2
-* "step 91: button" 84 #78149c20f35c
-* "step 92: row" 84 #76103ae1e24d
-* "step 93: list" 54 #938314df5328
-* "step 94: seen" 54 #1d919cec2d34
-* "step 95: wheel" 56 #322ab8851e9f
-* "step 96: wheel" 56 #322ab8851e9f
-* "step 97: row" 56 #e76d8fb7c6f3
-* "step 98: button" 56 #e76d8fb7c6f3
-* "step 99: wheel" 58 #8bbcb66afdfb
-* "step 100: wheel" 58 #8bbcb66afdfb
-* "step 101: row" 56 #18493407092e
-* "step 102: wheel" 58 #429b3b49679d
-* "step 103: wheel" 58 #429b3b49679d
-* "step 104: button" 56 #18493407092e
-* "step 105: seen" 56 #a69a8a5f5528
-* "step 106: row" 56 #ebe0ebed2282
-* "step 107: wheel" 58 #8ab3cad1ec8e
-* "step 108: list" 45 #821c10476a01
-* "step 109: wheel" 45 #7e122fd75dbf
-* "step 110: button" 43 #b3b0acce670d
-* "step 111: wheel" 45 #7e122fd75dbf
-* "step 112: button" 43 #b3b0acce670d
-* "step 113: row" 45 #776cb73a8871
-* "step 114: wheel" 47 #fc38c0b40f5c
-* "step 115: button" 45 #776cb73a8871
-* "step 116: sorted" 43 #7b355cd152e2
-* "step 117: row" 45 #9c2ca2eb7c85
-* "step 118: wheel" 47 #39aba673d708
-* "step 119: sorted" 43 #b3b0acce670d
-- 14734 more #edaffe5c5210
+* "nobody, mouse on friends/Name" 37 #39ffbe2d272b
+* "nobody, mouse on friends/Location" 37 #2e08336755c2
+* "nobody, mouse on friends/List" 37 #0eeda2cf2ee5
+* "nobody, mouse on friends/Add" 37 #38403751e383
+* "nobody, mouse on friends/Remove" 37 #002d2cf710ed
+* "nobody, mouse on friends/AddTarget" 37 #9da0c9dd2c77
+* "nobody, mouse on friends/AddGroup" 37 #6b8e7585cafd
+* "nobody, mouse on friends/Message" 37 #338c94fca760
+* "nobody, mouse on friends/Unrestricted" 37 #12b203c8fc99
+* "nobody, mouse on friends/Restricted" 37 #873af08a0a51
+* "five" 52 #11ca40a7fdab
+* "five, mouse on friends/frame" 53 #147e9ec76b61
+* "five, mouse on friends/?-8" 53 #14ad9f59bc61
+* "five, mouse on friends/Close" 53 #e93dc7eb08dd
+* "five, mouse on friends/Name" 53 #0dbbe3fe8368
+* "five, mouse on friends/Location" 53 #8cd3d760a94a
+* "five, mouse on friends/List" 54 #dd4a3bb05f61
+* "five, mouse on friends/Row/0" 54 #dd4a3bb05f61
+* "five, mouse on friends/Row/1" 54 #1449d7e35718
+* "five, mouse on friends/Row/2" 54 #52271b99a568
+* "five, mouse on friends/Row/3" 54 #f6517403a6ad
+* "five, mouse on friends/Row/4" 54 #f8887c28db51
+* "five, mouse on friends/Add" 53 #c2fc9a3d5c44
+* "five, mouse on friends/Remove" 53 #e332aa5a7322
+* "five, mouse on friends/AddTarget" 53 #90851b6b28ff
+* "five, mouse on friends/AddGroup" 53 #396987afe939
+* "five, mouse on friends/Message" 53 #1dfa747b45f6
+* "five, mouse on friends/Unrestricted" 53 #e4d6bce7ae02
+* "five, mouse on friends/Restricted" 53 #9ddec82cabc8
+* "step 0: row" 54 #6b3b7c2bd5c9
+* "step 1: sorted" 52 #11ca40a7fdab
+* "step 2: list" 59 #f632c2ee8697
+* "step 3: button" 59 #f632c2ee8697
+* "step 4: list" 59 #c75ff246a5ce
+* "step 5: list" 88 #88c899276421
+* "step 6: seen" 88 #88c899276421
+* "step 7: row" 90 #d7f1a18689d3
+* "step 8: wheel" 92 #b6b9c99f2d74
+* "step 9: sorted" 88 #88c899276421
+* "step 10: row" 90 #d7f1a18689d3
+* "step 11: wheel" 91 #acff71cc5951
+* "step 12: button" 90 #cef3d9eba645
+* "step 13: row" 90 #81d2a8d1ccb6
+* "step 14: button" 90 #81d2a8d1ccb6
+* "step 15: sorted" 88 #8ed8b0aa9091
+* "step 16: wheel" 89 #0fb81627b755
+* "step 17: seen" 88 #ea652ecbb2d2
+* "step 18: seen" 88 #ea652ecbb2d2
+* "step 19: row" 90 #26a908d72500
+* "step 20: row" 90 #3e41ffcb1a4d
+* "step 21: sorted" 88 #05bbd669f78b
+* "step 22: wheel" 89 #faafc39a8ede
+* "step 23: seen" 88 #bb15de68377f
+* "step 24: list" 84 #82bd4d4122a9
+* "step 25: seen" 84 #b57295f926b7
+* "step 26: seen" 84 #b57295f926b7
+* "step 27: sorted" 84 #43e03c4fc433
+* "step 28: wheel" 86 #709f9441003d
+* "step 29: sorted" 84 #43e03c4fc433
+* "step 30: row" 86 #0a383f6720e7
+* "step 31: button" 86 #0a383f6720e7
+* "step 32: row" 86 #e77d35fa1be9
+* "step 33: row" 86 #f291de712a92
+* "step 34: row" 86 #d036db95121f
+* "step 35: sorted" 84 #b57295f926b7
+* "step 36: list" 88 #62fc07e054d4
+* "step 37: wheel" 89 #11a188e74161
+* "step 38: wheel" 89 #436a44975bd2
+* "step 39: list" 61 #0235246df157
+* "step 40: sorted" 59 #3cd6e278bec6
+* "step 41: row" 61 #4d99900bf9ad
+* "step 42: wheel" 63 #1e5afadf504e
+* "step 43: button" 61 #4d99900bf9ad
+* "step 44: list" 88 #2f64aa6808b0
+* "step 45: button" 88 #2f64aa6808b0
+* "step 46: sorted" 88 #d7755536fbe0
+* "step 47: row" 90 #efaeffbfe02a
+* "step 48: button" 90 #efaeffbfe02a
+* "step 49: button" 90 #efaeffbfe02a
+* "step 50: button" 90 #efaeffbfe02a
+* "step 51: wheel" 92 #24d22d9a17b8
+* "step 52: wheel" 91 #645372bc6755
+* "step 53: list" 89 #dac580b70698
+* "step 54: sorted" 88 #ef820c65a186
+* "step 55: button" 88 #ef820c65a186
+* "step 56: button" 88 #ef820c65a186
+* "step 57: wheel" 90 #f59111f56b41
+* "step 58: sorted" 88 #2a5ace71c025
+* "step 59: row" 90 #1a0a16381d52
+* "step 60: sorted" 88 #2a5ace71c025
+* "step 61: button" 88 #2a5ace71c025
+* "step 62: wheel" 89 #18d79dce850e
+* "step 63: row" 90 #b7cf87ae6908
+* "step 64: button" 90 #b7cf87ae6908
+* "step 65: list" 80 #73878340dfc8
+* "step 66: wheel" 82 #f2bce050073e
+* "step 67: row" 82 #cbcdcb3a957b
+* "step 68: wheel" 84 #52aed83f00e1
+* "step 69: row" 82 #3abf77145dea
+* "step 70: list" 88 #f841a35f0f63
+* "step 71: button" 88 #f841a35f0f63
+* "step 72: button" 88 #f841a35f0f63
+* "step 73: wheel" 90 #4e6373727621
+* "step 74: list" 75 #a630b58954a4
+* "step 75: button" 73 #7de10e62f8a1
+* "step 76: list" 63 #7d70e034c9eb
+* "step 77: wheel" 65 #95ac98115934
+* "step 78: wheel" 65 #95ac98115934
+* "step 79: row" 65 #7ddc9fc57fff
+* "step 80: wheel" 67 #85cf6f85bd3d
+* "step 81: row" 65 #7ddc9fc57fff
+* "step 82: seen" 65 #7ddc9fc57fff
+* "step 83: list" 84 #f89d5e2a85f8
+* "step 84: row" 86 #609e5fc14f7e
+* "step 85: row" 86 #fa415dcccb1e
+* "step 86: sorted" 84 #f89d5e2a85f8
+* "step 87: row" 86 #80800abebe3a
+* "step 88: wheel" 88 #a54ec6a8783b
+* "step 89: button" 86 #80800abebe3a
+* "step 90: wheel" 88 #a54ec6a8783b
+* "step 91: button" 86 #80800abebe3a
+* "step 92: row" 86 #8a2ba822b95d
+* "step 93: list" 56 #63cf125d134f
+* "step 94: seen" 56 #7bbb6ef1e80c
+* "step 95: wheel" 58 #a5e211c9e2c6
+* "step 96: wheel" 58 #a5e211c9e2c6
+* "step 97: row" 58 #1c6d7a169889
+* "step 98: button" 58 #1c6d7a169889
+* "step 99: wheel" 60 #8c165071ab78
+* "step 100: wheel" 60 #8c165071ab78
+* "step 101: row" 58 #342fa9759874
+* "step 102: wheel" 60 #835f51bf338a
+* "step 103: wheel" 60 #835f51bf338a
+* "step 104: button" 58 #342fa9759874
+* "step 105: seen" 58 #7c90eed5339d
+* "step 106: row" 58 #fa54c4cfb04a
+* "step 107: wheel" 60 #34622185561a
+* "step 108: list" 47 #63b0c66abf6d
+* "step 109: wheel" 47 #ebca9408f49c
+* "step 110: button" 45 #0770ac4635a9
+* "step 111: wheel" 47 #ebca9408f49c
+* "step 112: button" 45 #0770ac4635a9
+* "step 113: row" 47 #758338069d39
+* "step 114: wheel" 49 #6b5ff7d4eac4
+* "step 115: button" 47 #758338069d39
+* "step 116: sorted" 45 #a1be1a0cdd0e
+* "step 117: row" 47 #69a3534b6b29
+* "step 118: wheel" 49 #145c788d6d44
+* "step 119: sorted" 45 #0770ac4635a9
+- 15624 more #b198b7c24dfd
 --
 - ["24 -|-|"]
 > "nobody"
   EnbOwnFriends 320,210 383x244
   frame Window 320,210 383x244 by 0.75
   picture 70x18 #54eb7c5481ea 324,218 70x18
+  picture 13x13 #74dcbaa1d713 662,220 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 678,218 18x18
   picture 34x17 #199134204650 330,240 34x17
   picture 47x17 #24c11382669c 490,240 47x17
@@ -1057,6 +1079,7 @@
   picture 10x10 #124a7ec49c00 330,434 10x10
   picture 154x17 #47a32112ef44 344,431 154x17
   place -1/0 320,210 383x244 None
+  place -8/0 659.5,217.5 18x18 None "Window settings"
   place -2/0 677.5,217.5 18x18 None "a text of 20 #225aa212489b"
   place 3/6 333.5,238.5 150x18 None "a text of 26 #9786dc90cb2c"
   place 3/7 492.5,238.5 197x18 None "a text of 37 #d0307e6dd706"
@@ -1069,246 +1092,248 @@
   place 4/10 327.5,414.5 368x16 None
   place 4/11 327.5,430.5 368x16 None
 - 2
-- 19
-- "friends/frame"
+- 20
+- "a text of 13 #d082eb699dd2"
 - EnbUiRect(X 320, Y 210, Width 383, Height 244)
-- "friends/Close"
+- "a text of 11 #b80814b02012"
+- EnbUiRect(X 659.5, Y 217.5, Width 18, Height 18)
+- "a text of 11 #b80814b02012"
+- "a text of 11 #b80814b02012"
+- ("a text of 11 #b80814b02012", "Window settings")
+- "a text of 13 #8fddd6188389"
 - EnbUiRect(X 677.5, Y 217.5, Width 18, Height 18)
-- "friends/Close"
-- "friends/Close"
-- ("friends/Close", "a text of 20 #225aa212489b")
-- "friends/Name"
+- "a text of 13 #8fddd6188389"
+- "a text of 13 #8fddd6188389"
+- ("a text of 13 #8fddd6188389", "a text of 20 #225aa212489b")
+- "a text of 12 #1e7ac36797f7"
 - EnbUiRect(X 333.5, Y 238.5, Width 150, Height 18)
-- "friends/Name"
-- "friends/Name"
-- ("friends/Name", "a text of 26 #9786dc90cb2c")
-- "friends/Location"
+- "a text of 12 #1e7ac36797f7"
+- "a text of 12 #1e7ac36797f7"
+- ("a text of 12 #1e7ac36797f7", "a text of 26 #9786dc90cb2c")
+- "a text of 16 #f12f34395b66"
 - EnbUiRect(X 492.5, Y 238.5, Width 197, Height 18)
-- "friends/Location"
-- "friends/Location"
-- ("friends/Location", "a text of 37 #d0307e6dd706")
-- "friends/List"
+- "a text of 16 #f12f34395b66"
+- "a text of 16 #f12f34395b66"
+- ("a text of 16 #f12f34395b66", "a text of 37 #d0307e6dd706")
+- "a text of 12 #0c014e702e84"
 - EnbUiRect(X 327.5, Y 256.5, Width 368, Height 128)
-- "friends/Add"
+- "a text of 11 #feadd89f105a"
 - EnbUiRect(X 328, Y 390, Width 61, Height 18)
-- "friends/Add"
-- "friends/Add"
-- ("friends/Add", "a text of 30 #b3e42866c589")
-- "friends/Remove"
+- "a text of 11 #feadd89f105a"
+- "a text of 11 #feadd89f105a"
+- ("a text of 11 #feadd89f105a", "a text of 30 #b3e42866c589")
+- "a text of 14 #0cbe305f662b"
 - EnbUiRect(X 392, Y 390, Width 57, Height 18)
-- "friends/Remove"
-- "friends/Remove"
-- ("friends/Remove", "a text of 33 #78b57a29df94")
-- "friends/AddTarget"
+- "a text of 14 #0cbe305f662b"
+- "a text of 14 #0cbe305f662b"
+- ("a text of 14 #0cbe305f662b", "a text of 33 #78b57a29df94")
+- "a text of 17 #9ab68ce66e0d"
 - EnbUiRect(X 452, Y 390, Width 69, Height 18)
-- "friends/AddTarget"
-- "friends/AddTarget"
-- ("friends/AddTarget", "a text of 39 #3601e6c20eb1")
-- "friends/AddGroup"
+- "a text of 17 #9ab68ce66e0d"
+- "a text of 17 #9ab68ce66e0d"
+- ("a text of 17 #9ab68ce66e0d", "a text of 39 #3601e6c20eb1")
+- "a text of 16 #f1b5d5b04052"
 - EnbUiRect(X 524, Y 390, Width 68, Height 18)
-- "friends/AddGroup"
-- "friends/AddGroup"
-- ("friends/AddGroup", "a text of 57 #85ed30a4bf33")
-- "friends/Message"
+- "a text of 16 #f1b5d5b04052"
+- "a text of 16 #f1b5d5b04052"
+- ("a text of 16 #f1b5d5b04052", "a text of 57 #85ed30a4bf33")
+- "a text of 15 #b9a0cdec25cc"
 - EnbUiRect(X 594, Y 390, Width 87, Height 18)
-- "friends/Message"
-- "friends/Message"
-- ("friends/Message", "a text of 40 #d10821bee9b1")
-- "friends/Unrestricted"
+- "a text of 15 #b9a0cdec25cc"
+- "a text of 15 #b9a0cdec25cc"
+- ("a text of 15 #b9a0cdec25cc", "a text of 40 #d10821bee9b1")
+- "a text of 20 #4f8e3f0e2138"
 - EnbUiRect(X 327.5, Y 414.5, Width 368, Height 16)
-- "friends/Restricted"
+- "a text of 18 #6bbd4ca09bb6"
 - EnbUiRect(X 327.5, Y 430.5, Width 368, Height 16)
 > "nobody, mouse on friends/frame"
-  =34
+  =36
   mouse on -1/0
 - 2
-- 19
-- "friends/frame"
+- 20
+- "a text of 13 #d082eb699dd2"
 - EnbUiRect(X 320, Y 210, Width 383, Height 244)
-- "friends/Close"
+- "a text of 11 #b80814b02012"
+- EnbUiRect(X 659.5, Y 217.5, Width 18, Height 18)
+- "a text of 11 #b80814b02012"
+- "a text of 11 #b80814b02012"
+- ("a text of 11 #b80814b02012", "Window settings")
+- "a text of 13 #8fddd6188389"
 - EnbUiRect(X 677.5, Y 217.5, Width 18, Height 18)
-- "friends/Close"
-- "friends/Close"
-- ("friends/Close", "a text of 20 #225aa212489b")
-- "friends/Name"
+- "a text of 13 #8fddd6188389"
+- "a text of 13 #8fddd6188389"
+- ("a text of 13 #8fddd6188389", "a text of 20 #225aa212489b")
+- "a text of 12 #1e7ac36797f7"
 - EnbUiRect(X 333.5, Y 238.5, Width 150, Height 18)
-- "friends/Name"
-- "friends/Name"
-- ("friends/Name", "a text of 26 #9786dc90cb2c")
-- "friends/Location"
+- "a text of 12 #1e7ac36797f7"
+- "a text of 12 #1e7ac36797f7"
+- ("a text of 12 #1e7ac36797f7", "a text of 26 #9786dc90cb2c")
+- "a text of 16 #f12f34395b66"
 - EnbUiRect(X 492.5, Y 238.5, Width 197, Height 18)
-- "friends/Location"
-- "friends/Location"
-- ("friends/Location", "a text of 37 #d0307e6dd706")
-- "friends/List"
-- EnbUiRect(X 327.5, Y 256.5, Width 368, Height 128)
-- "friends/Add"
-- EnbUiRect(X 328, Y 390, Width 61, Height 18)
-- "friends/Add"
-- "friends/Add"
-- ("friends/Add", "a text of 30 #b3e42866c589")
-- "friends/Remove"
-- EnbUiRect(X 392, Y 390, Width 57, Height 18)
-- "friends/Remove"
+- "a text of 16 #f12f34395b66"
+- "a text of 16 #f12f34395b66"
+- ("a text of 16 #f12f34395b66", "a text of 37 #d0307e6dd706")
+> "nobody, mouse on friends/?-8"
+  =3
+  picture 13x13 #775d03086a60 662,220 13x13
+  =32
+  mouse on -8/0 "Window settings"
 > "nobody, mouse on friends/Close"
   =3
+  picture 13x13 #74dcbaa1d713 662,220 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 678,218 18x18
-  =30
+  =31
   mouse on -2/0 "a text of 20 #225aa212489b"
-> "nobody, mouse on friends/Name"
-  =3
-  picture 18x18 #a37277aab3a5 678,218 18x18
-  picture 34x17 #d1b27db2674d 330,240 34x17
-  =29
-  mouse on 3/6 "a text of 26 #9786dc90cb2c"
-* "nobody, mouse on friends/Location" 35 #a8285589ecb0
-* "nobody, mouse on friends/List" 35 #eef954b5b3ca
-* "nobody, mouse on friends/Add" 35 #afada56efa9d
-* "nobody, mouse on friends/Remove" 35 #156119794e33
-* "nobody, mouse on friends/AddTarget" 35 #e61ca3fc65c9
-* "nobody, mouse on friends/AddGroup" 35 #bdded07e81dc
-* "nobody, mouse on friends/Message" 35 #53e54dee617f
-* "nobody, mouse on friends/Unrestricted" 35 #ab7a988f294f
-* "nobody, mouse on friends/Restricted" 35 #a4c7b272d60b
-* "five" 50 #c378448dd102
-* "five, mouse on friends/frame" 51 #284c7ddda64a
-* "five, mouse on friends/Close" 51 #be76f0356cd4
-* "five, mouse on friends/Name" 51 #9a900afc8f76
-* "five, mouse on friends/Location" 51 #cc8d9d49b43e
-* "five, mouse on friends/List" 52 #13cd6385100e
-* "five, mouse on friends/Row/0" 52 #13cd6385100e
-* "five, mouse on friends/Row/1" 52 #ce35d465912d
-* "five, mouse on friends/Row/2" 52 #7a4062b806d1
-* "five, mouse on friends/Row/3" 52 #4b70bb1169f5
-* "five, mouse on friends/Row/4" 52 #78454dd35df6
-* "five, mouse on friends/Add" 51 #acb3e4eb5703
-* "five, mouse on friends/Remove" 51 #144ab764e596
-* "five, mouse on friends/AddTarget" 51 #121184e96e2a
-* "five, mouse on friends/AddGroup" 51 #3854b56038c3
-* "five, mouse on friends/Message" 51 #c0a32e7a8eac
-* "five, mouse on friends/Unrestricted" 51 #3320912dddf5
-* "five, mouse on friends/Restricted" 51 #76f5fe623579
-* "step 0: sorted" 50 #5f777aba0285
-* "step 1: wheel" 52 #77684160552b
-* "step 2: button" 50 #5f777aba0285
-* "step 3: wheel" 52 #77684160552b
-* "step 4: list" 88 #7f36b7634249
-* "step 5: sorted" 86 #02394b9c4bc4
-* "step 6: button" 86 #02394b9c4bc4
-* "step 7: sorted" 86 #c3906a330408
-* "step 8: list" 86 #b19d66fd96f8
-* "step 9: wheel" 87 #aa8cb53b7ce0
-* "step 10: sorted" 86 #1651b84e85d6
-* "step 11: row" 88 #4c660fcdfdac
-* "step 12: wheel" 89 #cbb7821de6de
-* "step 13: button" 88 #218354fa8430
-* "step 14: button" 88 #218354fa8430
-* "step 15: seen" 88 #c26b48ac5436
-* "step 16: sorted" 86 #990f47bddb4e
-* "step 17: list" 43 #d8df458236bc
-* "step 18: seen" 43 #d8df458236bc
-* "step 19: wheel" 45 #67596b36f977
-* "step 20: seen" 43 #499bc5b8af32
-* "step 21: row" 45 #af65c16492d7
-* "step 22: list" 64 #b95b075e5f94
-* "step 23: wheel" 66 #1df55522fc55
-* "step 24: wheel" 66 #1df55522fc55
-* "step 25: sorted" 64 #b95b075e5f94
-* "step 26: row" 66 #c16dd6833f2a
-* "step 27: row" 66 #b6e11fe21fbb
-* "step 28: wheel" 68 #81a051458b66
-* "step 29: sorted" 64 #b95b075e5f94
-* "step 30: list" 43 #9dba94fcac63
-* "step 31: sorted" 43 #4b24b4941676
-* "step 32: wheel" 45 #931596091085
-* "step 33: wheel" 45 #931596091085
-* "step 34: seen" 43 #4b24b4941676
-* "step 35: sorted" 43 #4b24b4941676
-* "step 36: wheel" 45 #931596091085
-* "step 37: sorted" 43 #4b24b4941676
-* "step 38: row" 45 #a9d791ca0b57
-* "step 39: sorted" 43 #9dba94fcac63
-* "step 40: list" 86 #75a8e46f6614
-* "step 41: sorted" 86 #75a8e46f6614
-* "step 42: seen" 86 #4b1840cc42c7
-* "step 43: wheel" 87 #98558ae852d6
-* "step 44: seen" 86 #71d5cf940c8a
-* "step 45: row" 88 #f403ff894590
-* "step 46: sorted" 86 #71d5cf940c8a
-* "step 47: wheel" 87 #64c7320453d8
-* "step 48: sorted" 86 #5bc04f6c4092
-* "step 49: list" 40 #b8ad725e5935
-* "step 50: seen" 40 #b8ad725e5935
-* "step 51: wheel" 42 #0bb484026d03
-* "step 52: wheel" 42 #0bb484026d03
-* "step 53: wheel" 42 #0bb484026d03
-* "step 54: sorted" 40 #315edf1ee62f
-* "step 55: row" 42 #7229458cdfa6
-* "step 56: sorted" 40 #b8ad725e5935
-* "step 57: wheel" 42 #0bb484026d03
-* "step 58: list" 42 #7b10f230cddc
-* "step 59: sorted" 40 #80f504a400b6
-* "step 60: sorted" 40 #80f504a400b6
-* "step 61: wheel" 42 #6ad115e58906
-* "step 62: row" 42 #7f9de3b0eddc
-* "step 63: button" 42 #7f9de3b0eddc
-* "step 64: seen" 42 #7f9de3b0eddc
-* "step 65: row" 42 #bf9b408cceba
-* "step 66: sorted" 40 #2d4792832901
-* "step 67: row" 42 #376d2af9a294
-* "step 68: row" 42 #376d2af9a294
-* "step 69: row" 42 #c55c0707a528
-* "step 70: wheel" 43 #803c4d076c47
-* "step 71: row" 42 #c55c0707a528
-* "step 72: sorted" 40 #80f504a400b6
-* "step 73: sorted" 40 #2d4792832901
-* "step 74: sorted" 40 #2d4792832901
-* "step 75: wheel" 42 #2c870b1a1b00
-* "step 76: seen" 40 #03eddd9a55bd
-* "step 77: row" 42 #ad8af944ddf2
-* "step 78: wheel" 43 #b3d2cc71a4ec
-* "step 79: row" 42 #f62e218280b4
-* "step 80: wheel" 44 #781bd2687278
-* "step 81: seen" 42 #f62e218280b4
-* "step 82: seen" 42 #f62e218280b4
-* "step 83: row" 42 #ad8af944ddf2
-* "step 84: button" 42 #ad8af944ddf2
-* "step 85: wheel" 43 #b3d2cc71a4ec
-* "step 86: wheel" 43 #b3d2cc71a4ec
-* "step 87: list" 88 #927befcad7e6
-* "step 88: row" 88 #9c485d46ed77
-* "step 89: seen" 88 #51fd0b559d32
-* "step 90: row" 88 #1a634e5e72ed
-* "step 91: seen" 88 #1a634e5e72ed
-* "step 92: seen" 88 #1a634e5e72ed
-* "step 93: wheel" 89 #d1666636c845
-* "step 94: button" 88 #20ba3f824aa6
-* "step 95: row" 88 #66adc14293e7
-* "step 96: wheel" 90 #11bf135a67c9
-* "step 97: wheel" 90 #e97e7bfac724
-* "step 98: wheel" 89 #cd56286352b8
-* "step 99: list" 87 #f5f2207242be
-* "step 100: button" 86 #792ec50b8758
-* "step 101: wheel" 88 #747ce9d4040f
-* "step 102: row" 88 #e0ea19f9cd1f
-* "step 103: row" 88 #a3ce964567b0
-* "step 104: wheel" 90 #935d61fe9a46
-* "step 105: list" 88 #c6e3f740363d
-* "step 106: wheel" 87 #a83bfeb0bfaf
-* "step 107: seen" 86 #f99d8ac195a8
-* "step 108: wheel" 87 #bde3c0e37939
-* "step 109: row" 88 #d8799110761e
-* "step 110: sorted" 86 #561391a17c04
-* "step 111: wheel" 87 #6c922e272d1c
-* "step 112: list" 41 #7fa89d621ad7
-* "step 113: seen" 40 #f67327ab8335
-* "step 114: row" 42 #6c20c7cb010f
-* "step 115: list" 86 #0936e0b46ce1
-* "step 116: seen" 86 #6bbe304444e7
-* "step 117: row" 88 #8ef62a6fb83a
-* "step 118: row" 88 #8ef62a6fb83a
-* "step 119: row" 88 #8ef62a6fb83a
-- 12984 more #025e6b79aac9
+* "nobody, mouse on friends/Name" 37 #354265aa2941
+* "nobody, mouse on friends/Location" 37 #b591b9757a0a
+* "nobody, mouse on friends/List" 37 #ba59c6124e84
+* "nobody, mouse on friends/Add" 37 #3d7320d4cdbc
+* "nobody, mouse on friends/Remove" 37 #db533ab4ab2b
+* "nobody, mouse on friends/AddTarget" 37 #3627733ad69c
+* "nobody, mouse on friends/AddGroup" 37 #d0378cd94321
+* "nobody, mouse on friends/Message" 37 #d5d54fe2359e
+* "nobody, mouse on friends/Unrestricted" 37 #253c3a544717
+* "nobody, mouse on friends/Restricted" 37 #bdaf617fc933
+* "five" 52 #ab9b6772639b
+* "five, mouse on friends/frame" 53 #0f6ce37fe657
+* "five, mouse on friends/?-8" 53 #adb771e7d1f8
+* "five, mouse on friends/Close" 53 #1746069a1fa4
+* "five, mouse on friends/Name" 53 #c5aee58202fd
+* "five, mouse on friends/Location" 53 #5835f3eb697c
+* "five, mouse on friends/List" 54 #c3579069ea60
+* "five, mouse on friends/Row/0" 54 #c3579069ea60
+* "five, mouse on friends/Row/1" 54 #b996ee40d91d
+* "five, mouse on friends/Row/2" 54 #654ca4158c63
+* "five, mouse on friends/Row/3" 54 #46aacbfb1f6c
+* "five, mouse on friends/Row/4" 54 #4fef56634ae3
+* "five, mouse on friends/Add" 53 #5fcfc0981640
+* "five, mouse on friends/Remove" 53 #2f2acd3c87f6
+* "five, mouse on friends/AddTarget" 53 #a0c4cc26ed57
+* "five, mouse on friends/AddGroup" 53 #c5ca44961a1a
+* "five, mouse on friends/Message" 53 #be2ed5c7ac75
+* "five, mouse on friends/Unrestricted" 53 #130d0821c65c
+* "five, mouse on friends/Restricted" 53 #82f3695c8630
+* "step 0: sorted" 52 #f1d94e40d29e
+* "step 1: wheel" 54 #248ccff4fb08
+* "step 2: button" 52 #f1d94e40d29e
+* "step 3: wheel" 54 #248ccff4fb08
+* "step 4: list" 90 #d8799c87a4d3
+* "step 5: sorted" 88 #7f3406c85720
+* "step 6: button" 88 #7f3406c85720
+* "step 7: sorted" 88 #69b95ef581b9
+* "step 8: list" 88 #b31335701f84
+* "step 9: wheel" 89 #6d3ac2b60910
+* "step 10: sorted" 88 #2fb481d9ca32
+* "step 11: row" 90 #bc0ba0f32329
+* "step 12: wheel" 91 #1cf9c8325a5e
+* "step 13: button" 90 #58661c1bd308
+* "step 14: button" 90 #58661c1bd308
+* "step 15: seen" 90 #06a49c45e13c
+* "step 16: sorted" 88 #d6090b1a0843
+* "step 17: list" 45 #114da313a4b8
+* "step 18: seen" 45 #114da313a4b8
+* "step 19: wheel" 47 #c89705ab0ac1
+* "step 20: seen" 45 #6f732df2c03d
+* "step 21: row" 47 #190d5df8d0cb
+* "step 22: list" 66 #cabca211efe6
+* "step 23: wheel" 68 #1ed58df4baf4
+* "step 24: wheel" 68 #1ed58df4baf4
+* "step 25: sorted" 66 #cabca211efe6
+* "step 26: row" 68 #7806158459b9
+* "step 27: row" 68 #313987d3f93f
+* "step 28: wheel" 70 #ba28674f0199
+* "step 29: sorted" 66 #cabca211efe6
+* "step 30: list" 45 #bd4076209261
+* "step 31: sorted" 45 #a9bfccb21724
+* "step 32: wheel" 47 #b8a2b0aeb9d8
+* "step 33: wheel" 47 #b8a2b0aeb9d8
+* "step 34: seen" 45 #a9bfccb21724
+* "step 35: sorted" 45 #a9bfccb21724
+* "step 36: wheel" 47 #b8a2b0aeb9d8
+* "step 37: sorted" 45 #a9bfccb21724
+* "step 38: row" 47 #0766655b1fc3
+* "step 39: sorted" 45 #bd4076209261
+* "step 40: list" 88 #55d947383355
+* "step 41: sorted" 88 #55d947383355
+* "step 42: seen" 88 #591fae2bae60
+* "step 43: wheel" 89 #105f021a90aa
+* "step 44: seen" 88 #2b5b9366c7f0
+* "step 45: row" 90 #c1e9e594b7b1
+* "step 46: sorted" 88 #2b5b9366c7f0
+* "step 47: wheel" 89 #db14f69a7d29
+* "step 48: sorted" 88 #88277bbbd2e4
+* "step 49: list" 42 #6d6c7fa44a9a
+* "step 50: seen" 42 #6d6c7fa44a9a
+* "step 51: wheel" 44 #784e00bc2eeb
+* "step 52: wheel" 44 #784e00bc2eeb
+* "step 53: wheel" 44 #784e00bc2eeb
+* "step 54: sorted" 42 #7cb4e76df28b
+* "step 55: row" 44 #b4984f51b700
+* "step 56: sorted" 42 #6d6c7fa44a9a
+* "step 57: wheel" 44 #784e00bc2eeb
+* "step 58: list" 44 #278c7a1f3261
+* "step 59: sorted" 42 #8deb647ca2fc
+* "step 60: sorted" 42 #8deb647ca2fc
+* "step 61: wheel" 44 #2bbf90d799bf
+* "step 62: row" 44 #f81c87fbc137
+* "step 63: button" 44 #f81c87fbc137
+* "step 64: seen" 44 #f81c87fbc137
+* "step 65: row" 44 #ebd51c6ab63d
+* "step 66: sorted" 42 #d7ba0b1a57b4
+* "step 67: row" 44 #96f9ff0f7808
+* "step 68: row" 44 #96f9ff0f7808
+* "step 69: row" 44 #c8e1374781f1
+* "step 70: wheel" 45 #703c8eef808f
+* "step 71: row" 44 #c8e1374781f1
+* "step 72: sorted" 42 #8deb647ca2fc
+* "step 73: sorted" 42 #d7ba0b1a57b4
+* "step 74: sorted" 42 #d7ba0b1a57b4
+* "step 75: wheel" 44 #4b4fce1032df
+* "step 76: seen" 42 #0474673027ee
+* "step 77: row" 44 #c812a8908c3c
+* "step 78: wheel" 45 #2383467cc832
+* "step 79: row" 44 #6c840e72a6ad
+* "step 80: wheel" 46 #71d9e1e3a3cf
+* "step 81: seen" 44 #6c840e72a6ad
+* "step 82: seen" 44 #6c840e72a6ad
+* "step 83: row" 44 #c812a8908c3c
+* "step 84: button" 44 #c812a8908c3c
+* "step 85: wheel" 45 #2383467cc832
+* "step 86: wheel" 45 #2383467cc832
+* "step 87: list" 90 #880feed3d42d
+* "step 88: row" 90 #d452facddf35
+* "step 89: seen" 90 #f24565e9d8f2
+* "step 90: row" 90 #afc55adea5f5
+* "step 91: seen" 90 #afc55adea5f5
+* "step 92: seen" 90 #afc55adea5f5
+* "step 93: wheel" 91 #eac65701de6a
+* "step 94: button" 90 #e9efb16bfbdb
+* "step 95: row" 90 #b03052d93c87
+* "step 96: wheel" 92 #84a7fb58e782
+* "step 97: wheel" 92 #ce7ca10c702e
+* "step 98: wheel" 91 #7c5d0bbad988
+* "step 99: list" 89 #55aa62861117
+* "step 100: button" 88 #361ac547f3aa
+* "step 101: wheel" 90 #f652ede524b8
+* "step 102: row" 90 #06a7c4d77c2b
+* "step 103: row" 90 #e4f8694b9031
+* "step 104: wheel" 92 #cf3a30b25698
+* "step 105: list" 90 #ac0db3c6f241
+* "step 106: wheel" 89 #49190add5462
+* "step 107: seen" 88 #4b5d95bc3ecd
+* "step 108: wheel" 89 #2472372cdd0b
+* "step 109: row" 90 #61dadf1ca891
+* "step 110: sorted" 88 #28f509fc3159
+* "step 111: wheel" 89 #1c9255640b1a
+* "step 112: list" 43 #76d1d7617b29
+* "step 113: seen" 42 #6b703546e0f9
+* "step 114: row" 44 #05aa403c13d7
+* "step 115: list" 88 #0511d58a9dd4
+* "step 116: seen" 88 #83964b7c6212
+* "step 117: row" 90 #e550401823ef
+* "step 118: row" 90 #e550401823ef
+* "step 119: row" 90 #e550401823ef
+- 13874 more #f10655783575
 == TheGroupFinderIsAsToday
 --
 - []
@@ -1316,6 +1341,7 @@
   EnbOwnFinder 274.4,184 270x155
   frame Window 274.4,184 270x155 by 0.75
   picture 94x21 #25f2324e9ad9 279.2,192.8 75.2x16.8
+  picture 16x16 #962d9aacf724 503.2,194.4 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 519.2,191.2 17.6x17.6
   picture 319x22 #9897df6dca91 281.6,212.8 255.2x17.6
   picture 141x20 #ac435207b890 352.8,214.4 112.8x16
@@ -1330,6 +1356,7 @@
   picture 13x13 #598774794cea 284.8,318.4 10.4x10.4
   picture 229x20 #c8163ce58b77 299.2,316 183.2x16
   place -1/0 274.4,184 270x155 None
+  place -8/0 500.9,191.5 18x18 None "Window settings"
   place -2/0 518.9,191.5 18x18 None "a text of 12 #8b9de9c0c0a0"
   place 1/2 281.6,212.8 255.2x17.6 None "a text of 87 #2c2b2f7fccba"
   place 1/3 281.6,233.6 255.2x17.6 None "a text of 73 #d62e12f5bdfb"
@@ -1338,246 +1365,252 @@
   place 2/7 281.9,299.5 255x16 None
   place 2/10 281.9,315.5 255x16 None
 - 1
-- 14
-- "finder/frame"
+- 15
+- "a text of 12 #35929e7aff6e"
 - EnbUiRect(X 274.4, Y 184, Width 270, Height 155)
-- "finder/Close"
+- "a text of 10 #b95402ce6906"
+- EnbUiRect(X 500.9, Y 191.5, Width 18, Height 18)
+- "a text of 10 #b95402ce6906"
+- "a text of 10 #b95402ce6906"
+- ("a text of 10 #b95402ce6906", "Window settings")
+- "a text of 12 #e1954bf1cd51"
 - EnbUiRect(X 518.9, Y 191.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
+- "a text of 12 #e1954bf1cd51"
+- "a text of 12 #e1954bf1cd51"
+- ("a text of 12 #e1954bf1cd51", "a text of 12 #8b9de9c0c0a0")
+- "a text of 14 #cbecbdaceabd"
 - EnbUiRect(X 281.6, Y 212.8, Width 255.2, Height 17.6)
-- "finder/Looking"
-- "finder/Looking"
-- ("finder/Looking", "a text of 87 #2c2b2f7fccba")
-- "finder/Find"
+- "a text of 14 #cbecbdaceabd"
+- "a text of 14 #cbecbdaceabd"
+- ("a text of 14 #cbecbdaceabd", "a text of 87 #2c2b2f7fccba")
+- "a text of 11 #0bf96c87517d"
 - EnbUiRect(X 281.6, Y 233.6, Width 255.2, Height 17.6)
-- "finder/Find"
-- "finder/Find"
-- ("finder/Find", "a text of 73 #d62e12f5bdfb")
-- "finder/Leave"
+- "a text of 11 #0bf96c87517d"
+- "a text of 11 #0bf96c87517d"
+- ("a text of 11 #0bf96c87517d", "a text of 73 #d62e12f5bdfb")
+- "a text of 12 #7a6aff456253"
 - EnbUiRect(X 281.6, Y 254.4, Width 255.2, Height 17.6)
-- "finder/Leave"
-- "finder/Leave"
-- ("finder/Leave", "a text of 25 #6a6553df46eb")
-- "finder/Disband"
+- "a text of 12 #7a6aff456253"
+- "a text of 12 #7a6aff456253"
+- ("a text of 12 #7a6aff456253", "a text of 25 #6a6553df46eb")
+- "a text of 14 #00008e45cf3c"
 - EnbUiRect(X 281.6, Y 275.2, Width 255.2, Height 17.6)
-- "finder/Disband"
-- "finder/Disband"
-- ("finder/Disband", "a text of 46 #5d2439a85f6d")
+- "a text of 14 #00008e45cf3c"
+- "a text of 14 #00008e45cf3c"
+- ("a text of 14 #00008e45cf3c", "a text of 46 #5d2439a85f6d")
 - "a text of 15 #fe620311c86d"
 - EnbUiRect(X 281.9, Y 299.5, Width 255, Height 16)
 - "a text of 15 #890aa6eceeba"
 - EnbUiRect(X 281.9, Y 315.5, Width 255, Height 16)
 > "alone, mouse on finder/frame"
-  =24
+  =26
   mouse on -1/0
 - 1
-- 14
-- "finder/frame"
+- 15
+- "a text of 12 #35929e7aff6e"
 - EnbUiRect(X 274.4, Y 184, Width 270, Height 155)
-- "finder/Close"
+- "a text of 10 #b95402ce6906"
+- EnbUiRect(X 500.9, Y 191.5, Width 18, Height 18)
+- "a text of 10 #b95402ce6906"
+- "a text of 10 #b95402ce6906"
+- ("a text of 10 #b95402ce6906", "Window settings")
+- "a text of 12 #e1954bf1cd51"
 - EnbUiRect(X 518.9, Y 191.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
+- "a text of 12 #e1954bf1cd51"
+- "a text of 12 #e1954bf1cd51"
+- ("a text of 12 #e1954bf1cd51", "a text of 12 #8b9de9c0c0a0")
+- "a text of 14 #cbecbdaceabd"
 - EnbUiRect(X 281.6, Y 212.8, Width 255.2, Height 17.6)
-- "finder/Looking"
-- "finder/Looking"
-- ("finder/Looking", "a text of 87 #2c2b2f7fccba")
-- "finder/Find"
+- "a text of 14 #cbecbdaceabd"
+- "a text of 14 #cbecbdaceabd"
+- ("a text of 14 #cbecbdaceabd", "a text of 87 #2c2b2f7fccba")
+- "a text of 11 #0bf96c87517d"
 - EnbUiRect(X 281.6, Y 233.6, Width 255.2, Height 17.6)
-- "finder/Find"
-- "finder/Find"
-- ("finder/Find", "a text of 73 #d62e12f5bdfb")
-- "finder/Leave"
+- "a text of 11 #0bf96c87517d"
+- "a text of 11 #0bf96c87517d"
+- ("a text of 11 #0bf96c87517d", "a text of 73 #d62e12f5bdfb")
+- "a text of 12 #7a6aff456253"
 - EnbUiRect(X 281.6, Y 254.4, Width 255.2, Height 17.6)
-- "finder/Leave"
-- "finder/Leave"
-- ("finder/Leave", "a text of 25 #6a6553df46eb")
-- "finder/Disband"
+- "a text of 12 #7a6aff456253"
+- "a text of 12 #7a6aff456253"
+- ("a text of 12 #7a6aff456253", "a text of 25 #6a6553df46eb")
+- "a text of 14 #00008e45cf3c"
 - EnbUiRect(X 281.6, Y 275.2, Width 255.2, Height 17.6)
-- "finder/Disband"
-- "finder/Disband"
-- ("finder/Disband", "a text of 46 #5d2439a85f6d")
+- "a text of 14 #00008e45cf3c"
+- "a text of 14 #00008e45cf3c"
+- ("a text of 14 #00008e45cf3c", "a text of 46 #5d2439a85f6d")
 - "a text of 15 #fe620311c86d"
 - EnbUiRect(X 281.9, Y 299.5, Width 255, Height 16)
 - "a text of 15 #890aa6eceeba"
 - EnbUiRect(X 281.9, Y 315.5, Width 255, Height 16)
+> "alone, mouse on finder/?-8"
+  =3
+  picture 16x16 #2013d0f918e7 503.2,194.4 12.8x12.8
+  =22
+  mouse on -8/0 "Window settings"
+- 1
+- 15
+- "a text of 12 #35929e7aff6e"
 > "alone, mouse on finder/Close"
   =3
+  picture 16x16 #962d9aacf724 503.2,194.4 12.8x12.8 opacity 0.45
   picture 22x22 #c900a71fce21 519.2,191.2 17.6x17.6
-  =20
+  =21
   mouse on -2/0 "a text of 12 #8b9de9c0c0a0"
-- 1
-- 14
-- "finder/frame"
-- EnbUiRect(X 274.4, Y 184, Width 270, Height 155)
-- "finder/Close"
-- EnbUiRect(X 518.9, Y 191.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
-- EnbUiRect(X 281.6, Y 212.8, Width 255.2, Height 17.6)
-- "finder/Looking"
-- "finder/Looking"
-> "alone, mouse on finder/Looking"
-  =3
-  picture 22x22 #ec192853a134 519.2,191.2 17.6x17.6
-  picture 319x22 #ae3a7e71067c 281.6,212.8 255.2x17.6
-  picture 141x20 #cdaabb15469d 352.8,214.4 112.8x16
-  =18
-  mouse on 1/2 "a text of 87 #2c2b2f7fccba"
-* "alone, mouse on finder/Find" 25 #3e638118bc48
-* "alone, mouse on finder/Leave" 25 #321c749bc128
-* "alone, mouse on finder/Disband" 25 #fbb354df17b1
-* "alone, mouse on finder/Option/1" 25 #f365ada54a81
-* "alone, mouse on finder/Option/5" 25 #7179e36cd688
-* "leads True, with 2" 30 #4604edefd6a7
-* "leads True, with 2, mouse on finder/frame" 31 #04e93d48fb6e
-* "leads True, with 2, mouse on finder/Close" 31 #d00ebb50500d
-* "leads True, with 2, mouse on finder/Looking" 31 #ff2b4c16bf85
-* "leads True, with 2, mouse on finder/Find" 31 #efc9b65c5a96
-* "leads True, with 2, mouse on finder/Leave" 31 #4e94bf5fbbe6
-* "leads True, with 2, mouse on finder/Disband" 31 #54ff17f71723
-* "leads True, with 2, mouse on finder/Option/1" 31 #f409d444a02e
-* "leads True, with 2, mouse on finder/Option/3" 31 #b51b53c94c7e
-* "leads True, with 2, mouse on finder/Option/4" 31 #67c51045c065
-* "leads True, with 2, mouse on finder/Option/5" 31 #c4e3133099d0
-* "1 2" 30 #4604edefd6a7
-* "1 4" 30 #4604edefd6a7
-* "1 5" 30 #4604edefd6a7
-* "2 7" 30 #5f48f16ed2b1
-* "2 8" 30 #49071e3ba52b
-* "2 9" 30 #fd8f4380c89e
-* "2 10" 30 #92933fbfc207
-* "rule 0" 31 #f6dd6be5a7b3
-* "rule 1" 30 #5f48f16ed2b1
-* "rule 2" 30 #49071e3ba52b
-* "rule 3" 30 #fd8f4380c89e
-* "rule 4" 30 #92933fbfc207
-* "leads False, with 1" 27 #3e28f1effbd2
-* "leads False, with 1, mouse on finder/frame" 28 #c3a2abc0a274
-* "leads False, with 1, mouse on finder/Close" 28 #a0d7450a2331
-* "leads False, with 1, mouse on finder/Looking" 28 #2f2fd941a8b3
-* "leads False, with 1, mouse on finder/Find" 28 #527e49d1d644
-* "leads False, with 1, mouse on finder/Leave" 28 #9f0066f20504
-* "leads False, with 1, mouse on finder/Disband" 28 #12652a211171
-* "leads False, with 1, mouse on finder/Option/1" 28 #365b1b0c6713
-* "1 2" 27 #3e28f1effbd2
-* "1 4" 27 #3e28f1effbd2
-* "1 5" 27 #3e28f1effbd2
-* "2 7" 27 #e48d00c66f2f
-* "rule 0" 28 #fa06d72c04dc
-* "rule 1" 27 #e48d00c66f2f
-* "rule 2" 27 #d05f8731dd06
-* "rule 3" 27 #586bebf7eea7
-* "rule 4" 27 #3059ebbab040
-* "leads False, with 0" 24 #f6e7784780c7
-* "leads False, with 0, mouse on finder/frame" 25 #d7e715954897
-* "leads False, with 0, mouse on finder/Close" 25 #539f04d06498
-* "leads False, with 0, mouse on finder/Looking" 25 #e967cf6229af
-* "leads False, with 0, mouse on finder/Find" 25 #3e638118bc48
-* "leads False, with 0, mouse on finder/Leave" 25 #321c749bc128
-* "leads False, with 0, mouse on finder/Disband" 25 #fbb354df17b1
-* "leads False, with 0, mouse on finder/Option/1" 25 #f365ada54a81
-* "leads False, with 0, mouse on finder/Option/5" 25 #7179e36cd688
-* "1 2" 25 #8194173688a2
-* "1 4" 24 #f6e7784780c7
-* "1 5" 24 #f6e7784780c7
-* "2 7" 24 #d76312b71a07
-* "2 10" 24 #4a28a12dc09a
-* "rule 0" 25 #8194173688a2
-* "rule 1" 24 #d76312b71a07
-* "rule 2" 24 #f6e7784780c7
-* "rule 3" 24 #f6e7784780c7
-* "rule 4" 24 #4a28a12dc09a
-* "nobody yet" 40 #2def8e7e2c4d
-* "nobody yet, mouse on finder/frame" 41 #a40a1c8dac43
-* "nobody yet, mouse on finder/Close" 41 #4a66f8e1d0fc
-* "nobody yet, mouse on finder/Looking" 41 #05566911615b
-* "nobody yet, mouse on finder/Find" 41 #c67ad8e2ded4
-* "nobody yet, mouse on finder/Leave" 41 #c67ad8e2ded4
-* "nobody yet, mouse on finder/Disband" 41 #c67ad8e2ded4
-* "nobody yet, mouse on finder/Option/1" 41 #c67ad8e2ded4
-* "nobody yet, mouse on finder/Option/5" 41 #c67ad8e2ded4
-* "nobody yet, mouse on finderList/frame" 41 #a40a1c8dac43
-* "nobody yet, mouse on finderList/Close" 41 #2f2f8fcef649
-* "nobody yet, mouse on finderList/Sort/0" 41 #8fd485c1a7b1
-* "nobody yet, mouse on finderList/Sort/1" 41 #2a0d38062aa5
-* "nobody yet, mouse on finderList/Sort/2" 41 #05566911615b
-* "nobody yet, mouse on finderList/List" 41 #c67ad8e2ded4
-* "step 2: list" 116 #a995cdf3329c
-* "step 3: target" 115 #114574d93254
-* "step 4: list" 88 #89d0104a8482
-* "step 5: target" 88 #89d0104a8482
-* "step 6: list" 115 #c5f8075dcfef
-* "step 7: wheel" 116 #746d1a941119
-* "step 8: wheel" 116 #def0208d1272
-* "step 9: wheel" 116 #49fd66ac917f
-* "step 10: wheel" 117 #ea582f735736
-* "step 11: wheel" 117 #ea582f735736
-* "step 12: target" 115 #4bb2ea88e463
-* "step 13: wheel" 117 #ea582f735736
-* "step 14: wheel" 117 #9b79082802e0
-* "step 15: sorted" 115 #3d83ca5e6d8c
-* "step 16: wheel" 116 #df2404afab29
-* "step 17: list" 72 #7aaa333cbcf6
-* "step 18: list" 117 #de6d8440e3b4
-* "step 19: wheel" 116 #5270d00f3066
-* "step 20: sorted" 115 #92483e0a75b2
-* "step 21: sorted" 115 #33f3c5a4ed07
-* "step 22: target" 115 #33f3c5a4ed07
-* "step 23: list" 115 #b0baf3b5bed3
-* "step 24: list" 43 #0444c6476939
-* "step 25: list" 115 #5adcd5b09f8c
-* "step 26: sorted" 115 #5adcd5b09f8c
-* "step 27: sorted" 115 #1bc5aa8dc073
-* "step 28: sorted" 115 #1bc5aa8dc073
-* "step 29: target" 115 #1bc5aa8dc073
-* "step 30: sorted" 115 #a874d2866dbf
-* "step 31: target" 115 #a874d2866dbf
-* "step 32: list" 115 #525e444cdde0
-* "step 33: wheel" 116 #fd5538f986de
-* "step 34: wheel" 116 #26c4b2e5f5a6
-* "step 35: sorted" 115 #7fed0991771f
-* "step 36: target" 115 #7fed0991771f
-* "step 37: list" 97 #94bfd1ccfe35
-* "step 38: sorted" 97 #c9ba5775804c
-* "step 39: target" 97 #c9ba5775804c
-* "step 40: wheel" 99 #33483f7cd13c
-* "step 41: target" 97 #c9ba5775804c
-* "step 42: sorted" 97 #94bfd1ccfe35
-* "step 43: sorted" 97 #c9ba5775804c
-* "step 44: sorted" 97 #94d6f09bf92a
-* "step 45: wheel" 99 #b144a5a542e0
-* "step 46: sorted" 97 #94bfd1ccfe35
-* "step 47: wheel" 99 #b2e5bfaf2257
-* "step 48: sorted" 97 #c9ba5775804c
-* "step 49: target" 97 #c9ba5775804c
-* "step 50: list" 115 #ffd5bbf7ef15
-* "step 51: wheel" 116 #d70ad85fd0f2
-* "step 52: list" 116 #cef7cea7effc
-* "step 53: sorted" 115 #649c4f65a1f9
-* "step 54: sorted" 115 #4defdf976e09
-* "step 55: target" 115 #4defdf976e09
-* "step 56: wheel" 116 #1929115dc399
-* "step 57: wheel" 117 #e56c3d394f8f
-* "step 58: wheel" 116 #1929115dc399
-* "step 59: list" 72 #80f7836c3fe9
-* "moved" 70 #b812ff18b447
-* "the list anew" 40 #2def8e7e2c4d
-* "the list is closed" 24 #f6e7784780c7
-- 11060 more #64ef62f045e1
+* "alone, mouse on finder/Looking" 27 #3d12976cae1e
+* "alone, mouse on finder/Find" 27 #9aa87a2c00e7
+* "alone, mouse on finder/Leave" 27 #aadfb3e9aa96
+* "alone, mouse on finder/Disband" 27 #0e56ad0b8418
+* "alone, mouse on finder/Option/1" 27 #4b910a9b309c
+* "alone, mouse on finder/Option/5" 27 #73b292ad7079
+* "leads True, with 2" 32 #07aa0ab258c0
+* "leads True, with 2, mouse on finder/frame" 33 #544e4df3c2a9
+* "leads True, with 2, mouse on finder/?-8" 33 #a1e9a37e99e0
+* "leads True, with 2, mouse on finder/Close" 33 #7806afe7d828
+* "leads True, with 2, mouse on finder/Looking" 33 #3dca25f056d5
+* "leads True, with 2, mouse on finder/Find" 33 #648c5a648cea
+* "leads True, with 2, mouse on finder/Leave" 33 #e62a1f8ae5f3
+* "leads True, with 2, mouse on finder/Disband" 33 #888f129b5e72
+* "leads True, with 2, mouse on finder/Option/1" 33 #6bacec0e91b0
+* "leads True, with 2, mouse on finder/Option/3" 33 #8f21e43ddfd6
+* "leads True, with 2, mouse on finder/Option/4" 33 #9836a0a8f3f4
+* "leads True, with 2, mouse on finder/Option/5" 33 #9608c390fb73
+* "1 2" 32 #07aa0ab258c0
+* "1 4" 32 #07aa0ab258c0
+* "1 5" 32 #07aa0ab258c0
+* "2 7" 32 #9f6bad44a583
+* "2 8" 32 #88904fa04aa8
+* "2 9" 32 #246a25b28010
+* "2 10" 32 #07d59a4c34fe
+* "rule 0" 33 #92e75afc1458
+* "rule 1" 32 #9f6bad44a583
+* "rule 2" 32 #88904fa04aa8
+* "rule 3" 32 #246a25b28010
+* "rule 4" 32 #07d59a4c34fe
+* "leads False, with 1" 29 #c1f21d7f85e4
+* "leads False, with 1, mouse on finder/frame" 30 #c2372a8ce6ba
+* "leads False, with 1, mouse on finder/?-8" 30 #7c4649c06fc9
+* "leads False, with 1, mouse on finder/Close" 30 #6fc69484db46
+* "leads False, with 1, mouse on finder/Looking" 30 #d8b61e14a208
+* "leads False, with 1, mouse on finder/Find" 30 #ea0c79c47492
+* "leads False, with 1, mouse on finder/Leave" 30 #20958370adab
+* "leads False, with 1, mouse on finder/Disband" 30 #63709ffcf95f
+* "leads False, with 1, mouse on finder/Option/1" 30 #dd646cfb2722
+* "1 2" 29 #c1f21d7f85e4
+* "1 4" 29 #c1f21d7f85e4
+* "1 5" 29 #c1f21d7f85e4
+* "2 7" 29 #c872fe91c6ce
+* "rule 0" 30 #fd182d0dfc53
+* "rule 1" 29 #c872fe91c6ce
+* "rule 2" 29 #4b52fda0dabb
+* "rule 3" 29 #ebc4e5bac0df
+* "rule 4" 29 #c862a341cafa
+* "leads False, with 0" 26 #f9eb36a3f888
+* "leads False, with 0, mouse on finder/frame" 27 #5678f5e19507
+* "leads False, with 0, mouse on finder/?-8" 27 #00fa207f6e62
+* "leads False, with 0, mouse on finder/Close" 27 #89a4b66c341e
+* "leads False, with 0, mouse on finder/Looking" 27 #3d12976cae1e
+* "leads False, with 0, mouse on finder/Find" 27 #9aa87a2c00e7
+* "leads False, with 0, mouse on finder/Leave" 27 #aadfb3e9aa96
+* "leads False, with 0, mouse on finder/Disband" 27 #0e56ad0b8418
+* "leads False, with 0, mouse on finder/Option/1" 27 #4b910a9b309c
+* "leads False, with 0, mouse on finder/Option/5" 27 #73b292ad7079
+* "1 2" 27 #526904927359
+* "1 4" 26 #f9eb36a3f888
+* "1 5" 26 #f9eb36a3f888
+* "2 7" 26 #b17ef5410b5e
+* "2 10" 26 #ac3b72b7a62e
+* "rule 0" 27 #526904927359
+* "rule 1" 26 #b17ef5410b5e
+* "rule 2" 26 #f9eb36a3f888
+* "rule 3" 26 #f9eb36a3f888
+* "rule 4" 26 #ac3b72b7a62e
+* "nobody yet" 44 #74205bda513b
+* "nobody yet, mouse on finder/frame" 45 #4c61316c12dd
+* "nobody yet, mouse on finder/?-8" 45 #ffd22a948a6e
+* "nobody yet, mouse on finder/Close" 45 #a2c9d710a442
+* "nobody yet, mouse on finder/Looking" 45 #f743d399bb23
+* "nobody yet, mouse on finder/Find" 45 #61c03e4cf6e6
+* "nobody yet, mouse on finder/Leave" 45 #61c03e4cf6e6
+* "nobody yet, mouse on finder/Disband" 45 #61c03e4cf6e6
+* "nobody yet, mouse on finder/Option/1" 45 #61c03e4cf6e6
+* "nobody yet, mouse on finder/Option/5" 45 #61c03e4cf6e6
+* "nobody yet, mouse on finderList/frame" 45 #4c61316c12dd
+* "nobody yet, mouse on finderList/?-8" 45 #fa01611fcfcb
+* "nobody yet, mouse on finderList/Close" 45 #3700a5621091
+* "nobody yet, mouse on finderList/Sort/0" 45 #fb79d98e7600
+* "nobody yet, mouse on finderList/Sort/1" 45 #4b944de57934
+* "nobody yet, mouse on finderList/Sort/2" 45 #f743d399bb23
+* "nobody yet, mouse on finderList/List" 45 #61c03e4cf6e6
+* "step 2: list" 120 #cf36087c09c9
+* "step 3: target" 119 #c040f3b6fc2c
+* "step 4: list" 92 #2b7c13164b2f
+* "step 5: target" 92 #2b7c13164b2f
+* "step 6: list" 119 #7851cb44ffa7
+* "step 7: wheel" 120 #e4a078b5b8e0
+* "step 8: wheel" 120 #54a8648b497c
+* "step 9: wheel" 120 #a8b13fbec317
+* "step 10: wheel" 121 #9b916079e43e
+* "step 11: wheel" 121 #9b916079e43e
+* "step 12: target" 119 #5e5e21e038fc
+* "step 13: wheel" 121 #9b916079e43e
+* "step 14: wheel" 121 #468fb467c710
+* "step 15: sorted" 119 #dc6a15fd2d07
+* "step 16: wheel" 120 #87c2b5b1e0dc
+* "step 17: list" 76 #7d0d62faa305
+* "step 18: list" 121 #48d4c2032cc3
+* "step 19: wheel" 120 #f2c5fe988b25
+* "step 20: sorted" 119 #5c7367aaf870
+* "step 21: sorted" 119 #59707d14ee96
+* "step 22: target" 119 #59707d14ee96
+* "step 23: list" 119 #9cae86c29b33
+* "step 24: list" 47 #571692f017f5
+* "step 25: list" 119 #74ccfcca022b
+* "step 26: sorted" 119 #74ccfcca022b
+* "step 27: sorted" 119 #f976a0c23728
+* "step 28: sorted" 119 #f976a0c23728
+* "step 29: target" 119 #f976a0c23728
+* "step 30: sorted" 119 #8e7b7f730084
+* "step 31: target" 119 #8e7b7f730084
+* "step 32: list" 119 #b892834d6c3a
+* "step 33: wheel" 120 #915eb8c5f8a8
+* "step 34: wheel" 120 #ba5b6500c4a1
+* "step 35: sorted" 119 #e9ade485e0bf
+* "step 36: target" 119 #e9ade485e0bf
+* "step 37: list" 101 #7f6ffeafefb1
+* "step 38: sorted" 101 #543d0b39da02
+* "step 39: target" 101 #543d0b39da02
+* "step 40: wheel" 103 #14f137f1543e
+* "step 41: target" 101 #543d0b39da02
+* "step 42: sorted" 101 #7f6ffeafefb1
+* "step 43: sorted" 101 #543d0b39da02
+* "step 44: sorted" 101 #c3608c2d6d38
+* "step 45: wheel" 103 #add209eaf5ff
+* "step 46: sorted" 101 #7f6ffeafefb1
+* "step 47: wheel" 103 #2272307b5e8a
+* "step 48: sorted" 101 #543d0b39da02
+* "step 49: target" 101 #543d0b39da02
+* "step 50: list" 119 #036b9fe2abce
+* "step 51: wheel" 120 #3e52e1b8d467
+* "step 52: list" 120 #7afcc8b5728c
+* "step 53: sorted" 119 #564f3eec14e1
+* "step 54: sorted" 119 #58aa235466de
+* "step 55: target" 119 #58aa235466de
+* "step 56: wheel" 120 #a998159271f7
+* "step 57: wheel" 121 #106cf85c44eb
+* "step 58: wheel" 120 #a998159271f7
+* "step 59: list" 76 #d7caab0647f6
+* "moved" 74 #0ec510e62ab0
+* "the list anew" 44 #74205bda513b
+* "the list is closed" 26 #f9eb36a3f888
+- 12443 more #1aa8d517dd20
 --
 - []
 > "alone"
   EnbOwnFinder 377,245 270x155
   frame Window 377,245 270x155 by 0.75
   picture 77x18 #c0063c7a1324 382,253 77x18
+  picture 13x13 #74dcbaa1d713 606,255 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 622,252 18x18
   picture 255x18 #2135686f69d8 384,274 255x18
   picture 114x17 #6e505aff7d8f 455,275 114x17
@@ -1592,6 +1625,7 @@
   picture 10x10 #566c6448be15 388,380 10x10
   picture 185x17 #a177accba68c 400,377 185x17
   place -1/0 377,245 270x155 None
+  place -8/0 603.5,252.5 18x18 None "Window settings"
   place -2/0 621.5,252.5 18x18 None "a text of 12 #8b9de9c0c0a0"
   place 1/2 384,274 255x18 None "a text of 87 #2c2b2f7fccba"
   place 1/3 384,294 255x18 None "a text of 73 #d62e12f5bdfb"
@@ -1600,238 +1634,243 @@
   place 2/7 384.5,360.5 255x16 None
   place 2/10 384.5,376.5 255x16 None
 - 1
-- 14
-- "finder/frame"
+- 15
+- "a text of 12 #35929e7aff6e"
 - EnbUiRect(X 377, Y 245, Width 270, Height 155)
-- "finder/Close"
+- "a text of 10 #b95402ce6906"
+- EnbUiRect(X 603.5, Y 252.5, Width 18, Height 18)
+- "a text of 10 #b95402ce6906"
+- "a text of 10 #b95402ce6906"
+- ("a text of 10 #b95402ce6906", "Window settings")
+- "a text of 12 #e1954bf1cd51"
 - EnbUiRect(X 621.5, Y 252.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
+- "a text of 12 #e1954bf1cd51"
+- "a text of 12 #e1954bf1cd51"
+- ("a text of 12 #e1954bf1cd51", "a text of 12 #8b9de9c0c0a0")
+- "a text of 14 #cbecbdaceabd"
 - EnbUiRect(X 384, Y 274, Width 255, Height 18)
-- "finder/Looking"
-- "finder/Looking"
-- ("finder/Looking", "a text of 87 #2c2b2f7fccba")
-- "finder/Find"
+- "a text of 14 #cbecbdaceabd"
+- "a text of 14 #cbecbdaceabd"
+- ("a text of 14 #cbecbdaceabd", "a text of 87 #2c2b2f7fccba")
+- "a text of 11 #0bf96c87517d"
 - EnbUiRect(X 384, Y 294, Width 255, Height 18)
-- "finder/Find"
-- "finder/Find"
-- ("finder/Find", "a text of 73 #d62e12f5bdfb")
-- "finder/Leave"
+- "a text of 11 #0bf96c87517d"
+- "a text of 11 #0bf96c87517d"
+- ("a text of 11 #0bf96c87517d", "a text of 73 #d62e12f5bdfb")
+- "a text of 12 #7a6aff456253"
 - EnbUiRect(X 384, Y 316, Width 255, Height 18)
-- "finder/Leave"
-- "finder/Leave"
-- ("finder/Leave", "a text of 25 #6a6553df46eb")
-- "finder/Disband"
+- "a text of 12 #7a6aff456253"
+- "a text of 12 #7a6aff456253"
+- ("a text of 12 #7a6aff456253", "a text of 25 #6a6553df46eb")
+- "a text of 14 #00008e45cf3c"
 - EnbUiRect(X 384, Y 336, Width 255, Height 18)
-- "finder/Disband"
-- "finder/Disband"
-- ("finder/Disband", "a text of 46 #5d2439a85f6d")
+- "a text of 14 #00008e45cf3c"
+- "a text of 14 #00008e45cf3c"
+- ("a text of 14 #00008e45cf3c", "a text of 46 #5d2439a85f6d")
 - "a text of 15 #fe620311c86d"
 - EnbUiRect(X 384.5, Y 360.5, Width 255, Height 16)
 - "a text of 15 #890aa6eceeba"
 - EnbUiRect(X 384.5, Y 376.5, Width 255, Height 16)
 > "alone, mouse on finder/frame"
-  =24
+  =26
   mouse on -1/0
 - 1
-- 14
-- "finder/frame"
+- 15
+- "a text of 12 #35929e7aff6e"
 - EnbUiRect(X 377, Y 245, Width 270, Height 155)
-- "finder/Close"
+- "a text of 10 #b95402ce6906"
+- EnbUiRect(X 603.5, Y 252.5, Width 18, Height 18)
+- "a text of 10 #b95402ce6906"
+- "a text of 10 #b95402ce6906"
+- ("a text of 10 #b95402ce6906", "Window settings")
+- "a text of 12 #e1954bf1cd51"
 - EnbUiRect(X 621.5, Y 252.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
+- "a text of 12 #e1954bf1cd51"
+- "a text of 12 #e1954bf1cd51"
+- ("a text of 12 #e1954bf1cd51", "a text of 12 #8b9de9c0c0a0")
+- "a text of 14 #cbecbdaceabd"
 - EnbUiRect(X 384, Y 274, Width 255, Height 18)
-- "finder/Looking"
-- "finder/Looking"
-- ("finder/Looking", "a text of 87 #2c2b2f7fccba")
-- "finder/Find"
+- "a text of 14 #cbecbdaceabd"
+- "a text of 14 #cbecbdaceabd"
+- ("a text of 14 #cbecbdaceabd", "a text of 87 #2c2b2f7fccba")
+- "a text of 11 #0bf96c87517d"
 - EnbUiRect(X 384, Y 294, Width 255, Height 18)
-- "finder/Find"
-- "finder/Find"
-- ("finder/Find", "a text of 73 #d62e12f5bdfb")
-- "finder/Leave"
+- "a text of 11 #0bf96c87517d"
+- "a text of 11 #0bf96c87517d"
+- ("a text of 11 #0bf96c87517d", "a text of 73 #d62e12f5bdfb")
+- "a text of 12 #7a6aff456253"
 - EnbUiRect(X 384, Y 316, Width 255, Height 18)
-- "finder/Leave"
-- "finder/Leave"
-- ("finder/Leave", "a text of 25 #6a6553df46eb")
-- "finder/Disband"
+- "a text of 12 #7a6aff456253"
+- "a text of 12 #7a6aff456253"
+- ("a text of 12 #7a6aff456253", "a text of 25 #6a6553df46eb")
+- "a text of 14 #00008e45cf3c"
 - EnbUiRect(X 384, Y 336, Width 255, Height 18)
-- "finder/Disband"
-- "finder/Disband"
-- ("finder/Disband", "a text of 46 #5d2439a85f6d")
+- "a text of 14 #00008e45cf3c"
+- "a text of 14 #00008e45cf3c"
+- ("a text of 14 #00008e45cf3c", "a text of 46 #5d2439a85f6d")
 - "a text of 15 #fe620311c86d"
 - EnbUiRect(X 384.5, Y 360.5, Width 255, Height 16)
 - "a text of 15 #890aa6eceeba"
 - EnbUiRect(X 384.5, Y 376.5, Width 255, Height 16)
+> "alone, mouse on finder/?-8"
+  =3
+  picture 13x13 #775d03086a60 606,255 13x13
+  =22
+  mouse on -8/0 "Window settings"
+- 1
+- 15
+- "a text of 12 #35929e7aff6e"
 > "alone, mouse on finder/Close"
   =3
+  picture 13x13 #74dcbaa1d713 606,255 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 622,252 18x18
-  =20
+  =21
   mouse on -2/0 "a text of 12 #8b9de9c0c0a0"
-- 1
-- 14
-- "finder/frame"
-- EnbUiRect(X 377, Y 245, Width 270, Height 155)
-- "finder/Close"
-- EnbUiRect(X 621.5, Y 252.5, Width 18, Height 18)
-- "finder/Close"
-- "finder/Close"
-- ("finder/Close", "a text of 12 #8b9de9c0c0a0")
-- "finder/Looking"
-- EnbUiRect(X 384, Y 274, Width 255, Height 18)
-- "finder/Looking"
-- "finder/Looking"
-> "alone, mouse on finder/Looking"
-  =3
-  picture 18x18 #a37277aab3a5 622,252 18x18
-  picture 255x18 #702b9bea5268 384,274 255x18
-  picture 114x17 #e17377698eef 455,275 114x17
-  =18
-  mouse on 1/2 "a text of 87 #2c2b2f7fccba"
-* "alone, mouse on finder/Find" 25 #3bd49585d969
-* "alone, mouse on finder/Leave" 25 #f989c24658d1
-* "alone, mouse on finder/Disband" 25 #a2a6479940ee
-* "alone, mouse on finder/Option/1" 25 #ffcbc26a27d1
-* "alone, mouse on finder/Option/5" 25 #f9f937f3a414
-* "leads True, with 2" 30 #f7fb2dfa117a
-* "leads True, with 2, mouse on finder/frame" 31 #4989af4e837e
-* "leads True, with 2, mouse on finder/Close" 31 #a9244da772e0
-* "leads True, with 2, mouse on finder/Looking" 31 #56774e4f38df
-* "leads True, with 2, mouse on finder/Find" 31 #98bd557666d7
-* "leads True, with 2, mouse on finder/Leave" 31 #aa2ae0cdda31
-* "leads True, with 2, mouse on finder/Disband" 31 #d6d53a6de9ea
-* "leads True, with 2, mouse on finder/Option/1" 31 #85c660d0a4ab
-* "leads True, with 2, mouse on finder/Option/3" 31 #f92669e7af37
-* "leads True, with 2, mouse on finder/Option/4" 31 #06c2997806de
-* "leads True, with 2, mouse on finder/Option/5" 31 #63cb25f54ea5
-* "1 2" 30 #f7fb2dfa117a
-* "1 4" 30 #f7fb2dfa117a
-* "1 5" 30 #f7fb2dfa117a
-* "2 7" 30 #68774be96470
-* "2 8" 30 #25d0b449e989
-* "2 9" 30 #fede2e2f9bb0
-* "2 10" 30 #77b6d9add70d
-* "rule 0" 31 #36487c242a5d
-* "rule 1" 30 #68774be96470
-* "rule 2" 30 #25d0b449e989
-* "rule 3" 30 #fede2e2f9bb0
-* "rule 4" 30 #77b6d9add70d
-* "leads False, with 1" 27 #1732b3cef522
-* "leads False, with 1, mouse on finder/frame" 28 #b8cb72781a20
-* "leads False, with 1, mouse on finder/Close" 28 #395f188b5fde
-* "leads False, with 1, mouse on finder/Looking" 28 #f0e95613f6b1
-* "leads False, with 1, mouse on finder/Find" 28 #a4a656f53d02
-* "leads False, with 1, mouse on finder/Leave" 28 #4ef0ac9b299e
-* "leads False, with 1, mouse on finder/Disband" 28 #6165570ce5ea
-* "leads False, with 1, mouse on finder/Option/1" 28 #3b40a2128a89
-* "1 2" 27 #1732b3cef522
-* "1 4" 27 #1732b3cef522
-* "1 5" 27 #1732b3cef522
-* "2 7" 27 #77a8591b9c3a
-* "rule 0" 28 #3e50808351bf
-* "rule 1" 27 #77a8591b9c3a
-* "rule 2" 27 #38809ce66119
-* "rule 3" 27 #f9d2109f4680
-* "rule 4" 27 #71093e3d2086
-* "leads False, with 0" 24 #9b4d7dc2593f
-* "leads False, with 0, mouse on finder/frame" 25 #88f8edd8e033
-* "leads False, with 0, mouse on finder/Close" 25 #a7702478dda1
-* "leads False, with 0, mouse on finder/Looking" 25 #57753e25e89e
-* "leads False, with 0, mouse on finder/Find" 25 #3bd49585d969
-* "leads False, with 0, mouse on finder/Leave" 25 #f989c24658d1
-* "leads False, with 0, mouse on finder/Disband" 25 #a2a6479940ee
-* "leads False, with 0, mouse on finder/Option/1" 25 #ffcbc26a27d1
-* "leads False, with 0, mouse on finder/Option/5" 25 #f9f937f3a414
-* "1 2" 25 #10048933181a
-* "1 4" 24 #9b4d7dc2593f
-* "1 5" 24 #9b4d7dc2593f
-* "2 7" 24 #27734cca8b42
-* "2 10" 24 #ad0a21e9679e
-* "rule 0" 25 #10048933181a
-* "rule 1" 24 #27734cca8b42
-* "rule 2" 24 #9b4d7dc2593f
-* "rule 3" 24 #9b4d7dc2593f
-* "rule 4" 24 #ad0a21e9679e
-* "nobody yet" 40 #da2b7520f881
-* "nobody yet, mouse on finder/frame" 41 #706e22b1d633
-* "nobody yet, mouse on finder/Close" 41 #03eb5ca23e96
-* "nobody yet, mouse on finder/Looking" 41 #aa7b68497723
-* "nobody yet, mouse on finder/Find" 41 #8974f3722cc7
-* "nobody yet, mouse on finder/Leave" 41 #a0a029c7c893
-* "nobody yet, mouse on finder/Disband" 41 #d86cbc1c5233
-* "nobody yet, mouse on finder/Option/1" 41 #213a5a8ac1e1
-* "nobody yet, mouse on finder/Option/5" 41 #4b8ba085d824
-* "nobody yet, mouse on finderList/frame" 41 #63dc3fed774f
-* "nobody yet, mouse on finderList/Close" 41 #75bfa4f9619f
-* "nobody yet, mouse on finderList/Sort/0" 41 #2ec13d63f47c
-* "nobody yet, mouse on finderList/Sort/1" 41 #31faf521eb23
-* "nobody yet, mouse on finderList/Sort/2" 41 #cb17f1c1efee
-* "nobody yet, mouse on finderList/List" 41 #9b6f73282ac9
-* "step 0: sorted" 40 #285128b581c3
-* "step 5: sorted" 40 #da2b7520f881
-* "step 6: list" 111 #9c678cb550a8
-* "step 7: wheel" 113 #ff61fbbc82a3
-* "step 8: sorted" 111 #350fe2eaa993
-* "step 9: list" 111 #a9cbe617b338
-* "step 10: target" 111 #a9cbe617b338
-* "step 11: sorted" 111 #a9cbe617b338
-* "step 12: wheel" 113 #0108e33af9bf
-* "step 13: target" 111 #a9cbe617b338
-* "step 14: wheel" 113 #0108e33af9bf
-* "step 15: wheel" 113 #0108e33af9bf
-* "step 16: sorted" 111 #a9cbe617b338
-* "step 17: wheel" 113 #0108e33af9bf
-* "step 18: list" 77 #aefeeee3d317
-* "step 19: list" 86 #dfd85297c31d
-* "step 20: wheel" 86 #dfd85297c31d
-* "step 21: list" 63 #868043b30bbf
-* "step 22: wheel" 63 #868043b30bbf
-* "step 23: sorted" 61 #4e4cf44faf0a
-* "step 24: sorted" 61 #4e4cf44faf0a
-* "step 25: target" 61 #4e4cf44faf0a
-* "step 26: wheel" 63 #868043b30bbf
-* "step 27: wheel" 63 #868043b30bbf
-* "step 28: list" 86 #c62c94d8c126
-* "step 29: target" 84 #cf5f2ad491a0
-* "step 30: sorted" 84 #a971abcad959
-* "step 31: sorted" 84 #e4c5be3a6f2d
-* "step 32: sorted" 84 #cf5f2ad491a0
-* "step 33: target" 84 #cf5f2ad491a0
-* "step 34: wheel" 86 #c62c94d8c126
-* "step 35: wheel" 86 #c62c94d8c126
-* "step 36: target" 84 #cf5f2ad491a0
-* "step 37: list" 97 #3dff8f1bfeb2
-* "step 38: target" 97 #3dff8f1bfeb2
-* "step 39: sorted" 97 #3dff8f1bfeb2
-* "step 40: target" 97 #3dff8f1bfeb2
-* "step 41: wheel" 99 #71383cd1db59
-* "step 42: target" 97 #3dff8f1bfeb2
-* "step 43: wheel" 99 #71383cd1db59
-* "step 44: target" 97 #3dff8f1bfeb2
-* "step 45: target" 97 #3dff8f1bfeb2
-* "step 46: target" 97 #3dff8f1bfeb2
-* "step 47: wheel" 99 #71383cd1db59
-* "step 48: target" 97 #3dff8f1bfeb2
-* "step 49: wheel" 99 #71383cd1db59
-* "step 50: target" 97 #3dff8f1bfeb2
-* "step 51: wheel" 99 #71383cd1db59
-* "step 52: wheel" 99 #71383cd1db59
-* "step 53: sorted" 97 #3dff8f1bfeb2
-* "step 54: wheel" 99 #71383cd1db59
-* "step 55: target" 97 #3dff8f1bfeb2
-* "step 56: sorted" 97 #fb1d774c658b
-* "step 57: sorted" 97 #fb1d774c658b
-* "step 58: wheel" 99 #a9a3f40a9e6a
-* "step 59: list" 117 #0a5065959ca1
-* "moved" 115 #40515946501b
-* "the list anew" 40 #2e99896c7d56
-* "the list is closed" 24 #51324c1c14b5
-- 9846 more #c9c9889e1b27
+* "alone, mouse on finder/Looking" 27 #8b88766bd7aa
+* "alone, mouse on finder/Find" 27 #849cc305d0a9
+* "alone, mouse on finder/Leave" 27 #5cd61940fb7b
+* "alone, mouse on finder/Disband" 27 #548580cfef28
+* "alone, mouse on finder/Option/1" 27 #f91cfc627070
+* "alone, mouse on finder/Option/5" 27 #98c7e5390e64
+* "leads True, with 2" 32 #5f5593e54346
+* "leads True, with 2, mouse on finder/frame" 33 #bb1139574a16
+* "leads True, with 2, mouse on finder/?-8" 33 #8bcfc7a8ea54
+* "leads True, with 2, mouse on finder/Close" 33 #cb27fe7622a3
+* "leads True, with 2, mouse on finder/Looking" 33 #cd7922403535
+* "leads True, with 2, mouse on finder/Find" 33 #1cc802ac19e6
+* "leads True, with 2, mouse on finder/Leave" 33 #2f37fb4d5ffa
+* "leads True, with 2, mouse on finder/Disband" 33 #ba0ab8adccf3
+* "leads True, with 2, mouse on finder/Option/1" 33 #55a7ee69f267
+* "leads True, with 2, mouse on finder/Option/3" 33 #7b606ed893c3
+* "leads True, with 2, mouse on finder/Option/4" 33 #e8d678cb71f9
+* "leads True, with 2, mouse on finder/Option/5" 33 #c3a454b1901d
+* "1 2" 32 #5f5593e54346
+* "1 4" 32 #5f5593e54346
+* "1 5" 32 #5f5593e54346
+* "2 7" 32 #78d3038566f9
+* "2 8" 32 #e12337d09b01
+* "2 9" 32 #409a602babde
+* "2 10" 32 #42aa482f514b
+* "rule 0" 33 #8997a6355fc9
+* "rule 1" 32 #78d3038566f9
+* "rule 2" 32 #e12337d09b01
+* "rule 3" 32 #409a602babde
+* "rule 4" 32 #42aa482f514b
+* "leads False, with 1" 29 #0750ac281f2c
+* "leads False, with 1, mouse on finder/frame" 30 #e77cd990b724
+* "leads False, with 1, mouse on finder/?-8" 30 #000951eb6033
+* "leads False, with 1, mouse on finder/Close" 30 #ca4ce86bb6de
+* "leads False, with 1, mouse on finder/Looking" 30 #ed380e358166
+* "leads False, with 1, mouse on finder/Find" 30 #b1afe8956479
+* "leads False, with 1, mouse on finder/Leave" 30 #b0c1368f3927
+* "leads False, with 1, mouse on finder/Disband" 30 #d5cdf008f915
+* "leads False, with 1, mouse on finder/Option/1" 30 #08dbdb097069
+* "1 2" 29 #0750ac281f2c
+* "1 4" 29 #0750ac281f2c
+* "1 5" 29 #0750ac281f2c
+* "2 7" 29 #1a7452c899e0
+* "rule 0" 30 #2cea26f1eb2e
+* "rule 1" 29 #1a7452c899e0
+* "rule 2" 29 #3db461b554d2
+* "rule 3" 29 #d7768a95728d
+* "rule 4" 29 #337ec1b9e378
+* "leads False, with 0" 26 #a670bafc3866
+* "leads False, with 0, mouse on finder/frame" 27 #5f4935ca3bbf
+* "leads False, with 0, mouse on finder/?-8" 27 #c8894d0045ed
+* "leads False, with 0, mouse on finder/Close" 27 #9369d3e7d640
+* "leads False, with 0, mouse on finder/Looking" 27 #8b88766bd7aa
+* "leads False, with 0, mouse on finder/Find" 27 #849cc305d0a9
+* "leads False, with 0, mouse on finder/Leave" 27 #5cd61940fb7b
+* "leads False, with 0, mouse on finder/Disband" 27 #548580cfef28
+* "leads False, with 0, mouse on finder/Option/1" 27 #f91cfc627070
+* "leads False, with 0, mouse on finder/Option/5" 27 #98c7e5390e64
+* "1 2" 27 #c2c50f998850
+* "1 4" 26 #a670bafc3866
+* "1 5" 26 #a670bafc3866
+* "2 7" 26 #594b4956cf90
+* "2 10" 26 #e209fa5e170d
+* "rule 0" 27 #c2c50f998850
+* "rule 1" 26 #594b4956cf90
+* "rule 2" 26 #a670bafc3866
+* "rule 3" 26 #a670bafc3866
+* "rule 4" 26 #e209fa5e170d
+* "nobody yet" 44 #83b45eaffab5
+* "nobody yet, mouse on finder/frame" 45 #01f18ff408cd
+* "nobody yet, mouse on finder/?-8" 45 #7e6e8f7a4f80
+* "nobody yet, mouse on finder/Close" 45 #513cfc3f5070
+* "nobody yet, mouse on finder/Looking" 45 #df46cabdea35
+* "nobody yet, mouse on finder/Find" 45 #c5de1c6178db
+* "nobody yet, mouse on finder/Leave" 45 #dac13e52fad4
+* "nobody yet, mouse on finder/Disband" 45 #d0eb068ed44e
+* "nobody yet, mouse on finder/Option/1" 45 #4820beb78cdb
+* "nobody yet, mouse on finder/Option/5" 45 #00b351ab45c3
+* "nobody yet, mouse on finderList/frame" 45 #101e7ed32c27
+* "nobody yet, mouse on finderList/?-8" 45 #e9313ffb9cbf
+* "nobody yet, mouse on finderList/Close" 45 #2ef90f5d39e9
+* "nobody yet, mouse on finderList/Sort/0" 45 #0c872e87b9be
+* "nobody yet, mouse on finderList/Sort/1" 45 #a33426aabe0e
+* "nobody yet, mouse on finderList/Sort/2" 45 #033d27b65228
+* "nobody yet, mouse on finderList/List" 45 #ea856fb39663
+* "step 0: sorted" 44 #385143bb759d
+* "step 5: sorted" 44 #83b45eaffab5
+* "step 6: list" 115 #c1ecfb14f89b
+* "step 7: wheel" 117 #bacbcd279883
+* "step 8: sorted" 115 #de010bb7a44e
+* "step 9: list" 115 #8425becc98f2
+* "step 10: target" 115 #8425becc98f2
+* "step 11: sorted" 115 #8425becc98f2
+* "step 12: wheel" 117 #a1110861d88a
+* "step 13: target" 115 #8425becc98f2
+* "step 14: wheel" 117 #a1110861d88a
+* "step 15: wheel" 117 #a1110861d88a
+* "step 16: sorted" 115 #8425becc98f2
+* "step 17: wheel" 117 #a1110861d88a
+* "step 18: list" 81 #4fe74faebf76
+* "step 19: list" 90 #7c763cdf0f98
+* "step 20: wheel" 90 #7c763cdf0f98
+* "step 21: list" 67 #ca08c5b853ab
+* "step 22: wheel" 67 #ca08c5b853ab
+* "step 23: sorted" 65 #a105b8f6f7b2
+* "step 24: sorted" 65 #a105b8f6f7b2
+* "step 25: target" 65 #a105b8f6f7b2
+* "step 26: wheel" 67 #ca08c5b853ab
+* "step 27: wheel" 67 #ca08c5b853ab
+* "step 28: list" 90 #1ec431b03784
+* "step 29: target" 88 #fa65abad7bdf
+* "step 30: sorted" 88 #9737b5d377dc
+* "step 31: sorted" 88 #38a984b31c3d
+* "step 32: sorted" 88 #fa65abad7bdf
+* "step 33: target" 88 #fa65abad7bdf
+* "step 34: wheel" 90 #1ec431b03784
+* "step 35: wheel" 90 #1ec431b03784
+* "step 36: target" 88 #fa65abad7bdf
+* "step 37: list" 101 #444880a34802
+* "step 38: target" 101 #444880a34802
+* "step 39: sorted" 101 #444880a34802
+* "step 40: target" 101 #444880a34802
+* "step 41: wheel" 103 #e69c687cdbe7
+* "step 42: target" 101 #444880a34802
+* "step 43: wheel" 103 #e69c687cdbe7
+* "step 44: target" 101 #444880a34802
+* "step 45: target" 101 #444880a34802
+* "step 46: target" 101 #444880a34802
+* "step 47: wheel" 103 #e69c687cdbe7
+* "step 48: target" 101 #444880a34802
+* "step 49: wheel" 103 #e69c687cdbe7
+* "step 50: target" 101 #444880a34802
+* "step 51: wheel" 103 #e69c687cdbe7
+* "step 52: wheel" 103 #e69c687cdbe7
+* "step 53: sorted" 101 #444880a34802
+* "step 54: wheel" 103 #e69c687cdbe7
+* "step 55: target" 101 #444880a34802
+* "step 56: sorted" 101 #8324d847abff
+* "step 57: sorted" 101 #8324d847abff
+* "step 58: wheel" 103 #b705bad46f21
+* "step 59: list" 121 #20ba4f28f31b
+* "moved" 119 #597ed750ae34
+* "the list anew" 44 #9d63895881ff
+* "the list is closed" 26 #66f46ce21333
+- 11209 more #f179b6ba3754
 == TheGuildIsAsToday
 --
 - ["ranks", "line /gc list all 3"]
@@ -1839,6 +1878,7 @@
   EnbOwnGuild 160.8,126.4 497x298.5
   frame Window 160.8,126.4 497x298.5 by 0.75
   picture 123x21 #872c7834cfeb 165.6,135.2 98.4x16.8
+  picture 16x16 #962d9aacf724 616.8,136.8 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 632,133.6 17.6x17.6
   picture 71x18 #b695fe3a9a5a 165.6,155.2 56.8x14.4
   picture 41x20 #1f5e9b105d06 172,170.4 32.8x16
@@ -1871,6 +1911,7 @@
   picture 160x22 #61c44247f9bd 522.4,399.2 128x17.6 opacity 0.55
   picture 90x20 #b846098f760a 550.4,401.6 72x16
   place -1/0 160.8,126.4 497x298.5 None
+  place -8/0 614.3,133.9 18x18 None "Window settings"
   place -2/0 632.3,133.9 18x18 None "a text of 21 #9de9f4cfa840"
   place 9/0 168.3,186.4 345x192 None
   place 2/13 522.4,168 128x17.6 None "a text of 27 #390043f5dfec"
@@ -1886,15 +1927,20 @@
   place 2/9 522.4,378.4 128x17.6 None "a text of 29 #75c9c1e89211"
   place 2/10 522.4,399.2 128x17.6 None "a text of 30 #f3cf6c0eeab3"
 - 2
-- 31
-- "guild/frame"
+- 32
+- "a text of 11 #1c85804ed1f5"
 - EnbUiRect(X 160.8, Y 126.4, Width 497, Height 298.5)
-- "guild/Close"
+- "a text of 9 #f58974b49fc4"
+- EnbUiRect(X 614.3, Y 133.9, Width 18, Height 18)
+- "a text of 9 #f58974b49fc4"
+- "a text of 9 #f58974b49fc4"
+- ("a text of 9 #f58974b49fc4", "Window settings")
+- "a text of 11 #216e8320bb5c"
 - EnbUiRect(X 632.3, Y 133.9, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
-- ("guild/Close", "a text of 21 #9de9f4cfa840")
-- "guild/List"
+- "a text of 11 #216e8320bb5c"
+- "a text of 11 #216e8320bb5c"
+- ("a text of 11 #216e8320bb5c", "a text of 21 #9de9f4cfa840")
+- "a text of 10 #ea7a90f3b9c4"
 - EnbUiRect(X 168.3, Y 186.4, Width 345, Height 192)
 - "a text of 11 #3efd14024589"
 - EnbUiRect(X 522.4, Y 168, Width 128, Height 17.6)
@@ -1957,187 +2003,186 @@
 - "a text of 13 #c09f3275d07c"
 - ("a text of 13 #c09f3275d07c", "a text of 30 #f3cf6c0eeab3")
 > "nobody, mouse on guild/frame"
-  =49
+  =51
   mouse on -1/0
 - 2
-- 31
-- "guild/frame"
-- EnbUiRect(X 160.8, Y 126.4, Width 497, Height 298.5)
-- "guild/Close"
-- EnbUiRect(X 632.3, Y 133.9, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
+- 32
+- "a text of 11 #1c85804ed1f5"
+> "nobody, mouse on guild/?-8"
+  =3
+  picture 16x16 #2013d0f918e7 616.8,136.8 12.8x12.8
+  =47
+  mouse on -8/0 "Window settings"
 > "nobody, mouse on guild/Close"
   =3
+  picture 16x16 #962d9aacf724 616.8,136.8 12.8x12.8 opacity 0.45
   picture 22x22 #c900a71fce21 632,133.6 17.6x17.6
-  =45
+  =46
   mouse on -2/0 "a text of 21 #9de9f4cfa840"
-> "nobody, mouse on guild/List"
-  =3
-  picture 22x22 #ec192853a134 632,133.6 17.6x17.6
-  =45
-  mouse on 9/0
-* "nobody, mouse on guild/Stats" 50 #79a63e962c25
-* "nobody, mouse on guild/Contributions" 50 #c132eab55e08
-* "nobody, mouse on guild/Leave" 50 #7efb5d3cbb4c
-* "nobody, mouse on guild/Recruit" 50 #4d467c8152f4
-* "nobody, mouse on guild/Remove" 50 #986ea859aac6
-* "nobody, mouse on guild/Promote" 50 #80d07e30bfc3
-* "nobody, mouse on guild/Demote" 50 #4d82ab417875
-* "nobody, mouse on guild/Disband" 50 #7847284d16af
-* "nobody, mouse on guild/Tag" 50 #b9bbfa807984
-* "nobody, mouse on guild/Message" 50 #97a598440a4a
-* "nobody, mouse on guild/Public" 50 #c2fc7837f88b
-* "nobody, mouse on guild/Private" 50 #809f2587388f
-* "chosen, and no rank has a name yet" 56 #daea15df26a5
-* "five" 73 #c3ebe3689059
-* "five, mouse on guild/frame" 74 #c00719eb31e2
-* "five, mouse on guild/Close" 74 #ed6550b7d4aa
-* "five, mouse on guild/List" 75 #2ecc128d78dd
-* "five, mouse on guild/Member/0" 75 #2ecc128d78dd
-* "five, mouse on guild/Member/1" 75 #26c6ead986d5
-* "five, mouse on guild/Member/2" 74 #42f33c9975c7
-* "five, mouse on guild/Member/3" 75 #df5664db3319
-* "five, mouse on guild/Member/4" 75 #210584881284
-* "five, mouse on guild/Stats" 74 #c3708dbbdc05
-* "five, mouse on guild/Contributions" 74 #149a98331198
-* "five, mouse on guild/Leave" 74 #e87c8b6fee84
-* "five, mouse on guild/Recruit" 74 #8a9283477903
-* "five, mouse on guild/Remove" 74 #d00530270360
-* "five, mouse on guild/Promote" 74 #550b5618aaf5
-* "five, mouse on guild/Demote" 74 #5398d1a8155f
-* "five, mouse on guild/Disband" 74 #ec08bea86144
-* "five, mouse on guild/Tag" 74 #339ef0c51722
-* "five, mouse on guild/Message" 74 #b64541fd73dd
-* "five, mouse on guild/Public" 74 #b1c6f5081afa
-* "five, mouse on guild/Private" 74 #60f017eaa17f
-* "step 0: row" 73 #c3ebe3689059
-* "step 1: may" 73 #23f2252cb7c9
-* "step 2: wheel" 75 #2150372696a0
-* "step 3: list" 137 #2a8e24751377
-* "step 4: wheel" 136 #4a11035872d0
-* "step 5: wheel" 137 #d5efcc76458b
-* "step 6: may" 137 #d9f2188fe93a
-* "step 7: button 3" 135 #7e35bc8fed3b
-* "step 8: wheel" 137 #d9f2188fe93a
-* "step 9: row" 137 #5151994c9618
-* "step 10: list" 99 #cd97d194311a
-* "step 11: list" 135 #17d2dbbb5405
-* "step 12: wheel" 136 #a49d33d4d2d0
-* "step 13: button 10" 135 #986a54a6b1c2
-* "step 14: button 10" 135 #986a54a6b1c2
-* "step 15: button 6" 135 #986a54a6b1c2
-* "step 16: button 5" 135 #986a54a6b1c2
-* "step 17: row" 137 #57f8d2df1965
-* "step 18: button 9" 137 #57f8d2df1965
-* "step 19: button 4" 137 #57f8d2df1965
-* "step 20: wheel" 138 #77b5af635411
-* "step 21: wheel" 138 #b44f2c607e6e
-* "step 22: list" 84 #7cb11bb11a0f
-* "step 23: row" 83 #9ab19df8ba7a
-* "step 24: row" 83 #c71fc432018c
-* "step 25: wheel" 85 #6f711ef0af50
-* "step 26: button 12" 83 #c71fc432018c
-* "step 27: button 4" 83 #c71fc432018c
-* "step 28: button 12" 83 #c71fc432018c
-* "step 29: button 10" 83 #c71fc432018c
-* "step 30: wheel" 85 #6f711ef0af50
-* "step 31: may" 85 #1f2a909221e6
-* "step 32: button 6" 83 #d7f1efefef39
-* "step 33: button 11" 83 #d7f1efefef39
-* "step 34: button 4" 83 #d7f1efefef39
-* "step 35: may" 83 #143df6d7090f
-* "step 36: list" 104 #ff61deaed546
-* "step 37: button 11" 104 #ff61deaed546
-* "step 38: wheel" 106 #1bbc11a86a17
-* "step 39: button 4" 104 #ff61deaed546
-* "step 40: button 3" 104 #ff61deaed546
-* "step 41: may" 104 #12a3e3746766
-* "step 42: row" 106 #a87ca33b25e9
-* "step 43: may" 106 #21bb141198be
-* "step 44: may" 106 #5d4c897ad51d
-* "step 45: wheel" 108 #8996bb3b44bd
-* "step 46: button 10" 106 #5d4c897ad51d
-* "step 47: list" 54 #01b4021836f0
-* "step 48: wheel" 56 #7df0072b77c7
-* "step 49: row" 56 #65ace0ea6080
-* "step 50: list" 137 #9a89f0758027
-* "step 51: button 6" 137 #9a89f0758027
-* "step 52: button 10" 137 #9a89f0758027
-* "step 53: row" 137 #85e204f44e28
-* "step 54: list" 135 #d4798151d965
-* "step 55: wheel" 137 #9158c2b6ff5b
-* "step 56: row" 137 #15350011db25
-* "step 57: may" 137 #f6a6d8105174
-* "step 58: wheel" 138 #cf2924811afd
-* "step 59: row" 137 #1f83d1a927ff
-* "step 60: list" 135 #a40ffc312c1d
-* "step 61: wheel" 137 #0921217fa03b
-* "step 62: button 10" 135 #00e0167bbb2e
-* "step 63: button 9" 135 #00e0167bbb2e
-* "step 64: row" 137 #935f65b640bc
-* "step 65: wheel" 138 #8e68866ff052
-* "step 66: list" 65 #6270fb6e6042
-* "step 67: button 11" 63 #c53ebc7a1900
-* "step 68: row" 65 #d686147795c4
-* "step 69: wheel" 67 #4657fb9e543b
-* "step 70: button 10" 65 #d686147795c4
-* "step 71: may" 65 #be2ecb91aff9
-* "step 72: wheel" 67 #0ea60b05f8cf
-* "step 73: button 9" 65 #be2ecb91aff9
-* "step 74: wheel" 67 #0ea60b05f8cf
-* "step 75: wheel" 67 #0ea60b05f8cf
-* "step 76: button 12" 65 #be2ecb91aff9
-* "step 77: row" 65 #8369d9c5de3a
-* "step 78: row" 65 #8369d9c5de3a
-* "step 79: list" 108 #6551c17c613d
-* "step 80: may" 108 #2dc3ab330c03
-* "step 81: button 9" 108 #2dc3ab330c03
-* "step 82: button 5" 108 #2dc3ab330c03
-* "step 83: may" 108 #a3cd03012815
-* "step 84: wheel" 110 #6dfa453694a1
-* "step 85: wheel" 110 #6dfa453694a1
-* "step 86: row" 110 #c017b9336c90
-* "step 87: button 3" 110 #c017b9336c90
-* "step 88: wheel" 112 #5993b6108139
-* "step 89: wheel" 112 #5993b6108139
-* "step 90: wheel" 112 #5993b6108139
-* "step 91: row" 110 #ca516985df43
-* "step 92: row" 110 #79576a196b34
-* "step 93: row" 110 #4db64c2e7bed
-* "step 94: wheel" 112 #0b086ff42307
-* "step 95: list" 83 #615d2c42e89a
-* "step 96: row" 83 #9144af3744e3
-* "step 97: may" 83 #9627d2cc5081
-* "step 98: row" 83 #4ac60052a0bd
-* "step 99: button 5" 83 #4ac60052a0bd
-* "step 100: list" 137 #d2ad1a1e9f52
-* "step 101: wheel" 139 #7049ef232c75
-* "step 102: may" 139 #088cc32af07f
-* "step 103: row" 137 #31d51cffa406
-* "step 104: row" 137 #193abbf76e98
-* "step 105: list" 119 #88a8b1b06b00
-* "step 106: button 9" 119 #88a8b1b06b00
-* "step 107: list" 90 #f6c6a2341574
-* "step 108: button 5" 90 #f6c6a2341574
-* "step 109: wheel" 92 #b922b4d5e342
-* "step 110: wheel" 92 #b922b4d5e342
-* "step 111: row" 92 #436f10bcfd93
-* "step 112: row" 92 #52e18f1f9980
-* "step 113: row" 92 #35c75a34f145
-* "step 114: may" 92 #7e469b5e6d4d
-* "step 115: list" 90 #ac7fe76632aa
-* "step 116: row" 92 #86cd5b950582
-* "step 117: button 10" 92 #86cd5b950582
-* "step 118: button 4" 92 #86cd5b950582
-* "step 119: wheel" 94 #3ea72470f21f
-- 18895 more #1293556168db
+* "nobody, mouse on guild/List" 52 #4d6fe84e760d
+* "nobody, mouse on guild/Stats" 52 #8e7c83c58588
+* "nobody, mouse on guild/Contributions" 52 #e03adc7c32b2
+* "nobody, mouse on guild/Leave" 52 #092b88ffb486
+* "nobody, mouse on guild/Recruit" 52 #fd18f80b2df6
+* "nobody, mouse on guild/Remove" 52 #d7a636b09c39
+* "nobody, mouse on guild/Promote" 52 #7d2a48fcde20
+* "nobody, mouse on guild/Demote" 52 #c53602d1b27b
+* "nobody, mouse on guild/Disband" 52 #28fe4b511adb
+* "nobody, mouse on guild/Tag" 52 #62d4bdeaf448
+* "nobody, mouse on guild/Message" 52 #0b95d3048913
+* "nobody, mouse on guild/Public" 52 #fb3ff7b0b159
+* "nobody, mouse on guild/Private" 52 #4d58026c5722
+* "chosen, and no rank has a name yet" 58 #9044e5cb8385
+* "five" 75 #cb42d94f787c
+* "five, mouse on guild/frame" 76 #9bc301823cbc
+* "five, mouse on guild/?-8" 76 #1550d7ae6c53
+* "five, mouse on guild/Close" 76 #8f3c83107ef6
+* "five, mouse on guild/List" 77 #c008a92c2103
+* "five, mouse on guild/Member/0" 77 #c008a92c2103
+* "five, mouse on guild/Member/1" 77 #6190c1fa2b21
+* "five, mouse on guild/Member/2" 76 #f2602b4827b2
+* "five, mouse on guild/Member/3" 77 #ca345b3f259a
+* "five, mouse on guild/Member/4" 77 #88df918d51b3
+* "five, mouse on guild/Stats" 76 #22c7e27f083f
+* "five, mouse on guild/Contributions" 76 #ddc8373e20b2
+* "five, mouse on guild/Leave" 76 #2c8a8925e780
+* "five, mouse on guild/Recruit" 76 #9150db035af4
+* "five, mouse on guild/Remove" 76 #d80113b2e65c
+* "five, mouse on guild/Promote" 76 #5bd0e2100c26
+* "five, mouse on guild/Demote" 76 #f7b201ecf66c
+* "five, mouse on guild/Disband" 76 #ac38a0c1e585
+* "five, mouse on guild/Tag" 76 #41b0c1066fda
+* "five, mouse on guild/Message" 76 #cbc049a18216
+* "five, mouse on guild/Public" 76 #e5a2335e8298
+* "five, mouse on guild/Private" 76 #6267f7204a3f
+* "step 0: row" 75 #cb42d94f787c
+* "step 1: may" 75 #601c457d0c0b
+* "step 2: wheel" 77 #29d072c3d8f0
+* "step 3: list" 139 #1d4d0b494394
+* "step 4: wheel" 138 #de8c5677cbfc
+* "step 5: wheel" 139 #95e9ba97a67e
+* "step 6: may" 139 #72bbe41069a5
+* "step 7: button 3" 137 #01989440d8cd
+* "step 8: wheel" 139 #72bbe41069a5
+* "step 9: row" 139 #65d05400bdcf
+* "step 10: list" 101 #b89324bda13c
+* "step 11: list" 137 #e2c7aa599382
+* "step 12: wheel" 138 #7f27d8dd0354
+* "step 13: button 10" 137 #6ceca3672dce
+* "step 14: button 10" 137 #6ceca3672dce
+* "step 15: button 6" 137 #6ceca3672dce
+* "step 16: button 5" 137 #6ceca3672dce
+* "step 17: row" 139 #6de8a268f34c
+* "step 18: button 9" 139 #6de8a268f34c
+* "step 19: button 4" 139 #6de8a268f34c
+* "step 20: wheel" 140 #68972cd314d2
+* "step 21: wheel" 140 #f0e7becffe43
+* "step 22: list" 86 #cf548ef23b9b
+* "step 23: row" 85 #d454de4a5cd0
+* "step 24: row" 85 #49dcd63ddaa6
+* "step 25: wheel" 87 #2832b6cd9d2f
+* "step 26: button 12" 85 #49dcd63ddaa6
+* "step 27: button 4" 85 #49dcd63ddaa6
+* "step 28: button 12" 85 #49dcd63ddaa6
+* "step 29: button 10" 85 #49dcd63ddaa6
+* "step 30: wheel" 87 #2832b6cd9d2f
+* "step 31: may" 87 #d0a401cc8390
+* "step 32: button 6" 85 #28b3e69366ef
+* "step 33: button 11" 85 #28b3e69366ef
+* "step 34: button 4" 85 #28b3e69366ef
+* "step 35: may" 85 #a8e61bea5e4b
+* "step 36: list" 106 #3f8464510848
+* "step 37: button 11" 106 #3f8464510848
+* "step 38: wheel" 108 #b905d88b5ab1
+* "step 39: button 4" 106 #3f8464510848
+* "step 40: button 3" 106 #3f8464510848
+* "step 41: may" 106 #7ac267789670
+* "step 42: row" 108 #d1e03a7b743d
+* "step 43: may" 108 #9eac88cb89f3
+* "step 44: may" 108 #ad18ea2356c5
+* "step 45: wheel" 110 #2d6e4fc1be26
+* "step 46: button 10" 108 #ad18ea2356c5
+* "step 47: list" 56 #7b3db6737813
+* "step 48: wheel" 58 #8ddcda5b17aa
+* "step 49: row" 58 #6307ffcb314a
+* "step 50: list" 139 #d1c037eac56b
+* "step 51: button 6" 139 #d1c037eac56b
+* "step 52: button 10" 139 #d1c037eac56b
+* "step 53: row" 139 #3d76fc7f9762
+* "step 54: list" 137 #91570c672dd8
+* "step 55: wheel" 139 #306736fe696d
+* "step 56: row" 139 #46305d148868
+* "step 57: may" 139 #420dba9577d2
+* "step 58: wheel" 140 #81e2983b6535
+* "step 59: row" 139 #8a13a6c827a7
+* "step 60: list" 137 #cbe2962d85f7
+* "step 61: wheel" 139 #c5853e70b94e
+* "step 62: button 10" 137 #8b6108e83087
+* "step 63: button 9" 137 #8b6108e83087
+* "step 64: row" 139 #3a14ad6d1f9a
+* "step 65: wheel" 140 #1300cc22e20e
+* "step 66: list" 67 #82a5996a7fb2
+* "step 67: button 11" 65 #be8cf4508356
+* "step 68: row" 67 #b11186d96d38
+* "step 69: wheel" 69 #eeba6bd2488e
+* "step 70: button 10" 67 #b11186d96d38
+* "step 71: may" 67 #4702b1e4bdf8
+* "step 72: wheel" 69 #f2af8e4bfa49
+* "step 73: button 9" 67 #4702b1e4bdf8
+* "step 74: wheel" 69 #f2af8e4bfa49
+* "step 75: wheel" 69 #f2af8e4bfa49
+* "step 76: button 12" 67 #4702b1e4bdf8
+* "step 77: row" 67 #fdb696ab1cde
+* "step 78: row" 67 #fdb696ab1cde
+* "step 79: list" 110 #24505c14192d
+* "step 80: may" 110 #d298e431a787
+* "step 81: button 9" 110 #d298e431a787
+* "step 82: button 5" 110 #d298e431a787
+* "step 83: may" 110 #c49cc8bfb223
+* "step 84: wheel" 112 #2c1eeb4bb2a6
+* "step 85: wheel" 112 #2c1eeb4bb2a6
+* "step 86: row" 112 #2d50cc503583
+* "step 87: button 3" 112 #2d50cc503583
+* "step 88: wheel" 114 #797624e994a2
+* "step 89: wheel" 114 #797624e994a2
+* "step 90: wheel" 114 #797624e994a2
+* "step 91: row" 112 #3be33d43fd38
+* "step 92: row" 112 #02e3d147b861
+* "step 93: row" 112 #0265cd6b0805
+* "step 94: wheel" 114 #d16c4eb052aa
+* "step 95: list" 85 #0d3cb289c809
+* "step 96: row" 85 #d471a447219b
+* "step 97: may" 85 #c056b9367a09
+* "step 98: row" 85 #e91512c351e1
+* "step 99: button 5" 85 #e91512c351e1
+* "step 100: list" 139 #323c38c1b577
+* "step 101: wheel" 141 #a14bd465a8e2
+* "step 102: may" 141 #4a4946a7deef
+* "step 103: row" 139 #af39ad7026b3
+* "step 104: row" 139 #1ad44e434de0
+* "step 105: list" 121 #4ea312039f6b
+* "step 106: button 9" 121 #4ea312039f6b
+* "step 107: list" 92 #13e19507b98c
+* "step 108: button 5" 92 #13e19507b98c
+* "step 109: wheel" 94 #b20f3c4ee1b5
+* "step 110: wheel" 94 #b20f3c4ee1b5
+* "step 111: row" 94 #725e59bd3f22
+* "step 112: row" 94 #4670e6b5e853
+* "step 113: row" 94 #1ba39e5b32aa
+* "step 114: may" 94 #c4f4404b1169
+* "step 115: list" 92 #14728bcaed1e
+* "step 116: row" 94 #493556ea3d17
+* "step 117: button 10" 94 #493556ea3d17
+* "step 118: button 4" 94 #493556ea3d17
+* "step 119: wheel" 96 #1ca6f693c41f
+- 19862 more #8c537164727f
 --
 - ["ranks", "line /gc list all 3"]
 > "nobody"
   EnbOwnGuild 264,188 497x298.5
   frame Window 264,188 497x298.5 by 0.75
   picture 99x18 #494ca7118460 268,196 99x18
+  picture 13x13 #74dcbaa1d713 720,198 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 736,196 18x18
   picture 58x15 #a1d6d980719e 268,216 58x15
   picture 34x17 #199134204650 274,232 34x17
@@ -2170,6 +2215,7 @@
   picture 128x18 #dac09615b426 626,461 128x18 opacity 0.55
   picture 73x17 #97bc6c0d7d20 653,463 73x17
   place -1/0 264,188 497x298.5 None
+  place -8/0 717.5,195.5 18x18 None "Window settings"
   place -2/0 735.5,195.5 18x18 None "a text of 21 #9de9f4cfa840"
   place 9/0 271.5,248 345x192 None
   place 2/13 626,230 128x18 None "a text of 27 #390043f5dfec"
@@ -2185,15 +2231,20 @@
   place 2/9 626,440 128x18 None "a text of 29 #75c9c1e89211"
   place 2/10 626,461 128x18 None "a text of 30 #f3cf6c0eeab3"
 - 2
-- 31
-- "guild/frame"
+- 32
+- "a text of 11 #1c85804ed1f5"
 - EnbUiRect(X 264, Y 188, Width 497, Height 298.5)
-- "guild/Close"
+- "a text of 9 #f58974b49fc4"
+- EnbUiRect(X 717.5, Y 195.5, Width 18, Height 18)
+- "a text of 9 #f58974b49fc4"
+- "a text of 9 #f58974b49fc4"
+- ("a text of 9 #f58974b49fc4", "Window settings")
+- "a text of 11 #216e8320bb5c"
 - EnbUiRect(X 735.5, Y 195.5, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
-- ("guild/Close", "a text of 21 #9de9f4cfa840")
-- "guild/List"
+- "a text of 11 #216e8320bb5c"
+- "a text of 11 #216e8320bb5c"
+- ("a text of 11 #216e8320bb5c", "a text of 21 #9de9f4cfa840")
+- "a text of 10 #ea7a90f3b9c4"
 - EnbUiRect(X 271.5, Y 248, Width 345, Height 192)
 - "a text of 11 #3efd14024589"
 - EnbUiRect(X 626, Y 230, Width 128, Height 18)
@@ -2256,181 +2307,179 @@
 - "a text of 13 #c09f3275d07c"
 - ("a text of 13 #c09f3275d07c", "a text of 30 #f3cf6c0eeab3")
 > "nobody, mouse on guild/frame"
-  =49
+  =51
   mouse on -1/0
 - 2
-- 31
-- "guild/frame"
-- EnbUiRect(X 264, Y 188, Width 497, Height 298.5)
-- "guild/Close"
-- EnbUiRect(X 735.5, Y 195.5, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
+- 32
+- "a text of 11 #1c85804ed1f5"
+> "nobody, mouse on guild/?-8"
+  =3
+  picture 13x13 #775d03086a60 720,198 13x13
+  =47
+  mouse on -8/0 "Window settings"
 > "nobody, mouse on guild/Close"
   =3
+  picture 13x13 #74dcbaa1d713 720,198 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 736,196 18x18
-  =45
+  =46
   mouse on -2/0 "a text of 21 #9de9f4cfa840"
-> "nobody, mouse on guild/List"
-  =3
-  picture 18x18 #a37277aab3a5 736,196 18x18
-  =45
-  mouse on 9/0
-* "nobody, mouse on guild/Stats" 50 #3c6f8f1cd81e
-* "nobody, mouse on guild/Contributions" 50 #257e27ad0ef1
-* "nobody, mouse on guild/Leave" 50 #f1ea6780f48c
-* "nobody, mouse on guild/Recruit" 50 #53695a14bc1f
-* "nobody, mouse on guild/Remove" 50 #7fbc9c38aef4
-* "nobody, mouse on guild/Promote" 50 #4949bad86ace
-* "nobody, mouse on guild/Demote" 50 #97a7bdc701e0
-* "nobody, mouse on guild/Disband" 50 #cb7ceb38e412
-* "nobody, mouse on guild/Tag" 50 #530e9e75e70f
-* "nobody, mouse on guild/Message" 50 #35845318a0bc
-* "nobody, mouse on guild/Public" 50 #0fb7cabcd514
-* "nobody, mouse on guild/Private" 50 #b08c2df2ecdc
-* "chosen, and no rank has a name yet" 56 #603d8776b5a7
-* "five" 73 #73377feead14
-* "five, mouse on guild/frame" 74 #21ff77580e1b
-* "five, mouse on guild/Close" 74 #16cd15d299eb
-* "five, mouse on guild/List" 75 #a0d648c8956e
-* "five, mouse on guild/Member/0" 75 #a0d648c8956e
-* "five, mouse on guild/Member/1" 75 #36613bca3a2a
-* "five, mouse on guild/Member/2" 74 #ebfe50b6a505
-* "five, mouse on guild/Member/3" 75 #b25800548bec
-* "five, mouse on guild/Member/4" 75 #3bd1b9bf131a
-* "five, mouse on guild/Stats" 74 #43fe2c7e6389
-* "five, mouse on guild/Contributions" 74 #50d8fe30a1a7
-* "five, mouse on guild/Leave" 74 #921d20ca25d3
-* "five, mouse on guild/Recruit" 74 #1cd37c1b930b
-* "five, mouse on guild/Remove" 74 #116d96957daf
-* "five, mouse on guild/Promote" 74 #7e477d38217f
-* "five, mouse on guild/Demote" 74 #991bef996470
-* "five, mouse on guild/Disband" 74 #ee4eeb8b07c7
-* "five, mouse on guild/Tag" 74 #33f4cbeaa2e1
-* "five, mouse on guild/Message" 74 #680bbdf39112
-* "five, mouse on guild/Public" 74 #8da27076d5b3
-* "five, mouse on guild/Private" 74 #d28b0d741c9f
-* "step 0: may" 74 #ae6dea6bf2e9
-* "step 1: wheel" 75 #d47f0cf4f528
-* "step 2: row" 73 #8ef9d3379701
-* "step 3: button 3" 73 #8ef9d3379701
-* "step 4: may" 73 #b643d887f2b7
-* "step 5: wheel" 74 #7ec0ea591b1d
-* "step 6: button 10" 73 #b643d887f2b7
-* "step 7: row" 73 #b643d887f2b7
-* "step 8: may" 73 #52e2279444e9
-* "step 9: wheel" 74 #14b0964d41d6
-* "step 10: row" 73 #d0de0b52d08b
-* "step 11: button 10" 73 #d0de0b52d08b
-* "step 12: list" 137 #996c26bba8f0
-* "step 13: list" 81 #142971987415
-* "step 14: wheel" 83 #90b19aad83ce
-* "step 15: row" 83 #b15baeadaad7
-* "step 16: list" 86 #8fb9bb3b01b8
-* "step 17: row" 88 #df11fad4a612
-* "step 18: wheel" 90 #3f5efea03006
-* "step 19: list" 97 #991170c32322
-* "step 20: wheel" 97 #d82bab9e2d5d
-* "step 21: may" 97 #40679ff3f29a
-* "step 22: wheel" 97 #40679ff3f29a
-* "step 23: may" 97 #d966792675e8
-* "step 24: wheel" 97 #d966792675e8
-* "step 25: row" 97 #a292efc47ffb
-* "step 26: row" 97 #18a01d62440d
-* "step 27: may" 97 #30563fd4db8d
-* "step 28: may" 97 #d9ef7b31d277
-* "step 29: button 9" 97 #d9ef7b31d277
-* "step 30: wheel" 99 #b35e87295037
-* "step 31: button 6" 97 #d9ef7b31d277
-* "step 32: row" 97 #a37ab3d38683
-* "step 33: may" 97 #9420ef08c8cb
-* "step 34: row" 97 #224f7c90c7a8
-* "step 35: list" 137 #2dee723d5787
-* "step 36: button 12" 137 #2dee723d5787
-* "step 37: may" 137 #ffca0e6343cd
-* "step 38: may" 137 #315bc08a14b8
-* "step 39: row" 137 #06d2e7f1bac7
-* "step 40: may" 137 #e006a6bfd3f3
-* "step 41: wheel" 138 #3eea34b3b54f
-* "step 42: row" 137 #45158cdaa4d3
-* "step 43: wheel" 139 #fcaabd0c1ce0
-* "step 44: button 10" 137 #99d33805af63
-* "step 45: button 12" 137 #99d33805af63
-* "step 46: row" 137 #af0cb9c18ba3
-* "step 47: button 3" 137 #af0cb9c18ba3
-* "step 48: wheel" 138 #a0d401622e8f
-* "step 49: wheel" 139 #166b99ca2e1c
-* "step 50: list" 130 #f2494efb31ff
-* "step 51: may" 130 #40f35d92ee51
-* "step 52: row" 128 #07624b5ab2a4
-* "step 53: button 5" 128 #07624b5ab2a4
-* "step 54: wheel" 130 #4faa9ee7da59
-* "step 55: list" 139 #7939d870c527
-* "step 56: list" 128 #e21d0019c961
-* "step 57: button 12" 126 #ef6ae3f623ac
-* "step 58: row" 128 #9c7ffe4e4cac
-* "step 59: row" 128 #64dc1bb41725
-* "step 60: button 12" 128 #64dc1bb41725
-* "step 61: row" 128 #9c7ffe4e4cac
-* "step 62: row" 128 #dfa4881830a3
-* "step 63: row" 128 #9c7ffe4e4cac
-* "step 64: wheel" 130 #c03660acfa39
-* "step 65: row" 128 #180578331d3f
-* "step 66: row" 128 #dfa4881830a3
-* "step 67: row" 128 #180578331d3f
-* "step 68: wheel" 130 #30f6e9f813d6
-* "step 69: wheel" 130 #30f6e9f813d6
-* "step 70: row" 128 #35e3a4219794
-* "step 71: list" 106 #2c1fcb14efcc
-* "step 72: button 4" 106 #2c1fcb14efcc
-* "step 73: button 10" 106 #2c1fcb14efcc
-* "step 74: wheel" 108 #7587562cef19
-* "step 75: wheel" 108 #7587562cef19
-* "step 76: list" 99 #2bc62f9ab1cd
-* "step 77: wheel" 99 #e2878199ea84
-* "step 78: button 3" 97 #e9f914816683
-* "step 79: button 11" 97 #e9f914816683
-* "step 80: row" 97 #4abb75dc319f
-* "step 81: button 5" 97 #4abb75dc319f
-* "step 82: wheel" 99 #9770f09eddd5
-* "step 83: row" 97 #f187c79efe91
-* "step 84: list" 137 #ce10884d5436
-* "step 85: button 3" 137 #ce10884d5436
-* "step 86: list" 63 #2c817c55522c
-* "step 87: wheel" 65 #28639c8e2ef4
-* "step 88: wheel" 65 #28639c8e2ef4
-* "step 89: button 6" 63 #2c817c55522c
-* "step 90: list" 108 #3eeec800691c
-* "step 91: row" 110 #69579c4fecd6
-* "step 92: list" 86 #f4938047c389
-* "step 93: button 3" 86 #f4938047c389
-* "step 94: button 5" 86 #f4938047c389
-* "step 95: list" 63 #8cce10fa4b4a
-* "step 96: list" 95 #99d98f148964
-* "step 97: may" 95 #046ae24c313f
-* "step 98: may" 95 #e4c3c7dffb3f
-* "step 99: list" 135 #7bb312386501
-* "step 100: button 10" 135 #7bb312386501
-* "step 101: button 6" 135 #7bb312386501
-* "step 102: may" 135 #2dd19d28333f
-* "step 103: button 5" 135 #2dd19d28333f
-* "step 104: may" 135 #6ef6979fbfbe
-* "step 105: row" 137 #84b7c183bd8c
-* "step 106: list" 104 #e5a4c093d360
-* "step 107: button 6" 104 #e5a4c093d360
-* "step 108: row" 106 #45e1e36a2415
-* "step 109: wheel" 108 #f0e92962a25d
-* "step 110: may" 108 #76e98a7c2ecd
-* "step 111: wheel" 108 #76e98a7c2ecd
-* "step 112: wheel" 108 #76e98a7c2ecd
-* "step 113: list" 79 #c744e491ab93
-* "step 114: row" 79 #fd04d4c669f6
-* "step 115: may" 79 #610c796c3927
-* "step 116: row" 79 #4150f171d1fc
-* "step 117: row" 79 #4150f171d1fc
-* "step 118: row" 79 #2ee4d3053fc5
-* "step 119: wheel" 81 #201a62ccaa0f
-- 19063 more #b44328cdb9ae
+* "nobody, mouse on guild/List" 52 #abb32d516a9a
+* "nobody, mouse on guild/Stats" 52 #2c02a38f589f
+* "nobody, mouse on guild/Contributions" 52 #b4c9a675ed86
+* "nobody, mouse on guild/Leave" 52 #3ea57fa6d019
+* "nobody, mouse on guild/Recruit" 52 #caec434a70cb
+* "nobody, mouse on guild/Remove" 52 #9a5480b7a69a
+* "nobody, mouse on guild/Promote" 52 #6a8e10d6594c
+* "nobody, mouse on guild/Demote" 52 #799008c5d15b
+* "nobody, mouse on guild/Disband" 52 #e47939f7a978
+* "nobody, mouse on guild/Tag" 52 #298d218f1ab5
+* "nobody, mouse on guild/Message" 52 #21e7c6cc6a92
+* "nobody, mouse on guild/Public" 52 #2ff9cac50df1
+* "nobody, mouse on guild/Private" 52 #63c4da81ab80
+* "chosen, and no rank has a name yet" 58 #7fa084bbb34f
+* "five" 75 #e7728a19aa1d
+* "five, mouse on guild/frame" 76 #4d1e9e9eaa46
+* "five, mouse on guild/?-8" 76 #2663a110182d
+* "five, mouse on guild/Close" 76 #5f13934d1c23
+* "five, mouse on guild/List" 77 #8cd5dcef6aee
+* "five, mouse on guild/Member/0" 77 #8cd5dcef6aee
+* "five, mouse on guild/Member/1" 77 #fc7a1744cfea
+* "five, mouse on guild/Member/2" 76 #376e376ab2bc
+* "five, mouse on guild/Member/3" 77 #2ee5166aa3a7
+* "five, mouse on guild/Member/4" 77 #061b6d4fe33b
+* "five, mouse on guild/Stats" 76 #219dd483d510
+* "five, mouse on guild/Contributions" 76 #528992c219a9
+* "five, mouse on guild/Leave" 76 #b8796e6a6340
+* "five, mouse on guild/Recruit" 76 #c4b4dad53e9c
+* "five, mouse on guild/Remove" 76 #8e05cddc94a6
+* "five, mouse on guild/Promote" 76 #28b4cb1be869
+* "five, mouse on guild/Demote" 76 #002eeef5406c
+* "five, mouse on guild/Disband" 76 #9d06e17acd56
+* "five, mouse on guild/Tag" 76 #a2acf10609b6
+* "five, mouse on guild/Message" 76 #fcc7540ab39a
+* "five, mouse on guild/Public" 76 #364a82556adf
+* "five, mouse on guild/Private" 76 #c5875a89e3a5
+* "step 0: may" 76 #022b53fd7837
+* "step 1: wheel" 77 #d3111e39e14e
+* "step 2: row" 75 #9ba10fd3ba8e
+* "step 3: button 3" 75 #9ba10fd3ba8e
+* "step 4: may" 75 #a4da79aaee46
+* "step 5: wheel" 76 #edf2d4332844
+* "step 6: button 10" 75 #a4da79aaee46
+* "step 7: row" 75 #a4da79aaee46
+* "step 8: may" 75 #51c714e4bf61
+* "step 9: wheel" 76 #f7254ec10996
+* "step 10: row" 75 #e911750977b4
+* "step 11: button 10" 75 #e911750977b4
+* "step 12: list" 139 #bd74e26b4398
+* "step 13: list" 83 #3176f9b5aa84
+* "step 14: wheel" 85 #0c214827834c
+* "step 15: row" 85 #6b42e6bcd8ef
+* "step 16: list" 88 #6f75d13769fb
+* "step 17: row" 90 #078d26b46cb8
+* "step 18: wheel" 92 #c75bddcbd431
+* "step 19: list" 99 #6401528e662b
+* "step 20: wheel" 99 #677e6a85e660
+* "step 21: may" 99 #eb7450d9ad35
+* "step 22: wheel" 99 #eb7450d9ad35
+* "step 23: may" 99 #c6014b009e7d
+* "step 24: wheel" 99 #c6014b009e7d
+* "step 25: row" 99 #641441ff8a35
+* "step 26: row" 99 #806694d9b334
+* "step 27: may" 99 #459036ee2ee8
+* "step 28: may" 99 #7d9e2886cfe7
+* "step 29: button 9" 99 #7d9e2886cfe7
+* "step 30: wheel" 101 #3efc9908ed9a
+* "step 31: button 6" 99 #7d9e2886cfe7
+* "step 32: row" 99 #00f3f85866eb
+* "step 33: may" 99 #32af30aec946
+* "step 34: row" 99 #0c05e93f088f
+* "step 35: list" 139 #430b1f5088e8
+* "step 36: button 12" 139 #430b1f5088e8
+* "step 37: may" 139 #ea5595c90998
+* "step 38: may" 139 #811331eb5cac
+* "step 39: row" 139 #b8b03bf199f0
+* "step 40: may" 139 #a1f0e0328ad4
+* "step 41: wheel" 140 #d23300764a00
+* "step 42: row" 139 #9967614443ad
+* "step 43: wheel" 141 #06acb0939c54
+* "step 44: button 10" 139 #e3c93cf19586
+* "step 45: button 12" 139 #e3c93cf19586
+* "step 46: row" 139 #66a8a7d37759
+* "step 47: button 3" 139 #66a8a7d37759
+* "step 48: wheel" 140 #4fc4fc8ecba5
+* "step 49: wheel" 141 #6c5318825a6e
+* "step 50: list" 132 #cdd05ce9a872
+* "step 51: may" 132 #9e18e7e836d6
+* "step 52: row" 130 #0a42669d8b89
+* "step 53: button 5" 130 #0a42669d8b89
+* "step 54: wheel" 132 #f87e58828981
+* "step 55: list" 141 #5a24a8996e1d
+* "step 56: list" 130 #92bcc11fe0fb
+* "step 57: button 12" 128 #9df14501cd3d
+* "step 58: row" 130 #ed50675bf3eb
+* "step 59: row" 130 #912b69a00390
+* "step 60: button 12" 130 #912b69a00390
+* "step 61: row" 130 #ed50675bf3eb
+* "step 62: row" 130 #eb2d60116130
+* "step 63: row" 130 #ed50675bf3eb
+* "step 64: wheel" 132 #dec6249b8ec0
+* "step 65: row" 130 #aaa506706fe7
+* "step 66: row" 130 #eb2d60116130
+* "step 67: row" 130 #aaa506706fe7
+* "step 68: wheel" 132 #db2d6217a8f2
+* "step 69: wheel" 132 #db2d6217a8f2
+* "step 70: row" 130 #f791717626a7
+* "step 71: list" 108 #317e15627138
+* "step 72: button 4" 108 #317e15627138
+* "step 73: button 10" 108 #317e15627138
+* "step 74: wheel" 110 #cb6888807353
+* "step 75: wheel" 110 #cb6888807353
+* "step 76: list" 101 #63f7629c43f1
+* "step 77: wheel" 101 #e9a5a6af0c0f
+* "step 78: button 3" 99 #afff78efa518
+* "step 79: button 11" 99 #afff78efa518
+* "step 80: row" 99 #1bdf8c296bd1
+* "step 81: button 5" 99 #1bdf8c296bd1
+* "step 82: wheel" 101 #e4b7eb7dc10e
+* "step 83: row" 99 #72c9cdff288f
+* "step 84: list" 139 #c645afbf8204
+* "step 85: button 3" 139 #c645afbf8204
+* "step 86: list" 65 #7fb32e602a48
+* "step 87: wheel" 67 #69e80b48779c
+* "step 88: wheel" 67 #69e80b48779c
+* "step 89: button 6" 65 #7fb32e602a48
+* "step 90: list" 110 #c1e94d6451aa
+* "step 91: row" 112 #58004613e61f
+* "step 92: list" 88 #e01818bfc68b
+* "step 93: button 3" 88 #e01818bfc68b
+* "step 94: button 5" 88 #e01818bfc68b
+* "step 95: list" 65 #402b238ca5cd
+* "step 96: list" 97 #01cc4c873eb6
+* "step 97: may" 97 #a886610ac8c3
+* "step 98: may" 97 #6cc58dcef7e0
+* "step 99: list" 137 #dd1fdc8a2455
+* "step 100: button 10" 137 #dd1fdc8a2455
+* "step 101: button 6" 137 #dd1fdc8a2455
+* "step 102: may" 137 #f2c9d93dd8d9
+* "step 103: button 5" 137 #f2c9d93dd8d9
+* "step 104: may" 137 #714d4d697e5a
+* "step 105: row" 139 #04077489473d
+* "step 106: list" 106 #ab2703ba38cb
+* "step 107: button 6" 106 #ab2703ba38cb
+* "step 108: row" 108 #21236d3dec23
+* "step 109: wheel" 110 #85ec1841bdcb
+* "step 110: may" 110 #eb08de2eddd8
+* "step 111: wheel" 110 #eb08de2eddd8
+* "step 112: wheel" 110 #eb08de2eddd8
+* "step 113: list" 81 #6fe06cfe3552
+* "step 114: row" 81 #20dee3f04279
+* "step 115: may" 81 #9d1775a9a099
+* "step 116: row" 81 #eb416f946e7b
+* "step 117: row" 81 #eb416f946e7b
+* "step 118: row" 81 #c1a716afa53d
+* "step 119: wheel" 83 #fafd5ce03dc5
+- 20030 more #47526c7bf944
 == WhatIsTypedAndToldInTheGuildIsAsToday
 --
 - ["ranks", "line /gc list all 3"]
@@ -2438,6 +2487,7 @@
   EnbOwnGuild 264,171 497x339.5
   frame Window 264,171 497x339.5 by 0.75
   picture 99x18 #494ca7118460 268,179 99x18
+  picture 13x13 #74dcbaa1d713 720,181 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 736,178 18x18
   picture 58x15 #a1d6d980719e 268,199 58x15
   picture 34x17 #199134204650 274,215 34x17
@@ -2486,6 +2536,7 @@
   picture 50x18 #11f520febc2f 704,485 50x18
   picture 38x17 #df6567194bea 710,487 38x17
   place -1/0 264,171 497x339.5 None
+  place -8/0 717.5,178.5 18x18 None "Window settings"
   place -2/0 735.5,178.5 18x18 None "a text of 21 #9de9f4cfa840"
   place 9/0 271.5,231 345x192 None
   place 1/0 271.5,231 345x16 None "a text of 18 #7ef75124d96b"
@@ -2506,15 +2557,20 @@
   place 4/3 644,485 56x18 None "a text of 34 #e48e2b53be55"
   place 4/1 704,485 50x18 None "a text of 13 #42eae94dea55"
 - 3
-- 46
-- "guild/frame"
+- 47
+- "a text of 11 #1c85804ed1f5"
 - EnbUiRect(X 264, Y 171, Width 497, Height 339.5)
-- "guild/Close"
+- "a text of 9 #f58974b49fc4"
+- EnbUiRect(X 717.5, Y 178.5, Width 18, Height 18)
+- "a text of 9 #f58974b49fc4"
+- "a text of 9 #f58974b49fc4"
+- ("a text of 9 #f58974b49fc4", "Window settings")
+- "a text of 11 #216e8320bb5c"
 - EnbUiRect(X 735.5, Y 178.5, Width 18, Height 18)
-- "guild/Close"
-- "guild/Close"
-- ("guild/Close", "a text of 21 #9de9f4cfa840")
-- "guild/List"
+- "a text of 11 #216e8320bb5c"
+- "a text of 11 #216e8320bb5c"
+- ("a text of 11 #216e8320bb5c", "a text of 21 #9de9f4cfa840")
+- "a text of 10 #ea7a90f3b9c4"
 - EnbUiRect(X 271.5, Y 231, Width 345, Height 192)
 - "a text of 14 #3446d9312226"
 - EnbUiRect(X 271.5, Y 231, Width 345, Height 16)
@@ -2579,126 +2635,126 @@
 - "a text of 12 #d0e578af590f"
 - EnbUiRect(X 626, Y 423, Width 128, Height 18)
 - "a text of 12 #d0e578af590f"
-- "a text of 12 #d0e578af590f"
-- ("a text of 12 #d0e578af590f", "a text of 29 #75c9c1e89211")
-- "a text of 13 #c09f3275d07c"
-- EnbUiRect(X 626, Y 444, Width 128, Height 18)
-- "a text of 13 #c09f3275d07c"
 > "types 2, mouse on guild/frame"
-  =70
+  =72
   mouse on -1/0
+> "types 2, mouse on guild/?-8"
+  =3
+  picture 13x13 #775d03086a60 720,181 13x13
+  =68
+  mouse on -8/0 "Window settings"
 > "types 2, mouse on guild/Close"
   =3
+  picture 13x13 #74dcbaa1d713 720,181 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 736,178 18x18
-  =66
+  =67
   mouse on -2/0 "a text of 21 #9de9f4cfa840"
-> "types 2, mouse on guild/List"
-  =3
-  picture 18x18 #a37277aab3a5 736,178 18x18
-  =66
-  mouse on 1/0 "a text of 18 #7ef75124d96b"
-* "types 2, mouse on guild/Member/0" 71 #790c0e2b7d03
-* "types 2, mouse on guild/Member/1" 71 #3c28003ce695
-* "types 2, mouse on guild/Stats" 71 #92da4540f83d
-* "types 2, mouse on guild/Contributions" 71 #cadea68d7d26
-* "types 2, mouse on guild/Leave" 71 #b693910c9dbc
-* "types 2, mouse on guild/Recruit" 71 #6b41a50d026c
-* "types 2, mouse on guild/Remove" 71 #adcd988f4b29
-* "types 2, mouse on guild/Promote" 71 #5fb3a77447bd
-* "types 2, mouse on guild/Demote" 71 #d3f641cdc965
-* "types 2, mouse on guild/Disband" 71 #ba725401fcaa
-* "types 2, mouse on guild/Tag" 71 #072c8101127f
-* "types 2, mouse on guild/Message" 71 #a3afb77e0d91
-* "types 2, mouse on guild/Public" 71 #59e966eea9be
-* "types 2, mouse on guild/Private" 71 #8cbeb96ad733
-* "types 2, mouse on guild/Input" 71 #0afe698f03e5
-* "types 2, mouse on guild/Submit" 71 #394fe8de99cb
-* "types 2, mouse on guild/Cancel" 71 #9d5b6d81c095
-* "typed 2" 70 #49ba5c16b98b
-* "cancel 2" 61 #09094602b1b9
-* "confirm 2" 61 #09094602b1b9
-* "types 7" 70 #abddd8dd09bc
-* "types 7, mouse on guild/frame" 71 #ede0e66989c1
-* "types 7, mouse on guild/Close" 71 #c13bb7a07347
-* "types 7, mouse on guild/List" 71 #e16b6970ec9a
-* "types 7, mouse on guild/Member/0" 71 #e16b6970ec9a
-* "types 7, mouse on guild/Member/1" 71 #4af016253cd3
-* "types 7, mouse on guild/Stats" 71 #ff6c4a31fc20
-* "types 7, mouse on guild/Contributions" 71 #bfab44da80c9
-* "types 7, mouse on guild/Leave" 71 #0fb01d049d91
-* "types 7, mouse on guild/Recruit" 71 #12fd01e6b7a3
-* "types 7, mouse on guild/Remove" 71 #8ec16cdb6a14
-* "types 7, mouse on guild/Promote" 71 #58c164cf6991
-* "types 7, mouse on guild/Demote" 71 #4237649aa4ef
-* "types 7, mouse on guild/Disband" 71 #a6898c7869a1
-* "types 7, mouse on guild/Tag" 71 #60db428c3def
-* "types 7, mouse on guild/Message" 71 #b469f0efae9d
-* "types 7, mouse on guild/Public" 71 #5aca374cf19c
-* "types 7, mouse on guild/Private" 71 #1b2acedff85f
-* "types 7, mouse on guild/Input" 71 #0b39df9a98e9
-* "types 7, mouse on guild/Submit" 71 #36ba0c39a597
-* "types 7, mouse on guild/Cancel" 71 #347c4311905b
-* "typed 7" 70 #6487c6e844ea
-* "cancel 7" 61 #09094602b1b9
-* "confirm 7" 61 #09094602b1b9
-* "types 8" 70 #eed01ef6f7c1
-* "types 8, mouse on guild/frame" 71 #e2940c695c0e
-* "types 8, mouse on guild/Close" 71 #db4116aebd66
-* "types 8, mouse on guild/List" 71 #7aa21d98d068
-* "types 8, mouse on guild/Member/0" 71 #7aa21d98d068
-* "types 8, mouse on guild/Member/1" 71 #21b89cb2c867
-* "types 8, mouse on guild/Stats" 71 #47fa9520d382
-* "types 8, mouse on guild/Contributions" 71 #2c4f8bebbd8c
-* "types 8, mouse on guild/Leave" 71 #8ac42e1f766c
-* "types 8, mouse on guild/Recruit" 71 #0f5763d36099
-* "types 8, mouse on guild/Remove" 71 #57103fa11011
-* "types 8, mouse on guild/Promote" 71 #32aba0af2cf9
-* "types 8, mouse on guild/Demote" 71 #5017ba89cc7d
-* "types 8, mouse on guild/Disband" 71 #54ba0c82dd4a
-* "types 8, mouse on guild/Tag" 71 #a46c19366d71
-* "types 8, mouse on guild/Message" 71 #49b9d205cc82
-* "types 8, mouse on guild/Public" 71 #56f08e8b168b
-* "types 8, mouse on guild/Private" 71 #46f2e6798cf9
-* "types 8, mouse on guild/Input" 71 #3a529358b4fd
-* "types 8, mouse on guild/Submit" 71 #89f4be2b6394
-* "types 8, mouse on guild/Cancel" 71 #cdbe484c2bb3
-* "typed 8" 70 #80b430250c73
-* "a letter back" 70 #d6d0cc6a6abd
-* "cancel 8" 61 #09094602b1b9
-* "confirm 8" 61 #09094602b1b9
-* "types 13" 70 #2a8a7f2a15a8
-* "types 13, mouse on guild/frame" 71 #cfef3e31ab79
-* "types 13, mouse on guild/Close" 71 #bbf213c56c6e
-* "types 13, mouse on guild/List" 71 #e21447399389
-* "types 13, mouse on guild/Member/0" 71 #e21447399389
-* "types 13, mouse on guild/Member/1" 71 #f6de36b21c4b
-* "types 13, mouse on guild/Stats" 71 #6c035f5aff24
-* "types 13, mouse on guild/Contributions" 71 #4bbf2736a34c
-* "types 13, mouse on guild/Leave" 71 #1a06006de63e
-* "types 13, mouse on guild/Recruit" 71 #7857a66e2278
-* "types 13, mouse on guild/Remove" 71 #a3d5ae58634c
-* "types 13, mouse on guild/Promote" 71 #36fbe0a7a323
-* "types 13, mouse on guild/Demote" 71 #c58f4cbe8345
-* "types 13, mouse on guild/Disband" 71 #8db17fe601c5
-* "types 13, mouse on guild/Tag" 71 #888b5edd2748
-* "types 13, mouse on guild/Message" 71 #8ad76bc1c123
-* "types 13, mouse on guild/Public" 71 #d327d4468382
-* "types 13, mouse on guild/Private" 71 #3fc1a7add552
-* "types 13, mouse on guild/Input" 71 #950f01366dc4
-* "types 13, mouse on guild/Submit" 71 #7d9f1fda49b9
-* "types 13, mouse on guild/Cancel" 71 #a75dafc8d08d
-* "typed 13" 70 #cf0b21433dbe
-* "cancel 13" 61 #09094602b1b9
-* "confirm 13" 61 #09094602b1b9
-* "three lines" 70 #2c6106f62bac
-* "many lines" 95 #315e57c1cb3e
-* "wheel 0" 96 #f3ff28f0a1ce
-* "wheel 1" 96 #ff9867c0835a
-* "wheel 2" 96 #9a357e0a260d
-* "wheel 3" 96 #ab7ee7604878
-* "wheel 4" 96 #c1c7fae9d2d7
-* "wheel 5" 96 #ab7ee7604878
-* "wheel 6" 96 #c1c7fae9d2d7
-* "wheel 7" 96 #56a3ea1a1759
-* "closed" 61 #09094602b1b9
-- 10119 more #050c425ab15a
+* "types 2, mouse on guild/List" 73 #7bd55359d710
+* "types 2, mouse on guild/Member/0" 73 #7bd55359d710
+* "types 2, mouse on guild/Member/1" 73 #e0627bcdde8e
+* "types 2, mouse on guild/Stats" 73 #3eb58cb41014
+* "types 2, mouse on guild/Contributions" 73 #9ac9001fde37
+* "types 2, mouse on guild/Leave" 73 #faca498bc488
+* "types 2, mouse on guild/Recruit" 73 #122009461230
+* "types 2, mouse on guild/Remove" 73 #15ea46602927
+* "types 2, mouse on guild/Promote" 73 #f45fe4c0891f
+* "types 2, mouse on guild/Demote" 73 #0c1c72ce7644
+* "types 2, mouse on guild/Disband" 73 #d2d7f0743ec6
+* "types 2, mouse on guild/Tag" 73 #262443b6baf9
+* "types 2, mouse on guild/Message" 73 #98ec8f888480
+* "types 2, mouse on guild/Public" 73 #f5f60e4487eb
+* "types 2, mouse on guild/Private" 73 #732227da6ce0
+* "types 2, mouse on guild/Input" 73 #96daf922700a
+* "types 2, mouse on guild/Submit" 73 #52ad09b38bf4
+* "types 2, mouse on guild/Cancel" 73 #6ea6a4a8bc2a
+* "typed 2" 72 #4ef645899579
+* "cancel 2" 63 #2070337a2ae3
+* "confirm 2" 63 #2070337a2ae3
+* "types 7" 72 #b2eaae8a13ba
+* "types 7, mouse on guild/frame" 73 #76d3b63ef278
+* "types 7, mouse on guild/?-8" 73 #bdca40852261
+* "types 7, mouse on guild/Close" 73 #b7a8c10e3be1
+* "types 7, mouse on guild/List" 73 #78ffbc33a364
+* "types 7, mouse on guild/Member/0" 73 #78ffbc33a364
+* "types 7, mouse on guild/Member/1" 73 #0bf41a200c8b
+* "types 7, mouse on guild/Stats" 73 #4f4b8975b907
+* "types 7, mouse on guild/Contributions" 73 #593f7532bc9b
+* "types 7, mouse on guild/Leave" 73 #419c849699d3
+* "types 7, mouse on guild/Recruit" 73 #2cf57ecaa206
+* "types 7, mouse on guild/Remove" 73 #059eca9fd38a
+* "types 7, mouse on guild/Promote" 73 #acf6087ee8d7
+* "types 7, mouse on guild/Demote" 73 #88ce712f2f6a
+* "types 7, mouse on guild/Disband" 73 #0f14121dd41e
+* "types 7, mouse on guild/Tag" 73 #1a0246e4d7bf
+* "types 7, mouse on guild/Message" 73 #74801087374f
+* "types 7, mouse on guild/Public" 73 #d32a1f65cee7
+* "types 7, mouse on guild/Private" 73 #e64611443b4e
+* "types 7, mouse on guild/Input" 73 #a1eb3d669be9
+* "types 7, mouse on guild/Submit" 73 #8755f7489076
+* "types 7, mouse on guild/Cancel" 73 #1418bb0b9d07
+* "typed 7" 72 #57fe91d895ab
+* "cancel 7" 63 #2070337a2ae3
+* "confirm 7" 63 #2070337a2ae3
+* "types 8" 72 #e3c2b37baee1
+* "types 8, mouse on guild/frame" 73 #bd1d20fc3b1a
+* "types 8, mouse on guild/?-8" 73 #32de3c77d39a
+* "types 8, mouse on guild/Close" 73 #d80e4cb694c7
+* "types 8, mouse on guild/List" 73 #5db5f9d1e398
+* "types 8, mouse on guild/Member/0" 73 #5db5f9d1e398
+* "types 8, mouse on guild/Member/1" 73 #d9e7d71d1bb7
+* "types 8, mouse on guild/Stats" 73 #a6f42a895e45
+* "types 8, mouse on guild/Contributions" 73 #44ad57c497dd
+* "types 8, mouse on guild/Leave" 73 #4ca32928a640
+* "types 8, mouse on guild/Recruit" 73 #70fb99c4aff3
+* "types 8, mouse on guild/Remove" 73 #1648d4b5b51e
+* "types 8, mouse on guild/Promote" 73 #06c6b1138e72
+* "types 8, mouse on guild/Demote" 73 #93bd0877799c
+* "types 8, mouse on guild/Disband" 73 #22982d1ae89d
+* "types 8, mouse on guild/Tag" 73 #13b2586212b2
+* "types 8, mouse on guild/Message" 73 #6f3c302946d5
+* "types 8, mouse on guild/Public" 73 #7ab9783edb6a
+* "types 8, mouse on guild/Private" 73 #8f4590dc0b06
+* "types 8, mouse on guild/Input" 73 #746aada62bd8
+* "types 8, mouse on guild/Submit" 73 #ab3cddce16a0
+* "types 8, mouse on guild/Cancel" 73 #be0ee7750d6e
+* "typed 8" 72 #27fcf06ed4c3
+* "a letter back" 72 #945b4aa7df80
+* "cancel 8" 63 #2070337a2ae3
+* "confirm 8" 63 #2070337a2ae3
+* "types 13" 72 #1e6b693ea36b
+* "types 13, mouse on guild/frame" 73 #f12a9d82898d
+* "types 13, mouse on guild/?-8" 73 #81937b091566
+* "types 13, mouse on guild/Close" 73 #b05d579a0ce2
+* "types 13, mouse on guild/List" 73 #6e4d01ecc1c5
+* "types 13, mouse on guild/Member/0" 73 #6e4d01ecc1c5
+* "types 13, mouse on guild/Member/1" 73 #7c4b07d48aad
+* "types 13, mouse on guild/Stats" 73 #a6d0ecb89d26
+* "types 13, mouse on guild/Contributions" 73 #b81ae7976f00
+* "types 13, mouse on guild/Leave" 73 #7a335aa3d875
+* "types 13, mouse on guild/Recruit" 73 #46dd48edc3f1
+* "types 13, mouse on guild/Remove" 73 #3a33ebd6a3af
+* "types 13, mouse on guild/Promote" 73 #ba21c915fb6d
+* "types 13, mouse on guild/Demote" 73 #caae8088b12e
+* "types 13, mouse on guild/Disband" 73 #698e124b6300
+* "types 13, mouse on guild/Tag" 73 #f5bbe95354e4
+* "types 13, mouse on guild/Message" 73 #5f9a4cfd8ae7
+* "types 13, mouse on guild/Public" 73 #8e5d7d7d2c92
+* "types 13, mouse on guild/Private" 73 #4260573a2d3b
+* "types 13, mouse on guild/Input" 73 #424ae47e6694
+* "types 13, mouse on guild/Submit" 73 #65bef34e4350
+* "types 13, mouse on guild/Cancel" 73 #c543549bdbc6
+* "typed 13" 72 #101139bfecac
+* "cancel 13" 63 #2070337a2ae3
+* "confirm 13" 63 #2070337a2ae3
+* "three lines" 74 #eecbc71cc646
+* "many lines" 99 #05bc4cdf792b
+* "wheel 0" 100 #f517ceaca254
+* "wheel 1" 100 #f5857458ef20
+* "wheel 2" 100 #c3027b8f0e36
+* "wheel 3" 100 #584aea01c40d
+* "wheel 4" 100 #ff2c44411ba7
+* "wheel 5" 100 #584aea01c40d
+* "wheel 6" 100 #ff2c44411ba7
+* "wheel 7" 100 #a8952f6879e6
+* "closed" 63 #2070337a2ae3
+- 11113 more #92a5a1637b09

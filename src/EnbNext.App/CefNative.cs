@@ -10,7 +10,8 @@ internal static class CefNative
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern int enb_cef_initialize([MarshalAs(UnmanagedType.LPUTF8Str)]string helper,[MarshalAs(UnmanagedType.LPUTF8Str)]string resources,[MarshalAs(UnmanagedType.LPUTF8Str)]string cache,[MarshalAs(UnmanagedType.LPUTF8Str)]string switches);
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_pump();
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_shutdown();
-    [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern nint enb_cef_create([MarshalAs(UnmanagedType.LPUTF8Str)]string url,[MarshalAs(UnmanagedType.LPUTF8Str)]string profile,Event callback,nint tag,Resolve resolve,nint parent,int silent);
+    [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern nint enb_cef_create([MarshalAs(UnmanagedType.LPUTF8Str)]string url,[MarshalAs(UnmanagedType.LPUTF8Str)]string profile,Event callback,nint tag,Resolve resolve,nint parent,int silent,int clear);
+    [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_begins(nint page,[MarshalAs(UnmanagedType.LPUTF8Str)]string code);
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_navigate(nint page,[MarshalAs(UnmanagedType.LPUTF8Str)]string url);
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_script(nint page,[MarshalAs(UnmanagedType.LPUTF8Str)]string code);
     [DllImport(Library,CallingConvention=CallingConvention.Cdecl)] internal static extern void enb_cef_place(nint page,int width,int height,float scale,int visible);

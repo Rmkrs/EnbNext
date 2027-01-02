@@ -15,7 +15,7 @@ internal sealed class EnbOwnRetailText(string font) : IDisposable
     private EnbFontTextTexture? _texture;
     private EnbInterfaceFont? _built;
     private float _scale = 1f;
-    private int _wide, _high;
+    private int _wide, _high, _length;
 
     /// <summary>In pixels of the screen.</summary>
     public double Width => _wide * (double)_scale;
@@ -35,20 +35,31 @@ internal sealed class EnbOwnRetailText(string font) : IDisposable
         if (text.Length > _letters.Length - 1) text = text[..(_letters.Length - 1)];
         int length = Encoding.Latin1.GetBytes(text, _letters);
         _letters[length] = 0;
-        (_texture ??= new()).Build(now, _letters.AsSpan(0, length + 1), 0);
-        _built = now;
+        (_built, _length) = (now, length);
         (_wide, _high) = (Math.Max(1, now.TextWidth(_letters.AsSpan(0, length + 1))), now.Height());
         return true;
+    }
+
+    // Made when the text is shown: one that is only measured sends nothing to the card. The same text stays as it is.
+    private EnbFontTextTexture? Drawn
+    {
+        get
+        {
+            if (_built is null) return null;
+            (_texture ??= new()).Build(_built, _letters.AsSpan(0, _length + 1), 0);
+            return _texture;
+        }
     }
 
     /// <summary>How the strips of the texture lie, in its pixels: from x of the text on, so wide, from y of the texture on.</summary>
     internal IEnumerable<(int X, int Y, int Width)> Strips()
     {
-        for (int x = 0, y = 0; _texture is { Texture: not null } && x < _wide; x += _texture.Size, y += _high) yield return (x, y, Math.Min(_texture.Size, _wide - x));
+        if (Drawn is not { Texture: not null } drawn) yield break;
+        for (int x = 0, y = 0; x < _wide; x += drawn.Size, y += _high) yield return (x, y, Math.Min(drawn.Size, _wide - x));
     }
 
-    internal EnbTextureClass? Texture => _built is null ? null : _texture?.Texture;
-    internal int Side => _texture?.Size ?? 0;
+    internal EnbTextureClass? Texture => Drawn?.Texture;
+    internal int Side => Drawn?.Size ?? 0;
     internal float Scale => _scale;
 
     public void Dispose()

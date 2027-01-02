@@ -28,9 +28,12 @@ internal sealed class EnbOwnFrame
     /// <summary>The mouse is on it: it shines, as the client's own does.</summary>
     public bool Shines { get; private set; }
 
-    public EnbOwnFrame Show(EnbOwnFrameKind kind, EnbUiRect bounds, double unit, bool shines = false, double? tall = null)
+    /// <summary>How much of it is seen: the ground of a window that the game is seen through.</summary>
+    public float Opacity { get; private set; } = 1;
+
+    public EnbOwnFrame Show(EnbOwnFrameKind kind, EnbUiRect bounds, double unit, bool shines = false, double? tall = null, float opacity = 1)
     {
-        (Kind, Bounds, Unit, Shines, Tall) = (kind, bounds, unit, shines, tall ?? unit);
+        (Kind, Bounds, Unit, Shines, Tall, Opacity) = (kind, bounds, unit, shines, tall ?? unit, opacity);
         return this;
     }
 }

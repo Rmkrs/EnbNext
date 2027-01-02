@@ -25,7 +25,7 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         public void SetCursorPos(int x, int y) { }
         public void ScreenToClient(ref int x, ref int y) { }
         public void ClientToScreen(ref int x, ref int y) { }
-        public void GetClientRect(out int l, out int t, out int r, out int b) => (l, t, r, b) = (0, 0, 1, 1);
+        public void GetClientRect(out int l, out int t, out int r, out int b) => (l, t, r, b) = (0, 0, 1921, 1081);
         public short GetKeyState(int key) => 0;
         public short GetAsyncKeyState(int key) => 0;
         public int GetSwapButton() => 0;
@@ -52,7 +52,7 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
     {
         public readonly List<(float, float)> Set = [];
         public override void Destroy() { }
-        public override void GetPosition(out float x, out float y) => (x, y) = (0f, 0f);
+        public override void GetPosition(out float x, out float y) => (x, y) = Set.Count > 0 ? Set[^1] : (0f, 0f);
         public override void SetPosition(float x, float y) => Set.Add((x, y));
     }
 
@@ -736,16 +736,19 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         Assert.Equal(0x40u, EnbGadget.EventFlags);
         Assert.Equal(["turned 77 0", "mouse away"], Take());
         Assert.Equal([(0.5f, 0.5f)], _mouse.Set);
-        // The same place again: nothing at all.
-        Assert.False(Move(a, 0.1f, 0.2f));
+        // Where it was put back to: nothing at all.
+        Assert.False(Move(a, 0.5f, 0.5f));
         Assert.Empty(Take());
+        // 480 points to the left of 1920, and 135 down of 1080, however long the picture was.
         Assert.True(Move(a, 0.25f, 0.5f));
-        Assert.Equal((1.5f, steepest), (_client.Heading08, _client.Tilt10));
+        float turned = 1f + 480 * EnbCentreGadget.Across;
+        Assert.Equal((turned, steepest), (_client.Heading08, _client.Tilt10));
         _client.Tilt10 = 0f;
+        Frame(200);
         Assert.True(Move(a, 0.5f, 0.625f));
-        Assert.Equal((1.5f, 0.25f), (_client.Heading08, _client.Tilt10));
+        Assert.Equal((turned, 135 * EnbCentreGadget.Down), (_client.Heading08, _client.Tilt10));
         Assert.True(Move(a, 0.5f, -1f));
-        Assert.Equal((1.5f, -steepest), (_client.Heading08, _client.Tilt10));
+        Assert.Equal((turned, -steepest), (_client.Heading08, _client.Tilt10));
         Take();
         _keyboard.Control = false;
         Assert.False(Move(a, 0.6f, 0.6f));
@@ -765,16 +768,13 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         Assert.True(Move(a, 0.1f, 0.9f));
         Assert.Equal((2f, 0f), (_client.Distance0C, _client.Heading08));
         Assert.True(Move(a, 0.1f, 0.75f));
-        Assert.Equal(2f * (float)Math.Exp(0.5), _client.Distance0C);
-        // One place in the last bit: the exponent and the power are rounded to 24 bits.
-        _client.Distance0C = 2f;
-        Assert.True(Move(a, 0.1f, 0.7939453125f));
-        Assert.Equal(0x40666C89u, BitConverter.SingleToUInt32Bits(_client.Distance0C));
+        Assert.Equal(2 * Math.Exp(270 * (double)EnbCentreGadget.Down), _client.Distance0C, 5);
+        Assert.Equal(0f, _client.Heading08);
         Assert.True(Move(a, 0.1f, 5f));
         Assert.Equal(10f, _client.Distance0C);
         Assert.True(Move(a, 0.1f, -5f));
         Assert.Equal(0.5f, _client.Distance0C);
-        Assert.Equal(5, _mouse.Set.Count);
+        Assert.Equal(4, _mouse.Set.Count);
         (_keyboard.Shift, _keyboard.Control) = (false, false);
         Take();
         _client.Distance0C = 2f;
@@ -786,7 +786,7 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         Assert.Equal(2f * (float)Math.Exp(0.5), _client.Distance0C);
         // The wheel is only the wheel: the mouse stays, and another key with its bit is asserted.
         Assert.Empty(Take());
-        Assert.Equal(5, _mouse.Set.Count);
+        Assert.Equal(4, _mouse.Set.Count);
         Assert.False(Move(a, 0.4f, 0.2f, 0x1000, 0x103));
         Assert.Equal([0xA2], _lines);
         EnbGadget.Destroy(a);
@@ -819,8 +819,8 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         Assert.True(Move(a, 0.4f, 0.1f));
         Assert.Equal((0.125f, 0.0625f, 1), (bridge.Heading74, bridge.Tilt70, bridge.Byte78));
         // Half as fast as from outside.
-        Assert.True(Move(a, 0.375f, 0.625f));
-        Assert.Equal((0.1875f, 0.125f), (bridge.Heading74, bridge.Tilt70));
+        Assert.True(Move(a, 0.46875f, 0.53125f));
+        Assert.Equal((0.125 + 30 * (double)EnbCentreGadget.Across, 0.0625 + 17 * (double)EnbCentreGadget.Down), (bridge.Heading74, bridge.Tilt70), EqualityComparer<(double, double)>.Create(static (p, q) => Math.Abs(p.Item1 - q.Item1) < 1e-6 && Math.Abs(p.Item2 - q.Item2) < 1e-6));
         Assert.True(Move(a, 0f, 2f));
         Assert.Equal((0.25f, 0.4f), (bridge.Heading74, bridge.Tilt70));
         Assert.True(Move(a, 2f, -1.5f));
@@ -890,6 +890,7 @@ public sealed unsafe class EnbChatGadgetTests : IDisposable
         public float Distance0C { get; set; }
         public float Tilt10 { get; set; }
         public bool Moved28 { get; set; }
+        public float CameraTurnSpeed { get; set; } = 1f;
     }
 
     [Fact]

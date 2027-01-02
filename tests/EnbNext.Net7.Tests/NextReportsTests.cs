@@ -122,7 +122,8 @@ public sealed class NextReportsTests : IDisposable
     {
         Freeze();
         Assert.Equal(["EnbNext noticed the game stopped for 1.5 seconds. Type /report to send a report to the developer."], _client.Said);
-        Assert.StartsWith("LAG: Freeze, ", _client.Logged[0], StringComparison.Ordinal);
+        Assert.Equal("STOP: one picture took 1.5 s (input 0 ms, queue 0 ms, ticks 0 ms, render 1500 ms, rest 0 ms); nothing excuses it", _client.Logged[0]);
+        Assert.StartsWith("LAG: Freeze, ", _client.Logged[1], StringComparison.Ordinal);
         Assert.Empty(_forge.Came);
         _reports.Ask();
         Assert.True(_reports.IsSending);
@@ -707,6 +708,71 @@ public sealed class NextReportsTests : IDisposable
         Assert.Equal(EnbLagKind.Stutter, _reports.Monitor.Detected?.Kind);
     }
 
+    /// <summary>A picture of a second or more is one line in the log, whatever excuses it: then nothing is said and no report is offered.</summary>
+    [Theory]
+    [InlineData("nothing", "nothing excuses it")]
+    [InlineData("a shorter one", null)]
+    [InlineData("the limit for the background", null)]
+    [InlineData("behind", "excused: another window was in front")]
+    [InlineData("clicked away", "excused: in the next picture another window was in front")]
+    [InlineData("in front again", "excused: the game had just come to the front")]
+    [InlineData("a station", "excused: a world, a sector or a station had just been entered")]
+    [InlineData("loading", "excused: the world was not there, or it was loading")]
+    [InlineData("the browser", "excused: the browser was starting")]
+    [InlineData("the window", "excused: the window was moved, sized or switched")]
+    public void AStopIsInTheLog(string what, string? why)
+    {
+        typeof(EnbLagMonitor).GetField("_holdUntil", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(_reports.Monitor, 0L);
+        // The holds count from the real clock.
+        _ticks = Stopwatch.GetTimestamp();
+        Turn();
+        typeof(EnbLagMonitor).GetField("_holdUntil", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(_reports.Monitor, 0L);
+        if (what == "in front again") { _client.IsInFront = false; Turn(); _client.IsInFront = true; }
+        if (what is "behind" or "the limit for the background") _client.IsInFront = false;
+        if (what == "the limit for the background") _client.FrameRateCap = 1;
+        if (what == "a station") _client.Station = 7;
+        if (what == "loading") _client.IsPlaying = false;
+        _marks.Begin();
+        if (what == "the browser") _marks.Changed(EnbOwnChange.Browser);
+        if (what == "the window") _marks.Changed(EnbOwnChange.Window);
+        Pass(1);
+        _marks.Messages();
+        Pass(2);
+        _marks.Host();
+        _marks.Slept();
+        Pass(what == "a shorter one" ? 900 : 1100);
+        _marks.Ran();
+        Pass(3);
+        _marks.Drawn();
+        EnbTurnParts.To(EnbTurnParts.Part.Packets);
+        Thread.Sleep(30);
+        EnbTurnParts.To(EnbTurnParts.Part.Host);
+        _reports.Turn(_marks);
+        Pass(4);
+        if (what == "clicked away") _client.IsInFront = false;
+        Turn();
+        Turn();
+        string[] stops = [.. _client.Logged.Where(static l => l.StartsWith("STOP", StringComparison.Ordinal))];
+        if (why is null)
+        {
+            Assert.Empty(stops);
+            return;
+        }
+
+        string line = Assert.Single(stops);
+        Assert.StartsWith("STOP: one picture took 1.1 s (input 1 ms, queue 2 ms, ticks 1100 ms, render 3 ms, rest 4 ms); Packets ", line, StringComparison.Ordinal);
+        Assert.EndsWith(" ms, " + why, line, StringComparison.Ordinal);
+        Assert.Equal(what == "nothing", _client.Said.Count > 0);
+    }
+
+    /// <summary>A turn without a stop makes nothing for it.</summary>
+    [Fact]
+    public void WithoutAStopNothingIsMade()
+    {
+        for (int i = 0; i < 200; i++) Turn();
+        RetailRender.Tests.EnbAllocations.None(300, () => Turn());
+    }
+
     [Theory]
     [InlineData(false, true, true)]
     [InlineData(true, false, true)]
@@ -766,10 +832,10 @@ public sealed class NextReportsKernelTests
             Pass1(2);
             marks.Host();
             kernel.Tick();
-            marks.Tell(monitor, true);
+            marks.Tell(monitor, null);
             Pass1(5);
             marks.Begin();
-            marks.Tell(monitor, true);
+            marks.Tell(monitor, null);
             string line = monitor.FramesCsv().Split('\n')[1];
             // From one beginning to the next 67 ms: 3 of messages, 2 of the host, 7 of the task; the 50 of waiting are in no part.
             Assert.Equal(["67.00", "3.00", "2.00", "7.00", "0.00"], line.Split(',')[1..6]);
@@ -795,10 +861,10 @@ public sealed class NextReportsKernelTests
         marks.Ran();
         Pass1(4);
         marks.Drawn();
-        marks.Tell(monitor, true);
+        marks.Tell(monitor, null);
         Pass1(9);
         marks.Begin();
-        marks.Tell(monitor, true);
+        marks.Tell(monitor, null);
         string line = monitor.FramesCsv().Split('\n')[1];
         Assert.Equal(["20.00", "0.00", "0.00", "7.00", "4.00"], line.Split(',')[1..6]);
     }

@@ -13,10 +13,19 @@ internal abstract class EnbOwnHud(EnbOwnDesk desk) : EnbOwnWindow(desk)
     /// <summary>The end stop of a bar.</summary>
     internal const double Stop = 6;
 
-    /// <summary>The options of the action bar: twelve in a row, or two rows of six.</summary>
-    internal const string OneRow = "ActionBar/Rows=1", TwoRows = "ActionBar/Rows=2";
+    /// <summary>The options of the action bar: twelve in a row, two rows of six, two halves of six in a row with the engine between them, or three slots on each side of the engine, which show one of their two banks.</summary>
+    internal const string OneRow = "ActionBar/Rows=1", TwoRows = "ActionBar/Rows=2", TwoHalves = "ActionBar/Rows=6+6", OneBank = "ActionBar/Rows=3+3";
 
-    /// <summary>Narrower than 16:9: the bar has two rows when nothing was chosen.</summary>
+    /// <summary>The engine is as high as one row of slots with the experience; a round button of it, what lies beside that, and how far the slots stand from it on both sides.</summary>
+    protected const double EngineHigh = Slot + 4 + ExperienceRow, EngineRound = 22, EngineGap = 6, EngineEdge = 8;
+
+    // The arcs stand further apart than in the cockpit and are wider, so that the speed and the word of the warp have room beside its button.
+    protected const double EngineOpening = 8, EngineStretch = 1.5;
+
+    // The slots, the engine between them and the buttons for the target need so much room.
+    private const double LeastHalves = 900, LeastOneBank = 670;
+
+    /// <summary>Narrower than 16:9: the bar has two rows when nothing was chosen, and so have the small buttons.</summary>
     protected const double Narrow = 1300;
 
     /// <summary>Units of the interface for one of its own.</summary>
@@ -33,7 +42,7 @@ internal abstract class EnbOwnHud(EnbOwnDesk desk) : EnbOwnWindow(desk)
     protected virtual int Arrangement => 0;
 
     /// <summary>Those that say where the action bar stands.</summary>
-    protected int BarArrangement => (IsChosen(OneRow) ? 1 : 0) | (IsChosen(TwoRows) ? 2 : 0) | (EnbModernMeasures.EdgeRailHidden ? 4 : 0);
+    protected int BarArrangement => (IsChosen(OneRow) ? 1 : 0) | (IsChosen(TwoRows) ? 2 : 0) | (EnbModernMeasures.EdgeRailHidden ? 4 : 0) | (IsHalved ? 8 : 0) | (HasOneBank ? 16 : 0);
     private int _arrangement = -1;
 
     /// <summary>The part of the layout it belongs to.</summary>
@@ -57,9 +66,14 @@ internal abstract class EnbOwnHud(EnbOwnDesk desk) : EnbOwnWindow(desk)
     /// <summary>Its units, for who asks where it stands before it was laid out.</summary>
     protected void Measure()
     {
-        Zoom = Math.Max(1, Desk.Size.Height / 760);
+        Zoom = Desk.Zoom;
         Room = new(Desk.Size.Width / Zoom, Desk.Size.Height / Zoom);
     }
+
+    protected override EnbUiRect WholeOf(EnbUiGroup part) => part == Part && !HasParts ? Bounds : base.WholeOf(part);
+
+    /// <summary>It consists of several parts of the layout.</summary>
+    protected virtual bool HasParts => false;
 
     protected sealed override void Build()
     {
@@ -74,14 +88,55 @@ internal abstract class EnbOwnHud(EnbOwnDesk desk) : EnbOwnWindow(desk)
 
     protected double GutterX => EnbModernMeasures.GutterDesign * Room.Width / 640;
     protected double GutterY => EnbModernMeasures.GutterDesign * Room.Height / 480;
-    private int Rows => IsChosen(TwoRows) ? 2 : IsChosen(OneRow) ? 1 : Room.Width < Narrow ? 2 : 1;
+    private int Rows => IsChosen(TwoRows) ? 2 : IsChosen(OneRow) || IsHalved ? 1 : Room.Width < Narrow ? 2 : 1;
 
-    /// <summary>One of the twelve slots of the action bar, in the middle at the bottom, over the row of the experience.</summary>
+    /// <summary>The engine stands between the slots of the action bar, six or three on each side: one of these was chosen, and the screen has room for it. On a smaller one the bar is as without a choice.</summary>
+    internal static bool HasEngineInside(EnbUiLayoutProfiles? layout, double wide) => Has(TwoHalves, layout, wide) || Has(OneBank, layout, wide);
+    private static bool Has(string option, EnbUiLayoutProfiles? layout, double wide) => layout?.Option(option) == true && HasRoomFor(option, wide);
+    /// <summary>A screen so wide in the units of these parts has room for it.</summary>
+    internal static bool HasRoomFor(string option, double wide) => wide >= option switch { TwoHalves => LeastHalves, OneBank => LeastOneBank, _ => 0 };
+    protected bool IsHalved => HasEngineInside(Desk.Layout, Across);
+    private double Across => Desk.Size.Width / Desk.Zoom;
+    /// <summary>Six slots, three on each side of the engine.</summary>
+    protected bool HasOneBank => Has(OneBank, Desk.Layout, Across);
+    protected int InHalf => HasOneBank ? 3 : 6;
+
+    /// <summary>The bar stands above the small buttons and not beside them: the room under the player's frame is the bar's.</summary>
+    internal bool IsRaised => IsHalved && Across < Narrow && !(Desk.Factor > 1 && IsChosen(EnbModernMeasures.MicroVerticalOption));
+
+    /// <summary>So much room the parts need, in their own units, that none lies over another at its first place, and the chat still has some lines and the group one column: the bar with the engine in it stands higher where the small buttons lie under it.</summary>
+    internal static EnbUiSize LeastRoom(EnbUiLayoutProfiles? layout)
+    {
+        bool isUpright = layout?.Option(EnbModernMeasures.MicroVerticalOption) == true, isOne = layout?.Option(OneRow) == true;
+        // Two rows of slots, or a row over the small buttons, leave the group and the frame of the target less room over each other.
+        bool isLow = isOne || isUpright && layout is not null && (layout.Option(TwoHalves) || layout.Option(OneBank));
+        return new(isOne ? 1013 : isUpright ? 920 : 820, isLow ? 565 : 608);
+    }
+
+    // So long a row reaches the small buttons in the corner: it stands a little higher, and over their two lines where there are two.
+    private double Raised => IsRaised ? 2 * EnbModernMeasures.Micro + 4 : IsHalved && !HasOneBank ? 6 : 0;
+
+    /// <summary>The arcs of the engine and its warp button, as the cockpit has them; none without its model.</summary>
+    protected EnbUiRect? EngineDesign => Desk.Models["tsi01a", "WARP"] is { } warp && Desk.Models["tsi01a", "THROTTLE"] is { } ahead && Desk.Models["tsi01a", "REVERSE"] is { } astern ? ahead.Design.Union(astern.Design).Union(warp.Design) : null;
+    protected static double EngineWide(EnbUiRect design) => EngineStretch * (EngineHigh - EngineOpening) * design.Width / Math.Max(1e-6, design.Height);
+
+    /// <summary>One of the twelve slots of the action bar, in the middle at the bottom, over the row of the experience. Where one bank is shown the other six have the places of the first.</summary>
     protected EnbUiRect SlotAt(int i)
     {
-        int rows = Rows, columns = 12 / rows, row = i / columns, column = i % columns;
-        double width = columns * Slot + (columns - 1) * SlotGap, experience = Room.Height - GutterY - ExperienceRow;
-        return new((Room.Width - width) / 2 + column * (Slot + SlotGap), experience - 4 - Slot - (rows - 1 - row) * (Slot + SlotGap), Slot, Slot);
+        bool one = HasOneBank;
+        if (one) i %= 6;
+        int rows = Rows, columns = one ? 6 : 12 / rows, row = i / columns, column = i % columns, half = InHalf;
+        // The engine has a round button on both sides.
+        double between = IsHalved ? 2 * (EngineEdge + EngineRound + EngineGap) + (EngineDesign is { } design ? EngineWide(design) : 0) - SlotGap : 0;
+        double width = columns * Slot + (columns - 1) * SlotGap + between, experience = Room.Height - GutterY - ExperienceRow - Raised;
+        return new((Room.Width - width) / 2 + column * (Slot + SlotGap) + (column < half ? 0 : between), experience - 4 - Slot - (rows - 1 - row) * (Slot + SlotGap), Slot, Slot);
+    }
+
+    /// <summary>The round button that switches the bank of its side, at the outer end of the slots.</summary>
+    protected EnbUiRect BankAt(int side)
+    {
+        var slot = SlotAt(side == 0 ? 0 : 5);
+        return new(side == 0 ? slot.X - EngineEdge - EngineRound : slot.Right + EngineEdge, slot.Center.Y - EngineRound / 2, EngineRound, EngineRound);
     }
 
     // ---- what they are laid out of

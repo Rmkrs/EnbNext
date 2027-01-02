@@ -42,7 +42,6 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
         public EnbDisplayChoice Size { get; set; } = s_sizes[1];
         public IReadOnlyList<EnbDisplayChoice> Sizes => s_sizes;
         public double? UiScale { get; set; }
-        public double SystemScale { get; set; } = 1;
         public IReadOnlyList<double?> UiScales => [null, 1, 1.25, 1.5]; // the earlier client says by itself which have room in this window
         public string? Textures { get; set; }
         public IReadOnlyList<string?> TexturePacks => s_packs;
@@ -165,11 +164,111 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
         Assert.Contains(both.Here.Rows, static r => r is { SideId: not null, On: true, SideEnabled: false });
     });
 
+    /// <summary>Each row of each category says what it does, or is known to need no words; nothing is left over, and no text sends the player to another one. A dim row says what it needs.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void EachRowSaysWhatItDoes() => WithKeys(both =>
+    {
+        both.Whose.Plays = true;
+        var left = EnbOptionAbouts.Rows.Keys.ToHashSet();
+        int beside = 0;
+        void Look()
+        {
+            foreach (var row in both.Here.Rows)
+            {
+                if (row.Kind is EnbModernOptionKind.Heading or EnbModernOptionKind.Colour) continue;
+                if (row.Kind == EnbModernOptionKind.Button)
+                {
+                    Assert.All(row.Tips ?? [row.ValueText], Assert.NotEmpty);
+                    Assert.Equal(row.Choices?.Count ?? 1, row.Tips?.Count ?? 1);
+                    continue;
+                }
+
+                var its = EnbOptionAbouts.Of(row);
+                Assert.True(its is not null || row.Kind == EnbModernOptionKind.Keys, row.Id + " " + row.Label);
+                left.Remove(row.Id);
+                left.Remove(row.Label);
+                Assert.Equal(its?.Says(row.Enabled) ?? default, (row.About, row.Needs));
+                if (row.SideId is null) continue;
+                beside++;
+                Assert.Equal(EnbOptionAbouts.Icon.Says(row.SideEnabled), (row.SideAbout, row.SideNeeds));
+            }
+        }
+
+        foreach (var (category, _) in both.Here.Categories)
+        {
+            if (category is "setup" or "credits") continue;
+            both.Open(category);
+            Look();
+            if (category != "controls") continue;
+            for (int group = 1; group < 6; group++)
+            {
+                both.Here.Choose("controls/group", group);
+                Look();
+            }
+        }
+
+        Assert.Empty(left);
+        Assert.Equal(EnbObjectLabels.Count, beside);
+        Assert.All(EnbOptionAbouts.Rows.Values.Select(static a => a.Text).Concat(EnbOptionAbouts.Multibox.Values).OfType<string>(), static text => Assert.DoesNotMatch("(?i)as (on|the first|above|below)\\b", text));
+        Assert.Equal(EnbOwnMultiboxMenu.Rows.Where(static r => !r.IsHeading).Select(static r => r.Key).Order(StringComparer.Ordinal), EnbOptionAbouts.Multibox.Keys.Order(StringComparer.Ordinal));
+
+        both.Open("navigation");
+        EnbModernOptionRow Of(string label) => both.Here.Rows[both.Row(label)];
+        Assert.Equal("Needs Enable Route Planner.", Of("Enable Auto Pilot").Needs);
+        both.Toggle(both.Row("Enable waypoint arrow"));
+        Assert.Equal(("Needs Enable waypoint arrow.", null), (Of("Arrow size").About, Of("Arrow size").Needs));
+        both.Toggle(both.Row("Enable Route Planner"));
+        Assert.Null(Of("Enable Auto Pilot").Needs);
+    });
+
+    /// <summary>"Bloom strength" under the bloom: a slider in steps of 5%, that is dim without the bloom and without the better graphics.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheStrengthOfTheBloom() => With(both =>
+    {
+        both.Open("advanced");
+        EnbModernOptionRow Its() => both.Here.Rows[both.Row("Bloom strength")];
+        Assert.Equal(both.Row("Bloom") + 1, both.Row("Bloom strength"));
+        Assert.Equal((false, 20, 21, "100%", "Needs Bloom."), (Its().Enabled, Its().Value, Its().Steps, Its().ValueText, Its().Needs));
+        both.Here.Toggle("advanced/0");
+        Assert.True(Its().Enabled);
+        foreach (int place in new[] { 10, 0, 1, 20, 7 })
+        {
+            both.Here.Slide("advanced/strength", place);
+            Assert.Equal((place * 5, place + 0, place * 5 + "%"), (both.Display.Enhanced.BloomStrength, Its().Value, Its().ValueText));
+        }
+
+        both.Here.Toggle("advanced/1");
+        Assert.Equal((false, 35, false), (both.Display.Enhanced.Bloom, both.Display.Enhanced.BloomStrength, Its().Enabled));
+    });
+
+    /// <summary>All windows stand under one heading by their titles, retail's with the keys they had, and those without a key of retail's empty; what asks about a key calls them so too.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void AllWindowsStandTogether() => WithKeys(both =>
+    {
+        both.Open("controls");
+        both.Here.Press("controls/default/0");
+        both.Here.Choose("controls/group", 4);
+        var rows = both.Here.Rows.ToArray();
+        int first = Array.FindIndex(rows, static r => r.Id == "controls/windows"), last = Array.FindIndex(rows, static r => r.Id == "controls/others");
+        Assert.Equal(EnbNextControls.Windows.Select(static w => w.Title), rows[(first + 1)..last].Select(static r => r.Label));
+        Assert.Equal(("I", "O", "B", "G", "U", "Y"), (Key("Equipment"), Key("Inventory"), Key("Local"), Key("Galaxy Map"), Key("Missions"), Key("Skills")));
+        foreach (string none in new[] { "Factions", "Music", "Item catalogue", "Friends List", "Guild Information", "Group Finder", "Captain's Log", "Commands", "Net-7 Wiki", "Net-7 Database", "Game Options", "Damage meter", "Multibox", "My characters" })
+            Assert.Equal(["", ""], rows[both.Row(none)].Choices);
+        Assert.True(rows.Length > last + 5);
+        Assert.All(rows[(last + 1)..], static r => Assert.Equal(EnbModernOptionKind.Keys, r.Kind));
+
+        both.Here.WaitForKey(rows[both.Row("Factions")].Id, 1);
+        foreach (ushort up in new ushort[] { 0, 0x1000 }) both.Here.Take(new EnbInputEvent { Key = 'I', Flags = up });
+        Assert.Equal("I is already tied to:\nEquipment\nDo you want to change it to:\nFactions?", both.Here.Question?.Text);
+
+        string Key(string title) => rows[both.Row(title)].Choices![0];
+    });
+
     /// <summary>For whom a page is: the row is the earlier client's, with its sound, and what follows it moves down.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void ForWhomAPageIs() => With(both =>
     {
-        foreach (string category in new[] { "camera", "interface", "fonts", "navigation", "modern", "controls", "sound", "quality" })
+        foreach (string category in new[] { "camera", "interface", "navigation", "modern", "controls", "sound", "quality" })
         {
             both.Whose.Plays = false;
             both.Open(category);
@@ -292,50 +391,6 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
                 else if (row.Kind == EnbModernOptionKind.Choice && category != "graphics") both.Choose(i, round == 0 ? row.Choices!.Count - 1 : 1);
             }
     });
-
-    /// <summary>The fonts of the chat: the same rows from the same fonts, one window alone and both alike, and the default again.</summary>
-    [InstalledRetailFact(windowsOnly: true)]
-    public void TheFontsAreTodays() => With(both =>
-    {
-        foreach (int kind in (int[])[1, 2])
-        {
-            typeof(EnbChatPanel).GetMethod("MakeWindow", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(both.S.Panel, [kind]);
-            Fonts(both);
-        }
-    });
-
-    private static void Fonts(Both both)
-    {
-        both.Open("fonts");
-        both.Same("fonts");
-        bool two = both.S.Panel.Kind134 != 1;
-        Assert.Equal(two ? 7 : 5, both.Here.Rows.Count);
-        int font = both.Row(both.Here.Rows.First(static r => r.Id == "fonts/font").Label);
-        void Around()
-        {
-            both.Choose(font, 0);
-            both.Choose(font, both.Here.Rows[font].Choices!.Count - 1);
-            both.Slide(font + 1, 0);
-            both.Slide(font + 1, 9);
-            both.Slide(font + 1, 9);
-            both.Slide(font + 2, 5);
-            both.Slide(font + 3, 14);
-            both.Click(font + 4, static (h, r) => h.Press(r.Id), "press");
-        }
-
-        Around();
-        if (!two) return;
-        both.Toggle(0);
-        both.Slide(font + 1, 12);
-        both.Choose(1, 1);
-        Around();
-        both.Slide(font + 2, 1);
-        both.Toggle(0);
-        both.Slide(font + 1, 3);
-        both.Toggle(0);
-        both.Choose(1, 0);
-        both.Slide(font + 1, 6);
-    }
 
     private static void WithKeys(Action<Both> body)
     {
@@ -646,18 +701,17 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
         both.Here.Toggle(both.Here.Rows[0].Id);
         Assert.Equal(!EnbEnhancedGraphicsOptions.Default.Enabled, display.Enhanced.Enabled);
         // The limit in front: a number of his own, and off, which says what it is then.
-        both.Here.Slide(both.Here.Rows[6].Id, EnbOptionDisplayWindow.RateOf(144));
-        Assert.Equal(((true, 144), "144"), (display.Foreground, both.Here.Rows[6].ValueText));
-        both.Here.Toggle(both.Here.Rows[5].Id);
-        Assert.Equal(((false, 144), "Frame rate cap: " + EnbOptionDisplayWindow.NoLimit, false, (false, 60)), (display.Foreground, both.Here.Rows[5].Label, both.Here.Rows[6].Enabled, display.Background));
-        both.Here.Toggle(both.Here.Rows[7].Id);
-        both.Here.Slide(both.Here.Rows[8].Id, 0);
+        both.Here.Slide(both.Here.Rows[7].Id, EnbOptionDisplayWindow.RateOf(144));
+        Assert.Equal(((true, 144), "144"), (display.Foreground, both.Here.Rows[7].ValueText));
+        both.Here.Toggle(both.Here.Rows[6].Id);
+        Assert.Equal(((false, 144), "Frame rate cap: " + EnbOptionDisplayWindow.NoLimit, false, (false, 60)), (display.Foreground, both.Here.Rows[6].Label, both.Here.Rows[7].Enabled, display.Background));
+        both.Here.Toggle(both.Here.Rows[8].Id);
+        both.Here.Slide(both.Here.Rows[9].Id, 0);
         Assert.Equal((true, 10), display.Background);
-        both.Here.Choose(both.Here.Rows[9].Id, 2);
         both.Here.Choose(both.Here.Rows[10].Id, 2);
+        both.Here.Choose(both.Here.Rows[11].Id, 2);
         Assert.Equal((1.25, "Better"), (display.UiScale, display.Textures));
-        display.SystemScale = 2;
-        Assert.Equal("System (200%)", both.Here.Rows[9].Choices![0]);
+        Assert.Equal("System", both.Here.Rows[10].Choices![0]);
         both.Here.Cancel();
         Assert.Equal(["begin", "commit", "begin", "cancel"], display.Did);
         display.Cards = [(null, "Automatic"), ("a", "One card")];
@@ -674,6 +728,16 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
     {
         both.Open();
         both.Here.Select("quality");
+        // What hangs on the mouse in a station stands below it, and can be changed only with it.
+        int look = both.Row("Mouse look and strafing in stations");
+        (string, int, bool, bool) Letters() => both.Here.Rows[look + 2] is var its ? (its.Label, its.Indent, its.Enabled, its.On) : default;
+        Assert.Equal(look + 1, both.Row("Mouse look speed"));
+        Assert.Equal(("Walk with W, A, S and D", 1, true, true), Letters());
+        both.Here.Toggle(both.Here.Rows[look].Id);
+        Assert.Equal(("Walk with W, A, S and D", 1, false, true), Letters());
+        both.Here.Toggle(both.Here.Rows[look].Id);
+        both.Here.Toggle(both.Here.Rows[look + 2].Id);
+        Assert.Equal((("Walk with W, A, S and D", 1, true, false), false), (Letters(), both.Own.Now.StationLetterKeys));
         both.Here.Toggle(both.Here.Rows[both.Row("Auto-accept trade")].Id);
         both.Here.Slide(both.Here.Rows[both.Row("Mouse look speed")].Id, 0);
         both.Here.Slide(both.Here.Rows[both.Row("Encounter pause")].Id, 9);
@@ -713,45 +777,5 @@ public sealed unsafe class NextModernOptionsTests : IDisposable
         both.Here.Toggle(both.Here.Rows[^1].Id);
         both.Here.Ok();
         Assert.True(both.Own.Kept.Quality.MuteBackgroundAudio);
-    });
-
-    /// <summary>The fonts are seen at once; Cancel gives them back, OK writes them.</summary>
-    [InstalledRetailFact(windowsOnly: true)]
-    public void TheFontsAreKeptWithOk() => With(both =>
-    {
-        var fonts = EnbTextStyleManager.Instance!;
-        (int, float, int, int) Now() => (fonts.GetFontFile("FONT_CHAT_LINE_00\0"u8), fonts.GetFontScale("FONT_CHAT_LINE_00\0"u8), fonts.GetFontSpacing("FONT_CHAT_LINE_00\0"u8), fonts.GetFontLeading("FONT_CHAT_LINE_00\0"u8));
-        void Change()
-        {
-            foreach (var (id, value) in ((string, int)[])[("fonts/scale", 9), ("fonts/spacing", 6), ("fonts/line", 15)]) both.Here.Slide(id, value);
-            both.Here.Choose("fonts/font", Now().Item1 == 0 ? 1 : 0);
-        }
-
-        // Whether the lines of the chat were made anew.
-        var pane = ((Array)typeof(EnbChatWindow).GetField("_panesA8", Any)!.GetValue(both.S.Panel.Window138!)!).GetValue(0)!;
-        var lines = (pane.GetType().GetField("Lines18", Any)?.GetValue(pane) ?? pane.GetType().GetProperty("Lines18", Any)?.GetValue(pane))!;
-        var anew = typeof(EnbChatLines).GetField("_anew9D", Any)!;
-        void Told(string what, Action does)
-        {
-            anew.SetValue(lines, false);
-            does();
-            Assert.True((bool)anew.GetValue(lines)!, what);
-        }
-
-        EnbTextStyleManager.Options = null;
-        var before = Now();
-        both.Open();
-        both.Here.Select("fonts");
-        Told("a change", Change);
-        var changed = Now();
-        Assert.True(changed.Item1 != before.Item1 && changed.Item2 != before.Item2 && changed.Item3 == 3 && changed.Item4 == 3, $"{before} {changed}");
-        both.Here.Select("camera"); // keeps them
-        Assert.Contains(":1.4,3,3", both.Disk.Text);
-        Assert.Equal(changed, Now());
-        both.Here.Select("fonts");
-        Told("the default", () => both.Here.Press("fonts/default"));
-        Assert.NotEqual(changed, Now());
-        Told("cancel", both.Here.Cancel);
-        Assert.Equal(changed, Now());
     });
 }

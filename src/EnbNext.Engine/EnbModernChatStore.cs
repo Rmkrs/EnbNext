@@ -224,6 +224,9 @@ internal sealed unsafe class EnbModernChatStore : IEnbChatListener, IDisposable
         _log.Leave();
     }
 
+    /// <summary>What the lines do that can be clicked, by how they end: here, and not with the windows, which go when the player takes the original interface for a while.</summary>
+    internal readonly Dictionary<string, Action> Links = new(StringComparer.Ordinal);
+
     /// <summary>A new login. Without a kept history the chat begins empty, as retail's does.</summary>
     public void StartSession()
     {
@@ -233,6 +236,7 @@ internal sealed unsafe class EnbModernChatStore : IEnbChatListener, IDisposable
             if (!_keepHistory) RemoveNew();
         }
         _hasSession = true;
+        Links.Clear();
         Sessions++;
         _session = Clock();
         _logged = 0;

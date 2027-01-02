@@ -83,8 +83,9 @@ If EnbNext says it cannot open the folder picker, your desktop has none for it: 
 ## What is different from the original client
 
 - Change resolution, window size and display scaling in the game, without restarting.
-- **Modern UI** (Options > Quality of Life): optional modern player, target and group
-  frames, action bar, chat tabs and an editable layout with profiles. The classic interface
+- **Modern UI** (Options > Modern UI): optional modern player, target and group
+  frames, action bar, chat tabs, windows you can see through and an editable layout with
+  profiles. Every option tells you what it does when you point at it. The original interface
   stays available.
 - **Multiboxing** (opt-in): launch a group of characters at once, follow the leader's
   target, fire, dock and wormholes, focus mode with thumbnails of your other clients,
@@ -98,8 +99,13 @@ If EnbNext says it cannot open the folder picker, your desktop has none for it: 
   are mined out. Off until you turn it on.
 - **Hold and vault as a list** in the Modern UI, with level, quality, structure and quantity, sorted
   by the heading you click.
-- **Net-7's item database** in the Modern UI: from the Help menu, an item's details or the item
-  catalogue. Sign in there with your forum account.
+- **Your vault in space** in the Modern UI: see what is in it wherever you are. Things are moved in a
+  station only.
+- **The Net-7 wiki and item database** in the Modern UI: from the Help menu, an item's details or the
+  item catalogue. The button "_" keeps a page at hand as a small tab. Sign in to the database with
+  your forum account.
+- **Music player with radio** in the Modern UI: choose what plays, add your own music files, or your
+  own radio stations by their address (MP3 stations).
 - **Hide warp tunnel** (Options > Quality of Life): no light and no lines around your own ship and
   your group's in warp. Off until you turn it on.
 - **Quick trading:** while a trade with another player is open, Shift + right click moves a stack into
@@ -114,7 +120,7 @@ If EnbNext says it cannot open the folder picker, your desktop has none for it: 
 Put a pack in its own folder under `TextureOverrides` in your EnbNext settings folder
 (`%LOCALAPPDATA%\EnbNext\TextureOverrides\<pack name>` on Windows). A pack holds matching
 `name.tga` and `name.dds` files using the original texture names (DDS: DXT1, DXT3 or DXT5,
-same size as the TGA, with a full mip chain). Choose the pack in **Options > Graphics >
+same size as the TGA, with a full mip chain). Choose the pack in **Options > Advanced Graphics >
 Textures**. A pack never changes your game files.
 
 ## Problems and suggestions

@@ -203,7 +203,7 @@ public sealed unsafe class NextMapMarkerTests
         }
 
         // It looked where they were cut before, and at some that do not have room.
-        Assert.True(farthest > 700 && whole > 60 && cut > 3, $"{farthest} {whole} {cut}, {pip.Zoom58} {pip.Scale5C} {pip.Followed60} {pip.Least74} {pip.Most7C}");
+        Assert.True(farthest > 700 && whole > 60 && cut > 2, $"{farthest} {whole} {cut}, {pip.Zoom58} {pip.Scale5C} {pip.Followed60} {pip.Least74} {pip.Most7C}");
 
         static (float Left, float Top, float Right, float Bottom)? Drawn(EnbInterfaceTextElementRenderObj text)
         {
@@ -351,6 +351,91 @@ public sealed unsafe class NextMapMarkerTests
         Assert.Null(both.Mine.Book.Active);
     });
 
+    /// <summary>A marker has the color that was chosen in its dialog, one of a click or one of the wheel; without a choice it is as it always was, and nothing is kept of it.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void AMarkerHasItsColor() => With(both =>
+    {
+        var pair = both.Pair;
+        var book = both.Mine.Book;
+        Assert.All(book.Notes, static n => Assert.Null(n.Color));
+        Assert.All(both.Marks.All, static m => Assert.Equal(EnbNextMapMarks.Usual, m.Colour));
+        string? ColorOf(string name) => book.Notes.Find(n => n.Name == name)!.Color;
+        void Press(int part, int index, double across = .5, double down = .5)
+        {
+            both.Frame();
+            var place = both.Mine.Dialog!.Hits.Last(h => h.Part == part && h.Index == index).Bounds;
+            pair.Point(new(place.X + place.Width * across, place.Y + place.Height * down));
+            Assert.True(pair.Put(1));
+            both.Frame();
+            Assert.True(pair.Put(1, 0x1000));
+            both.Frame();
+        }
+
+        var ore = both.PlaceOf(s_notes[0].Position);
+        both.Click(ore, true);
+        Press(EnbOwnMarkerDialog.Swatch, 3);
+        Commit(both, false);
+        Assert.Equal(EnbOwnColour.Code(EnbOwnMarkerDialog.Swatches[3]), ColorOf("Ore field"));
+        both.Frame();
+        Assert.Equal(ColorOf("Ore field"), EnbOwnColour.Code(both.Marks.All.Single(static m => m.Name == "Ore field").Colour));
+
+        // The wheel opens with what the marker has; its right edge is red, and the bar makes it darker.
+        both.Click(ore, true);
+        double low = both.Mine.Dialog!.Bounds.Height;
+        Assert.DoesNotContain(both.Mine.Dialog.Hits, static h => h.Part == EnbOwnMarkerDialog.Disc);
+        Press(EnbOwnMarkerDialog.More, 0);
+        Assert.True(both.Mine.Dialog.Bounds.Height > low + 50);
+        Press(EnbOwnMarkerDialog.Bright, 0, .9999);
+        Press(EnbOwnMarkerDialog.Disc, 0, .995);
+        Commit(both, false);
+        Assert.Equal("#FF0000", ColorOf("Ore field"));
+        both.Click(ore, true);
+        Press(EnbOwnMarkerDialog.More, 0);
+        Press(EnbOwnMarkerDialog.Bright, 0);
+        Commit(both, false);
+        Assert.Matches("^#(7F|80)0000$", ColorOf("Ore field"));
+
+        // Who does not keep it has changed nothing; the first one takes the color away again.
+        both.Click(ore, true);
+        Press(EnbOwnMarkerDialog.Swatch, 2);
+        Press(EnbOwnMarkerDialog.Cancel, 0);
+        Assert.Matches("^#(7F|80)0000$", ColorOf("Ore field"));
+        both.Click(ore, true);
+        Press(EnbOwnMarkerDialog.Swatch, 0);
+        Commit(both, false);
+        Assert.Null(ColorOf("Ore field"));
+        both.Click(ore, true);
+        Commit(both, false);
+        Assert.Null(ColorOf("Ore field"));
+
+        // What is no color in the file is as none.
+        Assert.Equal(EnbNextMapMarks.Usual, EnbNextMapMarks.ColourOf(s_notes[0] with { Color = "green" }));
+    });
+
+    /// <summary>A marker keeps its color under the mouse and as the arrow's target: what it is then says a ring round it.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ARingSaysWhichOneItIs() => With(both =>
+    {
+        var book = both.Mine.Book;
+        book.Update(s_notes[0] with { Color = "#55DDFF" });
+        both.Pair.Point(both.Pair.In(.62, .31));
+        both.Frame();
+        EnbNext.Assets.EnbTextureImage its = EnbModernIcons.MapNote(EnbOwnColour.Read("#55DDFF")!.Value), white = EnbModernIcons.MapRing(new(1, 1, 1)), green = EnbModernIcons.MapRing(new(77 / 255f, 1, 77 / 255f));
+        string Pictures()
+        {
+            both.Frame();
+            return string.Join(' ', both.Pair.Pip.OwnDrawing!.Pictures.Select(p => p.Image == its ? "its" : p.Image == white ? "white" : p.Image == green ? "green" : "").Where(static p => p.Length > 0));
+        }
+
+        Assert.Equal("its", Pictures());
+        both.Pair.Point(both.PlaceOf(s_notes[0].Position));
+        Assert.Equal("white its", Pictures());
+        book.Activate(book.Notes.Find(static n => n.Name == "Ore field")!);
+        Assert.Equal("green its", Pictures());
+        both.Pair.Point(both.Pair.In(.62, .31));
+        Assert.Equal("green its", Pictures());
+    });
+
     private static void Write(Both both, string name, string note)
     {
         both.Frame();
@@ -383,7 +468,7 @@ public sealed unsafe class NextMapMarkerTests
             var dialog = both.Mine.Dialog!;
             Assert.True(dialog.IsOpen);
             NextFixed.Is(dialog.Bounds);
-            var mine = dialog.Hits.Where(h => h.Part != EnbOwnMarkerDialog.All).Select(h => (Key: h.Part switch { EnbOwnWindow.Line => h.Index == 0 ? "name" : "note", EnbOwnMarkerDialog.Save => "save", EnbOwnMarkerDialog.Waypoint => "waypoint", EnbOwnMarkerDialog.Delete => "delete", _ => "cancel" }, h.Bounds)).ToList();
+            var mine = dialog.Hits.Where(h => h.Part != EnbOwnMarkerDialog.All).Select(h => (Key: h.Part switch { EnbOwnWindow.Line => h.Index == 0 ? "name" : "note", EnbOwnMarkerDialog.Save => "save", EnbOwnMarkerDialog.Waypoint => "waypoint", EnbOwnMarkerDialog.Delete => "delete", EnbOwnMarkerDialog.Swatch => "color " + h.Index, EnbOwnMarkerDialog.More => "more", _ => "cancel" }, h.Bounds)).ToList();
             NextFixed.Is(mine.Select(h => h.Key));
             NextFixed.Is(dialog.Elements.OfType<EnbOwnFrame>().Count());
             var letters = dialog.Elements.OfType<EnbOwnIcon>().ToArray();

@@ -393,7 +393,7 @@ public sealed unsafe partial class NextModernFramesTests : IDisposable
             }
             b.Tips(name, b.Target);
             b.Point(new(1, 1));
-            Assert.Equal(type == 1, ((EnbAvatarPip?)typeof(EnbOwnUnit).GetField("_face", Own)!.GetValue(b.Target))?.Client00 is not null); // no player is kept behind another target
+            Assert.Equal(type == 1, ((EnbOwnFace)typeof(EnbOwnUnit).GetField("_face", Own)!.GetValue(b.Target)!).IsUsed); // no player is kept behind another target
         }
         // No target: no frame.
         b.Scanner.SetTarget(null);
@@ -422,6 +422,32 @@ public sealed unsafe partial class NextModernFramesTests : IDisposable
             var view = Assert.Single(b.Self.Elements.OfType<EnbOwnView>());
             Assert.True(view.Scene is not null && b.Polygons >= 800);
             Assert.Equal(b.Polygons, view.Polygons);
+
+            // Without it the frame is narrower at its left; the bars, the name's height and the right edge stay, and the face is not kept.
+            (EnbUiRect Bounds, EnbUiRect[] Bars) Frame() => (b.Self.Bounds, [.. b.Self.Hits.Where(static h => h.Part is EnbOwnUnit.Hull or EnbOwnUnit.Shield or EnbOwnUnit.Energy).Select(static h => h.Bounds)]);
+            bool IsKept() => ((EnbOwnFace)typeof(EnbOwnUnit).GetField("_face", Own)!.GetValue(b.Self)!).IsUsed;
+            var with = Frame();
+            Assert.True(IsKept());
+            b.Self.ShowsPortrait = false;
+            b.Step();
+            var without = Frame();
+            Assert.Empty(b.Self.Elements.OfType<EnbOwnView>());
+            Assert.Single(b.Self.Elements.OfType<EnbOwnFrame>());
+            Assert.False(IsKept());
+            Assert.Equal((3, with.Bounds.Y, with.Bounds.Height), (without.Bars.Length, without.Bounds.Y, without.Bounds.Height));
+            Assert.Equal(with.Bounds.Right, without.Bounds.Right, 6);
+            Assert.Equal(with.Bars, without.Bars);
+            Assert.InRange(without.Bounds.X, with.Bounds.X + 50, without.Bars[0].X - 1);
+            // A press where the face was is beside it; one on the frame chooses the ship itself, as before.
+            b.Client.Targeting12A4 = new EnbTargeting(b.Client);
+            Assert.Null(b.Desk.WindowAt(new(with.Bounds.X + 30, with.Bars[0].Center.Y)));
+            Assert.Same(b.Self, b.Desk.WindowAt(new(without.Bounds.X + 3, with.Bars[0].Center.Y)));
+            b.Self.ShowsPortrait = true;
+            b.Step();
+            b.Step();
+            Assert.Equal((with.Bounds, true), (b.Self.Bounds, IsKept()));
+            Assert.Equal(with.Bars, Frame().Bars);
+            Assert.Single(b.Self.Elements.OfType<EnbOwnView>());
         }
         finally { EnbPersonalityManager.SetCurrent(personalities); }
     });
@@ -636,6 +662,40 @@ public sealed unsafe partial class NextModernFramesTests : IDisposable
         b.Answer(70, EnbVerbs.Scan, EnbVerbs.Prospect);
         b.Step();
         Assert.Equal([0, 1], b.Target.Hits.Where(static h => h.Part == EnbOwnUnit.Verb).Select(static h => h.Index).Order());
+
+        // His hold is full, and that of one of the others: both stand there dark, and the full one can be asked all the same.
+        b.Client.ShipObjectId = b.Client.PlayerObjectId;
+        var cargo = &((EnbShipAuxData*)b.Client.GetShipObject()!.AuxDataTree)->Inventory.Cargo;
+        cargo->Property.State = 1;
+        for (int i = 0; i < cargo->End - cargo->Begin; i++) Set(&((EnbItemAuxData*)cargo->Begin[i])->ItemTemplateID, i == 0 ? 900 : -2);
+        far.Asked.Clear();
+        far.Pilots = [new(Guid.NewGuid(), "Ann", EnbVerbs.Prospect, 0, [], true), new(Guid.NewGuid(), "Bo", EnbVerbs.Prospect, 4, [], false)];
+        b.Client.FrameTime += 250;
+        b.Step();
+        Assert.Equal([0, 1, 2, 3], b.Target.Hits.Where(static h => h.Part == EnbOwnUnit.Verb).Select(static h => h.Index).Order());
+        b.Point(new(1, 1));
+        b.Step();
+        Assert.Equal(2, b.Target.Elements.OfType<EnbOwnModel>().Count(static m => m.Colour == EnbOwnModel.Dim));
+        foreach (int button in new[] { 2, 3 })
+        {
+            b.PointAt(b.Target, EnbOwnUnit.Verb, button);
+            b.Press(1);
+            b.Press(1, true);
+        }
+
+        Assert.Equal(["Ann 70", "Bo 70"], far.Asked);
+
+        // However many they are, they stand in two rows, for the slots of the bar begin under these, and what can be mined stands beside them.
+        foreach (int many in new[] { 1, 2, 3, 4, 5 })
+        {
+            far.Pilots = [.. Enumerable.Range(0, many).Select(i => new EnbOwnFarPilot(Guid.NewGuid(), "Pilot " + i, EnbVerbs.Prospect, 4, ["Iron Ore (5)"], true))];
+            b.Step();
+            var verbs = b.Target.Hits.Where(static h => h.Part == EnbOwnUnit.Verb).Select(static h => h.Bounds).ToArray();
+            Assert.Equal(many + 2, verbs.Length);
+            Assert.True(verbs.Select(static v => Math.Round(v.Y)).Distinct().Count() <= 2, $"{many} others: rows at {string.Join(" ", verbs.Select(static v => Math.Round(v.Y)).Distinct())}");
+            for (int i = 0; i < verbs.Length; i++) for (int j = i + 1; j < verbs.Length; j++) Assert.True(verbs[i].Right <= verbs[j].X || verbs[j].Right <= verbs[i].X || verbs[i].Bottom <= verbs[j].Y || verbs[j].Bottom <= verbs[i].Y, $"{many} others: {verbs[i]} and {verbs[j]}");
+        }
+
         b.Target.Others = null;
         b.Step();
         Assert.Equal(2, b.Target.Hits.Count(static h => h.Part == EnbOwnUnit.Verb));

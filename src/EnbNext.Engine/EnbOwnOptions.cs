@@ -27,6 +27,8 @@ internal interface IEnbOwnOptions
     void Choose(string row, int choice);
     /// <summary>A button; one of several in a row has its number behind the name of the row ("row/1").</summary>
     void Press(string button);
+    /// <summary>Another color for that row, seen at once.</summary>
+    void Paint(string row, EnbRgb colour);
     /// <summary>The first or the second key of a control waits for the next key.</summary>
     void WaitForKey(string row, int slot);
     void Answer(bool yes);
@@ -43,6 +45,12 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
     /// <summary>Its places: a category; a row's tick, the second tick of its line, its slider, its list, its buttons, its two keys, each by the place of the row in the window; an open list and what is in it; OK and Cancel; a question over all of it, with its answers.</summary>
     internal const int Category = 1, Check = 2, Side = 3, Slider = 4, Choice = 5, Press = 6, KeyOf = 7, List = 8, Pick = 10, Ok = 11, Cancel = 12, Ask = 13, AskFrame = 14, Yes = 15, No = 16, Read = 17;
 
+    /// <summary>A row that is a color, by its place in the window; and where one is chosen: the wheel, how bright it is, and the two buttons.</summary>
+    internal const int Colour = 18, Wheels = 19, Brightness = 20, PaintOk = 21, PaintCancel = 22;
+
+    /// <summary>The whole line of a row that has something to say, under what can be pressed in it: its name, and a dim one.</summary>
+    internal const int OfRow = 23, OfSide = 24;
+
     /// <summary>So many buttons a row can have.</summary>
     internal const int Buttons = 16;
 
@@ -58,6 +66,13 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
     private string? _list, _pressed;
     private EnbUiRect _track;
 
+    // The row whose color is being chosen, what it was before, and how it stands on the wheel; what the row had when it was last looked at.
+    private string? _painted;
+    private EnbRgb _was, _last;
+    private readonly EnbOwnWheel _wheel = new();
+    private EnbOwnTextBox? _code;
+    internal EnbOwnTextBox Code => _code ??= MakeCode();
+
     public override string Name => "Options";
     protected override bool Stands => options.IsOpen;
     protected override void CloseTheirs() => options.Cancel();
@@ -72,12 +87,14 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         if (ReferenceEquals(rows, _rows) && _category == options.Category && ReferenceEquals(_error, options.Error) && ReferenceEquals(_asked, asked)) return false;
         if (_category != options.Category) (_category, _first) = (options.Category, 0); // an open list goes with its row
         (_rows, _error, _asked) = (rows, options.Error, asked);
+        FollowColour();
         return true;
     }
 
     protected override void Closed()
     {
         base.Closed();
+        EndPainting();
         (_list, _pressed, _category, _rows) = (null, null, "", []);
     }
 
@@ -135,6 +152,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         if (list is { } open_) OpenList(open_.Row, open_.Box, text);
         else _list = null;
         if (options.Question is { } question) Question(question.Text, question.Notice, pane);
+        else if (_painted is not null) Painting(pane);
     }
 
     // One line; the box of its list or slider, for what lies at it.
@@ -142,6 +160,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
     {
         double u = Unit, scale = Desk.Scale, indent = row.Indent * Math.Round(24 * u), left = r.X + 8 * u + indent, names = Math.Round(220 * u) - indent;
         var colour = row.Enabled ? s_words : s_away;
+        if (row.About is not null) Place(OfRow, n, r);
         switch (row.Kind)
         {
             case EnbModernOptionKind.Heading when row.Choices is { Count: 2 } columns:
@@ -169,6 +188,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
                 Ticked(Check, n, Cut(row.Label, main.Right - left - box - 10 * u, text), row.On, row.Enabled, main, left, main.Right - left, text);
                 if (row.SideId is null) break;
                 var beside = new EnbUiRect(main.Right, r.Y, second, r.Height);
+                if (row.SideAbout is not null && !row.SideEnabled) Place(OfSide, n, beside);
                 Ticked(Side, n, row.SideLabel, row.SideOn, row.SideEnabled, beside, beside.X + 8 * u, beside.Width - 8 * u, text);
                 break;
             }
@@ -193,6 +213,19 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
                 Picture(EnbModernIcons.Chevron(pixels, hot, open), new(Snap(box.Right - 10 * u - arrow), Snap(box.Center.Y - arrow / 2), arrow, arrow));
                 return box;
             }
+            case EnbModernOptionKind.Colour when row.Colour is { } its:
+            {
+                // On the ground of the chat, as it is read there.
+                double button = WidthOf(row.SideLabel), side = Math.Round(14 * u * scale) / scale;
+                var ground = Pixels(left, r.Y + 2 * u, r.Right - left - button - 8 * u, r.Height - 4 * u);
+                Place(Colour, n, ground);
+                Ground(ground);
+                Picture(EnbModernIcons.Fill(its, 255), new(Snap(ground.X + 8 * u), Snap(ground.Center.Y - side / 2), side, side));
+                Text(row.Label, new(ground.X + side + 18 * u, ground.Y, ground.Width - side - 26 * u, ground.Height), its, text);
+                Light(Colour, n, ground);
+                if (row.SideEnabled) Button(Side, n, row.SideLabel, new(Snap(r.Right - button), Snap(r.Y + 3 * u), button, Math.Round((r.Height - 6 * u) * scale) / scale), text, null);
+                break;
+            }
             case EnbModernOptionKind.Button:
             {
                 double at = left;
@@ -201,7 +234,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
                 {
                     string label = row.Choices?[i] ?? row.Label;
                     double wide = Math.Ceiling(Measure(label, text) + 48 * u);
-                    Button(Press, n * Buttons + i, label, new(Snap(at), Snap(r.Y + 3 * u), wide, Math.Round((r.Height - 6 * u) * scale) / scale), text, row.ValueText, row.Enabled);
+                    Button(Press, n * Buttons + i, label, new(Snap(at), Snap(r.Y + 3 * u), wide, Math.Round((r.Height - 6 * u) * scale) / scale), text, row.Tips?[i] ?? row.ValueText, row.Enabled);
                     at += wide + 8 * u;
                 }
                 break;
@@ -237,7 +270,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         // Below the button while it fits in the window, else above it.
         double top = box.Bottom + 2 * u + whole <= Bounds.Bottom - 6 * u ? box.Bottom + 2 * u : Math.Max(Bounds.Y + 6 * u, box.Y - 2 * u - whole);
         var list = new EnbUiRect(box.X, Snap(top), box.Width, whole);
-        Frame(EnbOwnFrameKind.Info, list, List);
+        Frame(EnbOwnFrameKind.Info, list, List, least: 1);
         _firstOfList = Math.Clamp(_firstOfList, 0, choices.Count - seen);
         double room = choices.Count > seen ? BarRoom : 0;
         for (int n = 0; n < seen; n++)
@@ -273,6 +306,116 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         Button(No, 0, "No", new(box.Center.X + 4 * u, y, button, head), size, "No, leave it as it is.");
     }
 
+    // ---- a color
+
+    private void Ground(EnbUiRect place) => Picture(EnbModernIcons.Fill(new(0, 0, 0), 107), place);
+
+    private EnbModernOptionRow? Painted
+    {
+        get
+        {
+            foreach (var row in _rows) if (_painted is not null && row.Id == _painted) return row;
+            return null;
+        }
+    }
+
+    private void Painting(EnbUiRect pane)
+    {
+        if (Painted is not { Colour: { } now } row) return;
+        double u = Unit, scale = Desk.Scale, size = Letters, pad = Math.Round(16 * u), gap = Math.Round(10 * u), line = Math.Round(26 * u), across = Math.Round(220 * u * scale) / scale, width = across + pad * 2, height = pad * 2 + line * 4 + across + gap * 4;
+        Place(Ask, 0, Bounds);
+        Picture(EnbModernIcons.Fill(new(0, 0, 0), 120), Bounds);
+        var box = new EnbUiRect(Snap(pane.Center.X - width / 2), Snap(pane.Center.Y - height / 2), width, height);
+        Frame(EnbOwnFrameKind.Window, box, AskFrame);
+        double x = Snap(box.X + pad), y = Snap(box.Y + pad);
+        var sample = new EnbUiRect(x, y, across, line);
+        Ground(sample);
+        Text(row.Label, sample, now, size, 1);
+
+        _wheel.Disc = new(x, Snap(sample.Bottom + gap), across, across);
+        // From black to the brightest it can be.
+        var bar = _wheel.Bar = new(x, Snap(_wheel.Disc.Bottom + gap), across, line);
+        ShowWheel(_wheel, Wheels, Brightness, u);
+
+        if (!Code.IsTyping) Code.Editor.Text = EnbOwnColour.Code(now);
+        double caption = Math.Ceiling(Measure("Code", size) + 10 * u);
+        var code = new EnbUiRect(x, Snap(bar.Bottom + gap), across, line);
+        Text("Code", code, s_words, size);
+        SearchBox(Code, new(code.X + caption, code.Y + u, code.Width - caption, code.Height - 2 * u), size, "", least: 1);
+
+        double button = Math.Floor((across - gap) / 2), below = code.Bottom + gap;
+        Button(PaintOk, 0, "OK", new(x, below, button, Head), size, "Keep this color.");
+        Button(PaintCancel, 0, "Cancel", new(x + across - button, below, button, Head), size, "Leave the color as it was.");
+    }
+
+    private EnbOwnTextBox MakeCode()
+    {
+        var line = MakeLine(16);
+        line.Changed = () =>
+        {
+            if (EnbOwnColour.Read(line.Text) is not { } typed || _painted is null) return;
+            Paint(_wheel.Colour.At(typed));
+            if (line.Text.Length > 7) line.Editor.Text = EnbOwnColour.Code(typed);
+        };
+        line.OtherKey = key =>
+        {
+            if (key is 0x0D or 0x1B or 0x09) Desk.Type(null); // what is no color goes
+        };
+        return line;
+    }
+
+    private void BeginPainting(EnbModernOptionRow row)
+    {
+        if (row.Colour is not { } its) return;
+        (_painted, _was, _last, _wheel.Colour) = (row.Id, its, its, new EnbOwnColour(0, 0, 1).At(its));
+    }
+
+    private void EndPainting()
+    {
+        if (_painted is null) return;
+        _painted = null;
+        if (Code.IsTyping) Desk.Type(null);
+        Dirty();
+    }
+
+    private void Paint(EnbOwnColour colour)
+    {
+        if (_painted is not { } row || colour == _wheel.Colour) return;
+        _wheel.Colour = colour;
+        if (colour.Rgb != _last) options.Paint(row, _last = colour.Rgb);
+        Dirty();
+    }
+
+    // Something else gave it another color: that one is shown, and Cancel leaves it.
+    private void FollowColour()
+    {
+        if (_painted is null) return;
+        if (Painted?.Colour is not { } its) EndPainting();
+        else if (its != _last) (_was, _last, _wheel.Colour) = (its, its, _wheel.Colour.At(its));
+    }
+
+    private void CancelPainting()
+    {
+        if (_painted is { } row && _last != _was) options.Paint(row, _was);
+        EndPainting();
+    }
+
+    private void PaintAt(int part, EnbUiPoint at) => Paint(part == Brightness ? _wheel.OnBar(at) : _wheel.OnDisc(at));
+
+    protected override string? Says(int part, int index) => part switch
+    {
+        OfRow or Check or Slider or Choice or KeyOf => RowAt(RowOf(part, index))?.About,
+        Side or OfSide => RowAt(index)?.SideAbout,
+        _ => null,
+    };
+
+    protected override string? HintOf(int part, int index) => part switch
+    {
+        OfRow or KeyOf => RowAt(RowOf(part, index))?.Needs,
+        OfSide => RowAt(index)?.SideNeeds,
+        _ => null,
+    };
+
     // ---- the mouse and the keys
 
     private EnbModernOptionRow? RowAt(int n) => _first + n < _rows.Count ? _rows[_first + n] : null;
@@ -280,7 +423,13 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
 
     protected override void Down(int part, int index, bool right)
     {
-        _pressed = part is Check or Side or Slider or Choice or Press or KeyOf ? RowAt(RowOf(part, index))?.Id : null;
+        _pressed = part is Check or Side or Slider or Choice or Press or KeyOf or Colour ? RowAt(RowOf(part, index))?.Id : null;
+        if (part is Wheels or Brightness && !right)
+        {
+            PaintAt(part, PressPoint);
+            return;
+        }
+
         if (part != Slider || right) return;
         foreach (var hit in Hits) if ((hit.Part, hit.Index) == (part, index)) _track = hit.Bounds;
         Slide(PressPoint);
@@ -289,6 +438,7 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
     protected override void Dragged(int part, int index, EnbUiPoint from, EnbUiPoint to)
     {
         if (part == Slider && !PressedRight) Slide(to);
+        else if (part is Wheels or Brightness && !PressedRight) PaintAt(part, to);
     }
 
     private void Slide(EnbUiPoint at)
@@ -305,7 +455,14 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
     protected override void Click(int part, int index, bool right)
     {
         if (right) return;
-        if (part is Ask or AskFrame) return;
+        if (part is Ask or AskFrame or Wheels or Brightness) return;
+        if (part is PaintOk or PaintCancel)
+        {
+            if (part == PaintOk) EndPainting();
+            else CancelPainting();
+            return;
+        }
+
         if (part is Yes or No or Read)
         {
             options.Answer(part != No);
@@ -326,6 +483,10 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
                 if (open != row.Id) (_list, _firstOfList) = (row.Id, Math.Max(0, row.Value - 3));
                 Desk.Sound?.Invoke("fontclick.wav");
                 break;
+            case Colour when RowAt(index) is { } row:
+                BeginPainting(row);
+                Desk.Sound?.Invoke("fontclick.wav");
+                break;
             case Category: options.Select(options.Categories[index].Key); break;
             case Check: options.Toggle(_pressed!); break;
             case Side when RowAt(index) is { SideId: { } side }: options.Toggle(side); break;
@@ -339,6 +500,12 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
 
     protected override void Wheel(int part, int index, int by)
     {
+        if (_painted is not null)
+        {
+            if (part == Brightness) Paint(_wheel.Colour with { Light = Math.Clamp(_wheel.Colour.Light + by * .02f, 0, 1) });
+            return;
+        }
+
         if (part is Pick or List || part is ScrollTrack or ScrollThumb && index == OfList) _firstOfList = Math.Max(0, _firstOfList - by);
         else if (part == Slider && RowAt(index) is { Enabled: true } row)
         {
@@ -354,7 +521,14 @@ internal sealed class EnbOwnOptions(EnbOwnDesk desk, IEnbOwnOptions options) : E
         else _firstOfList = first;
     }
 
-    protected internal override bool Key(in EnbInputEvent e) => options.Take(in e) || base.Key(in e);
+    protected internal override bool Key(in EnbInputEvent e)
+    {
+        if (options.Take(in e)) return true;
+        if (_painted is null || e.Key is not (0x0D or 0x1B) || (e.Flags & 0x700) != 0) return base.Key(in e);
+        if (e.Key == 0x0D) EndPainting();
+        else CancelPainting();
+        return true;
+    }
 
     // A control takes its key when that is let go, so that it knows what was held with it.
     protected internal override void KeyUp(in EnbInputEvent e) => options.Take(in e);

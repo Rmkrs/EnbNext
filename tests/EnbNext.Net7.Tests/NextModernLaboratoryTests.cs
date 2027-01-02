@@ -842,7 +842,7 @@ public sealed unsafe class NextModernLaboratoryTests : IDisposable
     {
         both.Client.ManufacturingLabObjectId = 0;
         both.Open(terminal);
-        Assert.Equal(2, both.Here.Hits.Count);
+        Assert.Equal([EnbOwnWindow.Body, EnbOwnWindow.Gear, EnbOwnWindow.CloseButton], both.Here.Hits.Select(static h => h.Part));
         both.Click(EnbOwnWindow.CloseButton);
         both.Run(2);
         Assert.False(both.Here.IsOpen);

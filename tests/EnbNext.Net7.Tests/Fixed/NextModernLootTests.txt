@@ -189,7 +189,8 @@
 > "3 things"
   EnbOwnLoot 465.6,196.8 354x84
   frame Window 465.6,196.8 354x84 by 0.75
-  picture 400x21 #d52234dfb68f 472,207.2 320x16.8
+  picture 375x21 #4cd71904322b 472,207.2 300x16.8
+  picture 16x16 #962d9aacf724 777.6,208 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 792.8,205.6 17.6x17.6
   model -309.2,-53.2 38.4x38.4 at 554.4,229.6 42x42
   icon "icon_brown.tga" 554.4,229.6 42x42
@@ -206,56 +207,43 @@
   picture 17x18 #e1597430483e 658.4,258.4 13.6x14.4
   model -309.2,-53.2 38.4x38.4 at 688.8,229.6 42x42
   place -1/0 465.6,196.8 354x84 None
+  place -8/0 774.6,205.8 18x18 None "Window settings"
   place -2/0 792.6,205.8 18x18 None "a text of 21 #dbd5fcc9f9cf"
   place 3/0 554.4,229.6 42x42 None "Raw Ore\nAnn"
   place 3/1 599.2,229.6 42x42 None "a text of 12 #1d26e16c3416"
   place 3/2 644,229.6 42x42 None "a text of 15 #7842688c648b"
 > "3 things, mouse on -1/0"
-  =23
+  =25
   mouse on -1/0
+> "3 things, mouse on -8/0"
+  =3
+  picture 16x16 #2013d0f918e7 777.6,208 12.8x12.8
+  =21
+  mouse on -8/0 "Window settings"
 > "3 things, mouse on -2/0"
   =3
+  picture 16x16 #962d9aacf724 777.6,208 12.8x12.8 opacity 0.45
   picture 22x22 #c900a71fce21 792.8,205.6 17.6x17.6
-  =19
+  =20
   mouse on -2/0 "a text of 21 #dbd5fcc9f9cf"
-> "3 things, mouse on 3/0"
-  =3
-  picture 22x22 #ec192853a134 792.8,205.6 17.6x17.6
-  model -309.2,-53.2 38.4x38.4 at 554.4,229.6 42x42 lit
-  =2
-  picture 52x52 #a989ce705df6 554.4,229.6 42x42
-  model -309.2,-53.2 38.4x38.4 at 599.2,229.6 42x42
-  icon "icon_red.tga" 599.2,229.6 42x42
-  icon "" 600.48,232.16 39.44x36.88
-  picture 13x18 #d0293cf77021 615.2,228 10.4x14.4
-  picture 13x18 #79a08ae9be79 615.2,258.4 10.4x14.4
-  model -309.2,-53.2 38.4x38.4 at 644,229.6 42x42
-  icon "icon_red.tga" 644,229.6 42x42
-  icon "" 645.28,232.16 39.44x36.88
-  picture 10x18 #a4de838e92f1 660.8,228 8x14.4
-  picture 17x18 #e1597430483e 658.4,258.4 13.6x14.4
-  model -309.2,-53.2 38.4x38.4 at 688.8,229.6 42x42
-  place -1/0 465.6,196.8 354x84 None
-  place -2/0 792.6,205.8 18x18 None "a text of 21 #dbd5fcc9f9cf"
-  place 3/0 554.4,229.6 42x42 None "Raw Ore\nAnn"
-  place 3/1 599.2,229.6 42x42 None "a text of 12 #1d26e16c3416"
-  place 3/2 644,229.6 42x42 None "a text of 15 #7842688c648b"
-  mouse on 3/0 "Raw Ore\nAnn"
-* "3 things, mouse on 3/1" 25 #24ad107c36be
-* "3 things, mouse on 3/2" 25 #0d4e90fcb710
-* "7 things" 46 #c3839dd77797
-* "7 things, mouse on -1/0" 47 #645fba975876
-* "7 things, mouse on -2/0" 47 #763807252aec
-* "7 things, mouse on 3/0" 48 #e8f753ee7e1f
-* "7 things, mouse on 3/1" 48 #3256672a8705
-* "7 things, mouse on 3/2" 48 #8097a4444404
-* "7 things, mouse on 3/3" 48 #bb07dd0d4b47
-* "7 things, mouse on 3/4" 48 #e15b35251e12
-* "7 things, mouse on 3/5" 48 #45f8c12e9bb1
-* "7 things, mouse on 3/6" 48 #3afbc73f70bc
-* "0 things" 11 #02f323156848
-* "0 things, mouse on -1/0" 12 #a3d8d80b0183
-* "0 things, mouse on -2/0" 12 #fa61f97154f3
+* "3 things, mouse on 3/0" 27 #70c7706f6ab6
+* "3 things, mouse on 3/1" 27 #a3b79e2b457c
+* "3 things, mouse on 3/2" 27 #3b5a016bd4b9
+* "7 things" 48 #8f0f99628001
+* "7 things, mouse on -1/0" 49 #30c26bde461b
+* "7 things, mouse on -8/0" 49 #5d3482863436
+* "7 things, mouse on -2/0" 49 #c716423b2c1a
+* "7 things, mouse on 3/0" 50 #e2a1f9674406
+* "7 things, mouse on 3/1" 50 #0e7818127bf5
+* "7 things, mouse on 3/2" 50 #36107dc9aa09
+* "7 things, mouse on 3/3" 50 #41b7f465e1c9
+* "7 things, mouse on 3/4" 50 #c3247415dbe9
+* "7 things, mouse on 3/5" 50 #17f5f989b843
+* "7 things, mouse on 3/6" 50 #cb80d2a89871
+* "0 things" 13 #3715c6ab6657
+* "0 things, mouse on -1/0" 14 #f72d6ced3fac
+* "0 things, mouse on -8/0" 14 #ff8466f3e28c
+* "0 things, mouse on -2/0" 14 #84cc1f0980e2
 - "thing 0"
 - ["a text of 19 #96039515c1ee"]
 - ["fontclick.wav"]
@@ -277,13 +265,14 @@
 - "the cross"
 - ["a text of 20 #de23de566c4f"]
 - ["TextClick01.wav"]
-* "a wreck of his own" 26 #798086d9b533
-* "the other one's again" 42 #298c233e6306
+* "a wreck of his own" 28 #eec2af23914a
+* "the other one's again" 44 #461d47fc722c
 --
 > "3 things"
   EnbOwnLoot 632,246 354x84
   frame Window 632,246 354x84 by 0.75
-  picture 321x18 #5b18a51b7508 638,256 321x18
+  picture 301x18 #808762ed49d6 638,256 301x18
+  picture 13x13 #74dcbaa1d713 944,258 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 959,255 18x18
   model -309.2,-53.2 38.4x38.4 at 720,279 42x42
   icon "icon_brown.tga" 720,279 42x42
@@ -300,56 +289,43 @@
   picture 15x16 #e8ea66db7f1b 824,307 15x16
   model -309.2,-53.2 38.4x38.4 at 856,279 42x42
   place -1/0 632,246 354x84 None
+  place -8/0 941,255 18x18 None "Window settings"
   place -2/0 959,255 18x18 None "a text of 21 #dbd5fcc9f9cf"
   place 3/0 720,279 42x42 None "Raw Ore\nAnn"
   place 3/1 766,279 42x42 None "a text of 12 #1d26e16c3416"
   place 3/2 810,279 42x42 None "a text of 15 #7842688c648b"
 > "3 things, mouse on -1/0"
-  =23
+  =25
   mouse on -1/0
+> "3 things, mouse on -8/0"
+  =3
+  picture 13x13 #775d03086a60 944,258 13x13
+  =21
+  mouse on -8/0 "Window settings"
 > "3 things, mouse on -2/0"
   =3
+  picture 13x13 #74dcbaa1d713 944,258 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 959,255 18x18
-  =19
+  =20
   mouse on -2/0 "a text of 21 #dbd5fcc9f9cf"
-> "3 things, mouse on 3/0"
-  =3
-  picture 18x18 #a37277aab3a5 959,255 18x18
-  model -309.2,-53.2 38.4x38.4 at 720,279 42x42 lit
-  =2
-  picture 42x42 #d4acdbf3af04 720,279 42x42
-  model -309.2,-53.2 38.4x38.4 at 766,279 42x42
-  icon "icon_red.tga" 766,279 42x42
-  icon "" 767.6,282.2 38.8x35.6
-  picture 12x16 #0402173faf25 781,276 12x16
-  picture 12x16 #28a67edf54dd 781,307 12x16
-  model -309.2,-53.2 38.4x38.4 at 810,279 42x42
-  icon "icon_red.tga" 810,279 42x42
-  icon "" 811.6,282.2 38.8x35.6
-  picture 9x16 #6971866fdc4a 826,276 9x16
-  picture 15x16 #e8ea66db7f1b 824,307 15x16
-  model -309.2,-53.2 38.4x38.4 at 856,279 42x42
-  place -1/0 632,246 354x84 None
-  place -2/0 959,255 18x18 None "a text of 21 #dbd5fcc9f9cf"
-  place 3/0 720,279 42x42 None "Raw Ore\nAnn"
-  place 3/1 766,279 42x42 None "a text of 12 #1d26e16c3416"
-  place 3/2 810,279 42x42 None "a text of 15 #7842688c648b"
-  mouse on 3/0 "Raw Ore\nAnn"
-* "3 things, mouse on 3/1" 25 #08b658f64f40
-* "3 things, mouse on 3/2" 25 #4884722b950b
-* "7 things" 46 #e140d45af578
-* "7 things, mouse on -1/0" 47 #bae79e837187
-* "7 things, mouse on -2/0" 47 #0bfbde40a538
-* "7 things, mouse on 3/0" 48 #1738544bf6ff
-* "7 things, mouse on 3/1" 48 #52429b28b33f
-* "7 things, mouse on 3/2" 48 #f78e23639d70
-* "7 things, mouse on 3/3" 48 #6d987b80d6be
-* "7 things, mouse on 3/4" 48 #deca9a15056c
-* "7 things, mouse on 3/5" 48 #8df84f33c1c7
-* "7 things, mouse on 3/6" 48 #d905043183b1
-* "0 things" 11 #cf493816be62
-* "0 things, mouse on -1/0" 12 #39d8195ea5ff
-* "0 things, mouse on -2/0" 12 #2888b6710924
+* "3 things, mouse on 3/0" 27 #df92e45ead51
+* "3 things, mouse on 3/1" 27 #c5293e8d07be
+* "3 things, mouse on 3/2" 27 #444b58d9848b
+* "7 things" 48 #3bb87799bd4b
+* "7 things, mouse on -1/0" 49 #ad1cd5d191f1
+* "7 things, mouse on -8/0" 49 #434bb83912dc
+* "7 things, mouse on -2/0" 49 #fa5f088148e1
+* "7 things, mouse on 3/0" 50 #b3e40a73bf8e
+* "7 things, mouse on 3/1" 50 #da0afd40d366
+* "7 things, mouse on 3/2" 50 #98741f139837
+* "7 things, mouse on 3/3" 50 #c9cb431d2cec
+* "7 things, mouse on 3/4" 50 #eefd339b4f23
+* "7 things, mouse on 3/5" 50 #968a3263a7ad
+* "7 things, mouse on 3/6" 50 #e396f4c83985
+* "0 things" 13 #174cb3d281d4
+* "0 things, mouse on -1/0" 14 #9a2e2893591c
+* "0 things, mouse on -8/0" 14 #a16a864796bc
+* "0 things, mouse on -2/0" 14 #84bbd3d19cb4
 - "thing 0"
 - ["a text of 19 #96039515c1ee"]
 - ["fontclick.wav"]
@@ -371,14 +347,15 @@
 - "the cross"
 - ["a text of 20 #de23de566c4f"]
 - ["TextClick01.wav"]
-* "a wreck of his own" 25 #a0cc6003d320
-* "the other one's again" 41 #b0174305bae0
+* "a wreck of his own" 27 #240f64fca71d
+* "the other one's again" 43 #025639e6b764
 == WhatIsFoundLooksAsTodays
 --
 > "a wreck, all False"
   EnbOwnLoot 461.333,164 195x174
   frame Window 461.333,164 195x174 by 0.75
   picture 42x24 #7798e52a6435 468,174.667 28x16
+  picture 19x19 #7ee5219071dd 614,176 12.667x12.667 opacity 0.45
   picture 27x27 #4b29d4a3a0be 629.333,173.333 18x18
   model -309.2,-53.2 38.4x38.4 at 470.667,197.333 42x42
   icon "icon_red.tga" 470.667,197.333 42x42
@@ -426,6 +403,7 @@
   model -309.2,-53.2 38.4x38.4 at 560,286.667 42x42
   model -309.2,-53.2 38.4x38.4 at 605.333,286.667 42x42
   place -1/0 461.333,164 195x174 None
+  place -8/0 611.333,173 18x18 None "Window settings"
   place -2/0 629.333,173 18x18 None "Close"
   place 1/0 470.667,197.333 42x42 None
   place 1/1 515.333,197.333 42x42 None
@@ -438,193 +416,152 @@
   place 1/8 470.667,286.667 42x42 None
   place 1/9 515.333,286.667 42x42 None
 > "a wreck, all False, mouse on -1/0"
-  =61
+  =63
   mouse on -1/0
+> "a wreck, all False, mouse on -8/0"
+  =3
+  picture 19x19 #f5ecc3f4ed09 614,176 12.667x12.667
+  =59
+  mouse on -8/0 "Window settings"
 > "a wreck, all False, mouse on -2/0"
   =3
+  picture 19x19 #7ee5219071dd 614,176 12.667x12.667 opacity 0.45
   picture 27x27 #21069ecc3539 629.333,173.333 18x18
-  =57
+  =58
   mouse on -2/0 "Close"
-> "a wreck, all False, mouse on 1/0"
-  =3
-  picture 27x27 #4b29d4a3a0be 629.333,173.333 18x18
-  model -309.2,-53.2 38.4x38.4 at 470.667,197.333 42x42 lit
-  =4
-  picture 63x63 #330ee2a40a87 470.667,197.333 42x42
-  model -309.2,-53.2 38.4x38.4 at 515.333,197.333 42x42
-  icon "icon_brown.tga" 515.333,197.333 42x42
-  icon "" 516.4,199.467 39.867x37.733
-  picture 18x20 #64153e69643a 530.667,226 12x13.333
-  model -309.2,-53.2 38.4x38.4 at 560,197.333 42x42
-  icon "icon_red.tga" 560,197.333 42x42
-  icon "" 561.067,199.467 39.867x37.733
-  picture 14x20 #a59126956007 576,195.333 9.333x13.333
-  picture 21x20 #82dc30a9f45c 574,226 14x13.333
-  model -309.2,-53.2 38.4x38.4 at 605.333,197.333 42x42
-  icon "icon_red.tga" 605.333,197.333 42x42
-  icon "" 606.4,199.467 39.867x37.733
-  picture 14x20 #a59126956007 622,195.333 9.333x13.333
-  picture 21x20 #91d2f136b99f 619.333,226 14x13.333
-  model -309.2,-53.2 38.4x38.4 at 470.667,242 42x42
-  icon "icon_grey.tga" 470.667,242 42x42
-  icon "" 471.733,244.133 39.867x37.733
-  picture 18x20 #95a5d99ee601 485.333,240 12x13.333
-  model -309.2,-53.2 38.4x38.4 at 515.333,242 42x42
-  icon "icon_grey.tga" 515.333,242 42x42
-  icon "" 516.4,244.133 39.867x37.733
-  picture 15x20 #5510259cd663 531.333,240 10x13.333
-  model -309.2,-53.2 38.4x38.4 at 560,242 42x42
-  icon "icon_grey.tga" 560,242 42x42
-  icon "" 561.067,244.133 39.867x37.733
-  picture 18x20 #95a5d99ee601 574.667,240 12x13.333
-  model -309.2,-53.2 38.4x38.4 at 605.333,242 42x42
-  icon "icon_red.tga" 605.333,242 42x42
-  icon "" 606.4,244.133 39.867x37.733
-  picture 10x20 #7ec5ae8db576 622.667,240 6.667x13.333
-  model -309.2,-53.2 38.4x38.4 at 470.667,286.667 42x42
-  icon "icon_grey.tga" 470.667,286.667 42x42
-  icon "" 471.733,288.8 39.867x37.733
-  picture 15x20 #5510259cd663 486.667,284.667 10x13.333
-  model -309.2,-53.2 38.4x38.4 at 515.333,286.667 42x42
-  icon "icon_red.tga" 515.333,286.667 42x42
-  icon "" 516.4,288.8 39.867x37.733
-  picture 10x20 #7ec5ae8db576 533.333,284.667 6.667x13.333
-  model -309.2,-53.2 38.4x38.4 at 560,286.667 42x42
-  model -309.2,-53.2 38.4x38.4 at 605.333,286.667 42x42
-  place -1/0 461.333,164 195x174 None
-  place -2/0 629.333,173 18x18 None "Close"
-  place 1/0 470.667,197.333 42x42 None
-  place 1/1 515.333,197.333 42x42 None
-  place 1/2 560,197.333 42x42 None
-  place 1/3 605.333,197.333 42x42 None
-  place 1/4 470.667,242 42x42 None
-  place 1/5 515.333,242 42x42 None
-  place 1/6 560,242 42x42 None
-  place 1/7 605.333,242 42x42 None
-  place 1/8 470.667,286.667 42x42 None
-  place 1/9 515.333,286.667 42x42 None
-  mouse on 1/0 "Beam\n"
-  card "Beam" #FFFFFF, "a text of 12 #238ccca08ddc" #8CFF8C, null, with its picture in a frame
-* "a wreck, all False, mouse on 1/1" 66 #089f10d2910d
-* "a wreck, all False, mouse on 1/2" 64 #5e814747582c
-* "a wreck, all False, mouse on 1/3" 64 #ab7968f2e0bd
-* "a wreck, all False, mouse on 1/4" 64 #1ea4404613e6
-* "a wreck, all False, mouse on 1/5" 64 #162de2657689
-* "a wreck, all False, mouse on 1/6" 64 #d0b6b1a7f562
-* "a wreck, all False, mouse on 1/7" 64 #09001054220d
-* "a wreck, all False, mouse on 1/8" 64 #305d7cbee739
-* "a wreck, all False, mouse on 1/9" 64 #1029ba68c397
-* "a wreck, all False, 9 left" 58 #bdb3d1e43554
-* "a wreck, all False, 6 left" 46 #4a04c56b00b9
-* "a wreck, all False, 3 left" 32 #4c7bdd4756f9
-* "a wreck, all False, 0 left" 19 #7eb0bd876886
-* "a wreck, all False, nothing left" 19 #7eb0bd876886
-* "a wreck, all False, nothing left, mouse on -1/0" 20 #e0a9a934f741
-* "a wreck, all False, nothing left, mouse on -2/0" 20 #9d171d07b3c9
-* "a wreck, all False, empty slots between" 27 #21e863aefa8a
-* "a wreck, all False, empty slots between, mouse on -1/0" 28 #bb1f307b487d
-* "a wreck, all False, empty slots between, mouse on -2/0" 28 #50037af28dee
-* "a wreck, all False, empty slots between, mouse on 1/3" 30 #992fa586a50b
-* "a wreck, all False, empty slots between, mouse on 1/7" 30 #64ca97f67bad
+* "a wreck, all False, mouse on 1/0" 66 #7e808814d898
+* "a wreck, all False, mouse on 1/1" 68 #d4e9ae56bc12
+* "a wreck, all False, mouse on 1/2" 66 #a8ea05a66927
+* "a wreck, all False, mouse on 1/3" 66 #ed0fd583bce5
+* "a wreck, all False, mouse on 1/4" 66 #89645a354858
+* "a wreck, all False, mouse on 1/5" 66 #e2df595e2375
+* "a wreck, all False, mouse on 1/6" 66 #fdb7c294b667
+* "a wreck, all False, mouse on 1/7" 66 #385b6291a244
+* "a wreck, all False, mouse on 1/8" 66 #2a66aaa3b38d
+* "a wreck, all False, mouse on 1/9" 66 #aee1b16a226d
+* "a wreck, all False, 9 left" 60 #7c79f3257b91
+* "a wreck, all False, 6 left" 48 #fd6f4eef5c9f
+* "a wreck, all False, 3 left" 34 #94a4a50498f4
+* "a wreck, all False, 0 left" 21 #0347efd4c8f9
+* "a wreck, all False, nothing left" 21 #0347efd4c8f9
+* "a wreck, all False, nothing left, mouse on -1/0" 22 #e093090599f9
+* "a wreck, all False, nothing left, mouse on -8/0" 22 #a2d0e41bd839
+* "a wreck, all False, nothing left, mouse on -2/0" 22 #c5db9efcb685
+* "a wreck, all False, empty slots between" 29 #3fa0332d8378
+* "a wreck, all False, empty slots between, mouse on -1/0" 30 #f4e2055ec848
+* "a wreck, all False, empty slots between, mouse on -8/0" 30 #633f458002db
+* "a wreck, all False, empty slots between, mouse on -2/0" 30 #e6e6830fa698
+* "a wreck, all False, empty slots between, mouse on 1/3" 32 #bb11a83e9379
+* "a wreck, all False, empty slots between, mouse on 1/7" 32 #bb9129c6b992
 * "a wreck, all False, closed" 0 #e3b0c44298fc
-* "a wreck, all False, another one" 27 #e1a72e82e41c
-* "a wreck, all False, more than at first" 88 #ed9f6cb6d575
-* "a wreck, all True" 68 #8bf95c4fe5e5
-* "a wreck, all True, mouse on -1/0" 69 #286edd8d3d73
-* "a wreck, all True, mouse on -2/0" 69 #ea754c3bd14b
-* "a wreck, all True, mouse on 1/0" 71 #2ca59ca5afe2
-* "a wreck, all True, mouse on 1/1" 73 #7cbe23524e81
-* "a wreck, all True, mouse on 1/2" 71 #5b4505b844e7
-* "a wreck, all True, mouse on 1/3" 71 #b6a0dce00782
-* "a wreck, all True, mouse on 1/4" 71 #ed61263b1b76
-* "a wreck, all True, mouse on 1/5" 71 #b5f354ffd179
-* "a wreck, all True, mouse on 1/6" 71 #c0e9c2869868
-* "a wreck, all True, mouse on 1/7" 71 #25b5e6d6a214
-* "a wreck, all True, mouse on 1/8" 71 #a9cf596e7a2e
-* "a wreck, all True, mouse on 1/9" 71 #3089b9cfa3b3
-* "a wreck, all True, mouse on 2/0" 69 #1adc9714270b
-* "a wreck, all True, 9 left" 65 #2e6bdddeb155
-* "a wreck, all True, 6 left" 53 #ff5320e51f3b
-* "a wreck, all True, 3 left" 39 #f20fac0d4708
-* "a wreck, all True, 0 left" 26 #bf95a33cb0e3
-* "a wreck, all True, nothing left" 26 #bf95a33cb0e3
-* "a wreck, all True, nothing left, mouse on -1/0" 27 #4b9723dee16c
-* "a wreck, all True, nothing left, mouse on -2/0" 27 #a95ccbc0b903
-* "a wreck, all True, nothing left, mouse on 2/0" 27 #1b180034f414
-* "a wreck, all True, empty slots between" 34 #5dbfa63abd23
-* "a wreck, all True, empty slots between, mouse on -1/0" 35 #2a9e8c399160
-* "a wreck, all True, empty slots between, mouse on -2/0" 35 #ceb9a5c89f3e
-* "a wreck, all True, empty slots between, mouse on 1/3" 37 #234ed1fafa5e
-* "a wreck, all True, empty slots between, mouse on 1/7" 37 #3b065d2ed7ea
-* "a wreck, all True, empty slots between, mouse on 2/0" 35 #c56ff12bd88c
+* "a wreck, all False, another one" 29 #83064af75a87
+* "a wreck, all False, more than at first" 90 #d6b37749661b
+* "a wreck, all True" 70 #154ab4724e0f
+* "a wreck, all True, mouse on -1/0" 71 #42fa56c28ba2
+* "a wreck, all True, mouse on -8/0" 71 #cd770176e9e6
+* "a wreck, all True, mouse on -2/0" 71 #4cd90732e102
+* "a wreck, all True, mouse on 1/0" 73 #d1f53f383763
+* "a wreck, all True, mouse on 1/1" 75 #4a2a85b6f00a
+* "a wreck, all True, mouse on 1/2" 73 #7cb92b581758
+* "a wreck, all True, mouse on 1/3" 73 #d51e47d30eb4
+* "a wreck, all True, mouse on 1/4" 73 #b1883838ea5e
+* "a wreck, all True, mouse on 1/5" 73 #3749130d54a3
+* "a wreck, all True, mouse on 1/6" 73 #45d2202b35f1
+* "a wreck, all True, mouse on 1/7" 73 #757404b5b8d7
+* "a wreck, all True, mouse on 1/8" 73 #6d7ef71c553c
+* "a wreck, all True, mouse on 1/9" 73 #568783aa2ef9
+* "a wreck, all True, mouse on 2/0" 71 #c2f915946f3f
+* "a wreck, all True, 9 left" 67 #91af97c8b3e4
+* "a wreck, all True, 6 left" 55 #0a8fd904f327
+* "a wreck, all True, 3 left" 41 #b5cfe44840ea
+* "a wreck, all True, 0 left" 28 #f21b6b52ad7a
+* "a wreck, all True, nothing left" 28 #f21b6b52ad7a
+* "a wreck, all True, nothing left, mouse on -1/0" 29 #37c5504a3d86
+* "a wreck, all True, nothing left, mouse on -8/0" 29 #223856d29e88
+* "a wreck, all True, nothing left, mouse on -2/0" 29 #39ae8db8d286
+* "a wreck, all True, nothing left, mouse on 2/0" 29 #15c55312ca9d
+* "a wreck, all True, empty slots between" 36 #d3f1d97449a9
+* "a wreck, all True, empty slots between, mouse on -1/0" 37 #0b1a057f1596
+* "a wreck, all True, empty slots between, mouse on -8/0" 37 #49975c1d0d29
+* "a wreck, all True, empty slots between, mouse on -2/0" 37 #9c8050b8e376
+* "a wreck, all True, empty slots between, mouse on 1/3" 39 #b4459aa68899
+* "a wreck, all True, empty slots between, mouse on 1/7" 39 #3ae144902573
+* "a wreck, all True, empty slots between, mouse on 2/0" 37 #28dcf312c296
 * "a wreck, all True, closed" 0 #e3b0c44298fc
-* "a wreck, all True, another one" 34 #5fc95f792eb3
-* "a wreck, all True, more than at first" 91 #7bbf4a460cc8
-* "mined, all False" 61 #4e50702c4e24
-* "mined, all False, mouse on -1/0" 62 #6c5863ca8505
-* "mined, all False, mouse on -2/0" 62 #ca3be3eb3b42
-* "mined, all False, mouse on 1/0" 64 #c356753a4b88
-* "mined, all False, mouse on 1/1" 66 #2311ca011bd4
-* "mined, all False, mouse on 1/2" 64 #25e0bb63a7fa
-* "mined, all False, mouse on 1/3" 64 #4572c46b5df4
-* "mined, all False, mouse on 1/4" 64 #645695ab60b1
-* "mined, all False, mouse on 1/5" 64 #652e8ca1b3ad
-* "mined, all False, mouse on 1/6" 64 #fc1d15702705
-* "mined, all False, mouse on 1/7" 64 #a611950bae62
-* "mined, all False, mouse on 1/8" 64 #05f943456477
-* "mined, all False, mouse on 1/9" 64 #eab449ccfb45
-* "mined, all False, 9 left" 58 #c36a5488b6b7
-* "mined, all False, 6 left" 46 #26267b51bc6c
-* "mined, all False, 3 left" 32 #dd7568a0275f
-* "mined, all False, 0 left" 19 #42b1a4af59e6
-* "mined, all False, nothing left" 19 #42b1a4af59e6
-* "mined, all False, nothing left, mouse on -1/0" 20 #7c6ecea07db6
-* "mined, all False, nothing left, mouse on -2/0" 20 #5fa64acc63b8
-* "mined, all False, empty slots between" 27 #f38df1ae3bbc
-* "mined, all False, empty slots between, mouse on -1/0" 28 #6314fbe8df16
-* "mined, all False, empty slots between, mouse on -2/0" 28 #479862fab0b7
-* "mined, all False, empty slots between, mouse on 1/3" 30 #b1fb8374a9a3
-* "mined, all False, empty slots between, mouse on 1/7" 30 #894a0359e476
+* "a wreck, all True, another one" 36 #bb11d32ac81b
+* "a wreck, all True, more than at first" 93 #f57ce63f3178
+* "mined, all False" 63 #db54314a19ad
+* "mined, all False, mouse on -1/0" 64 #7c6706f88545
+* "mined, all False, mouse on -8/0" 64 #852ed407cf25
+* "mined, all False, mouse on -2/0" 64 #02cb45f7875c
+* "mined, all False, mouse on 1/0" 66 #89bd49d8cf5c
+* "mined, all False, mouse on 1/1" 68 #2d12225e4197
+* "mined, all False, mouse on 1/2" 66 #73f996788ac6
+* "mined, all False, mouse on 1/3" 66 #7f0007889761
+* "mined, all False, mouse on 1/4" 66 #0e05b580f530
+* "mined, all False, mouse on 1/5" 66 #a8c7f48e0a1e
+* "mined, all False, mouse on 1/6" 66 #25103f00d98d
+* "mined, all False, mouse on 1/7" 66 #f2cbbfed6296
+* "mined, all False, mouse on 1/8" 66 #efa2d6d2b1a2
+* "mined, all False, mouse on 1/9" 66 #57800d97196a
+* "mined, all False, 9 left" 60 #527c90b672ba
+* "mined, all False, 6 left" 48 #bc13aa5b1c14
+* "mined, all False, 3 left" 34 #90f492a0239a
+* "mined, all False, 0 left" 21 #f3ad2c6142e3
+* "mined, all False, nothing left" 21 #f3ad2c6142e3
+* "mined, all False, nothing left, mouse on -1/0" 22 #a0805dfb7015
+* "mined, all False, nothing left, mouse on -8/0" 22 #f868da1e8cc8
+* "mined, all False, nothing left, mouse on -2/0" 22 #11f7740e4bca
+* "mined, all False, empty slots between" 29 #e83f59f5ffce
+* "mined, all False, empty slots between, mouse on -1/0" 30 #9669f0dcc7dd
+* "mined, all False, empty slots between, mouse on -8/0" 30 #aaf527f7bddd
+* "mined, all False, empty slots between, mouse on -2/0" 30 #3a4bf2154627
+* "mined, all False, empty slots between, mouse on 1/3" 32 #566409436585
+* "mined, all False, empty slots between, mouse on 1/7" 32 #b8b58097b51c
 * "mined, all False, closed" 0 #e3b0c44298fc
-* "mined, all False, another one" 27 #21a185f9c629
-* "mined, all False, more than at first" 70 #92f311d099d3
-* "mined, all True" 64 #11cae19b3d04
-* "mined, all True, mouse on -1/0" 65 #a768ed04eb25
-* "mined, all True, mouse on -2/0" 65 #e01851850516
-* "mined, all True, mouse on 1/0" 67 #941589017ab0
-* "mined, all True, mouse on 1/1" 69 #9445eee8c055
-* "mined, all True, mouse on 1/2" 67 #d51a31f4da10
-* "mined, all True, mouse on 1/3" 67 #b137e3ba233f
-* "mined, all True, mouse on 1/4" 67 #2dcf30407b7b
-* "mined, all True, mouse on 1/5" 67 #3eb7b9c7fcc8
-* "mined, all True, mouse on 1/6" 67 #028ff9736ced
-* "mined, all True, mouse on 1/7" 67 #d90752d4a3aa
-* "mined, all True, mouse on 1/8" 67 #61a930d4f965
-* "mined, all True, mouse on 1/9" 67 #b6e597068010
-* "mined, all True, mouse on 2/0" 65 #075cc930e9e2
-* "mined, all True, 9 left" 61 #2f9acb9ac14d
-* "mined, all True, 6 left" 49 #cae78f319e3e
-* "mined, all True, 3 left" 35 #b52c2e5cfeb0
-* "mined, all True, 0 left" 22 #f4f8d6e82646
-* "mined, all True, nothing left" 22 #f4f8d6e82646
-* "mined, all True, nothing left, mouse on -1/0" 23 #3fcdc6ecc4c8
-* "mined, all True, nothing left, mouse on -2/0" 23 #cc4a259c29de
-* "mined, all True, nothing left, mouse on 2/0" 23 #97d67b01b33e
-* "mined, all True, empty slots between" 30 #9ecb1b5b8f4b
-* "mined, all True, empty slots between, mouse on -1/0" 31 #f0d11236812b
-* "mined, all True, empty slots between, mouse on -2/0" 31 #6ea2e39cab7a
-* "mined, all True, empty slots between, mouse on 1/3" 33 #a20c64bd2d0a
-* "mined, all True, empty slots between, mouse on 1/7" 33 #d4b79fe0d3d9
-* "mined, all True, empty slots between, mouse on 2/0" 31 #127534f06e18
+* "mined, all False, another one" 29 #ca37d19f8fad
+* "mined, all False, more than at first" 72 #32b0c8ac2478
+* "mined, all True" 66 #3e212a314214
+* "mined, all True, mouse on -1/0" 67 #d268f3bf3e6a
+* "mined, all True, mouse on -8/0" 67 #acef00fa6e2a
+* "mined, all True, mouse on -2/0" 67 #cc98671631a8
+* "mined, all True, mouse on 1/0" 69 #f759e414afbc
+* "mined, all True, mouse on 1/1" 71 #70ddc9e7ae13
+* "mined, all True, mouse on 1/2" 69 #5e104b5ce277
+* "mined, all True, mouse on 1/3" 69 #381cdd959695
+* "mined, all True, mouse on 1/4" 69 #3ac44653a487
+* "mined, all True, mouse on 1/5" 69 #8c3d8a14c5c1
+* "mined, all True, mouse on 1/6" 69 #9f11aab7f879
+* "mined, all True, mouse on 1/7" 69 #ea1f29f9d404
+* "mined, all True, mouse on 1/8" 69 #fc1ccbbb4e98
+* "mined, all True, mouse on 1/9" 69 #c709e98c6681
+* "mined, all True, mouse on 2/0" 67 #205c65c57af7
+* "mined, all True, 9 left" 63 #ef931703c1c6
+* "mined, all True, 6 left" 51 #cb50cb580ebf
+* "mined, all True, 3 left" 37 #8954405f66da
+* "mined, all True, 0 left" 24 #ba8f275bcad4
+* "mined, all True, nothing left" 24 #ba8f275bcad4
+* "mined, all True, nothing left, mouse on -1/0" 25 #01ade6a6783a
+* "mined, all True, nothing left, mouse on -8/0" 25 #e5ee93d3e1b2
+* "mined, all True, nothing left, mouse on -2/0" 25 #2d31117986b4
+* "mined, all True, nothing left, mouse on 2/0" 25 #a32fa9ce4ad1
+* "mined, all True, empty slots between" 32 #7e18a03847c4
+* "mined, all True, empty slots between, mouse on -1/0" 33 #6068002515d4
+* "mined, all True, empty slots between, mouse on -8/0" 33 #10a169ea0b72
+* "mined, all True, empty slots between, mouse on -2/0" 33 #4ba5b1251782
+* "mined, all True, empty slots between, mouse on 1/3" 35 #2329b7663ca9
+* "mined, all True, empty slots between, mouse on 1/7" 35 #3d72ccd06a6b
+* "mined, all True, empty slots between, mouse on 2/0" 33 #b6a003be5e9c
 * "mined, all True, closed" 0 #e3b0c44298fc
-* "mined, all True, another one" 30 #c24963ac534b
-* "mined, all True, more than at first" 73 #a823808636a5
-* "what is mined over a wreck" 22 #447561a36a90
+* "mined, all True, another one" 32 #b3a3c3625d25
+* "mined, all True, more than at first" 75 #b4431e05d7e4
+* "what is mined over a wreck" 24 #0af0a049174d
 --
 > "a wreck, all False"
   EnbOwnLoot 500,196.8 319x174
   frame Window 500,196.8 319x174 by 0.75
-  picture 349x21 #dddaf4a3b158 506.4,207.2 279.2x16.8
+  picture 329x21 #0c07b81914a0 506.4,207.2 263.2x16.8
+  picture 16x16 #962d9aacf724 776.8,208 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 792,205.6 17.6x17.6
   model -309.2,-53.2 38.4x38.4 at 571.2,229.6 42x42
   icon "icon_red.tga" 571.2,229.6 42x42
@@ -672,6 +609,7 @@
   model -309.2,-53.2 38.4x38.4 at 660.8,320 42x42
   model -309.2,-53.2 38.4x38.4 at 705.6,320 42x42
   place -1/0 500,196.8 319x174 None
+  place -8/0 774,205.8 18x18 None "Window settings"
   place -2/0 792,205.8 18x18 None "Close"
   place 1/0 571.2,229.6 42x42 None
   place 1/1 616,229.6 42x42 None
@@ -684,193 +622,152 @@
   place 1/8 571.2,320 42x42 None
   place 1/9 616,320 42x42 None
 > "a wreck, all False, mouse on -1/0"
-  =61
+  =63
   mouse on -1/0
+> "a wreck, all False, mouse on -8/0"
+  =3
+  picture 16x16 #2013d0f918e7 776.8,208 12.8x12.8
+  =59
+  mouse on -8/0 "Window settings"
 > "a wreck, all False, mouse on -2/0"
   =3
+  picture 16x16 #962d9aacf724 776.8,208 12.8x12.8 opacity 0.45
   picture 22x22 #c900a71fce21 792,205.6 17.6x17.6
-  =57
+  =58
   mouse on -2/0 "Close"
-> "a wreck, all False, mouse on 1/0"
-  =3
-  picture 22x22 #ec192853a134 792,205.6 17.6x17.6
-  model -309.2,-53.2 38.4x38.4 at 571.2,229.6 42x42 lit
-  =4
-  picture 52x52 #a989ce705df6 571.2,229.6 42x42
-  model -309.2,-53.2 38.4x38.4 at 616,229.6 42x42
-  icon "icon_brown.tga" 616,229.6 42x42
-  icon "" 617.28,232.16 39.44x36.88
-  picture 16x18 #65f9d599a9e1 630.4,258.4 12.8x14.4
-  model -309.2,-53.2 38.4x38.4 at 660.8,229.6 42x42
-  icon "icon_red.tga" 660.8,229.6 42x42
-  icon "" 662.08,232.16 39.44x36.88
-  picture 13x18 #d0293cf77021 676.8,228 10.4x14.4
-  picture 19x18 #dba4b2a140d3 674.4,258.4 15.2x14.4
-  model -309.2,-53.2 38.4x38.4 at 705.6,229.6 42x42
-  icon "icon_red.tga" 705.6,229.6 42x42
-  icon "" 706.88,232.16 39.44x36.88
-  picture 13x18 #d0293cf77021 721.6,228 10.4x14.4
-  picture 18x18 #d62bd89d0d45 719.2,258.4 14.4x14.4
-  model -309.2,-53.2 38.4x38.4 at 571.2,275.2 42x42
-  icon "icon_grey.tga" 571.2,275.2 42x42
-  icon "" 572.48,277.76 39.44x36.88
-  picture 16x18 #38f5b4126f38 585.6,273.6 12.8x14.4
-  model -309.2,-53.2 38.4x38.4 at 616,275.2 42x42
-  icon "icon_grey.tga" 616,275.2 42x42
-  icon "" 617.28,277.76 39.44x36.88
-  picture 13x18 #920ea0ea0e3e 632,273.6 10.4x14.4
-  model -309.2,-53.2 38.4x38.4 at 660.8,275.2 42x42
-  icon "icon_grey.tga" 660.8,275.2 42x42
-  icon "" 662.08,277.76 39.44x36.88
-  picture 16x18 #38f5b4126f38 675.2,273.6 12.8x14.4
-  model -309.2,-53.2 38.4x38.4 at 705.6,275.2 42x42
-  icon "icon_red.tga" 705.6,275.2 42x42
-  icon "" 706.88,277.76 39.44x36.88
-  picture 10x18 #a4de838e92f1 722.4,273.6 8x14.4
-  model -309.2,-53.2 38.4x38.4 at 571.2,320 42x42
-  icon "icon_grey.tga" 571.2,320 42x42
-  icon "" 572.48,322.56 39.44x36.88
-  picture 13x18 #920ea0ea0e3e 587.2,318.4 10.4x14.4
-  model -309.2,-53.2 38.4x38.4 at 616,320 42x42
-  icon "icon_red.tga" 616,320 42x42
-  icon "" 617.28,322.56 39.44x36.88
-  picture 10x18 #a4de838e92f1 632.8,318.4 8x14.4
-  model -309.2,-53.2 38.4x38.4 at 660.8,320 42x42
-  model -309.2,-53.2 38.4x38.4 at 705.6,320 42x42
-  place -1/0 500,196.8 319x174 None
-  place -2/0 792,205.8 18x18 None "Close"
-  place 1/0 571.2,229.6 42x42 None
-  place 1/1 616,229.6 42x42 None
-  place 1/2 660.8,229.6 42x42 None
-  place 1/3 705.6,229.6 42x42 None
-  place 1/4 571.2,275.2 42x42 None
-  place 1/5 616,275.2 42x42 None
-  place 1/6 660.8,275.2 42x42 None
-  place 1/7 705.6,275.2 42x42 None
-  place 1/8 571.2,320 42x42 None
-  place 1/9 616,320 42x42 None
-  mouse on 1/0 "Beam\n"
-  card "Beam" #FFFFFF, "a text of 12 #238ccca08ddc" #8CFF8C, null, with its picture in a frame
-* "a wreck, all False, mouse on 1/1" 66 #b692cf459772
-* "a wreck, all False, mouse on 1/2" 64 #0f3be194d7ca
-* "a wreck, all False, mouse on 1/3" 64 #9f980137afe5
-* "a wreck, all False, mouse on 1/4" 64 #f6979dae575f
-* "a wreck, all False, mouse on 1/5" 64 #b0b52755dc6f
-* "a wreck, all False, mouse on 1/6" 64 #48a4aa813661
-* "a wreck, all False, mouse on 1/7" 64 #5b8726395c04
-* "a wreck, all False, mouse on 1/8" 64 #5ca897039466
-* "a wreck, all False, mouse on 1/9" 64 #350f2061b01e
-* "a wreck, all False, 9 left" 58 #8bac391c364b
-* "a wreck, all False, 6 left" 46 #17693ea111b4
-* "a wreck, all False, 3 left" 32 #b08b87d154f6
-* "a wreck, all False, 0 left" 19 #b54927ca5a23
-* "a wreck, all False, nothing left" 19 #b54927ca5a23
-* "a wreck, all False, nothing left, mouse on -1/0" 20 #1594ba18a35b
-* "a wreck, all False, nothing left, mouse on -2/0" 20 #a95957447a47
-* "a wreck, all False, empty slots between" 27 #818a25afa177
-* "a wreck, all False, empty slots between, mouse on -1/0" 28 #7e3168591174
-* "a wreck, all False, empty slots between, mouse on -2/0" 28 #390790fd9cf5
-* "a wreck, all False, empty slots between, mouse on 1/3" 30 #b2005ddd6699
-* "a wreck, all False, empty slots between, mouse on 1/7" 30 #71eb6bac0cd3
+* "a wreck, all False, mouse on 1/0" 66 #10634909f760
+* "a wreck, all False, mouse on 1/1" 68 #0769feee7348
+* "a wreck, all False, mouse on 1/2" 66 #c7f6705b7e6f
+* "a wreck, all False, mouse on 1/3" 66 #aab2c2c8c31e
+* "a wreck, all False, mouse on 1/4" 66 #c8e40cde4afb
+* "a wreck, all False, mouse on 1/5" 66 #35db0246cde4
+* "a wreck, all False, mouse on 1/6" 66 #37848c24f9b2
+* "a wreck, all False, mouse on 1/7" 66 #9712f4dce5b1
+* "a wreck, all False, mouse on 1/8" 66 #9a2e2f5e34d5
+* "a wreck, all False, mouse on 1/9" 66 #51453fc2381d
+* "a wreck, all False, 9 left" 60 #7a5babf1a90a
+* "a wreck, all False, 6 left" 48 #d7a5782bd109
+* "a wreck, all False, 3 left" 34 #318c81ebdbcf
+* "a wreck, all False, 0 left" 21 #eaac39113794
+* "a wreck, all False, nothing left" 21 #eaac39113794
+* "a wreck, all False, nothing left, mouse on -1/0" 22 #6eff030a0bdb
+* "a wreck, all False, nothing left, mouse on -8/0" 22 #9c83c8d6101f
+* "a wreck, all False, nothing left, mouse on -2/0" 22 #6dccdc718cbe
+* "a wreck, all False, empty slots between" 29 #74123334e881
+* "a wreck, all False, empty slots between, mouse on -1/0" 30 #f64c5ad03d06
+* "a wreck, all False, empty slots between, mouse on -8/0" 30 #09e425ca54d1
+* "a wreck, all False, empty slots between, mouse on -2/0" 30 #2fd953e60ebd
+* "a wreck, all False, empty slots between, mouse on 1/3" 32 #74a22a203837
+* "a wreck, all False, empty slots between, mouse on 1/7" 32 #86e0ea02fcf0
 * "a wreck, all False, closed" 0 #e3b0c44298fc
-* "a wreck, all False, another one" 27 #c515d498275e
-* "a wreck, all False, more than at first" 88 #fc01bfd8e39b
-* "a wreck, all True" 68 #48bf3ddeb1e2
-* "a wreck, all True, mouse on -1/0" 69 #1fc2b97f8370
-* "a wreck, all True, mouse on -2/0" 69 #845d945ee07c
-* "a wreck, all True, mouse on 1/0" 71 #0d4a1c71e46d
-* "a wreck, all True, mouse on 1/1" 73 #ce13175fe5c1
-* "a wreck, all True, mouse on 1/2" 71 #34be58b674ad
-* "a wreck, all True, mouse on 1/3" 71 #dbe84a5332b3
-* "a wreck, all True, mouse on 1/4" 71 #333089b9c281
-* "a wreck, all True, mouse on 1/5" 71 #408c18227f14
-* "a wreck, all True, mouse on 1/6" 71 #b8642d7e1bd9
-* "a wreck, all True, mouse on 1/7" 71 #48de85191c86
-* "a wreck, all True, mouse on 1/8" 71 #371efd34334e
-* "a wreck, all True, mouse on 1/9" 71 #45a12cb38f12
-* "a wreck, all True, mouse on 2/0" 69 #ee5f83b2d234
-* "a wreck, all True, 9 left" 65 #3c34a2dc63b1
-* "a wreck, all True, 6 left" 53 #58a94909a2cf
-* "a wreck, all True, 3 left" 39 #3078b612c562
-* "a wreck, all True, 0 left" 26 #9870fe5362d9
-* "a wreck, all True, nothing left" 26 #9870fe5362d9
-* "a wreck, all True, nothing left, mouse on -1/0" 27 #8e22a2f50ba6
-* "a wreck, all True, nothing left, mouse on -2/0" 27 #a06c405f9aaf
-* "a wreck, all True, nothing left, mouse on 2/0" 27 #4f6be831d782
-* "a wreck, all True, empty slots between" 34 #6953ebe14a8c
-* "a wreck, all True, empty slots between, mouse on -1/0" 35 #218671d1e663
-* "a wreck, all True, empty slots between, mouse on -2/0" 35 #4763b6866fcb
-* "a wreck, all True, empty slots between, mouse on 1/3" 37 #e346a3997ec5
-* "a wreck, all True, empty slots between, mouse on 1/7" 37 #ba71f258ff4d
-* "a wreck, all True, empty slots between, mouse on 2/0" 35 #d8c75dd92708
+* "a wreck, all False, another one" 29 #9d24516216da
+* "a wreck, all False, more than at first" 90 #25c6cf29d8cd
+* "a wreck, all True" 70 #ed3f86f79705
+* "a wreck, all True, mouse on -1/0" 71 #4485287e8dac
+* "a wreck, all True, mouse on -8/0" 71 #77e6f5d32eac
+* "a wreck, all True, mouse on -2/0" 71 #ec6bc89feb16
+* "a wreck, all True, mouse on 1/0" 73 #78147f838363
+* "a wreck, all True, mouse on 1/1" 75 #78e73d7091d8
+* "a wreck, all True, mouse on 1/2" 73 #2e799e6f4498
+* "a wreck, all True, mouse on 1/3" 73 #2f519b677ae1
+* "a wreck, all True, mouse on 1/4" 73 #5610c2fee9ee
+* "a wreck, all True, mouse on 1/5" 73 #b00b79d74704
+* "a wreck, all True, mouse on 1/6" 73 #6e87727b4e34
+* "a wreck, all True, mouse on 1/7" 73 #104a609449ca
+* "a wreck, all True, mouse on 1/8" 73 #2c525710a82a
+* "a wreck, all True, mouse on 1/9" 73 #7bdc79ea3129
+* "a wreck, all True, mouse on 2/0" 71 #51cadd82a5e0
+* "a wreck, all True, 9 left" 67 #9a917a084e01
+* "a wreck, all True, 6 left" 55 #22079f5b823e
+* "a wreck, all True, 3 left" 41 #61432c37042b
+* "a wreck, all True, 0 left" 28 #d6904fcb34ba
+* "a wreck, all True, nothing left" 28 #d6904fcb34ba
+* "a wreck, all True, nothing left, mouse on -1/0" 29 #77847fd0fb59
+* "a wreck, all True, nothing left, mouse on -8/0" 29 #8ed838d98dcf
+* "a wreck, all True, nothing left, mouse on -2/0" 29 #18417cf9a94e
+* "a wreck, all True, nothing left, mouse on 2/0" 29 #0bf169935b0f
+* "a wreck, all True, empty slots between" 36 #e4b4cf7af0f3
+* "a wreck, all True, empty slots between, mouse on -1/0" 37 #3de241838e07
+* "a wreck, all True, empty slots between, mouse on -8/0" 37 #c1b2cb56ac5f
+* "a wreck, all True, empty slots between, mouse on -2/0" 37 #7d94a083a668
+* "a wreck, all True, empty slots between, mouse on 1/3" 39 #f117c9a05119
+* "a wreck, all True, empty slots between, mouse on 1/7" 39 #57f92d04a199
+* "a wreck, all True, empty slots between, mouse on 2/0" 37 #804150357444
 * "a wreck, all True, closed" 0 #e3b0c44298fc
-* "a wreck, all True, another one" 34 #d9cb2a741470
-* "a wreck, all True, more than at first" 91 #367caf1aa5fd
-* "mined, all False" 61 #b2aaf18f79c1
-* "mined, all False, mouse on -1/0" 62 #f3867345f260
-* "mined, all False, mouse on -2/0" 62 #0f726b615984
-* "mined, all False, mouse on 1/0" 64 #0c462fede1b0
-* "mined, all False, mouse on 1/1" 66 #20ddd3d707dc
-* "mined, all False, mouse on 1/2" 64 #d0403dee9c41
-* "mined, all False, mouse on 1/3" 64 #8f5f8229d47d
-* "mined, all False, mouse on 1/4" 64 #2823eeb2b82d
-* "mined, all False, mouse on 1/5" 64 #18b84913a91e
-* "mined, all False, mouse on 1/6" 64 #43d4bed28e45
-* "mined, all False, mouse on 1/7" 64 #1d17eafbdcb0
-* "mined, all False, mouse on 1/8" 64 #081ab7731c0d
-* "mined, all False, mouse on 1/9" 64 #efe37cece9d5
-* "mined, all False, 9 left" 58 #edd365907a13
-* "mined, all False, 6 left" 46 #7e1e77ed6588
-* "mined, all False, 3 left" 32 #d669f1e3f682
-* "mined, all False, 0 left" 19 #1536fc05109b
-* "mined, all False, nothing left" 19 #1536fc05109b
-* "mined, all False, nothing left, mouse on -1/0" 20 #674381edeb4b
-* "mined, all False, nothing left, mouse on -2/0" 20 #83e5409c4503
-* "mined, all False, empty slots between" 27 #d7e596263527
-* "mined, all False, empty slots between, mouse on -1/0" 28 #6616c899310f
-* "mined, all False, empty slots between, mouse on -2/0" 28 #7d32748d4509
-* "mined, all False, empty slots between, mouse on 1/3" 30 #2ed2efb64bdd
-* "mined, all False, empty slots between, mouse on 1/7" 30 #52162ce28b8b
+* "a wreck, all True, another one" 36 #7601140624b3
+* "a wreck, all True, more than at first" 93 #08c43b84c5cf
+* "mined, all False" 63 #544914ad7ed2
+* "mined, all False, mouse on -1/0" 64 #a5b4ab490e6c
+* "mined, all False, mouse on -8/0" 64 #4438db4723f4
+* "mined, all False, mouse on -2/0" 64 #c81992624ed2
+* "mined, all False, mouse on 1/0" 66 #67fac90f1fc3
+* "mined, all False, mouse on 1/1" 68 #38cf7b80a8fe
+* "mined, all False, mouse on 1/2" 66 #5c6c82441574
+* "mined, all False, mouse on 1/3" 66 #6243fa1cd71b
+* "mined, all False, mouse on 1/4" 66 #dd93846fa3eb
+* "mined, all False, mouse on 1/5" 66 #30693d8a36d4
+* "mined, all False, mouse on 1/6" 66 #3ee765958f02
+* "mined, all False, mouse on 1/7" 66 #335e14a6418f
+* "mined, all False, mouse on 1/8" 66 #17ce9178a1e8
+* "mined, all False, mouse on 1/9" 66 #3b228c69bd2b
+* "mined, all False, 9 left" 60 #73f66c76a1cc
+* "mined, all False, 6 left" 48 #ad4e1394769a
+* "mined, all False, 3 left" 34 #4e46d76b8bf3
+* "mined, all False, 0 left" 21 #1a8c8fdac5db
+* "mined, all False, nothing left" 21 #1a8c8fdac5db
+* "mined, all False, nothing left, mouse on -1/0" 22 #ae89b9d09a21
+* "mined, all False, nothing left, mouse on -8/0" 22 #7035fa0e9060
+* "mined, all False, nothing left, mouse on -2/0" 22 #6040201b95c3
+* "mined, all False, empty slots between" 29 #7a2b630f322d
+* "mined, all False, empty slots between, mouse on -1/0" 30 #02494ac4c088
+* "mined, all False, empty slots between, mouse on -8/0" 30 #1f7fff236c41
+* "mined, all False, empty slots between, mouse on -2/0" 30 #9cabb1cf30f7
+* "mined, all False, empty slots between, mouse on 1/3" 32 #852106a47e46
+* "mined, all False, empty slots between, mouse on 1/7" 32 #1e9d3dfb11b3
 * "mined, all False, closed" 0 #e3b0c44298fc
-* "mined, all False, another one" 27 #4fdaec655ea8
-* "mined, all False, more than at first" 70 #8a1992710738
-* "mined, all True" 64 #79edc965a77a
-* "mined, all True, mouse on -1/0" 65 #486d82654b91
-* "mined, all True, mouse on -2/0" 65 #7d55ed82d90c
-* "mined, all True, mouse on 1/0" 67 #b2e967d106a3
-* "mined, all True, mouse on 1/1" 69 #984e0f0af900
-* "mined, all True, mouse on 1/2" 67 #1055268afaa7
-* "mined, all True, mouse on 1/3" 67 #09ae0f55dd95
-* "mined, all True, mouse on 1/4" 67 #43faf7238fe6
-* "mined, all True, mouse on 1/5" 67 #4b970381c370
-* "mined, all True, mouse on 1/6" 67 #cd6ac81967a2
-* "mined, all True, mouse on 1/7" 67 #40ad7697dcc8
-* "mined, all True, mouse on 1/8" 67 #fa59e80267ce
-* "mined, all True, mouse on 1/9" 67 #943a32f1b6b2
-* "mined, all True, mouse on 2/0" 65 #0928dfa1cbca
-* "mined, all True, 9 left" 61 #48d99447ee45
-* "mined, all True, 6 left" 49 #03d19bb28c90
-* "mined, all True, 3 left" 35 #de1321813934
-* "mined, all True, 0 left" 22 #f3c6a2e3923d
-* "mined, all True, nothing left" 22 #f3c6a2e3923d
-* "mined, all True, nothing left, mouse on -1/0" 23 #4d6e89c1b0d7
-* "mined, all True, nothing left, mouse on -2/0" 23 #03ad91a7a785
-* "mined, all True, nothing left, mouse on 2/0" 23 #1c688789deea
-* "mined, all True, empty slots between" 30 #104f8e027710
-* "mined, all True, empty slots between, mouse on -1/0" 31 #5cbc44c1f89c
-* "mined, all True, empty slots between, mouse on -2/0" 31 #602932f72083
-* "mined, all True, empty slots between, mouse on 1/3" 33 #61edfb784471
-* "mined, all True, empty slots between, mouse on 1/7" 33 #54aea3e5558d
-* "mined, all True, empty slots between, mouse on 2/0" 31 #febdb39af546
+* "mined, all False, another one" 29 #5c8914cff835
+* "mined, all False, more than at first" 72 #80a32bcfd8b5
+* "mined, all True" 66 #1dc03971ddfe
+* "mined, all True, mouse on -1/0" 67 #95b9a91bf656
+* "mined, all True, mouse on -8/0" 67 #092b67810458
+* "mined, all True, mouse on -2/0" 67 #a0e3f7cf581a
+* "mined, all True, mouse on 1/0" 69 #35b6ff24c486
+* "mined, all True, mouse on 1/1" 71 #31e7ce6ef613
+* "mined, all True, mouse on 1/2" 69 #1354d5824412
+* "mined, all True, mouse on 1/3" 69 #331bb0a58037
+* "mined, all True, mouse on 1/4" 69 #5ee1c6733938
+* "mined, all True, mouse on 1/5" 69 #2891bee09ffe
+* "mined, all True, mouse on 1/6" 69 #eb1796c3e3c6
+* "mined, all True, mouse on 1/7" 69 #76106718a7d3
+* "mined, all True, mouse on 1/8" 69 #47b8d37138af
+* "mined, all True, mouse on 1/9" 69 #add65c7319e4
+* "mined, all True, mouse on 2/0" 67 #5472839402e4
+* "mined, all True, 9 left" 63 #0606dcac6bf5
+* "mined, all True, 6 left" 51 #2a1db655e773
+* "mined, all True, 3 left" 37 #be8a85893a9c
+* "mined, all True, 0 left" 24 #9fe5e9fa4b37
+* "mined, all True, nothing left" 24 #9fe5e9fa4b37
+* "mined, all True, nothing left, mouse on -1/0" 25 #f920e6eaf724
+* "mined, all True, nothing left, mouse on -8/0" 25 #f6880cedf2ee
+* "mined, all True, nothing left, mouse on -2/0" 25 #9c861cec6a0e
+* "mined, all True, nothing left, mouse on 2/0" 25 #71bbd686c248
+* "mined, all True, empty slots between" 32 #9732c3b20044
+* "mined, all True, empty slots between, mouse on -1/0" 33 #9aa470b2b5b9
+* "mined, all True, empty slots between, mouse on -8/0" 33 #e5295bbeca7b
+* "mined, all True, empty slots between, mouse on -2/0" 33 #d3ab59b23b54
+* "mined, all True, empty slots between, mouse on 1/3" 35 #584be23d252b
+* "mined, all True, empty slots between, mouse on 1/7" 35 #5b031f1f56c4
+* "mined, all True, empty slots between, mouse on 2/0" 33 #df01f8daff5e
 * "mined, all True, closed" 0 #e3b0c44298fc
-* "mined, all True, another one" 30 #4415ed6d4403
-* "mined, all True, more than at first" 73 #8dfe10137e8c
-* "what is mined over a wreck" 22 #46c1ded62468
+* "mined, all True, another one" 32 #e2ec7d62269e
+* "mined, all True, more than at first" 75 #1110010c603b
+* "what is mined over a wreck" 24 #afd719c476e3
 --
 > "a wreck, all False"
   EnbOwnLoot 632,246 195x174
   frame Window 632,246 195x174 by 0.75
   picture 138x18 #a4b490a3686e 638,256 138x18
+  picture 13x13 #74dcbaa1d713 784,258 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 800,255 18x18
   model -309.2,-53.2 38.4x38.4 at 641,279 42x42
   icon "icon_red.tga" 641,279 42x42
@@ -918,6 +815,7 @@
   model -309.2,-53.2 38.4x38.4 at 731,369 42x42
   model -309.2,-53.2 38.4x38.4 at 776,369 42x42
   place -1/0 632,246 195x174 None
+  place -8/0 782,255 18x18 None "Window settings"
   place -2/0 800,255 18x18 None "Close"
   place 1/0 641,279 42x42 None
   place 1/1 686,279 42x42 None
@@ -930,185 +828,143 @@
   place 1/8 641,369 42x42 None
   place 1/9 686,369 42x42 None
 > "a wreck, all False, mouse on -1/0"
-  =61
+  =63
   mouse on -1/0
+> "a wreck, all False, mouse on -8/0"
+  =3
+  picture 13x13 #775d03086a60 784,258 13x13
+  =59
+  mouse on -8/0 "Window settings"
 > "a wreck, all False, mouse on -2/0"
   =3
+  picture 13x13 #74dcbaa1d713 784,258 13x13 opacity 0.45
   picture 18x18 #5dfd57c120c0 800,255 18x18
-  =57
+  =58
   mouse on -2/0 "Close"
-> "a wreck, all False, mouse on 1/0"
-  =3
-  picture 18x18 #a37277aab3a5 800,255 18x18
-  model -309.2,-53.2 38.4x38.4 at 641,279 42x42 lit
-  =4
-  picture 42x42 #d4acdbf3af04 641,279 42x42
-  model -309.2,-53.2 38.4x38.4 at 686,279 42x42
-  icon "icon_brown.tga" 686,279 42x42
-  icon "" 687.6,282.2 38.8x35.6
-  picture 14x16 #0b3bb4d90b46 700,307 14x16
-  model -309.2,-53.2 38.4x38.4 at 731,279 42x42
-  icon "icon_red.tga" 731,279 42x42
-  icon "" 732.6,282.2 38.8x35.6
-  picture 12x16 #0402173faf25 746,276 12x16
-  picture 16x16 #fc0c1125d4cd 744,307 16x16
-  model -309.2,-53.2 38.4x38.4 at 776,279 42x42
-  icon "icon_red.tga" 776,279 42x42
-  icon "" 777.6,282.2 38.8x35.6
-  picture 12x16 #0402173faf25 791,276 12x16
-  picture 16x16 #b9d164c51e52 789,307 16x16
-  model -309.2,-53.2 38.4x38.4 at 641,324 42x42
-  icon "icon_grey.tga" 641,324 42x42
-  icon "" 642.6,327.2 38.8x35.6
-  picture 14x16 #06187e30704a 655,321 14x16
-  model -309.2,-53.2 38.4x38.4 at 686,324 42x42
-  icon "icon_grey.tga" 686,324 42x42
-  icon "" 687.6,327.2 38.8x35.6
-  picture 12x16 #4f475fb87f2a 701,321 12x16
-  model -309.2,-53.2 38.4x38.4 at 731,324 42x42
-  icon "icon_grey.tga" 731,324 42x42
-  icon "" 732.6,327.2 38.8x35.6
-  picture 14x16 #06187e30704a 745,321 14x16
-  model -309.2,-53.2 38.4x38.4 at 776,324 42x42
-  icon "icon_red.tga" 776,324 42x42
-  icon "" 777.6,327.2 38.8x35.6
-  picture 9x16 #6971866fdc4a 792,321 9x16
-  model -309.2,-53.2 38.4x38.4 at 641,369 42x42
-  icon "icon_grey.tga" 641,369 42x42
-  icon "" 642.6,372.2 38.8x35.6
-  picture 12x16 #4f475fb87f2a 656,366 12x16
-  model -309.2,-53.2 38.4x38.4 at 686,369 42x42
-  icon "icon_red.tga" 686,369 42x42
-  icon "" 687.6,372.2 38.8x35.6
-  picture 9x16 #6971866fdc4a 702,366 9x16
-  model -309.2,-53.2 38.4x38.4 at 731,369 42x42
-  model -309.2,-53.2 38.4x38.4 at 776,369 42x42
-  place -1/0 632,246 195x174 None
-  place -2/0 800,255 18x18 None "Close"
-  place 1/0 641,279 42x42 None
-  place 1/1 686,279 42x42 None
-  place 1/2 731,279 42x42 None
-  place 1/3 776,279 42x42 None
-  place 1/4 641,324 42x42 None
-  place 1/5 686,324 42x42 None
-  place 1/6 731,324 42x42 None
-  place 1/7 776,324 42x42 None
-  place 1/8 641,369 42x42 None
-  place 1/9 686,369 42x42 None
-  mouse on 1/0 "Beam\n"
-  card "Beam" #FFFFFF, "a text of 12 #238ccca08ddc" #8CFF8C, null, with its picture in a frame
-* "a wreck, all False, mouse on 1/1" 66 #231b174c820e
-* "a wreck, all False, mouse on 1/2" 64 #68f9aefeb785
-* "a wreck, all False, mouse on 1/3" 64 #105c7ff54347
-* "a wreck, all False, mouse on 1/4" 64 #810411193124
-* "a wreck, all False, mouse on 1/5" 64 #e168f01b744b
-* "a wreck, all False, mouse on 1/6" 64 #f51c5a2114b0
-* "a wreck, all False, mouse on 1/7" 64 #f2eecb784c30
-* "a wreck, all False, mouse on 1/8" 64 #24f0e422c759
-* "a wreck, all False, mouse on 1/9" 64 #d9e59e7fef72
-* "a wreck, all False, 9 left" 58 #e2cbea75b0e4
-* "a wreck, all False, 6 left" 46 #87db4d4fc159
-* "a wreck, all False, 3 left" 32 #e42d8419094d
-* "a wreck, all False, 0 left" 19 #542fca698bab
-* "a wreck, all False, nothing left" 19 #542fca698bab
-* "a wreck, all False, nothing left, mouse on -1/0" 20 #2993ba22bf7d
-* "a wreck, all False, nothing left, mouse on -2/0" 20 #34a5f8c17668
-* "a wreck, all False, empty slots between" 27 #76681a02f6a2
-* "a wreck, all False, empty slots between, mouse on -1/0" 28 #314e5a2e0971
-* "a wreck, all False, empty slots between, mouse on -2/0" 28 #d30461af4430
-* "a wreck, all False, empty slots between, mouse on 1/3" 30 #c381cc1eb89c
-* "a wreck, all False, empty slots between, mouse on 1/7" 30 #e17a670eaf01
+* "a wreck, all False, mouse on 1/0" 66 #191907b18f2d
+* "a wreck, all False, mouse on 1/1" 68 #74c55744dcd5
+* "a wreck, all False, mouse on 1/2" 66 #dcbb28ba38c1
+* "a wreck, all False, mouse on 1/3" 66 #c31103253aab
+* "a wreck, all False, mouse on 1/4" 66 #4781ac249688
+* "a wreck, all False, mouse on 1/5" 66 #8ec5830e93d6
+* "a wreck, all False, mouse on 1/6" 66 #1d4cf9bc75da
+* "a wreck, all False, mouse on 1/7" 66 #9447f6111686
+* "a wreck, all False, mouse on 1/8" 66 #a866293c981f
+* "a wreck, all False, mouse on 1/9" 66 #87bcae49a3d2
+* "a wreck, all False, 9 left" 60 #29d8504420b7
+* "a wreck, all False, 6 left" 48 #6bab325412a6
+* "a wreck, all False, 3 left" 34 #99b630b075e4
+* "a wreck, all False, 0 left" 21 #acee0790cfe5
+* "a wreck, all False, nothing left" 21 #acee0790cfe5
+* "a wreck, all False, nothing left, mouse on -1/0" 22 #49fc2ce7293f
+* "a wreck, all False, nothing left, mouse on -8/0" 22 #c186287e19ef
+* "a wreck, all False, nothing left, mouse on -2/0" 22 #8f8163f4bd92
+* "a wreck, all False, empty slots between" 29 #bcb3389086c4
+* "a wreck, all False, empty slots between, mouse on -1/0" 30 #71395ad8e249
+* "a wreck, all False, empty slots between, mouse on -8/0" 30 #a585288a8068
+* "a wreck, all False, empty slots between, mouse on -2/0" 30 #b805db7aecb4
+* "a wreck, all False, empty slots between, mouse on 1/3" 32 #c31b87d1b511
+* "a wreck, all False, empty slots between, mouse on 1/7" 32 #19769392bb23
 * "a wreck, all False, closed" 0 #e3b0c44298fc
-* "a wreck, all False, another one" 27 #3517875bb5ae
-* "a wreck, all False, more than at first" 88 #9f01112875e0
-* "a wreck, all True" 68 #5b878bf35490
-* "a wreck, all True, mouse on -1/0" 69 #bd2d94057c11
-* "a wreck, all True, mouse on -2/0" 69 #5bade8bd8854
-* "a wreck, all True, mouse on 1/0" 71 #fd3fe8a4695b
-* "a wreck, all True, mouse on 1/1" 73 #a66044267997
-* "a wreck, all True, mouse on 1/2" 71 #c3a138a51bf2
-* "a wreck, all True, mouse on 1/3" 71 #e3dd00cc4065
-* "a wreck, all True, mouse on 1/4" 71 #c60376259e36
-* "a wreck, all True, mouse on 1/5" 71 #e21a26e240e3
-* "a wreck, all True, mouse on 1/6" 71 #d6852745310a
-* "a wreck, all True, mouse on 1/7" 71 #ef5acaf9373d
-* "a wreck, all True, mouse on 1/8" 71 #9e6641915a46
-* "a wreck, all True, mouse on 1/9" 71 #b5ba72247742
-* "a wreck, all True, mouse on 2/0" 69 #036b2b409526
-* "a wreck, all True, 9 left" 65 #7e2ba122c296
-* "a wreck, all True, 6 left" 53 #b25461f9d1b2
-* "a wreck, all True, 3 left" 39 #0c1e4dd62b6c
-* "a wreck, all True, 0 left" 26 #24acb6a5b4b6
-* "a wreck, all True, nothing left" 26 #24acb6a5b4b6
-* "a wreck, all True, nothing left, mouse on -1/0" 27 #57fc400bd061
-* "a wreck, all True, nothing left, mouse on -2/0" 27 #03f0535a09ec
-* "a wreck, all True, nothing left, mouse on 2/0" 27 #8dc748d16622
-* "a wreck, all True, empty slots between" 34 #78b4bcf8ae11
-* "a wreck, all True, empty slots between, mouse on -1/0" 35 #6ac3a1975d4e
-* "a wreck, all True, empty slots between, mouse on -2/0" 35 #e6804709b74e
-* "a wreck, all True, empty slots between, mouse on 1/3" 37 #cb0efee22097
-* "a wreck, all True, empty slots between, mouse on 1/7" 37 #a7e5d15aa75d
-* "a wreck, all True, empty slots between, mouse on 2/0" 35 #2a70b26e793c
+* "a wreck, all False, another one" 29 #b8ea976c52e4
+* "a wreck, all False, more than at first" 90 #a95bf3ffeb99
+* "a wreck, all True" 70 #c0f5cd1c0c8a
+* "a wreck, all True, mouse on -1/0" 71 #825e28070f99
+* "a wreck, all True, mouse on -8/0" 71 #58f5380147ef
+* "a wreck, all True, mouse on -2/0" 71 #e90c209517e6
+* "a wreck, all True, mouse on 1/0" 73 #f947eb995842
+* "a wreck, all True, mouse on 1/1" 75 #d0177fe045a3
+* "a wreck, all True, mouse on 1/2" 73 #aae69f192785
+* "a wreck, all True, mouse on 1/3" 73 #cfe2d7718694
+* "a wreck, all True, mouse on 1/4" 73 #bf57ef916b29
+* "a wreck, all True, mouse on 1/5" 73 #966b2d4fdbdf
+* "a wreck, all True, mouse on 1/6" 73 #6f5432cff983
+* "a wreck, all True, mouse on 1/7" 73 #7082994457f2
+* "a wreck, all True, mouse on 1/8" 73 #efefa1951580
+* "a wreck, all True, mouse on 1/9" 73 #f764b3b569e9
+* "a wreck, all True, mouse on 2/0" 71 #2919099d7398
+* "a wreck, all True, 9 left" 67 #9f65a868df5d
+* "a wreck, all True, 6 left" 55 #fbe02b42d512
+* "a wreck, all True, 3 left" 41 #42ea5f6474c1
+* "a wreck, all True, 0 left" 28 #f3ac3b507457
+* "a wreck, all True, nothing left" 28 #f3ac3b507457
+* "a wreck, all True, nothing left, mouse on -1/0" 29 #89de04a3db00
+* "a wreck, all True, nothing left, mouse on -8/0" 29 #0af3994d46a5
+* "a wreck, all True, nothing left, mouse on -2/0" 29 #84b78ee69038
+* "a wreck, all True, nothing left, mouse on 2/0" 29 #9c41bfb52c23
+* "a wreck, all True, empty slots between" 36 #7b78a286f3ca
+* "a wreck, all True, empty slots between, mouse on -1/0" 37 #029ab4126aff
+* "a wreck, all True, empty slots between, mouse on -8/0" 37 #129466c257b7
+* "a wreck, all True, empty slots between, mouse on -2/0" 37 #9f37dbd77785
+* "a wreck, all True, empty slots between, mouse on 1/3" 39 #43417c35bb62
+* "a wreck, all True, empty slots between, mouse on 1/7" 39 #31688b191442
+* "a wreck, all True, empty slots between, mouse on 2/0" 37 #df13cb3d8004
 * "a wreck, all True, closed" 0 #e3b0c44298fc
-* "a wreck, all True, another one" 34 #c43be8aaff8a
-* "a wreck, all True, more than at first" 91 #728ae812db7b
-* "mined, all False" 61 #4dc9cb26c56c
-* "mined, all False, mouse on -1/0" 62 #c48c17a95e5c
-* "mined, all False, mouse on -2/0" 62 #e0e04a22c486
-* "mined, all False, mouse on 1/0" 64 #5d4ac5eb320b
-* "mined, all False, mouse on 1/1" 66 #6136c6d637b9
-* "mined, all False, mouse on 1/2" 64 #5b5fd26b67a4
-* "mined, all False, mouse on 1/3" 64 #6215a4ec781a
-* "mined, all False, mouse on 1/4" 64 #54a24b0ab150
-* "mined, all False, mouse on 1/5" 64 #95311b1f7619
-* "mined, all False, mouse on 1/6" 64 #9ee4e1050221
-* "mined, all False, mouse on 1/7" 64 #d8a634ad8046
-* "mined, all False, mouse on 1/8" 64 #fcdc9a507043
-* "mined, all False, mouse on 1/9" 64 #1abe311e8ff7
-* "mined, all False, 9 left" 58 #a4c08ae2780d
-* "mined, all False, 6 left" 46 #3345a6d585aa
-* "mined, all False, 3 left" 32 #5e7f171f3b19
-* "mined, all False, 0 left" 19 #c87efae9cbc9
-* "mined, all False, nothing left" 19 #c87efae9cbc9
-* "mined, all False, nothing left, mouse on -1/0" 20 #ed40127685dc
-* "mined, all False, nothing left, mouse on -2/0" 20 #4fd0caefdc34
-* "mined, all False, empty slots between" 27 #edd0f73279ca
-* "mined, all False, empty slots between, mouse on -1/0" 28 #8a0d2cefad40
-* "mined, all False, empty slots between, mouse on -2/0" 28 #84bdd2e3e712
-* "mined, all False, empty slots between, mouse on 1/3" 30 #6896df8ac1a3
-* "mined, all False, empty slots between, mouse on 1/7" 30 #3158cc1d9e22
+* "a wreck, all True, another one" 36 #bbb30d5725bc
+* "a wreck, all True, more than at first" 93 #ef0474e99460
+* "mined, all False" 63 #05315a994a23
+* "mined, all False, mouse on -1/0" 64 #de1eba46b3ee
+* "mined, all False, mouse on -8/0" 64 #cdae26dcabbb
+* "mined, all False, mouse on -2/0" 64 #c085d51a3a8e
+* "mined, all False, mouse on 1/0" 66 #3f5c93d98b89
+* "mined, all False, mouse on 1/1" 68 #626bb5a636b9
+* "mined, all False, mouse on 1/2" 66 #eacf0c5ece87
+* "mined, all False, mouse on 1/3" 66 #390cf969d04a
+* "mined, all False, mouse on 1/4" 66 #826cf016652c
+* "mined, all False, mouse on 1/5" 66 #a2dbf757d6ce
+* "mined, all False, mouse on 1/6" 66 #77b3e08c0e19
+* "mined, all False, mouse on 1/7" 66 #3032b11b20c4
+* "mined, all False, mouse on 1/8" 66 #cb7731de7288
+* "mined, all False, mouse on 1/9" 66 #569747dfe224
+* "mined, all False, 9 left" 60 #12119f95e1b4
+* "mined, all False, 6 left" 48 #7a190134d1c8
+* "mined, all False, 3 left" 34 #7dbd60e5ad48
+* "mined, all False, 0 left" 21 #6350251f7374
+* "mined, all False, nothing left" 21 #6350251f7374
+* "mined, all False, nothing left, mouse on -1/0" 22 #a72fe40b54a0
+* "mined, all False, nothing left, mouse on -8/0" 22 #ce69f9cfd7f3
+* "mined, all False, nothing left, mouse on -2/0" 22 #5f2ceb9cc12d
+* "mined, all False, empty slots between" 29 #bd033281d433
+* "mined, all False, empty slots between, mouse on -1/0" 30 #ebd4417ba9ea
+* "mined, all False, empty slots between, mouse on -8/0" 30 #b217ef68e7da
+* "mined, all False, empty slots between, mouse on -2/0" 30 #d6e9f1aafabd
+* "mined, all False, empty slots between, mouse on 1/3" 32 #ff788ccf7960
+* "mined, all False, empty slots between, mouse on 1/7" 32 #155809050191
 * "mined, all False, closed" 0 #e3b0c44298fc
-* "mined, all False, another one" 27 #c9714f0a529e
-* "mined, all False, more than at first" 70 #1866218808b1
-* "mined, all True" 64 #35f51e244119
-* "mined, all True, mouse on -1/0" 65 #1d0a5ce13ed1
-* "mined, all True, mouse on -2/0" 65 #2a6ba6457552
-* "mined, all True, mouse on 1/0" 67 #899e24cdf9cd
-* "mined, all True, mouse on 1/1" 69 #b383dc27d24c
-* "mined, all True, mouse on 1/2" 67 #58d8cbadf430
-* "mined, all True, mouse on 1/3" 67 #27fbf1e8607f
-* "mined, all True, mouse on 1/4" 67 #b42efeaf668a
-* "mined, all True, mouse on 1/5" 67 #c89a7a0331cf
-* "mined, all True, mouse on 1/6" 67 #f982a6e276c5
-* "mined, all True, mouse on 1/7" 67 #20b3477d67d9
-* "mined, all True, mouse on 1/8" 67 #591969ed2bb4
-* "mined, all True, mouse on 1/9" 67 #abaa48d88b88
-* "mined, all True, mouse on 2/0" 65 #3fd5f1dc2835
-* "mined, all True, 9 left" 61 #74b72f9eb41b
-* "mined, all True, 6 left" 49 #babdb2da359a
-* "mined, all True, 3 left" 35 #dba2464c6682
-* "mined, all True, 0 left" 22 #0a29d7a6e97e
-* "mined, all True, nothing left" 22 #0a29d7a6e97e
-* "mined, all True, nothing left, mouse on -1/0" 23 #fcbe3e9deb52
-* "mined, all True, nothing left, mouse on -2/0" 23 #1cfff7b545ac
-* "mined, all True, nothing left, mouse on 2/0" 23 #46c2e76627d1
-* "mined, all True, empty slots between" 30 #155e70b36092
-* "mined, all True, empty slots between, mouse on -1/0" 31 #5ac93c1bd7bf
-* "mined, all True, empty slots between, mouse on -2/0" 31 #5d42eebae200
-* "mined, all True, empty slots between, mouse on 1/3" 33 #f43b14cd5a86
-* "mined, all True, empty slots between, mouse on 1/7" 33 #5426d4b81cb8
-* "mined, all True, empty slots between, mouse on 2/0" 31 #5bb4cc7fac9a
+* "mined, all False, another one" 29 #877ba09c5ee8
+* "mined, all False, more than at first" 72 #5bf83115f6fe
+* "mined, all True" 66 #4a516d9ae4ca
+* "mined, all True, mouse on -1/0" 67 #acc7cff27b77
+* "mined, all True, mouse on -8/0" 67 #1e3e36b64331
+* "mined, all True, mouse on -2/0" 67 #342da198c58e
+* "mined, all True, mouse on 1/0" 69 #6c6deb8dfdf5
+* "mined, all True, mouse on 1/1" 71 #fe450f206d30
+* "mined, all True, mouse on 1/2" 69 #58804d15344c
+* "mined, all True, mouse on 1/3" 69 #a586048e9ac0
+* "mined, all True, mouse on 1/4" 69 #d174b1bc361a
+* "mined, all True, mouse on 1/5" 69 #c1de17903693
+* "mined, all True, mouse on 1/6" 69 #eab9b3efcd9f
+* "mined, all True, mouse on 1/7" 69 #17e263f2efcd
+* "mined, all True, mouse on 1/8" 69 #a6c7b2037d6b
+* "mined, all True, mouse on 1/9" 69 #1d1db1b454a6
+* "mined, all True, mouse on 2/0" 67 #da54804dffa7
+* "mined, all True, 9 left" 63 #df36075c3f56
+* "mined, all True, 6 left" 51 #50c43362e5eb
+* "mined, all True, 3 left" 37 #684e01d90f7a
+* "mined, all True, 0 left" 24 #ec78634e219d
+* "mined, all True, nothing left" 24 #ec78634e219d
+* "mined, all True, nothing left, mouse on -1/0" 25 #28cdc9290f13
+* "mined, all True, nothing left, mouse on -8/0" 25 #03c07e18080f
+* "mined, all True, nothing left, mouse on -2/0" 25 #3b938670b7db
+* "mined, all True, nothing left, mouse on 2/0" 25 #7c6a988d0ff3
+* "mined, all True, empty slots between" 32 #0e92a5c732eb
+* "mined, all True, empty slots between, mouse on -1/0" 33 #c6df9a23bd26
+* "mined, all True, empty slots between, mouse on -8/0" 33 #55737ffa27e3
+* "mined, all True, empty slots between, mouse on -2/0" 33 #de0769132644
+* "mined, all True, empty slots between, mouse on 1/3" 35 #effc79f76d3e
+* "mined, all True, empty slots between, mouse on 1/7" 35 #81b3885437ee
+* "mined, all True, empty slots between, mouse on 2/0" 33 #38ec9ae870b7
 * "mined, all True, closed" 0 #e3b0c44298fc
-* "mined, all True, another one" 30 #d747790cf1f7
-* "mined, all True, more than at first" 73 #3f2e3dfd2e7b
-* "what is mined over a wreck" 22 #04a2a5b81cc6
+* "mined, all True, another one" 32 #16195acc991d
+* "mined, all True, more than at first" 75 #31468a21cd89
+* "what is mined over a wreck" 24 #06316958ec1e

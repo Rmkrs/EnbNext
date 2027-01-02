@@ -94,7 +94,9 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
         public SKBitmap Read() => new(16, 16);
 
         public int PixelWidth => Size;
-        public int PixelHeight => Size * 3 / 4;
+        /// <summary>As high as a screen of 4:3, or so high.</summary>
+        public int? High;
+        public int PixelHeight => High ?? Size * 3 / 4;
         public float Density => 1f;
         public ulong Ticks => 0;
         public SDL_Keymod Modifiers { get; set; }
@@ -109,7 +111,7 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
         public uint CaretBlinkTime => 500;
 
         public EnbWindowState State { get; set; }
-        EnbUiSize IEnbDisplayWindow.Size => new(Size, Size * 3 / 4);
+        EnbUiSize IEnbDisplayWindow.Size => new(Size, PixelHeight);
         public (int X, int Y) Position { get; set; } = (10, 20);
         public double? UiScale { get; set; }
         public double Scale => UiScale ?? 1;
@@ -216,7 +218,7 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
         /// <summary>The arguments of the clients that would have been started beside this one.</summary>
         public readonly List<string[]> Started = [];
 
-        public Client(string root, Server server, Action<Client>? before = null, bool better = false, StartupLogin? login = null, Net7ServerOptions? options = null, IEnbHostSurface? window = null, EnbQualityOfLifeOptions? choices = null, IEnbHostFeature[]? features = null, EnbHostPagesTests.Source? pages = null, string? thumbnails = null, string? folder = null, Action<string>? files = null, NextRecording? recording = null, Func<string, IEnbHostFilm?>? films = null, NextBlackBox? box = null, bool firstTime = false)
+        public Client(string root, Server server, Action<Client>? before = null, bool better = false, StartupLogin? login = null, Net7ServerOptions? options = null, IEnbHostSurface? window = null, EnbQualityOfLifeOptions? choices = null, IEnbHostFeature[]? features = null, IEnbPageSource? pages = null, string? thumbnails = null, string? folder = null, Action<string>? files = null, NextRecording? recording = null, Func<string, IEnbHostFilm?>? films = null, NextBlackBox? box = null, bool firstTime = false)
         {
             Folder = Directory.CreateDirectory(folder ?? Path.Combine(root, Guid.NewGuid().ToString("N"))).FullName;
             while (EnbNext.Installation.EnbWholeFile.TakeWord(out _)) { } // what a test before this one left for the player: the process is another one there
@@ -268,7 +270,8 @@ public sealed unsafe class EnbHostLoopTests(ITestOutputHelper output) : IDisposa
         }
 
         private void Say(string text) { lock (Log) Log.Add(text); }
-        public string[] Told { get { lock (Log) return [.. Log]; } }
+        /// <summary>What the log has; not that a picture took a second, which it does on a PC that has much to do.</summary>
+        public string[] Told { get { lock (Log) return [.. Log.Where(static l => !l.StartsWith("STOP: ", StringComparison.Ordinal))]; } }
 
         /// <summary>How many seconds it waits for anything; several clients on one PC take their time.</summary>
         public int Patience { get; init; } = 60;

@@ -109,7 +109,7 @@ internal sealed class EnbHostPlaces
     /// <summary>A word to the player when there is no window any more.</summary>
     public Action<string, string> Tell { get; init; } = static (title, text) =>
     {
-        unsafe { SDL3.SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR, title, text, null); }
+        unsafe { EnbHostProgram.Say(title, text, (a, b) => SDL3.SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR, a, b, null), Console.Error); }
     };
     /// <summary>The update of the game's files, for the game, the launcher and Next's own folder; null: none. Whoever makes places has none, so that no test asks a real server: the one of the program is in <see cref="EnbHostProgram.Run"/>.</summary>
     public Func<EnbInstalledAssetPaths, string, string?, Action<string>, EnbGameUpdate?> Update { get; init; } = static (_, _, _, _) => null;
@@ -247,6 +247,12 @@ internal static class EnbHostProgram
 
     [DllImport("kernel32.dll", ExactSpelling = true)] private static extern int TerminateProcess(nint process, uint code);
     [DllImport("libc", EntryPoint = "_exit", ExactSpelling = true)] private static extern void ExitNow(int code);
+
+    /// <summary>In a box, and where none can be shown as a line for who started it from a terminal.</summary>
+    internal static void Say(string title, string text, Func<string, string, bool> shows, TextWriter errors)
+    {
+        if (!shows(title, text)) errors.WriteLine(title + ": " + string.Join(" ", text.Split('\n', StringSplitOptions.RemoveEmptyEntries)));
+    }
 
     private static void Tell(string title, Exception fault, EnbHostPlaces places, Action<string> log)
     {

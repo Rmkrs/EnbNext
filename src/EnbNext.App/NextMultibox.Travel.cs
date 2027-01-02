@@ -191,7 +191,7 @@ internal sealed unsafe partial class NextMultibox : IEnbNextCrew
 
     int IEnbNextCrew.Count => Options.Enabled ? _own.Count : 0;
     bool IEnbNextCrew.Leads => client.IsGroupLeader();
-    EnbNextCrewMember IEnbNextCrew.this[int place] => _own[place] is var p ? new(p.Name, p.RedDragon >= EnbNextRouteTravel.Standing, p.CreateWormhole, p.ExtendedWormhole, p.FollowWormhole, IsHere(p)) : default;
+    EnbNextCrewMember IEnbNextCrew.this[int place] => _own[place] is var p ? new(p.Name, p.RedDragon >= EnbNextRouteTravel.Standing, p.CreateWormhole, p.ExtendedWormhole, p.FollowWormhole, IsHere(p), p.Mines) : default;
 
     // Who flies along is here, on his way too. While this one loads nobody else is.
     private bool IsHere(MultiboxState peer) => Array.IndexOf(_crew, peer.Instance) >= 0 || Context is { } context && peer.Context?.Sector == context.Sector;
@@ -203,6 +203,17 @@ internal sealed unsafe partial class NextMultibox : IEnbNextCrew
         {
             if (Bus is { } bus && Options.Enabled && (!_wasOn || _crew.Length > 0 && Context is { } context && context.Sector != _crewSector)) StepTogether(bus);
             return Together is NextTogether.Arriving or NextTogether.Forming or NextTogether.Placing;
+        }
+    }
+
+    string? IEnbNextCrew.ShortOfEnergy
+    {
+        get
+        {
+            if (_crew.Length == 0 || Bus is not { } bus || Context is not { } context) return null;
+            foreach (var peer in bus.Peers)
+                if (peer.ShortOfEnergy && peer.InFormation && Array.IndexOf(_crew, peer.Instance) >= 0 && IsWithUs(peer, context)) return peer.Name;
+            return null;
         }
     }
 

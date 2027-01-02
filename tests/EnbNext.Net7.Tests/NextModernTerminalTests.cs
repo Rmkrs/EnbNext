@@ -513,6 +513,15 @@ public sealed unsafe class NextModernTerminalTests : IDisposable
         both.Same("one ended");
         both.Give((201, 0, 1, "J201", "Sol", "1"));
         both.Same("and is there again");
+        // The cross in the line closes an open list, as the line itself.
+        both.Click(EnbOwnWindow.Line);
+        both.Type("J");
+        both.Click(EnbOwnJobs.Filter, 1);
+        both.Pass();
+        Assert.Contains(both.Jobs.Hits, h => h.Part == EnbOwnJobs.Choice);
+        both.Click(EnbOwnWindow.ClearLine);
+        both.Pass();
+        Assert.DoesNotContain(both.Jobs.Hits, h => h.Part == EnbOwnJobs.Choice);
     });
 
     /// <summary>The jumps to a place are looked up again each second.</summary>
@@ -651,6 +660,8 @@ public sealed unsafe class NextModernTerminalTests : IDisposable
         public void Destroy(int number) { Open = false; Said.Add("destroy " + number); }
         public bool IsOpen(int number) => Open;
         public bool HasFailed(int number) => false;
+        public IReadOnlyList<EnbUiRect> Free = [];
+        public void Cover(int number, IReadOnlyList<EnbUiRect> windows) => Free = windows;
         public void ShowOutside(Uri page) { }
     }
 
@@ -676,7 +687,7 @@ public sealed unsafe class NextModernTerminalTests : IDisposable
         for (int i = 0; i < own.Count; i++) NextFixed.Is(own[i].Bounds, own[i].Opacity, own[i].Texture.Pixels);
         both.Run(20);
         string Where(EnbUiRect area) => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"place 1 {Math.Round(area.X * scale)} {Math.Round(area.Y * scale)} {Math.Round(area.Width * scale)} {Math.Round(area.Height * scale)}").Replace("place 1", "place " + EnbWebLinks.StationNews);
-        var area = own[2].Bounds; // the dark ground of the page, behind the name and the cross
+        var area = own[3].Bounds; // the dark ground of the page, behind the name, the gear and the cross
         Assert.Equal(["create " + EnbWebLinks.StationNews, Where(area)], pages.Said.TakeLast(2));
         // Moved, the page goes along, and nothing is said while it stands.
         both.Point(new(net.Bounds.X + 5, net.Bounds.Y + 5));
@@ -686,10 +697,22 @@ public sealed unsafe class NextModernTerminalTests : IDisposable
         both.Run(2);
         both.Put(1, 0x1000);
         both.Run(3);
-        var moved = net.Elements.OfType<EnbInterfaceTextElement>().ElementAt(2).Bounds;
+        var moved = net.Elements.OfType<EnbInterfaceTextElement>().ElementAt(3).Bounds;
         Assert.NotEqual(area, moved);
         Assert.Equal(Where(moved), pages.Said[^1]);
         Assert.Equal(1, pages.Said.Count(s => s == Where(moved)));
+        // What folds out under the gear lies over the page.
+        both.Point(net.Hits.Single(static h => h.Part == EnbOwnWindow.Gear).Bounds.Center);
+        both.Run(2);
+        both.Put(1);
+        both.Run();
+        both.Put(1, 0x1000);
+        both.Run(2);
+        var menu = both.Desk.Menu;
+        Assert.All(menu.Entries, e => Assert.Contains(pages.Free, r => r.Contains(new(e.Bounds.Center.X * scale, e.Bounds.Center.Y * scale))));
+        menu.Close();
+        both.Run(2);
+        Assert.Empty(pages.Free);
         for (int i = 0; i < 40; i++) both.Pass();
         EnbAllocations.None(300, static () => EnbOwnInterface.Draw(null!));
         both.Put(0x1B);

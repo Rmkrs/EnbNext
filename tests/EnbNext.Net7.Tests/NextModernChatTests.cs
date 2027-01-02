@@ -891,10 +891,15 @@ public sealed unsafe class NextModernChatTests : IDisposable
             {
                 EnbModernMeasures.EdgeRailHidden = rail;
                 stage.Chat.Client.OwnLabels = new() { HidesStrip = rail };
-                stage.Chat.Clearance = () => (frame, cluster);
+                stage.Chat.Clearance = () => (frame, cluster, false);
                 Frame();
                 NextFixed.Is(stage.Chat.FirstPlace);
                 Same(stage, $"{frame} {cluster}");
+                // The bar of actions has the room under the frame: it stands over the frame when it would reach that.
+                stage.Chat.Clearance = () => (frame, cluster, true);
+                var over = stage.Chat.FirstPlace;
+                Assert.True(over is { Width: >= 240, Height: > 100 } && over.Intersect(frame) is not { Width: > 0, Height: > 0 } && over.Y > 0, $"{frame} {over}");
+                Assert.True(frame.X > 500 || over.Bottom < frame.Y, $"{frame} {over}");
             }
     });
 

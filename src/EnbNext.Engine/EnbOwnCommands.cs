@@ -38,6 +38,7 @@ internal sealed unsafe class EnbOwnCommands : EnbOwnPage
     }
 
     public override string Name => "Commands";
+    protected override bool IsGround(int part) => part is Body or Pane;
     protected internal override EnbUiGroup AsAWhole => EnbUiGroup.ModernCommands;
     internal string SearchText => _search.Text;
     internal int Count => _rows.Count;
@@ -73,6 +74,13 @@ internal sealed unsafe class EnbOwnCommands : EnbOwnPage
     {
         if (_wanted) return;
         Want(true);
+        Desk.Sound?.Invoke("TextClick03.wav");
+    }
+
+    /// <summary>Its key.</summary>
+    public void Toggle()
+    {
+        Want(!_wanted);
         Desk.Sound?.Invoke("TextClick03.wav");
     }
 

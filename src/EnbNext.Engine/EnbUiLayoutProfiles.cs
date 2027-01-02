@@ -64,6 +64,8 @@ internal sealed class EnbUiLayoutProfiles
     internal bool Editing=>draft is not null;
     internal bool Docked {get;private set;}
     internal EnbUiSize Size {get;private set;}
+    /// <summary>How wide the screen is in the units of the parts of the Modern UI that always stand on it.</summary>
+    internal double Wide {get;private set;}
     internal string? Error {get;private set;}
     internal EnbUiLayoutDocument Document=>draft??committed;
     internal EnbUiLayoutProfile? Selected {get{var d=Document;return Find(d.Profiles,d.Selected);}}
@@ -95,7 +97,11 @@ internal sealed class EnbUiLayoutProfiles
     {
         if(Editing)throw new InvalidOperationException("Cannot change profile storage during editing.");
         (store,keepSelected,character,path)=(source,keep,null,null);
-        committed=ReadStore(selected);Refresh();
+        var (was,options)=(Selected,committed.Options);
+        committed=ReadStore(selected);
+        // It is read again whenever a file beside it was written: with the same in it each part stays where it is, also until the next picture.
+        if(was is null||Selected is not {} now||!Same(was,now)||!options.SequenceEqual(committed.Options))Loosen();
+        Refresh();
     }
     // What is there and holds; a profile that is none is left out here, and stays in the file.
     private EnbUiLayoutDocument ReadStore(Guid selected)
@@ -121,14 +127,72 @@ internal sealed class EnbUiLayoutProfiles
         var saving=draft!.Copy();saving.Selected=inFile;
         if(!store!.Write(saving)){Error="Could not save UI profiles: the file is held by another program. Try again.";return false;}
         var chosen=draft.Selected;keepSelected!(chosen);
-        committed=ReadStore(chosen);draft=null;Refresh();return true;
+        committed=ReadStore(chosen);draft=null;Loosen();Refresh();return true;
     }
-    internal void SetContext(bool docked,EnbUiSize size){Size=size;if(Docked==docked)return;Docked=docked;Refresh();}
+    internal void SetContext(bool docked,EnbUiSize size,double factor=1)
+    {
+        if(Size!=size||this.factor!=factor)Array.Clear(anchors);
+        this.factor=factor;(Size,Wide)=(size,size.Width/EnbOwnDesk.ZoomOf(size,factor,this));if(Docked==docked)return;Docked=docked;Loosen();Refresh();
+    }
+    private double factor=1;
+    /// <summary>Where a part is at first without the player's scale of the interface and with nothing in its way, and where it is now. The place it was given is the one without.</summary>
+    private readonly record struct Anchored(EnbUiRect Before,EnbUiRect Now,EnbUiRect Seen);
+    private readonly Anchored?[] anchors=new Anchored?[Enum.GetValues<EnbUiGroup>().Length];
+    internal bool NeedsAnchor(EnbUiGroup group)=>group!=EnbUiGroup.ModernChat&&(Editing||!placements[(int)group].IsIdentity);
+    internal bool IsAnchored(EnbUiGroup group,EnbUiRect now,EnbUiRect seen)=>anchors[(int)group] is {} a&&a.Now==now&&a.Seen==seen;
+    private void Loosen()=>Array.Clear(anchors);
+    /// <summary><paramref name="seen"/>: what there is of it now, when it is reckoned with more that can be in it.</summary>
+    internal void Anchor(EnbUiGroup group,EnbUiRect before,EnbUiRect now,EnbUiRect seen)=>anchors[(int)group]=factor==1&&before==now?null:new(before,now,seen);
+    // As far between the edges of the screen as it is without the scale, so that it is never beyond one.
+    private EnbUiPlacement Larger(EnbUiPlacement p,in Anchored a)
+    {
+        double scale=Math.Min(p.Scale,Most(a.Now));
+        return new(Along(a.Before.X,a.Before.Width,a.Now.X,a.Now.Width,a.Seen.Width,Size.Width,p.X,p.Scale,scale),Along(a.Before.Y,a.Before.Height,a.Now.Y,a.Now.Height,a.Seen.Height,Size.Height,p.Y,p.Scale,scale),scale);
+        static double Along(double before,double length,double now,double larger,double seen,double screen,double moved,double was,double scale)
+        {
+            double at=before*was+moved*screen,room=screen-length*was,left=Math.Max(0,screen-larger*scale);
+            return (Math.Clamp(room<=.5?at:at/room*left,0,Math.Max(0,screen-seen*scale))-now*scale)/screen;
+        }
+    }
+    private EnbUiPlacement AsWithout(EnbUiPlacement p,in Anchored a,double kept)
+    {
+        double scale=p.Scale==Math.Min(kept,Most(a.Now))?kept:p.Scale;
+        return new(Along(a.Before.X,a.Before.Width,a.Now.X,a.Now.Width,Size.Width,p.X,p.Scale,scale),Along(a.Before.Y,a.Before.Height,a.Now.Y,a.Now.Height,Size.Height,p.Y,p.Scale,scale),scale);
+        static double Along(double before,double length,double now,double larger,double screen,double moved,double scale,double was)
+        {
+            double at=now*scale+moved*screen,room=Math.Max(0,screen-length*was),left=screen-larger*scale;
+            return ((left<=.5?at:at/left*room)-before*was)/screen;
+        }
+    }
+    /// <summary>Where a part has to stand by itself so that its upper left corner lies there on the screen: the way back through <see cref="Placement"/>.</summary>
+    internal EnbUiPoint FirstAt(EnbUiGroup group,EnbUiPoint onScreen)
+    {
+        if(group==EnbUiGroup.ModernChat)return onScreen;
+        var p=placements[(int)group];
+        if(p.IsIdentity||anchors[(int)group] is not {} a)return p.Inverse(onScreen,Size);
+        double scale=Math.Min(p.Scale,Most(a.Now));
+        return new(Back(a.Before.Width,a.Now.Width,Size.Width,onScreen.X,p.X),Back(a.Before.Height,a.Now.Height,Size.Height,onScreen.Y,p.Y));
+        double Back(double length,double larger,double screen,double to,double moved)
+        {
+            double room=screen-length*p.Scale,left=screen-larger*scale;
+            return ((room<=.5||left<=.5?to:to/left*room)-moved*screen)/p.Scale;
+        }
+    }
+    /// <summary>The player has put it elsewhere, also when that is where it stands now by itself.</summary>
+    internal bool IsPut(EnbUiGroup group)=>group!=EnbUiGroup.ModernChat&&!placements[(int)group].IsIdentity;
+    internal double ScaleOf(EnbUiGroup group)=>group is EnbUiGroup.None or EnbUiGroup.ModernChat?1:placements[(int)group].Scale;
+    private double Most(EnbUiRect r)=>Math.Max(.5,Math.Min(Size.Width/Math.Max(1,r.Width),Size.Height/Math.Max(1,r.Height)));
     // The Modern UI chat windows place themselves (moved and sized where they stand), so the layout moves none of them.
-    internal EnbUiPlacement Placement(EnbUiGroup group)=>group==EnbUiGroup.ModernChat?EnbUiPlacement.Identity:placements[(int)group];
+    internal EnbUiPlacement Placement(EnbUiGroup group)
+    {
+        if(group==EnbUiGroup.ModernChat)return EnbUiPlacement.Identity;
+        var p=placements[(int)group];
+        return p.IsIdentity||anchors[(int)group] is not {} a?p:Larger(p,a);
+    }
     /// <summary>A place the layout editor gave an element it no longer places (the Modern UI chat panel), applied to its
     /// built-in place until the element has a place of its own.</summary>
-    internal EnbUiRect ApplyStored(EnbUiGroup group,EnbUiRect rect)=>placements[(int)group] is {IsValid:true,IsIdentity:false} placed?placed.Apply(rect,Size):rect;
+    internal EnbUiRect ApplyStored(EnbUiGroup group,EnbUiRect rect)=>HasStored(group)?placements[(int)group].Apply(rect,Size):rect;
+    internal bool HasStored(EnbUiGroup group)=>placements[(int)group] is {IsValid:true,IsIdentity:false};
     /// <summary>A panel layout option (for every profile).</summary>
     internal bool Option(string key)=>Document.Options.Contains(key);
     /// <summary>Sets a panel layout option. Keys of the form "Panel/Choice=value" are one choice among their siblings:
@@ -142,6 +206,19 @@ internal sealed class EnbUiLayoutProfiles
                 if(draft.Options[i].AsSpan().StartsWith(key.AsSpan(0,split+1),StringComparison.Ordinal))draft.Options.RemoveAt(i);
         if(on)draft.Options.Add(key);
     }
+    /// <summary>A panel layout option with a number, 0 to 1, kept in whole per cent behind its "="; 1 with none chosen.</summary>
+    internal double Level(string key)
+    {
+        foreach(var option in Document.Options)
+            if(option.StartsWith(key,StringComparison.Ordinal)&&int.TryParse(option.AsSpan(key.Length),System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int percent))return Math.Min(percent,100)/100d;
+        return 1;
+    }
+    internal void SetLevel(string key,double level)
+    {
+        int percent=(int)Math.Round(100*Math.Clamp(level,0,1));if(percent==(int)Math.Round(100*Level(key)))return;
+        string chosen=key+percent.ToString(System.Globalization.CultureInfo.InvariantCulture);SetOption(chosen,true);
+        if(percent==100)SetOption(chosen,false);
+    }
     internal EnbUiRect Apply(EnbUiGroup group,EnbUiRect rect)=>Placement(group).Apply(rect,Size);
     internal void Begin()
     {
@@ -149,11 +226,11 @@ internal sealed class EnbUiLayoutProfiles
         if(store is not null)committed=ReadStore(committed.Selected);
         else try{if(EnbNext.Installation.EnbPathCase.FileExists(path)){var latest=JsonSerializer.Deserialize<EnbUiLayoutDocument>(File.ReadAllText(EnbNext.Installation.EnbPathCase.Resolve(path)))??throw new InvalidDataException("Empty layout file.");Validate(latest);latest.Selected=committed.Selected;NormalizeSelection(latest);committed=latest;Error=null;}}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException){Error="Could not load UI profiles: "+e.Message;}
-        draft=committed.Copy();visibleGroups=0;foreach(var group in EditedGroups)visibleGroups|=1ul<<(int)group;Refresh();
+        Loosen();draft=committed.Copy();visibleGroups=0;foreach(var group in EditedGroups)visibleGroups|=1ul<<(int)group;Refresh();
     }
-    internal void Cancel(){draft=null;Error=null;Refresh();}
+    internal void Cancel(){Loosen();draft=null;Error=null;Refresh();}
     internal void Select(Guid id)
-    {RequireEdit();if(id!=Guid.Empty&&Find(draft!.Profiles,id) is null)throw new ArgumentException("Unknown profile.");draft!.Selected=id;Refresh();}
+    {RequireEdit();if(id!=Guid.Empty&&Find(draft!.Profiles,id) is null)throw new ArgumentException("Unknown profile.");draft!.Selected=id;Loosen();Refresh();}
     internal void Create(string name,bool duplicate)
     {
         RequireEdit();name=ValidateName(name);
@@ -171,6 +248,7 @@ internal sealed class EnbUiLayoutProfiles
     {
         RequireEdit();if(group==EnbUiGroup.None||!Enum.IsDefined(group)||!placement.IsValid)throw new ArgumentException("Invalid placement.");
         if(Selected is not {} p)throw new InvalidOperationException("Duplicate Default to edit it.");
+        if(!placement.IsIdentity&&anchors[(int)group] is {} a)placement=AsWithout(placement,a,placements[(int)group].Scale);
         (Docked?p.Docked:p.Space)[group]=placement;Refresh();
     }
     internal bool Save()

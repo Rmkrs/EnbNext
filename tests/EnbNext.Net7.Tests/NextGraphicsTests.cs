@@ -353,6 +353,66 @@ public sealed class NextGraphicsTests(EnbRealDriver driver)
             picture.Release();
         });
 
+    /// <summary>"Bloom strength": half of it is less light round what is bright, and the light itself stays; at none of it nothing is made for it. With and without the tone mapping.</summary>
+    [RealDriverFact]
+    public void TheBloomIsAsStrongAsThePlayerWants()
+        => driver.Run(s =>
+        {
+            foreach (bool hdr in new[] { false, true })
+            {
+                var picture = new EnbNextScenePicture(s.Gl, s.Device);
+                uint At(int strength, out uint light)
+                {
+                    picture.Options = Bloom with { Hdr = hdr, BloomStrength = strength };
+                    var window = Frame(s, picture, () => s.Rect(100, 100, 140, 140, 0.5f, White));
+                    light = window[120, 120];
+                    return window[144, 120] & 0xFF;
+                }
+
+                uint all = At(100, out uint full), half = At(50, out uint halved), little = At(5, out _), none = At(0, out uint plain);
+                Assert.True(all > half && half > little && half > all / 4 && none == 0, $"{hdr}: {all} {half} {little} {none}");
+                Assert.Equal((full, full), (halved, plain));
+                Assert.False(picture.HasBloom && !hdr);
+                Assert.Equal(all, At(100, out _));
+                Assert.True(picture.HasBloom);
+                picture.Release();
+            }
+        });
+
+    /// <summary>Round a small bright light the glow only falls, whatever the height of the picture: no dots and no rings in it.</summary>
+    [RealDriverTheory]
+    [InlineData(640, 480)]
+    [InlineData(1920, 1080)]
+    [InlineData(2560, 1440)]
+    [InlineData(3840, 2160)]
+    public unsafe void TheGlowOfASmallLightFallsEvenly(int width, int height)
+        => driver.Run(s =>
+        {
+            var gl = s.Gl;
+            var target = new EnbNext.Rendering.OpenGL.EnbOpenGlScannerFramebuffer();
+            var bloom = new EnbNext.Rendering.OpenGL.EnbOpenGlBloom();
+            int picture = bloom.BeginScene(gl, target, 0, width, height, false, out _), x = width / 8 * 4, y = height / 8 * 4;
+            gl.Viewport(0, 0, width, height);
+            gl.ClearColor(0f, 0f, 0f, 1f);
+            gl.Clear(0x4000);
+            gl.Enable(0x0C11);
+            gl.Scissor(x, y, 4, 4);
+            gl.ClearColor(1f, 1f, 1f, 1f);
+            gl.Clear(0x4000);
+            gl.Disable(0x0C11);
+            Assert.Null(bloom.CompleteScene(gl, picture, width, height, true));
+            gl.BindFramebuffer(0x8D40, picture);
+            var row = new byte[width * 4];
+            fixed (byte* p = row) gl.ReadPixels(0, y + 2, width, 1, 0x1908, 0x1401, p);
+            s.CheckErrors("the glow");
+            var light = Enumerable.Range(0, 4 * 16 * height / 480).Select(i => row[(x + 2 + i) * 4]).ToArray();
+            Assert.True(light[6] > 0, string.Join(' ', light));
+            for (int i = 1; i < light.Length; i++) Assert.True(light[i] <= light[i - 1], $"at {i}: " + string.Join(' ', light));
+            bloom.Reset(gl);
+            target.Deinitialize(gl);
+            gl.BindFramebuffer(0x8D40, 0);
+        });
+
     private static byte[] Assemble(string text)
     {
         byte[] bytes = Encoding.ASCII.GetBytes(text);

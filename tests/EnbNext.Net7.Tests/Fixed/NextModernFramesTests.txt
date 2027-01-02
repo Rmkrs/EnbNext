@@ -3574,8 +3574,9 @@
 > "no connection"
   EnbOwnButtons 838.316,703.579 161.684x40.421
   frame Info 838.316,703.579 161.684x40.421 by 1.011
-  picture 15x15 #73613318e642 861.132,706.184 15x15
-  picture 15x15 #64e2079c5769 881.342,706.184 15x15
+  picture 15x15 #73613318e642 840.921,706.184 15x15
+  picture 15x15 #64e2079c5769 861.132,706.184 15x15
+  picture 15x15 #cc8a195ef83b 881.342,706.184 15x15
   picture 15x15 #44a6e0475e7d 901.553,706.184 15x15
   picture 15x15 #7b64c50dca55 921.763,706.184 15x15
   picture 15x15 #ce442857d211 941.974,706.184 15x15
@@ -3589,8 +3590,9 @@
   picture 15x15 #58892cf8dd06 941.974,726.395 15x15
   picture 15x15 #0327780ebbae 962.184,726.395 15x15
   picture 15x15 #bb44b3caf9a3 982.395,726.395 15x15
-  place 1/0 858.526,703.579 20.211x20.211 Utility
-  place 1/1 878.737,703.579 20.211x20.211 Utility
+  place 1/0 838.316,703.579 20.211x20.211 Utility
+  place 1/1 858.526,703.579 20.211x20.211 Utility
+  place 1/2 878.737,703.579 20.211x20.211 Utility
   place 1/3 898.947,703.579 20.211x20.211 Utility
   place 1/4 919.158,703.579 20.211x20.211 Utility
   place 1/5 939.368,703.579 20.211x20.211 Utility
@@ -3604,48 +3606,48 @@
   place 1/13 939.368,723.789 20.211x20.211 Utility
   place 1/15 959.579,723.789 20.211x20.211 Utility
   place 1/16 979.789,723.789 20.211x20.211 Utility
-- 16
+- 17
 > "Net7ConnectionSample { LatencyMilliseconds = , LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }"
-  =32
-- 16
+  =34
+- 17
 > "Net7ConnectionSample { LatencyMilliseconds = 120, LatencyAgeMilliseconds = 3000, PendingMilliseconds = , LastReceivedAgeMilliseconds = 10, BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }"
   =2
-  picture 15x15 #2300c1eab2b3 861.132,706.184 15x15
-  =29
-- 16
+  picture 15x15 #2300c1eab2b3 840.921,706.184 15x15
+  =31
+- 17
 > "Net7ConnectionSample { LatencyMilliseconds = 500, LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }"
   =2
-  picture 15x15 #614360f48985 861.132,706.184 15x15
-  =29
-- 16
-* "Net7ConnectionSample { LatencyMilliseconds = 900, LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 32 #dd0e1bf809f5
-- 16
-* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 2500, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 32 #f08f877992f9
-- 16
-* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 6000, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 32 #dd0e1bf809f5
-- 16
-* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 40000, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 32 #a1d7fa06a1c3
-- 16
-* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = Gate, AwaitedMilliseconds = 21000, ServerAnswersWhileAwaiting = True }" 32 #dd0e1bf809f5
-- 16
-* "a second" 32 #cd9d676a3a75
-- 16
-* "no second later" 32 #cd9d676a3a75
-- 16
-* "nothing more came" 32 #cd9d676a3a75
-- 16
-* "more" 32 #cd9d676a3a75
-- 16
-* "another connection" 32 #cd9d676a3a75
-- 16
-* "gone" 32 #cd9d676a3a75
-- 16
-* "nothing measured" 32 #cd9d676a3a75
-- 16
-* "frames" 32 #cd9d676a3a75
-- 16
-* "both" 32 #cd9d676a3a75
-- 16
+  picture 15x15 #614360f48985 840.921,706.184 15x15
+  =31
+- 17
+* "Net7ConnectionSample { LatencyMilliseconds = 900, LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 34 #c98c4dacc0ec
+- 17
+* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 2500, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 34 #83a59f0ac10f
+- 17
+* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 6000, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 34 #c98c4dacc0ec
+- 17
+* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = 40000, LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = None, AwaitedMilliseconds = 0, ServerAnswersWhileAwaiting =  }" 34 #8e7321c9a9cb
+- 17
+* "Net7ConnectionSample { LatencyMilliseconds = 100, LatencyAgeMilliseconds = 0, PendingMilliseconds = , LastReceivedAgeMilliseconds = , BytesReceived = 1000, BytesSent = 100, Awaited = Gate, AwaitedMilliseconds = 21000, ServerAnswersWhileAwaiting = True }" 34 #c98c4dacc0ec
+- 17
+* "a second" 34 #9340dc6b8249
+- 17
+* "no second later" 34 #9340dc6b8249
+- 17
+* "nothing more came" 34 #9340dc6b8249
+- 17
+* "more" 34 #9340dc6b8249
+- 17
+* "another connection" 34 #9340dc6b8249
+- 17
+* "gone" 34 #9340dc6b8249
+- 17
+* "nothing measured" 34 #9340dc6b8249
+- 17
+* "frames" 34 #9340dc6b8249
+- 17
+* "both" 34 #9340dc6b8249
+- 17
 == TheNamesStandBesideTheBars
 --
 > "as it is made"
@@ -4747,9 +4749,10 @@
 == TheSmallButtonsStandInTheCorner
 --
 > "False False False"
-  EnbOwnButtons 1230.921,848.191 331.579x23.684
-  frame Info 1230.921,848.191 331.579x23.684 by 1.184
-  picture 17x17 #fd75744511d3 1234.263,851.533 17x17
+  EnbOwnButtons 1207.237,848.191 355.263x23.684
+  frame Info 1207.237,848.191 355.263x23.684 by 1.184
+  picture 17x17 #fd75744511d3 1210.579,851.533 17x17
+  picture 17x17 #b4e22c21d812 1234.263,851.533 17x17
   picture 17x17 #dd86d252af33 1257.947,851.533 17x17
   picture 17x17 #2e7fdf8ef135 1281.632,851.533 17x17
   picture 17x17 #cf0fc67f5bc6 1305.316,851.533 17x17
@@ -4763,7 +4766,8 @@
   picture 17x17 #208a00e0bf85 1494.789,851.533 17x17
   picture 17x17 #2135e212086f 1518.474,851.533 17x17
   picture 17x17 #9c91706be605 1542.158,851.533 17x17
-  place 1/1 1230.921,848.191 23.684x23.684 Utility
+  place 1/1 1207.237,848.191 23.684x23.684 Utility
+  place 1/2 1230.921,848.191 23.684x23.684 Utility
   place 1/3 1254.605,848.191 23.684x23.684 Utility
   place 1/4 1278.289,848.191 23.684x23.684 Utility
   place 1/5 1301.974,848.191 23.684x23.684 Utility
@@ -4777,14 +4781,15 @@
   place 1/13 1491.447,848.191 23.684x23.684 Utility
   place 1/15 1515.132,848.191 23.684x23.684 Utility
   place 1/16 1538.816,848.191 23.684x23.684 Utility
-- 15
+- 16
 > "False False False lines 1"
-  =30
-- 15
+  =32
+- 16
 > "False False False upright 1"
-  EnbOwnButtons 1538.816,540.296 23.684x331.579
-  frame Info 1538.816,540.296 23.684x331.579 by 1.184
-  picture 17x17 #fd75744511d3 1542.158,543.638 17x17
+  EnbOwnButtons 1538.816,516.612 23.684x355.263
+  frame Info 1538.816,516.612 23.684x355.263 by 1.184
+  picture 17x17 #fd75744511d3 1542.158,519.954 17x17
+  picture 17x17 #b4e22c21d812 1542.158,543.638 17x17
   picture 17x17 #dd86d252af33 1542.158,567.322 17x17
   picture 17x17 #2e7fdf8ef135 1542.158,591.007 17x17
   picture 17x17 #cf0fc67f5bc6 1542.158,614.691 17x17
@@ -4798,7 +4803,8 @@
   picture 17x17 #208a00e0bf85 1542.158,804.164 17x17
   picture 17x17 #2135e212086f 1542.158,827.849 17x17
   =1
-  place 1/1 1538.816,540.296 23.684x23.684 Utility
+  place 1/1 1538.816,516.612 23.684x23.684 Utility
+  place 1/2 1538.816,540.296 23.684x23.684 Utility
   place 1/3 1538.816,563.98 23.684x23.684 Utility
   place 1/4 1538.816,587.664 23.684x23.684 Utility
   place 1/5 1538.816,611.349 23.684x23.684 Utility
@@ -4812,17 +4818,18 @@
   place 1/13 1538.816,800.822 23.684x23.684 Utility
   place 1/15 1538.816,824.507 23.684x23.684 Utility
   =1
-- 15
+- 16
 > "False False False lines 2"
-  EnbOwnButtons 1396.711,824.507 165.789x47.368
-  frame Info 1396.711,824.507 165.789x47.368 by 1.184
+  EnbOwnButtons 1373.026,824.507 189.474x47.368
+  frame Info 1373.026,824.507 189.474x47.368 by 1.184
   picture 17x17 #fd75744511d3 1400.053,827.849 17x17
-  picture 17x17 #dd86d252af33 1423.737,827.849 17x17
-  picture 17x17 #2e7fdf8ef135 1447.421,827.849 17x17
-  picture 17x17 #cf0fc67f5bc6 1471.105,827.849 17x17
-  picture 17x17 #7c54dc220bf7 1494.789,827.849 17x17
-  picture 17x17 #458a60fdd7f0 1518.474,827.849 17x17
-  picture 17x17 #521458ff6fdb 1542.158,827.849 17x17
+  picture 17x17 #b4e22c21d812 1423.737,827.849 17x17
+  picture 17x17 #dd86d252af33 1447.421,827.849 17x17
+  picture 17x17 #2e7fdf8ef135 1471.105,827.849 17x17
+  picture 17x17 #cf0fc67f5bc6 1494.789,827.849 17x17
+  picture 17x17 #7c54dc220bf7 1518.474,827.849 17x17
+  picture 17x17 #458a60fdd7f0 1542.158,827.849 17x17
+  picture 17x17 #521458ff6fdb 1376.368,851.533 17x17
   picture 17x17 #52f21bcc9104 1400.053,851.533 17x17
   picture 17x17 #3f5ff4ebc24d 1423.737,851.533 17x17
   picture 17x17 #4df31f2463ac 1447.421,851.533 17x17
@@ -4831,12 +4838,13 @@
   picture 17x17 #2135e212086f 1518.474,851.533 17x17
   =1
   place 1/1 1396.711,824.507 23.684x23.684 Utility
-  place 1/3 1420.395,824.507 23.684x23.684 Utility
-  place 1/4 1444.079,824.507 23.684x23.684 Utility
-  place 1/5 1467.763,824.507 23.684x23.684 Utility
-  place 1/6 1491.447,824.507 23.684x23.684 Utility
-  place 1/7 1515.132,824.507 23.684x23.684 Utility
-  place 1/8 1538.816,824.507 23.684x23.684 Utility
+  place 1/2 1420.395,824.507 23.684x23.684 Utility
+  place 1/3 1444.079,824.507 23.684x23.684 Utility
+  place 1/4 1467.763,824.507 23.684x23.684 Utility
+  place 1/5 1491.447,824.507 23.684x23.684 Utility
+  place 1/6 1515.132,824.507 23.684x23.684 Utility
+  place 1/7 1538.816,824.507 23.684x23.684 Utility
+  place 1/8 1373.026,848.191 23.684x23.684 Utility
   place 1/9 1396.711,848.191 23.684x23.684 Utility
   place 1/10 1420.395,848.191 23.684x23.684 Utility
   place 1/11 1444.079,848.191 23.684x23.684 Utility
@@ -4844,181 +4852,185 @@
   place 1/13 1491.447,848.191 23.684x23.684 Utility
   place 1/15 1515.132,848.191 23.684x23.684 Utility
   =1
-- 15
-* "False False False upright 2" 30 #139683136e3a
-- 15
-* "False False False lines 3" 30 #67020d29ceb6
-- 15
-* "False False False upright 3" 30 #8088444810ab
-- 15
-* "False False False lines 4" 30 #d5922968f88d
-- 15
-* "False False False upright 4" 30 #29b3e9931cde
-- 15
-* "False False False upright" 30 #70683497135b
-- 15
-* "False False False as at first" 30 #eb24d99eb0c1
-- 15
-* "False False False on 1" 32 #37021673efa8
 - 16
-* "False False False on 3" 32 #3f466402bf46
+* "False False False upright 2" 32 #d947aec0fe8d
 - 16
-* "False False False on 4" 32 #7115b7911758
+* "False False False lines 3" 32 #111e1d2188e9
 - 16
-* "False False False on 5" 32 #dae54939563a
+* "False False False upright 3" 32 #940b676ce3e4
 - 16
-* "False False False on 6" 32 #de7d225ee687
+* "False False False lines 4" 32 #682f099c39e9
 - 16
-* "False False False on 7" 32 #657edb4e4ad7
+* "False False False upright 4" 32 #d15e18901abc
 - 16
-* "False False False on 8" 32 #19079a912aa3
+* "False False False upright" 32 #d1c17e85531a
 - 16
-* "False False False on 9" 32 #4a0ac470876b
+* "False False False as at first" 32 #8b43df42b4ee
 - 16
-* "False False False on 10" 32 #531b9f39601c
-- 16
-* "False False False on 11" 32 #fdf57cf8991c
-- 16
-* "False False False on 12" 32 #3d61ceb5a860
-- 16
-* "False False False on 13" 32 #06574c592053
-- 16
-* "False False False on 15" 32 #a1aaf8035925
-- 16
-* "False False False on 16" 32 #7b28b85370ab
-- 16
-* "False True False" 32 #15e183998f62
-- 16
-* "False True False lines 1" 32 #15e183998f62
-- 16
-* "False True False upright 1" 32 #abdccaf5a1b2
-- 16
-* "False True False lines 2" 32 #3a2843b7fc8b
-- 16
-* "False True False upright 2" 32 #a9670ecd1aa8
-- 16
-* "False True False lines 3" 32 #3aa7a1d180d9
-- 16
-* "False True False upright 3" 32 #5530a05edcb4
-- 16
-* "False True False lines 4" 32 #4315077d3cb8
-- 16
-* "False True False upright 4" 32 #64b341476efe
-- 16
-* "False True False upright" 32 #abdccaf5a1b2
-- 16
-* "False True False as at first" 32 #15e183998f62
-- 16
-* "False True False on 1" 34 #e15a0335af35
+* "False False False on 1" 34 #6a4f298caad8
 - 17
-* "False True False on 3" 34 #6545421c5bf7
+* "False False False on 2" 34 #a1750e11fca8
 - 17
-* "False True False on 4" 34 #392b2271db72
+* "False False False on 3" 34 #75f8bb1d02e5
 - 17
-* "False True False on 5" 34 #1d161ea990b2
+* "False False False on 4" 34 #f093d52739be
 - 17
-* "False True False on 6" 34 #07a4901f206d
+* "False False False on 5" 34 #1f894e2c23dc
 - 17
-* "False True False on 7" 34 #35c1ee731ab8
+* "False False False on 6" 34 #3b3f0573c600
 - 17
-* "False True False on 8" 34 #7348be1617c7
+* "False False False on 7" 34 #7764dcd7ef78
 - 17
-* "False True False on 9" 34 #e80fe9fb308b
+* "False False False on 8" 34 #c00a9257c2f2
 - 17
-* "False True False on 10" 34 #9537d3919a6c
+* "False False False on 9" 34 #d5b843a11e41
 - 17
-* "False True False on 11" 34 #3fe4d105c074
+* "False False False on 10" 34 #966da92342f1
 - 17
-* "False True False on 12" 34 #3bcc43337bd9
+* "False False False on 11" 34 #0b354e682d77
 - 17
-* "False True False on 13" 34 #947f27c35144
+* "False False False on 12" 34 #803045dbbf54
 - 17
-* "False True False on 14" 34 #0d726073786c
+* "False False False on 13" 34 #9dc7474e3df2
 - 17
-* "False True False on 15" 34 #fe564ecd71d7
+* "False False False on 15" 34 #6aa01c022884
 - 17
-* "False True False on 16" 34 #9346e77594d2
+* "False False False on 16" 34 #870ac142274b
 - 17
-* "False False True" 32 #e41bf474d10b
-- 16
-* "False False True lines 1" 32 #e41bf474d10b
-- 16
-* "False False True upright 1" 32 #8323f4ef2522
-- 16
-* "False False True lines 2" 32 #b112bcb1904c
-- 16
-* "False False True upright 2" 32 #97a4cd3a8897
-- 16
-* "False False True lines 3" 32 #8515db2e9e42
-- 16
-* "False False True upright 3" 32 #051f4b565848
-- 16
-* "False False True lines 4" 32 #0a8d9e990cfc
-- 16
-* "False False True upright 4" 32 #2572e7701605
-- 16
-* "False False True upright" 32 #8323f4ef2522
-- 16
-* "False False True as at first" 32 #e41bf474d10b
-- 16
-* "False False True on 1" 34 #c7e8a874af0a
+* "False True False" 34 #2b6bc1644468
 - 17
-* "False False True on 3" 34 #ab51aad5fb36
+* "False True False lines 1" 34 #2b6bc1644468
 - 17
-* "False False True on 4" 34 #9760862e03d7
+* "False True False upright 1" 34 #ab3d25fe9e50
 - 17
-* "False False True on 5" 34 #5b479edbfb53
+* "False True False lines 2" 34 #fdb6103eedae
 - 17
-* "False False True on 6" 34 #701e74bf8299
+* "False True False upright 2" 34 #cd6e7e32a4c3
 - 17
-* "False False True on 7" 34 #3cc9f38c9b7a
+* "False True False lines 3" 34 #8bdc9af6d9aa
 - 17
-* "False False True on 8" 34 #c0d89f11f2f8
+* "False True False upright 3" 34 #d8d85abc002d
 - 17
-* "False False True on 9" 34 #0b73fd357728
+* "False True False lines 4" 34 #4ef481955427
 - 17
-* "False False True on 10" 34 #ea96ebee2768
+* "False True False upright 4" 34 #f4a4fb9fc3a9
 - 17
-* "False False True on 11" 34 #80f2324c85d3
+* "False True False upright" 34 #ab3d25fe9e50
 - 17
-* "False False True on 12" 34 #3cd4525deafe
+* "False True False as at first" 34 #2b6bc1644468
 - 17
-* "False False True on 13" 34 #113b3a5838c4
+* "False True False on 1" 36 #1b3124ee66da
+- 18
+* "False True False on 2" 36 #2c68e4391154
+- 18
+* "False True False on 3" 36 #9667136067ff
+- 18
+* "False True False on 4" 36 #98e9c51d98ae
+- 18
+* "False True False on 5" 36 #f36562622a26
+- 18
+* "False True False on 6" 36 #78cea5288378
+- 18
+* "False True False on 7" 36 #89069fa021a8
+- 18
+* "False True False on 8" 36 #8eb3f99af4ec
+- 18
+* "False True False on 9" 36 #eefad8a7553f
+- 18
+* "False True False on 10" 36 #9693d631122d
+- 18
+* "False True False on 11" 36 #71acf4edd134
+- 18
+* "False True False on 12" 36 #d7f5bd9ef8b1
+- 18
+* "False True False on 13" 36 #0c8814ed7bc3
+- 18
+* "False True False on 14" 36 #6a54bd957a40
+- 18
+* "False True False on 15" 36 #7108590e8b03
+- 18
+* "False True False on 16" 36 #8c1d7c1f1340
+- 18
+* "False False True" 34 #c39f9fa3e883
 - 17
-* "False False True on 15" 34 #21f4a54ecec5
+* "False False True lines 1" 34 #c39f9fa3e883
 - 17
-* "False False True on 16" 34 #2d8fad89f392
+* "False False True upright 1" 34 #ff02d4ae0133
 - 17
-* "False True True" 34 #e8c8093251de
+* "False False True lines 2" 34 #29a95e2f2d58
 - 17
-* "False True True lines 1" 34 #e8c8093251de
+* "False False True upright 2" 34 #8824f724c992
 - 17
-* "False True True upright 1" 34 #fe41224df319
+* "False False True lines 3" 34 #fb1236aa5dc3
 - 17
-* "False True True lines 2" 34 #3a1d56edcb79
+* "False False True upright 3" 34 #e368f844ddae
 - 17
-* "False True True upright 2" 34 #798521b1e15b
-* "False True True lines 3" 34 #bb7b7e4602d1
-* "False True True upright 3" 34 #06699099efce
-* "False True True lines 4" 34 #e43bc9e4f4e9
-* "False True True upright 4" 34 #b58331450662
-* "False True True upright" 34 #fe41224df319
-* "False True True as at first" 34 #e8c8093251de
-* "False True True on 1" 36 #631712f64c61
-* "False True True on 3" 36 #f25c29608489
-* "False True True on 4" 36 #645534e2dea3
-* "False True True on 5" 36 #2e2ebdbc792e
-* "False True True on 6" 36 #e5a362357401
-* "False True True on 7" 36 #e76a8d04fe88
-* "False True True on 8" 36 #e3ec43768101
-* "False True True on 9" 36 #b89cbca136a0
-* "False True True on 10" 36 #43bf09e44aa1
-* "False True True on 11" 36 #00b046440ed0
-* "False True True on 12" 36 #b86dcd3a5ede
-* "False True True on 13" 36 #62a1d55a1001
-* "False True True on 14" 36 #e7120532076c
-* "False True True on 15" 36 #6377b001175f
-* "False True True on 16" 36 #4839df6ee8b1
+* "False False True lines 4" 34 #6a4ba7f1b7de
+- 17
+* "False False True upright 4" 34 #981f8b6553f7
+- 17
+* "False False True upright" 34 #ff02d4ae0133
+- 17
+* "False False True as at first" 34 #c39f9fa3e883
+- 17
+* "False False True on 1" 36 #944e432a573b
+- 18
+* "False False True on 2" 36 #58c71e65cd19
+- 18
+* "False False True on 3" 36 #58e57357065a
+- 18
+* "False False True on 4" 36 #c60c195ffa9e
+- 18
+* "False False True on 5" 36 #2eba887f5fc5
+- 18
+* "False False True on 6" 36 #19d245752d16
+- 18
+* "False False True on 7" 36 #35cdceb47ec6
+- 18
+* "False False True on 8" 36 #94ead7ed9fa2
+- 18
+* "False False True on 9" 36 #6db37c7ff399
+- 18
+* "False False True on 10" 36 #278699cc2d45
+- 18
+* "False False True on 11" 36 #9e764385b06e
+- 18
+* "False False True on 12" 36 #8f4425884a29
+- 18
+* "False False True on 13" 36 #13561a71ada2
+- 18
+* "False False True on 15" 36 #297d27f4a1d1
+- 18
+* "False False True on 16" 36 #28335f977fd9
+- 18
+* "False True True" 36 #40bbeedb3276
+- 18
+* "False True True lines 1" 36 #40bbeedb3276
+* "False True True upright 1" 36 #81a98568473f
+* "False True True lines 2" 36 #d1d7a0de621c
+* "False True True upright 2" 36 #6d33a4021a82
+* "False True True lines 3" 36 #b5aed5f80747
+* "False True True upright 3" 36 #d0094da98bc1
+* "False True True lines 4" 36 #93d086e9a31a
+* "False True True upright 4" 36 #4d2d056c9e6b
+* "False True True upright" 36 #81a98568473f
+* "False True True as at first" 36 #40bbeedb3276
+* "False True True on 1" 38 #35070927f385
+* "False True True on 2" 38 #bcae2bfd05e4
+* "False True True on 3" 38 #2ccc89f1df07
+* "False True True on 4" 38 #82a1083fe15f
+* "False True True on 5" 38 #944632ee37dd
+* "False True True on 6" 38 #62394b4d9409
+* "False True True on 7" 38 #afdb95e11125
+* "False True True on 8" 38 #f6b1d9a38932
+* "False True True on 9" 38 #f808c913ebbf
+* "False True True on 10" 38 #cb3d94924e8a
+* "False True True on 11" 38 #dec879f24108
+* "False True True on 12" 38 #498a3dd446eb
+* "False True True on 13" 38 #eb03f58c185b
+* "False True True on 14" 38 #edc4839a5c30
+* "False True True on 15" 38 #77a8281ba220
+* "False True True on 16" 38 #9ef568eebf83
 * "True False False" 32 #8b43df42b4ee
 * "True False False lines 1" 32 #8b43df42b4ee
 * "True False False upright 1" 32 #d1c17e85531a
@@ -5125,12 +5137,13 @@
 * "True True True on 14" 38 #edc4839a5c30
 * "True True True on 15" 38 #77a8281ba220
 * "True True True on 16" 38 #9ef568eebf83
-- 128 more #ff9a94c427b0
+- 132 more #4794c3e4da6e
 --
 > "False False False"
-  EnbOwnButtons 1312.982,904.737 353.684x25.263
-  frame Info 1312.982,904.737 353.684x25.263 by 1.263
-  picture 27x27 #da107da68808 1316.614,908.368 18x18
+  EnbOwnButtons 1287.719,904.737 378.947x25.263
+  frame Info 1287.719,904.737 378.947x25.263 by 1.263
+  picture 27x27 #da107da68808 1291.351,908.368 18x18
+  picture 27x27 #350993fce756 1316.614,908.368 18x18
   picture 27x27 #fd53d6d8e352 1341.877,908.368 18x18
   picture 27x27 #0db8de0cb0fc 1367.14,908.368 18x18
   picture 27x27 #fb70844b8aac 1392.404,908.368 18x18
@@ -5144,7 +5157,8 @@
   picture 27x27 #01cc5f9c6b29 1594.509,908.368 18x18
   picture 27x27 #feff61013818 1619.772,908.368 18x18
   picture 27x27 #9922975ec624 1645.035,908.368 18x18
-  place 1/1 1312.982,904.737 25.263x25.263 Utility
+  place 1/1 1287.719,904.737 25.263x25.263 Utility
+  place 1/2 1312.982,904.737 25.263x25.263 Utility
   place 1/3 1338.246,904.737 25.263x25.263 Utility
   place 1/4 1363.509,904.737 25.263x25.263 Utility
   place 1/5 1388.772,904.737 25.263x25.263 Utility
@@ -5158,14 +5172,15 @@
   place 1/13 1590.877,904.737 25.263x25.263 Utility
   place 1/15 1616.14,904.737 25.263x25.263 Utility
   place 1/16 1641.404,904.737 25.263x25.263 Utility
-- 15
+- 16
 > "False False False lines 1"
-  =30
-- 15
+  =32
+- 16
 > "False False False upright 1"
-  EnbOwnButtons 1641.404,576.316 25.263x353.684
-  frame Info 1641.404,576.316 25.263x353.684 by 1.263
-  picture 27x27 #da107da68808 1645.035,579.947 18x18
+  EnbOwnButtons 1641.404,551.053 25.263x378.947
+  frame Info 1641.404,551.053 25.263x378.947 by 1.263
+  picture 27x27 #da107da68808 1645.035,554.684 18x18
+  picture 27x27 #350993fce756 1645.035,579.947 18x18
   picture 27x27 #fd53d6d8e352 1645.035,605.211 18x18
   picture 27x27 #0db8de0cb0fc 1645.035,630.474 18x18
   picture 27x27 #fb70844b8aac 1645.035,655.737 18x18
@@ -5179,7 +5194,8 @@
   picture 27x27 #01cc5f9c6b29 1645.035,857.842 18x18
   picture 27x27 #feff61013818 1645.035,883.105 18x18
   =1
-  place 1/1 1641.404,576.316 25.263x25.263 Utility
+  place 1/1 1641.404,551.053 25.263x25.263 Utility
+  place 1/2 1641.404,576.316 25.263x25.263 Utility
   place 1/3 1641.404,601.579 25.263x25.263 Utility
   place 1/4 1641.404,626.842 25.263x25.263 Utility
   place 1/5 1641.404,652.105 25.263x25.263 Utility
@@ -5193,17 +5209,18 @@
   place 1/13 1641.404,854.211 25.263x25.263 Utility
   place 1/15 1641.404,879.474 25.263x25.263 Utility
   =1
-- 15
+- 16
 > "False False False lines 2"
-  EnbOwnButtons 1489.825,879.474 176.842x50.526
-  frame Info 1489.825,879.474 176.842x50.526 by 1.263
+  EnbOwnButtons 1464.561,879.474 202.105x50.526
+  frame Info 1464.561,879.474 202.105x50.526 by 1.263
   picture 27x27 #da107da68808 1493.456,883.105 18x18
-  picture 27x27 #fd53d6d8e352 1518.719,883.105 18x18
-  picture 27x27 #0db8de0cb0fc 1543.982,883.105 18x18
-  picture 27x27 #fb70844b8aac 1569.246,883.105 18x18
-  picture 27x27 #466307aea6ae 1594.509,883.105 18x18
-  picture 27x27 #c9f5345ad162 1619.772,883.105 18x18
-  picture 27x27 #810f1627f22a 1645.035,883.105 18x18
+  picture 27x27 #350993fce756 1518.719,883.105 18x18
+  picture 27x27 #fd53d6d8e352 1543.982,883.105 18x18
+  picture 27x27 #0db8de0cb0fc 1569.246,883.105 18x18
+  picture 27x27 #fb70844b8aac 1594.509,883.105 18x18
+  picture 27x27 #466307aea6ae 1619.772,883.105 18x18
+  picture 27x27 #c9f5345ad162 1645.035,883.105 18x18
+  picture 27x27 #810f1627f22a 1468.193,908.368 18x18
   picture 27x27 #ba57687a2d7d 1493.456,908.368 18x18
   picture 27x27 #3397ea31b347 1518.719,908.368 18x18
   picture 27x27 #96e528849879 1543.982,908.368 18x18
@@ -5212,12 +5229,13 @@
   picture 27x27 #feff61013818 1619.772,908.368 18x18
   =1
   place 1/1 1489.825,879.474 25.263x25.263 Utility
-  place 1/3 1515.088,879.474 25.263x25.263 Utility
-  place 1/4 1540.351,879.474 25.263x25.263 Utility
-  place 1/5 1565.614,879.474 25.263x25.263 Utility
-  place 1/6 1590.877,879.474 25.263x25.263 Utility
-  place 1/7 1616.14,879.474 25.263x25.263 Utility
-  place 1/8 1641.404,879.474 25.263x25.263 Utility
+  place 1/2 1515.088,879.474 25.263x25.263 Utility
+  place 1/3 1540.351,879.474 25.263x25.263 Utility
+  place 1/4 1565.614,879.474 25.263x25.263 Utility
+  place 1/5 1590.877,879.474 25.263x25.263 Utility
+  place 1/6 1616.14,879.474 25.263x25.263 Utility
+  place 1/7 1641.404,879.474 25.263x25.263 Utility
+  place 1/8 1464.561,904.737 25.263x25.263 Utility
   place 1/9 1489.825,904.737 25.263x25.263 Utility
   place 1/10 1515.088,904.737 25.263x25.263 Utility
   place 1/11 1540.351,904.737 25.263x25.263 Utility
@@ -5225,181 +5243,185 @@
   place 1/13 1590.877,904.737 25.263x25.263 Utility
   place 1/15 1616.14,904.737 25.263x25.263 Utility
   =1
-- 15
-* "False False False upright 2" 30 #818ae7f67a3d
-- 15
-* "False False False lines 3" 30 #5fc32ede525e
-- 15
-* "False False False upright 3" 30 #38ecba4d3408
-- 15
-* "False False False lines 4" 30 #7e5caf1c5a01
-- 15
-* "False False False upright 4" 30 #e584e4478c2f
-- 15
-* "False False False upright" 30 #8becb0756bb2
-- 15
-* "False False False as at first" 30 #897f9dde69a5
-- 15
-* "False False False on 1" 32 #ff02903868af
 - 16
-* "False False False on 3" 32 #4ca35f5d2f89
+* "False False False upright 2" 32 #6e4acb43121f
 - 16
-* "False False False on 4" 32 #ba9ddd641c64
+* "False False False lines 3" 32 #0080bca84445
 - 16
-* "False False False on 5" 32 #9d8ffae340c0
+* "False False False upright 3" 32 #62c8d26c20d9
 - 16
-* "False False False on 6" 32 #ce4f66bddd77
+* "False False False lines 4" 32 #912051f12d99
 - 16
-* "False False False on 7" 32 #c4f47eb0e2a2
+* "False False False upright 4" 32 #2417d778ee13
 - 16
-* "False False False on 8" 32 #bbae17d9fc48
+* "False False False upright" 32 #f98a6ef053cc
 - 16
-* "False False False on 9" 32 #eb9da4991acf
+* "False False False as at first" 32 #1875830e2dc4
 - 16
-* "False False False on 10" 32 #d4dce388ee0d
-- 16
-* "False False False on 11" 32 #ae949634b52b
-- 16
-* "False False False on 12" 32 #1b4348a555a4
-- 16
-* "False False False on 13" 32 #cf7642420239
-- 16
-* "False False False on 15" 32 #d2460d9301e4
-- 16
-* "False False False on 16" 32 #d7559632b5dc
-- 16
-* "False True False" 32 #a7140db04457
-- 16
-* "False True False lines 1" 32 #a7140db04457
-- 16
-* "False True False upright 1" 32 #27a4879e5143
-- 16
-* "False True False lines 2" 32 #2fe8c435825f
-- 16
-* "False True False upright 2" 32 #8e725550bed2
-- 16
-* "False True False lines 3" 32 #9654d1192984
-- 16
-* "False True False upright 3" 32 #245a3a92d58a
-- 16
-* "False True False lines 4" 32 #0e4890438793
-- 16
-* "False True False upright 4" 32 #9254e0b6c8aa
-- 16
-* "False True False upright" 32 #27a4879e5143
-- 16
-* "False True False as at first" 32 #a7140db04457
-- 16
-* "False True False on 1" 34 #c3692a4ffb70
+* "False False False on 1" 34 #7c3f0f363db3
 - 17
-* "False True False on 3" 34 #a4674848ad00
+* "False False False on 2" 34 #9c3dad068487
 - 17
-* "False True False on 4" 34 #f5f917e07cca
+* "False False False on 3" 34 #d2385c1902ae
 - 17
-* "False True False on 5" 34 #bfa1e8344421
+* "False False False on 4" 34 #1f2bae53c817
 - 17
-* "False True False on 6" 34 #ef8a4ad81b7c
+* "False False False on 5" 34 #644e158bdc35
 - 17
-* "False True False on 7" 34 #b811238149f3
+* "False False False on 6" 34 #6bfddc09ea32
 - 17
-* "False True False on 8" 34 #1665ef4da925
+* "False False False on 7" 34 #1aecfd86e2ae
 - 17
-* "False True False on 9" 34 #e0064f5da6c3
+* "False False False on 8" 34 #bae42784203a
 - 17
-* "False True False on 10" 34 #44d3e2a95215
+* "False False False on 9" 34 #eee8936b9fb1
 - 17
-* "False True False on 11" 34 #a756e1d0c9cd
+* "False False False on 10" 34 #d883485c63ba
 - 17
-* "False True False on 12" 34 #ba7e4bcff3f1
+* "False False False on 11" 34 #7bd20965d059
 - 17
-* "False True False on 13" 34 #bff7a620c932
+* "False False False on 12" 34 #bde71eb8d4bb
 - 17
-* "False True False on 14" 34 #40f3a6f5fb80
+* "False False False on 13" 34 #db0ed944aa72
 - 17
-* "False True False on 15" 34 #1fd2713fe7c8
+* "False False False on 15" 34 #4ad9190d4f60
 - 17
-* "False True False on 16" 34 #f70a6c7ed6bd
+* "False False False on 16" 34 #b8d0d8426f43
 - 17
-* "False False True" 32 #15f6eff1ab2c
-- 16
-* "False False True lines 1" 32 #15f6eff1ab2c
-- 16
-* "False False True upright 1" 32 #bcddfe7f0150
-- 16
-* "False False True lines 2" 32 #b91b2775a3b9
-- 16
-* "False False True upright 2" 32 #63aaa6dd44af
-- 16
-* "False False True lines 3" 32 #abdfaa94fdf2
-- 16
-* "False False True upright 3" 32 #5de4ee1a994f
-- 16
-* "False False True lines 4" 32 #496bc02ba108
-- 16
-* "False False True upright 4" 32 #d36a438dd6bc
-- 16
-* "False False True upright" 32 #bcddfe7f0150
-- 16
-* "False False True as at first" 32 #15f6eff1ab2c
-- 16
-* "False False True on 1" 34 #bfd28e85c058
+* "False True False" 34 #c58e939fc6bf
 - 17
-* "False False True on 3" 34 #23ab351e5960
+* "False True False lines 1" 34 #c58e939fc6bf
 - 17
-* "False False True on 4" 34 #379553ce4578
+* "False True False upright 1" 34 #8d4a266b5eee
 - 17
-* "False False True on 5" 34 #c9d38189d0c8
+* "False True False lines 2" 34 #bcdb041927ab
 - 17
-* "False False True on 6" 34 #aec2e9f67da6
+* "False True False upright 2" 34 #37edc6c1d706
 - 17
-* "False False True on 7" 34 #86295ca4350d
+* "False True False lines 3" 34 #92119686ce03
 - 17
-* "False False True on 8" 34 #f1d8525c3b65
+* "False True False upright 3" 34 #9394f00cf324
 - 17
-* "False False True on 9" 34 #5b30ba3c701f
+* "False True False lines 4" 34 #58b89c621bea
 - 17
-* "False False True on 10" 34 #67dc5fe37fd5
+* "False True False upright 4" 34 #97fead309a5a
 - 17
-* "False False True on 11" 34 #2a00674e782d
+* "False True False upright" 34 #8d4a266b5eee
 - 17
-* "False False True on 12" 34 #c992dab0ae1e
+* "False True False as at first" 34 #c58e939fc6bf
 - 17
-* "False False True on 13" 34 #31af67b43c2e
+* "False True False on 1" 36 #45cc59c16db8
+- 18
+* "False True False on 2" 36 #ce1b34712392
+- 18
+* "False True False on 3" 36 #d78773fd1a19
+- 18
+* "False True False on 4" 36 #e2a0296f3dd0
+- 18
+* "False True False on 5" 36 #20e1267fbb3b
+- 18
+* "False True False on 6" 36 #f9d984249a85
+- 18
+* "False True False on 7" 36 #ec646e6acccd
+- 18
+* "False True False on 8" 36 #c950aa29d113
+- 18
+* "False True False on 9" 36 #498cfcc81311
+- 18
+* "False True False on 10" 36 #8ab03b848598
+- 18
+* "False True False on 11" 36 #aebcb1dfa416
+- 18
+* "False True False on 12" 36 #25af07c5305f
+- 18
+* "False True False on 13" 36 #ff9100c9d0e9
+- 18
+* "False True False on 14" 36 #0cac64ee357c
+- 18
+* "False True False on 15" 36 #4ad2bd9b8f6b
+- 18
+* "False True False on 16" 36 #7917699a0c52
+- 18
+* "False False True" 34 #8c6e864e28da
 - 17
-* "False False True on 15" 34 #2d10a88111cf
+* "False False True lines 1" 34 #8c6e864e28da
 - 17
-* "False False True on 16" 34 #435460324d54
+* "False False True upright 1" 34 #467d5ffa20c2
 - 17
-* "False True True" 34 #bfb78f855292
+* "False False True lines 2" 34 #d8ff470e631b
 - 17
-* "False True True lines 1" 34 #bfb78f855292
+* "False False True upright 2" 34 #b15e4e199482
 - 17
-* "False True True upright 1" 34 #ad5ba34cc066
+* "False False True lines 3" 34 #d7b4b2552127
 - 17
-* "False True True lines 2" 34 #682c722018c2
+* "False False True upright 3" 34 #ca28f3eb8054
 - 17
-* "False True True upright 2" 34 #aad754d0a3ee
-* "False True True lines 3" 34 #a83e3083087a
-* "False True True upright 3" 34 #5212510b2eff
-* "False True True lines 4" 34 #84294b06965a
-* "False True True upright 4" 34 #d82652ae6920
-* "False True True upright" 34 #ad5ba34cc066
-* "False True True as at first" 34 #bfb78f855292
-* "False True True on 1" 36 #fafec1803d83
-* "False True True on 3" 36 #2018785c7b34
-* "False True True on 4" 36 #5f48181ded13
-* "False True True on 5" 36 #9bc986bda8ca
-* "False True True on 6" 36 #cce43a6674c1
-* "False True True on 7" 36 #2f5ed92b92fc
-* "False True True on 8" 36 #a9d13b367cf4
-* "False True True on 9" 36 #e65aed4d6fb7
-* "False True True on 10" 36 #0d42513ab1d8
-* "False True True on 11" 36 #1444c531f50c
-* "False True True on 12" 36 #83ce29e4ab28
-* "False True True on 13" 36 #0c04380a0349
-* "False True True on 14" 36 #ef8f1df92fb2
-* "False True True on 15" 36 #822fb6e7b30c
-* "False True True on 16" 36 #3c6d25a221a5
+* "False False True lines 4" 34 #a3d6cf7104a2
+- 17
+* "False False True upright 4" 34 #8fa8624952af
+- 17
+* "False False True upright" 34 #467d5ffa20c2
+- 17
+* "False False True as at first" 34 #8c6e864e28da
+- 17
+* "False False True on 1" 36 #6a2dc9420874
+- 18
+* "False False True on 2" 36 #02a4afe86347
+- 18
+* "False False True on 3" 36 #0671434f3cc8
+- 18
+* "False False True on 4" 36 #d92add2b8a72
+- 18
+* "False False True on 5" 36 #bcdba3ad9eb2
+- 18
+* "False False True on 6" 36 #61fde23a20a4
+- 18
+* "False False True on 7" 36 #95ac29074828
+- 18
+* "False False True on 8" 36 #997323f63683
+- 18
+* "False False True on 9" 36 #d7823ec2ad4e
+- 18
+* "False False True on 10" 36 #75f33a0d5eaf
+- 18
+* "False False True on 11" 36 #00c1017382dd
+- 18
+* "False False True on 12" 36 #9e134679b273
+- 18
+* "False False True on 13" 36 #63e8a1d2cd51
+- 18
+* "False False True on 15" 36 #b240572d35ff
+- 18
+* "False False True on 16" 36 #6b079050d846
+- 18
+* "False True True" 36 #0929455499d2
+- 18
+* "False True True lines 1" 36 #0929455499d2
+* "False True True upright 1" 36 #ac1df3e679dc
+* "False True True lines 2" 36 #3269b24b455a
+* "False True True upright 2" 36 #dc2db08fff22
+* "False True True lines 3" 36 #373f6f5e3c41
+* "False True True upright 3" 36 #847dd22254e7
+* "False True True lines 4" 36 #40fbde1fd440
+* "False True True upright 4" 36 #1f6967c7d735
+* "False True True upright" 36 #ac1df3e679dc
+* "False True True as at first" 36 #0929455499d2
+* "False True True on 1" 38 #43dbdf569934
+* "False True True on 2" 38 #2c8243f43701
+* "False True True on 3" 38 #ae21b1fde634
+* "False True True on 4" 38 #24290ae61e31
+* "False True True on 5" 38 #83698321230b
+* "False True True on 6" 38 #0b0d13e26bf9
+* "False True True on 7" 38 #7c50e0fcdab3
+* "False True True on 8" 38 #8b8852f3f4ba
+* "False True True on 9" 38 #dffbda923cf6
+* "False True True on 10" 38 #bd740b179fe9
+* "False True True on 11" 38 #3ccaac951e73
+* "False True True on 12" 38 #6da16ed222c4
+* "False True True on 13" 38 #3d8d5e503560
+* "False True True on 14" 38 #5878e3273471
+* "False True True on 15" 38 #1c3db2027a6b
+* "False True True on 16" 38 #65afa4d87aa9
 * "True False False" 32 #1875830e2dc4
 * "True False False lines 1" 32 #1875830e2dc4
 * "True False False upright 1" 32 #f98a6ef053cc
@@ -5506,18 +5528,19 @@
 * "True True True on 14" 38 #5878e3273471
 * "True True True on 15" 38 #1c3db2027a6b
 * "True True True on 16" 38 #65afa4d87aa9
-- 128 more #ff9a94c427b0
+- 132 more #4794c3e4da6e
 --
 > "False False False"
-  EnbOwnButtons 858.526,703.579 141.474x40.421
-  frame Info 858.526,703.579 141.474x40.421 by 1.011
+  EnbOwnButtons 838.316,703.579 161.684x40.421
+  frame Info 838.316,703.579 161.684x40.421 by 1.011
   picture 15x15 #64e2079c5769 861.132,706.184 15x15
-  picture 15x15 #44a6e0475e7d 881.342,706.184 15x15
-  picture 15x15 #7b64c50dca55 901.553,706.184 15x15
-  picture 15x15 #ce442857d211 921.763,706.184 15x15
-  picture 15x15 #c529b6383c08 941.974,706.184 15x15
-  picture 15x15 #209d9e0fd503 962.184,706.184 15x15
-  picture 15x15 #cf13d2d882e0 982.395,706.184 15x15
+  picture 15x15 #cc8a195ef83b 881.342,706.184 15x15
+  picture 15x15 #44a6e0475e7d 901.553,706.184 15x15
+  picture 15x15 #7b64c50dca55 921.763,706.184 15x15
+  picture 15x15 #ce442857d211 941.974,706.184 15x15
+  picture 15x15 #c529b6383c08 962.184,706.184 15x15
+  picture 15x15 #209d9e0fd503 982.395,706.184 15x15
+  picture 15x15 #cf13d2d882e0 840.921,726.395 15x15
   picture 15x15 #6214bcf4a919 861.132,726.395 15x15
   picture 15x15 #645acefbd8d9 881.342,726.395 15x15
   picture 15x15 #9dbee5043bcc 901.553,726.395 15x15
@@ -5526,12 +5549,13 @@
   picture 15x15 #0327780ebbae 962.184,726.395 15x15
   picture 15x15 #bb44b3caf9a3 982.395,726.395 15x15
   place 1/1 858.526,703.579 20.211x20.211 Utility
-  place 1/3 878.737,703.579 20.211x20.211 Utility
-  place 1/4 898.947,703.579 20.211x20.211 Utility
-  place 1/5 919.158,703.579 20.211x20.211 Utility
-  place 1/6 939.368,703.579 20.211x20.211 Utility
-  place 1/7 959.579,703.579 20.211x20.211 Utility
-  place 1/8 979.789,703.579 20.211x20.211 Utility
+  place 1/2 878.737,703.579 20.211x20.211 Utility
+  place 1/3 898.947,703.579 20.211x20.211 Utility
+  place 1/4 919.158,703.579 20.211x20.211 Utility
+  place 1/5 939.368,703.579 20.211x20.211 Utility
+  place 1/6 959.579,703.579 20.211x20.211 Utility
+  place 1/7 979.789,703.579 20.211x20.211 Utility
+  place 1/8 838.316,723.789 20.211x20.211 Utility
   place 1/9 858.526,723.789 20.211x20.211 Utility
   place 1/10 878.737,723.789 20.211x20.211 Utility
   place 1/11 898.947,723.789 20.211x20.211 Utility
@@ -5539,31 +5563,32 @@
   place 1/13 939.368,723.789 20.211x20.211 Utility
   place 1/15 959.579,723.789 20.211x20.211 Utility
   place 1/16 979.789,723.789 20.211x20.211 Utility
-- 15
+- 16
 > "False False False lines 1"
-  EnbOwnButtons 717.053,723.789 282.947x20.211
-  frame Info 717.053,723.789 282.947x20.211 by 1.011
-  picture 15x15 #64e2079c5769 719.658,726.395 15x15
+  EnbOwnButtons 696.842,723.789 303.158x20.211
+  frame Info 696.842,723.789 303.158x20.211 by 1.011
+  picture 15x15 #64e2079c5769 699.447,726.395 15x15
+  picture 15x15 #cc8a195ef83b 719.658,726.395 15x15
   picture 15x15 #44a6e0475e7d 739.868,726.395 15x15
   picture 15x15 #7b64c50dca55 760.079,726.395 15x15
   picture 15x15 #ce442857d211 780.289,726.395 15x15
   picture 15x15 #c529b6383c08 800.5,726.395 15x15
   picture 15x15 #209d9e0fd503 820.711,726.395 15x15
-  picture 15x15 #cf13d2d882e0 840.921,726.395 15x15
-  =7
-  place 1/1 717.053,723.789 20.211x20.211 Utility
+  =8
+  place 1/1 696.842,723.789 20.211x20.211 Utility
+  place 1/2 717.053,723.789 20.211x20.211 Utility
   place 1/3 737.263,723.789 20.211x20.211 Utility
   place 1/4 757.474,723.789 20.211x20.211 Utility
   place 1/5 777.684,723.789 20.211x20.211 Utility
   place 1/6 797.895,723.789 20.211x20.211 Utility
   place 1/7 818.105,723.789 20.211x20.211 Utility
-  place 1/8 838.316,723.789 20.211x20.211 Utility
-  =7
-- 15
+  =8
+- 16
 > "False False False upright 1"
-  EnbOwnButtons 979.789,461.053 20.211x282.947
-  frame Info 979.789,461.053 20.211x282.947 by 1.011
-  picture 15x15 #64e2079c5769 982.395,463.658 15x15
+  EnbOwnButtons 979.789,440.842 20.211x303.158
+  frame Info 979.789,440.842 20.211x303.158 by 1.011
+  picture 15x15 #64e2079c5769 982.395,443.447 15x15
+  picture 15x15 #cc8a195ef83b 982.395,463.658 15x15
   picture 15x15 #44a6e0475e7d 982.395,483.868 15x15
   picture 15x15 #7b64c50dca55 982.395,504.079 15x15
   picture 15x15 #ce442857d211 982.395,524.289 15x15
@@ -5577,7 +5602,8 @@
   picture 15x15 #58892cf8dd06 982.395,685.974 15x15
   picture 15x15 #0327780ebbae 982.395,706.184 15x15
   =1
-  place 1/1 979.789,461.053 20.211x20.211 Utility
+  place 1/1 979.789,440.842 20.211x20.211 Utility
+  place 1/2 979.789,461.053 20.211x20.211 Utility
   place 1/3 979.789,481.263 20.211x20.211 Utility
   place 1/4 979.789,501.474 20.211x20.211 Utility
   place 1/5 979.789,521.684 20.211x20.211 Utility
@@ -5591,17 +5617,18 @@
   place 1/13 979.789,683.368 20.211x20.211 Utility
   place 1/15 979.789,703.579 20.211x20.211 Utility
   =1
-- 15
+- 16
 > "False False False lines 2"
-  EnbOwnButtons 858.526,703.579 141.474x40.421
-  frame Info 858.526,703.579 141.474x40.421 by 1.011
+  EnbOwnButtons 838.316,703.579 161.684x40.421
+  frame Info 838.316,703.579 161.684x40.421 by 1.011
   picture 15x15 #64e2079c5769 861.132,706.184 15x15
-  picture 15x15 #44a6e0475e7d 881.342,706.184 15x15
-  picture 15x15 #7b64c50dca55 901.553,706.184 15x15
-  picture 15x15 #ce442857d211 921.763,706.184 15x15
-  picture 15x15 #c529b6383c08 941.974,706.184 15x15
-  picture 15x15 #209d9e0fd503 962.184,706.184 15x15
-  picture 15x15 #cf13d2d882e0 982.395,706.184 15x15
+  picture 15x15 #cc8a195ef83b 881.342,706.184 15x15
+  picture 15x15 #44a6e0475e7d 901.553,706.184 15x15
+  picture 15x15 #7b64c50dca55 921.763,706.184 15x15
+  picture 15x15 #ce442857d211 941.974,706.184 15x15
+  picture 15x15 #c529b6383c08 962.184,706.184 15x15
+  picture 15x15 #209d9e0fd503 982.395,706.184 15x15
+  picture 15x15 #cf13d2d882e0 840.921,726.395 15x15
   picture 15x15 #6214bcf4a919 861.132,726.395 15x15
   picture 15x15 #645acefbd8d9 881.342,726.395 15x15
   picture 15x15 #9dbee5043bcc 901.553,726.395 15x15
@@ -5610,12 +5637,13 @@
   picture 15x15 #0327780ebbae 962.184,726.395 15x15
   =1
   place 1/1 858.526,703.579 20.211x20.211 Utility
-  place 1/3 878.737,703.579 20.211x20.211 Utility
-  place 1/4 898.947,703.579 20.211x20.211 Utility
-  place 1/5 919.158,703.579 20.211x20.211 Utility
-  place 1/6 939.368,703.579 20.211x20.211 Utility
-  place 1/7 959.579,703.579 20.211x20.211 Utility
-  place 1/8 979.789,703.579 20.211x20.211 Utility
+  place 1/2 878.737,703.579 20.211x20.211 Utility
+  place 1/3 898.947,703.579 20.211x20.211 Utility
+  place 1/4 919.158,703.579 20.211x20.211 Utility
+  place 1/5 939.368,703.579 20.211x20.211 Utility
+  place 1/6 959.579,703.579 20.211x20.211 Utility
+  place 1/7 979.789,703.579 20.211x20.211 Utility
+  place 1/8 838.316,723.789 20.211x20.211 Utility
   place 1/9 858.526,723.789 20.211x20.211 Utility
   place 1/10 878.737,723.789 20.211x20.211 Utility
   place 1/11 898.947,723.789 20.211x20.211 Utility
@@ -5623,181 +5651,185 @@
   place 1/13 939.368,723.789 20.211x20.211 Utility
   place 1/15 959.579,723.789 20.211x20.211 Utility
   =1
-- 15
-* "False False False upright 2" 30 #ce2bbc273e2d
-- 15
-* "False False False lines 3" 30 #7a1c8701e08a
-- 15
-* "False False False upright 3" 30 #16a04cba04bd
-- 15
-* "False False False lines 4" 30 #09b537ac8588
-- 15
-* "False False False upright 4" 30 #991dc9c4de9f
-- 15
-* "False False False upright" 30 #ce2bbc273e2d
-- 15
-* "False False False as at first" 30 #104fdd0def82
-- 15
-* "False False False on 1" 32 #2f8f891af81f
 - 16
-* "False False False on 3" 32 #31bd43f59f5d
+* "False False False upright 2" 32 #41cea2ecdcc0
 - 16
-* "False False False on 4" 32 #bf3a1815ec56
+* "False False False lines 3" 32 #833e07152d61
 - 16
-* "False False False on 5" 32 #57ddf108fd31
+* "False False False upright 3" 32 #7c03a3e84037
 - 16
-* "False False False on 6" 32 #a54f31bd2e11
+* "False False False lines 4" 32 #8994e2f144b9
 - 16
-* "False False False on 7" 32 #8025eeb67bae
+* "False False False upright 4" 32 #670b019ac82a
 - 16
-* "False False False on 8" 32 #137a83b0def9
+* "False False False upright" 32 #41cea2ecdcc0
 - 16
-* "False False False on 9" 32 #92b9f3b18d71
+* "False False False as at first" 32 #cefd80cf3c61
 - 16
-* "False False False on 10" 32 #a7171ba10613
-- 16
-* "False False False on 11" 32 #eaedd11ae68d
-- 16
-* "False False False on 12" 32 #a91b5da06b15
-- 16
-* "False False False on 13" 32 #d23af8f1c5a5
-- 16
-* "False False False on 15" 32 #236c5487e111
-- 16
-* "False False False on 16" 32 #474e2a024b4c
-- 16
-* "False True False" 32 #b6d78aba765f
-- 16
-* "False True False lines 1" 32 #d223c316a7df
-- 16
-* "False True False upright 1" 32 #34198cd5938d
-- 16
-* "False True False lines 2" 32 #b6d78aba765f
-- 16
-* "False True False upright 2" 32 #3dab322e3b98
-- 16
-* "False True False lines 3" 32 #4fbc87b210ab
-- 16
-* "False True False upright 3" 32 #816550016870
-- 16
-* "False True False lines 4" 32 #d6040f049419
-- 16
-* "False True False upright 4" 32 #d99b692fc96b
-- 16
-* "False True False upright" 32 #3dab322e3b98
-- 16
-* "False True False as at first" 32 #b6d78aba765f
-- 16
-* "False True False on 1" 34 #8893b67a7aae
+* "False False False on 1" 34 #cc7bfc527c41
 - 17
-* "False True False on 3" 34 #bcc15209b364
+* "False False False on 2" 34 #a9f4fe1175bb
 - 17
-* "False True False on 4" 34 #2c30420a543b
+* "False False False on 3" 34 #998258a99569
 - 17
-* "False True False on 5" 34 #69514259a077
+* "False False False on 4" 34 #3698eb1fafd3
 - 17
-* "False True False on 6" 34 #62b29439cd8a
+* "False False False on 5" 34 #ee14e4079519
 - 17
-* "False True False on 7" 34 #e85ac29359ff
+* "False False False on 6" 34 #016db5b471a8
 - 17
-* "False True False on 8" 34 #5a08d17a90de
+* "False False False on 7" 34 #4aed73cde332
 - 17
-* "False True False on 9" 34 #828c5807d8f6
+* "False False False on 8" 34 #b3c2220f9ee6
 - 17
-* "False True False on 10" 34 #1f0914e062fe
+* "False False False on 9" 34 #1f854c18c048
 - 17
-* "False True False on 11" 34 #c1e08d533990
+* "False False False on 10" 34 #800b8dc2a145
 - 17
-* "False True False on 12" 34 #4265645ba25d
+* "False False False on 11" 34 #5c1aaeb140b8
 - 17
-* "False True False on 13" 34 #269c406683ac
+* "False False False on 12" 34 #b421d6bb40df
 - 17
-* "False True False on 14" 34 #ea2bb5b78bb4
+* "False False False on 13" 34 #220d0d65f93c
 - 17
-* "False True False on 15" 34 #275f13207089
+* "False False False on 15" 34 #2ccfe19cf29f
 - 17
-* "False True False on 16" 34 #419104b488ee
+* "False False False on 16" 34 #6dd3cae1f2c3
 - 17
-* "False False True" 32 #cd9d676a3a75
-- 16
-* "False False True lines 1" 32 #dfaf32b451e7
-- 16
-* "False False True upright 1" 32 #a7d88b4210f7
-- 16
-* "False False True lines 2" 32 #cd9d676a3a75
-- 16
-* "False False True upright 2" 32 #963320d6df86
-- 16
-* "False False True lines 3" 32 #61a2f1981292
-- 16
-* "False False True upright 3" 32 #167f683b0b53
-- 16
-* "False False True lines 4" 32 #b7ae51e93c16
-- 16
-* "False False True upright 4" 32 #15b410abb4bf
-- 16
-* "False False True upright" 32 #963320d6df86
-- 16
-* "False False True as at first" 32 #cd9d676a3a75
-- 16
-* "False False True on 1" 34 #a940c2236eb9
+* "False True False" 34 #195caca1177c
 - 17
-* "False False True on 3" 34 #755ecac71ae3
+* "False True False lines 1" 34 #c1b330dd33a5
 - 17
-* "False False True on 4" 34 #709f27b2bf0a
+* "False True False upright 1" 34 #595e98a449de
 - 17
-* "False False True on 5" 34 #a3c9d47fc7c1
+* "False True False lines 2" 34 #195caca1177c
 - 17
-* "False False True on 6" 34 #4832d7e5bdad
+* "False True False upright 2" 34 #80e876fd4df0
 - 17
-* "False False True on 7" 34 #7c557df36aaa
+* "False True False lines 3" 34 #ca33118218ac
 - 17
-* "False False True on 8" 34 #0308493023b2
+* "False True False upright 3" 34 #01cdf9b7b10b
 - 17
-* "False False True on 9" 34 #7ae9669300f6
+* "False True False lines 4" 34 #92ab9959d4f4
 - 17
-* "False False True on 10" 34 #6e2389a5db50
+* "False True False upright 4" 34 #71d8e8084ee7
 - 17
-* "False False True on 11" 34 #ed986ea3ecec
+* "False True False upright" 34 #80e876fd4df0
 - 17
-* "False False True on 12" 34 #099e19a09049
+* "False True False as at first" 34 #195caca1177c
 - 17
-* "False False True on 13" 34 #3db65fe37ed8
+* "False True False on 1" 36 #7822c7e58acd
+- 18
+* "False True False on 2" 36 #4b7520ba145f
+- 18
+* "False True False on 3" 36 #20a6d37eef77
+- 18
+* "False True False on 4" 36 #60e2de7aaab8
+- 18
+* "False True False on 5" 36 #a475dd68fbe8
+- 18
+* "False True False on 6" 36 #da4a13f99281
+- 18
+* "False True False on 7" 36 #2267321707b7
+- 18
+* "False True False on 8" 36 #c145c8f01ae0
+- 18
+* "False True False on 9" 36 #70b60e79a700
+- 18
+* "False True False on 10" 36 #d7da1a43f6d2
+- 18
+* "False True False on 11" 36 #afb785baad15
+- 18
+* "False True False on 12" 36 #6f03c9779085
+- 18
+* "False True False on 13" 36 #be8fdd190e57
+- 18
+* "False True False on 14" 36 #19f7200d1038
+- 18
+* "False True False on 15" 36 #ec930da5d835
+- 18
+* "False True False on 16" 36 #7ba7f3b5d11d
+- 18
+* "False False True" 34 #9340dc6b8249
 - 17
-* "False False True on 15" 34 #e5e52876d4f3
+* "False False True lines 1" 34 #adff0e757c6d
 - 17
-* "False False True on 16" 34 #c1496bd22d12
+* "False False True upright 1" 34 #57db75f4ce68
 - 17
-* "False True True" 34 #23168dbab58e
+* "False False True lines 2" 34 #9340dc6b8249
 - 17
-* "False True True lines 1" 34 #313a9ee8d209
+* "False False True upright 2" 34 #7b42db962de3
 - 17
-* "False True True upright 1" 34 #c4556b8b5bc6
+* "False False True lines 3" 34 #63575a915b98
 - 17
-* "False True True lines 2" 34 #23168dbab58e
+* "False False True upright 3" 34 #5b007ad4ac32
 - 17
-* "False True True upright 2" 34 #916a5eb76695
-* "False True True lines 3" 34 #2da9a619406e
-* "False True True upright 3" 34 #2efa9fbdf1b1
-* "False True True lines 4" 34 #7bfa8997bcd5
-* "False True True upright 4" 34 #9a476e5608b7
-* "False True True upright" 34 #916a5eb76695
-* "False True True as at first" 34 #23168dbab58e
-* "False True True on 1" 36 #b63527c5a6cd
-* "False True True on 3" 36 #aefae7d91c4f
-* "False True True on 4" 36 #6221333284f1
-* "False True True on 5" 36 #7fef958905c8
-* "False True True on 6" 36 #008722076402
-* "False True True on 7" 36 #9fceddbff41d
-* "False True True on 8" 36 #452fa2fbb190
-* "False True True on 9" 36 #60ba184834e7
-* "False True True on 10" 36 #9dc5414e5aea
-* "False True True on 11" 36 #680af6510021
-* "False True True on 12" 36 #b6edc104172c
-* "False True True on 13" 36 #7fcefcccb572
-* "False True True on 14" 36 #d45918dee84d
-* "False True True on 15" 36 #39af458ffa56
-* "False True True on 16" 36 #2afc11e58999
+* "False False True lines 4" 34 #669f2779a70e
+- 17
+* "False False True upright 4" 34 #07b3479d03cd
+- 17
+* "False False True upright" 34 #7b42db962de3
+- 17
+* "False False True as at first" 34 #9340dc6b8249
+- 17
+* "False False True on 1" 36 #829c610a5215
+- 18
+* "False False True on 2" 36 #00459574a613
+- 18
+* "False False True on 3" 36 #92e76dd9af82
+- 18
+* "False False True on 4" 36 #92f3afbf4deb
+- 18
+* "False False True on 5" 36 #4bedc3b61b89
+- 18
+* "False False True on 6" 36 #15ca36b32427
+- 18
+* "False False True on 7" 36 #0f8827d71180
+- 18
+* "False False True on 8" 36 #049061af1f95
+- 18
+* "False False True on 9" 36 #fc62fd4bc559
+- 18
+* "False False True on 10" 36 #c61f048d4f61
+- 18
+* "False False True on 11" 36 #17a8bb5b00df
+- 18
+* "False False True on 12" 36 #3df2df1f5b6e
+- 18
+* "False False True on 13" 36 #89b77b0cfd89
+- 18
+* "False False True on 15" 36 #f241e9c4492b
+- 18
+* "False False True on 16" 36 #9ffd3eba9bad
+- 18
+* "False True True" 36 #f1d5b97b1fe3
+- 18
+* "False True True lines 1" 36 #b1b742ee5b48
+* "False True True upright 1" 36 #81b28bcdd027
+* "False True True lines 2" 36 #f1d5b97b1fe3
+* "False True True upright 2" 36 #4556d0a07518
+* "False True True lines 3" 36 #69115c73cd94
+* "False True True upright 3" 36 #0078772fb11b
+* "False True True lines 4" 36 #b10db52dfb6e
+* "False True True upright 4" 36 #2664d6b5fd97
+* "False True True upright" 36 #4556d0a07518
+* "False True True as at first" 36 #f1d5b97b1fe3
+* "False True True on 1" 38 #0a485651c3e5
+* "False True True on 2" 38 #fae74225ebc4
+* "False True True on 3" 38 #d4c562a14e58
+* "False True True on 4" 38 #5ae7d3b94210
+* "False True True on 5" 38 #d5fabc6e3f2a
+* "False True True on 6" 38 #5d356ced454b
+* "False True True on 7" 38 #ea383b49d931
+* "False True True on 8" 38 #50b85bd8c4d5
+* "False True True on 9" 38 #2877f12669b1
+* "False True True on 10" 38 #3c048e0fb6bc
+* "False True True on 11" 38 #8c95a899309e
+* "False True True on 12" 38 #97fa446d7df6
+* "False True True on 13" 38 #78f55c701dad
+* "False True True on 14" 38 #2e48034fa968
+* "False True True on 15" 38 #614d490f85eb
+* "False True True on 16" 38 #1b60b97c7438
 * "True False False" 32 #cefd80cf3c61
 * "True False False lines 1" 32 #d9cf310eb13d
 * "True False False upright 1" 32 #e815f05ac5a2
@@ -5904,7 +5936,7 @@
 * "True True True on 14" 38 #2e48034fa968
 * "True True True on 15" 38 #614d490f85eb
 * "True True True on 16" 38 #1b60b97c7438
-- 128 more #ff9a94c427b0
+- 132 more #4794c3e4da6e
 == TheTargetHasItsBarsItsWordsAndItsButtons
 --
 > "Drone"

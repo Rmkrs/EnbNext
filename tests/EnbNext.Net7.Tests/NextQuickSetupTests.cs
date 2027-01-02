@@ -61,7 +61,7 @@ public sealed class NextQuickSetupTests : IDisposable
         using var client = new Whole(_root, server, choices: s_mixed);
         var session = Enters(client);
         var (own, display) = (client.Own.Options, session.OwnDisplay!);
-        var graphics = new EnbEnhancedGraphicsOptions(false, true);
+        var graphics = new EnbEnhancedGraphicsOptions(false, true, BloomStrength: 40);
         display.Enhanced = graphics;
         own.Keep(own.Kept with { AutoPilot = true, Multibox = new(CombinePresence: true, EncounterPauseSeconds: 25) });
         var before = own.Kept;
@@ -84,7 +84,7 @@ public sealed class NextQuickSetupTests : IDisposable
         Assert.Equal(before.Multibox with { EnableDamageMeter = true }, own.Kept.Multibox);
         Assert.Equal(before.Discord, own.Kept.Discord);
         // Sharper textures alone: what lay ready under the better graphics does not come with them.
-        Assert.Equal(new EnbEnhancedGraphicsOptions(true, false, AnisotropicFiltering: true), display.Enhanced);
+        Assert.Equal(new EnbEnhancedGraphicsOptions(true, false, AnisotropicFiltering: true, BloomStrength: 40), display.Enhanced);
         Assert.NotNull(client.Own.Things!.Modern);
         client.Until(() => File.ReadAllText(Path.Combine(client.Folder, "startup.json")).Contains("\"IsModern\":true", StringComparison.Ordinal), "the file");
 

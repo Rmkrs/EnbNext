@@ -138,6 +138,7 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
     /// <summary>A new profile, by the mouse and the keys: Manage, New, the name, Apply, Done.</summary>
     private static void MakeProfile(Rig rig, string name)
     {
+        int held = EnbInputHandlers.KeyRepeatCount; // a page of the log that is written on behind it repeats its keys too
         rig.Click(rig.Edit.Action(10));
         Assert.True(rig.Edit.Managing);
         rig.Click(rig.Edit.Action(1));
@@ -148,7 +149,7 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
         rig.Type(name);
         Assert.Equal(name, rig.Edit.Name);
         rig.Key(SDL_Scancode.SDL_SCANCODE_RETURN, SDL_Keycode.SDLK_RETURN);
-        Assert.Equal((0, name, 0), (rig.Edit.Naming, rig.Layout.Selected?.Name, EnbInputHandlers.KeyRepeatCount));
+        Assert.Equal((0, name, held), (rig.Edit.Naming, rig.Layout.Selected?.Name, EnbInputHandlers.KeyRepeatCount));
         rig.Click(rig.Edit.Action(12));
         Assert.False(rig.Edit.Managing || rig.Layout.Locked);
     }
@@ -249,6 +250,9 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
             case "ModernMissions": person.Toggle(person.Missions); break;
             case "ModernFactions": person.Toggle(person.Factions); break;
             case "ModernCommands": panel.Choose("Commands"u8); break;
+            case "ModernLog": panel.Choose("Captain's Log"u8); break;
+            case "ModernLocal": rig.Things.Modern.Chat.Local.Toggle(); break;
+            case "ModernItems": rig.Things.Modern.Items.Toggle(); break;
             default: ((EnbPlayerWindows)rig.Session.Player1284!).Open(part == "ModernEquipment" ? EnbPlayerWindows.Equipment : EnbPlayerWindows.Cargo); break;
         }
 
@@ -271,6 +275,9 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
     [InlineData("ModernMissions")]
     [InlineData("ModernFactions")]
     [InlineData("ModernCommands")]
+    [InlineData("ModernLocal")]
+    [InlineData("ModernItems")]
+    [InlineData("ModernLog")]
     public void TheOpenWindowIsMadeLargerAndStaysSo(string name)
     {
         var part = Enum.Parse<EnbUiGroup>(name);
@@ -331,6 +338,19 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
     {
         rig.Client.Own.Options.Keep(rig.Client.Own.Options.Kept with { Quality = rig.Client.Own.Options.Kept.Quality with { FixedTooltips = true } });
         rig.Turns();
+        Assert.False(rig.Edit.Lists(EnbUiGroup.Clock) || rig.Edit.Lists(EnbUiGroup.Stopwatch));
+        rig.Client.Own.Options.Keep(rig.Client.Own.Options.Kept with { Quality = rig.Client.Own.Options.Kept.Quality with { Clock = true, Stopwatch = true } });
+        rig.Turns();
+        // The counter of frames is a part while it stands on the picture.
+        if (modern)
+        {
+            Assert.False(rig.Edit.Lists(EnbUiGroup.FrameRate));
+            rig.Client.Surface.State = EnbNext.App.EnbWindowState.FullScreen;
+            Assert.True(rig.Session.OwnCommands!.Run("/fps"u8));
+            rig.Client.Until(() => rig.Things.FrameRate.IsOpen, "the counter of frames");
+            Assert.True(rig.Edit.Lists(EnbUiGroup.FrameRate));
+        }
+
         HashSet<EnbUiGroup> reached = [];
         int beneath = 0;
         foreach (bool docked in new[] { false, true })
@@ -394,6 +414,13 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
         }
 
         rig.Dock(false);
+        if (modern)
+        {
+            Assert.True(rig.Session.OwnCommands!.Run("/fps"u8));
+            rig.Turns();
+            Assert.False(rig.Edit.Lists(EnbUiGroup.FrameRate));
+        }
+
         output.WriteLine(string.Join(" ", reached));
         if (modern) Assert.Superset(EnbUiLayoutEditor.Windows.ToHashSet(), reached);
         Assert.True(beneath > 0);
@@ -421,15 +448,18 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
             int Count(EnbOwnWindow window, int part) => window.Hits.Count(h => h.Part == part);
             Assert.Equal((5, 1, 1, 1), (Count(screen.Group, EnbOwnGroup.Member), Count(screen.Target, EnbOwnUnit.Hull), Count(screen.Target, EnbOwnUnit.Skill), Count(screen.Target, EnbOwnUnit.Interrupt)));
             Assert.Equal(15, Count(screen.Player, EnbOwnUnit.Buff));
-            EnbOwnWindow[] all = [things.Modern.Hold, things.Modern.Equipment, things.Modern.Chat.Person.Skills, things.Modern.Chat.Person.Missions, things.Modern.Chat.Person.Factions, things.Modern.Chat.Commands];
-            EnbUiGroup[] parts = [EnbUiGroup.ModernInventory, EnbUiGroup.ModernEquipment, EnbUiGroup.ModernSkills, EnbUiGroup.ModernMissions, EnbUiGroup.ModernFactions, EnbUiGroup.ModernCommands];
+            EnbOwnWindow[] all = [things.Modern.Hold, things.Modern.Equipment, things.Modern.Chat.Person.Skills, things.Modern.Chat.Person.Missions, things.Modern.Chat.Person.Factions, things.Modern.Chat.Commands, things.Modern.Chat.Local, things.Modern.Items, things.Modern.Music, things.Modern.Chat.Social.Log];
+            EnbUiGroup[] parts = [EnbUiGroup.ModernInventory, EnbUiGroup.ModernEquipment, EnbUiGroup.ModernSkills, EnbUiGroup.ModernMissions, EnbUiGroup.ModernFactions, EnbUiGroup.ModernCommands, EnbUiGroup.ModernLocal, EnbUiGroup.ModernItems, EnbUiGroup.ModernMusic, EnbUiGroup.ModernLog];
             foreach (var part in parts) rig.Layout.Toggle(part);
             rig.Turns();
             Assert.All(all, static w => Assert.True(w.IsOpen, w.Name));
-            Assert.False(windows.Cargo9C!.Open7C || windows.Equipment98!.Open7C || things.Modern.Chat.Person.Skills.IsWanted);
-            rig.Layout.Toggle(parts[0]);
+            Assert.False(windows.Cargo9C!.Open7C || windows.Equipment98!.Open7C || things.Modern.Chat.Person.Skills.IsWanted || things.Modern.Chat.Local.Wanted || things.Modern.Chat.Social.Log.Page is not null);
+            foreach (int i in new[] { 0, 6, 7, 8, 9 }) rig.Layout.Toggle(parts[i]);
             rig.Turns();
-            Assert.False(all[0].IsOpen);
+            foreach (int i in new[] { 0, 6, 7, 8, 9 }) Assert.False(all[i].IsOpen, all[i].Name);
+            foreach (int i in new[] { 6, 7, 8, 9 }) rig.Layout.Toggle(parts[i]);
+            rig.Turns();
+            Assert.All(all[6..], static w => Assert.True(w.IsOpen, w.Name));
             rig.Key(SDL_Scancode.SDL_SCANCODE_ESCAPE, SDL_Keycode.SDLK_ESCAPE);
             Assert.False(rig.Window.IsOpen);
             Assert.All(all, static w => Assert.False(w.IsOpen, w.Name));
@@ -455,6 +485,108 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
         Assert.False(rig.Window.IsOpen || things.Characters.IsOpen || damage.IsOpen);
     });
 
+    /// <summary>The player's own frame without the portrait: the option reaches it, and Edit mode finds, moves and scales it as it is seen.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheFrameWithoutThePortraitIsMovedAsItIsSeen() => With(true, rig =>
+    {
+        var player = rig.Things.Modern!.Screen.Player;
+        var options = rig.Client.Own.Options;
+        double with = player.Bounds.Width;
+        options.Keep(options.Kept with { Quality = options.Kept.Quality with { OwnPortrait = false } });
+        rig.Turns();
+        Assert.False(player.ShowsPortrait);
+        var bounds = player.Bounds;
+        Assert.InRange(bounds.Width, 1, with - 50);
+        Assert.True(rig.Window.Begin());
+        rig.Turns();
+        Assert.Equal(bounds.X, rig.Edit.Groups.Single(static g => g.Key == EnbUiGroup.PlayerFrame).Value.X, 3);
+        MakeProfile(rig, "mine");
+        EnbUiPlacement at = new(.1, -.2, 1.5);
+        rig.Layout.Set(EnbUiGroup.PlayerFrame, at);
+        rig.Click(rig.Edit.Action(4));
+        var seen = at.Apply(bounds, rig.Layout.Size);
+        Assert.True(player.Contains(new(seen.X + 4, seen.Center.Y)));
+        Assert.False(player.Contains(new(seen.X - 4, seen.Center.Y)));
+    });
+
+    /// <summary>Local that the player has open stays open when Edit mode hides it there and when Edit mode ends.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void LocalStaysAsThePlayerWantsIt() => With(true, rig =>
+    {
+        var local = (EnbOwnLocal)OpenOne(rig, "ModernLocal");
+        Assert.True(rig.Window.Begin());
+        rig.Turns();
+        Assert.True(local.IsOpen && rig.Layout.Visible(EnbUiGroup.ModernLocal));
+        rig.Layout.Toggle(EnbUiGroup.ModernLocal);
+        rig.Turns();
+        Assert.True(local is { IsOpen: true, Wanted: true });
+        rig.Key(SDL_Scancode.SDL_SCANCODE_ESCAPE, SDL_Keycode.SDLK_ESCAPE);
+        Assert.True(!rig.Window.IsOpen && local is { IsOpen: true, Wanted: true });
+        local.Close();
+        rig.Turns();
+        Assert.False(local.IsOpen || local.Wanted);
+    });
+
+    /// <summary>Chosen in the list of the action bar: the engine stands between its halves, is no part of its own and goes with the bar; the other choices take it back.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheEngineIsPutInTheMiddle() => With(true, rig =>
+    {
+        var screen = rig.Things.Modern!.Screen;
+        EnbUiRect[] Slots() => [.. screen.Bar.Hits.OrderBy(static h => h.Index).Select(static h => h.Bounds)];
+        double Warp() => screen.Engine.Hits.Single(static h => h.Part == EnbOwnEngine.Warp).Bounds.Center.X;
+        Assert.True(rig.Window.Begin());
+        rig.Turns();
+        var (slots, engine) = (Slots(), screen.Engine.Bounds);
+        Assert.True(engine.Right < slots[0].X && rig.Edit.Elements.Contains(EnbUiGroup.Engine));
+        void Choose(string label)
+        {
+            if (rig.Edit.OptionsOpen != EnbUiGroup.ActionBar) rig.Click(rig.Edit.OptionsAction(EnbUiGroup.ActionBar));
+            rig.Click(rig.Edit.OptionRows().Single(o => o.Label == label).Row);
+        }
+
+        if (rig.Edit.PanelsOpen) rig.Click(rig.Edit.Action(19));
+        // Its tooltip says when there is no room for it, and only then.
+        string Said(EnbUiSize size)
+        {
+            rig.Layout.SetContext(false, size);
+            rig.Edit.Move(rig.Edit.OptionRows().Single(static o => o.Label == "Engine in the middle, twelve slots").Row.Center);
+            return rig.Edit.Tip() ?? "";
+        }
+
+        var full = rig.Layout.Size;
+        rig.Click(rig.Edit.OptionsAction(EnbUiGroup.ActionBar));
+        Assert.EndsWith("There is no room for it on this screen.", Said(new(853, 480)));
+        string room = Said(full);
+        Assert.StartsWith("Slots 1-6, the engine, then A1-A6.\nThe engine is moved and scaled with the bar.", room);
+        Assert.DoesNotContain("room", room);
+        Choose("Engine in the middle, twelve slots");
+        var halves = Slots();
+        Assert.True(Warp() > halves[5].Right && Warp() < halves[6].X);
+        Assert.False(rig.Edit.Elements.Contains(EnbUiGroup.Engine));
+        Assert.DoesNotContain(rig.Edit.Groups, static g => g.Key == EnbUiGroup.Engine);
+        var whole = rig.Edit.Groups.Single(static g => g.Key == EnbUiGroup.ActionBar).Value;
+        Assert.Equal(screen.Engine.Bounds.Y, whole.Y, 3);
+        // The original's: three, the engine, three.
+        Choose("Engine in the middle, six slots");
+        Assert.Equal(8, Slots().Length);
+        EnbUiRect[] six = [.. screen.Bar.Hits.Where(static h => h.Part == EnbOwnActionBar.Shortcut).Select(static h => h.Bounds)];
+        Assert.True(six.Length == 6 && Warp() > six[2].Right && Warp() < six[3].X);
+        Assert.False(rig.Edit.Elements.Contains(EnbUiGroup.Engine) || rig.Layout.Option(EnbOwnHud.TwoHalves));
+        Assert.Equal(screen.Bar.Hits.Min(static h => h.Bounds.X), rig.Edit.Groups.Single(static g => g.Key == EnbUiGroup.ActionBar).Value.X, 3);
+        Choose("One row of twelve");
+        Assert.True(Warp() < Slots()[0].X && Slots()[6].X - Slots()[5].Right < 10 && rig.Edit.Elements.Contains(EnbUiGroup.Engine));
+        Choose("Engine in the middle, twelve slots");
+        Assert.Equal(halves, Slots());
+        rig.Click(rig.Edit.Action(4));
+        Assert.False(rig.Window.IsOpen);
+        Assert.Equal(halves, Slots());
+        Assert.True(new EnbUiLayoutProfiles(FileOf(rig)).Option(EnbOwnHud.TwoHalves));
+        Assert.True(rig.Window.Begin());
+        rig.Turns();
+        Choose("Engine in the middle, twelve slots");
+        Assert.Equal((slots[0], engine), (Slots()[0], screen.Engine.Bounds));
+    });
+
     /// <summary>The windows of retail that are open are found where they are seen, and not the client's own that Next has one for.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void WhatIsOpenIsWhereItIsSeen() => With(false, rig =>
@@ -469,7 +601,7 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
         // The place that stands for one that is closed is about where it is when it is open.
         void Near(EnbUiGroup part, double by = 24)
         {
-            var (there, usual) = (Seen()[part], EnbOwnLayoutEditor.Usual(part, rig.Layout.Size, 1));
+            var (there, usual) = (Seen()[part], EnbOwnLayoutEditor.Usual(part, rig.Layout.Size, 1, EnbOwnDesk.ZoomOf(rig.Layout.Size, 1, null)));
             Assert.True(Math.Abs(there.X - usual.X) < by && Math.Abs(there.Y - usual.Y) < by && Math.Abs(there.Right - usual.Right) < by && Math.Abs(there.Bottom - usual.Bottom) < by, $"{part} {there} {usual}");
         }
 
@@ -560,6 +692,35 @@ public sealed unsafe class NextLayoutEditorTests(ITestOutputHelper output) : IDi
         Choose(EnbUiGroup.TargetFrame, "Buttons 150%");
         Choose(EnbUiGroup.TargetFrame, "Buttons 200%");
         Assert.True(rig.Layout.Option(EnbModernMeasures.VerbSizeOption + "200") && !rig.Layout.Option(EnbModernMeasures.VerbSizeOption + "150"));
+
+        // The background of the small buttons, with the slider in their list: seen at once.
+        var buttons = rig.Things.Modern!.Screen.Buttons;
+        float Solid() => buttons.Elements.OfType<EnbOwnFrame>().First().Opacity;
+        if (rig.Edit.OptionsOpen != EnbUiGroup.Utility) rig.Click(rig.Edit.OptionsAction(EnbUiGroup.Utility));
+        var line = rig.Edit.OptionRows().Single(static r => r.Label == "Background").Row;
+        var track = rig.Edit.SliderIn(line);
+        Assert.Equal(1f, Solid());
+        rig.Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, track.Center);
+        Assert.Equal("How solid this bar's background is. Applies to every profile.", rig.Edit.Tip());
+        rig.Send(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN, track.Center);
+        rig.Turns();
+        Assert.Equal(.5f, Solid(), .011f);
+        rig.Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, new(track.X - 40, track.Center.Y + 60)); // beyond its end
+        rig.Turns();
+        Assert.Equal((0f, 0d), (Solid(), rig.Layout.Level(EnbModernMeasures.MicroBackgroundOption)));
+        rig.Send(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP, new(track.X - 40, track.Center.Y));
+        rig.Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, track.Center);
+        rig.Turns();
+        Assert.Equal(0f, Solid()); // he has let go
+        rig.Things.Desk.Grounds.SetAll(.8);
+        rig.Turns();
+        Assert.Equal(0f, Solid());
+        rig.Layout.SetLevel(EnbModernMeasures.MicroBackgroundOption, .3);
+        rig.Layout.SetLevel(EnbModernMeasures.MicroBackgroundOption, .35);
+        Assert.Equal(["Utility/Background=35"], rig.Layout.Document.Options.Where(static o => o.StartsWith("Utility/Background", StringComparison.Ordinal)));
+        rig.Layout.SetLevel(EnbModernMeasures.MicroBackgroundOption, 1);
+        Assert.DoesNotContain(rig.Layout.Document.Options, static o => o.StartsWith("Utility/Background", StringComparison.Ordinal));
+        rig.Layout.SetLevel(EnbModernMeasures.MicroBackgroundOption, .35);
 
         // Another program comes to the front while he drags.
         rig.Send(SDL_EventType.SDL_EVENT_MOUSE_MOTION, new(now.Center.X, now.Bottom - 8));

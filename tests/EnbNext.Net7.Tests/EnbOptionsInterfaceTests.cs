@@ -264,6 +264,14 @@ public sealed unsafe class EnbOptionsInterfaceTests : IDisposable
         s.Rig.Said.Clear();
     });
 
+    /// <summary>The wheel belongs to the slider on whose line the mouse is.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void EachSliderOfTheFontsHasItsWheel() => WithFonts(2, s =>
+    {
+        var page = FontPage(s);
+        NextOptionsTests.EachHasItsWheel([.. Enumerable.Range(0, EnbOptionFontsWindow.Sliders).Select(i => page.Slider(i)!)]);
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void SixtyRoundsOfTheFontsLeaveNothing() => WithFonts(2, s =>
     {

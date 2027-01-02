@@ -18,15 +18,18 @@ public sealed class NextMultiboxFollowTests
     {
         private readonly string _folder = Path.Combine(Path.GetTempPath(), "enbnext-multibox-" + Guid.NewGuid().ToString("N"));
         public string Folder => _folder;
-        public readonly Seat[] Seats = [new(), new("Ann", 8), new("Bo", 10)];
+        public readonly Seat[] Seats;
         public readonly List<string> Pressed = [];
         private readonly Stopwatch _clock = Stopwatch.StartNew();
         public Seat Leader => Seats[0];
 
-        public Table()
+        /// <summary>With as many others as it says, five at most.</summary>
+        public Table(int others = 2)
         {
-            uint[] ids = [NextOwnWorld.Player, Ann, Bo];
-            for (int i = 0; i < 3; i++)
+            string[] names = ["Ann", "Bo", "Cy", "Dan", "Eve"];
+            Seats = [new(), .. names.Take(others).Select(static (name, i) => new Seat(name, 8 + 2 * (uint)i))];
+            uint[] ids = [NextOwnWorld.Player, .. Enumerable.Range(0, others).Select(static i => Ann + (uint)i)];
+            for (int i = 0; i < Seats.Length; i++)
             {
                 var seat = Seats[i];
                 var client = seat.World.Client;
@@ -46,13 +49,13 @@ public sealed class NextMultiboxFollowTests
                 seat.World.TakeSent();
             }
             foreach (var seat in Seats) seat.Box.Bus = new(_folder, seat.Box.Capture()!);
-            Until(() => Seats.All(static s => s.Box.Bus!.Peers.Length == 2));
+            Until(() => Seats.All(s => s.Box.Bus!.Peers.Length == others));
         }
 
         public void Dispose()
         {
             foreach (var seat in Seats) seat.Box.Bus?.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(30));
-            for (int i = 2; i >= 0; i--) Seats[i].Dispose();
+            for (int i = Seats.Length - 1; i >= 0; i--) Seats[i].Dispose();
             try { Directory.Delete(_folder, true); }
             catch (IOException) { }
         }
@@ -216,7 +219,7 @@ public sealed class NextMultiboxFollowTests
             Table.Answer(seat, Base);
         }
         IEnbOwnDeeds his = t.Leader.Box;
-        Assert.False(his.Holds(Rock, verb) || his.Holds(Base, EnbVerbs.Gate) || t.Leader.Box.IsLeadingIn);
+        Assert.False(his.Holds(Rock, verb) || his.Holds(Base, EnbVerbs.Register) || t.Leader.Box.IsLeadingIn);
         Assert.True(his.Holds(Base, verb));
         t.Until(() => t.Pressed.Count == 1);
         Assert.True(his.Holds(Base, verb));                 // he presses again: it does not begin anew

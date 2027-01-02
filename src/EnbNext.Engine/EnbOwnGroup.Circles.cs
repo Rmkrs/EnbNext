@@ -66,18 +66,24 @@ internal sealed unsafe partial class EnbOwnGroup
     {
         if (_circles == 0 || _all[i].Id == 0 || OtherOf(_others, _all[i].Id) is not { } other || Desk.Models["tsi01a_short", "BTTN_0_00"] is not { } button) return;
         Group = EnbUiGroup.None;
-        double across = Desk.Size.Width / 640, down = Desk.Size.Height / 480;
         var placed = _placed.Apply(Up(box), Desk.Size);
-        var row = new EnbUiRect(placed.X / across, placed.Y / down, placed.Width / across, placed.Height / down);
-        if (_retailHigh > row.Height) row = new(row.X, row.Center.Y - _retailHigh / 2, row.Width, _retailHigh);
         for (int c = 0; c < _circles; c++)
         {
-            var r = CircleAt(row, _circles, c, row.Center.X < 320, Desk.Size);
+            var r = CircleBeside(placed, _circles, c);
             var one = Bound(other, c);
             PutCircle(this, Desk, _icons, button, r, one, other.Here, other.Here && Hover == (Circle, i * Most + c), false);
             Place(Circle, i * Most + c, r, !other.Here ? _away.Of(other) : one is null ? "Right-click to choose a shortcut slot." : one.Tooltip);
         }
         Group = Part;
+    }
+
+    /// <summary>Where one of so many circles stands beside a row that lies there on the screen.</summary>
+    internal EnbUiRect CircleBeside(EnbUiRect placed, int circles, int c)
+    {
+        double across = Desk.Size.Width / 640, down = Desk.Size.Height / 480;
+        var row = new EnbUiRect(placed.X / across, placed.Y / down, placed.Width / across, placed.Height / down);
+        if (_retailHigh > row.Height) row = new(row.X, row.Center.Y - _retailHigh / 2, row.Width, _retailHigh);
+        return CircleAt(row, circles, c, row.Center.X < 320, Desk.Size);
     }
 
     /// <summary>Where one of so many circles stands beside a row (a place on a screen of 640 x 480): in one line, or in two from the seventh on.</summary>

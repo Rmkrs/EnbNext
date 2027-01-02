@@ -22,7 +22,7 @@ internal sealed partial class NextMultibox : IEnbOwnFarHarvests
             for (int i = 0; i < items.Length; i++)
             {
                 var item = harvest.Items[i];
-                items[i] = new(item.Slot, item.TemplateId, item.Name, (int)item.Category, (int)item.Subcategory, (int)item.ItemType, item.Level, item.Icon, item.Count);
+                items[i] = new(item.Slot, item.TemplateId, item.Name, (int)item.Category, (int)item.Subcategory, (int)item.ItemType, item.Level, item.Icon, item.Count, item.Fits);
             }
             var shown = new EnbOwnFarHarvest(peer.Name, harvest.Open!.Value, items);
             _far = (harvest, peer.Instance, shown);
@@ -43,13 +43,20 @@ internal sealed partial class NextMultibox : IEnbOwnFarHarvests
         for (int i = 0; i < there.Count; i++)
         {
             var harvest = _of[i] = there[i].Harvest;
-            _pilots[i] = new(there[i].Instance, there[i].Name, harvest!.Verb, harvest.TechLevel, harvest.Contents);
+            _pilots[i] = new(there[i].Instance, there[i].Name, harvest!.Verb, harvest.TechLevel, harvest.Contents, harvest.HasRoom);
         }
 
         return _pilots;
     }
 
     void IEnbOwnFarHarvests.Prospect(EnbOwnFarPilot pilot, uint target) => AskToProspect(pilot.Client, target);
+    void IEnbOwnFarHarvests.ProspectAgain(EnbOwnFarPilot pilot, uint target) => AskToProspectAgain(pilot.Client, target);
+
+    bool IEnbOwnFarHarvests.IsHeld(uint target)
+    {
+        foreach (var peer in _own) if (Shares(peer) && peer.Harvest!.Holds == target) return true;
+        return false;
+    }
 
     // Only for what is shown now: the asteroid behind an older one may be another.
     void IEnbOwnFarHarvests.Take(EnbOwnFarHarvest harvest, int slot)

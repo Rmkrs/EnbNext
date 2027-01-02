@@ -74,7 +74,7 @@
 * "row 0, after 25, here 123456789 7 True" 43 #e9b47ff50b3c
 * "row 0, after 8, here 12345689 6 True" 43 #2e61ac96dfaf
 * "row 0, after 35, here 123456589 7 True" 43 #366d706ebf0a
-* "row 0, after D, here 123456589 7 True" 44 #7abc5e6cb99b
+* "row 0, after D, here 123456589 7 True" 46 #7e72e3d07a8b
 - "row 0"
 - ["a text of 17 #83fbb11648ca"]
 - null
@@ -94,7 +94,7 @@
 * "row 1, after 38, here 7886589 3 False" 43 #ccbae9a441d8
 * "row 1, after 23, here 7886589 7 False" 43 #19a333838a5c
 * "row 1, after 39, here 78865899 8 False" 43 #bc45ec86a952
-* "row 1, after 9, here 78865899 8 False" 44 #0c780843d557
+* "row 1, after 9, here 78865899 8 False" 46 #8463c87e3d14
 - "a text of 5 #96e305115008"
 - ["a text of 16 #389425f37258"]
 - null
@@ -105,7 +105,7 @@
 * "row 2" 43 #dc41f95895d3
 * "row 2, after 8, here 7886589 7 False" 43 #99817486bf3b
 * "row 2, after 8, here 788658 6 False" 43 #6c33a744af01
-* "row 2, after 1B, here 788658 6 False" 44 #0c780843d557
+* "row 2, after 1B, here 788658 6 False" 46 #8463c87e3d14
 - "row 2"
 - []
 - null
@@ -115,7 +115,7 @@
 - ["Roll_Select02b.wav", "Roll_Select02b.wav"]
 * "row 3" 43 #dc41f95895d3
 * "row 3, after 8, here 7886589 7 False" 43 #99817486bf3b
-* "row 3, after D, here 7886589 7 False" 44 #c43902da6024
+* "row 3, after D, here 7886589 7 False" 46 #2c9553d30b82
 - "row 3"
 - ["a text of 15 #932b28a5a249"]
 - null
@@ -130,7 +130,7 @@
 - "Cancel"
 - []
 - ["Roll_Select02b.wav", "Roll_Select02b.wav"]
-* "Cancel" 44 #c43902da6024
+* "Cancel" 46 #2c9553d30b82
 - "Offer"
 - ["a text of 15 #932b28a5a249"]
 - null
@@ -138,7 +138,7 @@
 - "Offer"
 - []
 - ["Roll_Select02b.wav", "Roll_Select02b.wav"]
-* "Offer" 44 #c43902da6024
+* "Offer" 46 #2c9553d30b82
 == TheSameClicksAndDragsDoTheSame
 --
 - True
@@ -146,6 +146,7 @@
   EnbOwnTrade 364,138 295.5x240
   frame Window 364,138 295.5x240 by 0.75
   picture 94x18 #7bc229d831c7 370,148 94x18
+  picture 13x13 #74dcbaa1d713 617,150 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 632,147 18x18
   picture 45x17 #77b6d8bef060 370,173 45x17
   picture 58x17 #94af953f1452 516,173 58x17
@@ -199,6 +200,7 @@
   picture 72x21 #65befdb1a5f6 500,348 72x21
   picture 38x17 #df6567194bea 518,351 38x17
   place -1/0 364,138 295.5x240 None
+  place -8/0 614.5,147 18x18 None "Window settings"
   place -2/0 632.5,147 18x18 None "Cancel the trade"
   place 1/0 373,189 42x42 None
   place 1/1 418,189 42x42 None
@@ -215,15 +217,15 @@
   place 2/4 373,282 132x21 None "Change the credits you offer"
   place 2/3 578,348 72x21 None "Confirm the trade"
   place 2/2 500,348 72x21 None "Cancel the trade"
-- "a text of 33 #95e4fac44de0"
+- "a text of 22 #b1613587fa4b"
 - []
 - null
 - False
-- "a text of 33 #95e4fac44de0"
+- "a text of 22 #b1613587fa4b"
 - []
 - []
 > "step 0 let go"
-  =72
+  =74
 - "a text of 26 #3ff5c21dc97e"
 - []
 - null
@@ -232,11 +234,11 @@
 - []
 - []
 > "step 1 let go"
-  =72
+  =74
 > "step 2 pressed"
-  =40
+  =41
   model -309.2,-53.2 38.4x38.4 at 518,234 42x42 colour 0.35 0.35 0.35
-  =31
+  =32
 - "a text of 40 #9aa76c1526d8"
 - []
 - null
@@ -244,7 +246,7 @@
 - "a text of 40 #9aa76c1526d8"
 - []
 - []
-* "step 2 let go" 72 #75f845fc5a89
+* "step 2 let go" 74 #de08f21d1104
 - "a text of 26 #120796740a6a"
 - []
 - null
@@ -252,17 +254,17 @@
 - "a text of 26 #120796740a6a"
 - []
 - ["TextClick03.wav"]
-* "step 3 let go" 72 #75f845fc5a89
-* "step 4 pressed" 68 #d15ca83e5aaf
-- "a text of 36 #d30c52344e82"
+* "step 3 let go" 74 #de08f21d1104
+* "step 4 pressed" 70 #b3b5fe97c069
+- "a text of 36 #a87288b40a31"
 - []
 - null
 - False
-- "a text of 36 #d30c52344e82"
+- "a text of 36 #a87288b40a31"
 - []
 - ["TextClick03.wav"]
-* "step 4 let go" 68 #0d5200c3dee0
-* "step 5 pressed" 68 #0d5200c3dee0
+* "step 4 let go" 70 #b56d9a910696
+* "step 5 pressed" 70 #b56d9a910696
 - "a text of 33 #777e670fcada"
 - []
 - null
@@ -279,8 +281,8 @@
 - "a text of 36 #73944129942a"
 - []
 - ["Roll_Select02b.wav"]
-* "step 6 let go" 68 #0d5200c3dee0
-* "step 7 pressed" 68 #9271578c709c
+* "step 6 let go" 70 #b56d9a910696
+* "step 7 pressed" 70 #18c7b97bcacb
 - "a text of 41 #8314ed7b6ffe"
 - []
 - null
@@ -288,8 +290,8 @@
 - "a text of 41 #8314ed7b6ffe"
 - []
 - []
-* "step 7 let go" 68 #0d5200c3dee0
-* "step 8 pressed" 68 #2a7a81c5618c
+* "step 7 let go" 70 #b56d9a910696
+* "step 8 pressed" 70 #7fda5d9bbc0d
 - "a text of 38 #a00446037b06"
 - []
 - null
@@ -297,8 +299,8 @@
 - "a text of 38 #a00446037b06"
 - []
 - []
-* "step 8 let go" 68 #0d5200c3dee0
-* "step 9 pressed" 68 #d15ca83e5aaf
+* "step 8 let go" 70 #b56d9a910696
+* "step 9 pressed" 70 #8edecd0b0dff
 - "a text of 34 #365599df24ba"
 - []
 - null
@@ -306,7 +308,7 @@
 - "a text of 34 #365599df24ba"
 - ["a text of 16 #3dea0b2e5d40"]
 - ["SR_ziprollover02.wav", "TextClick02.wav"]
-* "step 9 let go" 68 #0d5200c3dee0
+* "step 9 let go" 70 #b56d9a910696
 - "a text of 28 #9788aefe0112"
 - []
 - null
@@ -314,408 +316,415 @@
 - "a text of 28 #9788aefe0112"
 - []
 - []
-* "step 10 let go" 68 #0d5200c3dee0
-* "step 11 pressed" 68 #0d5200c3dee0
-- "a text of 34 #14aa0b7f9650"
-- ["a text of 8 #d1790881a9dd"]
-* "step 11 let go" 69 #9dcd19044cba
-* "step 12 pressed" 68 #2a7a81c5618c
-* "step 12 let go" 68 #0d5200c3dee0
-* "step 13 pressed" 68 #eff0e882ea69
-* "step 13 let go" 68 #0d5200c3dee0
-* "step 14 let go" 68 #0d5200c3dee0
-* "step 15 let go" 69 #5a9ede55b7e8
-* "step 16 pressed" 69 #93965e591864
-* "step 16 let go" 69 #5a9ede55b7e8
-* "step 17 pressed" 69 #a144402c7cf9
-* "step 17 let go" 69 #5a9ede55b7e8
-* "step 18 pressed" 69 #5a9ede55b7e8
-* "step 18 let go" 69 #5a9ede55b7e8
-* "step 19 pressed" 69 #5a9ede55b7e8
-* "step 19 let go" 69 #5a9ede55b7e8
-* "step 20 let go" 69 #5a9ede55b7e8
-* "step 21 let go" 69 #5a9ede55b7e8
-* "step 22 pressed" 65 #fcae3b401545
-* "step 22 let go" 43 #7e0f09a5e811
-* "step 23 pressed" 43 #7e0f09a5e811
-* "step 23 let go" 65 #fcae3b401545
-* "step 24 pressed" 66 #2ddfa20edc59
-* "step 24 let go" 66 #ecd661532eb1
-* "step 25 pressed" 66 #8ad24c5d1224
-* "step 25 let go" 66 #ecd661532eb1
-* "step 26 pressed" 66 #ecd661532eb1
-* "step 26 let go" 66 #ecd661532eb1
-* "step 27 let go" 66 #ecd661532eb1
-* "step 28 let go" 67 #3bb8cbcbd46f
-* "step 29 pressed" 67 #3bb8cbcbd46f
-* "step 29 let go" 44 #4d7e55b05efb
-* "step 30 pressed" 44 #4d7e55b05efb
-* "step 30 let go" 73 #d64fcbae6087
-* "step 31 pressed" 71 #45191f27fe97
-* "step 31 let go" 71 #88c1f8105061
-* "step 32 let go" 70 #38bf76b78997
-* "step 33 let go" 70 #38bf76b78997
-* "step 34 let go" 70 #38bf76b78997
-* "step 35 pressed" 70 #753957809178
-* "step 35 let go" 70 #38bf76b78997
-* "step 36 let go" 70 #d9a6c2b4c6de
-* "step 37 pressed" 70 #916efc86fd79
-* "step 37 let go" 70 #d9a6c2b4c6de
-* "step 38 let go" 70 #d9a6c2b4c6de
-* "step 39 let go" 70 #d9a6c2b4c6de
-* "step 40 pressed" 70 #b5791f4a9745
-* "step 40 let go" 70 #d9a6c2b4c6de
-* "step 41 let go" 70 #d9a6c2b4c6de
-* "step 42 pressed" 70 #27e0c5fc2383
-* "step 42 let go" 70 #d9a6c2b4c6de
-* "step 43 pressed" 70 #27e0c5fc2383
-* "step 43 let go" 70 #d9a6c2b4c6de
-* "step 44 pressed" 70 #d9a6c2b4c6de
-* "step 44 let go" 71 #ee7013bd360b
-* "step 45 pressed" 70 #0e402084ccf4
-* "step 45 let go" 70 #d9a6c2b4c6de
-* "step 46 pressed" 70 #c51f29fc6bb6
-* "step 46 let go" 70 #d9a6c2b4c6de
-* "step 47 pressed" 69 #3e2ae38340e0
-* "step 47 let go" 69 #a721550f731c
-* "step 48 pressed" 69 #3a06aa21a371
-* "step 48 let go" 69 #a721550f731c
-* "step 49 let go" 69 #a721550f731c
-* "step 50 pressed" 69 #c470e8564826
-* "step 50 let go" 69 #a721550f731c
-* "step 51 pressed" 69 #00115d99cb62
-* "step 51 let go" 69 #96db934d037e
-* "step 52 let go" 69 #96db934d037e
-* "step 53 pressed" 69 #cffe33aee126
-* "step 53 let go" 69 #96db934d037e
-* "step 54 let go" 69 #96db934d037e
-* "step 55 pressed" 69 #b704ab48c3d1
-* "step 55 let go" 69 #96db934d037e
-* "step 56 pressed" 70 #6050b5c90452
-* "step 56 let go" 70 #6050b5c90452
-* "step 57 pressed" 70 #475fbe9842bd
-* "step 57 let go" 70 #475fbe9842bd
-* "step 58 pressed" 74 #c9a9aa1b029b
-* "step 58 let go" 74 #072595546816
-* "step 59 pressed" 78 #f287b5f9065d
-* "step 59 let go" 78 #840b4734f112
-* "step 60 let go" 78 #840b4734f112
-* "step 61 pressed" 77 #09b4c6df4628
-* "step 61 let go" 44 #1fc941a06096
-* "step 62 pressed" 44 #1fc941a06096
-* "step 62 let go" 77 #09b4c6df4628
-* "step 63 let go" 77 #09b4c6df4628
-* "step 64 pressed" 77 #351051c0278f
-* "step 64 let go" 77 #09b4c6df4628
-* "step 65 pressed" 76 #e47109e292de
-* "step 65 let go" 76 #24bddfd4e626
-* "step 66 pressed" 80 #1095c0be4dbf
-* "step 66 let go" 80 #36d66ab02e6d
-* "step 67 let go" 80 #36d66ab02e6d
-* "step 68 pressed" 85 #19aadc65330a
-* "step 68 let go" 85 #db68680d3964
-* "step 69 let go" 85 #db68680d3964
-* "step 70 pressed" 85 #981aa8bb9008
-* "step 70 let go" 85 #db68680d3964
-* "step 71 let go" 86 #4c3710cce08d
-* "step 72 pressed" 85 #daa14b070213
-* "step 72 let go" 85 #d899be9b2734
-* "step 73 let go" 85 #d899be9b2734
-* "step 74 pressed" 85 #6d8f343700de
-* "step 74 let go" 85 #bfa05e3e2082
-* "step 75 let go" 85 #bfa05e3e2082
-* "step 76 pressed" 86 #c5742b73cd66
-* "step 76 let go" 86 #c5742b73cd66
-* "step 77 let go" 86 #c5742b73cd66
-* "step 78 let go" 86 #c5742b73cd66
-* "step 79 pressed" 86 #c5742b73cd66
-* "step 79 let go" 86 #c5742b73cd66
-* "step 80 pressed" 87 #72c875b8b446
-* "step 80 let go" 87 #c17d82aa7893
-* "step 81 pressed" 87 #c32fac4047d1
-* "step 81 let go" 87 #c17d82aa7893
-* "step 82 pressed" 87 #89df327f1fa6
-* "step 82 let go" 87 #c17d82aa7893
-* "step 83 let go" 87 #bee001186016
-* "step 84 pressed" 87 #1dd499ef00e8
-* "step 84 let go" 87 #bee001186016
-* "step 85 pressed" 89 #178e1baa9322
-* "step 85 let go" 89 #e504651840ee
-* "step 86 let go" 89 #fd608db10423
-* "step 87 pressed" 89 #c4468766c6b4
-* "step 87 let go" 89 #c4468766c6b4
-* "step 88 pressed" 88 #6bb5ae983e85
-* "step 88 let go" 88 #10bfb8d4ad51
-* "step 89 pressed" 88 #10bfb8d4ad51
-* "step 89 let go" 88 #10bfb8d4ad51
-* "step 90 let go" 88 #10bfb8d4ad51
-* "step 91 pressed" 88 #10bfb8d4ad51
-* "step 91 let go" 43 #7e0f09a5e811
-* "step 92 pressed" 43 #7e0f09a5e811
-* "step 92 let go" 88 #10bfb8d4ad51
-* "step 93 let go" 88 #10bfb8d4ad51
-* "step 94 let go" 89 #c4468766c6b4
-* "step 95 let go" 89 #8680843c5411
-* "step 96 pressed" 89 #8680843c5411
-* "step 96 let go" 89 #8680843c5411
-* "step 97 let go" 89 #8680843c5411
-* "step 98 pressed" 89 #8680843c5411
-* "step 98 let go" 90 #a712a6585c63
-* "step 99 pressed" 89 #8680843c5411
-* "step 99 let go" 89 #8680843c5411
-* "step 100 pressed" 89 #f43d62cdb497
-* "step 100 let go" 89 #8680843c5411
-* "step 101 let go" 89 #8680843c5411
-* "step 102 pressed" 89 #04eb7a53759c
-* "step 102 let go" 89 #8680843c5411
-* "step 103 let go" 89 #8680843c5411
-* "step 104 let go" 89 #8680843c5411
-* "step 105 pressed" 89 #f43d62cdb497
-* "step 105 let go" 89 #8680843c5411
-* "step 106 let go" 89 #8680843c5411
-* "step 107 pressed" 89 #4876aaa889b0
-* "step 107 let go" 89 #8680843c5411
-* "step 108 pressed" 89 #0096bb415b05
-* "step 108 let go" 89 #8680843c5411
-* "step 109 pressed" 89 #8680843c5411
-* "step 109 let go" 89 #8680843c5411
-* "step 110 pressed" 89 #0096bb415b05
-* "step 110 let go" 89 #8680843c5411
-* "step 111 pressed" 89 #a1661f2e5251
-* "step 111 let go" 89 #2279ae622f87
-* "step 112 pressed" 89 #a1661f2e5251
-* "step 112 let go" 89 #2279ae622f87
-* "step 113 pressed" 89 #2279ae622f87
-* "step 113 let go" 44 #1fc941a06096
-* "step 114 pressed" 44 #1fc941a06096
-* "step 114 let go" 89 #2279ae622f87
-* "step 115 pressed" 89 #d786958ae8c7
-* "step 115 let go" 89 #271e9ac06b72
-* "step 116 let go" 89 #90fe507669b6
-* "step 117 pressed" 89 #9146896c6ef6
-* "step 117 let go" 89 #90fe507669b6
-* "step 118 let go" 89 #90fe507669b6
-* "step 119 let go" 89 #90fe507669b6
-* "step 120 let go" 89 #90fe507669b6
-* "step 121 let go" 89 #90fe507669b6
-* "step 122 pressed" 89 #bdf0a1c9af03
-* "step 122 let go" 89 #90fe507669b6
-* "step 123 pressed" 89 #9146896c6ef6
-* "step 123 let go" 89 #90fe507669b6
-* "step 124 pressed" 89 #8d0fc8094400
-* "step 124 let go" 89 #90fe507669b6
-* "step 125 let go" 89 #90fe507669b6
-* "step 126 pressed" 89 #feb66e9b99ab
-* "step 126 let go" 89 #90fe507669b6
-* "step 127 let go" 89 #90fe507669b6
-* "step 128 pressed" 93 #f9afd323ccb8
-* "step 128 let go" 94 #2c2c9b8af2f3
-* "step 129 let go" 93 #f9afd323ccb8
-* "step 130 pressed" 93 #3427eb18cd05
-* "step 130 let go" 93 #f9afd323ccb8
-* "step 131 pressed" 89 #b7fa3d8e77df
-* "step 131 let go" 89 #edc5c4fd9164
-* "step 132 pressed" 89 #e689b6419e78
-* "step 132 let go" 89 #6a2cdc49d4e1
-* "step 133 pressed" 85 #f30c653a1866
-* "step 133 let go" 85 #2736e2f5abcb
-* "step 134 pressed" 85 #d3cd08a3fdc0
-* "step 134 let go" 85 #2736e2f5abcb
-* "step 135 pressed" 85 #3686ed8f99a7
-* "step 135 let go" 85 #2736e2f5abcb
-* "step 136 pressed" 89 #8509ae1d2cb1
-* "step 136 let go" 44 #4d7e55b05efb
-* "step 137 pressed" 43 #7e0f09a5e811
-* "step 137 let go" 91 #091ed4127722
-* "step 138 pressed" 88 #657ca5ec1d2d
-* "step 138 let go" 88 #34294c271411
-* "step 139 pressed" 88 #a0a341ae2d7f
-* "step 139 let go" 88 #34294c271411
-* "step 140 pressed" 88 #6998b54c9728
-* "step 140 let go" 88 #34294c271411
-* "step 141 pressed" 88 #6998b54c9728
-* "step 141 let go" 88 #34294c271411
-* "step 142 let go" 89 #8509ae1d2cb1
-* "step 143 pressed" 89 #0b505c22f895
-* "step 143 let go" 89 #8509ae1d2cb1
-* "step 144 pressed" 89 #5e7640f3e886
-* "step 144 let go" 89 #8509ae1d2cb1
-* "step 145 pressed" 89 #8ac9d437e2cf
-* "step 145 let go" 90 #5b01db399d68
-* "step 146 pressed" 89 #905421990b2f
-* "step 146 let go" 89 #8ac9d437e2cf
-* "step 147 pressed" 89 #c00ee99f2cfc
-* "step 147 let go" 89 #8ac9d437e2cf
-* "step 148 let go" 89 #8ac9d437e2cf
-* "step 149 pressed" 93 #5106ed0b47a4
-* "step 149 let go" 93 #5106ed0b47a4
-* "step 150 pressed" 93 #9351f3dcf1d1
-* "step 150 let go" 93 #e19b65a5795a
-* "step 151 pressed" 93 #51e3f110e3be
-* "step 151 let go" 93 #0b002fa5cb35
-* "step 152 pressed" 93 #e0469e04849f
-* "step 152 let go" 93 #0b002fa5cb35
-* "step 153 pressed" 93 #0b002fa5cb35
-* "step 153 let go" 44 #4d7e55b05efb
-* "step 154 pressed" 44 #4d7e55b05efb
-* "step 154 let go" 93 #0b002fa5cb35
-* "step 155 pressed" 93 #8ae66c3b8d4b
-* "step 155 let go" 93 #0b002fa5cb35
-* "step 156 let go" 93 #0b002fa5cb35
-* "step 157 pressed" 93 #91c17590159e
-* "step 157 let go" 93 #0b002fa5cb35
-* "step 158 pressed" 93 #2b5174616a01
-* "step 158 let go" 93 #0b002fa5cb35
-* "step 159 pressed" 93 #0b002fa5cb35
-* "step 159 let go" 93 #0b002fa5cb35
-* "step 160 pressed" 93 #0b002fa5cb35
-* "step 160 let go" 44 #4d7e55b05efb
-* "step 161 pressed" 44 #4d7e55b05efb
-* "step 161 let go" 96 #57844ea79368
-* "step 162 let go" 92 #c6e2eed9f7fd
-* "step 163 pressed" 92 #c6e2eed9f7fd
-* "step 163 let go" 93 #35607c008971
-* "step 164 let go" 92 #b2a855ba6460
-* "step 165 pressed" 92 #8e2db15ae2cc
-* "step 165 let go" 93 #855e7ee8de25
-* "step 166 pressed" 92 #53689cd94777
-* "step 166 let go" 92 #8e2db15ae2cc
-* "step 167 let go" 92 #8e2db15ae2cc
-* "step 168 pressed" 92 #c1ff9876b386
-* "step 168 let go" 92 #8e2db15ae2cc
-* "step 169 let go" 92 #b0561a651573
-* "step 170 let go" 92 #b0561a651573
-* "step 171 let go" 92 #b0561a651573
-* "step 172 pressed" 92 #7daeb5f244df
-* "step 172 let go" 92 #b0561a651573
-* "step 173 pressed" 92 #9a7785cc3acf
-* "step 173 let go" 92 #b0561a651573
-* "step 174 pressed" 92 #b0561a651573
-* "step 174 let go" 43 #7e0f09a5e811
-* "step 175 pressed" 43 #7e0f09a5e811
-* "step 175 let go" 95 #2c5f63b39fcb
-* "step 176 pressed" 92 #21e7b66235d8
-* "step 176 let go" 92 #b0561a651573
-* "step 177 pressed" 92 #f5ee378866af
-* "step 177 let go" 92 #b0561a651573
-* "step 178 pressed" 92 #b0561a651573
-* "step 178 let go" 92 #b0561a651573
-* "step 179 pressed" 92 #fc970f16e6cd
-* "step 179 let go" 92 #b0561a651573
-* "step 180 let go" 92 #b0561a651573
-* "step 181 pressed" 92 #b0561a651573
-* "step 181 let go" 92 #b0561a651573
-* "step 182 pressed" 92 #6a4d367fb21b
-* "step 182 let go" 92 #b0561a651573
-* "step 183 pressed" 92 #fc970f16e6cd
-* "step 183 let go" 92 #b0561a651573
-* "step 184 pressed" 92 #48537e54f1a0
-* "step 184 let go" 92 #b0561a651573
-* "step 185 pressed" 92 #9a7785cc3acf
-* "step 185 let go" 92 #b0561a651573
-* "step 186 let go" 92 #b0561a651573
-* "step 187 let go" 92 #b0561a651573
-* "step 188 let go" 92 #b0561a651573
-* "step 189 pressed" 93 #8856e48bdee9
-* "step 189 let go" 93 #be8406c7b1e6
-* "step 190 let go" 93 #be8406c7b1e6
-* "step 191 let go" 93 #be8406c7b1e6
-* "step 192 pressed" 93 #be8406c7b1e6
-* "step 192 let go" 94 #072f480421e3
-* "step 193 let go" 93 #be8406c7b1e6
-* "step 194 pressed" 93 #be8406c7b1e6
-* "step 194 let go" 93 #be8406c7b1e6
-* "step 195 pressed" 93 #1d128abeaf19
-* "step 195 let go" 93 #be8406c7b1e6
-* "step 196 pressed" 93 #6d0384c2a34e
-* "step 196 let go" 93 #49eed63157a8
-* "step 197 pressed" 93 #8eb6c0a8d9dd
-* "step 197 let go" 93 #8eb6c0a8d9dd
-* "step 198 let go" 93 #8eb6c0a8d9dd
-* "step 199 pressed" 93 #a801c07db7cf
-* "step 199 let go" 93 #8eb6c0a8d9dd
-* "step 200 pressed" 93 #8eb6c0a8d9dd
-* "step 200 let go" 93 #8eb6c0a8d9dd
-* "step 201 let go" 93 #44c3bb2b8f78
-* "step 202 pressed" 93 #1a457a1506fd
-* "step 202 let go" 93 #44c3bb2b8f78
-* "step 203 let go" 93 #44c3bb2b8f78
-* "step 204 let go" 93 #44c3bb2b8f78
-* "step 205 pressed" 93 #1815f2fe934e
-* "step 205 let go" 93 #44c3bb2b8f78
-* "step 206 pressed" 93 #721948876ef4
-* "step 206 let go" 93 #44c3bb2b8f78
-* "step 207 let go" 89 #d0f3dd17e22c
-* "step 208 pressed" 89 #a7fd18e56056
-* "step 208 let go" 89 #d0f3dd17e22c
-* "step 209 let go" 89 #e194c1a942cd
-* "step 210 let go" 89 #e194c1a942cd
-* "step 211 let go" 89 #e194c1a942cd
-* "step 212 let go" 89 #e194c1a942cd
-* "step 213 let go" 89 #e194c1a942cd
-* "step 214 pressed" 89 #0cc826e255cb
-* "step 214 let go" 89 #8d291d93eb68
-* "step 215 pressed" 89 #3c319bbf45af
-* "step 215 let go" 89 #8d291d93eb68
-* "step 216 pressed" 89 #8d291d93eb68
-* "step 216 let go" 89 #8d291d93eb68
-* "step 217 pressed" 88 #8327d980c922
-* "step 217 let go" 88 #8327d980c922
-* "step 218 pressed" 89 #574900a2ac4c
-* "step 218 let go" 90 #7ab9271e0d4b
-* "step 219 pressed" 89 #574900a2ac4c
-* "step 219 let go" 44 #4d7e55b05efb
-* "step 220 pressed" 44 #4d7e55b05efb
-* "step 220 let go" 89 #29a4ac507441
-* "step 221 pressed" 89 #948af7ef1460
-* "step 221 let go" 89 #29a4ac507441
-* "step 222 pressed" 89 #0f130761676c
-* "step 222 let go" 89 #29a4ac507441
-* "step 223 pressed" 89 #3017082227e9
-* "step 223 let go" 89 #29a4ac507441
-* "step 224 pressed" 89 #dbf626712172
-* "step 224 let go" 89 #29a4ac507441
-* "step 225 let go" 89 #29a4ac507441
-* "step 226 pressed" 89 #bfa8340fbe65
-* "step 226 let go" 89 #29a4ac507441
-* "step 227 pressed" 89 #948af7ef1460
-* "step 227 let go" 89 #29a4ac507441
-* "step 228 let go" 89 #29a4ac507441
-* "step 229 pressed" 88 #b1a2bcaf2fe5
-* "step 229 let go" 88 #fabc7b71143c
-* "step 230 let go" 88 #fabc7b71143c
-* "step 231 let go" 87 #b6bc723c4f40
-* "step 232 pressed" 87 #b6bc723c4f40
-* "step 232 let go" 43 #7e0f09a5e811
-* "step 233 pressed" 43 #7e0f09a5e811
-* "step 233 let go" 90 #72165c4c5943
-* "step 234 let go" 87 #04eccb2fca55
-* "step 235 pressed" 87 #d4c720525355
-* "step 235 let go" 87 #04eccb2fca55
-* "step 236 pressed" 87 #1399625a005b
-* "step 236 let go" 87 #04eccb2fca55
-* "step 237 pressed" 87 #9b9c71974351
-* "step 237 let go" 87 #04eccb2fca55
-* "step 238 let go" 87 #04eccb2fca55
-* "step 239 let go" 87 #04eccb2fca55
-* "step 240 pressed" 91 #59b9b23c9d4e
-* "step 240 let go" 91 #59b9b23c9d4e
-* "step 241 pressed" 91 #d48127c05f9e
-* "step 241 let go" 91 #59b9b23c9d4e
-* "step 242 let go" 91 #59b9b23c9d4e
-* "step 243 pressed" 91 #8786f61acd90
-* "step 243 let go" 91 #8786f61acd90
-* "step 244 pressed" 91 #5a644bf18e0e
-* "step 244 let go" 91 #8786f61acd90
-* "step 245 pressed" 91 #8786f61acd90
-* "step 245 let go" 43 #7e0f09a5e811
-* "step 246 pressed" 43 #7e0f09a5e811
-* "step 246 let go" 94 #f2186d23cb86
-* "step 247 pressed" 91 #1e195d1b76e9
-* "step 247 let go" 91 #8786f61acd90
-* "step 248 let go" 91 #8786f61acd90
-* "step 249 let go" 91 #8ee21cb4dda3
-- 1680 more #0400a740b132
+* "step 10 let go" 70 #b56d9a910696
+* "step 11 pressed" 70 #b56d9a910696
+- "a text of 23 #6769e959c0c6"
+- []
+* "step 11 let go" 71 #b20d3db075fb
+* "step 12 pressed" 70 #7fda5d9bbc0d
+* "step 12 let go" 70 #b56d9a910696
+* "step 13 pressed" 70 #b56d9a910696
+* "step 13 let go" 71 #188c8e9987ea
+* "step 14 let go" 70 #b56d9a910696
+* "step 15 pressed" 70 #b56d9a910696
+* "step 15 let go" 43 #7e0f09a5e811
+* "step 16 pressed" 44 #1fc941a06096
+* "step 16 let go" 71 #7d25d5bf3c4b
+* "step 17 pressed" 71 #efa1c86f8bdd
+* "step 17 let go" 71 #7d25d5bf3c4b
+* "step 18 pressed" 71 #a8f83f03d2cb
+* "step 18 let go" 71 #7d25d5bf3c4b
+* "step 19 pressed" 71 #7d25d5bf3c4b
+* "step 19 let go" 71 #7d25d5bf3c4b
+* "step 20 pressed" 71 #7d25d5bf3c4b
+* "step 20 let go" 71 #7d25d5bf3c4b
+* "step 21 let go" 71 #7d25d5bf3c4b
+* "step 22 let go" 71 #7d25d5bf3c4b
+* "step 23 pressed" 67 #0e4a08fb7a1f
+* "step 23 let go" 44 #1fc941a06096
+* "step 24 pressed" 44 #1fc941a06096
+* "step 24 let go" 67 #0e4a08fb7a1f
+* "step 25 pressed" 68 #509d3516ca78
+* "step 25 let go" 68 #21b6c4b738d4
+* "step 26 pressed" 68 #941dd247aa31
+* "step 26 let go" 68 #21b6c4b738d4
+* "step 27 pressed" 68 #21b6c4b738d4
+* "step 27 let go" 68 #21b6c4b738d4
+* "step 28 let go" 68 #21b6c4b738d4
+* "step 29 let go" 68 #eef6e4f14e17
+* "step 30 pressed" 68 #eef6e4f14e17
+* "step 30 let go" 44 #4d7e55b05efb
+* "step 31 pressed" 44 #4d7e55b05efb
+* "step 31 let go" 74 #4ca2ecf444b1
+* "step 32 pressed" 72 #6dac2872bd85
+* "step 32 let go" 72 #706dc9d86417
+* "step 33 let go" 71 #a45353f9ccd1
+* "step 34 let go" 71 #a45353f9ccd1
+* "step 35 let go" 71 #a45353f9ccd1
+* "step 36 pressed" 71 #cb3706a51ba8
+* "step 36 let go" 71 #a45353f9ccd1
+* "step 37 let go" 71 #ec3175012f3a
+* "step 38 pressed" 71 #908403550820
+* "step 38 let go" 71 #ec3175012f3a
+* "step 39 let go" 71 #ec3175012f3a
+* "step 40 let go" 71 #ec3175012f3a
+* "step 41 pressed" 71 #9daf94017b25
+* "step 41 let go" 71 #ec3175012f3a
+* "step 42 let go" 71 #ec3175012f3a
+* "step 43 pressed" 71 #3c2b9a746b2b
+* "step 43 let go" 71 #ec3175012f3a
+* "step 44 pressed" 71 #908403550820
+* "step 44 let go" 71 #ec3175012f3a
+* "step 45 pressed" 71 #ec3175012f3a
+* "step 45 let go" 72 #a73212ae4045
+* "step 46 pressed" 71 #ccb6dd971e0d
+* "step 46 let go" 71 #ec3175012f3a
+* "step 47 pressed" 71 #acc9bd5e1f0a
+* "step 47 let go" 71 #ec3175012f3a
+* "step 48 pressed" 70 #dce0590a333f
+* "step 48 let go" 70 #eb0dd7292555
+* "step 49 pressed" 70 #1d83c16d3f16
+* "step 49 let go" 70 #eb0dd7292555
+* "step 50 let go" 70 #eb0dd7292555
+* "step 51 pressed" 70 #eb0dd7292555
+* "step 51 let go" 70 #eb0dd7292555
+* "step 52 let go" 70 #eb0dd7292555
+* "step 53 let go" 70 #eb0dd7292555
+* "step 54 pressed" 70 #dce0590a333f
+* "step 54 let go" 70 #eb0dd7292555
+* "step 55 pressed" 70 #eb0dd7292555
+* "step 55 let go" 70 #eb0dd7292555
+* "step 56 pressed" 70 #03a762b7e869
+* "step 56 let go" 70 #eb0dd7292555
+* "step 57 pressed" 71 #ec3175012f3a
+* "step 57 let go" 71 #ec3175012f3a
+* "step 58 pressed" 71 #494639fe831b
+* "step 58 let go" 71 #494639fe831b
+* "step 59 pressed" 75 #0379bcf2e0ce
+* "step 59 let go" 75 #c2a22af8e1bf
+* "step 60 pressed" 79 #25d86c743ef7
+* "step 60 let go" 79 #dbbd57b89a47
+* "step 61 let go" 79 #dbbd57b89a47
+* "step 62 pressed" 78 #5c22e600417e
+* "step 62 let go" 44 #1fc941a06096
+* "step 63 pressed" 44 #1fc941a06096
+* "step 63 let go" 78 #5c22e600417e
+* "step 64 let go" 78 #5c22e600417e
+* "step 65 pressed" 78 #cafb18ed1b0a
+* "step 65 let go" 78 #5c22e600417e
+* "step 66 pressed" 77 #26758eb1f0e7
+* "step 66 let go" 77 #753b16507866
+* "step 67 pressed" 81 #0dde9eecbb47
+* "step 67 let go" 81 #0b7a514a1d3c
+* "step 68 let go" 81 #0b7a514a1d3c
+* "step 69 pressed" 86 #ad15b2a89f3a
+* "step 69 let go" 86 #c142635f949b
+* "step 70 let go" 86 #c142635f949b
+* "step 71 pressed" 86 #a2d59dc8561d
+* "step 71 let go" 86 #c142635f949b
+* "step 72 let go" 87 #dc49061755c8
+* "step 73 pressed" 86 #2aa237caa53a
+* "step 73 let go" 86 #45efce97eca3
+* "step 74 let go" 86 #45efce97eca3
+* "step 75 pressed" 86 #44c5fb56eb8f
+* "step 75 let go" 86 #b147308b2e8a
+* "step 76 let go" 86 #b147308b2e8a
+* "step 77 pressed" 87 #8ea00f345a97
+* "step 77 let go" 87 #8ea00f345a97
+* "step 78 let go" 87 #8ea00f345a97
+* "step 79 let go" 87 #8ea00f345a97
+* "step 80 pressed" 87 #8ea00f345a97
+* "step 80 let go" 87 #8ea00f345a97
+* "step 81 pressed" 88 #466f3c20c0f4
+* "step 81 let go" 88 #1526a1e4a3fc
+* "step 82 pressed" 88 #1b12164214f9
+* "step 82 let go" 88 #1526a1e4a3fc
+* "step 83 pressed" 88 #6314493f0093
+* "step 83 let go" 88 #1526a1e4a3fc
+* "step 84 let go" 88 #57b1af7b4e48
+* "step 85 pressed" 88 #e3a09ff42886
+* "step 85 let go" 88 #57b1af7b4e48
+* "step 86 pressed" 90 #a03a60a9a1fa
+* "step 86 let go" 90 #272acfb21feb
+* "step 87 let go" 90 #b99fe5ec1cb2
+* "step 88 pressed" 90 #24ebc0b12b9e
+* "step 88 let go" 90 #24ebc0b12b9e
+* "step 89 pressed" 89 #145aca4f3542
+* "step 89 let go" 89 #daa53dae6c7d
+* "step 90 pressed" 89 #daa53dae6c7d
+* "step 90 let go" 89 #daa53dae6c7d
+* "step 91 let go" 89 #daa53dae6c7d
+* "step 92 pressed" 89 #daa53dae6c7d
+* "step 92 let go" 43 #7e0f09a5e811
+* "step 93 pressed" 43 #7e0f09a5e811
+* "step 93 let go" 89 #daa53dae6c7d
+* "step 94 let go" 89 #daa53dae6c7d
+* "step 95 let go" 90 #24ebc0b12b9e
+* "step 96 let go" 90 #ecc46ff1f049
+* "step 97 pressed" 90 #ecc46ff1f049
+* "step 97 let go" 90 #ecc46ff1f049
+* "step 98 let go" 90 #ecc46ff1f049
+* "step 99 pressed" 90 #ecc46ff1f049
+* "step 99 let go" 91 #91f9ccd54cae
+* "step 100 pressed" 90 #ecc46ff1f049
+* "step 100 let go" 90 #ecc46ff1f049
+* "step 101 pressed" 90 #5386eb0a3d2c
+* "step 101 let go" 90 #ecc46ff1f049
+* "step 102 let go" 90 #ecc46ff1f049
+* "step 103 pressed" 90 #5386eb0a3d2c
+* "step 103 let go" 90 #ecc46ff1f049
+* "step 104 let go" 90 #ecc46ff1f049
+* "step 105 let go" 90 #ecc46ff1f049
+* "step 106 pressed" 90 #5386eb0a3d2c
+* "step 106 let go" 90 #ecc46ff1f049
+* "step 107 let go" 90 #ecc46ff1f049
+* "step 108 pressed" 90 #4b5a1820485a
+* "step 108 let go" 90 #ecc46ff1f049
+* "step 109 pressed" 90 #30dd93bb916b
+* "step 109 let go" 90 #ecc46ff1f049
+* "step 110 pressed" 90 #ecc46ff1f049
+* "step 110 let go" 90 #ecc46ff1f049
+* "step 111 pressed" 90 #ecc46ff1f049
+* "step 111 let go" 91 #9a8e5b009a4d
+* "step 112 let go" 90 #ecc46ff1f049
+* "step 113 pressed" 90 #74aa2eefb4f1
+* "step 113 let go" 90 #ecc46ff1f049
+* "step 114 pressed" 90 #74aa2eefb4f1
+* "step 114 let go" 90 #ecc46ff1f049
+* "step 115 pressed" 90 #ecc46ff1f049
+* "step 115 let go" 44 #1fc941a06096
+* "step 116 pressed" 44 #1fc941a06096
+* "step 116 let go" 90 #ecc46ff1f049
+* "step 117 pressed" 90 #6fa52eeb5c0a
+* "step 117 let go" 90 #58fe5e9a931b
+* "step 118 let go" 90 #918bdf42cc4c
+* "step 119 pressed" 90 #862786cae092
+* "step 119 let go" 90 #918bdf42cc4c
+* "step 120 let go" 90 #918bdf42cc4c
+* "step 121 let go" 90 #918bdf42cc4c
+* "step 122 let go" 90 #918bdf42cc4c
+* "step 123 let go" 90 #918bdf42cc4c
+* "step 124 pressed" 90 #9011e5d2e9c4
+* "step 124 let go" 90 #918bdf42cc4c
+* "step 125 pressed" 90 #302e8141430b
+* "step 125 let go" 90 #918bdf42cc4c
+* "step 126 pressed" 90 #f57e13be9c11
+* "step 126 let go" 90 #918bdf42cc4c
+* "step 127 let go" 90 #918bdf42cc4c
+* "step 128 pressed" 90 #bb8fa4df7924
+* "step 128 let go" 90 #918bdf42cc4c
+* "step 129 let go" 90 #918bdf42cc4c
+* "step 130 pressed" 94 #3477de84efb2
+* "step 130 let go" 95 #1f850c97bc99
+* "step 131 let go" 94 #3477de84efb2
+* "step 132 pressed" 94 #2bb70fa42e6c
+* "step 132 let go" 94 #3477de84efb2
+* "step 133 pressed" 90 #f3372f0b48e9
+* "step 133 let go" 90 #97b3d54e235e
+* "step 134 pressed" 90 #2b1e948c3dab
+* "step 134 let go" 90 #fb9c89f6ebda
+* "step 135 pressed" 87 #f56305c9918d
+* "step 135 let go" 87 #518efbd75657
+* "step 136 pressed" 87 #8b0cdaad12e3
+* "step 136 let go" 87 #518efbd75657
+* "step 137 pressed" 87 #f56305c9918d
+* "step 137 let go" 87 #518efbd75657
+* "step 138 pressed" 91 #cb2d56b77dc9
+* "step 138 let go" 44 #4d7e55b05efb
+* "step 139 pressed" 43 #7e0f09a5e811
+* "step 139 let go" 93 #cf53092db1c2
+* "step 140 pressed" 90 #7b02362288ec
+* "step 140 let go" 90 #18354680f608
+* "step 141 pressed" 90 #18354680f608
+* "step 141 let go" 91 #d2b7a142f27f
+* "step 142 pressed" 90 #b2d2230f8dbd
+* "step 142 let go" 90 #dee37a11e218
+* "step 143 pressed" 90 #14097352bc52
+* "step 143 let go" 90 #e4be41eff786
+* "step 144 pressed" 90 #4ea558b331d8
+* "step 144 let go" 90 #e4be41eff786
+* "step 145 let go" 90 #17ce86995e8e
+* "step 146 pressed" 90 #17ce86995e8e
+* "step 146 let go" 90 #17ce86995e8e
+* "step 147 let go" 90 #17ce86995e8e
+* "step 148 let go" 90 #17ce86995e8e
+* "step 149 let go" 91 #13a0b82c94f3
+* "step 150 pressed" 90 #17ce86995e8e
+* "step 150 let go" 90 #17ce86995e8e
+* "step 151 pressed" 90 #de1657ad231e
+* "step 151 let go" 90 #17ce86995e8e
+* "step 152 let go" 90 #17ce86995e8e
+* "step 153 pressed" 90 #47a1367f8db2
+* "step 153 let go" 90 #17ce86995e8e
+* "step 154 pressed" 90 #dc31b292675b
+* "step 154 let go" 90 #17ce86995e8e
+* "step 155 let go" 90 #17ce86995e8e
+* "step 156 pressed" 90 #dc31b292675b
+* "step 156 let go" 90 #17ce86995e8e
+* "step 157 pressed" 90 #47a1367f8db2
+* "step 157 let go" 90 #17ce86995e8e
+* "step 158 pressed" 90 #de1657ad231e
+* "step 158 let go" 90 #17ce86995e8e
+* "step 159 pressed" 90 #b7229933140e
+* "step 159 let go" 90 #17ce86995e8e
+* "step 160 pressed" 90 #17ce86995e8e
+* "step 160 let go" 90 #17ce86995e8e
+* "step 161 pressed" 90 #dc31b292675b
+* "step 161 let go" 90 #17ce86995e8e
+* "step 162 let go" 90 #17ce86995e8e
+* "step 163 pressed" 90 #17ce86995e8e
+* "step 163 let go" 90 #17ce86995e8e
+* "step 164 pressed" 90 #17ce86995e8e
+* "step 164 let go" 90 #17ce86995e8e
+* "step 165 let go" 90 #17ce86995e8e
+* "step 166 pressed" 90 #a05d873d2b9e
+* "step 166 let go" 91 #042f42badd0e
+* "step 167 pressed" 90 #bdcf78be5c4c
+* "step 167 let go" 90 #a05d873d2b9e
+* "step 168 let go" 90 #a05d873d2b9e
+* "step 169 pressed" 90 #72c8202ca28f
+* "step 169 let go" 90 #a05d873d2b9e
+* "step 170 let go" 90 #c650c12a441e
+* "step 171 let go" 90 #c650c12a441e
+* "step 172 let go" 90 #c650c12a441e
+* "step 173 pressed" 90 #e4b8e9aab2d6
+* "step 173 let go" 90 #c650c12a441e
+* "step 174 pressed" 90 #8c07d9752897
+* "step 174 let go" 90 #c650c12a441e
+* "step 175 pressed" 90 #c650c12a441e
+* "step 175 let go" 43 #7e0f09a5e811
+* "step 176 pressed" 43 #7e0f09a5e811
+* "step 176 let go" 93 #312a69e376ae
+* "step 177 pressed" 90 #d0ec8bab6134
+* "step 177 let go" 90 #c650c12a441e
+* "step 178 pressed" 90 #0a3ec2fd4c7d
+* "step 178 let go" 90 #c650c12a441e
+* "step 179 pressed" 90 #c650c12a441e
+* "step 179 let go" 90 #c650c12a441e
+* "step 180 pressed" 90 #c650c12a441e
+* "step 180 let go" 90 #c650c12a441e
+* "step 181 pressed" 90 #d0ec8bab6134
+* "step 181 let go" 90 #c650c12a441e
+* "step 182 pressed" 90 #4e1c684228e1
+* "step 182 let go" 90 #696c481baa8d
+* "step 183 pressed" 90 #696c481baa8d
+* "step 183 let go" 91 #55bb0c76b901
+* "step 184 pressed" 90 #3d0697c51165
+* "step 184 let go" 90 #696c481baa8d
+* "step 185 pressed" 90 #3567e8f0e5fd
+* "step 185 let go" 90 #e59ab6f11c8a
+* "step 186 let go" 89 #b2926a76d6b0
+* "step 187 pressed" 89 #9e3697e7500c
+* "step 187 let go" 89 #b2926a76d6b0
+* "step 188 pressed" 89 #ade3cb9031b9
+* "step 188 let go" 89 #b2926a76d6b0
+* "step 189 pressed" 89 #a90e6003c6a6
+* "step 189 let go" 89 #b2926a76d6b0
+* "step 190 let go" 90 #29fe7e3dfd98
+* "step 191 pressed" 90 #29fe7e3dfd98
+* "step 191 let go" 91 #6d12bc4dd1db
+* "step 192 let go" 90 #29fe7e3dfd98
+* "step 193 pressed" 90 #313f3e48014e
+* "step 193 let go" 90 #29fe7e3dfd98
+* "step 194 pressed" 90 #b83c055184da
+* "step 194 let go" 90 #29fe7e3dfd98
+* "step 195 pressed" 90 #b83c055184da
+* "step 195 let go" 90 #29fe7e3dfd98
+* "step 196 pressed" 86 #4e7b3a52cb66
+* "step 196 let go" 86 #3f67535f19ca
+* "step 197 let go" 86 #3f67535f19ca
+* "step 198 pressed" 86 #b35ef0d2c089
+* "step 198 let go" 86 #3f67535f19ca
+* "step 199 pressed" 82 #d44a704d74e7
+* "step 199 let go" 82 #bdc14be6c609
+* "step 200 let go" 82 #bdc14be6c609
+* "step 201 pressed" 82 #947fbaa2b290
+* "step 201 let go" 82 #bdc14be6c609
+* "step 202 let go" 82 #bdc14be6c609
+* "step 203 pressed" 82 #712c6aece7f5
+* "step 203 let go" 82 #712c6aece7f5
+* "step 204 let go" 82 #712c6aece7f5
+* "step 205 pressed" 82 #34182e0ff067
+* "step 205 let go" 82 #712c6aece7f5
+* "step 206 pressed" 82 #8cb2391aa149
+* "step 206 let go" 82 #712c6aece7f5
+* "step 207 pressed" 78 #6011967eeae4
+* "step 207 let go" 78 #b8f76b5231a1
+* "step 208 let go" 78 #b8f76b5231a1
+* "step 209 let go" 78 #b8f76b5231a1
+* "step 210 pressed" 78 #b8f76b5231a1
+* "step 210 let go" 78 #b8f76b5231a1
+* "step 211 pressed" 78 #0be78e465aff
+* "step 211 let go" 78 #8ac632026200
+* "step 212 let go" 78 #8ac632026200
+* "step 213 pressed" 78 #8ac632026200
+* "step 213 let go" 79 #18f2271ebdd9
+* "step 214 pressed" 78 #8ac632026200
+* "step 214 let go" 78 #8ac632026200
+* "step 215 pressed" 78 #005b5647ff81
+* "step 215 let go" 78 #8ac632026200
+* "step 216 pressed" 78 #b130525f3eb7
+* "step 216 let go" 78 #8ac632026200
+* "step 217 let go" 78 #8ac632026200
+* "step 218 pressed" 78 #005b5647ff81
+* "step 218 let go" 78 #8ac632026200
+* "step 219 pressed" 78 #0be78e465aff
+* "step 219 let go" 78 #8ac632026200
+* "step 220 pressed" 79 #82b162a4f49e
+* "step 220 let go" 79 #73ca1fdef629
+* "step 221 pressed" 79 #73ca1fdef629
+* "step 221 let go" 79 #73ca1fdef629
+* "step 222 pressed" 79 #f0beca7be788
+* "step 222 let go" 79 #73ca1fdef629
+* "step 223 pressed" 79 #3ed332967384
+* "step 223 let go" 79 #51d1a432eb2d
+* "step 224 pressed" 79 #66a8e882f452
+* "step 224 let go" 79 #51d1a432eb2d
+* "step 225 pressed" 79 #51d1a432eb2d
+* "step 225 let go" 79 #51d1a432eb2d
+* "step 226 let go" 79 #017f36a93b89
+* "step 227 pressed" 79 #017f36a93b89
+* "step 227 let go" 80 #a7a6771c640c
+* "step 228 pressed" 79 #017f36a93b89
+* "step 228 let go" 44 #4d7e55b05efb
+* "step 229 pressed" 44 #4d7e55b05efb
+* "step 229 let go" 80 #280f9868c8c4
+* "step 230 let go" 74 #6d785e2e29b8
+* "step 231 pressed" 74 #6d785e2e29b8
+* "step 231 let go" 75 #d9a3f1a9288f
+* "step 232 pressed" 75 #87ebe0c8f027
+* "step 232 let go" 75 #55288353dd70
+* "step 233 pressed" 75 #55288353dd70
+* "step 233 let go" 76 #9e7fcead2a74
+* "step 234 pressed" 75 #5b66f600b083
+* "step 234 let go" 75 #55288353dd70
+* "step 235 pressed" 75 #b79934a9c67e
+* "step 235 let go" 75 #55288353dd70
+* "step 236 pressed" 75 #2f8122892008
+* "step 236 let go" 75 #55288353dd70
+* "step 237 pressed" 75 #b79934a9c67e
+* "step 237 let go" 75 #55288353dd70
+* "step 238 pressed" 75 #210de2775742
+* "step 238 let go" 75 #55288353dd70
+* "step 239 let go" 75 #55288353dd70
+* "step 240 let go" 74 #1ac44b0a9a97
+* "step 241 pressed" 74 #58d546c2b38b
+* "step 241 let go" 74 #58d546c2b38b
+* "step 242 pressed" 74 #32690bd7f1a7
+* "step 242 let go" 74 #58d546c2b38b
+* "step 243 let go" 74 #58d546c2b38b
+* "step 244 pressed" 74 #f7bc4d606d06
+* "step 244 let go" 74 #f7bc4d606d06
+* "step 245 pressed" 74 #529b3cb489de
+* "step 245 let go" 74 #f7bc4d606d06
+* "step 246 pressed" 74 #f7bc4d606d06
+* "step 246 let go" 43 #7e0f09a5e811
+* "step 247 pressed" 43 #7e0f09a5e811
+* "step 247 let go" 76 #65e9bb64bcf2
+* "step 248 pressed" 74 #7964b69e1241
+* "step 248 let go" 74 #f7bc4d606d06
+* "step 249 let go" 74 #f7bc4d606d06
+- 1677 more #861e6c4c6579
 == TheServerOpensAndClosesIt
 --
 - True
@@ -726,6 +735,7 @@
   EnbOwnTrade 193.333,92 295.5x240
   frame Window 193.333,92 295.5x240 by 0.75
   picture 52x24 #a95dd1453c8a 200,102.667 34.667x16
+  picture 19x19 #7ee5219071dd 446.667,104 12.667x12.667 opacity 0.45
   picture 27x27 #4b29d4a3a0be 462,101.333 18x18
   picture 65x22 #6ef7e9d4374d 200,127.333 43.333x14.667
   picture 72x22 #3688617f91f2 346,127.333 48x14.667
@@ -751,6 +761,7 @@
   picture 108x32 #c2001142fc65 330,302 72x21.333
   picture 54x22 #9b076f089267 348,306 36x14.667
   place -1/0 193.333,92 295.5x240 None
+  place -8/0 443.833,101 18x18 None "Window settings"
   place -2/0 461.833,101 18x18 None "Cancel the trade"
   place 1/0 202.667,142.667 42x42 None
   place 1/1 247.333,142.667 42x42 None
@@ -770,57 +781,59 @@
 > "empty"
   =2
   picture 106x24 #7b122ad0ea80 200,102.667 70.667x16
-  =2
-  picture 57x22 #a0995bf66633 346,127.333 38x14.667
-  =38
-> "empty, mouse on playerTradeFrame/modern"
-  =44
-  mouse on -1/0
-> "empty, mouse on playerTradeClose"
   =3
-  picture 27x27 #21069ecc3539 462,101.333 18x18
-  =40
-  mouse on -2/0 "Cancel the trade"
-* "empty, mouse on playerTradeSlot/0" 46 #1f7563c7fcc4
-* "empty, mouse on playerTradeSlot/1" 46 #6f614bd6919d
-* "empty, mouse on playerTradeSlot/2" 46 #f503c8f937d3
-* "empty, mouse on playerTradeSlot/3" 46 #19fe9254310c
-* "empty, mouse on playerTradeSlot/4" 46 #bcd104fb48dc
-* "empty, mouse on playerTradeSlot/5" 46 #b04aaf051aac
-* "empty, mouse on playerTradeSlot/6" 46 #dbe12d3f51bc
-* "empty, mouse on playerTradeSlot/7" 46 #a8481aafa876
-* "empty, mouse on playerTradeSlot/8" 46 #285fb6784bc1
-* "empty, mouse on playerTradeSlot/9" 46 #1673bfb74262
-* "empty, mouse on playerTradeSlot/10" 46 #9ef5e6de33a9
-* "empty, mouse on playerTradeSlot/11" 46 #9025ae4d2d9a
-* "empty, mouse on playerTradeMoney" 45 #5f20c30b6e15
-* "empty, mouse on playerTradeConfirm" 45 #153fe1645d3d
-* "empty, mouse on playerTradeCancel" 45 #bcf4066362ad
-* "laid down" 76 #f08a6219b362
-* "laid down, mouse on playerTradeFrame/modern" 76 #a1716409d0a8
-* "laid down, mouse on playerTradeClose" 76 #49966e630e87
-* "laid down, mouse on playerTradeSlot/0" 78 #593c09bcb42f
-* "laid down, mouse on playerTradeSlot/1" 77 #ae4cb2db10a5
-* "laid down, mouse on playerTradeSlot/2" 78 #2ad145749c8e
-* "laid down, mouse on playerTradeSlot/3" 78 #1b37b5cd8219
-* "laid down, mouse on playerTradeSlot/4" 77 #11d7c4afae0c
-* "laid down, mouse on playerTradeSlot/5" 78 #c5e4024dfb61
-* "laid down, mouse on playerTradeSlot/6" 80 #d45a560df67f
-* "laid down, mouse on playerTradeSlot/7" 78 #3a8e5d0dae0b
-* "laid down, mouse on playerTradeSlot/8" 77 #fbbf46c8b7c3
-* "laid down, mouse on playerTradeSlot/9" 78 #ea46b573ddaa
-* "laid down, mouse on playerTradeSlot/10" 78 #ba2aff356d29
-* "laid down, mouse on playerTradeSlot/11" 80 #c9f80e982956
-* "laid down, mouse on playerTradeMoney" 76 #1aa4c2f75faa
-* "laid down, mouse on playerTradeConfirm" 76 #c2a5991eaef8
-* "laid down, mouse on playerTradeCancel" 76 #f08a6219b362
-* "the server says 3" 77 #7a6cf9748efe
-* "the server says 5" 77 #5f617e5b8ca2
-* "the server says 4" 76 #f08a6219b362
-* "the server says 3" 77 #7a6cf9748efe
-* "the server says 6" 76 #f08a6219b362
-* "the server says 5" 77 #5f617e5b8ca2
-* "the server says 3" 77 #7a6cf9748efe
+  picture 57x22 #a0995bf66633 346,127.333 38x14.667
+  =39
+> "empty, mouse on playerTradeFrame/modern"
+  =46
+  mouse on -1/0
+> "empty, mouse on ?-8/0"
+  =3
+  picture 19x19 #f5ecc3f4ed09 446.667,104 12.667x12.667
+  =42
+  mouse on -8/0 "Window settings"
+* "empty, mouse on playerTradeClose" 47 #b0ac215957dd
+* "empty, mouse on playerTradeSlot/0" 48 #c9a2bef147be
+* "empty, mouse on playerTradeSlot/1" 48 #11ed82eb6d59
+* "empty, mouse on playerTradeSlot/2" 48 #900c34836775
+* "empty, mouse on playerTradeSlot/3" 48 #f2bb19bce49a
+* "empty, mouse on playerTradeSlot/4" 48 #fdb008d4cd7e
+* "empty, mouse on playerTradeSlot/5" 48 #1717f0baf31e
+* "empty, mouse on playerTradeSlot/6" 48 #42d53ff3387e
+* "empty, mouse on playerTradeSlot/7" 48 #9d6dc63f0e91
+* "empty, mouse on playerTradeSlot/8" 48 #836ff2cec924
+* "empty, mouse on playerTradeSlot/9" 48 #f89574f384b0
+* "empty, mouse on playerTradeSlot/10" 48 #a90498d5fd48
+* "empty, mouse on playerTradeSlot/11" 48 #8fd1427c4b6c
+* "empty, mouse on playerTradeMoney" 47 #550892ee1890
+* "empty, mouse on playerTradeConfirm" 47 #c8b185eb8c59
+* "empty, mouse on playerTradeCancel" 47 #257a6bed084f
+* "laid down" 78 #27a69cc5ec2e
+* "laid down, mouse on playerTradeFrame/modern" 78 #01b9dcfda873
+* "laid down, mouse on ?-8/0" 78 #50a0df4f92e8
+* "laid down, mouse on playerTradeClose" 78 #baf6a0a2d42a
+* "laid down, mouse on playerTradeSlot/0" 80 #f991a317a4d1
+* "laid down, mouse on playerTradeSlot/1" 79 #3998cc15ced9
+* "laid down, mouse on playerTradeSlot/2" 80 #29b3730eed93
+* "laid down, mouse on playerTradeSlot/3" 80 #7723f86786d7
+* "laid down, mouse on playerTradeSlot/4" 79 #325a061d1a8c
+* "laid down, mouse on playerTradeSlot/5" 80 #6ebd7ac75fb8
+* "laid down, mouse on playerTradeSlot/6" 82 #0e4b96290681
+* "laid down, mouse on playerTradeSlot/7" 80 #dd72a7f1fc5b
+* "laid down, mouse on playerTradeSlot/8" 79 #e9997eed7074
+* "laid down, mouse on playerTradeSlot/9" 80 #b3de09c22d96
+* "laid down, mouse on playerTradeSlot/10" 80 #bbb43f540210
+* "laid down, mouse on playerTradeSlot/11" 82 #e391375c18a2
+* "laid down, mouse on playerTradeMoney" 78 #b9b89730ed5c
+* "laid down, mouse on playerTradeConfirm" 78 #054ea732e069
+* "laid down, mouse on playerTradeCancel" 78 #27a69cc5ec2e
+* "the server says 3" 79 #5c489a0c1e74
+* "the server says 5" 79 #827a19f0c0b2
+* "the server says 4" 78 #27a69cc5ec2e
+* "the server says 3" 79 #5c489a0c1e74
+* "the server says 6" 78 #27a69cc5ec2e
+* "the server says 5" 79 #827a19f0c0b2
+* "the server says 3" 79 #5c489a0c1e74
 * "asked for the credits" 44 #12bd6ff27572
 * "asked for the credits, mouse on playerTradeFrame/modern" 45 #f5e8b9b5013a
 * "asked for the credits, mouse on playerTradeMoney" 45 #cbc0147a6808
@@ -830,7 +843,7 @@
 * "asked for the credits, mouse on tradeCreditClose" 45 #f74af1784ae3
 * "asked for the credits, mouse on tradeCreditConfirm" 45 #262816883610
 * "asked for the credits, mouse on tradeCreditCancel" 45 #cbc0147a6808
-* "not asked any more" 79 #2c0bc350d4d7
+* "not asked any more" 81 #fbdcc5757ac4
 * "done" 31 #1640c1026e4d
 * "done, mouse on playerTradeFrame/modern" 32 #e2d1963febb4
 * "done, mouse on playerTradeMoney" 32 #bb4096dc410d
@@ -843,6 +856,7 @@
   EnbOwnTrade 261.6,110.4 295.5x240
   frame Window 261.6,110.4 295.5x240 by 0.75
   picture 44x21 #3aaf008fbe3c 268,120.8 35.2x16.8
+  picture 16x16 #962d9aacf724 514.4,121.6 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 530.4,119.2 17.6x17.6
   picture 55x20 #75d8220e10d3 268,145.6 44x16
   picture 61x20 #377fe7e13796 413.6,145.6 48.8x16
@@ -868,6 +882,7 @@
   picture 90x26 #a0a8f38779df 398.4,320 72x20.8
   picture 46x20 #0d47366d850e 416,324 36.8x16
   place -1/0 261.6,110.4 295.5x240 None
+  place -8/0 512.1,119.4 18x18 None "Window settings"
   place -2/0 530.1,119.4 18x18 None "Cancel the trade"
   place 1/0 270.4,161.6 42x42 None
   place 1/1 315.2,161.6 42x42 None
@@ -886,73 +901,75 @@
   place 2/2 398.4,320 72x20.8 None "Cancel the trade"
 > "empty"
   =2
-  picture 319x21 #901a7dd4e570 268,120.8 255.2x16.8
-  =2
-  picture 164x20 #44e7fb0b8c1d 413.6,145.6 131.2x16
-  =38
-> "empty, mouse on playerTradeFrame/modern"
-  =44
-  mouse on -1/0
-> "empty, mouse on playerTradeClose"
+  picture 303x21 #8aa1a58744a2 268,120.8 242.4x16.8
   =3
-  picture 22x22 #c900a71fce21 530.4,119.2 17.6x17.6
-  =40
-  mouse on -2/0 "Cancel the trade"
-* "empty, mouse on playerTradeSlot/0" 46 #ff08298ec2dc
-* "empty, mouse on playerTradeSlot/1" 46 #bba9f37fbe5e
-* "empty, mouse on playerTradeSlot/2" 46 #73b9a0a9e29c
-* "empty, mouse on playerTradeSlot/3" 46 #ddf4739b330b
-* "empty, mouse on playerTradeSlot/4" 46 #69f44ae62745
-* "empty, mouse on playerTradeSlot/5" 46 #8aeb4bf1d5b4
-* "empty, mouse on playerTradeSlot/6" 46 #126cca4558b5
-* "empty, mouse on playerTradeSlot/7" 46 #93be201c28c6
-* "empty, mouse on playerTradeSlot/8" 46 #b396ca8cca1b
-* "empty, mouse on playerTradeSlot/9" 46 #0edf259c303d
-* "empty, mouse on playerTradeSlot/10" 46 #e0c370d9cf9c
-* "empty, mouse on playerTradeSlot/11" 46 #ffdec360b329
-* "empty, mouse on playerTradeMoney" 45 #2045789ba8b3
-* "empty, mouse on playerTradeConfirm" 45 #69477ad461ec
-* "empty, mouse on playerTradeCancel" 45 #29e0bc6ca3dc
-* "laid down" 78 #38b1d0bb4f78
-* "laid down, mouse on playerTradeFrame/modern" 78 #8db8a6dcb47c
-* "laid down, mouse on playerTradeClose" 78 #c0d46f4e0e1a
-* "laid down, mouse on playerTradeSlot/0" 80 #994980d24213
-* "laid down, mouse on playerTradeSlot/1" 80 #86e001d5aa29
-* "laid down, mouse on playerTradeSlot/2" 80 #d23e2d9cbd3b
-* "laid down, mouse on playerTradeSlot/3" 80 #f58fa77557af
-* "laid down, mouse on playerTradeSlot/4" 79 #5fbeba92f27d
-* "laid down, mouse on playerTradeSlot/5" 82 #b72f9cc50497
-* "laid down, mouse on playerTradeSlot/6" 80 #a3fcadf37793
-* "laid down, mouse on playerTradeSlot/7" 80 #ebb16a94395a
-* "laid down, mouse on playerTradeSlot/8" 79 #78ff48751199
-* "laid down, mouse on playerTradeSlot/9" 80 #4412aa280ff6
-* "laid down, mouse on playerTradeSlot/10" 80 #998ad002d91b
-* "laid down, mouse on playerTradeSlot/11" 80 #dd534f01cf61
-* "laid down, mouse on playerTradeMoney" 78 #5608dd530097
-* "laid down, mouse on playerTradeConfirm" 78 #e6f56d498dbc
-* "laid down, mouse on playerTradeCancel" 78 #38b1d0bb4f78
-* "the server says 3" 79 #cf2d64feadb0
-* "the server says 5" 79 #c0e41bf4baab
-* "the server says 4" 78 #38b1d0bb4f78
-* "the server says 3" 79 #cf2d64feadb0
-* "the server says 6" 78 #38b1d0bb4f78
-* "the server says 5" 79 #c0e41bf4baab
-* "the server says 3" 79 #cf2d64feadb0
-* "asked for the credits" 44 #8d139bf8ab0b
-* "asked for the credits, mouse on playerTradeFrame/modern" 45 #b6f3ac271fbf
-* "asked for the credits, mouse on playerTradeMoney" 45 #52391e6147d4
-* "asked for the credits, mouse on playerTradeConfirm" 45 #b6f3ac271fbf
-* "asked for the credits, mouse on playerTradeCancel" 45 #b6f3ac271fbf
-* "asked for the credits, mouse on tradeCreditModal" 45 #b6f3ac271fbf
-* "asked for the credits, mouse on tradeCreditClose" 45 #fbaa8a9a80db
-* "asked for the credits, mouse on tradeCreditConfirm" 45 #fc48608e7486
-* "asked for the credits, mouse on tradeCreditCancel" 45 #52391e6147d4
-* "not asked any more" 81 #72f8ebd603c9
-* "done" 31 #a1e5896d913c
-* "done, mouse on playerTradeFrame/modern" 32 #4624f0fba934
-* "done, mouse on playerTradeMoney" 32 #707e6eed96e6
-* "done, mouse on playerTradeConfirm" 32 #68c5edf7eb61
-* "done, mouse on playerTradeCancel" 32 #1361e1f4acec
+  picture 164x20 #44e7fb0b8c1d 413.6,145.6 131.2x16
+  =39
+> "empty, mouse on playerTradeFrame/modern"
+  =46
+  mouse on -1/0
+> "empty, mouse on ?-8/0"
+  =3
+  picture 16x16 #2013d0f918e7 514.4,121.6 12.8x12.8
+  =42
+  mouse on -8/0 "Window settings"
+* "empty, mouse on playerTradeClose" 47 #dea7526aadce
+* "empty, mouse on playerTradeSlot/0" 48 #ee0c523583fc
+* "empty, mouse on playerTradeSlot/1" 48 #08a4fceb2f74
+* "empty, mouse on playerTradeSlot/2" 48 #180cd841d838
+* "empty, mouse on playerTradeSlot/3" 48 #a2e8f02958e1
+* "empty, mouse on playerTradeSlot/4" 48 #72cb9bcf465c
+* "empty, mouse on playerTradeSlot/5" 48 #7f02013c99c4
+* "empty, mouse on playerTradeSlot/6" 48 #0fc44efe1597
+* "empty, mouse on playerTradeSlot/7" 48 #67b437cf0150
+* "empty, mouse on playerTradeSlot/8" 48 #c60421517aaa
+* "empty, mouse on playerTradeSlot/9" 48 #270acff01a2b
+* "empty, mouse on playerTradeSlot/10" 48 #62310b420794
+* "empty, mouse on playerTradeSlot/11" 48 #81f509c91d3c
+* "empty, mouse on playerTradeMoney" 47 #eab3113dbfd2
+* "empty, mouse on playerTradeConfirm" 47 #3e20497feb35
+* "empty, mouse on playerTradeCancel" 47 #b7d846c81f03
+* "laid down" 80 #13da14c7c037
+* "laid down, mouse on playerTradeFrame/modern" 80 #d7fd0bca8987
+* "laid down, mouse on ?-8/0" 80 #325d1b9980b4
+* "laid down, mouse on playerTradeClose" 80 #eebf7265f1fb
+* "laid down, mouse on playerTradeSlot/0" 82 #0fc8618ed4e8
+* "laid down, mouse on playerTradeSlot/1" 82 #4fde40248077
+* "laid down, mouse on playerTradeSlot/2" 82 #cb44f6796786
+* "laid down, mouse on playerTradeSlot/3" 82 #ead263af5bdd
+* "laid down, mouse on playerTradeSlot/4" 81 #2203154c5791
+* "laid down, mouse on playerTradeSlot/5" 84 #604c32d32289
+* "laid down, mouse on playerTradeSlot/6" 82 #21faabfaea59
+* "laid down, mouse on playerTradeSlot/7" 82 #f7da18184896
+* "laid down, mouse on playerTradeSlot/8" 81 #b99cb9034d64
+* "laid down, mouse on playerTradeSlot/9" 82 #5d34203ca9db
+* "laid down, mouse on playerTradeSlot/10" 82 #b67f5e62a489
+* "laid down, mouse on playerTradeSlot/11" 82 #40bc753f3464
+* "laid down, mouse on playerTradeMoney" 80 #bdf468c734dc
+* "laid down, mouse on playerTradeConfirm" 80 #a6cd327aa7d2
+* "laid down, mouse on playerTradeCancel" 80 #13da14c7c037
+* "the server says 3" 81 #16bc2cebeb29
+* "the server says 5" 81 #dbacf063f0ae
+* "the server says 4" 80 #13da14c7c037
+* "the server says 3" 81 #16bc2cebeb29
+* "the server says 6" 80 #13da14c7c037
+* "the server says 5" 81 #dbacf063f0ae
+* "the server says 3" 81 #16bc2cebeb29
+* "asked for the credits" 44 #bdf810c6be23
+* "asked for the credits, mouse on playerTradeFrame/modern" 45 #38ff684d64d7
+* "asked for the credits, mouse on playerTradeMoney" 45 #b82ff59dd5f3
+* "asked for the credits, mouse on playerTradeConfirm" 45 #38ff684d64d7
+* "asked for the credits, mouse on playerTradeCancel" 45 #38ff684d64d7
+* "asked for the credits, mouse on tradeCreditModal" 45 #38ff684d64d7
+* "asked for the credits, mouse on tradeCreditClose" 45 #d7d6f47d32c5
+* "asked for the credits, mouse on tradeCreditConfirm" 45 #6460f6f74d1b
+* "asked for the credits, mouse on tradeCreditCancel" 45 #b82ff59dd5f3
+* "not asked any more" 83 #3d2dc950146d
+* "done" 31 #4bbe87a0bcaf
+* "done, mouse on playerTradeFrame/modern" 32 #b962654fb5cc
+* "done, mouse on playerTradeMoney" 32 #48da2205a104
+* "done, mouse on playerTradeConfirm" 32 #4e7d06cc9029
+* "done, mouse on playerTradeCancel" 32 #7dce9b63c470
 - False
 --
 - True
@@ -960,6 +977,7 @@
   EnbOwnTrade 364,138 295.5x240
   frame Window 364,138 295.5x240 by 0.75
   picture 37x18 #7781eff6a800 370,148 37x18
+  picture 13x13 #74dcbaa1d713 617,150 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 632,147 18x18
   picture 45x17 #77b6d8bef060 370,173 45x17
   picture 50x17 #b1e4838fac28 516,173 50x17
@@ -985,6 +1003,7 @@
   picture 72x21 #65befdb1a5f6 500,348 72x21
   picture 38x17 #df6567194bea 518,351 38x17
   place -1/0 364,138 295.5x240 None
+  place -8/0 614.5,147 18x18 None "Window settings"
   place -2/0 632.5,147 18x18 None "Cancel the trade"
   place 1/0 373,189 42x42 None
   place 1/1 418,189 42x42 None
@@ -1004,57 +1023,59 @@
 > "empty"
   =2
   picture 120x18 #587c698e2a6a 370,148 120x18
-  =2
-  picture 81x17 #edd81fca07a3 516,173 81x17
-  =38
-> "empty, mouse on playerTradeFrame/modern"
-  =44
-  mouse on -1/0
-> "empty, mouse on playerTradeClose"
   =3
-  picture 18x18 #5dfd57c120c0 632,147 18x18
-  =40
-  mouse on -2/0 "Cancel the trade"
-* "empty, mouse on playerTradeSlot/0" 46 #6fda3b9ee391
-* "empty, mouse on playerTradeSlot/1" 46 #6103f8ec2809
-* "empty, mouse on playerTradeSlot/2" 46 #8a93d0d68652
-* "empty, mouse on playerTradeSlot/3" 46 #3e4e8cf3c04d
-* "empty, mouse on playerTradeSlot/4" 46 #ff7d31f6cfdf
-* "empty, mouse on playerTradeSlot/5" 46 #03db3c6616e7
-* "empty, mouse on playerTradeSlot/6" 46 #c8e7f3e7ef3e
-* "empty, mouse on playerTradeSlot/7" 46 #5349dfca9d53
-* "empty, mouse on playerTradeSlot/8" 46 #6de250ffe277
-* "empty, mouse on playerTradeSlot/9" 46 #be00d7fc1dc9
-* "empty, mouse on playerTradeSlot/10" 46 #a30c703f590d
-* "empty, mouse on playerTradeSlot/11" 46 #31f6f498d0be
-* "empty, mouse on playerTradeMoney" 45 #a61b094173e5
-* "empty, mouse on playerTradeConfirm" 45 #31f27f438459
-* "empty, mouse on playerTradeCancel" 45 #fadf9534b289
-* "laid down" 78 #3a058b56edfd
-* "laid down, mouse on playerTradeFrame/modern" 78 #ebe5bb695ba5
-* "laid down, mouse on playerTradeClose" 78 #74ae4544e993
-* "laid down, mouse on playerTradeSlot/0" 80 #96f15f2bdb03
-* "laid down, mouse on playerTradeSlot/1" 80 #9dfee2419431
-* "laid down, mouse on playerTradeSlot/2" 80 #4081ed291f29
-* "laid down, mouse on playerTradeSlot/3" 80 #d9b603052c25
-* "laid down, mouse on playerTradeSlot/4" 79 #31c5fc16923b
-* "laid down, mouse on playerTradeSlot/5" 82 #1386607e2e1e
-* "laid down, mouse on playerTradeSlot/6" 80 #15ab1be1c997
-* "laid down, mouse on playerTradeSlot/7" 80 #ccba965b9f17
-* "laid down, mouse on playerTradeSlot/8" 79 #65da183661db
-* "laid down, mouse on playerTradeSlot/9" 80 #18a5f9f376b5
-* "laid down, mouse on playerTradeSlot/10" 80 #e693c658c146
-* "laid down, mouse on playerTradeSlot/11" 80 #8502810e1cc8
-* "laid down, mouse on playerTradeMoney" 78 #70ba8501cea2
-* "laid down, mouse on playerTradeConfirm" 78 #8c2df1a37c84
-* "laid down, mouse on playerTradeCancel" 78 #3a058b56edfd
-* "the server says 3" 79 #a76f0cfda15b
-* "the server says 5" 79 #7350bfabd822
-* "the server says 4" 78 #3a058b56edfd
-* "the server says 3" 79 #a76f0cfda15b
-* "the server says 6" 78 #3a058b56edfd
-* "the server says 5" 79 #7350bfabd822
-* "the server says 3" 79 #a76f0cfda15b
+  picture 81x17 #edd81fca07a3 516,173 81x17
+  =39
+> "empty, mouse on playerTradeFrame/modern"
+  =46
+  mouse on -1/0
+> "empty, mouse on ?-8/0"
+  =3
+  picture 13x13 #775d03086a60 617,150 13x13
+  =42
+  mouse on -8/0 "Window settings"
+* "empty, mouse on playerTradeClose" 47 #529859e56083
+* "empty, mouse on playerTradeSlot/0" 48 #c4e91b1446ab
+* "empty, mouse on playerTradeSlot/1" 48 #73a96c4ce68f
+* "empty, mouse on playerTradeSlot/2" 48 #fe0ace7b1b67
+* "empty, mouse on playerTradeSlot/3" 48 #62d72986469a
+* "empty, mouse on playerTradeSlot/4" 48 #9aa37a4f6dcd
+* "empty, mouse on playerTradeSlot/5" 48 #4bf1eb5e08c6
+* "empty, mouse on playerTradeSlot/6" 48 #ee27352c1d2a
+* "empty, mouse on playerTradeSlot/7" 48 #1f1aa08c29ef
+* "empty, mouse on playerTradeSlot/8" 48 #9c9d1009ab37
+* "empty, mouse on playerTradeSlot/9" 48 #db2e4a570b33
+* "empty, mouse on playerTradeSlot/10" 48 #81aa8ecbc2c7
+* "empty, mouse on playerTradeSlot/11" 48 #96a027424c0d
+* "empty, mouse on playerTradeMoney" 47 #1d6544b42260
+* "empty, mouse on playerTradeConfirm" 47 #165bf7438191
+* "empty, mouse on playerTradeCancel" 47 #a1e6c0ee7ee2
+* "laid down" 80 #aa221b840510
+* "laid down, mouse on playerTradeFrame/modern" 80 #76cc110dad42
+* "laid down, mouse on ?-8/0" 80 #63a4e40fbe3f
+* "laid down, mouse on playerTradeClose" 80 #bac5015c6b7b
+* "laid down, mouse on playerTradeSlot/0" 82 #6d995c8448b9
+* "laid down, mouse on playerTradeSlot/1" 82 #ca5c1cf1da83
+* "laid down, mouse on playerTradeSlot/2" 82 #88b5266f2f03
+* "laid down, mouse on playerTradeSlot/3" 82 #60615feb44bb
+* "laid down, mouse on playerTradeSlot/4" 81 #8f7783d1834f
+* "laid down, mouse on playerTradeSlot/5" 84 #ed9907ab6d53
+* "laid down, mouse on playerTradeSlot/6" 82 #d2bcc459bbc2
+* "laid down, mouse on playerTradeSlot/7" 82 #1104c21664ed
+* "laid down, mouse on playerTradeSlot/8" 81 #52046dda410b
+* "laid down, mouse on playerTradeSlot/9" 82 #80b3594eb10a
+* "laid down, mouse on playerTradeSlot/10" 82 #b660d765e7ac
+* "laid down, mouse on playerTradeSlot/11" 82 #8ab8856df5eb
+* "laid down, mouse on playerTradeMoney" 80 #7a1e4420dc0b
+* "laid down, mouse on playerTradeConfirm" 80 #a0773e0450d0
+* "laid down, mouse on playerTradeCancel" 80 #aa221b840510
+* "the server says 3" 81 #5bf745346f5e
+* "the server says 5" 81 #3ef1ef057006
+* "the server says 4" 80 #aa221b840510
+* "the server says 3" 81 #5bf745346f5e
+* "the server says 6" 80 #aa221b840510
+* "the server says 5" 81 #3ef1ef057006
+* "the server says 3" 81 #5bf745346f5e
 * "asked for the credits" 44 #5c865ee28768
 * "asked for the credits, mouse on playerTradeFrame/modern" 45 #1c69fcd199c2
 * "asked for the credits, mouse on playerTradeMoney" 45 #c856c0637977
@@ -1064,7 +1085,7 @@
 * "asked for the credits, mouse on tradeCreditClose" 45 #3cf21538bbe1
 * "asked for the credits, mouse on tradeCreditConfirm" 45 #c6fcac06583c
 * "asked for the credits, mouse on tradeCreditCancel" 45 #c856c0637977
-* "not asked any more" 81 #b3f3a5488f6e
+* "not asked any more" 83 #62b655e66be9
 * "done" 31 #f65dc4073298
 * "done, mouse on playerTradeFrame/modern" 32 #f34c9ddb6a4c
 * "done, mouse on playerTradeMoney" 32 #ac900ccc8984

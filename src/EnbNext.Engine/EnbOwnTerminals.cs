@@ -244,14 +244,11 @@ internal sealed unsafe class EnbOwnJobs : EnbOwnTerminal
 
     private void BuildSearch(EnbUiRect bounds)
     {
-        double u = Unit;
-        Frame(EnbOwnFrameKind.Info, bounds);
-        Place(Line, 0, bounds, "Find jobs by name or sponsor");
-        _search.Bounds = bounds;
-        var inner = new EnbUiRect(bounds.X + 8 * u, bounds.Y, bounds.Width - 16 * u, bounds.Height);
-        string typed = _search.Shown.ToString();
-        if (typed.Length == 0) Text("Search", inner, Empty, Letters);
-        else Text(Cut(typed, inner.Width, Letters), inner, Plain, Letters);
+        SearchFrame(bounds);
+        var inner = LineArea(_search, bounds, 8 * Unit, "Find jobs by name or sponsor");
+        var typed = Fitting(_search, inner.Width, Letters);
+        if (typed.IsEmpty) Text("Search", inner, Empty, Letters);
+        else Text(typed, inner, Plain, Letters);
     }
 
     private static string Chosen(List<string> chosen, string all, string one, string many) => chosen.Count switch { 0 => all, 1 => one + chosen[0], int n => n.ToString(CultureInfo.InvariantCulture) + many };
@@ -396,7 +393,7 @@ internal sealed unsafe class EnbOwnJobs : EnbOwnTerminal
     protected override void Down(int part, int index, bool right)
     {
         _pressed = part == Row && _top + index < _jobs.Count ? _jobs[_top + index].Id : 0;
-        if (part is Line or CloseButton or ScrollThumb or ScrollTrack && index == 0) _drop = 0;
+        if (part is Line or ClearLine or CloseButton or Gear or ScrollThumb or ScrollTrack && index == 0) _drop = 0;
     }
 
     protected override void Click(int part, int index, bool right)

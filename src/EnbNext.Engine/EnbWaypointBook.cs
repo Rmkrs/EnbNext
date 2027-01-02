@@ -16,6 +16,9 @@ public sealed class EnbWaypointBook
     public Action<IReadOnlyList<EnbMapNote>>? SaveNotes { get; set; }
     public Action<EnbWaypoint?>? SaveActive { get; set; }
 
+    /// <summary>Reads the markers another client of the player's has changed since.</summary>
+    public Action? Look { get; set; }
+
     public void Load(IEnumerable<EnbMapNote> notes, EnbWaypoint? active)
     {
         Notes = notes.ToImmutableList(); Active = active; Changed?.Invoke();
@@ -23,9 +26,9 @@ public sealed class EnbWaypointBook
 
     public IEnumerable<EnbMapNote> InSector(uint sector) => Notes.Where(n => n.Sector == sector);
 
-    public EnbMapNote Add(uint sector, string sectorName, Vector3 position, string name, string note = "")
+    public EnbMapNote Add(uint sector, string sectorName, Vector3 position, string name, string note = "", string? color = null)
     {
-        var added = new EnbMapNote(Guid.NewGuid(), sector, sectorName, position, Clean(name, "Marker"), note.Trim());
+        var added = new EnbMapNote(Guid.NewGuid(), sector, sectorName, position, Clean(name, "Marker"), note.Trim(), color);
         Notes = Notes.Add(added); Persist(); return added;
     }
 

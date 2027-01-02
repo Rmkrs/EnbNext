@@ -6,6 +6,7 @@
   EnbOwnMusicWindow 465.6,73.6 345x458
   frame Window 465.6,73.6 345x458 by 0.75
   picture 46x21 #2ef1dda23882 470.4,82.4 36.8x16.8
+  picture 16x16 #962d9aacf724 769.6,84 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 784.8,80.8 17.6x17.6
   picture 104x21 #4c77fc0f10fe 470.4,103.2 83.2x16.8
   picture 64x8 #d809c929c4c8 473.1,140 330x6
@@ -33,22 +34,23 @@
   picture 61x20 #991405bfbb62 470.4,255.2 48.8x16
   picture 48x18 #47d134b350f5 767.2,256 38.4x14.4
   picture 276x20 #5f37fc368c6f 476.8,272 220.8x16
-  place -1/0 465.6,73.6 345x458 None
-  place -2/0 785.1,81.1 18x18 None "Close"
-  place 1/0 473.1,136.6 330x13.5 None "How far the piece is"
-  place 2/0 587.2,152.8 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 624,152.8 28x28 None "Pause"
-  place 4/0 660.8,152.8 28x28 None "Next piece"
-  place 5/0 473.1,187.1 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 541.1,208.1 87x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 628.1,208.1 87x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 715.1,208.1 87x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 473.1,229.1 178x18 None "C:\\Music"
-  place 8/0 656.8,228.8 72.8x17.6 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 732.8,228.8 70.4x17.6 None "Read the folder again after adding or removing music."
-  place 9/0 473.1,271.1 330x256 None
+  place -1/0 465.6,73.6 345x458 ModernMusic
+  place -8/0 767.1,81.1 18x18 ModernMusic "Window settings"
+  place -2/0 785.1,81.1 18x18 ModernMusic "Close"
+  place 1/0 473.1,136.6 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 587.2,152.8 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 624,152.8 28x28 ModernMusic "Pause"
+  place 4/0 660.8,152.8 28x28 ModernMusic "Next piece"
+  place 5/0 473.1,187.1 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 541.1,208.1 87x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 628.1,208.1 87x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 715.1,208.1 87x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 473.1,229.1 178x18 ModernMusic "C:\\Music"
+  place 8/0 656.8,228.8 72.8x17.6 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 732.8,228.8 70.4x17.6 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 473.1,271.1 330x256 ModernMusic
 > "the list is there"
-  =28
+  =29
   picture 52x18 #d77d08e12f32 764,256 41.6x14.4
   picture 40x18 #e291111d4e2f 476.8,272.8 32x14.4
   picture 140x20 #94c2c599b21f 482.4,288 112x16
@@ -79,35 +81,36 @@
   picture 80x18 #299189c18c03 476.8,512.8 64x14.4
   picture 8x315 #8ac1b895de30 794.4,272.8 6.4x252
   picture 8x280 #b7807451c5bc 794.4,272.8 6.4x224
-  place -1/0 465.6,73.6 345x458 None
-  place -2/0 785.1,81.1 18x18 None "Close"
-  place 1/0 473.1,136.6 330x13.5 None "How far the piece is"
-  place 2/0 587.2,152.8 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 624,152.8 28x28 None "Pause"
-  place 4/0 660.8,152.8 28x28 None "Next piece"
-  place 5/0 473.1,187.1 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 541.1,208.1 87x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 628.1,208.1 87x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 715.1,208.1 87x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 473.1,229.1 178x18 None "C:\\Music"
-  place 8/0 656.8,228.8 72.8x17.6 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 732.8,228.8 70.4x17.6 None "Read the folder again after adding or removing music."
-  place 9/0 473.1,271.1 330x256 None
-  place 11/1 473.1,287.2 320x16 None "a text of 91 #cdf808db5bad"
-  place 11/2 473.1,303.2 320x16 None "a text of 91 #335aeb7639bc"
-  place 11/3 473.1,319.2 320x16 None "a text of 83 #f512417be052"
-  place 11/4 473.1,335.2 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 473.1,367.2 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 473.1,383.2 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 473.1,399.2 320x16 None "a text of 85 #b7be54e9038c"
-  place 11/9 473.1,415.2 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 473.1,447.2 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 473.1,463.2 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 473.1,495.2 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 792.4,272.8 10.4x252 None
-  place -6/0 792.4,272.8 10.4x224 None
+  place -1/0 465.6,73.6 345x458 ModernMusic
+  place -8/0 767.1,81.1 18x18 ModernMusic "Window settings"
+  place -2/0 785.1,81.1 18x18 ModernMusic "Close"
+  place 1/0 473.1,136.6 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 587.2,152.8 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 624,152.8 28x28 ModernMusic "Pause"
+  place 4/0 660.8,152.8 28x28 ModernMusic "Next piece"
+  place 5/0 473.1,187.1 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 541.1,208.1 87x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 628.1,208.1 87x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 715.1,208.1 87x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 473.1,229.1 178x18 ModernMusic "C:\\Music"
+  place 8/0 656.8,228.8 72.8x17.6 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 732.8,228.8 70.4x17.6 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 473.1,271.1 330x256 ModernMusic
+  place 11/1 473.1,287.2 320x16 ModernMusic "a text of 91 #cdf808db5bad"
+  place 11/2 473.1,303.2 320x16 ModernMusic "a text of 91 #335aeb7639bc"
+  place 11/3 473.1,319.2 320x16 ModernMusic "a text of 83 #f512417be052"
+  place 11/4 473.1,335.2 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 473.1,367.2 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 473.1,383.2 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 473.1,399.2 320x16 ModernMusic "a text of 85 #b7be54e9038c"
+  place 11/9 473.1,415.2 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 473.1,447.2 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 473.1,463.2 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 473.1,495.2 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 792.4,272.8 10.4x252 ModernMusic
+  place -6/0 792.4,272.8 10.4x224 ModernMusic
 > "Wander, nothing plays"
-  =4
+  =5
   picture 112x21 #5eafff1a38b2 470.4,103.2 89.6x16.8
   picture 98x18 #6fb26e9d8a35 470.4,120.8 78.4x14.4
   picture 64x8 #d809c929c4c8 473.1,140 330x6
@@ -163,81 +166,83 @@
   picture 80x18 #299189c18c03 476.8,512.8 64x14.4
   picture 8x315 #8ac1b895de30 794.4,272.8 6.4x252
   picture 8x280 #b7807451c5bc 794.4,272.8 6.4x224
-  place -1/0 465.6,73.6 345x458 None
-  place -2/0 785.1,81.1 18x18 None "Close"
-  place 1/0 473.1,136.6 330x13.5 None "How far the piece is"
-  place 2/0 587.2,152.8 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 624,152.8 28x28 None "Pause"
-  place 4/0 660.8,152.8 28x28 None "Next piece"
-  place 5/0 473.1,187.1 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 541.1,208.1 87x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 628.1,208.1 87x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 715.1,208.1 87x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 473.1,229.1 178x18 None "C:\\Music"
-  place 8/0 656.8,228.8 72.8x17.6 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 732.8,228.8 70.4x17.6 None "Read the folder again after adding or removing music."
-  place 9/0 473.1,271.1 330x256 None
-  place 11/1 473.1,287.2 320x16 None "a text of 91 #cdf808db5bad"
-  place 11/2 473.1,303.2 320x16 None "a text of 91 #335aeb7639bc"
-  place 11/3 473.1,319.2 320x16 None "a text of 83 #f512417be052"
-  place 11/4 473.1,335.2 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 473.1,367.2 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 473.1,383.2 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 473.1,399.2 320x16 None "a text of 85 #b7be54e9038c"
-  place 11/9 473.1,415.2 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 473.1,447.2 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 473.1,463.2 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 473.1,495.2 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 792.4,272.8 10.4x252 None
-  place -6/0 792.4,272.8 10.4x224 None
+  place -1/0 465.6,73.6 345x458 ModernMusic
+  place -8/0 767.1,81.1 18x18 ModernMusic "Window settings"
+  place -2/0 785.1,81.1 18x18 ModernMusic "Close"
+  place 1/0 473.1,136.6 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 587.2,152.8 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 624,152.8 28x28 ModernMusic "Pause"
+  place 4/0 660.8,152.8 28x28 ModernMusic "Next piece"
+  place 5/0 473.1,187.1 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 541.1,208.1 87x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 628.1,208.1 87x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 715.1,208.1 87x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 473.1,229.1 178x18 ModernMusic "C:\\Music"
+  place 8/0 656.8,228.8 72.8x17.6 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 732.8,228.8 70.4x17.6 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 473.1,271.1 330x256 ModernMusic
+  place 11/1 473.1,287.2 320x16 ModernMusic "a text of 91 #cdf808db5bad"
+  place 11/2 473.1,303.2 320x16 ModernMusic "a text of 91 #335aeb7639bc"
+  place 11/3 473.1,319.2 320x16 ModernMusic "a text of 83 #f512417be052"
+  place 11/4 473.1,335.2 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 473.1,367.2 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 473.1,383.2 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 473.1,399.2 320x16 ModernMusic "a text of 85 #b7be54e9038c"
+  place 11/9 473.1,415.2 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 473.1,447.2 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 473.1,463.2 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 473.1,495.2 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 792.4,272.8 10.4x252 ModernMusic
+  place -6/0 792.4,272.8 10.4x224 ModernMusic
 > "Combat, nothing plays"
-  =5
+  =6
   picture 105x18 #c297a6f0d9a0 470.4,120.8 84x14.4
-  =80
-* "Planet, nothing plays" 86 #799ced076089
-* "Starbase, nothing plays" 86 #c28bd40408b6
-* "stopped, nothing plays" 86 #af3f9819c343
-* "with the player's own" 86 #b3389b9ffbe4
-* "one of his own" 86 #9051cccc9e7e
-* "no folder" 86 #29557e4f874f
-* "plays Terran Wander 1, part 1" 89 #eb5e139775c2
-* "plays Jenquai Wander 1" 89 #e58d3aad4f4c
-* "plays Progen Combat 3, part 2" 88 #c92933d01438
-* "plays Carpenter" 88 #6042b25b9d2a
-* "plays APiece With AName That Is So Very Long That It Never Fits Into The Row Of The List Nor Into The Line Above It" 88 #12f92532a8db
-* "plays Fight" 88 #58c78527c17c
-* "over -2/0" 90 #ea1a3c7ab74d
-* "over 1/0" 90 #f05c20ee7892
-* "over 2/0" 90 #c3e46a2e65ae
-* "over 3/0" 90 #4a375af88434
-* "over 4/0" 90 #1dc3ba46c49e
-* "over 5/0" 90 #bf1620a5fe43
-* "over 6/0" 90 #c70143fcc212
-* "over 6/1" 90 #11b27046a0f5
-* "over 6/2" 90 #42f0b26c10f1
-* "over 7/0" 90 #8891b5902e88
-* "over 8/0" 90 #e77739508914
-* "over 10/0" 90 #33ab565300de
-* "over 11/1" 91 #f7d03ec1d057
-* "over 11/2" 91 #c4f9d0a86a59
-* "over 11/3" 91 #12d89805a8ba
-* "over 11/4" 91 #c56de0fbcabb
-* "over 11/6" 91 #15673512ff34
-* "over 11/7" 91 #11199d4221d5
-* "over 11/8" 91 #0e85564554bd
-* "over 11/9" 91 #0e59626bc2f6
-* "over 11/11" 91 #423f7daeebb8
-* "over 11/12" 91 #16e3453fb0ea
-* "over 11/14" 91 #fe7516525417
-* "over -5/0" 90 #b83cfbacd1f3
-* "over -6/0" 90 #400c11149250
-* "at 0" 90 #039de5f56184
-* "at 0.4" 90 #039de5f56184
-* "at 1.2" 90 #32084d6fc9b1
-* "at 60" 90 #c9abfc730dfe
-* "at 300" 90 #b7fddf0a2f7f
-* "at 754.1" 90 #a315c41bbde3
-* "at 900" 90 #b4d61b5b1deb
+  =81
+* "Planet, nothing plays" 88 #e15bbd2c02ee
+* "Starbase, nothing plays" 88 #5020889140ff
+* "stopped, nothing plays" 88 #deae1c7962e6
+* "with the player's own" 88 #c937dddff469
+* "one of his own" 88 #e40bcb5e8cd6
+* "no folder" 88 #e5fe663bd1fa
+* "plays Terran Wander 1, part 1" 91 #92baa1a6b9c4
+* "plays Jenquai Wander 1" 91 #397b2ca5819d
+* "plays Progen Combat 3, part 2" 90 #7d781fe223e3
+* "plays Carpenter" 90 #0a5418def0c8
+* "plays APiece With AName That Is So Very Long That It Never Fits Into The Row Of The List Nor Into The Line Above It" 90 #ed87a3c890c5
+* "plays Fight" 90 #b5dc360fe9f3
+* "over -8/0" 92 #b69a45149a74
+* "over -2/0" 92 #6ac40bd771f4
+* "over 1/0" 92 #1481b42319ec
+* "over 2/0" 92 #9b60171cf6cb
+* "over 3/0" 92 #42584fb496d2
+* "over 4/0" 92 #764fa980fdbf
+* "over 5/0" 92 #9dec7c923404
+* "over 6/0" 92 #e51d0ac7458b
+* "over 6/1" 92 #6e6bfd0eb553
+* "over 6/2" 92 #e372ac946725
+* "over 7/0" 92 #fe12f783c42b
+* "over 8/0" 92 #42e5be8d1076
+* "over 10/0" 92 #170bb4440768
+* "over 11/1" 93 #7fae34e44182
+* "over 11/2" 93 #87278ff104ff
+* "over 11/3" 93 #b2550585fe9a
+* "over 11/4" 93 #ebf30b294b66
+* "over 11/6" 93 #3e95c08a3d29
+* "over 11/7" 93 #a7ef828bc8d8
+* "over 11/8" 93 #14ad4a24fbc1
+* "over 11/9" 93 #25f6e25d7e91
+* "over 11/11" 93 #2b20af562161
+* "over 11/12" 93 #282c6c3a9a90
+* "over 11/14" 93 #5543b015e36c
+* "over -5/0" 92 #a9441d12ec49
+* "over -6/0" 92 #d33c0a0fe0dd
+* "at 0" 92 #e531ff316ee2
+* "at 0.4" 92 #e531ff316ee2
+* "at 1.2" 92 #ad7b97e69cb1
+* "at 60" 92 #63735dc9855b
+* "at 300" 92 #34212ac0bec2
+* "at 754.1" 92 #750d91ad2b14
+* "at 900" 92 #7b617036b36f
 --
 - "opened"
 - "paused False, step 0, chosen , to , again True, combat True, races 0, , SR_scifielectronic40.wav"
@@ -245,6 +250,7 @@
   EnbOwnMusicWindow 670,92 345x458
   frame Window 670,92 345x458 by 0.75
   picture 38x18 #343bc665308d 674,100 38x18
+  picture 13x13 #74dcbaa1d713 974,102 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,100 18x18
   picture 85x18 #e25b317815db 674,121 85x18
   picture 64x6 #d2758611f904 677.5,159 330x6
@@ -272,22 +278,23 @@
   picture 50x17 #86f523516afd 674,273 50x17
   picture 40x15 #86d32775cf7f 970,273 40x15
   picture 222x17 #aa7597609052 680,290 222x17
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 87x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 832.5,226.5 87x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 919.5,226.5 87x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 87x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 832.5,226.5 87x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 919.5,226.5 87x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
 > "the list is there"
-  =17
+  =18
   picture 12x12 #cdeb304f8463 818,230 12x12
   picture 80x17 #1377f6b0a439 832,228 80x17
   picture 12x12 #0c4ed2e943ab 932,230 12x12
@@ -323,35 +330,36 @@
   picture 65x15 #adf8214a31c6 680,531 65x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x224 #a629b77705e1 1000,292 6x224
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 72x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 817.5,226.5 114x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 931.5,226.5 74x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/1 677.5,306 320x16 None "a text of 91 #cdf808db5bad"
-  place 11/2 677.5,322 320x16 None "a text of 91 #335aeb7639bc"
-  place 11/3 677.5,338 320x16 None "a text of 83 #f512417be052"
-  place 11/4 677.5,354 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 677.5,386 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 677.5,402 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 677.5,418 320x16 None "a text of 85 #b7be54e9038c"
-  place 11/9 677.5,434 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 677.5,466 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 677.5,482 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 677.5,514 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,292 10x224 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 72x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 817.5,226.5 114x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 931.5,226.5 74x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 91 #cdf808db5bad"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 91 #335aeb7639bc"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 83 #f512417be052"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 85 #b7be54e9038c"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,292 10x224 ModernMusic
 > "Wander, nothing plays"
-  =4
+  =5
   picture 91x18 #89dc12608f23 674,121 91x18
   picture 79x15 #f393b74947ff 674,138 79x15
   picture 64x6 #d2758611f904 677.5,159 330x6
@@ -407,35 +415,36 @@
   picture 65x15 #adf8214a31c6 680,531 65x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x224 #a629b77705e1 1000,292 6x224
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 72x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 817.5,226.5 114x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 931.5,226.5 74x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/1 677.5,306 320x16 None "a text of 91 #cdf808db5bad"
-  place 11/2 677.5,322 320x16 None "a text of 91 #335aeb7639bc"
-  place 11/3 677.5,338 320x16 None "a text of 83 #f512417be052"
-  place 11/4 677.5,354 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 677.5,386 320x16 None "a text of 55 #e69428fbc252"
-  place 11/7 677.5,402 320x16 None "a text of 55 #09191e51d272"
-  place 11/8 677.5,418 320x16 None "a text of 55 #69f512b821c6"
-  place 11/9 677.5,434 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 677.5,466 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 677.5,482 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 677.5,514 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,292 10x224 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 72x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 817.5,226.5 114x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 931.5,226.5 74x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 91 #cdf808db5bad"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 91 #335aeb7639bc"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 83 #f512417be052"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 55 #e69428fbc252"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 55 #09191e51d272"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 55 #69f512b821c6"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,292 10x224 ModernMusic
 > "Combat, nothing plays"
-  =5
+  =6
   picture 85x15 #ff88c91c5bfc 674,138 85x15
   =34
   picture 88x17 #0bc78a605e8b 686,387 88x17
@@ -443,61 +452,63 @@
   picture 90x17 #2a4f3e6496be 686,403 90x17
   =1
   picture 90x17 #0d9b203f4861 686,419 90x17
-  =32
-  place 11/6 677.5,386 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 677.5,402 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 677.5,418 320x16 None "a text of 85 #b7be54e9038c"
+  =33
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 85 #b7be54e9038c"
   =6
-* "Planet, nothing plays" 86 #6cae453dcede
-* "Starbase, nothing plays" 86 #cfa26f3c3f43
-* "stopped, nothing plays" 86 #d594a2e87145
-* "with the player's own" 86 #32596ea0a9ba
-* "one of his own" 86 #a5efcad313a7
-* "no folder" 86 #94bac332adf0
-* "plays Terran Wander 1, part 1" 89 #e73e9a69207c
-* "plays Jenquai Wander 1" 89 #8351bc958364
-* "plays Progen Combat 3, part 2" 88 #8ee4ba8aeb34
-* "plays Carpenter" 88 #6bbc6292b835
-* "plays APiece With AName That Is So Very Long That It Never Fits Into The Row Of The List Nor Into The Line Above It" 88 #d839da273cbe
-* "plays Fight" 88 #a2dc17a99d57
-* "over -2/0" 90 #d184144b29f5
-* "over 1/0" 90 #40aaa5125648
-* "over 2/0" 90 #e79e8aa49965
-* "over 3/0" 90 #11490a1bc0fc
-* "over 4/0" 90 #e0ca725c3c7a
-* "over 5/0" 90 #848d35e7af8e
-* "over 6/0" 90 #de5dde48bc1d
-* "over 6/1" 90 #5742ebec6f3a
-* "over 6/2" 90 #cea3e3f7ede7
-* "over 7/0" 90 #879c40293bad
-* "over 8/0" 90 #4e28ccd821fd
-* "over 10/0" 90 #a6a70f0e7254
-* "over 11/1" 91 #10b24d2a6ef5
-* "over 11/2" 91 #81d1b58d55f1
-* "over 11/3" 91 #f39aa19b880c
-* "over 11/4" 91 #877a0cf371d0
-* "over 11/6" 91 #3b057c3aff07
-* "over 11/7" 91 #87b60528114a
-* "over 11/8" 91 #d58e14842829
-* "over 11/9" 91 #44fc9eae8477
-* "over 11/11" 91 #c51a237e204d
-* "over 11/12" 91 #88d94d92d3c4
-* "over 11/14" 91 #9735f295229f
-* "over -5/0" 90 #0aaed7f7948b
-* "over -6/0" 90 #3daf4fb41594
-* "at 0" 90 #01f70f0b5012
-* "at 0.4" 90 #01f70f0b5012
-* "at 1.2" 90 #08f3ae521af6
-* "at 60" 90 #c69c04fb2af5
-* "at 300" 90 #15e29a8a5801
-* "at 754.1" 90 #52b7d1fd11f5
-* "at 900" 90 #fa847fd06c20
+* "Planet, nothing plays" 88 #060b4fd6e768
+* "Starbase, nothing plays" 88 #b4b4d654053e
+* "stopped, nothing plays" 88 #f0cf2148c335
+* "with the player's own" 88 #28e07ee95abd
+* "one of his own" 88 #70b8bb9bd1f0
+* "no folder" 88 #2090820decf0
+* "plays Terran Wander 1, part 1" 91 #d1c5c73ac37c
+* "plays Jenquai Wander 1" 91 #f88f2899a49b
+* "plays Progen Combat 3, part 2" 90 #ff7192f8cb65
+* "plays Carpenter" 90 #861a7cfd674c
+* "plays APiece With AName That Is So Very Long That It Never Fits Into The Row Of The List Nor Into The Line Above It" 90 #c6cf9654f376
+* "plays Fight" 90 #593d08190bb7
+* "over -8/0" 92 #4ab3e796728c
+* "over -2/0" 92 #e1b9b1c4cb6a
+* "over 1/0" 92 #0cc913558952
+* "over 2/0" 92 #07fb6545780e
+* "over 3/0" 92 #280420d85ffe
+* "over 4/0" 92 #50854c46303c
+* "over 5/0" 92 #2bdc1bb1ad8a
+* "over 6/0" 92 #c6fcf612ee0e
+* "over 6/1" 92 #a7a84cf0e92c
+* "over 6/2" 92 #f1bbd0594ea2
+* "over 7/0" 92 #2ed9c5889ee7
+* "over 8/0" 92 #49a315b0b3a6
+* "over 10/0" 92 #0637ee7fc2df
+* "over 11/1" 93 #f7d4d7868116
+* "over 11/2" 93 #92cce5a4c3d0
+* "over 11/3" 93 #720a876b0f75
+* "over 11/4" 93 #31df46a6f5b6
+* "over 11/6" 93 #f706b7e693b3
+* "over 11/7" 93 #3d21dbad7e95
+* "over 11/8" 93 #931db27fb49a
+* "over 11/9" 93 #7db15c468838
+* "over 11/11" 93 #ae258ad54b88
+* "over 11/12" 93 #a008b7afa6d2
+* "over 11/14" 93 #7137e88878e2
+* "over -5/0" 92 #58198b1bb662
+* "over -6/0" 92 #666fce423a9f
+* "at 0" 92 #41b2599c90a7
+* "at 0.4" 92 #41b2599c90a7
+* "at 1.2" 92 #2965d452f98e
+* "at 60" 92 #5d7bf0993487
+* "at 300" 92 #9c36ada0e3b4
+* "at 754.1" 92 #0d789ee64b58
+* "at 900" 92 #af3ec18fa0e8
 == ItRestsAndNothingIsLeft
 --
 > "a second on"
   EnbOwnMusicWindow 670,92 345x458
   frame Window 670,92 345x458 by 0.75
   picture 38x18 #343bc665308d 674,100 38x18
+  picture 13x13 #74dcbaa1d713 974,102 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,100 18x18
   picture 129x18 #afa9af7513df 674,121 129x18
   picture 90x15 #c39b6c6fbc18 674,138 90x15
@@ -557,39 +568,41 @@
   picture 65x15 #adf8214a31c6 680,531 65x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x183 #fe287527d68b 1000,292 6x183
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "Click to play from there"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 109x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 854.5,226.5 78x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 932.5,226.5 75x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/1 677.5,306 320x16 None "a text of 61 #f5a496e90038"
-  place 11/2 677.5,322 320x16 None "a text of 61 #af3cbd3dc2fe"
-  place 11/3 677.5,338 320x16 None "a text of 53 #02fd39a8c7d7"
-  place 11/4 677.5,354 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 677.5,386 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 677.5,402 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 677.5,418 320x16 None "a text of 85 #b7be54e9038c"
-  place 11/9 677.5,434 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 677.5,466 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 677.5,482 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 677.5,514 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,292 10x183 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "Click to play from there"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 109x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 854.5,226.5 78x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 932.5,226.5 75x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 61 #f5a496e90038"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 61 #af3cbd3dc2fe"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 53 #02fd39a8c7d7"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 85 #b7be54e9038c"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,292 10x183 ModernMusic
 == ItsListScrolls
 --
 > "many"
   EnbOwnMusicWindow 670,92 345x458
   frame Window 670,92 345x458 by 0.75
   picture 38x18 #343bc665308d 674,100 38x18
+  picture 13x13 #74dcbaa1d713 974,102 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,100 18x18
   picture 91x18 #89dc12608f23 674,121 91x18
   picture 79x15 #f393b74947ff 674,138 79x15
@@ -650,39 +663,40 @@
   picture 30x15 #688266ba444b 964,531 30x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x21 #ef4086f8ee1f 1000,292 6x21
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 109x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 854.5,226.5 78x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 932.5,226.5 75x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/1 677.5,306 320x16 None "a text of 67 #21bea77e682e"
-  place 11/2 677.5,322 320x16 None "a text of 67 #b4a89d5e9b53"
-  place 11/3 677.5,338 320x16 None "a text of 59 #0fd5e600795f"
-  place 11/4 677.5,354 320x16 None "a text of 67 #722950044e35"
-  place 11/5 677.5,370 320x16 None "a text of 67 #9b03f5075e4e"
-  place 11/6 677.5,386 320x16 None "a text of 59 #f3af21ebeba4"
-  place 11/7 677.5,402 320x16 None "a text of 67 #8a5d589317f6"
-  place 11/8 677.5,418 320x16 None "a text of 67 #fb56d1111ed3"
-  place 11/9 677.5,434 320x16 None "a text of 59 #1a1f15a72754"
-  place 11/10 677.5,450 320x16 None "a text of 67 #f57fa5e529c1"
-  place 11/11 677.5,466 320x16 None "a text of 67 #eb1bc1618f4f"
-  place 11/12 677.5,482 320x16 None "a text of 59 #fb50ebafbeeb"
-  place 11/13 677.5,498 320x16 None "a text of 67 #c57e3d9c7eb8"
-  place 11/14 677.5,514 320x16 None "a text of 67 #b820870ad803"
-  place 11/15 677.5,530 320x16 None "a text of 59 #143e1586013f"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,292 10x21 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 109x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 854.5,226.5 78x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 932.5,226.5 75x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 67 #21bea77e682e"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 67 #b4a89d5e9b53"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 59 #0fd5e600795f"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 67 #722950044e35"
+  place 11/5 677.5,370 320x16 ModernMusic "a text of 67 #9b03f5075e4e"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 59 #f3af21ebeba4"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 67 #8a5d589317f6"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 67 #fb56d1111ed3"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 59 #1a1f15a72754"
+  place 11/10 677.5,450 320x16 ModernMusic "a text of 67 #f57fa5e529c1"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 67 #eb1bc1618f4f"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 59 #fb50ebafbeeb"
+  place 11/13 677.5,498 320x16 ModernMusic "a text of 67 #c57e3d9c7eb8"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 67 #b820870ad803"
+  place 11/15 677.5,530 320x16 ModernMusic "a text of 59 #143e1586013f"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,292 10x21 ModernMusic
 > "the wheel -1"
-  =30
+  =31
   picture 105x17 #df19c175a06f 686,291 105x17
   picture 30x15 #688266ba444b 964,291 30x15
   picture 132x17 #3205e0f282c5 686,307 132x17
@@ -718,41 +732,42 @@
   picture 30x15 #688266ba444b 964,531 30x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x21 #ef4086f8ee1f 1000,296 6x21
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 109x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 854.5,226.5 78x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 932.5,226.5 75x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/0 677.5,290 320x16 None "a text of 59 #0fd5e600795f"
-  place 11/1 677.5,306 320x16 None "a text of 67 #722950044e35"
-  place 11/2 677.5,322 320x16 None "a text of 67 #9b03f5075e4e"
-  place 11/3 677.5,338 320x16 None "a text of 59 #f3af21ebeba4"
-  place 11/4 677.5,354 320x16 None "a text of 67 #8a5d589317f6"
-  place 11/5 677.5,370 320x16 None "a text of 67 #fb56d1111ed3"
-  place 11/6 677.5,386 320x16 None "a text of 59 #1a1f15a72754"
-  place 11/7 677.5,402 320x16 None "a text of 67 #f57fa5e529c1"
-  place 11/8 677.5,418 320x16 None "a text of 67 #eb1bc1618f4f"
-  place 11/9 677.5,434 320x16 None "a text of 59 #fb50ebafbeeb"
-  place 11/10 677.5,450 320x16 None "a text of 67 #c57e3d9c7eb8"
-  place 11/11 677.5,466 320x16 None "a text of 67 #b820870ad803"
-  place 11/12 677.5,482 320x16 None "a text of 59 #143e1586013f"
-  place 11/13 677.5,498 320x16 None "a text of 67 #14acc8eddbaa"
-  place 11/14 677.5,514 320x16 None "a text of 67 #032af371ef93"
-  place 11/15 677.5,530 320x16 None "a text of 59 #84aca0b7ec6a"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,296 10x21 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 109x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 854.5,226.5 78x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 932.5,226.5 75x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/0 677.5,290 320x16 ModernMusic "a text of 59 #0fd5e600795f"
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 67 #722950044e35"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 67 #9b03f5075e4e"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 59 #f3af21ebeba4"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 67 #8a5d589317f6"
+  place 11/5 677.5,370 320x16 ModernMusic "a text of 67 #fb56d1111ed3"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 59 #1a1f15a72754"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 67 #f57fa5e529c1"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 67 #eb1bc1618f4f"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 59 #fb50ebafbeeb"
+  place 11/10 677.5,450 320x16 ModernMusic "a text of 67 #c57e3d9c7eb8"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 67 #b820870ad803"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 59 #143e1586013f"
+  place 11/13 677.5,498 320x16 ModernMusic "a text of 67 #14acc8eddbaa"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 67 #032af371ef93"
+  place 11/15 677.5,530 320x16 ModernMusic "a text of 59 #84aca0b7ec6a"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,296 10x21 ModernMusic
   mouse on 11/3 "a text of 59 #f3af21ebeba4"
 > "the wheel -1"
-  =30
+  =31
   picture 103x17 #6e733495584b 686,291 103x17
   =1
   picture 134x17 #2899e7fc49ff 686,307 134x17
@@ -786,28 +801,28 @@
   picture 105x17 #495d4bbdb211 686,531 105x17
   =2
   picture 6x21 #ef4086f8ee1f 1000,300 6x21
-  =14
-  place 11/0 677.5,290 320x16 None "a text of 59 #f3af21ebeba4"
-  place 11/1 677.5,306 320x16 None "a text of 67 #8a5d589317f6"
-  place 11/2 677.5,322 320x16 None "a text of 67 #fb56d1111ed3"
-  place 11/3 677.5,338 320x16 None "a text of 59 #1a1f15a72754"
-  place 11/4 677.5,354 320x16 None "a text of 67 #f57fa5e529c1"
-  place 11/5 677.5,370 320x16 None "a text of 67 #eb1bc1618f4f"
-  place 11/6 677.5,386 320x16 None "a text of 59 #fb50ebafbeeb"
-  place 11/7 677.5,402 320x16 None "a text of 67 #c57e3d9c7eb8"
-  place 11/8 677.5,418 320x16 None "a text of 67 #b820870ad803"
-  place 11/9 677.5,434 320x16 None "a text of 59 #143e1586013f"
-  place 11/10 677.5,450 320x16 None "a text of 67 #14acc8eddbaa"
-  place 11/11 677.5,466 320x16 None "a text of 67 #032af371ef93"
-  place 11/12 677.5,482 320x16 None "a text of 59 #84aca0b7ec6a"
-  place 11/13 677.5,498 320x16 None "a text of 67 #9a6ab9c03694"
-  place 11/14 677.5,514 320x16 None "a text of 67 #57c7d941f002"
-  place 11/15 677.5,530 320x16 None "a text of 59 #0f4714264228"
+  =15
+  place 11/0 677.5,290 320x16 ModernMusic "a text of 59 #f3af21ebeba4"
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 67 #8a5d589317f6"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 67 #fb56d1111ed3"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 59 #1a1f15a72754"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 67 #f57fa5e529c1"
+  place 11/5 677.5,370 320x16 ModernMusic "a text of 67 #eb1bc1618f4f"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 59 #fb50ebafbeeb"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 67 #c57e3d9c7eb8"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 67 #b820870ad803"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 59 #143e1586013f"
+  place 11/10 677.5,450 320x16 ModernMusic "a text of 67 #14acc8eddbaa"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 67 #032af371ef93"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 59 #84aca0b7ec6a"
+  place 11/13 677.5,498 320x16 ModernMusic "a text of 67 #9a6ab9c03694"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 67 #57c7d941f002"
+  place 11/15 677.5,530 320x16 ModernMusic "a text of 59 #0f4714264228"
   =1
-  place -6/0 998,300 10x21 None
+  place -6/0 998,300 10x21 ModernMusic
   mouse on 11/3 "a text of 59 #1a1f15a72754"
 > "the wheel -1"
-  =30
+  =31
   picture 105x17 #4ad8326266f2 686,291 105x17
   =1
   picture 134x17 #c949754fe78e 686,307 134x17
@@ -841,55 +856,56 @@
   picture 30x15 #688266ba444b 964,531 30x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x21 #ef4086f8ee1f 1000,304 6x21
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "How far the piece is"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Pause"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 109x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 854.5,226.5 78x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 932.5,226.5 75x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/0 677.5,290 320x16 None "a text of 59 #1a1f15a72754"
-  place 11/1 677.5,306 320x16 None "a text of 67 #f57fa5e529c1"
-  place 11/2 677.5,322 320x16 None "a text of 67 #eb1bc1618f4f"
-  place 11/3 677.5,338 320x16 None "a text of 59 #fb50ebafbeeb"
-  place 11/4 677.5,354 320x16 None "a text of 67 #c57e3d9c7eb8"
-  place 11/5 677.5,370 320x16 None "a text of 67 #b820870ad803"
-  place 11/6 677.5,386 320x16 None "a text of 59 #143e1586013f"
-  place 11/7 677.5,402 320x16 None "a text of 67 #14acc8eddbaa"
-  place 11/8 677.5,418 320x16 None "a text of 67 #032af371ef93"
-  place 11/9 677.5,434 320x16 None "a text of 59 #84aca0b7ec6a"
-  place 11/10 677.5,450 320x16 None "a text of 67 #9a6ab9c03694"
-  place 11/11 677.5,466 320x16 None "a text of 67 #57c7d941f002"
-  place 11/12 677.5,482 320x16 None "a text of 59 #0f4714264228"
-  place 11/14 677.5,514 320x16 None "a text of 67 #0c7964840a93"
-  place 11/15 677.5,530 320x16 None "a text of 67 #e7062ad64223"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,304 10x21 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "How far the piece is"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Pause"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 109x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 854.5,226.5 78x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 932.5,226.5 75x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/0 677.5,290 320x16 ModernMusic "a text of 59 #1a1f15a72754"
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 67 #f57fa5e529c1"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 67 #eb1bc1618f4f"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 59 #fb50ebafbeeb"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 67 #c57e3d9c7eb8"
+  place 11/5 677.5,370 320x16 ModernMusic "a text of 67 #b820870ad803"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 59 #143e1586013f"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 67 #14acc8eddbaa"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 67 #032af371ef93"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 59 #84aca0b7ec6a"
+  place 11/10 677.5,450 320x16 ModernMusic "a text of 67 #9a6ab9c03694"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 67 #57c7d941f002"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 59 #0f4714264228"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 67 #0c7964840a93"
+  place 11/15 677.5,530 320x16 ModernMusic "a text of 67 #e7062ad64223"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,304 10x21 ModernMusic
   mouse on 11/3 "a text of 59 #fb50ebafbeeb"
-* "the wheel 1" 98 #9c33e42fa882
-* "the wheel -1" 96 #3e5fe6c55a37
+* "the wheel 1" 100 #3298c7f17551
+* "the wheel -1" 98 #8c017dae9c71
 - "the wheel"
 - "paused False, step 0, chosen , to , again True, combat True, races 0, , SR_scifielectronic40.wav"
-* "the end of the list" 90 #5d7923e1a0ea
-* "over 0 at the end" 90 #2d873be91b56
-* "over 1 at the end" 90 #ef252a8147ab
-* "over 2 at the end" 90 #5d7923e1a0ea
-* "over 3 at the end" 90 #bdafc0ac66a3
-* "over 5 at the end" 90 #c771883f1b0e
-* "over 6 at the end" 90 #25d48b7fca59
-* "over 8 at the end" 90 #9ee394c4fdbe
-* "over 10 at the end" 90 #2c6e728afb22
-* "over 11 at the end" 90 #6212220b1e41
-* "over 13 at the end" 90 #fd3e2c29d3e2
-* "over 14 at the end" 90 #64081512ba8b
-* "over 15 at the end" 90 #7d56ffe65ac7
+* "the end of the list" 92 #8cd93bed8d40
+* "over 0 at the end" 92 #57566e51e822
+* "over 1 at the end" 92 #60f906a1ba8c
+* "over 2 at the end" 92 #8cd93bed8d40
+* "over 3 at the end" 92 #2cca7d36ac3e
+* "over 5 at the end" 92 #51aad194d587
+* "over 6 at the end" 92 #cd4b826333ae
+* "over 8 at the end" 92 #011b64111ea8
+* "over 10 at the end" 92 #967adb630f70
+* "over 11 at the end" 92 #44e6110484fe
+* "over 13 at the end" 92 #13025d199a47
+* "over 14 at the end" 92 #6b319782021d
+* "over 15 at the end" 92 #cff67c99a180
 == TheSameClicksDoTheSame
 --
 - "opened"
@@ -900,6 +916,7 @@
   EnbOwnMusicWindow 670,92 345x458
   frame Window 670,92 345x458 by 0.75
   picture 38x18 #343bc665308d 674,100 38x18
+  picture 13x13 #74dcbaa1d713 974,102 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 990,100 18x18
   picture 129x18 #afa9af7513df 674,121 129x18
   picture 90x15 #c39b6c6fbc18 674,138 90x15
@@ -959,82 +976,83 @@
   picture 65x15 #adf8214a31c6 680,531 65x15
   picture 6x252 #6837a38a3c55 1000,292 6x252
   picture 6x183 #fe287527d68b 1000,292 6x183
-  place -1/0 670,92 345x458 None
-  place -2/0 989.5,99.5 18x18 None "Close"
-  place 1/0 677.5,155 330x13.5 None "Click to play from there"
-  place 2/0 792,172 28x28 None "Previous piece\n(near its start: the piece before)"
-  place 3/0 828,172 28x28 None "Play"
-  place 4/0 866,172 28x28 None "Next piece"
-  place 5/0 677.5,205.5 330x18 None "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
-  place 6/0 745.5,226.5 72x18 None "a text of 128 #eb091a0f0d28"
-  place 6/1 817.5,226.5 77x18 None "a text of 129 #64af48b1dcb2"
-  place 6/2 894.5,226.5 111x18 None "a text of 128 #62ea1ff927cb"
-  place 7/0 677.5,247.5 178x18 None "C:\\Music"
-  place 8/0 862,248 73x18 None "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
-  place 10/0 938,248 70x18 None "Read the folder again after adding or removing music."
-  place 9/0 677.5,289.5 330x256 None
-  place 11/1 677.5,306 320x16 None "a text of 91 #cdf808db5bad"
-  place 11/2 677.5,322 320x16 None "a text of 91 #335aeb7639bc"
-  place 11/3 677.5,338 320x16 None "a text of 83 #f512417be052"
-  place 11/4 677.5,354 320x16 None "a text of 84 #029edb75d692"
-  place 11/6 677.5,386 320x16 None "a text of 85 #5d30a2b8eb50"
-  place 11/7 677.5,402 320x16 None "a text of 85 #2f45882965a5"
-  place 11/8 677.5,418 320x16 None "a text of 85 #b7be54e9038c"
-  place 11/9 677.5,434 320x16 None "a text of 86 #ce98a8b82434"
-  place 11/11 677.5,466 320x16 None "a text of 92 #c8c2c2f492d5"
-  place 11/12 677.5,482 320x16 None "a text of 92 #52cd2c898024"
-  place 11/14 677.5,514 320x16 None "a text of 84 #59d6b592808d"
-  place -5/0 998,292 10x252 None
-  place -6/0 998,292 10x183 None
+  place -1/0 670,92 345x458 ModernMusic
+  place -8/0 971.5,99.5 18x18 ModernMusic "Window settings"
+  place -2/0 989.5,99.5 18x18 ModernMusic "Close"
+  place 1/0 677.5,155 330x13.5 ModernMusic "Click to play from there"
+  place 2/0 792,172 28x28 ModernMusic "Previous piece\n(near its start: the piece before)"
+  place 3/0 828,172 28x28 ModernMusic "Play"
+  place 4/0 866,172 28x28 ModernMusic "Next piece"
+  place 5/0 677.5,205.5 330x18 ModernMusic "On: when you are attacked, combat music takes over (as the game always did).\nOff: the music plays on."
+  place 6/0 745.5,226.5 72x18 ModernMusic "a text of 128 #eb091a0f0d28"
+  place 6/1 817.5,226.5 77x18 ModernMusic "a text of 129 #64af48b1dcb2"
+  place 6/2 894.5,226.5 111x18 ModernMusic "a text of 128 #62ea1ff927cb"
+  place 7/0 677.5,247.5 178x18 ModernMusic "C:\\Music"
+  place 8/0 862,248 73x18 ModernMusic "Open the folder for your own music:\nC:\\Music\nmp3 or wav files play as space music; put them in its Combat or Planet folder for those moments."
+  place 10/0 938,248 70x18 ModernMusic "Read the folder again after adding or removing music."
+  place 9/0 677.5,289.5 330x256 ModernMusic
+  place 11/1 677.5,306 320x16 ModernMusic "a text of 91 #cdf808db5bad"
+  place 11/2 677.5,322 320x16 ModernMusic "a text of 91 #335aeb7639bc"
+  place 11/3 677.5,338 320x16 ModernMusic "a text of 83 #f512417be052"
+  place 11/4 677.5,354 320x16 ModernMusic "a text of 84 #029edb75d692"
+  place 11/6 677.5,386 320x16 ModernMusic "a text of 85 #5d30a2b8eb50"
+  place 11/7 677.5,402 320x16 ModernMusic "a text of 85 #2f45882965a5"
+  place 11/8 677.5,418 320x16 ModernMusic "a text of 85 #b7be54e9038c"
+  place 11/9 677.5,434 320x16 ModernMusic "a text of 86 #ce98a8b82434"
+  place 11/11 677.5,466 320x16 ModernMusic "a text of 92 #c8c2c2f492d5"
+  place 11/12 677.5,482 320x16 ModernMusic "a text of 92 #52cd2c898024"
+  place 11/14 677.5,514 320x16 ModernMusic "a text of 84 #59d6b592808d"
+  place -5/0 998,292 10x252 ModernMusic
+  place -6/0 998,292 10x183 ModernMusic
 - "3/0"
 - "a text of 86 #9712d8c48601"
 > "after 3/0"
-  =12
+  =13
   picture 17x17 #b55d56c86b5a 834,178 17x17
-  =53
-  place 3/0 828,172 28x28 None "Pause"
+  =54
+  place 3/0 828,172 28x28 ModernMusic "Pause"
   =22
 - "2/0"
 - "a text of 87 #8c047833963e"
 > "after 2/0"
-  =89
+  =91
 - "4/0"
 - "a text of 86 #cdc88588af47"
 > "after 4/0"
-  =89
+  =91
 - "5/0"
 - "a text of 94 #5b7e89f7faed"
-* "after 5/0" 89 #49baf7523972
+* "after 5/0" 91 #3b81ec12b6bd
 - "5/0"
 - "a text of 93 #238fde3e2c9a"
-* "after 5/0" 89 #24c0002877ba
+* "after 5/0" 91 #5ee15429b4cd
 - "6/0"
 - "a text of 93 #094e8181ad8d"
-* "after 6/0" 89 #1b33f7b6ac01
+* "after 6/0" 91 #fb6399a63c1c
 - "6/2"
 - "a text of 93 #6e932d78bde7"
-* "after 6/2" 89 #77d697a7b570
+* "after 6/2" 91 #72f47ae4ed69
 - "6/0"
 - "a text of 93 #6e932d78bde7"
-* "after 6/0" 89 #77d697a7b570
+* "after 6/0" 91 #72f47ae4ed69
 - "6/1"
 - "a text of 93 #f69cc9d80390"
-* "after 6/1" 89 #384ce988ec8c
+* "after 6/1" 91 #dfe31415205d
 - "6/0"
 - "a text of 93 #45f4632a6efe"
-* "after 6/0" 89 #d899e2c24989
+* "after 6/0" 91 #1d19dbd2f57a
 - "6/2"
 - "a text of 93 #8c6c347a5e73"
-* "after 6/2" 89 #67594a445291
+* "after 6/2" 91 #8eaececab6a3
 - "6/1"
 - "a text of 93 #238fde3e2c9a"
-* "after 6/1" 89 #24c0002877ba
+* "after 6/1" 91 #5ee15429b4cd
 - "8/0"
 - "a text of 101 #61b10b76b1ab"
-* "after 8/0" 89 #24c0002877ba
+* "after 8/0" 91 #5ee15429b4cd
 - "10/0"
 - "a text of 85 #1dc22791fbfb"
-* "after 10/0" 89 #24c0002877ba
+* "after 10/0" 91 #5ee15429b4cd
 - "a text of 16 #19cad8c01176"
 - "a text of 94 #6ea8f5d549bf"
 - "a text of 15 #c8ef0a3d8fb9"
@@ -1045,37 +1063,37 @@
 - "a text of 96 #78e028b696e4"
 - "11/1"
 - "a text of 109 #abdf51af35b5"
-* "after 11/1" 89 #24c0002877ba
+* "after 11/1" 91 #5ee15429b4cd
 - "11/2"
 - "a text of 109 #8f5f916b9a3e"
-* "after 11/2" 89 #24c0002877ba
+* "after 11/2" 91 #5ee15429b4cd
 - "11/3"
 - "a text of 101 #5faad9aa7d9e"
-* "after 11/3" 89 #24c0002877ba
+* "after 11/3" 91 #5ee15429b4cd
 - "11/4"
 - "a text of 101 #e3fe9146d449"
-* "after 11/4" 89 #24c0002877ba
+* "after 11/4" 91 #5ee15429b4cd
 - "11/6"
 - "a text of 102 #c1a6f46b97fa"
-* "after 11/6" 89 #24c0002877ba
+* "after 11/6" 91 #5ee15429b4cd
 - "11/7"
 - "a text of 102 #2f2dc296a639"
-* "after 11/7" 89 #24c0002877ba
+* "after 11/7" 91 #5ee15429b4cd
 - "11/8"
 - "a text of 102 #763936183ab3"
-* "after 11/8" 89 #24c0002877ba
+* "after 11/8" 91 #5ee15429b4cd
 - "11/9"
 - "a text of 102 #5b8d4fd8be3c"
-* "after 11/9" 89 #24c0002877ba
+* "after 11/9" 91 #5ee15429b4cd
 - "11/11"
 - "a text of 109 #b43173051578"
-* "after 11/11" 89 #24c0002877ba
+* "after 11/11" 91 #5ee15429b4cd
 - "11/12"
 - "a text of 109 #c018506217db"
-* "after 11/12" 89 #24c0002877ba
+* "after 11/12" 91 #5ee15429b4cd
 - "11/14"
 - "a text of 98 #db4a33297fce"
-* "after 11/14" 89 #24c0002877ba
+* "after 11/14" 91 #5ee15429b4cd
 - "a text of 21 #99d991f23620"
 - "a text of 73 #c723486375c4"
 - "a text of 21 #be8cf508236b"
@@ -1086,7 +1104,7 @@
 - "a text of 73 #c723486375c4"
 - "1/0"
 - "a text of 86 #9712d8c48601"
-* "after 1/0" 86 #ec04adda4e14
+* "after 1/0" 88 #6413d51d7499
 - False
 - "closed"
 - "a text of 88 #1514bda36833"

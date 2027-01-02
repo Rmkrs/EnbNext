@@ -25,7 +25,7 @@ internal static class EnbModernIcons
     private static Dictionary<Icon, EnbTextureImage> cache = [], older = [];
     private static readonly object gate = new();
     private const int GenerationLimit = 512;
-    private const int Hovered = 1, On = 2, Round = 4;
+    private const int Hovered = 1, On = 2, Round = 4, AtLeft = 8, AtTop = 16;
 
     // The symbol's texture: kept from an earlier draw, or painted once into a new one.
     private static EnbTextureImage Drawn(in Icon icon, Painter paint)
@@ -330,8 +330,8 @@ internal static class EnbModernIcons
             }
     }
 
-    /// <summary>A window's resize grip: three short diagonal strokes in the corner, brighter when hovered.</summary>
-    public static EnbTextureImage Grip(int size, bool hovered) => Drawn(new(9, Math.Clamp(size, 8, 64), default, State(hovered, Hovered)), PaintGrip);
+    /// <summary>A window's resize grip: three short diagonal strokes in the corner, the lower right one unless it is said otherwise, brighter when hovered.</summary>
+    public static EnbTextureImage Grip(int size, bool hovered, bool left = false, bool up = false) => Drawn(new(9, Math.Clamp(size, 8, 64), default, State(hovered, Hovered) | State(left, AtLeft) | State(up, AtTop)), PaintGrip);
     private static void PaintGrip(Span<EnbColor32> pixels, in Icon icon)
     {
         int size = icon.Width; bool hovered = icon.Has(Hovered);
@@ -340,7 +340,7 @@ internal static class EnbModernIcons
         for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
-                float px = x + .5f, py = y + .5f, d = float.MaxValue;
+                float px = (icon.Has(AtLeft) ? size - 1 - x : x) + .5f, py = (icon.Has(AtTop) ? size - 1 - y : y) + .5f, d = float.MaxValue;
                 for (int n = 1; n <= 3; n++)
                 {
                     float k = size * (.28f * n);
@@ -421,6 +421,56 @@ internal static class EnbModernIcons
             byte C(byte c)=>(byte)Math.Clamp(c*k+(255-c)*centre*.6f,0,255);
             pixels[y*size+x]=new(C(fill.R),C(fill.G),C(fill.B),(byte)(255*a));
         }
+    }
+
+    /// <summary>A nav the player avoids: a red ring with a bar through it, with a dark rim.</summary>
+    public static EnbTextureImage NoEntry() => Drawn(new(24, 32, new(1, .2f, .17f)), PaintNoEntry);
+    private static void PaintNoEntry(Span<EnbColor32> pixels, in Icon icon)
+    {
+        const int size = 32, samples = 4;
+        var fill = Bytes(icon.Color);
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float sign = 0, rim = 0;
+                for (int sy = 0; sy < samples; sy++)
+                    for (int sx = 0; sx < samples; sx++)
+                    {
+                        float px = x + (sx + .5f) / samples - size / 2f, py = y + (sy + .5f) / samples - size / 2f, r = MathF.Sqrt(px * px + py * py), bar = MathF.Abs(px - py) * .7071f;
+                        if (r is >= 11.4f and <= 14.4f || r < 11.4f && bar <= 1.5f) sign++;
+                        else if (r is >= 10.4f and <= 15.4f || r < 10.4f && bar <= 2.5f) rim++;
+                    }
+
+                float all = (sign + rim * .7f) / (samples * samples);
+                if (all <= 0) continue;
+                float k = sign / (sign + rim);
+                pixels[y * size + x] = new((byte)(fill.R * k), (byte)(fill.G * k), (byte)(fill.B * k), (byte)(Math.Min(1, all) * 255));
+            }
+    }
+
+    /// <summary>A ring round a map marker, with a dark rim on both sides: the mouse is on it, or the arrow points to it.</summary>
+    public static EnbTextureImage MapRing(EnbRgb color) => Drawn(new(23, 32, color), PaintMapRing);
+    private static void PaintMapRing(Span<EnbColor32> pixels, in Icon icon)
+    {
+        const int size = 32, samples = 4;
+        var fill = Bytes(icon.Color);
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float ring = 0, rim = 0;
+                for (int sy = 0; sy < samples; sy++)
+                    for (int sx = 0; sx < samples; sx++)
+                    {
+                        float px = x + (sx + .5f) / samples - size / 2f, py = y + (sy + .5f) / samples - size / 2f, r = MathF.Sqrt(px * px + py * py);
+                        if (r is >= 12.2f and <= 14.4f) ring++;
+                        else if (r is >= 11.2f and <= 15.4f) rim++;
+                    }
+
+                float all = (ring + rim * .7f) / (samples * samples);
+                if (all <= 0) continue;
+                float k = ring / (ring + rim);
+                pixels[y * size + x] = new((byte)(fill.R * k), (byte)(fill.G * k), (byte)(fill.B * k), (byte)(Math.Min(1, all) * 255));
+            }
     }
 
     /// <summary>The temporary /way pin: a ring with a centre dot, unlike the marker diamonds.</summary>
@@ -504,6 +554,27 @@ internal static class EnbModernIcons
                 float alpha = Math.Clamp(half + .5f - d, 0, 1);
                 if (alpha > 0) pixels[y * size + x] = new(r, g, b, (byte)(alpha * 255));
             }
+    }
+
+    /// <summary>All hues round a disc, white in its middle.</summary>
+    public static EnbTextureImage Wheel(int size) => Drawn(new(21, Math.Clamp(size, 32, 1024), default), PaintWheel);
+    private static void PaintWheel(Span<EnbColor32> pixels, in Icon icon)
+    {
+        int size = icon.Width;
+        float middle = size / 2f;
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float dx = x + .5f - middle, dy = y + .5f - middle, far = MathF.Sqrt(dx * dx + dy * dy), cover = Math.Clamp(middle - far, 0, 1);
+                if (cover > 0) pixels[y * size + x] = Bytes(new EnbOwnColour(MathF.Atan2(dy, dx) / MathF.Tau, Math.Min(1, far / (middle - 1)), 1).Rgb) with { A = (byte)(cover * 255) };
+            }
+    }
+
+    /// <summary>Black at the left, nothing of it at the right: over a flat color all it can be from dark to bright.</summary>
+    public static EnbTextureImage Darkness() => Drawn(new(22, 256, 1, default), PaintDarkness);
+    private static void PaintDarkness(Span<EnbColor32> pixels, in Icon icon)
+    {
+        for (int i = 0; i < pixels.Length; i++) pixels[i] = new(0, 0, 0, (byte)(255 - i));
     }
 
     // Distance from a point to the line through a and b, positive on the triangle's inside (clockwise corners in screen space).

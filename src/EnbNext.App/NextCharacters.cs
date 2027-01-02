@@ -105,6 +105,7 @@ internal sealed class NextCharacters(string groups, Action<string> log, Action<s
     public void Take(NextMultibox? box)
     {
         _box = box;
+        if (box is not null) box.TellPlayer = tell;
         _nextLook = 0;
         _ownId = null; // its group is read anew
         if (Launch is null) (_adopted, _invitedLaunch) = (false, null);
@@ -219,11 +220,14 @@ internal sealed class NextCharacters(string groups, Action<string> log, Action<s
     private void Add(string name, string state, string error, MultiboxState? who, MultiboxState? self, bool canStart)
     {
         _who.Add(who);
-        _next.Add(new(name, state, error, who is null ? "" : WhereIs(who, self!), canStart, who is not null && self is not null && MayInvite(who, self)));
+        _next.Add(new(name, state, error, who is null ? "" : WhereIs(who, self!), canStart, who is not null && self is not null && MayInvite(who, self), who is not null && self is not null && MayQuit(who, self)));
     }
 
     private static bool MayInvite(MultiboxState who, MultiboxState self)
         => who.Instance != self.Instance && who.Avatar != 0 && (self.GroupMembers.Length == 0 || self.Leader) && !self.GroupMembers.Contains(who.Avatar);
+
+    // Not this client itself, and none that is between two places.
+    private bool MayQuit(MultiboxState who, MultiboxState self) => who.Instance != self.Instance && (who.Context ?? who.StationContext) is not null && !_box!.IsLeaving(who.Instance);
 
     private static string WhereIs(MultiboxState who, MultiboxState self)
         => (who.Sector.Length > 0 ? who.Sector : "Unknown location") + "\n" + (who.StationContext is not null ? "Docked" : "In space") + " - "
@@ -236,6 +240,13 @@ internal sealed class NextCharacters(string groups, Action<string> log, Action<s
         if (_box is not { } box) return;
         for (int i = 0; i < _who.Count && i < _rows.Length; i++)
             if ((row < 0 || i == row) && _rows[i].CanInvite && _who[i] is { } who) Ask(box, who);
+    }
+
+    public void Quit(int row)
+    {
+        if (_box is not { } box || (uint)row >= (uint)_rows.Length || row >= _who.Count || !_rows[row].CanQuit || _who[row] is not { } who) return;
+        sound(box.AskToLeave(who) ? Did : Refused);
+        _nextLook = 0;
     }
 
     // Only while his client is still there, and the same.

@@ -31,6 +31,9 @@ internal struct EnbOwnItem
     /// <summary>It is the ammunition in that slot, not what is mounted there.</summary>
     public bool IsAmmunition;
 
+    /// <summary>The player has locked the slot for it.</summary>
+    public bool IsLocked;
+
     public readonly bool IsThere => Id is not (-1 or -2);
 }
 
@@ -167,8 +170,9 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
             icon?.ReleaseRef();
             bool other = owner != seen.Owner || ammunition != seen.IsAmmunition || slot != seen.Slot || id != seen.Id || item != seen.Item, usable = seen.Usable;
             if (other || learned) usable = item is null || EnbInventoryRender.CanUse(client, item, data, slot);
-            changed |= other || usable != seen.Usable || icon != seen.Icon;
-            seen = new() { Owner = owner, Slot = slot, Id = id, Count = many, Item = item, Icon = icon, Usable = usable, IsAmmunition = ammunition };
+            bool locked = !ammunition && id > 0 && client?.OwnLocks?.IsLocked(owner.InventoryC0, slot, id) == true;
+            changed |= other || usable != seen.Usable || icon != seen.Icon || locked != seen.IsLocked;
+            seen = new() { Owner = owner, Slot = slot, Id = id, Count = many, Item = item, Icon = icon, Usable = usable, IsAmmunition = ammunition, IsLocked = locked };
         }
         return changed;
     }
@@ -213,10 +217,19 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
             if (level) Level(this, item, new(bounds.X, bounds.Y, bounds.Width, bounds.Height * .2), colour, size);
             if (many && !ofTheLab) Many(this, seen.Count, new(bounds.X, bounds.Bottom - line - bounds.Height * .04, bounds.Width, line), colour, size);
             if (chosen) Edge(bounds);
+            if (seen.IsLocked) LockSign(bounds);
         }
         if (!light) return;
         Light(ItemSlot, index, bounds);
         DropLight(index, bounds);
+    }
+
+    // In the corner that neither the level nor the number has.
+    private void LockSign(EnbUiRect slot)
+    {
+        int pixels = (int)Math.Round(Math.Max(slot.Height * .34, 11 * Unit) * Desk.Scale);
+        double side = pixels / Desk.Scale;
+        if (EnbModernSymbols.Get("lock", pixels, false) is { } sign) Picture(sign, new(Snap(slot.X + Unit), Snap(slot.Bottom - side - Unit), side, side));
     }
 
     /// <summary>The same round a slot among the icons, out into the gap: the dragged item is as large as the slot and lies over it.</summary>
@@ -340,7 +353,10 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
     }
 
     /// <summary>The place that what is dragged out of this window goes to when it is let go now: it is lit. The release asks the same (<see cref="Dropped"/>).</summary>
-    internal (EnbOwnWindow? Window, int Part, int Index) Aim() => Held.Part == ItemSlot && Desk.Dragged.Shows(_pressed) && Goes(Held.Index, Desk.Pointer) is { } to ? (to.Window, to.Part, to.Index) : default;
+    internal (EnbOwnWindow? Window, int Part, int Index) Aim() => Held.Part == ItemSlot && Desk.Dragged.Shows(_pressed) && Goes(Held.Index, Desk.Pointer) is { } to && !IsRefused(to.Slot) ? (to.Window, to.Part, to.Index) : default;
+
+    // A lock holds what is dragged, or the place; that is said when it is let go.
+    private bool IsRefused(EnbOwnSlot? to) => to is { } its && _pressed.Owner is { } owner && owner.Client40?.GetSClient()?.OwnLocks?.Stops(owner.InventoryC0, _pressed.Slot, (int)its.Inventory, its.Slot) == true;
 
     protected override bool Dropped(int part, int index, EnbUiPoint at)
     {
@@ -382,7 +398,7 @@ internal abstract unsafe class EnbOwnItemWindow(EnbOwnDesk desk) : EnbOwnPage(de
     {
         if (DataOf(item) is not { } data) return;
         Desk.Details.Show(data, item.Slot, PressPoint, item.IsAmmunition);
-        item.Owner!.Client40?.GetSClient()?.SendUiTrigger(0xE);
+        if (item.Owner is not EnbVaultWindow { IsOnlyLookedAt: true }) item.Owner!.Client40?.GetSClient()?.SendUiTrigger(0xE);
     }
 
     protected override void Closed()

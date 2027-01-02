@@ -3,8 +3,12 @@ using System.Numerics;
 
 namespace EnbNext.Presentation;
 
-/// <summary>A personal map marker. Position is in world units; the map and /way show kilometres.</summary>
-public sealed record EnbMapNote(Guid Id, uint Sector, string SectorName, Vector3 Position, string Name, string Note = "");
+/// <summary>A personal map marker. Position is in world units; the map and /way show kilometres. Its color is a code ("#8FED8F"); null: the usual one.</summary>
+public sealed record EnbMapNote(Guid Id, uint Sector, string SectorName, Vector3 Position, string Name, string Note = "", string? Color = null, bool Avoid = false, float AvoidSize = EnbMapNote.UsualSize)
+{
+    /// <summary>So far from what the player avoids a warp stays, until he gives it another size.</summary>
+    public const float UsualSize = 20000f;
+}
 
 /// <summary>The single target of the waypoint arrow.</summary>
 public sealed record EnbWaypoint(uint Sector, string SectorName, Vector3 Position, string Label, Guid? NoteId = null);

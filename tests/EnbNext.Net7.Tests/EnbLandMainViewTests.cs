@@ -110,6 +110,8 @@ public sealed class EnbLandMainViewTests
     [Xunit.Trait("Category", "Heavy")]
     public void AnInstalledSectorsLandLoadsThroughMainViewAndIsReleased()
     {
+        // A client that has ended while it looked for its server lets go of its line, which lies on the same heap, up to five seconds later.
+        Assert.True(SpinWait.SpinUntil(static () => EnbNext.Net7.Retail.EnbGlobalServerLink.LiveRooms == 0, 30000), "a line to a global server is still there");
         var paths = EnbInstalledAssetLocator.TryLocate()!;
         var catalog = EnbMixResourceCatalog.LoadRetailPackages(paths.MixFilesDirectory)!;
         var retail = new EnbRetailFileFactory(new EnbRetailFileResolver(Path.GetDirectoryName(paths.ClientExecutablePath)!, catalog));

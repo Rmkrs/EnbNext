@@ -215,6 +215,10 @@ public sealed unsafe class EnbNextRoutes(EnbSClient client)
         return (uint)race > 2 || (uint)profession > 2 ? null : (race, profession);
     }
 
+    /// <summary>The sector that gate leads to, by its name; null: that cannot be told.</summary>
+    public uint? GateLeadsTo(uint gate)
+        => ReadGalaxy() is { } galaxy && CurrentSector() is { } here && client.FindClientObjectByObjectId(gate) is { } obj && obj.IsStargate() ? galaxy.LeadsTo(here, EnbNextGalaxy.TextOf(NameOf(obj))) : null;
+
     // The gates of the sector; asked again only when one of them came, went, or has another name or place.
     private uint? FindGate(EnbNextGalaxy galaxy, uint next)
     {

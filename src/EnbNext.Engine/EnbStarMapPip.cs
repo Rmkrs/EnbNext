@@ -136,6 +136,7 @@ public sealed unsafe partial class EnbStarMapPip : EnbMapPip, IEnbStarMapPip, IE
         MouseA4.Destroy();
         Way8C.Destroy();
         Warp90.Destroy();
+        DropRoute();
         EnbInterfaceLayoutMap.Instance!.Release(EnbGameFiles.Factory, s_file);
         // Retail frees them in the scene of the window when it was never detached.
         foreach (var text in Texts())
@@ -327,6 +328,7 @@ public sealed unsafe partial class EnbStarMapPip : EnbMapPip, IEnbStarMapPip, IE
             Warp90.Set(_client34.GetPlayerObject(), ref warp.List, Scene08!, true);
         }
         Warp90.Update((uint)warp.List.Current);
+        DrawRoute();
         var underMouse = _mouse9C?.Best;
         var own = Marked;
         if (own != null) RefreshOwnLabels(own, target, underMouse);

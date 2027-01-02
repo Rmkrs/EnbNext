@@ -17,6 +17,7 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
     private readonly EnbUiLayoutProfiles _layout;
     private readonly Func<EnbSClient> _client;
     private readonly Func<EnbQualityOfLifeOptions> _options;
+    private readonly Func<bool>? _rate;
     private readonly EnbUiLayoutEditor _editor;
     private readonly List<EnbOwnRetailText> _words = [];
     private readonly EnbOwnRetailText _ruler = new("FONT_SMALL");
@@ -30,9 +31,9 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
     private int _answer;
     private bool _docked;
 
-    public EnbOwnLayoutEditor(EnbOwnDesk desk, EnbUiLayoutProfiles layout, Func<EnbSClient> client, Func<EnbQualityOfLifeOptions> options) : base(desk)
+    public EnbOwnLayoutEditor(EnbOwnDesk desk, EnbUiLayoutProfiles layout, Func<EnbSClient> client, Func<EnbQualityOfLifeOptions> options, Func<bool>? rate = null) : base(desk)
     {
-        (_layout, _client, _options) = (layout, client, options);
+        (_layout, _client, _options, _rate) = (layout, client, options, rate);
         _editor = new(this);
         (_put, _fill, _ask) = (Put, Fill, Ask);
     }
@@ -113,6 +114,9 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
     public EnbUiLayoutProfiles Layout => _layout;
     public bool ModernUi => _options().ModernUi;
     public bool HasFixedTooltip => _options().FixedTooltips;
+    public bool HasFrameRate => _rate?.Invoke() == true;
+    public bool HasClock => _options().Clock;
+    public bool HasStopwatch => _options().Stopwatch;
     public bool ScalesWindows => true;
 
     public void Open(Action<EnbUiGroup> found)
@@ -142,7 +146,7 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
                 continue;
             }
 
-            var usual = part == EnbUiGroup.Tooltip ? EnbTooltipPlace.DefaultArea(_layout.Size) : SampleAt(part) ?? Usual(part, _layout.Size, Desk.Unit);
+            var usual = part == EnbUiGroup.Tooltip ? EnbTooltipPlace.DefaultArea(_layout.Size) : SampleAt(part) ?? Usual(part, _layout.Size, Desk.Unit, Desk.Zoom);
             _closed.Add((part, usual));
             found(part, usual);
         }
@@ -162,11 +166,11 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
     void IEnbLayoutEdited.Click() => Desk.Sound?.Invoke(Click_);
 
     /// <summary>Where a part usually stands while it is not there: those of retail in the units of its 640 x 480 screen, those of the Modern UI in their own.</summary>
-    internal static EnbUiRect Usual(EnbUiGroup part, EnbUiSize screen, double unit)
+    internal static EnbUiRect Usual(EnbUiGroup part, EnbUiSize screen, double unit, double zoom)
     {
         double kx = screen.Width / 640, ky = screen.Height / 480;
         EnbUiRect Retail(double x, double y, double wide, double high) => new(x * kx, y * ky, wide * kx, high * ky);
-        double zoom = Math.Max(1, screen.Height / 760), w = screen.Width / zoom, h = screen.Height / zoom;
+        double w = screen.Width / zoom, h = screen.Height / zoom;
         EnbUiRect Bar(double x, double y, double wide, double high) => new(x * zoom, y * zoom, wide * zoom, high * zoom);
         EnbUiRect Window(double wide, double high) => new(Math.Max(0, (screen.Width - wide * unit) / 2), Math.Max(0, (screen.Height - high * unit) / 2), Math.Min(screen.Width, wide * unit), Math.Min(screen.Height, high * unit));
         return part switch
@@ -191,6 +195,13 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
             EnbUiGroup.TradeXp => Bar((w + 548) / 2 - 176, h - 34, 176, 12),
             EnbUiGroup.ModernGroup => Bar(10, 150, 170, 220),
             EnbUiGroup.ModernSkills or EnbUiGroup.ModernInventory or EnbUiGroup.ModernEquipment or EnbUiGroup.ModernMissions or EnbUiGroup.ModernFactions or EnbUiGroup.ModernCommands => Window(560, 460),
+            EnbUiGroup.ModernItems => Window(900, 640),
+            EnbUiGroup.FrameRate => Bar(w * EnbModernMeasures.GutterDesign / 640 + 3, h * EnbModernMeasures.GutterDesign / 480 + 2, 110, 14),
+            EnbUiGroup.Clock => Bar(w - 110, h * .08, 90, 26),
+            EnbUiGroup.Stopwatch => Bar(w - 150, h * .142, 130, 26),
+            EnbUiGroup.ModernLog => Window(580, 432),
+            EnbUiGroup.ModernLocal => AtTheRight(Window(380, 412), .18),
+            EnbUiGroup.ModernMusic => AtTheRight(Window(460, 620), .12),
             EnbUiGroup.Cargo => Retail(0, 122, 126, 233),
             EnbUiGroup.Equipment => Retail(146, 108, 346, 288),
             EnbUiGroup.Character => Retail(11, 113, 161, 285),
@@ -200,6 +211,7 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
             _ => Retail(169, 112, 305, 158),
         };
 
+        EnbUiRect AtTheRight(EnbUiRect r, double down) => r with { X = Math.Max(0, screen.Width - r.Width - 12 * unit), Y = Math.Min(screen.Height * down, screen.Height - r.Height) };
         EnbUiRect ModernBar() => Bar(w - 330, h - 30, 320, 26);
     }
 
@@ -288,11 +300,14 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
 
     private EnbUiPoint _at = new(double.NaN, double.NaN);
     private int _seen = -1;
+    private bool _once;
 
     protected override bool HasChanged()
     {
         if (!_layout.Editing) return false;
-        bool changed = false;
+        // The parts of the interface take a new option behind the editor, in the same frame: their edges are right one frame later.
+        bool changed = _once;
+        _once = false;
         var now = Desk.Pointer;
         if (now != _at)
         {
@@ -305,7 +320,7 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
         if (_seen != _layout.Revision)
         {
             _seen = _layout.Revision;
-            changed = true;
+            changed = _once = true;
         }
 
         return changed;
@@ -346,6 +361,15 @@ internal sealed partial class EnbOwnLayoutEditor : EnbOwnRetailWindow, IEnbLayou
 
     private void Put(EnbUiLayoutEditor.Piece p)
     {
+        if (p.Slider is { } level)
+        {
+            // As the sliders of the Modern UI, whose windows alone have one here.
+            double thumb = _editor.Thumb, high = p.Bounds.Height;
+            Picture(EnbModernIcons.Fill(new(.03f, .05f, .12f), 255), p.Bounds with { Y = p.Bounds.Y + high * .3, Height = high * .4 });
+            Picture(EnbModernIcons.Fill(new(.5f, .65f, .95f), 255), p.Bounds with { X = p.Bounds.X + (p.Bounds.Width - thumb) * level, Width = thumb });
+            return;
+        }
+
         // A plate with a label only is a label.
         if ((p.Button || p.Label.Length == 0) && Desk.Models[Art, p.Button ? "BTTN02" : "FRAME"] is { } art)
         {

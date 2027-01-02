@@ -108,7 +108,7 @@ public sealed class NextModernMenuTests : IDisposable
         Point(desk, 150, 150);
         Frame();
         Assert.Equal((1, 0), under.Hover);
-        EnbOwnWindow[] ends = [desk.Menu, desk.Details, desk.Abilities, desk.Dragged, desk.DraggedShortcut, new EnbOwnWiki(desk), new EnbOwnDatabase(desk), new EnbOwnCircleChoice(desk)];
+        EnbOwnWindow[] ends = [desk.Menu, desk.Details, desk.Abilities, desk.Dragged, desk.DraggedShortcut, new EnbOwnCircleChoice(desk)];
         Assert.True(Put(1));
         Assert.Same(under, desk.Holder);
         foreach (var one in ends) Assert.True(one.Open());
@@ -310,7 +310,7 @@ public sealed class NextModernMenuTests : IDisposable
         var random = new Random(9);
         string[] texts = ["Close", "A title\nand under it a text that is so long that it does not fit on one line, whatever the size of the letters may be", "one\\ntwo", "\n\nempty first", string.Join('\n', Enumerable.Range(0, 30)), "Left-click.\nRight-click."];
         int cards = 0;
-        desk.TooltipDelay = 0;
+        Delay(0);
         for (int round = 0; round < 60; round++)
         {
             under.Cards.Clear();
@@ -369,6 +369,46 @@ public sealed class NextModernMenuTests : IDisposable
         Assert.True(tooltip.X >= 0 && tooltip.Y >= 0 && tooltip.Right <= screen.Width && tooltip.Bottom <= screen.Height, $"{tooltip} on {screen}");
     }
 
+    private static unsafe void Delay(float option) => EnbClientStart.Options!.FindFloat("Interface_Tooltip_Delay"u8)->Value = option;
+
+    /// <summary>The wait is the one of the client's own tooltips: 12 ms for each step of the option, and none with its slider at the left end. A mouse that only comes by brings none, whatever the option is.</summary>
+    [InstalledRetailTheory]
+    [InlineData(0, 0)]
+    [InlineData(1, 12)]
+    [InlineData(50, 600)]
+    [InlineData(99, 1188)]
+    public void TheWaitIsThatOfTheOption(float option, uint wait) => With((desk, under) =>
+    {
+        bool There() => desk.Tooltip.Shown is not null;
+        Delay(option);
+        foreach (double x in new[] { 150d, 250d }) // from one to the next the same again
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                Point(desk, x - 20 + i, 150);
+                Frame();
+                Assert.False(There());
+            }
+
+            Frame(); // it stands still
+            Assert.Equal(wait == 0, There());
+            if (wait == 0) continue;
+            _now += wait - 1;
+            Frame();
+            Assert.False(There());
+            _now++;
+            Frame();
+            Assert.True(There());
+        }
+
+        // Another option holds with the next place.
+        Delay(0);
+        Point(desk, 150, 150);
+        Frame();
+        Frame();
+        Assert.True(There());
+    });
+
     [InstalledRetailFact]
     public void ATooltipComesAfterAWhileAndAtOnceWithAlt() => With((desk, under) =>
     {
@@ -380,7 +420,7 @@ public sealed class NextModernMenuTests : IDisposable
         }
 
         bool There() => desk.Tooltip.Shown is not null;
-        desk.TooltipDelay = 600;
+        Delay(50);
         On(150, 150);
         Assert.False(There());
         _now += 599;
@@ -456,7 +496,7 @@ public sealed class NextModernMenuTests : IDisposable
     public void QuietFramesWithAMenuOrATooltipMakeNothing() => With((desk, under) =>
     {
         under.Cards[1] = Card(3);
-        desk.TooltipDelay = 0;
+        Delay(0);
         foreach (double x in new[] { 150d, 250d })
         {
             Point(desk, x, 150);

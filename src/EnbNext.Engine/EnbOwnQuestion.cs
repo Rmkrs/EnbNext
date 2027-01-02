@@ -25,6 +25,7 @@ internal sealed partial class EnbOwnQuestion(EnbOwnDesk desk, Func<EnbQuestionWi
     public EnbOwnQuestion(EnbOwnDesk desk, EnbSClient client) : this(desk, () => client.ShownQuestion, client.IsGroupLeader) { }
 
     public override string Name => "Question";
+    protected override bool HasSettings => false;
     protected internal override int Layer => OverAll;
     internal EnbQuestionWindow? Theirs => shown() is { Open7C: true } question && !question.Name18C.SequenceEqual(OfTheVendor) && !question.Name18C.StartsWith("GUILD_"u8) ? question : null;
 

@@ -1,3 +1,5 @@
+using System.Text;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json.Nodes;
@@ -79,11 +81,12 @@ internal sealed class EnbHostReports(IEnbReportedClient client, HttpClient http,
         bool playing = client.IsPlaying, front = playing && client.IsInFront;
         int station = client.Station;
         // A world, a sector or a station that was entered loads for a while; the game that comes to the front again settles soon. The other changes of the player's are in the marks (EnbHostClient.SeeChanges).
-        if (playing && (!_playing || station != _station)) _monitor.Hold(EnbTurnMarks.LengthOf(EnbOwnChange.Place));
-        if (front && !_front) _monitor.Hold(EnbTurnMarks.LengthOf(EnbOwnChange.Front));
+        if (playing && (!_playing || station != _station)) _monitor.Hold(EnbTurnMarks.LengthOf(EnbOwnChange.Place), EnbOwnChange.Place);
+        if (front && !_front) _monitor.Hold(EnbTurnMarks.LengthOf(EnbOwnChange.Front), EnbOwnChange.Front);
         (_playing, _front, _station) = (playing, front, station);
         _monitor.FrameRateCap = client.FrameRateCap;
-        marks.Tell(_monitor, front && measured);
+        marks.Tell(_monitor, !playing ? "the world was not there, or it was loading" : !front ? "another window was in front" : !measured ? "it was not measured" : null);
+        if (_monitor.TakeStop() is { } stop) client.Log(TextOf(in stop, marks.PartsOfStop));
         Answers();
         if (!client.CanSay) return;
         if (_lines.Count > 0)
@@ -102,6 +105,20 @@ internal sealed class EnbHostReports(IEnbReportedClient client, HttpClient http,
             Send(new EnbLagDetection(EnbLagKind.Manual, "a report sent from the game", utcNow()), unasked: false, _recordingToo && HasRecording);
         }
         if (_monitor.TakeDetection() is { } found) Found(found);
+    }
+
+    /// <summary>A picture of a second or more, for the log alone: how long, where the time went, and why it is not taken for lag.</summary>
+    internal static string TextOf(in EnbLagStop stop, ReadOnlySpan<long> parts)
+    {
+        var text = new StringBuilder();
+        float rest = stop.Total - stop.Input - stop.Queued - stop.Ticks - stop.Render;
+        text.Append(CultureInfo.InvariantCulture, $"STOP: one picture took {stop.Total / 1000:0.0} s (input {stop.Input:0} ms, queue {stop.Queued:0} ms, ticks {stop.Ticks:0} ms, render {stop.Render:0} ms, rest {rest:0} ms); ");
+        List<(double Milliseconds, EnbTurnParts.Part Part)> most = [];
+        for (int i = 0; i < parts.Length; i++)
+            if (parts[i] * 1000.0 / Stopwatch.Frequency is var spent and >= 10) most.Add((spent, (EnbTurnParts.Part)i));
+        most.Sort(static (a, b) => b.Milliseconds.CompareTo(a.Milliseconds));
+        foreach (var (spent, part) in most) text.Append(CultureInfo.InvariantCulture, $"{part} {spent:0} ms, ");
+        return text.Append(stop.Excuse is null ? "nothing excuses it" : "excused: " + stop.Excuse).ToString();
     }
 
     // Apart from Turn, as Found is.

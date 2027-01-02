@@ -89,6 +89,7 @@ public sealed unsafe partial class EnbStationRoom
         PutOnFloor(person);
         person.StopAll();
         Key214 = Key215 = Key216 = Key217 = Key218 = Key219 = Key21A = Byte1B3 = false;
+        OwnWalk?.TakeKeys();
         if (EnbInputHandlers.KeyboardQuery(2, 0)) Key21A = true;
         (Key214, Key215, Key216, Key217, Byte1B3) = ViewB0.Walk1EC;
         if (Byte1B3) person.WalkForward(false);

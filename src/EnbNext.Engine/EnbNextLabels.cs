@@ -24,6 +24,12 @@ public sealed class EnbNextLabels
     /// <summary>"Hide corpses in space".</summary>
     public bool HidesCorpses { get; set; }
 
+    /// <summary>"Hide harvestables you cannot mine".</summary>
+    public bool HidesHarvestables { get; set; }
+
+    /// <summary>The player can mine, or one of his own in the group can; so too while nobody knows it.</summary>
+    public bool CanMine { get; internal set; } = true;
+
     /// <summary>"Attacker names": the name of who hits the player, under the first number of his damage.</summary>
     public bool AttackerNames { get; set; }
 
@@ -48,7 +54,11 @@ public sealed class EnbNextLabels
 
     internal bool IsStripHidden => IsModern && HidesStrip;
 
-    internal bool Hides(EnbClientGameObject obj) => IsModern && HidesCorpses && obj.ObjectType == EnbOwnContact.Corpse;
+    /// <summary>It is not seen in space.</summary>
+    internal bool Hides(EnbClientGameObject obj) => IsModern && HidesCorpses && obj.ObjectType == EnbOwnContact.Corpse || HidesEverywhere(obj);
+
+    /// <summary>Nor is it in the list "Local", and no target key comes to it: the player can do nothing with it. A wreck that is not seen can be looted from the list.</summary>
+    internal bool HidesEverywhere(EnbClientGameObject obj) => IsModern && HidesHarvestables && !CanMine && obj.IsHarvestable();
 
     /// <summary>It has its label all the time. The player's own ship never does.</summary>
     internal bool Labels(EnbClientGameObject obj, bool inPicture)

@@ -318,6 +318,17 @@ public sealed unsafe class EnbHostProgramTests(ITestOutputHelper output) : IDisp
         finally { DiagnosticFiles.Take([]); }
     }
 
+    /// <summary>Without a screen there is no box either: a line on the error output then, and none where the box is seen.</summary>
+    [Fact]
+    public void WithoutABoxItIsALine()
+    {
+        using var errors = new StringWriter();
+        EnbHostProgram.Say("EnbNext could not continue", "There is no screen.\n\nDetails: a file", static (_, _) => true, errors);
+        Assert.Equal("", errors.ToString());
+        EnbHostProgram.Say("EnbNext could not continue", "There is no screen.\n\nDetails: a file", static (_, _) => false, errors);
+        Assert.Equal("EnbNext could not continue: There is no screen. Details: a file" + Environment.NewLine, errors.ToString());
+    }
+
     [InstalledRetailFact(windowsOnly: true)]
     public void AStartThatFailsIsToldAndLeavesItsFile() => EnbHostLoopTests.Alone(server =>
     {

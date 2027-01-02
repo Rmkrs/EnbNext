@@ -469,9 +469,28 @@ public sealed unsafe class NextModernVaultTests : IDisposable
         pair.Windows.CloseAll();
         both.Frames();
         Assert.False(both.Vault.IsOpen);
-        Assert.True(pair.Windows.OnAction(9));
-        both.Frames();
+        // In space it is opened to be looked at, without the hold, and the server hears nothing of it.
+        pair.World.Triggers.Clear();
+        both.Toggle();
+        Assert.True(both.Vault.IsOpen && !pair.Here.IsOpen);
+        Assert.DoesNotContain(both.Vault.Hits, static h => h.Part == EnbOwnVault.SortButton);
+        both.Toggle();
         Assert.False(both.Vault.IsOpen);
+        Assert.Empty(pair.World.Triggers);
+        // One that was opened in the station ends for the server too when the station is left first.
+        both.Station(true);
+        both.Toggle();
+        both.Station(false);
+        both.Frames();
+        pair.Windows.Close(EnbPlayerWindows.Vault, true);
+        Assert.Equal(1, pair.World.Triggers.Count(static t => t == 0x12));
+        // What was looked at in space is the client's own vault as ever afterwards.
+        both.Toggle();
+        Assert.False(both.Theirs.IsDragged);
+        both.Toggle();
+        both.Station(true);
+        Assert.True(both.Theirs.IsDragged);
+        for (int i = 0; i < 12; i++) Assert.True(both.Theirs.GetGadget(i)!.Tells68);
     });
 
     [InstalledRetailFact(windowsOnly: true)]

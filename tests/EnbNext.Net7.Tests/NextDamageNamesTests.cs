@@ -224,7 +224,7 @@ public sealed unsafe class NextDamageNamesTests : EnbEffectPacketTestBase, IDisp
                     var name = shown.Single(s => s.Text.Text.SequenceEqual("Drone"u8));
                     string at = $"type {type}, step {step}: {number.Field2F4} {number.Position47C} {number.Transform.M24} {number.GetCharacterSize()} / {name.Field2F4} {name.Position47C} {name.Transform.M24} {name.GetCharacterSize()}";
                     Assert.False(number.IsHidden() || name.IsHidden(), at);
-                    Assert.True(ReferenceEquals(number.PeekScene(), client.MainView1354!.Scene24) && ReferenceEquals(name.PeekScene(), client.MainView1354.Scene24), at);
+                    Assert.True(ReferenceEquals(number.PeekScene(), client.MainView1354!.NumbersUnderWindows) && ReferenceEquals(name.PeekScene(), client.MainView1354.NumbersUnderWindows), at);
                     Assert.True(name.Field2F4 == number.Field2F4 && MathF.Abs(name.FontScale - number.FontScale * .75f) < 1e-3f, at);
                     Assert.True(MathF.Abs(name.Position47C.Y - number.Position47C.Y) < 1e-3f, at);
                     // Each stands in the picture; the word .1 of its half over the number, and as much more as its style says.
@@ -243,6 +243,32 @@ public sealed unsafe class NextDamageNamesTests : EnbEffectPacketTestBase, IDisp
             }
 
             Assert.Equal(72, seen);
+
+            // The own hit lies there too. Another look while a number is there: that one stays, and the next goes where the look has it.
+            var view = client.MainView1354!;
+            Assert.NotSame(view.Scene24, view.NumbersUnderWindows);
+            Assert.True(view.NumbersUnderWindows.RenderList.IsEmpty);
+            List<IEnbSceneClass?> Scenes() => [.. Enumerable.Range(1, 400).Select(i => client.FindLiveEffectById((uint)i)).OfType<EnbAttachedTextEffect>().Select(e => e.RenderObject?.PeekScene())];
+            void Hit()
+            {
+                var packet = new EnbPacketTestFrame().Float(57f, 0f).Int(0, 0, 9, 40).Make(0x64);
+                Assert.True(packet->Vt->ProcessPacket(packet, client));
+                EnbPacket.Delete(packet);
+                EnbSClientSequenceTests.Run(client, rig, 2);
+                client.ProcessEffects();
+            }
+
+            Hit();
+            Assert.Equal([view.NumbersUnderWindows], Scenes());
+            client.OwnLabels.IsModern = false;
+            Hit();
+            Assert.Equal(new HashSet<IEnbSceneClass?> { view.NumbersUnderWindows, view.Scene24 }, [.. Scenes()]);
+            client.OwnLabels.IsModern = true;
+            EnbSClientSequenceTests.Run(client, rig, 2300 / 16);
+            client.ProcessEffects();
+            Assert.Empty(Scenes());
+            Assert.True(view.NumbersUnderWindows.RenderList.IsEmpty);
+            EnbNext.RetailRender.Tests.EnbAllocations.None(50, view.DrawUnderWindows);
             int handles = 0;
             for (int round = 0; round < 6; round++)
             {

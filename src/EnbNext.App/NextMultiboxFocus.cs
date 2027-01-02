@@ -20,7 +20,7 @@ internal enum NextFocusEvent { Other, Activated, ButtonDown, ButtonUp, Moved, Wh
 
 /// <summary>Focus mode of several clients (Next's own), without a window: one client fills the monitor above a band with a small picture of every other one; a click on one of these changes the two, and is never a click in the game. The layout goes with what
 /// the clients say of themselves, and the newest counts. Every client works out its own place, so all come to the same.</summary>
-internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWindow window, int nameSize = NextMultiboxFocus.SmallestName) : IEnbOwnFocus
+internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWindow window, int nameSize = NextMultiboxFocus.SmallestName, bool hidesInterface = false) : IEnbOwnFocus
 {
     public const int SmallestName = IEnbOwnFocus.SmallestName, BiggestName = IEnbOwnFocus.BiggestName;
     /// <summary>So long after a change the rest of the click that brought it is kept from the game (milliseconds).</summary>
@@ -30,6 +30,7 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
     private EnbFocusModePlacement.Area? _place;
     private long _keepsUntil;
     private int _nameSize = Math.Clamp(nameSize, SmallestName, BiggestName);
+    private bool _hidesInterface = hidesInterface;
 
     /// <summary>The pipe to the others; null: he plays with one, and the window goes back.</summary>
     public MultiboxPeer? Bus { get; set; }
@@ -37,6 +38,7 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
     public Func<long> Clock { get; set; } = static () => DateTime.UtcNow.Ticks;
     /// <summary>The player has chosen another size for the names: it is kept for the next time.</summary>
     public Action<int>? KeepNameSize { get; init; }
+    public Action<bool>? KeepHidesInterface { get; init; }
 
     public bool IsOn => _layout is { On: true } && Bus != null;
     /// <summary>This client is one of the small pictures now.</summary>
@@ -45,6 +47,17 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
 
     /// <summary>How big the names in the small pictures are: while it runs what the layout says, else this client's own option.</summary>
     public int NameSize => Math.Clamp(_layout is { On: true, NameSize: > 0 } layout ? layout.NameSize : _nameSize, SmallestName, BiggestName);
+
+    /// <summary>One choice for all: it goes with every layout, also with one that is off, and each client remembers it.</summary>
+    public bool HidesInterface => _hidesInterface;
+    public bool IsHidden => IsThumbnail && HidesInterface;
+
+    public void SetHidesInterface(bool on)
+    {
+        _hidesInterface = on;
+        if (Bus != null) Tell((_layout ?? None) with { Revision = Clock(), HidesInterface = on });
+        KeepHidesInterface?.Invoke(on);
+    }
 
     public void SetNameSize(int size)
     {
@@ -67,10 +80,12 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
         if (on)
         {
             var area = window.WorkArea;
-            Tell(new(Clock(), true, instance, area.X, area.Y, area.Width, area.Height, NameSize));
+            Tell(new(Clock(), true, instance, area.X, area.Y, area.Width, area.Height, NameSize, HidesInterface));
         }
-        else Tell((_layout ?? new(0, false, instance, 0, 0, 0, 0)) with { Revision = Clock(), On = false });
+        else Tell((_layout ?? None) with { Revision = Clock(), On = false });
     }
+
+    private MultiboxFocusLayout None => new(0, false, instance, 0, 0, 0, 0, HidesInterface: _hidesInterface);
 
     private void Tell(MultiboxFocusLayout layout)
     {
@@ -94,7 +109,7 @@ internal sealed class NextMultiboxFocus(Guid instance, string name, INextFocusWi
         {
             var peers = bus.Peers;
             foreach (var peer in peers)
-                if (peer.Focus is { } other && (_layout is null || other.Revision > _layout.Revision)) _layout = other;
+                if (peer.Focus is { } other && (_layout is null || other.Revision > _layout.Revision)) (_layout, _hidesInterface) = (other, other.HidesInterface);
             if (_layout is { On: true } layout) place = PlaceIn(layout, peers);
         }
         if (place == _place) return;

@@ -204,7 +204,7 @@ internal sealed unsafe class EnbNextQuickSetup(EnbSClient client, IEnbQuickSetup
             if (graphics.Bloom) names.Add(Glow);
             if (graphics.Hdr) names.Add(Range);
             if (graphics.Supersampling) names.Add(Double);
-            graphics = new EnbEnhancedGraphicsOptions(true, false);
+            graphics = graphics with { Enabled = true, Bloom = false, Hdr = false, Supersampling = false };
         }
 
         if (!before.AnisotropicFiltering) names.Add(Sharper);

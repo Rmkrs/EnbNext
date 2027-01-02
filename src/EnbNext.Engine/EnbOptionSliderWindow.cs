@@ -66,10 +66,12 @@ public sealed unsafe partial class EnbOptionSliderWindow : EnbOptionPage
         AddPageButton(Ok, "ok", "ok_opt04a", tooltips);
         AddPageButton(Cancel, "cancel", "cancel_opt04a", tooltips);
         AddPageButton(Resolution, "resolution", _whatA0 == Graphics ? "resolution_opt04a" : null, tooltips);
+        float line = LineOf(Model84!);
         for (int i = 0; i < Sliders; i++)
         {
             var slider = _slidersBC[i] = AddSlider(i + FirstSlider, false);
             slider.Attach(Model84, true, i);
+            WheelOnItsLine(slider, Model84!, line);
             bool there = !OptionOf(i).IsEmpty;
             if (!there)
             {

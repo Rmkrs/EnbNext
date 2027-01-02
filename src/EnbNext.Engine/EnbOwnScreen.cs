@@ -15,7 +15,7 @@ internal sealed class EnbOwnScreen
     private readonly EnbOwnMusicWindow _music;
     private readonly EnbOwnMultiboxMenu _multibox;
     private readonly EnbOwnHud[] _all;
-    private readonly Func<bool> _escape;
+    private readonly Func<bool> _escape, _swaps;
     // The server was asked to take this target away with Escape, and has not done it yet.
     private EnbClientGameObject? _leaves;
 
@@ -52,8 +52,8 @@ internal sealed class EnbOwnScreen
         {
             Chosen = Press,
             Commands = chat.Commands.Show,
-            Wiki = () => wiki.OpenHome(),
-            Database = () => database.OpenHome(),
+            Wiki = () => Open(wiki, wiki.OpenHome),
+            Database = () => Open(database, database.OpenHome),
             Support = () => Choose("Self Help"u8), // the page of the support
             Report = () => _client.OwnCommands?.Run("/report"u8),
             SaveBox = () => _client.OwnCommands?.Run("/blackbox"u8),
@@ -65,14 +65,36 @@ internal sealed class EnbOwnScreen
         _all = [Player, Target, TargetButtons, Experience, Bar, Engine, Group, Buttons];
         desk.ButtonsAt = () => Buttons.OnScreen;
         desk.ShortcutsAt = () => Bar.IsOpen ? (desk.Layout?.Placement(EnbUiGroup.ActionBar) ?? EnbUiPlacement.Identity).Apply(Bar.SlotBounds(0), desk.Size) : null;
-        chat.Clearance = () => (Player.Kept, Engine.Left);
+        desk.OthersAt = () => new(Kept(Player.Kept, EnbUiGroup.PlayerFrame), Kept(Target.Kept, EnbUiGroup.TargetFrame), Kept(Buttons.Kept, EnbUiGroup.Utility), chat.Windows is [{ Position: null } first, ..] ? chat.FirstPlace with { Height = first.Bounds.Height } : null, ClockBottom());
+        chat.Clearance = () => (Player.Kept, Engine.Left, Bar.IsRaised);
         _client.OwnEscape = _escape = EscapeLetsGo;
+        EnbControlKeysManager.SwapsShortcuts = _swaps = () => Bar.Swaps;
+    }
+
+    private EnbUiRect? Kept(EnbUiRect at, EnbUiGroup part) => _desk.IsPut(part) ? null : at;
+
+    /// <summary>The clock and the stopwatch of Next's own.</summary>
+    internal EnbOwnPlate[] Plates { private get; set; } = [];
+
+    private double ClockBottom()
+    {
+        double low = 0;
+        foreach (var plate in Plates) low = Math.Max(low, plate.LowAtFirst);
+        return low;
+    }
+
+    // One that is small comes back as it was left.
+    private static void Open(EnbOwnSite site, Func<bool> home)
+    {
+        if (site.IsSmall) site.Resize();
+        else home();
     }
 
     public void Take(EnbQualityOfLifeOptions options)
     {
         EnbModernMeasures.EdgeRailHidden = options.HideGutterRail;
         Player.ShowsPercent = Target.ShowsPercent = Group.ShowsPercent = options.BarPercentages;
+        Player.ShowsPortrait = options.OwnPortrait;
         (Experience.ShowsPercent, Experience.ShowsValues) = (options.ExperiencePercentages, options.ExperienceValues);
         Target.RightLetsGo = options.RightClickCancelsTarget;
         Buttons.ShowsConnection = options.ConnectionIndicator;
@@ -93,7 +115,9 @@ internal sealed class EnbOwnScreen
         if (_multibox.IsOpen) _multibox.Close(); // its button goes
         _desk.ButtonsAt = null;
         if (_client.OwnEscape == _escape) _client.OwnEscape = null;
+        if (EnbControlKeysManager.SwapsShortcuts == _swaps) EnbControlKeysManager.SwapsShortcuts = null;
         _desk.ShortcutsAt = null;
+        _desk.OthersAt = null;
         _chat.Clearance = null;
         foreach (var part in _all) part.Close();
         Cockpit?.SetUnseen(false);
@@ -114,7 +138,10 @@ internal sealed class EnbOwnScreen
     private void Choose(ReadOnlySpan<byte> entry) => (_client.ChatPanel as EnbChatPanel)?.Choose(entry);
 
     // The windows of the client open as with their key, so that the server hears the same.
-    private void Press(EnbOwnButton button, EnbUiRect at)
+    private void Press(EnbOwnButton button, EnbUiRect at) => Press(button);
+
+    /// <summary>As with the button, which need not be there.</summary>
+    internal void Press(EnbOwnButton button)
     {
         int key = button switch
         {

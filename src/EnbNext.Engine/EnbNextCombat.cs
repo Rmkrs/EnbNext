@@ -22,6 +22,7 @@ internal sealed unsafe class EnbNextCombat(EnbSClient client, Func<uint> sector)
     private long _total;
     private ulong _life;
     private bool _collects, _attacked;
+    private long _fought = long.MinValue;
 
     /// <summary>The clock all clients of this PC share.</summary>
     internal Func<long> Clock = () => Environment.TickCount64;
@@ -55,8 +56,12 @@ internal sealed unsafe class EnbNextCombat(EnbSClient client, Func<uint> sector)
         return life.Number;
     }
 
+    /// <summary>The player is attacked, or he or one of his group has hit something or was hit within that time (milliseconds).</summary>
+    public bool IsFighting(long within) => client.IsPlayerAttacked() || _fought != long.MinValue && Clock() - _fought <= within;
+
     void IEnbHitListener.Hit(uint source, uint victim, float damage, float modifier, int type, int inflicted, uint time)
     {
+        if (client.IsOwnOrInGroup(source) || client.IsOwnOrInGroup(victim)) _fought = Clock();
         if (client.GetShipObject() is not { } ship || source != ship.ObjectId && victim != ship.ObjectId || sector() is not (not 0 and var here)) return;
         ulong from = LifeOf(source), to = LifeOf(victim);
         lock (_gate)
@@ -132,6 +137,7 @@ public sealed unsafe class EnbNextDamage : IEnbOwnMeter
     private readonly EnbNextRoutes _routes;
     private readonly EnbCombatHit[]?[] _kept = new EnbCombatHit[]?[129];
     private Guid[] _fighters = [Guid.NewGuid()];        // this one first
+    private readonly EnbNextReactor _reactor;
     private EnbOwnDamageMeter? _window;
     private (uint Id, string Name) _name;
     private uint _target, _sector;
@@ -144,6 +150,7 @@ public sealed unsafe class EnbNextDamage : IEnbOwnMeter
     {
         (_client, _routes) = (client, routes);
         Combat = new(client, () => _routes.CurrentSector() ?? 0);
+        _reactor = new(client, Combat);
     }
 
     /// <summary>What the player has switched on for this character.</summary>
@@ -182,7 +189,8 @@ public sealed unsafe class EnbNextDamage : IEnbOwnMeter
     internal void Step()
     {
         bool shown = Options.DamageMeterVisible;
-        Combat.Collects = Options.Enabled || shown || _watched || WantsLedger;
+        Combat.Collects = Options.Enabled || shown || _watched || WantsLedger || Options.ReactorMessage;
+        _reactor.Step(Options);
         if (_window is { } window && window.IsOpen != (shown && !_client.IsLoading || window.Desk.Samples(EnbUiGroup.DamageMeter)))
         {
             if (window.IsOpen) window.Close();

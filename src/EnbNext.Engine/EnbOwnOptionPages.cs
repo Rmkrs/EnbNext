@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using EnbNext.Assets;
@@ -9,7 +10,7 @@ using EnbNext.RetailRender;
 namespace EnbNext.Engine;
 
 /// <summary>Not in the original client: what stands behind the window of the options in the Modern UI on the ported client (<see cref="EnbOwnOptions"/>). It is there while the client's own menu of the options is, which stays open behind it and is not seen: with that it comes and goes, and with its way out the options go into their file. Each
-/// category works on what the client's page of it works on: the player's options, the fonts, the keys, Next's options (<see cref="EnbNextOptions"/>), the window and the card (<see cref="IEnbNextDisplay"/>), so nothing has two owners. One category is open at a time, and what stands there is seen at once where that can be; another category and OK
+/// category works on what the client's page of it works on: the player's options, the keys, Next's options (<see cref="EnbNextOptions"/>), the window and the card (<see cref="IEnbNextDisplay"/>), so nothing has two owners. One category is open at a time, and what stands there is seen at once where that can be; another category and OK
 /// keep it, Cancel gives back what was. The first row of some says whether its section is one set for all his characters or each character's own (<see cref="IEnbOwnScopes"/>); that holds at once, also with Cancel.</summary> <param name="isModern">The player has the Modern UI. When he switches it off in this window, the window stays until he has
 /// said OK or Cancel.</param> <param name="scopes">Which sections are one set for all his characters.</param> <param name="openLogs">Shows him the folder of the chat's logs.</param>
 internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isModern, Action<string>? sound, Action openLogs, IEnbOwnScopes scopes) : IEnbOwnOptions
@@ -28,7 +29,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
     // The section that the options of this category belong to.
     private (string Section, string Id, string Label)? Whose => Category switch
     {
-        "camera" or "interface" or "fonts" => (IEnbOwnScopes.Game, "scope/game", "Game options for"),
+        "camera" or "interface" or "chatcolors" => (IEnbOwnScopes.Game, "scope/game", "Game options for"),
         "navigation" => (IEnbOwnScopes.Navigation, "scope/navigation", "Navigation and UI layout for"),
         "modern" => (IEnbOwnScopes.Chat, "scope/chat", "Chat tabs for"),
         _ => null,
@@ -46,7 +47,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
     public IReadOnlyList<(string Key, string Label)> Categories => _categories ??=
     [
         .. client.AskSetup is null ? Array.Empty<(string, string)>() : [("setup", EnbNextQuickSetup.Title)],
-        ("camera", Word("bttn00", "Camera")), ("controls", Word("bttn01", "Control")), ("interface", Word("bttn02", "Interface")), ("graphics", Word("bttn03", "Graphics")), ("advanced", "Advanced Graphics"), ("sound", Word("bttn04", "Sound")), ("fonts", Word("bttn06", "Fonts")),
+        ("camera", Word("bttn00", "Camera")), ("controls", Word("bttn01", "Control")), ("interface", Word("bttn02", "Interface")), ("graphics", Word("bttn03", "Graphics")), ("advanced", "Advanced Graphics"), ("sound", Word("bttn04", "Sound")), ("chatcolors", "Chat Colors"),
         ("social", "Social"), ("navigation", "Navigation"), ("quality", "Quality of Life"), ("modern", "Modern UI"), ("labels", "Object Labels"), ("credits", Word("bttn05", "Credits")),
     ];
 
@@ -63,6 +64,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             (_stale, _isForAll, _rows) = (false, all, []);
             if (all is { } now) _rows.Add(new(whose!.Value.Id, EnbModernOptionKind.Choice, whose.Value.Label, Value: now ? 1 : 0, ValueText: s_whose[now ? 1 : 0], Choices: s_whose));
             page.List(_rows);
+            for (int i = 0; i < _rows.Count; i++) _rows[i] = EnbOptionAbouts.With(_rows[i]);
             return _rows;
         }
     }
@@ -91,7 +93,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             "sound" => new Sounds(client),
             "graphics" => new Graphics(client),
             "advanced" => new Advanced(client),
-            "fonts" => new Fonts(client),
+            "chatcolors" => new ChatColours(client),
             "controls" => new Controls(client),
             "social" => new Nexts(client, EnbOptionNextWindow.Social),
             "navigation" => new Nexts(client, EnbOptionNextWindow.Navigation),
@@ -159,6 +161,12 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
 
     public void Press(string button) => Do(_page?.Press(button));
 
+    public void Paint(string row, EnbRgb colour)
+    {
+        _page?.Paint(row, colour);
+        _stale = true;
+    }
+
     public void WaitForKey(string row, int slot)
     {
         if (_page is Controls controls && controls.WaitFor(row, slot)) Do(Turn);
@@ -201,6 +209,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
         /// <summary>The sound of it; null: it did nothing.</summary>
         public virtual string? Choose(string row, int choice) => null;
         public virtual string? Press(string button) => null;
+        public virtual void Paint(string row, EnbRgb colour) { }
         public abstract void Keep();
         public abstract void Drop();
     }
@@ -275,11 +284,14 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
     private sealed class Camera(EnbSClient client) : Page
     {
         private static readonly string[] s_names = ["Always Keep Ship in View", "Warping Camera", "Looting Camera", "Gating Camera", "Landing Camera", "Docking Camera", "Bridge Camera"];
+        private static readonly Line[] s_turn = [new("camera/turn", EnbOptionNextWindow.TurnSpeed)];
+        private readonly Nexts _turn = new(client, s_turn);
         private readonly Values _values = new(client, [], ["Camera_Ship", "Camera_Warp", "Camera_Loot", "Camera_Gate", "Camera_Land", "Camera_Dock", "Camera_Bridge"]);
 
         public override void List(List<EnbModernOptionRow> rows)
         {
             for (int i = 0; i < s_names.Length; i++) rows.Add(new("camera/" + Number(i), EnbModernOptionKind.Check, EnbOwnWords.Attached("fa_opt03a-camera.ini", "text0" + Number(i), s_names[i]), On: _values.On[i]));
+            _turn.List(rows);
         }
 
         public override bool Toggle(string row)
@@ -288,8 +300,15 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             return true;
         }
 
-        public override void Keep() => _values.Save();
-        public override void Drop() { } // nothing was seen yet
+        public override bool Slide(string row, int value) => _turn.Slide(row, value);
+
+        public override void Keep()
+        {
+            _values.Save();
+            _turn.Keep();
+        }
+
+        public override void Drop() => _turn.Drop(); // of the others nothing was seen yet
     }
 
     private sealed class Interface(EnbSClient client) : Page
@@ -351,7 +370,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
     private abstract class Screen : Page
     {
         protected readonly IEnbNextDisplay? Display;
-        private (EnbDisplayChoice Size, bool IsOwn, string Character, double SystemScale, string? Card, bool AtRestart, string? Fault) _seen;
+        private (EnbDisplayChoice Size, bool IsOwn, string Character, string? Card, bool AtRestart, string? Fault) _seen;
 
         protected Screen(EnbSClient client)
         {
@@ -365,7 +384,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
         public override bool HasChanged()
         {
             if (Display is not { } display) return false;
-            var now = (display.Size, display.IsOwn, display.Character, display.SystemScale, display.Card, display.IsCardAtRestart, display.Fault);
+            var now = (display.Size, display.IsOwn, display.Character, display.Card, display.IsCardAtRestart, display.Fault);
             if (now == _seen) return false;
             _seen = now;
             return true;
@@ -462,7 +481,12 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             if (Display is not { } display) return;
             var better = display.Enhanced;
             for (int i = 0; i < s_names.Length; i++)
+            {
                 rows.Add(new("advanced/" + Number(i), EnbModernOptionKind.Check, s_names[i], i == 0 ? 0 : 1, i == 0 || better.Enabled, i switch { 0 => better.Enabled, 1 => better.Bloom, 2 => better.Hdr, 3 => better.Supersampling, _ => better.AnisotropicFiltering }));
+                int strength = EnbOptionDisplayWindow.StrengthOf(better);
+                if (i == 1) rows.Add(new("advanced/strength", EnbModernOptionKind.Slider, "Bloom strength", 2, better.Enabled && better.Bloom, Value: strength, Steps: EnbOptionDisplayWindow.Strengths, ValueText: Number(strength * EnbOptionDisplayWindow.StrengthStep) + "%"));
+            }
+
             var (capped, most) = display.Foreground;
             int rate = EnbOptionDisplayWindow.RateOf(most);
             rows.Add(new("advanced/capped", EnbModernOptionKind.Check, capped ? "Frame rate cap" : "Frame rate cap: " + EnbOptionDisplayWindow.NoLimit, On: capped));
@@ -471,7 +495,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             int cap = EnbOptionDisplayWindow.CapOf(perSecond);
             rows.Add(new("advanced/limited", EnbModernOptionKind.Check, "Background frame rate cap", On: limited));
             rows.Add(new("advanced/limit", EnbModernOptionKind.Slider, "Frames per second", 1, limited, Value: cap, Steps: EnbOptionDisplayWindow.Caps.Length, ValueText: Number(EnbOptionDisplayWindow.Caps[cap])));
-            rows.Add(Choice("advanced/scale", "UI Scale", display.UiScales, scale => EnbDisplayWords.Of(scale, display.SystemScale), display.UiScale, -1));
+            rows.Add(Choice("advanced/scale", "UI Scale", display.UiScales, EnbDisplayWords.Of, display.UiScale, -1));
             rows.Add(Choice("advanced/textures", "Textures", display.TexturePacks, EnbDisplayWords.OfPack, display.Textures, -1));
         }
 
@@ -499,6 +523,13 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
                 return true;
             }
 
+            if (row == "advanced/strength")
+            {
+                if (value == EnbOptionDisplayWindow.StrengthOf(display.Enhanced)) return false;
+                display.Enhanced = display.Enhanced with { BloomStrength = value * EnbOptionDisplayWindow.StrengthStep };
+                return true;
+            }
+
             if (value == EnbOptionDisplayWindow.CapOf(display.Background.PerSecond)) return false;
             display.Background = (display.Background.On, EnbOptionDisplayWindow.Caps[value]);
             return true;
@@ -513,123 +544,75 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
         }
     }
 
-    // ---- the fonts
+    // ---- the colors of the chat
 
-    private sealed class Fonts : Page
+    /// <summary>The kinds of lines that /setcolor knows, each in its color. What is chosen is the client's color at once, and goes into the options when it is kept. A color that something else changes meanwhile (/setcolor, /resetcolor, another client) is shown, and is the one that Cancel leaves.</summary>
+    private sealed class ChatColours(EnbSClient client) : Page
     {
-        private const string File = "fc_option_font.ini";
-        // The rate and the least of the scale, and what is below 0 of the two spacings, as on the client's page.
-        private const float ScaleStep = 0.1f, ScaleLeast = 0.5f;
-        private const int Scales = 16, Letters = 8, Lines = 18, LettersBelow = 3, LinesBelow = 0xC, Same = EnbTextStyleManager.AsItWas;
-        private static readonly string[] s_windows = ["Player Chat Font", "Game Message Font"];
+        private const string Id = "chatcolors/", All = "chatcolors/default";
 
-        private readonly record struct Font(uint File, float Scale, int Spacing, int Leading);
+        // By how much a player reads of them: who he plays with, the channels, what is said in character and not, what the game says.
+        private static readonly (int Kind, string Name)[] s_kinds =
+        [
+            (8, "Guild"), (4, "Group"), (3, "Tell & Reply"), (7, "Local"), (2, "Broadcast"), (12, "Market"), (9, "General Channel"), (11, "New Players"), (13, "Private Channel"), (14, "Race Channel"), (15, "Class Channel"), (10, "OOC Channel"),
+            (0, "Say (in character)"), (1, "Out of character"), (20, "Combat"), (5, "NPC"), (6, "Tip"), (21, "Warning"), (19, "System Error"), (17, "Say (in character) error"), (18, "Out of character error"), (16, "Echo"),
+        ];
 
-        private readonly EnbSClient _client;
-        private readonly byte[][] _names;
-        private readonly Font[] _before;
-        private readonly string[] _files;
-        private int _font;
-        private bool _alike;
+        private readonly Vector3[] _before = [.. client.ChatColours13CC], _here = [.. client.ChatColours13CC];
 
-        // DAT_00BE67B8
-        private static EnbTextStyleManager Manager => EnbTextStyleManager.Instance!;
-
-        public Fonts(EnbSClient client)
+        public override bool HasChanged()
         {
-            _client = client;
-            // One window alone has one font.
-            _names = client.ChatPanel is EnbChatPanel { Kind134: 1 } ? ["FONT_CHAT_LINE_00\0"u8.ToArray()] : ["FONT_CHAT_LINE_00\0"u8.ToArray(), "FONT_CHAT_LINE_01\0"u8.ToArray()];
-            _before = Array.ConvertAll(_names, Now);
-            _alike = Array.TrueForAll(_before, font => font == _before[0]);
-            _files = new string[Manager.FontNames.Count];
-            for (int i = 0; i < _files.Length; i++) _files[i] = EnbFontNames.ModernFontName(Manager.FontNames[i]);
+            bool changed = false;
+            for (int i = 0; i < _here.Length; i++)
+            {
+                if (_here[i] == client.ChatColours13CC[i]) continue;
+                _before[i] = _here[i] = client.ChatColours13CC[i];
+                changed = true;
+            }
+
+            return changed;
         }
 
-        private static Font Now(byte[] name) => new((uint)Manager.GetFontFile(name), Manager.GetFontScale(name), Manager.GetFontSpacing(name), Manager.GetFontLeading(name));
+        private static bool IsFirst(int kind, Vector3 colour) => Vector3.DistanceSquared(colour, EnbSClient.FirstChatColours[kind]) < 1e-9f; // the file has six digits
 
         public override void List(List<EnbModernOptionRow> rows)
         {
-            if (_names.Length > 1)
-            {
-                rows.Add(new("fonts/same", EnbModernOptionKind.Check, EnbOwnWords.Attached(File, "text00", "Use same font in each window").TrimEnd('.'), On: _alike));
-                rows.Add(new("fonts/window", EnbModernOptionKind.Choice, EnbOwnWords.Attached(File, "text01", "Window"), Enabled: !_alike, Value: _font, ValueText: s_windows[_font], Choices: s_windows));
-            }
-
-            var now = Now(_names[_font]);
-            rows.Add(new("fonts/font", EnbModernOptionKind.Choice, EnbOwnWords.Attached(File, "text02", "Select Font"), Value: (int)now.File, ValueText: now.File < _files.Length ? _files[now.File] : "", Choices: _files));
-            rows.Add(Slider("fonts/scale", "text03", "Scale Font", (int)Math.Round((now.Scale - ScaleLeast) / ScaleStep), Scales, now.Scale.ToString("0.0", CultureInfo.InvariantCulture)));
-            rows.Add(Slider("fonts/spacing", "text04", "Letter Spacing", now.Spacing + LettersBelow, Letters, Number(now.Spacing)));
-            rows.Add(Slider("fonts/line", "text05", "Line Spacing", now.Leading + LinesBelow, Lines, Number(now.Leading)));
-            rows.Add(new("fonts/default", EnbModernOptionKind.Button, EnbOwnWords.Attached(File, "resolution", "Default"), ValueText: "Restore the default font for this window."));
+            bool any = false;
+            for (int i = 0; i < _here.Length; i++) any |= !IsFirst(i, _here[i]);
+            rows.Add(new(All, EnbModernOptionKind.Button, "Default for all", Enabled: any, ValueText: "Restore the default color of every kind of line."));
+            foreach (var (kind, name) in s_kinds)
+                rows.Add(new(Id + Number(kind), EnbModernOptionKind.Colour, name, SideId: All + "/" + Number(kind), SideLabel: "Default", SideEnabled: !IsFirst(kind, _here[kind]), Colour: new(_here[kind].X, _here[kind].Y, _here[kind].Z)));
         }
 
-        private static EnbModernOptionRow Slider(string id, string bone, string other, int value, int steps, string text) => new(id, EnbModernOptionKind.Slider, EnbOwnWords.Attached(File, bone, other), Value: value, Steps: steps, ValueText: text);
+        private void Take(int kind, Vector3 colour) => client.ChatColours13CC[kind] = _here[kind] = colour;
 
-        // Who shows the lines hears of each change, as with the client's page (EnbFontChangedEvent).
-        private void Tell() => (_client.ChatPanel as EnbChatPanel)?.Window138?.FontChanged();
-
-        private static void Change(byte[] name, in Font to) => Manager.ChangeFont(name, to.File, to.Scale, to.Spacing, to.Leading, false);
-
-        // The font, or both of them.
-        private void Change(in Font to)
-        {
-            for (int i = 0; i < _names.Length; i++) if (_alike || i == _font) Change(_names[i], in to);
-            Tell();
-        }
-
-        // The other one as this.
-        private void MakeAlike()
-        {
-            var now = Now(_names[_font]);
-            for (int i = 0; i < _names.Length; i++) if (i != _font) Change(_names[i], in now);
-        }
+        public override void Paint(string row, EnbRgb colour) => Take(IdOf(row), new(colour.R, colour.G, colour.B));
 
         public override bool Toggle(string row)
         {
-            if (_alike = !_alike) MakeAlike();
-            Tell();
+            int kind = IdOf(row);
+            Take(kind, EnbSClient.FirstChatColours[kind]);
             return true;
-        }
-
-        public override string? Choose(string row, int choice)
-        {
-            if (row == "fonts/window") _font = choice;
-            else Change(new Font((uint)choice, Same, Same, Same));
-            return Click;
-        }
-
-        public override bool Slide(string row, int value)
-        {
-            var before = Now(_names[_font]);
-            Change(row switch
-            {
-                "fonts/scale" => new Font(Same, value * ScaleStep + ScaleLeast, Same, Same),
-                "fonts/spacing" => new Font(Same, Same, value - LettersBelow, Same),
-                _ => new Font(Same, Same, Same, value - LinesBelow),
-            });
-            return Now(_names[_font]) != before;
         }
 
         public override string? Press(string button)
         {
-            Manager.RestoreFont(_names[_font]);
-            if (_alike) MakeAlike();
-            Tell();
+            for (int i = 0; i < _here.Length; i++) Take(i, EnbSClient.FirstChatColours[i]);
             return Click;
         }
 
         public override void Keep()
         {
-            // Retail has one player and his options; the fonts go into those of the player whose page it is.
-            EnbTextStyleManager.Options = _client.Options;
-            Manager.WriteFontOptions();
+            client.KeepChatColours();
+            new Values(client, [], []).Save();
         }
 
+        // Into the options too, which have them already unless /resetcolor wrote the defaults meanwhile.
         public override void Drop()
         {
-            for (int i = 0; i < _names.Length; i++) Change(_names[i], in _before[i]);
-            Tell();
+            HasChanged();
+            _before.CopyTo(client.ChatColours13CC, 0);
+            client.KeepChatColours();
         }
     }
 
@@ -662,19 +645,34 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             var groups = new string[s_groups.Length];
             for (int i = 0; i < groups.Length; i++) groups[i] = Words("TOP_BUTTON0" + Number(i), s_groups[i]);
             rows.Add(new("controls/group", EnbModernOptionKind.Choice, Words("LABEL_TITLEL", "Key Controls"), Value: _group, ValueText: groups[_group], Choices: groups));
-            rows.Add(new("controls/default", EnbModernOptionKind.Button, "", ValueText: "Replace every key with this default layout.", Choices: [Words("BUTTON01", "Default PSW"), Words("BUTTON02", "Default FPS")]));
+            rows.Add(new("controls/default", EnbModernOptionKind.Button, "", Choices: [Words("BUTTON01", "Default PSW"), Words("BUTTON02", "Default FPS")],
+                Tips: ["Replaces all your keys with the game's standard set.", "Replaces all your keys with the set that flies with W, A, S and D."]));
             rows.Add(new("controls/columns", EnbModernOptionKind.Heading, "", Choices: [Words("LABEL_TITLEM", "Primary"), Words("LABEL_TITLER", "Alternate")]));
             EnbHeapVector<nint> list = default;
             list.Construct();
             _keys.GetKeysOf(EnbOptionKeysWindow.Groups[_group], &list);
-            foreach (nint its in list.Entries) rows.Add(RowOf((EnbKeyMapping*)its));
+            // The windows stand together, before the rest of their group.
+            var windows = new EnbModernOptionRow?[EnbNextControls.Windows.Length];
+            var others = new List<EnbModernOptionRow>();
+            foreach (nint its in list.Entries)
+            {
+                var row = RowOf((EnbKeyMapping*)its);
+                if (EnbControlKeysManager.WindowOf(((EnbKeyMapping*)its)->Definition) is >= 0 and var window) windows[window] = row;
+                else others.Add(row);
+            }
+
             list.Destruct();
+            bool has = Array.Exists(windows, static w => w is not null);
+            if (has) rows.Add(new("controls/windows", EnbModernOptionKind.Heading, "Windows"));
+            foreach (var row in windows) if (row is not null) rows.Add(row);
+            if (has) rows.Add(new("controls/others", EnbModernOptionKind.Heading, "Other"));
+            rows.AddRange(others);
         }
 
         private EnbModernOptionRow RowOf(EnbKeyMapping* its)
         {
             int index = (int)its->Definition->Index;
-            string id = "controls/key/" + Number(index), text = EnbOptionKeysWindow.TextOf(its->GetText()), always = EnbOptionKeysWindow.TextOf(its->GetFixedKey());
+            string id = "controls/key/" + Number(index), text = EnbOptionKeysWindow.NameOf(its), always = EnbOptionKeysWindow.TextOf(its->GetFixedKey());
             if (always.Length > 0) return new(id, EnbModernOptionKind.Keys, text, Enabled: false, Choices: [always, ""]);
             string[] keys = [Shown(its->First), Shown(its->Second)];
             if (_waits != index || _question is not null) return new(id, EnbModernOptionKind.Keys, text, Choices: keys);
@@ -804,6 +802,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
             var options = EnbOptionNextWindow.Pages[what].Rows;
             for (int i = 0; i < options.Length; i++)
             {
+                if (options[i] == EnbOptionNextWindow.TurnSpeed) continue; // on the page of the camera
                 string id = $"next/{Number(what)}/{Number(i)}";
                 int kind = i - 1;
                 if (what == EnbOptionNextWindow.Labels && kind >= 0)
@@ -845,7 +844,7 @@ internal sealed unsafe class EnbOwnOptionPages(EnbSClient client, Func<bool> isM
                 if (option.Slides is { } range)
                 {
                     int now = range.Is(_now);
-                    rows.Add(new(line.Id, EnbModernOptionKind.Slider, option.Text, option.In, enabled, Value: (now - range.Least) / range.By, Steps: range.Count, ValueText: Number(now, range.Unit == "s" ? " s" : range.Unit)));
+                    rows.Add(new(line.Id, EnbModernOptionKind.Slider, option.Text, option.In, enabled, Value: (now - range.Least) / range.By, Steps: range.Count, ValueText: range.Words is { } words ? words[now] : Number(now, range.Unit == "s" ? " s" : range.Unit)));
                     continue;
                 }
 

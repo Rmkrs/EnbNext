@@ -5,7 +5,7 @@ using EnbNext.RetailRender;
 
 namespace EnbNext.Engine;
 
-/// <summary>Not in the original client: a page of Next's options in the client's menu of the options, on the model of retail's sliders (OPT04A): one switch below the other, those that hang on another one set in, and at most one slider. What stands there holds at
+/// <summary>Not in the original client: a page of Next's options in the client's menu of the options, on the model of retail's sliders (OPT04A): one switch below the other, those that hang on another one set in, and sliders, as many as retail's page has tracks (5) at most. What stands there holds at
 /// once; "Ok" keeps it, and every other way out gives back what was.</summary>
 internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
 {
@@ -17,12 +17,12 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
     private const float SetIn = 24f, Shorter = 40f, Foot = 10f;
 
     /// <summary>A slider of whole numbers.</summary>
-    internal sealed record Range(int Least, int By, int Count, Func<EnbNextChoices, int> Is, Func<EnbNextChoices, int, EnbNextChoices> Set, string Unit);
+    internal sealed record Range(int Least, int By, int Count, Func<EnbNextChoices, int> Is, Func<EnbNextChoices, int, EnbNextChoices> Set, string Unit, string[]? Words = null);
 
     /// <summary>A line of a page. <paramref name="Needs"/>: it can be changed only then.</summary>
     internal sealed record Row(string Text, int In, Func<EnbNextChoices, bool> Is, Func<EnbNextChoices, EnbNextChoices> Turn, Func<EnbNextChoices, bool>? Needs = null, Range? Slides = null)
     {
-        public string Says(EnbNextChoices now) => Slides is { } range ? string.Create(CultureInfo.InvariantCulture, $"{Text} ({range.Is(now)}{range.Unit})") : Text;
+        public string Says(EnbNextChoices now) => Slides is { } range ? string.Create(CultureInfo.InvariantCulture, $"{Text} ({(range.Words is { } words ? words[range.Is(now)] : range.Is(now))}{range.Unit})") : Text;
     }
 
     internal static Row Q(string text, int @in, Func<EnbQualityOfLifeOptions, bool> @is, Func<EnbQualityOfLifeOptions, EnbQualityOfLifeOptions> turn, Func<EnbQualityOfLifeOptions, bool>? needs = null)
@@ -30,9 +30,16 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
 
     internal static Row Slider(string text, Func<EnbNextChoices, bool> needs, Range range) => new(text, 1, static _ => false, static c => c, needs, range);
 
+    /// <summary>How far control and the mouse turn the camera in space. The Modern UI has it on its page of the camera.</summary>
+    internal static readonly Row TurnSpeed = new("Camera turn speed", 0, static _ => false, static c => c, null, new(EnbQualityOfLifeOptions.TurnSpeedMinimum, EnbQualityOfLifeOptions.TurnSpeedStep,
+        (EnbQualityOfLifeOptions.TurnSpeedMaximum - EnbQualityOfLifeOptions.TurnSpeedMinimum) / EnbQualityOfLifeOptions.TurnSpeedStep + 1, static c => c.Quality.TurnSpeedPercent, static (c, now) => c with { Quality = c.Quality with { CameraTurnSpeed = now } }, "%"));
+
     private static readonly Row[] s_social =
     [
         Q("Auto-accept group invites", 0, static q => q.AutoAcceptGroupInvites, static q => q with { AutoAcceptGroupInvites = !q.AutoAcceptGroupInvites }),
+        new("Tell my group when my reactor is low", 0, static c => c.Multibox.ReactorMessage, static c => c with { Multibox = c.Multibox with { ReactorMessage = !c.Multibox.ReactorMessage } }),
+        Slider("Reactor level", static c => c.Multibox.ReactorMessage, new(EnbMultiboxOptions.ReactorMessageLeast, EnbMultiboxOptions.ReactorMessageStep, (EnbMultiboxOptions.ReactorMessageMost - EnbMultiboxOptions.ReactorMessageLeast) / EnbMultiboxOptions.ReactorMessageStep + 1,
+            static c => c.Multibox.ReactorMessageLevel, static (c, now) => c with { Multibox = c.Multibox with { ReactorMessagePercent = now } }, "%")),
         new("Discord Rich Presence", 0, static c => c.Discord.Enabled, static c => c with { Discord = c.Discord with { Enabled = !c.Discord.Enabled } }),
         new("Share character name", 1, static c => c.Discord.IncludeCharacterName, static c => c with { Discord = c.Discord with { IncludeCharacterName = !c.Discord.IncludeCharacterName } }, static c => c.Discord.Enabled),
     ];
@@ -41,7 +48,9 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
     [
         new("Enable Route Planner", 0, static c => c.RoutePlanner, static c => c with { RoutePlanner = !c.RoutePlanner }),
         new("Enable Auto Pilot", 1, static c => c.AutoPilot, static c => c with { AutoPilot = !c.AutoPilot }, static c => c.RoutePlanner),
+        new("Autopilot prefers my routes", 1, static c => c.Quality.PreferSavedRoutes, static c => c with { Quality = c.Quality with { PreferSavedRoutes = !c.Quality.PreferSavedRoutes } }, static c => c.RoutePlanner && c.AutoPilot),
         new("Use wormholes in routes", 1, static c => c.Quality.RouteWormholes, static c => c with { Quality = c.Quality with { RouteWormholes = !c.Quality.RouteWormholes } }, static c => c.RoutePlanner),
+        Slider("Warp route", static _ => true, new(0, 1, EnbWarpPlanner.Names.Length, static c => c.Quality.WarpRoute is var kind && kind >= 0 && kind < EnbWarpPlanner.Names.Length ? kind : 0, static (c, now) => c with { Quality = c.Quality with { WarpRoute = now } }, "", EnbWarpPlanner.Names)),
         Q("Shade map outside the sector", 0, static q => q.MapSectorShading, static q => q with { MapSectorShading = !q.MapSectorShading }),
         Q("Enable map markers", 0, static q => q.MapMarkers, static q => q with { MapMarkers = !q.MapMarkers }),
         Q("Enable waypoint arrow", 0, static q => q.WaypointArrow, static q => q with { WaypointArrow = !q.WaypointArrow }),
@@ -63,8 +72,12 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         Q("Track new missions automatically", 1, static q => q.MissionTrackerAutoTrack, static q => q with { MissionTrackerAutoTrack = !q.MissionTrackerAutoTrack }, static q => q.MissionTracker),
         Q("Show in stations", 1, static q => q.MissionTrackerStations, static q => q with { MissionTrackerStations = !q.MissionTrackerStations }, static q => q.MissionTracker),
         Q("Tracker background", 1, static q => q.MissionTrackerBackground, static q => q with { MissionTrackerBackground = !q.MissionTrackerBackground }, static q => q.MissionTracker),
+        Q("Show clock", 0, static q => q.Clock, static q => q with { Clock = !q.Clock }),
+        Q("Show stopwatch", 0, static q => q.Stopwatch, static q => q with { Stopwatch = !q.Stopwatch }),
         Q("Tooltips in a fixed position", 0, static q => q.FixedTooltips, static q => q with { FixedTooltips = !q.FixedTooltips }),
         Q("Mouse look and strafing in stations", 0, static q => q.StationFreeMovement, static q => q with { StationFreeMovement = !q.StationFreeMovement }),
+        Q("Walk with W, A, S and D", 1, static q => q.StationLetterKeys, static q => q with { StationLetterKeys = !q.StationLetterKeys }, static q => q.StationFreeMovement),
+        TurnSpeed,
         Q("Strict targeting", 0, static q => q.StrictTargeting, static q => q with { StrictTargeting = !q.StrictTargeting }),
         Q("Separate types of harvestables", 1, static q => q.StrictHarvestTypes, static q => q with { StrictHarvestTypes = !q.StrictHarvestTypes }, static q => q.StrictTargeting),
         Q("Same kind of enemy only", 1, static q => q.StrictEnemyNames, static q => q with { StrictEnemyNames = !q.StrictEnemyNames }, static q => q.StrictTargeting),
@@ -81,10 +94,12 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         Slider("Chat text size", static c => c.Quality.ModernUi, new(EnbQualityOfLifeOptions.ChatTextMinimum, 1, EnbQualityOfLifeOptions.ChatTextMaximum - EnbQualityOfLifeOptions.ChatTextMinimum + 1,
             static c => c.Quality.ChatTextSize, static (c, now) => c with { Quality = c.Quality with { ModernChatTextSize = now } }, "")),
         Q("Percentages on hull, shield and energy bars", 1, static q => q.BarPercentages, static q => q with { BarPercentages = !q.BarPercentages }, static q => q.ModernUi),
+        Q("Portrait on your own frame", 1, static q => q.OwnPortrait, static q => q with { OwnPortrait = !q.OwnPortrait }, static q => q.ModernUi),
         Q("Percentages on experience bars", 1, static q => q.ExperiencePercentages, static q => q with { ExperiencePercentages = !q.ExperiencePercentages }, static q => q.ModernUi),
         Q("Experience values on experience bars", 1, static q => q.ExperienceValues, static q => q with { ExperienceValues = !q.ExperienceValues }, static q => q.ModernUi),
         Q("Right-click on target to cancel targeting", 1, static q => q.RightClickCancelsTarget, static q => q with { RightClickCancelsTarget = !q.RightClickCancelsTarget }, static q => q.ModernUi),
         Q("Hide corpses in space (loot them from Local)", 1, static q => q.HideCorpses, static q => q with { HideCorpses = !q.HideCorpses }, static q => q.ModernUi),
+        Q("Hide harvestables you cannot mine", 1, static q => q.HideHarvestables, static q => q with { HideHarvestables = !q.HideHarvestables }, static q => q.ModernUi),
         Q("Keep the Local window open on Escape", 1, static q => q.KeepLocalOnEscape, static q => q with { KeepLocalOnEscape = !q.KeepLocalOnEscape }, static q => q.ModernUi),
         Q("Connection indicator in the button bar", 1, static q => q.ConnectionIndicator, static q => q with { ConnectionIndicator = !q.ConnectionIndicator }, static q => q.ModernUi),
         Q("Attacker names on damage you take", 1, static q => q.AttackerNames, static q => q with { AttackerNames = !q.AttackerNames }, static q => q.ModernUi),
@@ -108,8 +123,7 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
     private readonly EnbCheckGadget?[] _switches;
     private readonly EnbInterfaceTextElementRenderObj?[] _words;
     private readonly List<EnbRenderObjClass> _parts = [];
-    private EnbSliderGadget? _slider;
-    private int _slides = -1;
+    private readonly List<(int Row, EnbSliderGadget Gadget)> _sliders = [];
     private EnbNextChoices _first, _now;            // as it opened, and as it stands there
     private bool _holds;
 
@@ -118,7 +132,11 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
     internal Row[] Rows => _rows;
     internal EnbCheckGadget? Switch(int row) => _switches[row];
     internal EnbInterfaceTextElementRenderObj? Word(int row) => _words[row];
-    internal EnbSliderGadget? Slide => _slider;
+    internal EnbSliderGadget? Slide(int row)
+    {
+        foreach (var (at, slider) in _sliders) if (at == row) return slider;
+        return null;
+    }
 
     public EnbOptionNextWindow(EnbSClient sclient, EnbNextOptions own, int what, bool fromChat = false) : base(sclient, 0xE4, Resolution)
     {
@@ -127,11 +145,11 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         _first = _now = own.Kept;
     }
 
-    // As retail's page: the slider lets go of its parts before the model goes.
+    // As retail's page: the sliders let go of their parts before the model goes.
     protected override void Destruct()
     {
         CloseBase();
-        _slider?.Detach();
+        foreach (var (_, slider) in _sliders) slider.Detach();
         base.Destruct();
         foreach (var part in _parts) part.ReleaseRef();
         _parts.Clear();
@@ -160,13 +178,15 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         float text = model.GetBoneTransform(model.GetBoneIndex("text00")).M14 - check.Center.X;
         float longer = Math.Max(0f, MathF.Ceiling(EnbOwnParts.Top(ok) - (EnbOwnParts.Bottom(check) - (_rows.Length - 1) * down) + Foot));
         float up = longer > 0f ? longer / 2 - frame.Center.Y : 0f;
-        _slides = Array.FindIndex(_rows, static r => r.Slides is not null);
-        if (_slides >= 0)
+        int tracks = 0;
+        for (int i = 0; i < _rows.Length; i++)
         {
-            float y = check.Center.Y - _slides * down - first.M24;
-            EnbOwnParts.Shorten(model, "track00", Shorter, y);
-            EnbOwnParts.Move(model, "slider_00_min", Shorter, y);
-            EnbOwnParts.Move(model, "slider_00_max", 0f, y);
+            if (_rows[i].Slides is null) continue;
+            string number = tracks++.ToString("00", CultureInfo.InvariantCulture);
+            float y = check.Center.Y - i * down - model.GetBoneTransform(model.GetBoneIndex("slider_" + number + "_min")).M24;
+            EnbOwnParts.Shorten(model, "track" + number, Shorter, y);
+            EnbOwnParts.Move(model, "slider_" + number + "_min", Shorter, y);
+            EnbOwnParts.Move(model, "slider_" + number + "_max", 0f, y);
         }
 
         if (longer > 0f)
@@ -179,7 +199,7 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
             model.UpdateSubObjectTransforms();
         }
 
-        for (int i = _slides >= 0 ? 1 : 0; i < 5; i++) Hide(model, string.Create(CultureInfo.InvariantCulture, $"track{i:00}"));
+        for (int i = tracks; i < 5; i++) Hide(model, string.Create(CultureInfo.InvariantCulture, $"track{i:00}"));
         for (int i = 0; i < _rows.Length; i++)
         {
             var row = _rows[i];
@@ -202,10 +222,13 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         }
 
         Hide(model, "check00");
-        if (_slides >= 0)
+        for (int i = 0; i < _rows.Length; i++)
         {
-            _slider = AddSlider(SliderId, false);
-            _slider.Attach(model, true, 0);
+            if (_rows[i].Slides is null) continue;
+            var slider = AddSlider(SliderId + _sliders.Count, false);
+            slider.Attach(model, true, _sliders.Count);
+            WheelOnItsLine(slider, model, down);
+            _sliders.Add((i, slider));
         }
 
         AddBack(false, default);
@@ -228,8 +251,9 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
             _holds = true;
             OpenPanel();
             for (int i = 0; i < _rows.Length; i++) _switches[i]?.SetOn(_rows[i].Is(_now));
-            if (_slider is { } slider && _rows[_slides].Slides is { } range)
+            foreach (var (row, slider) in _sliders)
             {
+                var range = _rows[row].Slides!;
                 slider.SetRange(range.Count, 1f, true);
                 slider.SetValue((range.Is(_now) - range.Least) / range.By, true);
             }
@@ -254,7 +278,7 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
         {
             bool on = _rows[i].Needs?.Invoke(_now) != false;
             if (_switches[i] is { } its && its.IsEnabled() != on) its.SetEnabled(on);
-            if (_slides == i && _slider is { } slider && slider.IsEnabled() != on) slider.SetEnabled(on);
+            if (Slide(i) is { } slider && slider.IsEnabled() != on) slider.SetEnabled(on);
             if (_words[i] is not { } word) continue;
             word.Field2FC = on ? 1f : 0.33f;
             word.Byte4C5 = 0;
@@ -283,11 +307,15 @@ internal sealed unsafe class EnbOptionNextWindow : EnbOptionPage
     public override void Step()
     {
         base.Step();
-        if (Value98 != 0 || _slider is not { } slider || !slider.IsEnabled() || _rows[_slides] is not { Slides: { } range } row) return;
-        int now = range.Least + (int)MathF.Round(slider.Value_D4) * range.By;
-        if (now == range.Is(_now)) return;
-        Take(range.Set(_now, now));
-        _words[_slides]!.SetTextWidgetText(EnbOwnParts.Named(row.Says(_now)), 0);
+        if (Value98 != 0) return;
+        foreach (var (at, slider) in _sliders)
+        {
+            if (!slider.IsEnabled() || _rows[at] is not { Slides: { } range } row) continue;
+            int now = range.Least + (int)MathF.Round(slider.Value_D4) * range.By;
+            if (now == range.Is(_now)) continue;
+            Take(range.Set(_now, now));
+            _words[at]!.SetTextWidgetText(EnbOwnParts.Named(row.Says(_now)), 0);
+        }
     }
 
     public override bool OnAction(int id)

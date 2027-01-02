@@ -165,14 +165,14 @@
 - EnbUiRect(X 290.667, Y 412, Width 24, Height 18)
 * "session" 31 #b5fb1e9c7016
 * "target" 31 #0d82c707e8fa
-* "kinds of 0" 45 #d1cc7f937039
-* "kinds of 1" 37 #e2604657d4eb
-* "kinds of 2" 49 #22e3a16adc7d
-* "kinds of 3" 57 #ddde9fd7957c
-* "kinds of 4" 57 #a11ca6d06cf6
+* "kinds of 0" 47 #d3e9d5acbf5d
+* "kinds of 1" 39 #532861dd37f3
+* "kinds of 2" 51 #6b943e3443c8
+* "kinds of 3" 59 #001a47a9c88e
+* "kinds of 4" 59 #d2ad119984d9
 * "moved" 31 #0a760e14402d
 * "from the beginning" 28 #0a47834e2fa7
-- 400 more #08877650a7ea
+- 410 more #09ccc2b573fc
 --
 - EnbUiRect(X 24, Y 377, Width 213, Height 72.042)
 > "empty"
@@ -339,14 +339,14 @@
 - EnbUiRect(X 301, Y 481, Width 25, Height 19)
 * "session" 31 #e383c4c48d15
 * "target" 31 #92c6574779dc
-* "kinds of 0" 45 #59dc68e024b5
-* "kinds of 1" 37 #188cb3c2ec91
-* "kinds of 2" 49 #f2e2185aa81c
-* "kinds of 3" 57 #bea7a4f2b817
-* "kinds of 4" 57 #1b40debc41d4
+* "kinds of 0" 47 #ff878f0fb503
+* "kinds of 1" 39 #acd04cc851b1
+* "kinds of 2" 51 #e9f8eb316592
+* "kinds of 3" 59 #04958907c25e
+* "kinds of 4" 59 #93a500f683a0
 * "moved" 31 #7921bd7eed00
 * "from the beginning" 28 #6fc86686d0e5
-- 400 more #047ce3ac493f
+- 410 more #781ca9b99227
 --
 - EnbUiRect(X 35, Y 408, Width 247, Height 81)
 > "empty"

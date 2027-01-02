@@ -183,6 +183,7 @@ public sealed unsafe class EnbNextStationWalk(EnbSClient client)
         }
 
         LetMouse();
+        _letters = 0;
         bool his = room.Key214 || room.Key215 || room.Key216 && !aside || room.Key217 && !aside || room.Key21A || room.Byte1B3;
         if (his) _ownAt = client.FrameTime;
         if (_to < 0 && !(his && _follows)) return Follow(room, person, types);
@@ -481,6 +482,39 @@ public sealed unsafe class EnbNextStationWalk(EnbSClient client)
     /// <summary>The player's option "free movement in stations"; off at first.</summary>
     public bool FreeMovement { get; set; }
 
+    /// <summary>With it W, A, S and D walk and step aside as well, whatever else the player has on them.</summary>
+    public bool LetterKeys { get; set; }
+
+    private const int LetterAhead = 1, LetterBack = 2, LetterLeft = 4, LetterRight = 8;
+    // Those that are held, and those he held when he went through a door.
+    private int _letters, _through;
+
+    /// <summary>A key of the client's, before anybody of the client hears of it; true: it walks. Not with Shift, Ctrl or Alt, and only where the room would take the player's keys.</summary>
+    internal bool Take(in EnbInputEvent e)
+    {
+        int letter = e.Key switch { 'W' => LetterAhead, 'S' => LetterBack, 'A' => LetterLeft, 'D' => LetterRight, _ => 0 };
+        if (letter == 0) return false;
+        if ((e.Flags & 0x1000) != 0)
+        {
+            bool held = ((_letters | _through) & letter) != 0;
+            (_letters, _through) = (_letters & ~letter, _through & ~letter);
+            return held;
+        }
+
+        if (!FreeMovement || !LetterKeys || (e.Flags & 0x700) != 0 || !client.IsInAvatarPresentation || client.CockpitView135C is not EnbStationView { Shown60: EnbStationRoom { TakesKeys: true } }) return false;
+        if (client.ChatPanel is EnbChatPanel { Window138.IsTyping: true }) return false;
+        _letters |= letter;
+        return true;
+    }
+
+    /// <summary>Whoever holds a key holds it no longer, as with the keys of the room.</summary>
+    internal void ForgetKeys() => _letters = 0;
+
+    /// <summary>He goes through a door, and behind it on with the keys he still holds.</summary>
+    internal void KeepKeys() => _through = _letters;
+
+    internal void TakeKeys() => (_letters, _through) = (_through, 0);
+
     /// <summary>How far the mouse turns the view: 1 is as it is at first.</summary>
     public float LookSpeed { get; set; } = 1f;
 
@@ -489,6 +523,9 @@ public sealed unsafe class EnbNextStationWalk(EnbSClient client)
     private int _thrust;
     private bool _left, _held;
     private float _pressX, _pressY, _yaw, _pitch;
+
+    /// <summary>A button of the mouse turns the view: the cursor is away, and whoever gives it another picture would show it again.</summary>
+    internal bool LooksRound => _held;
 
     // The cursor stays where the button went down and is not seen; how far it would have gone turns the view.
     private void ReadMouse(EnbStationRoom room)
@@ -546,7 +583,9 @@ public sealed unsafe class EnbNextStationWalk(EnbSClient client)
     private Vector2 SteerFree(EnbStationRoom room, EnbClientAvatarObject person, bool aside)
     {
         ReadMouse(room);
-        int ahead = room.Key214 ? 1 : room.Key215 ? -1 : 0, right = (room.Key217 ? 1 : 0) - (room.Key216 ? 1 : 0), look = room.Key218 ? -1 : room.Key219 ? 1 : 0, turn = 0;
+        if (!LetterKeys) _letters = 0;
+        bool Held(bool key, int letter) => key || (_letters & letter) != 0;
+        int ahead = Held(room.Key214, LetterAhead) ? 1 : Held(room.Key215, LetterBack) ? -1 : 0, right = (Held(room.Key217, LetterRight) ? 1 : 0) - (Held(room.Key216, LetterLeft) ? 1 : 0), look = room.Key218 ? -1 : room.Key219 ? 1 : 0, turn = 0;
         if (aside)
         {
             EnbInputHandlers.GetMousePosition(out float x, out float y);

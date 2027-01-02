@@ -337,7 +337,7 @@ public sealed unsafe class NextModernDetailsTests : IDisposable
     {
         pair.PutScene(0, kinds[1].Id);
         pair.Open();
-        pair.Desk.TooltipDelay = 0;
+        EnbClientStart.Options!.FindFloat("Interface_Tooltip_Delay"u8)->Value = 0;
         var icon = pair.World.FindItem((uint)kinds[1].Id)!.GetIconTexture()!;
         icon.ReleaseRef();
         int references = icon.RefCount;

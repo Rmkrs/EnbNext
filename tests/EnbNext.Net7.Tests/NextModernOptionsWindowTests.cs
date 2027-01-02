@@ -62,6 +62,7 @@ public sealed unsafe class NextModernOptionsWindowTests : IDisposable
                 .. Enumerable.Range(0, 20 + group).Select(i => new EnbModernOptionRow($"controls/key/{group}-{i}", EnbModernOptionKind.Keys, "Control " + i, Enabled: i % 9 != 8, Choices: ["F" + i, ""]))];
         }
 
+        public void Say(Func<EnbModernOptionRow, EnbModernOptionRow> with) => _rows = [.. _rows.Select(with)];
         private void Change(string id, Func<EnbModernOptionRow, EnbModernOptionRow> change) => _rows = [.. _rows.Select(r => r.Id == id || r.SideId == id ? change(r) : r)];
         public void Select(string category)
         {
@@ -91,6 +92,7 @@ public sealed unsafe class NextModernOptionsWindowTests : IDisposable
         }
 
         public void Press(string button) => Asked.Add("press " + button);
+        public void Paint(string row, EnbNext.Assets.EnbRgb colour) => Asked.Add("paint " + row);
 
         public void WaitForKey(string row, int slot)
         {
@@ -262,6 +264,49 @@ public sealed unsafe class NextModernOptionsWindowTests : IDisposable
         }
 
     }, scale);
+
+    /// <summary>What a row does is said over all of its line: the name beside a slider, a dim one, and the second tick for itself. A click there does nothing that it did not before, and the wheel still turns the list.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ARowSaysWhatItDoes() => With(both =>
+    {
+        both.Open("camera");
+        both.Behind.Say(static r => r with { About = "about " + r.Label, SideAbout = r.SideId is null ? null : "beside " + r.Label, Needs = "needs", SideNeeds = "needs beside" });
+        both.Frame();
+        EnbOwnWindow.Hit Of(int part, int index) => both.Here.Hits.Last(h => (h.Part, h.Index) == (part, index));
+        string? At(double x, double y)
+        {
+            both.Pair.Point(new(x, y));
+            both.Frame();
+            return both.Here.Tip;
+        }
+
+        var slider = Of(EnbOwnOptions.Slider, 4).Bounds;
+        var line = Of(EnbOwnOptions.OfRow, 4).Bounds;
+        Assert.Equal("about How much", At(line.X + 20, line.Center.Y));
+        Assert.Equal((EnbOwnOptions.OfRow, 4), both.Here.Hover);
+        Assert.Equal("about How much", At(slider.Center.X, slider.Center.Y));
+        Assert.Equal((EnbOwnOptions.Slider, 4), both.Here.Hover);
+        var list = Of(EnbOwnOptions.OfRow, 5).Bounds;
+        Assert.Equal("about Which", At(list.X + 20, list.Center.Y));
+        var side = Of(EnbOwnOptions.Side, 1).Bounds;
+        Assert.Equal("beside Tick 1", At(side.Center.X, side.Center.Y));
+        Assert.Equal("about Tick 1", At(line.X + 20, side.Center.Y));
+        Assert.Null(both.Here.TipHint);
+        both.Click(EnbOwnOptions.Check, 0); // what hangs on it is dim
+        both.Behind.Asked.Clear();
+        Assert.Equal("about Tick 1", At(line.X + 20, side.Center.Y));
+        Assert.Equal((EnbOwnOptions.OfRow, 1), both.Here.Hover);
+        Assert.Equal("needs", both.Here.TipHint);
+        both.Pair.Press(1);
+        both.Frame();
+        both.Pair.Release();
+        both.Frame();
+        Assert.Equal("beside Tick 1", At(side.Center.X, side.Center.Y));
+        Assert.Equal("needs beside", both.Here.TipHint);
+        Assert.Empty(both.Behind.Asked);
+        both.Turn(-1);
+        Assert.Equal(1, both.Here.First);
+    });
 
     /// <summary>A click on each tick, slider and button, each choice of a list, and the wheel on a slider do to these options what the same does to the earlier client's.</summary>
     [InstalledRetailFact(windowsOnly: true)]

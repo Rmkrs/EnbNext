@@ -15,6 +15,7 @@
   EnbOwnCatalogueWindow 174,115 675x480
   frame Window 174,115 675x480 by 0.75
   picture 86x18 #cff5dc787e9f 178,123 86x18
+  picture 13x13 #74dcbaa1d713 808,125 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 824,122 18x18
   frame Info 181.5,145 527.5x18 by 0.75
   picture 40x17 #e46e1b17d732 184,147 40x17
@@ -37,21 +38,22 @@
   picture 141x17 #8b7ed367260a 184,211 141x17
   frame Info 558.5,190 283x387 by 0.75
   picture 10x10 #880718bfda9a 838,584 10x10
-  place -1/0 174,115 675x480 None
-  place -2/0 823.5,122.5 18x18 None "Close"
-  place -4/0 181.5,145 527.5x18 None "Find items by name, type, special or description\n(every word must be found)"
-  place 1/0 714,145 128x18 None "Choose the kind of item to show"
-  place 4/1 226,167.5 21x18 None "a text of 60 #f79077e9df08"
-  place 4/2 250,167.5 21x18 None "a text of 60 #be2fad234a7a"
-  place 4/3 274,167.5 21x18 None "a text of 60 #a08655e8fe3e"
-  place 4/4 298,167.5 21x18 None "a text of 60 #1bd103943f20"
-  place 4/5 322,167.5 21x18 None "a text of 60 #162e72e6c1a3"
-  place 4/6 346,167.5 21x18 None "a text of 60 #ced6b09100b1"
-  place 4/7 370,167.5 21x18 None "a text of 60 #64670a136b52"
-  place 4/8 394,167.5 21x18 None "a text of 60 #0f8d4402d0cc"
-  place 4/9 418,167.5 21x18 None "a text of 60 #57530e6e1c57"
-  place 5/0 208,190 178x18 None "Sorted by name\nClick again to sort the other way round."
-  place 6/0 501,190 40x18 None "Sort by level"
-  place 9/0 181.5,208 372.5x369 None
-  place 8/0 558.5,190 283x387 None
-  place -3/0 838,584 10x10 None "Drag to resize the window"
+  place -1/0 174,115 675x480 ModernItems
+  place -8/0 805.5,122.5 18x18 ModernItems "Window settings"
+  place -2/0 823.5,122.5 18x18 ModernItems "Close"
+  place -4/0 181.5,145 527.5x18 ModernItems "Find items by name, type, special or description\n(every word must be found)"
+  place 1/0 714,145 128x18 ModernItems "Choose the kind of item to show"
+  place 4/1 226,167.5 21x18 ModernItems "a text of 60 #f79077e9df08"
+  place 4/2 250,167.5 21x18 ModernItems "a text of 60 #be2fad234a7a"
+  place 4/3 274,167.5 21x18 ModernItems "a text of 60 #a08655e8fe3e"
+  place 4/4 298,167.5 21x18 ModernItems "a text of 60 #1bd103943f20"
+  place 4/5 322,167.5 21x18 ModernItems "a text of 60 #162e72e6c1a3"
+  place 4/6 346,167.5 21x18 ModernItems "a text of 60 #ced6b09100b1"
+  place 4/7 370,167.5 21x18 ModernItems "a text of 60 #64670a136b52"
+  place 4/8 394,167.5 21x18 ModernItems "a text of 60 #0f8d4402d0cc"
+  place 4/9 418,167.5 21x18 ModernItems "a text of 60 #57530e6e1c57"
+  place 5/0 208,190 178x18 ModernItems "Sorted by name\nClick again to sort the other way round."
+  place 6/0 501,190 40x18 ModernItems "Sort by level"
+  place 9/0 181.5,208 372.5x369 ModernItems
+  place 8/0 558.5,190 283x387 ModernItems
+  place -3/0 838,584 10x10 ModernItems "Drag to resize the window"

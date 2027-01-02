@@ -217,6 +217,9 @@ public abstract unsafe class EnbChatWindow : EnbChatPanelBase
                 var pressed = new EnbChatWindowEvent { What = 1 };
                 EnbSignalMap.Windows.Emit(Key, this, ref pressed);
                 break; // retail goes on: a number below the sliders' is none of them
+            case PageUpId or PageDownId when Client40?.GetSClient() is EnbSClient { OwnChatKeys: { } own }: own.ScrollPages(id == PageUpId ? 1 : -1); return true;
+            case UpId or DownId when Client40?.GetSClient() is EnbSClient { OwnChatKeys: { } own }: own.ScrollLines(id == UpId ? 1 : -1); return true;
+            case ToggleId when Client40?.GetSClient() is EnbSClient { OwnChatKeys: { } own }: own.ToggleHidden(); return true;
             case PageUpId: ScrollPages(1, 0); return true;
             case PageDownId: ScrollPages(-1, 0); return true;
             case UpId: Scroll(1, 0); return true;

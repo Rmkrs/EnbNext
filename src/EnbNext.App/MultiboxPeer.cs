@@ -31,6 +31,8 @@ internal sealed record MultiboxState(Guid Instance,string Server,Guid Account,ui
     public int CreateWormhole {get;init;}
     public int ExtendedWormhole {get;init;}
     public bool FollowWormhole {get;init;}
+    /// <summary>This client can mine.</summary>
+    public bool Mines {get;init;}
     /// <summary>In the group's formation (after a wormhole the leader waits for every follower to be in it).</summary>
     public bool InFormation {get;init;}
     /// <summary>This client's autopilot flies the route of the group.</summary>
@@ -41,21 +43,25 @@ internal sealed record MultiboxState(Guid Instance,string Server,Guid Account,ui
     public MultiboxHarvest? Harvest {get;init;}
     /// <summary>Next "Reactor in group frame": this client's reactor in whole percent, while it shares it (in space).</summary>
     public int? Reactor {get;init;}
+    /// <summary>Its ship has less energy than a warp needs. An older client does not say so.</summary>
+    public bool ShortOfEnergy {get;init;}
     /// <summary>The identity a command of this action addresses: station launch uses the station context.</summary>
     public EnbMultiboxContext? ContextFor(string action)=>action=="launch"?StationContext:Context;
     public bool Follows(string action)=>action switch {"target"=>FollowTarget,"fire"=>FollowFire,"dock" or "land"=>FollowDock,"launch"=>FollowLaunch,_=>false};
 }
 /// <summary>Focus mode: Main fills the monitor area above a band of thumbnails of every other client.
-/// NameSize is the text size of the thumbnails' character names (0: the default).</summary>
-internal sealed record MultiboxFocusLayout(long Revision,bool On,Guid Main,int X,int Y,int Width,int Height,int NameSize=0);
+/// NameSize is the text size of the thumbnails' character names (0: the default); HidesInterface: in space the thumbnails show no interface.</summary>
+internal sealed record MultiboxFocusLayout(long Revision,bool On,Guid Main,int X,int Y,int Width,int Height,int NameSize=0,bool HidesInterface=false);
 /// <summary>A follower's targeted asteroid: its contents as the target frame lists them, whether its Harvest button is
-/// there, and its open harvest window (the asteroid and its items).</summary>
-internal sealed record MultiboxHarvest(uint Target,string[] Contents,uint Verb,uint? Open,MultiboxHarvestItem[] Items,int TechLevel)
+/// there, and its open harvest window (the asteroid and its items); its level of Prospect, whether something of the
+/// asteroid goes into its hold, and the asteroid whose window the server has not closed yet. A client that does not tell
+/// these has 0 and null.</summary>
+internal sealed record MultiboxHarvest(uint Target,string[] Contents,uint Verb,uint? Open,MultiboxHarvestItem[] Items,int TechLevel,int Skill=0,bool? HasRoom=null,uint? Holds=null)
 {
-    public bool Same(MultiboxHarvest? other)=>other is not null&&Target==other.Target&&Verb==other.Verb&&Open==other.Open&&TechLevel==other.TechLevel&&
+    public bool Same(MultiboxHarvest? other)=>other is not null&&Target==other.Target&&Verb==other.Verb&&Open==other.Open&&TechLevel==other.TechLevel&&Skill==other.Skill&&HasRoom==other.HasRoom&&Holds==other.Holds&&
         Contents.SequenceEqual(other.Contents)&&Items.SequenceEqual(other.Items);
 }
-internal sealed record MultiboxHarvestItem(int Slot,int TemplateId,string Name,uint Category,uint Subcategory,uint ItemType,int Level,int Icon,int Count,string Description);
+internal sealed record MultiboxHarvestItem(int Slot,int TemplateId,string Name,uint Category,uint Subcategory,uint ItemType,int Level,int Icon,int Count,string Description,bool Fits=true);
 internal sealed record MultiboxStationPose(uint Starbase,uint Room,float X,float Y,float Z,bool Run);
 internal sealed record MultiboxStationSpawn(uint Starbase,int Index,int Max);
 internal sealed record MultiboxMessage(int Version,string Kind,Guid Origin,Guid Input,string Action,MultiboxState? State,EnbMultiboxInput? Command=null,EnbMultiboxContext? Recipient=null)

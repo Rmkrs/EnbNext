@@ -304,7 +304,7 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
             ToOrFromTrade(trade, slot, one);
             return;
         }
-        if (!client.IsStationShown || InventoryC0 is not (Hold or Vault)) return;
+        if (!client.IsStationShown || InventoryC0 is not (Hold or Vault) || client.OwnLocks?.Refuses(InventoryC0, slot, Nothing, -1) == true) return;
         int count = Items.Items54.GetStackCount(slot);
         if (count == 0) return;
         if (one) count = 1;
@@ -341,7 +341,7 @@ public abstract unsafe class EnbInventoryWindow : EnbSlotWindow
         else if (InventoryC0 == Hold && client.IsVendorOpen1298)
         {
             int count = one ? 1 : Items.Items54.GetStackCount(slot);
-            if (count == 0) return;
+            if (count == 0 || client.OwnLocks?.Refuses(InventoryC0, slot, Nothing, -1) == true) return;
             TransactionC4!.Start(InventoryC0, slot, count, true, Vendor, 0);
             if (one) Say("Selling %s."u8, null, name);
             else Say("Selling stack of %d %s."u8, count, name);

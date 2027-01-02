@@ -128,6 +128,63 @@ public sealed class NextUnderWindowsTests : IDisposable
         finally { EnbUiLayeredSortList.Placed = placed; }
     });
 
+    private sealed class Number(List<string> order) : EnbRenderObjClass
+    {
+        public override int GetClassId() => 0x17;
+        public override EnbRenderObjClass Clone() => throw new NotSupportedException();
+        public override bool IsForceVisible() => true;
+        public override void Render(ref EnbRenderInfoClass rinfo) => order.Add("number");
+    }
+
+    /// <summary>The numbers of the damage lie over what always stands on the screen, and under every window, the client's and Next's; not at all in a picture of space alone.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheNumbersOfTheDamageLieUnderTheWindows() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, options: server.Options with { ProxyFeatures = Net7FeatureFlags.None });
+        var session = NextTypingTests.Enters(client, false);
+        var desk = client.Own.Things!.Desk;
+        List<string> order = [];
+        string[] Picture()
+        {
+            order.Clear();
+            int shown = client.Surface.Presented;
+            client.Until(() => client.Surface.Presented > shown, "a picture");
+            return [.. order];
+        }
+
+        var numbers = session.MainView1354!.NumbersUnderWindows;
+        var number = new Number(order);
+        Part part = new(desk, "part", 0, order), over = new(desk, "over", 1, order);
+        numbers.AddRenderObject(number);
+        Assert.Equal(["number"], Picture());
+        // The one that was opened later is the one behind.
+        Assert.True(over.Open());
+        Assert.True(part.Open());
+        Assert.Equal(["part", "number", "over"], Picture());
+
+        var placed = EnbUiLayeredSortList.Placed;
+        ((EnbChatPanel)session.ChatPanel!).SetNextOptionsPage(1);
+        client.Until(() => ((EnbChatPanel)session.ChatPanel!).Page104 is EnbOptionsMenuWindow { Value98: 0 }, "the menu");
+        try
+        {
+            EnbUiLayeredSortList.Placed = ui =>
+            {
+                if (ui is EnbOptionsMenuWindow) order.Add("menu");
+                return placed?.Invoke(ui);
+            };
+            Assert.Equal(["part", "number", "menu", "over"], Picture());
+        }
+        finally { EnbUiLayeredSortList.Placed = placed; }
+
+        EnbOwnInterface.IsHidden = true;
+        try { Assert.Empty(Picture()); }
+        finally { EnbOwnInterface.IsHidden = false; }
+        Assert.Contains("number", Picture());
+        numbers.RemoveRenderObject(number);
+        number.ReleaseRef();
+        Assert.DoesNotContain("number", Picture());
+    });
+
     /// <summary>What lies between the buttons of a window is the window too: no tooltip of the panel beneath comes over the open hold.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void BetweenItsButtonsAWindowIsThereToo() => EnbHostLoopTests.Alone(server =>

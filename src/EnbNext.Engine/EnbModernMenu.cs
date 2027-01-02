@@ -14,8 +14,15 @@ internal sealed record EnbModernMenuItem(string Label, Action? Run = null, IRead
     /// <summary>A tick box: the entry toggles in place and the menu stays open.</summary>
     public bool? Checked { get; init; }
     public bool Opens => Children is { Count: > 0 };
+    /// <summary>A slider from 0 to 100 %, with its value behind it. What the mouse is at is seen at once and kept when it lets go; the menu stays open.</summary>
+    public EnbModernMenuSlider? Slider { get; init; }
+    /// <summary>What is said about it while the mouse rests on it.</summary>
+    public string? Tip { get; init; }
     public static EnbModernMenuItem Heading(string label) => new(label, Enabled: false, Section: true);
 }
+
+/// <summary>What a slider of a menu stands at, 0 to 1; what shows another value, in whole per cent; what keeps the one that is shown.</summary>
+internal sealed record EnbModernMenuSlider(Func<double> Now, Action<double> Set, Action Keep);
 
 /// <summary>
 /// Next Modern UI pop-up menu (the help button's menu, the player portrait's menu): a dark panel with a title and its
@@ -52,16 +59,81 @@ internal sealed partial class EnbModernMenu
     public void Show(string owner, string? heading, IReadOnlyList<EnbModernMenuItem> entries, Point at, bool upward, Rect? button = null,
         Func<IReadOnlyList<EnbModernMenuItem>>? refresh = null)
     {
+        KeepSlid();
         Owner = owner; title = heading; items = entries; anchor = at; above = upward; Button = button; source = refresh;
         Open = entries.Count > 0; levels.Clear(); written = false; Changed?.Invoke();
     }
     public void Close()
     {
         if (!Open) return;
+        KeepSlid();
         Open = false; Owner = null; Button = null; levels.Clear(); written = false; Changed?.Invoke();
     }
+    /// <summary>All of it that is open, in one.</summary>
+    internal Rect Box
+    {
+        get
+        {
+            if (levels.Count == 0) return default;
+            var all = levels[0].Box;
+            for (int i = 1; i < levels.Count; i++)
+            {
+                var one = levels[i].Box;
+                double x = Math.Min(all.X, one.X), y = Math.Min(all.Y, one.Y);
+                all = new(x, y, Math.Max(all.Right, one.Right) - x, Math.Max(all.Bottom, one.Bottom) - y);
+            }
+
+            return all;
+        }
+    }
+
     /// <summary>The entries on screen (every open level), for probes.</summary>
     internal IEnumerable<(string Label, Rect Bounds)> Entries => levels.SelectMany(l => l.Items.Zip(l.Rows, (item, row) => (item.Label, row)));
+    // The sliders on screen: the row, and the track in it.
+    private readonly List<(EnbModernMenuSlider Slider, string Label, Rect Row, Rect Track)> tracks = [];
+    private (EnbModernMenuSlider Slider, Rect Track)? held;
+    private EnbModernMenuSlider? unkept;
+    internal Rect? TrackOf(string label)
+    {
+        foreach (var track in tracks) if (track.Label == label) return track.Track;
+        return null;
+    }
+
+    private void Slide(EnbModernMenuSlider slider, double to)
+    {
+        to = Math.Round(Math.Clamp(to, 0, 1) * 100) / 100;
+        if (to == slider.Now()) return;
+        slider.Set(to); unkept = slider;
+        written = false; Changed?.Invoke();
+    }
+
+    private void SlideTo(Point p)
+    {
+        if (held is { } at) Slide(at.Slider, (p.X - at.Track.X) / Math.Max(1, at.Track.Width));
+    }
+
+    private void KeepSlid()
+    {
+        held = null;
+        if (unkept is not { } slid) return;
+        unkept = null;
+        slid.Keep();
+    }
+
+    /// <summary>The button goes up, wherever the mouse is.</summary>
+    public void Release()
+    {
+        if (held is null) return;
+        KeepSlid();
+        written = false; Changed?.Invoke();
+    }
+
+    /// <summary>The wheel turns a slider under the mouse by one per cent; it is kept when the menu closes.</summary>
+    public void Wheel(Point p, int by)
+    {
+        if (Open && held is null) foreach (var track in tracks) if (track.Row.Contains(p)) { Slide(track.Slider, track.Slider.Now() + Math.Sign(by) * .01); return; }
+    }
+
     public bool Contains(Point p)
     {
         if (!Open) return false;
@@ -74,6 +146,7 @@ internal sealed partial class EnbModernMenu
     {
         pointer = p;
         if (!Open) return false;
+        if (held is not null) { SlideTo(p); return true; }
         bool opened = false;
         for (int level = levels.Count - 1; level >= 0; level--)
         {
@@ -95,6 +168,18 @@ internal sealed partial class EnbModernMenu
         written = false; Changed?.Invoke(); return true;
     }
     private long hotRows = -1;
+    /// <summary>The entry under the pointer, as a number of its own, and what is said about it; none while a slider is held.</summary>
+    internal (int Place, string? Tip) Told
+    {
+        get
+        {
+            if (Open && held is null)
+                for (int level = levels.Count - 1; level >= 0; level--)
+                    if (levels[level].Box.Contains(pointer)) return RowAt(levels[level].Rows, pointer) is >= 0 and var row ? (level * 1000 + row + 1, levels[level].Items[row].Tip) : default;
+            return default;
+        }
+    }
+
     private static int RowAt(List<Rect> rows, Point p)
     {
         for (int i = 0; i < rows.Count; i++) if (rows[i].Contains(p)) return i;
@@ -121,6 +206,11 @@ internal sealed partial class EnbModernMenu
             if (row < 0) return true;
             var item = list[row];
             if (item.Opens) { Pointer(p); return true; }
+            if (item.Slider is { } slider)
+            {
+                foreach (var track in tracks) if (track.Slider == slider && p.X >= track.Track.X - 4 && p.X <= track.Track.Right + 4) { held = (slider, track.Track); SlideTo(p); written = false; Changed?.Invoke(); break; }
+                return true;
+            }
             if (!item.Enabled || item.Run is not { } run) return true;
             if (item.Checked is not null)
             {
@@ -138,10 +228,14 @@ internal sealed partial class EnbModernMenu
     }
 
     /// <summary>The elements of the open menu alone, for the ported client; written in place, and only when it changed.</summary>
-    internal List<EnbInterfaceTextElement> Elements(EnbUiSize size, double scale)
+    internal List<EnbInterfaceTextElement> Elements(EnbUiSize size, double scale, double factor = 1)
     {
         if (!Open || EnbModernText.Renderer is not { } font) { if (!Open) levels.Clear(); menuImages.Clear(); written = false; }
-        else if (!written || cachedSize != size || cachedScale != scale) DrawChanged(size, scale, font);
+        else if (!written || cachedSize != size || cachedScale != scale || cachedFactor != factor)
+        {
+            cachedFactor = factor;
+            DrawChanged(size, scale, font);
+        }
         return menuImages;
     }
 
@@ -151,22 +245,38 @@ internal sealed partial class EnbModernMenu
     private readonly List<EnbInterfaceTextElement> menuImages = [];
 
     // The rebuild's closures are made only when the menu's draws change.
+    private double cachedFactor = 1;
+
+    // A list that the player's scale makes higher than the screen is as high as has room there.
+    private double Unit(EnbUiSize size)
+    {
+        double unit = EnbOwnDesk.UnitOf(size, cachedFactor);
+        return cachedFactor == 1 ? unit : Math.Max(unit / cachedFactor, Math.Min(unit, size.Height / (24 * Longest(items) + 48)));
+
+        static int Longest(IReadOnlyList<EnbModernMenuItem> list)
+        {
+            int most = list.Count;
+            for (int i = 0; i < list.Count; i++) if (list[i].Children is { } children) most = Math.Max(most, Longest(children));
+            return most;
+        }
+    }
+
     private void DrawChanged(EnbUiSize size, double scale, IEnbModernTextRenderer font)
     {
         cachedSize = size; cachedScale = scale;
-        double u = Math.Max(.75, size.Height / 1080), text = 14 * u, pad = Math.Round(6 * u), row = Math.Round(24 * u), arrow = Math.Round(14 * u);
+        double u = Unit(size), text = 14 * u, pad = Math.Round(6 * u), row = Math.Round(24 * u), arrow = Math.Round(14 * u);
         var images = menuImages; images.Clear(); keptTexts.Begin(); hoverTexts.Begin();
         // Level 0 at the anchor; each open entry's menu beside its row (to the right, or the left at the screen edge).
         opened.Clear();
         foreach (var l in levels) opened.Add(l.Open);
-        levels.Clear();
+        levels.Clear(); tracks.Clear();
         var list = items; Rect? parentRow = null; Rect? parentBox = null;
         for (int level = 0; list.Count > 0; level++)
         {
             string? heading = level == 0 ? title : null;
             double labelWidth = double.MinValue;
             for (int i = 0; i < list.Count; i++)
-                labelWidth = Math.Max(labelWidth, font.Measure(list[i].Label, Pixels(text, scale)) / scale + (list[i].Checked is null ? 0 : Math.Round(12 * u) + pad));
+                labelWidth = Math.Max(labelWidth, font.Measure(list[i].Label, Pixels(text, scale)) / scale + (list[i].Checked is null ? 0 : Math.Round(12 * u) + pad) + (list[i].Slider is null ? 0 : Math.Round(190 * u)));
             if (heading is not null) labelWidth = Math.Max(labelWidth, font.Measure(heading, Pixels(text, scale)) / scale - arrow - pad);
             double width = Math.Ceiling(Math.Max(140 * u, pad * 3 + labelWidth + arrow + pad));
             double headHeight = heading is null ? 0 : row;
@@ -182,7 +292,8 @@ internal sealed partial class EnbModernMenu
             double margin = Math.Round(4 * u);
             x = Snap(Math.Clamp(x, margin, Math.Max(margin, size.Width - width - margin)), scale); y = Snap(Math.Clamp(y, margin, Math.Max(margin, size.Height - height - margin)), scale);
             var box = new Rect(x, y, width, height);
-            images.Add(keptTexts.NextText(EnbModernIcons.Fill(new(.03f, .05f, .12f), 230), box));
+            // The texts of what it lies over are not to be read through it.
+            images.Add(keptTexts.NextText(EnbModernIcons.Fill(new(.03f, .05f, .12f), 255), box));
             Border(box, new(.35f, .45f, .75f));
             if (heading is not null)
             {
@@ -204,6 +315,18 @@ internal sealed partial class EnbModernMenu
                     Label(item.Label, new(r.X + pad, r.Y + 2 * u, r.Width - pad * 2, r.Height), new(.6f, .72f, 1));
                     continue;
                 }
+                if (item.Slider is { } slider)
+                {
+                    double percent = Math.Round(44 * u), names = font.Measure(item.Label, Pixels(text, scale)) / scale + pad * 3;
+                    var track = new Rect(Snap(r.X + pad + names, scale), Snap(r.Center.Y - 3 * u, scale), Math.Round(r.Width - pad * 2 - names - percent), Math.Round(6 * u));
+                    tracks.Add((slider, item.Label, r, track));
+                    Label(item.Label, new(r.X + pad, r.Y, names, r.Height), new(.9f, .93f, 1));
+                    Slider(track, r, slider.Now(), held is null ? r.Contains(pointer) : held.Value.Slider == slider);
+                    string value = Math.Round(slider.Now() * 100).ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";
+                    Label(value, new(r.Right - pad - font.Measure(value, Pixels(text, scale)) / scale, r.Y, percent, r.Height), new(.9f, .93f, 1));
+                    continue;
+                }
+
                 bool hot = r.Contains(pointer) || i == open;
                 if (hot && item.Enabled) images.Add(hoverTexts.NextText(EnbModernIcons.Fill(new(.45f, .65f, 1), 70), r));
                 EnbRgb color = !item.Enabled ? new(.45f, .5f, .6f) : hot ? new(1, 1, .45f) : new(.9f, .93f, 1);
@@ -234,6 +357,17 @@ internal sealed partial class EnbModernMenu
             if (font.Render(keptTexts.UpcomingText(), value, px, color) is not { } image) return;
             double pad_ = font.Padding(px) / scale, w = image.Width / scale, h = image.Height / scale;
             images.Add(keptTexts.NextText(image, new(Snap(area.X - pad_, scale), Snap(area.Center.Y - h / 2, scale), w, h)));
+        }
+        // As in the windows: the track, filled up to the thumb, and the thumb.
+        void Slider(Rect track, Rect r, double value, bool lit)
+        {
+            double wide = Math.Round(12 * u), tall = Math.Round(18 * u);
+            var thumb = new Rect(Snap(track.X + (track.Width - wide) * value, scale), Snap(r.Center.Y - tall / 2, scale), wide, tall);
+            int high = (int)Math.Round(track.Height * scale);
+            images.Add(hoverTexts.NextText(EnbModernIcons.Pill((int)Math.Round(track.Width * scale), high, new(0, 0, 0), 150), track));
+            double filled = Math.Max(track.Height, thumb.Center.X - track.X);
+            images.Add(hoverTexts.NextText(EnbModernIcons.Pill((int)Math.Round(filled * scale), high, new(.35f, .55f, .95f), 220), track with { Width = filled }));
+            images.Add(hoverTexts.NextText(EnbModernIcons.Pill((int)Math.Round(wide * scale), (int)Math.Round(tall * scale), lit ? new(1, 1, .6f) : new(.85f, .9f, 1), 255), thumb));
         }
         void Border(Rect r, EnbRgb color)
         {

@@ -96,7 +96,7 @@ internal sealed unsafe class EnbOwnAbilities(EnbOwnDesk desk) : EnbOwnWindow(des
 
     private void Words(string text, EnbUiRect area)
     {
-        double size = 12 * Math.Max(1, Desk.Size.Height / 760), line = size * 1.2, y = area.Y;
+        double size = 12 * Desk.Zoom, line = size * 1.2, y = area.Y;
         while (text.Length > 0)
         {
             int length = text.Length;

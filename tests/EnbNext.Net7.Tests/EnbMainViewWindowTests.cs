@@ -88,7 +88,7 @@ public sealed unsafe class EnbMainViewWindowTests : IDisposable
         int written = texts.Vertices.Count;
         Assert.True(written > none);
         client.DebugText.Vt4();
-        client.DebugText.AddText(System.Text.Encoding.ASCII.GetBytes($"FPS = {Math.Round(window.Rate84, MidpointRounding.ToEven),4}\n-26214400 bytes free (AGP + Video)\n\0"), 0xFFFFFFFF);
+        client.DebugText.AddText(System.Text.Encoding.ASCII.GetBytes($"FPS = {Math.Round(window.Rate84, MidpointRounding.ToEven),4}\n\0"), 0xFFFFFFFF);
         Assert.Equal(texts.Vertices.Count, written);
         client.DebugText.Vt4();
         // (The line of the main view beside it, "PB=", makes a text of 88 bytes in each picture as long as the player wants to see it.)

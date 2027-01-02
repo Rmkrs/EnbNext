@@ -215,6 +215,64 @@ public sealed unsafe class NextSharedFilesTests : IDisposable
         Assert.Contains("made up", after);
     });
 
+    /// <summary>"Keep chat history between sessions" is taken with OK: until then, and with Cancel, the kept lines stay as they are, whichever way it was clicked.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TheKeptChatGoesOnlyWithOk(bool keeps) => EnbHostLoopTests.Alone(server =>
+    {
+        const string Said = """{"T":"2026-12-01T12:00:00Z","S":"2026-12-01T11:00:00Z","Y":1,"X":"something that was said","P":"Aaa","C":null}""";
+        string history = "";
+        using var client = new Whole(_root, server, choices: new(ModernUi: true, ChatKeepHistory: keeps), options: server.Options with { ProxyFeatures = Net7FeatureFlags.None }, before: client =>
+        {
+            history = Path.ChangeExtension(NextMultiboxFile.PathFor(client.Folder, client.Host.Server, "madeup", 14, "modern-chat"), ".history.jsonl");
+            if (!keeps) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(history)!);
+            File.WriteAllText(history, Said + "\n");
+        });
+        var session = NextTypingTests.Enters(client, false);
+        for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
+        var pages = client.Own.Things!.OptionPages;
+        void Turns(string line)
+        {
+            session.AddChatMessage(0x13, Encoding.ASCII.GetBytes(line), false);
+            for (int i = 0; i < 5; i++) Assert.True(client.Host.Turn());
+            Assert.True(EnbFileWriteQueue.Flush(TimeSpan.FromMinutes(1)));
+        }
+
+        void Click()
+        {
+            ((EnbChatPanel)session.ChatPanel!).SetNextOptionsPage(1);
+            client.Until(() => pages.IsOpen, "the options");
+            pages.Select("modern");
+            pages.Toggle("modern/chathistory");
+        }
+
+        Turns("before");
+        Assert.Equal(keeps, File.Exists(history));
+        Click();
+        Turns("while it is clicked");
+        Assert.Equal(!keeps, client.Own.Options.Now.ChatKeepHistory);
+        Assert.Equal(keeps, File.Exists(history));
+        pages.Cancel();
+        Turns("behind Cancel");
+        Assert.Equal(keeps, File.Exists(history));
+        if (keeps)
+        {
+            using var file = new StreamReader(new FileStream(history, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+            string there = file.ReadToEnd();
+            Assert.StartsWith(Said + "\n", there);
+            Assert.Contains("while it is clicked", there);
+        }
+
+        Click();
+        pages.Ok();
+        Turns("behind OK");
+        Assert.Equal(!keeps, File.Exists(history));
+        client.Host.End();
+        Assert.Equal(!keeps, File.Exists(history));
+    });
+
     private static readonly (string Kind, string Name, string Value)[] s_public =
     [
         ("FLOAT-000", "Sound_Music", "11"), ("FLOAT-001", "Sound_SFX", "21"), ("FLOAT-002", "Sound_Dialog", "42"), ("BOOL-000", "Doppler_Enabled", "no"), ("FLOAT-003", "Interface_Tooltip_Delay", "17"),

@@ -16,7 +16,7 @@ public sealed class NextWindowKeysTests : IDisposable
         if (Directory.Exists(_root)) Directory.Delete(_root, true);
     }
 
-    /// <summary>What is typed in the line of the catalogue stands there and does nothing else in the game; the first Escape empties it, the second closes the window.</summary>
+    /// <summary>What is typed in the line of the catalogue stands there and does nothing else in the game; the cross in the line empties it and he types on; the first Escape empties it too, the second closes the window.</summary>
     [InstalledRetailTheory(windowsOnly: true)]
     [InlineData(false)]
     [InlineData(true)]
@@ -37,6 +37,12 @@ public sealed class NextWindowKeysTests : IDisposable
         Assert.True(items.Search.IsTyping);
         hands.Type("beam weapon", () => Assert.Equal(still, cockpit.Way144));
         Assert.Equal("beam weapon", items.Search.Text);
+        Assert.InRange(items.Found.Count, 1, all - 1);
+        hands.Click(items, items.Hits.Single(static h => h.Part == EnbOwnWindow.ClearLine));
+        hands.Turns(3);
+        Assert.Equal(("", all, true), (items.Search.Text, items.Found.Count, items.Search.IsTyping));
+        hands.Type("beam", () => Assert.Equal(still, cockpit.Way144));
+        Assert.Equal("beam", items.Search.Text);
         Assert.InRange(items.Found.Count, 1, all - 1);
         Assert.False(modern.Chat.Local.IsOpen || modern.Chat.Maps.Sector.IsOpen);
         Assert.False(((EnbPlayerWindows)session.Player1284!).IsOpen(EnbPlayerWindows.Cargo));

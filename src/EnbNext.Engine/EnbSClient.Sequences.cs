@@ -199,17 +199,33 @@ public unsafe partial class EnbSClient : IEnbSClientInterface, IEnbOrbitalClient
     /// <summary>LoadChatColorPaletteFromOptions 00765010 into +0x13CC.</summary>
     public void ReadChatColours()
     {
-        for (int i = 0; i < ChatColourCount; i++) ChatColours13CC[i] = Options!.GetVector(ChatColourOption(i));
+        for (int i = 0; i < ChatColourCount; i++) ChatColours13CC[i] = _keptColours[i] = Options!.GetVector(ChatColourOption(i));
     }
 
-    // 00765540: back into the options, each that is there.
-    private void KeepChatColours()
+    // As the options have them.
+    private readonly Vector3[] _keptColours = new Vector3[ChatColourCount];
+
+    /// <summary>Not in the original client: his options were read again, for another client has changed them. A colour that is another one there is taken; one that is not stays as it is here.</summary>
+    public void TakeChatColours()
     {
         for (int i = 0; i < ChatColourCount; i++)
         {
-            var option = Options!.FindVector(ChatColourOption(i));
-            if (option != null) option->Value = ChatColours13CC[i];
+            var now = Options!.GetVector(ChatColourOption(i));
+            if (Vector3.DistanceSquared(now, _keptColours[i]) < 1e-9f) continue; // the file has six digits
+            ChatColours13CC[i] = _keptColours[i] = now;
         }
+    }
+
+    // 00765540: back into the options, each that is there.
+    internal void KeepChatColours()
+    {
+        for (int i = 0; i < ChatColourCount; i++) KeepChatColour(i);
+    }
+
+    private void KeepChatColour(int kind)
+    {
+        var option = Options!.FindVector(ChatColourOption(kind));
+        if (option != null) option->Value = _keptColours[kind] = ChatColours13CC[kind];
     }
 
     // The order of both.

@@ -148,9 +148,12 @@ public sealed unsafe class EnbBridgeStepTests
         Assert.Equal((0.2f, -0.15f, 0), (s.Bridge.Heading74, s.Bridge.Tilt70, s.Bridge.Byte78));
         s.Frame();
         Near(Times(AboutX(-0.15f), AboutY(0.2f), bone), in s.Camera.Transform);
-        Assert.Equal((0.2f * 0.85f, -0.15f * 0.85f), (s.Bridge.Heading74, s.Bridge.Tilt70));
+        // It waits for as long as a picture at 60 a second takes; from then on 0.85 is left behind each such time.
+        float left = MathF.Pow(.85f, (20 - 1000f / 60) / (1000f / 60));
+        Assert.Equal(0.2f * left, s.Bridge.Heading74, 1e-5f);
+        Assert.Equal(-0.15f * left, s.Bridge.Tilt70, 1e-5f);
         s.Frame();
-        Near(Times(AboutX(-0.15f * 0.85f), AboutY(0.2f * 0.85f), bone), in s.Camera.Transform);
+        Near(Times(AboutX(-0.15f * left), AboutY(0.2f * left), bone), in s.Camera.Transform);
         for (int i = 0; i < 100; i++) s.Frame();
         Near(bone, in s.Camera.Transform);
         // An eye beside the bone: along its axes.
@@ -167,6 +170,51 @@ public sealed unsafe class EnbBridgeStepTests
         Assert.Empty(s.Rig.Said);
     });
 
+    /// <summary>However many pictures there are, the head is back and the bridge leans as far after the same time; a slow hand, which moves the mouse only now and then, holds the head; and a picture that took long makes no jump.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ItGoesByTimeAndNotByPictures() => With(0, s =>
+    {
+        (float Head, float Lean) After(int milliseconds, int pictures)
+        {
+            s_rate = default;
+            for (int i = 0; i < 300; i++) s.Frame();
+            s_rate = new Vector3(0f, 0f, 0.004f);
+            s.Bridge.SetHeading(0.2f);
+            s.Frame(0);
+            int gone = 0;
+            for (int i = 1; i <= pictures; i++)
+            {
+                int now = milliseconds * i / pictures;
+                s.Frame((uint)(now - gone));
+                gone = now;
+            }
+
+            return (s.Bridge.Heading74, s.Bridge.Turn64.Z);
+        }
+
+        var at60 = After(200, 12);
+        Assert.Equal(0.2 * Math.Pow(.85, 11), at60.Head, 0.002);
+        Assert.Equal(0.2 * (1 - Math.Pow(.8, 12)), at60.Lean, 0.002);
+        foreach (int pictures in new[] { 29, 60, 72, 200 })
+        {
+            var many = After(200, pictures);
+            Assert.Equal(at60.Head, many.Head, 0.002f);
+            Assert.Equal(at60.Lean, many.Lean, 0.002f);
+        }
+
+        // 100 points of the mouse a second and 300 pictures: in two of three nothing moves.
+        s.Bridge.SetHeading(0.2f);
+        for (int i = 0; i < 90; i++)
+        {
+            if (i % 3 == 0) s.Bridge.SetHeading(s.Bridge.Heading74);
+            s.Frame((uint)(i % 3 == 0 ? 4 : 3));
+        }
+
+        Assert.Equal(0.2f, s.Bridge.Heading74);
+        s.Frame(400);
+        Assert.InRange(s.Bridge.Heading74, 0.2f * .61f, 0.2f * .9f);
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void TheBridgeLeansWithTheShipAndThePersonSteers() => With(0, s =>
     {
@@ -174,8 +222,9 @@ public sealed unsafe class EnbBridgeStepTests
         Assert.Equal((default, 0x60000), (s.Bridge.Turn64, s.Bridge.Field7C));
         s_rate = new Vector3(0.001f, -0.002f, 0.004f);
         s.Frame();
-        // A fifth of the way to 50 times the rate; the hands follow with the next frame.
-        Assert.Equal(new Vector3(0.05f * 0.2f, -0.1f * 0.2f, 0.2f * 0.2f), s.Bridge.Turn64);
+        // A fifth of the way to 50 times the rate for each sixtieth of a second; the hands follow with the next frame.
+        float share = 1 - MathF.Pow(.8f, 20 / (1000f / 60));
+        Assert.True(Vector3.Distance(new Vector3(0.05f, -0.1f, 0.2f) * share, s.Bridge.Turn64) < 1e-6f, s.Bridge.Turn64.ToString());
         Assert.Equal(0x60000, s.Bridge.Field7C);
         var t = s.Bridge.Turn64;
         Near(Times(AboutZ(t.Z), AboutY(-t.Z), AboutX(t.Y), Of(in EnbClientBridge.ChairTransform)), in s.Model.Transform, 1e-6);
@@ -230,7 +279,7 @@ public sealed unsafe class EnbBridgeStepTests
         var before = s.Bridge.Turn64;
         s.Bridge.Heading74 = 0.2f;
         s.Frame();
-        Assert.True(s.Bridge.Turn64.Length() < before.Length());
+        Assert.True(MathF.Abs(s.Bridge.Turn64.Z) < MathF.Abs(before.Z));
         Near(Of(s.Model.GetBoneTransform("cam_main")), in s.Camera.Transform, 1e-3);
         Assert.Empty(s.Rig.Said);
     });

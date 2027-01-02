@@ -32,11 +32,22 @@ internal sealed partial class NextMultibox : IEnbOwnDeeds
     /// <summary>He has pressed dock or land, and the others go first.</summary>
     public bool IsLeadingIn => _lead != null;
 
-    void IEnbOwnDeeds.Targeted(uint target) => Tell("target", target);
-    void IEnbOwnDeeds.FiredAll() => Tell("fire", client.GetMainViewTarget()?.ObjectId ?? 0);
+    void IEnbOwnDeeds.Targeted(uint target)
+    {
+        if (target != 0 && target != _passage?.Gate) LeaveGateAlone("the player has chosen another target");
+        Tell("target", target);
+    }
+
+    void IEnbOwnDeeds.FiredAll()
+    {
+        LeaveGateAlone("the player fires");
+        Tell("fire", client.GetMainViewTarget()?.ObjectId ?? 0);
+    }
 
     bool IEnbOwnDeeds.Holds(uint target, uint verb)
     {
+        LeaveGateAlone("the player has pressed a button of the target");
+        if (verb == EnbVerbs.Gate) return HoldsGate(target);
         string? action = verb switch { EnbVerbs.Dock => "dock", EnbVerbs.Land => "land", _ => null };
         if (action is null || Context is not { } context || (client.GetMainViewTarget()?.ObjectId ?? 0) != target) return false;
         if (_lead != null) return true;
@@ -68,12 +79,14 @@ internal sealed partial class NextMultibox : IEnbOwnDeeds
         StepDamage();
         NoteOffer();
         LookAtPress();
+        LookAtLeaving();
         if (Bus is not { } bus || !Options.Enabled)
         {
             _telling.Clear();
             StopTravel();
             StopSharing();
             StopStation();
+            StopGate();
             if (_lead is { } alone) EndLead(alone);
             return;
         }
@@ -82,6 +95,7 @@ internal sealed partial class NextMultibox : IEnbOwnDeeds
         StepShortcuts(bus);
         if (bus.TryReceive(out var message) && message is not null) Receive(bus, message);
         StepTogether(bus);
+        StepGate(bus);
         // One after the other, so that they come in the order the player did them.
         while (_sending.IsCompleted)
         {
@@ -156,6 +170,12 @@ internal sealed partial class NextMultibox : IEnbOwnDeeds
         catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException) { return false; } // it has gone
     }
 
+    private static async Task SendBehind(Task before, MultiboxPeer bus, Guid to, EnbMultiboxInput note)
+    {
+        await before.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        await SendNote(bus, to, note).ConfigureAwait(false);
+    }
+
     // The target that is shown, or the one the server was asked for and has not named yet.
     private uint Target => client.Targeting12A4 is { IsPending10: true } ? _asked : client.GetMainViewTarget()?.ObjectId ?? 0;
 
@@ -173,10 +193,21 @@ internal sealed partial class NextMultibox : IEnbOwnDeeds
             HearOfWarp(leader, message.Action, message.Command);
             return;
         }
+        if (message is { Kind: "event", Action: LeaveGame or LeaveAnswer })
+        {
+            HearOfLeaving(leader, message.Action, message.Command);
+            return;
+        }
+        if (message is { Kind: "event", Action: GatePressed or GateAnswer or GateOff or GateMissed })
+        {
+            HearOfGate(leader, message.Action, message.Command);
+            return;
+        }
         if (!message.Allows(leader, message.Action == "launch" ? StationContext : Context, Pilot.Server, Options)) return;
         var input = message.Command!;
         if (input.Action is "wormhole" or "form")
         {
+            if (input.Action == "wormhole") LeaveGateAlone("the leader goes through a wormhole");
             Travel(input);                              // behind a wormhole nobody flies in a formation yet
             return;
         }

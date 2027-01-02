@@ -71,7 +71,15 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
         }
     }
 
-    protected override int Arrangement => Lines | (IsChosen(EnbModernMeasures.MicroVerticalOption) ? 8 : 0);
+    // The bar and what stands at its right end reach so far.
+    private bool IsReached(double left, double top) => !_upright && !IsRaised && Lines == 0 && !Desk.IsAtFirst && !Desk.IsPut(EnbUiGroup.ActionBar) && !Desk.IsPut(EnbUiGroup.TargetButtons) && !Desk.IsPut(Part)
+        && (HasOneBank ? BankAt(1) : SlotAt(11)) is var last && (left < last.Right || left < last.Right + EnbOwnTargetButtons.Reach && top < last.Center.Y + EnbOwnTargetButtons.Cell / 2);
+
+    protected override int Arrangement => BarArrangement << 11 | Lines | (IsChosen(EnbModernMeasures.MicroVerticalOption) ? 8 : 0) | (int)Math.Round(100 * GroundSolid) << 4;
+
+    // Chosen in Edit mode, and no window's: "Use for all windows" does not reach it.
+    protected override bool HasGround => true;
+    protected override double GroundSolid => Desk.Layout?.Level(EnbModernMeasures.MicroBackgroundOption) ?? 1;
 
     protected override bool Read()
     {
@@ -80,7 +88,7 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
         return Keep(ref _inStation, client()?.View1350 is EnbStationView) | Keep(ref _multibox, ShowsMultibox) | Keep(ref _connection, ShowsConnection) | Keep(ref _lit, lit) | (Keep(ref _level, ShowsConnection ? _levelNow : 0) && _connection);
     }
 
-    private bool IsThere(EnbOwnButton button) => button switch { EnbOwnButton.Connection => _connection, EnbOwnButton.Vault => _inStation, EnbOwnButton.Multibox => _multibox, _ => true };
+    private bool IsThere(EnbOwnButton button) => button switch { EnbOwnButton.Connection => _connection, EnbOwnButton.Multibox => _multibox, _ => true };
 
     // ---- how it looks
 
@@ -96,14 +104,30 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
 
     private static EnbUiRect Shrink(EnbUiRect r, double by) => new(r.X + r.Width * by, r.Y + r.Height * by, r.Width * (1 - 2 * by), r.Height * (1 - 2 * by));
 
-    protected override void Put()
+    /// <summary>Where all of them stand at first.</summary>
+    internal EnbUiRect Kept
+    {
+        get
+        {
+            Measure();
+            return Up(Count());
+        }
+    }
+
+    private EnbUiRect Count()
     {
         _count = 0;
         for (var button = EnbOwnButton.Connection; button <= EnbOwnButton.Options; button++) if (IsThere(button)) _count++;
-        int lines = Lines is > 0 and var chosen ? chosen : Room.Width < Narrow ? 2 : 1, along = (_count + lines - 1) / lines;
         _upright = IsChosen(EnbModernMeasures.MicroVerticalOption);
+        int lines = Lines is > 0 and var chosen ? chosen : Room.Width < Narrow ? 2 : 1, along = (_count + lines - 1) / lines;
+        while (lines < 4 && IsReached(Room.Width - GutterX - along * Side, Room.Height - GutterY - lines * Side)) along = (_count + ++lines - 1) / lines;
         (_columns, _rows) = _upright ? (lines, along) : (along, lines);
-        var all = new EnbUiRect(Room.Width - GutterX - _columns * Side, Room.Height - GutterY - _rows * Side, _columns * Side, _rows * Side);
+        return new(Room.Width - GutterX - _columns * Side, Room.Height - GutterY - _rows * Side, _columns * Side, _rows * Side);
+    }
+
+    protected override void Put()
+    {
+        var all = Count();
         Bounds = Up(all);
         Box(EnbOwnFrameKind.Info, all);
         int i = 0;
@@ -126,7 +150,7 @@ internal sealed class EnbOwnButtons(EnbOwnDesk desk, Func<IEnbInterfaceClient?> 
     // ---- what is said about them, and done with them
 
     protected override string? Says(int part, int index) => part != Small ? null
-        : (EnbOwnButton)index switch { EnbOwnButton.Connection => ConnectionText(), EnbOwnButton.Map when _inStation => "Station Map", _ => s_buttons[index].Tip };
+        : (EnbOwnButton)index switch { EnbOwnButton.Connection => ConnectionText(), EnbOwnButton.Map when _inStation => "Station Map", EnbOwnButton.Vault when !_inStation => "Vault (view only)", _ => s_buttons[index].Tip };
 
     /// <summary>The whole row on the screen; null before it was laid out.</summary>
     internal EnbUiRect? OnScreen => IsOpen && Bounds.Width > 0 ? (Desk.Layout?.Placement(Part) ?? EnbUiPlacement.Identity).Apply(Bounds, Desk.Size) : null;

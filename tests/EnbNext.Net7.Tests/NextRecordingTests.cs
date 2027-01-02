@@ -63,7 +63,7 @@ public sealed unsafe class NextRecordingTests
         Assert.All(cut[(12 + 4 + 0x2C)..], static b => Assert.Equal(0, b));
     }
 
-    /// <summary>The parts of a turn are the whole turn, and cost nothing when nobody records.</summary>
+    /// <summary>The parts of a turn are the whole turn, and who reads them for the log takes nothing from the recording.</summary>
     [Fact]
     public void ThePartsAreTheWhole()
     {
@@ -82,6 +82,14 @@ public sealed unsafe class NextRecordingTests
             }
             EnbTurnParts.Take(parts);
             long all = System.Diagnostics.Stopwatch.GetTimestamp() - begin;
+            var (before, behind, rest) = (new long[EnbTurnParts.Count], new long[EnbTurnParts.Count], new long[EnbTurnParts.Count]);
+            EnbTurnParts.Read(before);
+            EnbTurnParts.To(EnbTurnParts.Part.Camera);
+            Thread.SpinWait(2000);
+            EnbTurnParts.Read(behind);
+            EnbTurnParts.Take(rest);
+            int camera = (int)EnbTurnParts.Part.Camera;
+            Assert.True(behind[camera] > before[camera] && rest[camera] >= behind[camera] - before[camera]);
             Assert.All(parts, static p => Assert.True(p > 0));
             Assert.InRange(parts.Sum(), all / 2, all);
         }

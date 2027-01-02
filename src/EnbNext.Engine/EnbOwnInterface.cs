@@ -73,7 +73,7 @@ public static class EnbOwnInterface
     /// <summary>A window was closed by a fault: it and why, once for each window until the next sector. What this throws goes nowhere.</summary>
     public static Action<IEnbOwnWindow, Exception>? Failed { get; set; }
 
-    /// <summary>The player sees space alone (<see cref="EnbNextHiddenInterface"/>): no window of the client's or of Next's is drawn or has the mouse; space has it (<see cref="EnbGadget.IsOfSpace"/>). The keys go on.</summary>
+    /// <summary>The player sees space or the room of a station alone (<see cref="EnbNextHiddenInterface"/>): no window of the client's or of Next's is drawn or has the mouse; space or the room has it (<see cref="EnbGadget.IsOfSpace"/>). The keys go on.</summary>
     internal static bool IsHidden;
 
     /// <summary>What Escape does then, before anybody else hears of it.</summary>
@@ -188,7 +188,14 @@ public static class EnbOwnInterface
         s_underDrawn = true;
         // A scene in a window of Next's sorts by itself, not into the list of the client's window that was drawn last.
         EnbWW3D.ResetStaticSortList();
+        DrawUnder(view);
+    }
+
+    // What always stands on the screen, and what lies between that and the windows.
+    private static void DrawUnder(EnbUiView view)
+    {
         foreach (var entry in s_open) if (entry.Open) DrawOne(entry, view, true);
+        view?.DrawUnderWindows();
     }
 
     private static void DrawOne(Entry entry, EnbUiView view, bool under)
@@ -270,12 +277,12 @@ public static class EnbOwnInterface
         s_underDrawn = false;
         bool rests = view is { IsWaiting: true }, first = rests && !s_rests;
         s_rests = rests;
+        if (!rests && !under) DrawUnder(view);
         foreach (var entry in s_open)
         {
             if (!entry.Open) continue;
             if (!rests)
             {
-                if (!under) DrawOne(entry, view, true);
                 DrawOne(entry, view, false);
                 continue;
             }

@@ -149,6 +149,36 @@ public sealed unsafe class NextLayoutTests : IDisposable
         Assert.False(layout.Editing);
     });
 
+    /// <summary>"Local" and the music stand at first beside the small buttons when those stand upright at the right edge, and not over them; and the edges that Edit mode draws go with them, with the mouse at rest.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheSmallButtonsUprightStayFree() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server, choices: new(ModernUi: true));
+        EnbOwnThingsTests.Enters(client).SetMode(0);
+        var things = client.Own.Things!;
+        var (desk, modern) = (things.Desk, things.Modern!);
+        if (!modern.Chat.Local.IsOpen) modern.Chat.Local.Toggle();
+        modern.Music.Toggle();
+        Turns(client);
+        double edge = desk.Size.Width - 12 * desk.Unit;
+        EnbOwnWindow[] windows = [modern.Chat.Local, modern.Music];
+        Assert.All(windows, w => Assert.InRange(w.Bounds.Right, edge - 1, edge + 1));
+        Assert.True(things.Editor.Begin());
+        Turns(client);
+        desk.Layout!.SetOption(EnbModernMeasures.MicroVerticalOption, true);
+        Turns(client, 1);
+        int drawn = things.Editor.Layouts;
+        Turns(client, 1);
+        Assert.Equal(drawn + 1, things.Editor.Layouts);
+        Turns(client, 2);
+        Assert.Equal(drawn + 1, things.Editor.Layouts);
+        var buttons = desk.ButtonsAt!()!.Value;
+        Assert.True(buttons.Height > buttons.Width);
+        Assert.All(windows, w => Assert.True(w.Bounds.Right < buttons.X));
+        things.Editor.Close();
+        Turns(client);
+    });
+
     /// <summary>A file that cannot be read: everything stands where it does by itself, the player's file stays as it is, and it is told.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void AFileThatCannotBeReadStays() => EnbHostLoopTests.Alone(server =>

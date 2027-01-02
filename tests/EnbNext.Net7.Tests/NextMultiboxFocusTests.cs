@@ -109,6 +109,15 @@ public sealed class NextMultiboxFocusTests
         ann.Focus.SetNameSize(99);
         room.Until(() => room.Seats.All(static s => s.Focus.NameSize == NextMultiboxFocus.BiggestName));
 
+        // So is whether the small ones show no interface; the big one always has its own.
+        Assert.All(room.Seats, static s => Assert.False(s.Focus.IsHidden));
+        ann.Focus.SetHidesInterface(true);
+        room.Until(() => room.Seats.All(static s => s.Focus.HidesInterface && s.Focus.IsHidden == s.Focus.IsThumbnail));
+        Assert.False(jenna.Focus.IsHidden);
+        Assert.True(ann.Focus.Takes(NextFocusEvent.ButtonDown, 9000));
+        Assert.False(ann.Focus.IsHidden);
+        room.Until(() => jenna.Focus.IsHidden);
+
         // Off by any of them: all go back.
         ann.Focus.Set(false);
         room.Until(() => room.Seats.All(static s => !s.Focus.IsOn && s.Window.Now == null && !s.Focus.IsThumbnail));
@@ -117,6 +126,45 @@ public sealed class NextMultiboxFocusTests
         ann.Focus.SetNameSize(1);
         Assert.Equal(NextMultiboxFocus.SmallestName, ann.Focus.NameSize);
         Assert.False(ann.Focus.IsOn);
+    }
+
+    /// <summary>Whether the small ones show no interface is one choice for all: who begins focus mode anew does not matter, nor whether it runs while the player chooses.</summary>
+    [Fact]
+    public void WhoBeginsItAnewHidesTheInterfaceToo()
+    {
+        using var room = new Room("Jenna", "Ann", "Bo");
+        var (jenna, ann, bo) = (room.Seats[0].Focus, room.Seats[1].Focus, room.Seats[2].Focus);
+        void All(bool hides) => room.Until(() => room.Seats.All(s => s.Focus.HidesInterface == hides && s.Focus.IsHidden == (hides && s.Focus.IsThumbnail)));
+        void Off(NextMultiboxFocus by)
+        {
+            by.Set(false);
+            room.Until(() => room.Seats.All(static s => !s.Focus.IsOn && !s.Focus.IsThumbnail));
+        }
+
+        ann.Set(true);
+        room.Stand(1);
+        ann.SetHidesInterface(true);
+        All(true);
+        Off(jenna);
+        jenna.Set(true);
+        room.Stand(0);
+        All(true);
+        Assert.True(ann.IsHidden && bo.IsHidden && !jenna.IsHidden);
+
+        // While it is off.
+        Off(bo);
+        bo.SetHidesInterface(false);
+        All(false);
+        ann.Set(true);
+        room.Stand(1);
+        All(false);
+        Off(ann);
+        jenna.SetHidesInterface(true);
+        All(true);
+        bo.Set(true);
+        room.Stand(2);
+        All(true);
+        Assert.True(jenna.IsHidden && ann.IsHidden);
     }
 
     [Fact]

@@ -128,6 +128,7 @@ internal sealed unsafe class EnbItemsTestWorld : IEnbInterfaceClient, IEnbBridge
     }
     public EnbOptionsManager? OptionsManager { get; set; }
     public IEnbPlayerWindows? PlayerWindows1284 { get; set; }
+    public EnbNextLocks? OwnLocks { get; set; }
     public EnbUiView? StationView { get; set; }
     public bool IsStationView135C(EnbUiView? view) => view == StationView;
     public readonly List<(int Inventory, int First, int Second, int Third, bool Reverse)> Sorts = [];

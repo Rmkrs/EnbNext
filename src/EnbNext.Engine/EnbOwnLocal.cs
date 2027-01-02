@@ -20,7 +20,6 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
 
     private static readonly string[] s_kinds = ["Everything", "Ships", "Players", "Resources", "Corpses", "Navigation", "Other"];
     private static readonly string[] s_stationKinds = ["Everything", "Players", "Characters", "Vendors", "Terminals"];
-    private static readonly double[] s_opacities = [1, .8, .6, .4, .2];
 
     private const string Fight = "over all your time fighting it; shown while you fight it (a fight ends 30 seconds after the last hit while it is no longer attacking you; EMP not counted)";
     internal static readonly (string Heading, string Menu, string Tip)[] Columns =
@@ -90,6 +89,11 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
             }
             Desk.Type(null);
         };
+        desk.Grounds.LocalHas = solid =>
+        {
+            SetGround(solid);
+            KeepGround();
+        };
         _order = Compare;
         _stationOrder = Compare;
         _isThere = id => _contacts.Find(id) is not null;
@@ -98,6 +102,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
 
     /// <summary>In a station it has a place and a size of its own.</summary>
     public override string Name => _inStation ? "LocalStation" : "Local";
+    protected internal override EnbUiGroup AsAWhole => EnbUiGroup.ModernLocal;
 
     /// <summary>The player wants it open: it comes back behind a jump, a dock and a start. Only the player's closing ends that.</summary>
     public bool Wanted => _wanted;
@@ -110,6 +115,17 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
     /// <summary>How solid its ground is: 1 is the frame of the Modern UI.</summary>
     public double Opacity => _opacity;
     public Action<double>? OpacityChanged;
+
+    protected override bool HasSettings => true;
+    protected override double GroundSolid => _opacity;
+    protected override void SetGround(double solid)
+    {
+        _opacity = solid;
+        Dirty();
+    }
+
+    protected override void KeepGround() => OpacityChanged?.Invoke(_opacity);
+    protected override List<EnbModernMenuItem> Settings() => [.. base.Settings(), .. ColumnEntries()];
 
     /// <summary>Which of Next's columns are shown, a bit for each.</summary>
     public int ShownColumns => _columns;
@@ -124,7 +140,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
     /// <summary>The choices kept in Next's preferences.</summary>
     public void Restore(bool wanted, double opacity, int columns)
     {
-        (_wanted, _opacity, _columns) = (wanted, Math.Clamp(opacity, .2, 1), columns & (1 << Columns.Length) - 1);
+        (_wanted, _opacity, _columns) = (wanted, Math.Clamp(opacity, 0, 1), columns & (1 << Columns.Length) - 1);
         Dirty();
     }
 
@@ -148,7 +164,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
         Desk.Sound?.Invoke("TextClick03.wav");
     }
 
-    /// <summary>In each frame: open while the player wants it and there is a game to look at.</summary>
+    /// <summary>In each frame: open while the player wants it, or Edit mode shows it, and there is a game to look at.</summary>
     internal void Follow()
     {
         bool stands = !_client.IsLoading && (_things.IsThere || _client.GetPlayerObject() is not null);
@@ -160,7 +176,8 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
             _read = false;
             Leave();
         }
-        else if (_wanted && !IsOpen) Appear();
+        else if (!_wanted && !Desk.Samples(AsAWhole)) Leave();
+        else if (!IsOpen) Appear();
     }
 
     private void Appear()
@@ -196,7 +213,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
     protected override bool HasChanged()
     {
         uint now = Desk.Clock();
-        bool changed = false;
+        bool changed = HasOtherRight();
         if (!_read || now - _readAt >= ReadsAfter)
         {
             bool inStation = _things.IsThere;
@@ -207,7 +224,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
                 _kindsOpen = false;
                 PlacesChanged();
             }
-            changed = !_read | (inStation ? _things.Read() : ReadContacts());
+            changed |= !_read | (inStation ? _things.Read() : ReadContacts());
             (_read, _readAt) = (true, now);
         }
         // Who attacks lights up every other moment.
@@ -235,7 +252,6 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
     private ref int KindsNow => ref _inStation ? ref _stationKinds : ref _kinds;
     private bool IsShown(int column) => (_columns & 1 << column) != 0;
     private int SortColumn => _column >= 0 && IsShown(_column) ? _column : -1;
-    private bool SeesThrough => _opacity < .999;
 
     // Of a corpse out of the scanner's range nothing can be had: it is listed only as the target, or while something is to be done with it.
     private bool IsFarCorpse(EnbOwnContact contact) => contact.Type == EnbOwnContact.Corpse && _contacts.ScanRange is { } range && contact.Distance > range && !contact.Selected;
@@ -328,9 +344,8 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
         }
     }
 
-    private double RowHeight => Math.Round(22 * Unit);
-
-    private static EnbTextureImage Fill(EnbRgb colour, double alpha) => EnbModernIcons.Fill(colour, (byte)Math.Round(alpha));
+    private double RowHeight => RowHeightOf(Unit);
+    private static double RowHeightOf(double unit) => Math.Round(22 * unit);
 
     protected override void Build()
     {
@@ -355,46 +370,26 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
             if (!_inStation && IsShown(n)) more += _widths[n] = Math.Round(Math.Max(Measure("9999.9K", text), Measure(Columns[n].Heading, text)) + 16 * u);
         }
         double content = Math.Round(wide * u) + more, width = pad * 2 + content, whole = pad * 2 + head * 3 + gap * 3 + visible * height;
-        var bounds = PlaceAt(width, whole, Desk.Size.Width - width - 12 * u, Desk.Size.Height * .18);
-        bool through = SeesThrough;
-        if (!through) Frame(EnbOwnFrameKind.Window, bounds, Body);
-        else
-        {
-            Place(Body, 0, bounds);
-            Picture(Fill(new(.03f, .05f, .14f), _opacity * 230), Inset(bounds, 1));
-            // Its edge is seen however thin the ground is.
-            var edge = Fill(new(.36f, .45f, .7f), 80 + _opacity * 60);
-            Picture(edge, new(bounds.X, bounds.Y, bounds.Width, 1));
-            Picture(edge, new(bounds.X, bounds.Bottom - 1, bounds.Width, 1));
-            Picture(edge, new(bounds.X, bounds.Y + 1, 1, bounds.Height - 2));
-            Picture(edge, new(bounds.Right - 1, bounds.Y + 1, 1, bounds.Height - 2));
-        }
+        var bounds = PlaceAt(width, whole, FirstRight - width, Desk.Size.Height * .18);
+        Frame(EnbOwnFrameKind.Window, bounds, Body);
         double x = bounds.X + pad, y = bounds.Y + pad;
         int count = _inStation ? _stationRows.Count : _rows.Count;
         Text("Local", new(x, y, content - head, head), s_title, 16 * u);
         if (_count.Shown != count || _count.Total != total || _count.Station != _inStation) _count = (count, total, _inStation, count >= total ? count + (_inStation ? " here" : " nearby") : count + " of " + total);
-        Text(_count.Text, new(x, y, content - head - gap * 2, head), new(.65f, .7f, .85f), small, 2);
-        // What is pressed goes with the ground, but not below a third.
-        float presses = (float)Math.Max(_opacity, .35);
+        Text(_count.Text, new(x, y, content - head - GearRoom(head) - gap * 2, head), new(.65f, .7f, .85f), small, 2);
         var cross = new EnbUiRect(bounds.X + width - pad - head, y, head, head);
+        GearBeside(cross);
         Place(Exit, 0, cross, "Close");
         int pixels = (int)Math.Round(cross.Height * Desk.Scale);
-        Picture(EnbModernIcons.CloseButton(pixels, Hover.Part == Exit), new(Snap(cross.X), Snap(cross.Y), pixels / Desk.Scale, pixels / Desk.Scale), presses);
+        Picture(EnbModernIcons.CloseButton(pixels, Hover.Part == Exit), new(Snap(cross.X), Snap(cross.Y), pixels / Desk.Scale, pixels / Desk.Scale));
         y += head + gap;
 
         double line = content - choice - gap;
         var searched = new EnbUiRect(x, y, line, head);
-        if (!through) Frame(EnbOwnFrameKind.Info, searched);
-        else
-        {
-            Picture(Fill(new(.08f, .12f, .3f), presses * 200), searched);
-            Picture(Fill(new(.36f, .45f, .7f), presses * 160), new(searched.X, searched.Bottom - 1, searched.Width, 1));
-        }
-        Place(Line, 0, searched, _inStation ? "Find by name" : "Find objects by name");
-        _search.Bounds = searched;
-        TypedText(_search, new(x + 8 * u, y, line - 16 * u, head), text, "Search");
+        SearchFrame(searched);
+        TypedText(_search, LineArea(_search, searched, 8 * u, _inStation ? "Find by name" : "Find objects by name"), text, "Search");
         var chosen = new EnbUiRect(x + line + gap, y, choice, head);
-        Button(Kinds, 0, KindsLabel(kinds), chosen, text, _inStation ? "Choose what to show (several at once)" : "Choose the kinds of object to show (several at once)", true, presses);
+        Button(Kinds, 0, KindsLabel(kinds), chosen, text, _inStation ? "Choose what to show (several at once)" : "Choose the kinds of object to show (several at once)");
         y += head + gap;
 
         double names = content - places - more - BarRoom, at = x + names + places;
@@ -416,12 +411,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
         y += head + gap;
 
         var list = new EnbUiRect(x, y, content, visible * height);
-        if (!through) Frame(EnbOwnFrameKind.Info, list, Ground);
-        else
-        {
-            Picture(Fill(new(0, 0, 0), _opacity * 90), list);
-            Place(Ground, 0, list);
-        }
+        Frame(EnbOwnFrameKind.Info, list, Ground);
         _first = Math.Clamp(_first, 0, Math.Max(0, count - visible));
         if (count == 0)
             Text(_inStation ? _things.Count == 0 ? "Nothing here." : "Nothing matches." : _contacts.Count == 0 ? "Nothing in range." : "Nothing matches.", new(x + 8 * u, y, content - 16 * u, height), new(.75f, .8f, .92f), text);
@@ -615,32 +605,23 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
         Desk.Menu.Show("mlocal/menu", contact.Name, items, Desk.Pointer);
     }
 
-    private void WindowMenu()
+    private List<EnbModernMenuItem> ColumnEntries()
     {
-        int level = Array.FindIndex(s_opacities, o => o <= _opacity + 1e-6), last = s_opacities.Length - 1;
-        if (level < 0) level = last;
-        void Set(int to)
+        var items = new List<EnbModernMenuItem>();
+        if (_inStation) return items;
+        items.Add(EnbModernMenuItem.Heading("Columns"));
+        for (int n = 0; n < Columns.Length; n++)
         {
-            _opacity = s_opacities[Math.Clamp(to, 0, last)];
-            OpacityChanged?.Invoke(_opacity);
-            Dirty();
+            int column = n;
+            items.Add(new((IsShown(n) ? "Hide " : "Show ") + Columns[n].Menu, () => ToggleColumn(column)));
         }
 
-        var items = new List<EnbModernMenuItem>
-        {
-            EnbModernMenuItem.Heading("Background " + Math.Round(s_opacities[level] * 100).ToString(CultureInfo.InvariantCulture) + "%"),
-            new("More see-through", () => Set(level + 1), Enabled: level < last), new("Less see-through", () => Set(level - 1), Enabled: level > 0), new("Solid", () => Set(0), Enabled: level != 0),
-        };
-        if (!_inStation)
-        {
-            items.Add(EnbModernMenuItem.Heading("Columns"));
-            for (int n = 0; n < Columns.Length; n++)
-            {
-                int column = n;
-                items.Add(new((IsShown(n) ? "Hide " : "Show ") + Columns[n].Menu, () => ToggleColumn(column)));
-            }
-        }
-        Desk.Menu.Show("mlocal/window", "Local", items, Desk.Pointer);
+        return items;
+    }
+
+    private void WindowMenu()
+    {
+        Desk.Menu.Show("mlocal/window", "Local", ColumnEntries(), Desk.Pointer, refresh: ColumnEntries);
     }
 
     private void ToggleColumn(int column)
@@ -665,18 +646,22 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
         _pressedThing = part == Row && _inStation ? _shownThings[index] : null;
         _sizes = part == Sizing && !right;
         if (!_sizes) return;
-        _sizeFrom = new(SizeNow.Width, SizeNow.Rows);
+        // One that has not the room for its size on the screen has smaller letters there: the size it would have with its own ones, as large as it is seen.
+        var (lies, scale) = (LiesAt, Desk.PutScale(AsAWhole));
+        _sizeFrom = new(SizeNow.Width - (Bounds.Width / Share - lies.Width / scale) / Desk.Unit, SizeNow.Rows - (Bounds.Height / Share - lies.Height / scale) / RowHeightOf(Desk.Unit));
         // The upper left corner stays, where without a place of its own the right edge would.
-        KeepPlace();
+        if (Desk.IsPut(AsAWhole)) KeepCorner();
+        else KeepPlace();
     }
 
     protected override void Dragged(int part, int index, EnbUiPoint from, EnbUiPoint to)
     {
         if (!_sizes) return;
-        double u = Unit, height = RowHeight, width = _sizeFrom.X + (to.X - from.X) / u;
-        int rows = (int)Math.Round(_sizeFrom.Y + (to.Y - from.Y) / height);
+        var (lies, scale) = (LiesAt, Desk.PutScale(AsAWhole));
+        double u = Desk.Unit, height = RowHeightOf(u), width = _sizeFrom.X + (to.X - from.X) / scale / u;
+        int rows = (int)Math.Round(_sizeFrom.Y + (to.Y - from.Y) / scale / height);
         // Not beyond the screen from where it stands.
-        double mostWidth = (Desk.Size.Width - Bounds.X) / u - 20, mostRows = (Desk.Size.Height - Bounds.Y - (Bounds.Height - SizeNow.Rows * height)) / height;
+        double mostWidth = (Desk.Size.Width - lies.X) / scale / u - 20, mostRows = ((Desk.Size.Height - lies.Y) / scale - (Bounds.Height / Share - SizeNow.Rows * height)) / height;
         KeptSize = new(Math.Clamp(width, LeastWidth, Math.Max(LeastWidth, Math.Min(MostWidth, mostWidth))), Math.Clamp(rows, LeastRows, Math.Max(LeastRows, Math.Min(MostRows, (int)mostRows))));
     }
 
@@ -684,6 +669,7 @@ internal sealed class EnbOwnLocal : EnbOwnWindow
     {
         if (!_sizes) return false;
         if (KeptSize is { } size) Desk.Places?.Resized(Name, size);
+        KeepStand();
         return true;
     }
 }

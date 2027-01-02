@@ -120,19 +120,20 @@ internal sealed unsafe partial class NextMultibox(EnbSClient client, NextMultibo
         bool onRoute = _play?.Autopilot.IsOn == true, warps = _play?.Autopilot.IsInWarp == true;
         var (create, extended) = EnbNextRouteTravel.FindRanks(client);
         float? dragon = EnbNextRouteTravel.FindRedDragon(client);
+        bool mines = EnbNextRouteTravel.Mines(client) == true;
         uint[] members = Members();
         string sector = Sector();
         var (space, station) = (Context, StationContext);
         LookAtStation();
         if (_state is { } last && ReferenceEquals(_options, Options) && last.Avatar == client.PlayerObjectId && last.Leader == leads && ReferenceEquals(last.GroupMembers, members) && ReferenceEquals(last.Sector, sector) &&
-            last.InFormation == formed && last.OnRoute == onRoute && last.Warps == warps && last.CreateWormhole == create && last.ExtendedWormhole == extended && last.RedDragon == dragon && ReferenceEquals(last.Context, space) && ReferenceEquals(last.StationContext, station) &&
-            ReferenceEquals(last.Presence, Presence) && last.LaunchGroup == LaunchGroup && last.Host == IsHost && last.PanelClaim == PanelClaim && ReferenceEquals(last.Harvest, _harvest) && last.Reactor == _reactor && ReferenceEquals(last.StationPose, _pose) && ReferenceEquals(last.StationSpawn, _spawn)) return last;
+            last.InFormation == formed && last.OnRoute == onRoute && last.Warps == warps && last.CreateWormhole == create && last.ExtendedWormhole == extended && last.RedDragon == dragon && last.Mines == mines && ReferenceEquals(last.Context, space) && ReferenceEquals(last.StationContext, station) &&
+            ReferenceEquals(last.Presence, Presence) && last.LaunchGroup == LaunchGroup && last.Host == IsHost && last.PanelClaim == PanelClaim && ReferenceEquals(last.Harvest, _harvest) && last.Reactor == _reactor && last.ShortOfEnergy == _isShort && ReferenceEquals(last.StationPose, _pose) && ReferenceEquals(last.StationSpawn, _spawn)) return last;
         _options = Options;
         return _state = new(Instance, Pilot.Server, Pilot.Account, Pilot.Character, Pilot.Name, client.PlayerObjectId, LaunchGroup, IsHost, leads, members, sector, Presence, Options.CombinePresence)
         {
             Context = space, StationContext = station, PanelClaim = PanelClaim,
             FollowTarget = Options.FollowLeaderTarget, FollowFire = Options.FollowLeaderFire, FollowDock = Options.FollowLeaderDock, FollowLaunch = Options.FollowLeaderLaunch, FollowWormhole = Options.FollowLeaderWormhole,
-            RedDragon = dragon, CreateWormhole = create, ExtendedWormhole = extended, InFormation = formed, OnRoute = onRoute, Warps = warps, Harvest = _harvest, Reactor = _reactor, StationPose = _pose, StationSpawn = _spawn,
+            RedDragon = dragon, Mines = mines, CreateWormhole = create, ExtendedWormhole = extended, InFormation = formed, OnRoute = onRoute, Warps = warps, Harvest = _harvest, Reactor = _reactor, ShortOfEnergy = _isShort, StationPose = _pose, StationSpawn = _spawn,
         };
     }
 

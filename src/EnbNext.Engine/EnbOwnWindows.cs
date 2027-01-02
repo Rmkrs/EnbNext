@@ -39,6 +39,12 @@ internal sealed class EnbOwnDesk : IDisposable
     public IEnbModernTextRenderer? Font => EnbModernText.Renderer;
 
     public IEnbOwnPlaces? Places;
+
+    /// <summary>How solid the backgrounds of the windows are.</summary>
+    public readonly EnbOwnGrounds Grounds = new();
+
+    /// <summary>The window whose settings the menu shows.</summary>
+    internal EnbOwnWindow? SettingsOf;
     public EnbUiLayoutProfiles? Layout;
 
     /// <summary>A sound of the interface, by its file.</summary>
@@ -97,9 +103,6 @@ internal sealed class EnbOwnDesk : IDisposable
     /// <summary>Where the first place of the action bar is on the screen; an ability that is dragged there is as large.</summary>
     public Func<EnbUiRect?>? ShortcutsAt;
 
-    /// <summary>So many milliseconds the mouse stays on a place before something is said about it (retail's option).</summary>
-    public uint TooltipDelay = 600;
-
     /// <summary>Edit mode is open: what always stands on the screen shows made-up content, so that the player sees how large it can be.</summary>
     internal bool IsEdited => Layout?.Editing == true;
 
@@ -126,11 +129,16 @@ internal sealed class EnbOwnDesk : IDisposable
         Abilities = new(this);
         Cards = new(this);
         Details = new(this);
+        Grounds.Renewed += () =>
+        {
+            for (int i = 0; i < _order.Count; i++) _order[i].Dirty();
+        };
         Look();
     }
 
     public void Dispose()
     {
+        Menu.Close(); // a slider that is held there is kept
         // The keys outlive this desk.
         Type(null);
         RepeatKeys(false);
@@ -184,8 +192,53 @@ internal sealed class EnbOwnDesk : IDisposable
     /// <summary>The screen in units of the interface.</summary>
     public EnbUiSize Size => _size;
 
-    /// <summary>What a unit of a window is worth: one of 1080 lines, and no less than three quarters.</summary>
-    public double Unit => Math.Max(.75, _size.Height / 1080);
+    /// <summary>How much larger than by itself the player wants Next's own: 1 to 2.</summary>
+    public double Factor
+    {
+        get => IsAtFirst ? 1 : _factor;
+        set
+        {
+            if (_factor == value) return;
+            _factor = value;
+            Version++;
+        }
+    }
+
+    private double _factor = 1;
+
+    /// <summary>A window is laid out as it is without <see cref="Factor"/> and with nothing else on the screen, to see where its parts stand then.</summary>
+    internal bool IsAtFirst;
+
+    /// <summary>Where others stand that a part must not cover at its first place: the frames of the player and his target with all that can lie under them, the small buttons, the chat, and the lower edge of the clock and the stopwatch. Null, or 0: it is not there, or the player has put it elsewhere.</summary>
+    internal readonly record struct Others(EnbUiRect? Player, EnbUiRect? Target, EnbUiRect? Buttons, EnbUiRect? Chat, double ClockBottom);
+
+    internal Func<Others>? OthersAt;
+    internal Others OthersNow => IsAtFirst || OthersAt is null ? default : OthersAt();
+
+    /// <summary>The player has put this part elsewhere, in Edit mode.</summary>
+    internal bool IsPut(EnbUiGroup part) => Layout?.IsPut(part) == true;
+
+    /// <summary>How large it has made that part there, whether or not the screen has the room for it.</summary>
+    internal double PutScale(EnbUiGroup part) => Layout?.ScaleOf(part) ?? 1;
+
+    /// <summary>So high the damage meter can be at its first place; 0: it is not there, or elsewhere.</summary>
+    internal double MeterRoom;
+
+    /// <summary>What a unit of a window is worth: one of 1080 lines, and no less than three quarters, times <see cref="Factor"/>.</summary>
+    public double Unit => IsAtFirst ? UnitOf(_size, _factor) / _factor : UnitOf(_size, _factor);
+
+    /// <summary>What a unit of the parts that always stand on the screen is worth: one of 760 lines, and no less than one, times <see cref="Factor"/> as far as they have room beside each other.</summary>
+    public double Zoom => IsAtFirst ? Math.Max(1, _size.Height * _factor / 760) / _factor : ZoomOf(_size, _factor, Layout);
+
+    // The size of the screen is divided by what the player chose already; times that it has the lines it has without his choice.
+    internal static double UnitOf(EnbUiSize screen, double factor) => Math.Max(.75, screen.Height * factor / 1080);
+    internal static double ZoomOf(EnbUiSize screen, double factor, EnbUiLayoutProfiles? layout)
+    {
+        double zoom = Math.Max(1, screen.Height * factor / 760);
+        if (factor == 1) return zoom;
+        var least = EnbOwnHud.LeastRoom(layout);
+        return Math.Max(zoom / factor, Math.Min(zoom, Math.Min(screen.Width / least.Width, screen.Height / least.Height)));
+    }
 
     /// <summary>Counts the changes of the size, the scale and the player's layout.</summary>
     public int Version { get; private set; }
@@ -266,6 +319,9 @@ internal sealed class EnbOwnDesk : IDisposable
         links.Put(number, (int)Math.Round(page.X * _scale), (int)Math.Round(page.Y * _scale), (int)Math.Round(page.Width * _scale), (int)Math.Round(page.Height * _scale));
         if (LooksOver(window, page, links.TakePressed(number), over)) links.Cover(number, [.. over.Select(r => new EnbUiRect(r.X * _scale, r.Y * _scale, r.Width * _scale, r.Height * _scale))]);
     }
+
+    /// <summary>The open one of that name.</summary>
+    internal EnbOwnWindow? WindowOf(string name) => _order.Find(w => w.Name == name);
 
     internal void Forget(EnbOwnWindow window)
     {
@@ -475,10 +531,10 @@ internal sealed class EnbOwnTextBox(EnbOwnWindow owner, int most)
 
 /// <summary>A window of the Modern UI on the ported client. It lays itself out (<see cref="Build"/>) when something of it changed, into elements it keeps; a frame without a change only draws them. <para>What it is made of
 /// here: the frame, texts, buttons, scroll bars, a grip, lines to type in. The places on it that the mouse finds have a number of the window's own (part) and one more (index).</para></summary>
-internal abstract class EnbOwnWindow : IEnbOwnWindow
+internal abstract partial class EnbOwnWindow : IEnbOwnWindow
 {
     /// <summary>The parts each window has; its own begin at 1.</summary>
-    protected internal const int Nothing = 0, Body = -1, CloseButton = -2, Grip = -3, Line = -4, ScrollTrack = -5, ScrollThumb = -6;
+    protected internal const int Nothing = 0, Body = -1, CloseButton = -2, Grip = -3, Line = -4, ScrollTrack = -5, ScrollThumb = -6, ClearLine = -7, Gear = -8;
 
     /// <summary>A place on the window that the mouse finds.</summary>
     internal readonly record struct Hit(int Part, int Index, EnbUiRect Bounds, EnbUiGroup Group, string? Tip);
@@ -505,7 +561,8 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
 
     private EnbUiPoint _lastPointer = new(double.NaN, double.NaN);
     private Hit _held;
-    private EnbUiPoint _heldAt, _heldFrom, _heldSize;
+    private EnbUiPoint _heldAt;
+    private EnbUiRect _heldLies;
     private double _heldThumb;
     private int _heldButton;
     private object? _heldAbout;
@@ -556,6 +613,10 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     /// <summary>What is said about a place, when it changes while the mouse stays there; null: what the place was laid out with. The same object as long as it says the same.</summary>
     protected virtual string? Says(int part, int index) => null;
 
+    /// <summary>What stands under that, in grey.</summary>
+    internal string? TipHint => HintOf(Hover.Part, Hover.Index);
+    protected virtual string? HintOf(int part, int index) => null;
+
     /// <summary>A card about it instead, as it is now.</summary>
     internal EnbTooltipCard? CardNow => CardOf(Hover.Part, Hover.Index);
 
@@ -574,18 +635,20 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         foreach (var (shown, part) in _items)
         {
             if (part is EnbUiGroup.None or EnbUiGroup.ModernChat) continue; // the chat has a place and a size of its own
-            var bounds = shown switch
-            {
-                EnbInterfaceTextElement text => text.Clip ?? text.Bounds,
-                EnbOwnFrame frame => frame.Bounds,
-                EnbOwnIcon icon => icon.Clip ?? icon.Bounds,
-                EnbOwnModel model => model.Bounds,
-                EnbOwnView view => view.Bounds,
-                _ => default,
-            };
+            var bounds = BoundsOf(shown);
             if (bounds.Width > 0 && bounds.Height > 0) found(part, bounds);
         }
     }
+
+    private static EnbUiRect BoundsOf(object shown) => shown switch
+    {
+        EnbInterfaceTextElement text => text.Clip ?? text.Bounds,
+        EnbOwnFrame frame => frame.Bounds,
+        EnbOwnIcon icon => icon.Clip ?? icon.Bounds,
+        EnbOwnModel model => model.Bounds,
+        EnbOwnView view => view.Bounds,
+        _ => default,
+    };
 
     // ---- what a window says of itself
 
@@ -659,6 +722,7 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
 
     public bool Open()
     {
+        if (!IsOpen) Share = 1;
         _dirty = true;
         _lastPointer = new(double.NaN, double.NaN);
         return Desk.Raise(this);
@@ -668,7 +732,9 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     {
         if (!IsOpen) return;
         if (Desk.Typing?.Owner == this) Desk.Type(null);
+        if (Desk.SettingsOf == this) Desk.Menu.Close();
         _heldButton = 0;
+        _corner = null;
         Hover = default;
         Tip = null;
         Desk.Forget(this);
@@ -693,6 +759,7 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         if (!first) return;
         if (Desk.Holder == this) Desk.Holder = null;
         _heldButton = 0;
+        _corner = null;
         _lastPointer = new(double.NaN, double.NaN);
         Hover = default;
         Tip = null;
@@ -732,20 +799,107 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     /// <summary>How often it was laid out.</summary>
     internal int Layouts { get; private set; }
 
-    private EnbUiPlacement PlacementOf(EnbUiGroup group) => group == EnbUiGroup.None || Desk.Layout is not { } layout ? EnbUiPlacement.Identity : layout.Placement(group);
+    private protected EnbUiPlacement PlacementOf(EnbUiGroup group) => group == EnbUiGroup.None || Desk.Layout is not { } layout ? EnbUiPlacement.Identity : layout.Placement(group);
 
-    internal void LayOut()
+    internal virtual void LayOut()
+    {
+        LayOutOnce();
+        if (_corner is not { } corner) return;
+        StandOn(corner);
+        LayOutOnce();
+    }
+
+    private EnbUiSize _fitted;
+
+    private void LayOutOnce()
     {
         _dirty = false;
+        // As small as the last time, as long as that gives the same size: to look for it anew makes all of its texts in other sizes.
+        bool same = Share < 1 && _version == Desk.Version;
+        if (!same) Share = 1;
         _version = Desk.Version;
+        Layouts++;
+        BuildAnew();
+        if (same && Bounds.Size != _fitted)
+        {
+            (same, Share) = (false, 1);
+            BuildAnew();
+        }
+
+        // One the player's scale makes larger than the screen is as large as has room there, and never smaller than without it.
+        for (int i = 0; i < 3 && !same && Desk.Factor * Share > 1; i++)
+        {
+            var (bounds, screen) = (Bounds, Desk.Size);
+            double over = Math.Max(bounds.Width / Math.Max(1, screen.Width), bounds.Height / Math.Max(1, screen.Height)) * Math.Max(1, Desk.PutScale(AsAWhole));
+            if (over <= 1) break;
+            Share = Math.Max(1 / Desk.Factor, Share * .995 / over);
+            BuildAnew();
+            if (Bounds == bounds) break;
+        }
+
+        _fitted = Bounds.Size;
+        Anchor();
+        LetGo(_icon, _view);
+    }
+
+    private readonly List<(EnbUiGroup Part, EnbUiRect Now, EnbUiRect Before)> _anchors = [];
+
+    /// <summary>False: another window has the part of the layout it belongs to.</summary>
+    protected virtual bool HasPart => true;
+
+    // The player has put a part somewhere, and it is larger now than it was there: the layout has to know both.
+    private void Anchor()
+    {
+        if (Desk.Factor == 1 && !Desk.IsEdited || Desk.Layout is not { } layout || !HasPart) return;
+        _anchors.Clear();
+        bool isNew = false;
+        for (int i = 0; i < _items.Count; i++)
+        {
+            var part = _items[i].Group;
+            if (part == EnbUiGroup.None || !layout.NeedsAnchor(part) || _anchors.Exists(a => a.Part == part)) continue;
+            var now = WholeOf(part);
+            _anchors.Add((part, now, default));
+            isNew |= !layout.IsAnchored(part, now, Seen(part, now));
+        }
+
+        if (!isNew) return;
+        Desk.IsAtFirst = true;
+        try
+        {
+            BuildAnew();
+            for (int i = 0; i < _anchors.Count; i++) _anchors[i] = _anchors[i] with { Before = WholeOf(_anchors[i].Part) };
+        }
+        finally { Desk.IsAtFirst = false; }
+
+        BuildAnew();
+        foreach (var (part, now, before) in _anchors) if (before.Width > 0) layout.Anchor(part, before, now, Seen(part, now));
+
+        // The player drags a window as it is now, to the edge of the screen.
+        EnbUiRect Seen(EnbUiGroup part, EnbUiRect now) => part == AsAWhole ? Bounds : now;
+    }
+
+    /// <summary>Where that part lies with all that can be in it, by which its place on the screen is reckoned: what comes and goes in it while the player plays must not move it.</summary>
+    protected virtual EnbUiRect WholeOf(EnbUiGroup part)
+    {
+        if (part == AsAWhole) return Bounds; // also while a gear stands beside it
+        EnbUiRect? all = null;
+        for (int i = 0; i < _items.Count; i++)
+            if (_items[i].Group == part && BoundsOf(_items[i].Shown) is { Width: > 0, Height: > 0 } one) all = all?.Union(one) ?? one;
+        return all ?? default;
+    }
+
+    /// <summary>What of the scale the player wants this window has: 1, or less when it would be larger than the screen.</summary>
+    protected double Share { get; private set; } = 1;
+
+    private void BuildAnew()
+    {
         _text = _frame = _icon = _model = _view = _stroke = 0;
         _items.Clear();
         _hits.Clear();
         _bars.Clear();
         Group = AsAWhole;
-        Layouts++;
+        _ground = HasGround ? GroundSolid : 1;
         Build();
-        LetGo(_icon, _view);
     }
 
     // The icons and scenes that are not shown any more are the client's alone.
@@ -834,8 +988,8 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         _heldButton = button;
         _heldAbout = About;
         _heldAt = _lastPointer = point;
-        _heldFrom = new(Bounds.X, Bounds.Y);
-        _heldSize = new(Bounds.Width, Bounds.Height);
+        _heldLies = LiesAt;
+        _corner = null;
         _moving = false;
         PressFlags = flags;
         PressedButton = button;
@@ -877,12 +1031,11 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         }
         else if (_held.Part == Grip && _heldButton == 1)
         {
-            if (!_moving) Moved(new(_heldFrom.X / Math.Max(1, Desk.Size.Width), _heldFrom.Y / Math.Max(1, Desk.Size.Height))); // its corner stays where it is
+            if (!_moving) KeepCorner();
             _moving = true;
-            double unit = Desk.Unit;
-            var (now, from) = (Inside(point), Inside(_heldAt));
-            // Never beyond the edge of the screen from where it stands.
-            var size = new EnbUiPoint(Math.Min((_heldSize.X + now.X - from.X) / unit, (Desk.Size.Width - _heldFrom.X) / unit), Math.Min((_heldSize.Y + now.Y - from.Y) / unit, (Desk.Size.Height - _heldFrom.Y) / unit));
+            // As large as the mouse makes it on the screen, and never beyond the edge of that from where it stands.
+            double unit = Desk.Unit * Desk.PutScale(AsAWhole);
+            var size = new EnbUiPoint(Math.Min(_heldLies.Width + point.X - _heldAt.X, Desk.Size.Width - _heldLies.X) / unit, Math.Min(_heldLies.Height + point.Y - _heldAt.Y, Desk.Size.Height - _heldLies.Y) / unit);
             _ownSize = Sized(size, size);
             _dirty = true;
         }
@@ -890,9 +1043,17 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         {
             if (!_moving && Math.Abs(point.X - _heldAt.X) + Math.Abs(point.Y - _heldAt.Y) < 4) return;
             _moving = true;
-            var (now, from) = (Inside(point), Inside(_heldAt));
-            double x = Math.Clamp(_heldFrom.X + now.X - from.X, 0, Math.Max(0, Desk.Size.Width - Bounds.Width)), y = Math.Clamp(_heldFrom.Y + now.Y - from.Y, 0, Math.Max(0, Desk.Size.Height - Bounds.Height));
-            Moved(new(x / Math.Max(1, Desk.Size.Width), y / Math.Max(1, Desk.Size.Height)));
+            double x = _heldLies.X + point.X - _heldAt.X, y = _heldLies.Y + point.Y - _heldAt.Y;
+            var at = new EnbUiPoint(Between(x, _heldLies.Width, Desk.Size.Width), Between(y, _heldLies.Height, Desk.Size.Height));
+            if (Desk.Factor == 1 && !StandsFreely && Desk.IsPut(AsAWhole))
+            {
+                // The layout can have put it beyond the edge of the screen: as far as its own places go there, it goes.
+                var placement = PlacementOf(AsAWhole);
+                var (first, last) = (placement.Apply(new EnbUiPoint(0, 0), Desk.Size), placement.Apply(new EnbUiPoint(Math.Max(0, Desk.Size.Width - Bounds.Width), Math.Max(0, Desk.Size.Height - Bounds.Height)), Desk.Size));
+                at = new(Math.Clamp(x, Math.Min(at.X, first.X), Math.Max(at.X, last.X)), Math.Clamp(y, Math.Min(at.Y, first.Y), Math.Max(at.Y, last.Y)));
+            }
+
+            StandOn(at);
         }
         else Dragged(_held.Part, _held.Index, _heldAt, point);
     }
@@ -904,6 +1065,45 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         var at = new EnbUiPoint(Bounds.X / Math.Max(1, Desk.Size.Width), Bounds.Y / Math.Max(1, Desk.Size.Height));
         Moved(at);
         Desk.Places?.Moved(Name, at);
+    }
+
+    /// <summary>One that the layout has moved and scaled stands where the player puts it on the screen, also at its first place.</summary>
+    protected virtual bool StandsFreely => false;
+
+    /// <summary>Its upper left corner is there on the screen from the next layout on. Where the layout has moved it, its own place may be one that would be beyond the screen without that.</summary>
+    protected void StandOn(EnbUiPoint onScreen)
+    {
+        var at = AsAWhole == EnbUiGroup.None ? onScreen : Desk.Layout?.FirstAt(AsAWhole, onScreen) ?? onScreen;
+        Moved(new(at.X / Math.Max(1, Desk.Size.Width), at.Y / Math.Max(1, Desk.Size.Height)));
+    }
+
+    // While it is sized by its lower right corner: where the other one stands on the screen. How large it is there is known only once it is laid out, for the layout of the player counts with its size.
+    private EnbUiPoint? _corner;
+
+    /// <summary>It is sized by its lower right corner from now on, until the button goes up: the upper left one stays where it is on the screen.</summary>
+    protected void KeepCorner()
+    {
+        StandOn(new(_heldLies.X, _heldLies.Y));
+        if (Desk.IsPut(AsAWhole)) _corner = new(_heldLies.X, _heldLies.Y);
+    }
+
+    // On the screen; or over all of it, when the layout has made it larger than that.
+    private double Between(double at, double length, double screen) => Math.Clamp(at, Desk.IsPut(AsAWhole) ? Math.Min(0, screen - length) : 0, Math.Max(0, screen - length));
+
+    /// <summary>It stands there the next time too.</summary>
+    protected void KeepStand()
+    {
+        if (_ownPlace is { } at) Desk.Places?.Moved(Name, at);
+    }
+
+    // With the player's scale of the interface the layout sees to it itself.
+    private EnbUiRect OnScreen(EnbUiRect bounds)
+    {
+        if (Desk.Factor != 1 || Desk.IsAtFirst) return bounds;
+        var placement = PlacementOf(AsAWhole);
+        var lies = placement.Apply(bounds, Desk.Size);
+        double x = Between(lies.X, lies.Width, Desk.Size.Width), y = Between(lies.Y, lies.Height, Desk.Size.Height);
+        return bounds with { X = bounds.X + (x - lies.X) / placement.Scale, Y = bounds.Y + (y - lies.Y) / placement.Scale };
     }
 
     /// <summary>The size the player gave it, as it is kept; null: none.</summary>
@@ -935,6 +1135,8 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
             _lastPointer = point;
             Drag(point);
         }
+        if (_corner is not null) LayOut(); // as large as it is now
+        _corner = null;
         _heldButton = 0;
         _dirty = true;
         var held = _held;
@@ -954,11 +1156,16 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         if (Dropped(held.Part, held.Index, point) || held.Part == ScrollThumb || About != _heldAbout) return;
         var now = Find(point);
         if ((now.Part, now.Index) != (held.Part, held.Index) || button == 4) return;
-        if (button == 2 && OnlyLeft && held.Part is CloseButton or Line) return;
+        if (button == 2 && OnlyLeft && held.Part is CloseButton or Line or ClearLine or Gear) return;
         if (held.Part == CloseButton)
         {
             Crossed();
             if (MayClose) Close();
+            return;
+        }
+        if (held.Part == Gear)
+        {
+            OpenSettings(in held);
             return;
         }
         if (held.Part == ScrollTrack)
@@ -970,6 +1177,15 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         if (held.Part == Line)
         {
             Desk.Type(_lines[held.Index]);
+            return;
+        }
+        if (held.Part == ClearLine)
+        {
+            // As when all of it is deleted, and the player types on.
+            var line = _lines[held.Index];
+            line.Editor.Text = "";
+            line.Changed?.Invoke();
+            Desk.Type(line);
             return;
         }
         Click(held.Part, held.Index, button == 2);
@@ -1014,6 +1230,14 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         }
     }
 
+    private double _right;
+
+    /// <summary>How far to the right a window may stand at first: up to the small buttons while they stand upright at that side, which it would cover, else to the edge of the screen.</summary>
+    protected double FirstRight => _right = Desk.ButtonsAt?.Invoke() is { Width: > 0 } buttons && buttons.Height > buttons.Width && buttons.X > Desk.Size.Width / 2 ? buttons.X - 10 * Desk.Unit : Desk.Size.Width - 12 * Desk.Unit;
+
+    /// <summary>The small buttons stand otherwise than when it was laid out.</summary>
+    protected bool HasOtherRight() => !IsPlaced && _right is var before && FirstRight != before;
+
     /// <summary>The kept places were read anew (another character, or shared with another client).</summary>
     internal void PlacesChanged()
     {
@@ -1026,9 +1250,12 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     {
         ReadPlace();
         if (_ownPlace is { } at) (x, y) = (at.X * Desk.Size.Width, at.Y * Desk.Size.Height);
-        x = Snap(Math.Clamp(x, 0, Math.Max(0, Desk.Size.Width - width)));
-        y = Snap(Math.Clamp(y, 0, Math.Max(0, Desk.Size.Height - height)));
-        return Bounds = new(x, y, width, height);
+        var inside = new EnbUiPoint(Math.Clamp(x, 0, Math.Max(0, Desk.Size.Width - width)), Math.Clamp(y, 0, Math.Max(0, Desk.Size.Height - height)));
+        var bounds = new EnbUiRect(Snap(inside.X), Snap(inside.Y), width, height);
+        if (!Desk.IsPut(AsAWhole) || _ownPlace is null && !StandsFreely) return Bounds = bounds;
+        // A place of its own that would be beyond the screen without the layout is one of a window that the layout has moved.
+        var free = OnScreen(new(x, y, width, height));
+        return Bounds = StandsFreely ? free : bounds with { X = x == inside.X ? bounds.X : free.X, Y = y == inside.Y ? bounds.Y : free.Y };
     }
 
     /// <summary>The size the player gave it, in units, else this one; not below its smallest and not above the screen.</summary>
@@ -1042,7 +1269,8 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     {
         var least = LeastSize;
         var size = kept ?? other;
-        return new(Math.Clamp(size.X, least.X, Math.Max(least.X, Desk.Size.Width / Desk.Unit - 8)), Math.Clamp(size.Y, least.Y, Math.Max(least.Y, Desk.Size.Height / Desk.Unit - 8)));
+        double unit = Desk.Factor == 1 ? Desk.Unit : Desk.Unit * Math.Max(1, Desk.PutScale(AsAWhole));
+        return new(Math.Clamp(size.X, least.X, Math.Max(least.X, Desk.Size.Width / unit - 8)), Math.Clamp(size.Y, least.Y, Math.Max(least.Y, Desk.Size.Height / unit - 8)));
     }
 
     // ---- what it is laid out of
@@ -1050,7 +1278,8 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     /// <summary>The part of the interface that what follows belongs to; the layout may have moved and scaled it.</summary>
     protected EnbUiGroup Group;
 
-    protected virtual double Unit => Desk.Unit;
+    protected virtual double Unit => WindowUnit;
+    private double WindowUnit => Desk.IsAtFirst ? Desk.Unit : Desk.Unit * Share;
     protected double Snap(double value) => Desk.Snap(value);
 
     protected static EnbUiRect Inset(EnbUiRect r, double by) => new(r.X + by, r.Y + by, Math.Max(0, r.Width - 2 * by), Math.Max(0, r.Height - 2 * by));
@@ -1076,7 +1305,7 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
 
     protected EnbInterfaceTextElement Picture(EnbTextureImage picture, EnbUiRect bounds, float opacity = 1) => Next().Show(picture, bounds, opacity: opacity);
 
-    protected double Measure(ReadOnlySpan<char> text, double size) => Desk.Font is { } font ? font.Measure(text, (float)(size * Desk.Scale)) / Desk.Scale : 0;
+    protected internal double Measure(ReadOnlySpan<char> text, double size) => Desk.Font is { } font ? font.Measure(text, (float)(size * Desk.Scale)) / Desk.Scale : 0;
 
     /// <summary>What does not fit ends with dots.</summary>
     protected string Cut(string text, double width, double size)
@@ -1107,10 +1336,14 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         return Next().Show(image, new(Snap(x - pad), Snap(y), imageWidth, imageHeight));
     }
 
-    protected void Frame(EnbOwnFrameKind kind, EnbUiRect bounds, int part = Nothing, int index = 0, bool shines = false, (double Across, double Down)? units = null)
+    /// <summary>A frame. The ground of the window and what lies sunk in it are as solid as its background, but no less than <paramref name="least"/>; the others stay as they are.</summary>
+    protected void Frame(EnbOwnFrameKind kind, EnbUiRect bounds, int part = Nothing, int index = 0, bool shines = false, (double Across, double Down)? units = null, double least = 0)
     {
+        bool ground = kind == EnbOwnFrameKind.Window && IsGround(part);
+        float solid = ground || kind == EnbOwnFrameKind.Info ? (float)Math.Max(least, _ground) : 1;
         if (_frame == _frames.Count) _frames.Add(new());
-        _items.Add(new(_frames[_frame++].Show(kind, bounds, units?.Across ?? Unit, shines, units?.Down), Group));
+        _items.Add(new(_frames[_frame++].Show(kind, bounds, units?.Across ?? Unit, shines, units?.Down, solid), Group));
+        if (ground && solid < 1) Edge(bounds, solid);
         if (part != Nothing) Place(part, index, bounds);
     }
 
@@ -1133,7 +1366,7 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
     }
 
     /// <summary>A scene of the window's own, a face or a ship, with its camera, and how many polygons it may have (<see cref="EnbOwnView.Polygons"/>).</summary>
-    protected EnbOwnView SceneView(EnbSimpleSceneClass scene, EnbCameraClass camera, EnbUiRect bounds, float polygons)
+    protected internal EnbOwnView SceneView(EnbSimpleSceneClass scene, EnbCameraClass camera, EnbUiRect bounds, float polygons)
     {
         if (_view == _views.Count) _views.Add(new());
         var view = _views[_view++].Show(scene, camera, bounds, polygons);
@@ -1166,11 +1399,31 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         Text(text, bounds, hot ? new(1, 1, .3f) : enabled ? new(1, 1, 1) : new(.5f, .53f, .6f), size, 1);
     }
 
-    protected void Cross(EnbUiRect bounds, float opacity = 1, string tip = "Close")
+    /// <summary>The cross, and the gear beside it; <paramref name="gear"/>: not where it belongs to a question over the window.</summary>
+    protected void Cross(EnbUiRect bounds, float opacity = 1, string tip = "Close", bool gear = true)
     {
+        if (gear) GearBeside(bounds);
         Place(CloseButton, 0, bounds, tip);
         int pixels = (int)Math.Round(bounds.Height * Desk.Scale);
         Picture(EnbModernIcons.CloseButton(pixels, Hover.Part == CloseButton), new(Snap(bounds.X), Snap(bounds.Y), pixels / Desk.Scale, pixels / Desk.Scale), opacity);
+    }
+
+    /// <summary>A disc and a bar to choose a color with, as two places of the window; <paramref name="unit"/>: pixels of a screen of 1080 lines.</summary>
+    protected internal void ShowWheel(EnbOwnWheel wheel, int disc, int bar, double unit)
+    {
+        double scale = Desk.Scale, across = wheel.Disc.Width;
+        Picture(EnbModernIcons.Wheel((int)Math.Round(across * scale)), wheel.Disc);
+        Place(disc, 0, wheel.Disc);
+        double way = wheel.Colour.Hue * Math.Tau, far = wheel.Colour.Strength * across / 2;
+        int dot = (int)Math.Round(14 * unit * scale);
+        Picture(EnbModernIcons.Dot(dot, wheel.Colour.Rgb, true), new(Snap(wheel.Disc.Center.X + Math.Cos(way) * far - dot / scale / 2), Snap(wheel.Disc.Center.Y + Math.Sin(way) * far - dot / scale / 2), dot / scale, dot / scale));
+        var track = new EnbUiRect(Snap(wheel.Bar.X), Snap(wheel.Bar.Center.Y - 6 * unit), Math.Round(wheel.Bar.Width * scale) / scale, Math.Round(12 * unit * scale) / scale);
+        Picture(EnbModernIcons.Fill((wheel.Colour with { Light = 1 }).Rgb, 255), track);
+        Picture(EnbModernIcons.Darkness(), track);
+        int wide = (int)Math.Round(8 * unit * scale), high = (int)Math.Round(20 * unit * scale);
+        bool hot = Hover.Part == bar || Held.Part == bar;
+        Picture(EnbModernIcons.Pill(wide, high, hot ? new(1, 1, .6f) : new(.85f, .9f, 1), 255), new(Snap(track.X + (track.Width - wide / scale) * wheel.Colour.Light), Snap(wheel.Bar.Center.Y - high / scale / 2), wide / scale, high / scale));
+        Place(bar, 0, wheel.Bar);
     }
 
     /// <summary>The light on a slot under the mouse, over what is in it.</summary>
@@ -1235,19 +1488,52 @@ internal abstract class EnbOwnWindow : IEnbOwnWindow
         return line;
     }
 
+    /// <summary>The frame of a box to type in: it is found also where the background is gone.</summary>
+    protected void SearchFrame(EnbUiRect bounds, double least = LeastOfLine) => Frame(EnbOwnFrameKind.Info, bounds, least: least);
+    private const double LeastOfLine = .35;
+
     /// <summary>A box to search in: its frame, the word that stands there while nothing is typed, what is typed with the caret in it.</summary>
-    protected void SearchBox(EnbOwnTextBox line, EnbUiRect bounds, double size, string empty, string? tip = null)
+    protected void SearchBox(EnbOwnTextBox line, EnbUiRect bounds, double size, string empty, string? tip = null, double least = LeastOfLine)
     {
-        double u = Unit;
-        Frame(EnbOwnFrameKind.Info, bounds);
-        Place(Line, _lines.IndexOf(line), bounds, tip);
+        SearchFrame(bounds, least);
+        TypedText(line, LineArea(line, bounds, 8 * Unit, tip), size, empty);
+    }
+
+    /// <summary>A line to search in has this place. While something is typed there is a small cross at its right end, which empties it (<see cref="ClearLine"/>). What is left for the text, so far from both ends.</summary>
+    protected EnbUiRect LineArea(EnbOwnTextBox line, EnbUiRect bounds, double edge, string? tip, float opacity = 1)
+    {
+        int index = _lines.IndexOf(line);
+        Place(Line, index, bounds, tip);
         line.Bounds = bounds;
-        TypedText(line, new(bounds.X + 8 * u, bounds.Y, bounds.Width - 16 * u, bounds.Height), size, empty);
+        double right = bounds.Right - edge;
+        if (line.Text.Length > 0)
+        {
+            var end = new EnbUiRect(bounds.Right - bounds.Height, bounds.Y, bounds.Height, bounds.Height);
+            Place(ClearLine, index, end, tip is null ? null : "Clear");
+            int pixels = Math.Max(10, (int)Math.Round(end.Height * .6 * Desk.Scale));
+            double side = pixels / Desk.Scale;
+            Picture(EnbModernIcons.CloseButton(pixels, Hover == (ClearLine, index)), new(Snap(end.Center.X - side / 2), Snap(end.Center.Y - side / 2), side, side), opacity);
+            right = end.X;
+        }
+
+        return new(bounds.X + edge, bounds.Y, right - bounds.X - edge, bounds.Height);
+    }
+
+    /// <summary>What is typed, as much of it as there is room for: the part with the caret in it, or from the beginning.</summary>
+    protected ReadOnlySpan<char> Fitting(EnbOwnTextBox line, double width, double size)
+    {
+        var shown = line.Shown;
+        if (Measure(shown, size) <= width) return shown;
+        if (!line.IsTyping) return Cut(line.Text, width, size);
+        int caret = Math.Clamp(line.Editor.CaretIndex, 0, line.Text.Length), from = 0, to = shown.Length;
+        while (from < caret && Measure(shown[from..(caret + 1)], size) > width) from++;
+        while (to > caret + 1 && Measure(shown[from..to], size) > width) to--;
+        return shown[from..to];
     }
 
     protected void TypedText(EnbOwnTextBox line, EnbUiRect area, double size, string empty)
     {
-        if (line.Shown is { IsEmpty: false } typed) Text(typed, area, new(1, 1, 1), size);
+        if (Fitting(line, area.Width, size) is { IsEmpty: false } typed) Text(typed, area, new(1, 1, 1), size);
         else Text(empty, area, new(.55f, .6f, .7f), size);
     }
 }

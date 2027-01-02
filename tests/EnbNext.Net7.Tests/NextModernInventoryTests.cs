@@ -464,6 +464,37 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
         finally { (EnbInputHandlers.State, EnbInputHandlers.Keyboard) = (state!, keyboard!); }
     });
 
+    /// <summary>The cross in the line of the hold: all items are there again, the keys go on into the line, and nothing of the hold was pressed, among the icons and as a list.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheCrossInTheSearchShowsAllAgain(bool list) => With(pair =>
+    {
+        Fill(pair, 20, 1);
+        pair.Open();
+        pair.Here.Restore((list, EnbOwnStock.ByName, false));
+        pair.Frame();
+        string Places() => string.Join(" ", pair.Here.Hits.Where(static h => h.Part == EnbOwnItemWindow.ItemSlot).Select(static h => h.Index + "@" + h.Bounds));
+        string all = Places();
+        pair.Point(pair.Middle(EnbOwnWindow.Line));
+        pair.Press(1);
+        pair.Release();
+        foreach (char key in "QXZ") pair.Put(key);
+        pair.Frame();
+        Assert.Equal("qxz", pair.Here.SearchText);
+        pair.Point(pair.Middle(EnbOwnWindow.ClearLine));
+        pair.Press(1);
+        Assert.False(pair.Desk.Dragged.IsOpen);
+        pair.Release();
+        pair.Frame();
+        Assert.Equal(("", true, all), (pair.Here.SearchText, pair.Desk.Typing is not null, Places()));
+        Assert.DoesNotContain(pair.Here.Hits, static h => h.Part == EnbOwnWindow.ClearLine);
+        Assert.Empty(pair.World.SentMoves);
+        Assert.Equal((0, false), (pair.Windows.Cargo9C!.TransactionC4!.State00, pair.Desk.Details.IsOpen));
+        pair.Put('B');
+        Assert.Equal("b", pair.Here.SearchText);
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void EscapeClearsTheSearchThenShutsTheKindsThenTheHold() => With(pair =>
     {
@@ -512,7 +543,7 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
             }
             if (random.Next(40) == 0) pair.Learn(random.Next(2) * 60);
             pair.World.IsStationShown = random.Next(2) == 0;
-            var hits = pair.Here.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Line or EnbOwnStock.ViewButton)).ToArray();
+            var hits = pair.Here.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Gear or EnbOwnWindow.Line or EnbOwnStock.ViewButton)).ToArray();
             var from = random.Next(4) != 0 ? hits.Where(h => h.Part == EnbOwnItemWindow.ItemSlot).ElementAt(random.Next(30)) : hits[random.Next(hits.Length)];
             pair.Point(new(from.Bounds.X + from.Bounds.Width * (.1 + random.NextDouble() * .8), from.Bounds.Y + from.Bounds.Height * (.1 + random.NextDouble() * .8)));
             pair.Compare(what + " there");
@@ -592,7 +623,9 @@ public sealed unsafe class NextModernInventoryTests : IDisposable
         Assert.False(pair.Windows.Equipment98.Open7C || pair.Windows.VaultA0.Open7C);
         pair.World.IsStationShown = false;
         Assert.True(pair.Windows.OnAction(9));
-        Assert.False(pair.Windows.VaultA0.Open7C); // the vault is in the station
+        Assert.True(pair.Windows.VaultA0.Open7C); // to be looked at
+        Assert.True(pair.Windows.OnAction(9));
+        Assert.False(pair.Windows.VaultA0.Open7C);
         // As in retail: the hold with the equipment beside it, and closed with it.
         pair.Windows.Apart = false;
         s_heard.Clear();

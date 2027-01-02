@@ -221,6 +221,22 @@ public sealed unsafe class NextModernLocalTests : IDisposable
             Pass();
         }
 
+        /// <summary>The background behind the gear: the mouse takes the slider in its middle and lets go far below it.</summary>
+        public void Slide(double to)
+        {
+            Click(EnbOwnWindow.Gear);
+            var track = Desk.Menu.TrackOf("Background")!.Value;
+            Point(track.Center);
+            Assert.True(Put(1));
+            Pass();
+            Assert.Equal(.5, Local.Opacity);
+            Point(new(track.X + track.Width * to, track.Bottom + 90));
+            Assert.Equal(to, Local.Opacity, 6);
+            Assert.True(Put(1, 0x1000));
+            Desk.Menu.Close();
+            Pass();
+        }
+
         public void Type(string text)
         {
             foreach (char letter in text)
@@ -317,6 +333,11 @@ public sealed unsafe class NextModernLocalTests : IDisposable
         both.Type("re");
         both.Same("are");
         Assert.Empty(both.Local.Rows);
+        both.Click(EnbOwnWindow.ClearLine);
+        both.Pass();
+        Assert.Equal(("", true), (both.Local.Search.Text, both.Local.Search.IsTyping));
+        Assert.NotEmpty(both.Local.Rows);
+        both.Type("are");
         both.Put(0x1B);
         both.Put(0x1B, 0x1000);
         Assert.Equal((true, "", false), (both.Local.IsOpen, both.Local.Search.Text, both.Local.Search.IsTyping));
@@ -339,20 +360,26 @@ public sealed unsafe class NextModernLocalTests : IDisposable
         both.Click(EnbOwnLocal.ByName, 0, true);
         both.Choose("Hide your total damage"); // it was sorted by that
         both.Same("without the column");
-        foreach (string label in (string[])["More see-through", "More see-through", "More see-through", "More see-through", "Less see-through", "Solid", "More see-through"])
+        // The same columns behind the gear.
+        both.Click(EnbOwnWindow.Gear);
+        Assert.Equal(["Background", "Use for all windows", "Columns", "Hide speed", "Hide your damage per second", "Hide their damage per second", "Show your total damage", "Hide their total damage"], both.Desk.Menu.Entries.Select(static e => e.Label));
+        both.Desk.Menu.Close();
+        foreach (double solid in (double[])[.8, .07, 0, 1, .8])
         {
-            both.Click(EnbOwnWindow.Body, 0, true);
-            both.Choose(label);
-            both.Same(label);
+            both.Slide(solid);
+            both.Same("solid by " + solid);
         }
+
         Do("the kinds over it", EnbOwnLocal.Kinds);
         both.Click(EnbOwnLocal.Exit, 0, true);
-        both.Choose("Solid");
+        Assert.DoesNotContain(both.Desk.Menu.Entries, static e => e.Label.StartsWith("Background", StringComparison.Ordinal));
+        both.Desk.Menu.Close();
+        both.Slide(1);
         both.Same("solid again");
         Assert.Equal((0b10111, 1d), (both.Local.ShownColumns, both.Local.Opacity));
         // Each choice goes into the preferences.
         Assert.Equal([1, 3, 7, 15, 31, 23], columns);
-        Assert.Equal([.8, .6, .4, .2, .4, 1, .8, 1], opacities);
+        Assert.Equal([.8, .07, 0, 1, .8, 1], opacities.Select(static o => Math.Round(o, 6))); // each once, not on the way
     });
 
     [InstalledRetailFact(windowsOnly: true)]
@@ -493,6 +520,27 @@ public sealed unsafe class NextModernLocalTests : IDisposable
         Assert.Equal((0, 40), (both.Local.First, both.Local.Rows.Count));
     });
 
+    /// <summary>Its corner goes with the mouse, also when Edit mode has moved the window and made it larger.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ItsCornerGoesWithTheMouseWhereverTheWindowIsPut() => With(_folder, 1, both =>
+    {
+        both.Put(s_things);
+        both.Kept.At["Local"] = new(.1, .1); // where there is room at its right
+        both.Local.PlacesChanged();
+        EnbUiPlacement place = new(.05, 0, 1.5);
+        NextModernSame.Put(both.Desk, Path.Combine(_folder, "layouts"), EnbUiGroup.ModernLocal, place);
+        both.Pass();
+        var before = both.Local.Bounds;
+        var from = place.Apply(both.Local.Hits.Single(static h => h.Part == EnbOwnLocal.Sizing).Bounds.Center, both.Desk.Size);
+        both.Point(from);
+        Assert.Equal(EnbOwnLocal.Sizing, both.Local.Hover.Part);
+        Assert.True(both.Put(1));
+        both.Point(new(from.X + 60, from.Y));
+        Assert.True(both.Put(1, 0x1000));
+        both.Pass();
+        Assert.Equal(before.Width + 40, both.Local.Bounds.Width, 0);
+    });
+
     [InstalledRetailFact(windowsOnly: true)]
     public void ItsPlaceAndSizeAreKept() => With(_folder, 1.5, both =>
     {
@@ -549,7 +597,9 @@ public sealed unsafe class NextModernLocalTests : IDisposable
         Assert.Equal(size, both.Kept.Size["Local"]);
         if (both.Desk.Menu.IsOpen) both.Desk.Menu.Close();
         both.Click(EnbOwnLocal.Sizing, 0, true);
-        both.Choose("Solid");
+        Assert.True(both.Desk.Menu.IsOpen);
+        both.Desk.Menu.Close();
+        both.Pass();
         both.Same("the menu at the corner");
         // Nor does the button that moves nothing, behind one that did.
         both.Point(new(1, 1));
@@ -856,7 +906,8 @@ public sealed unsafe class NextModernLocalTests : IDisposable
             Assert.Equal(7, walks.Count);
             NextFixed.Is((object)walks);
             both.Click(EnbOwnLocal.Row, 0, true);
-            both.Choose("More see-through");
+            Assert.False(both.Desk.Menu.IsOpen); // there are no columns in a station
+            both.Slide(.8);
             both.Same("seen through");
             // Its size and place there are its own.
             Assert.Empty(both.Kept.At);

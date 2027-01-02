@@ -80,7 +80,7 @@ public sealed class NextModernMarkersTests
         }
 
         // The mouse goes elsewhere: it stays lit, for it waits.
-        Over(pair, EnbOwnMap.Background);
+        Over(pair, EnbOwnSectorMap.Coordinates);
         pair.Same("the mouse elsewhere");
         // The click on the map places one, and asks for its name.
         pair.Point(pair.In(.62, .31));
@@ -123,6 +123,46 @@ public sealed class NextModernMarkersTests
         marks.ToggleAdding();
         for (int i = 0; i < 2; i++) Pass(pair);
         Assert.True(Same(asks, Button()));
+    });
+
+    /// <summary>The names of the markers stand on the map at first, and where nothing was ever kept of them; without the tick only the one under the mouse has its name, with its note. The row is there with the markers alone.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheirNamesHaveARow() => With((pair, _) =>
+    {
+        var book = pair.Play.Waypoints.Book;
+        var at = pair.Pip.PlaceAt(new(.3f, .3f));
+        book.Add(1, "Saturn", new(at, 0), "Made up", "a note");
+        List<int> kept = [];
+        pair.Map.ChoiceChanged = () => kept.Add(pair.Map.ShownNames);
+        string Words(bool over)
+        {
+            pair.Point(pair.In(over ? .3 : .6, over ? .3 : .45));
+            Pass(pair);
+            return string.Join(", ", pair.Pip.OwnDrawing!.Texts.Select(static t => Rig.TextOf(t).TrimEnd()).Order(StringComparer.Ordinal));
+        }
+
+        bool There() => pair.Map.Hits.Any(static h => h.Part == EnbOwnSectorMap.MarkerNames);
+        Assert.True(There());
+        Assert.Equal("Made up", Words(false));
+        Assert.Equal("Made up, a note", Words(true));
+        Over(pair, EnbOwnSectorMap.MarkerNames);
+        pair.Press();
+        Assert.Equal([7 + 64], kept);
+        Assert.Equal("", Words(false));
+        Assert.Equal("Made up, a note", Words(true));
+        // What was kept before there was such a row; and what is kept now.
+        pair.Map.Restore(7, false, .59);
+        Assert.Equal("Made up", Words(false));
+        pair.Map.Restore(7 + 64, false, .59);
+        Assert.Equal("", Words(false));
+        Assert.Equal(7 + 64, pair.Map.ShownNames);
+        // The original window has no such row: there they stand.
+        pair.Maps.Leave();
+        Assert.True(pair.Play.Waypoints.Marks.ShowsNames);
+        pair.Maps.Follow();
+        Assert.False(pair.Play.Waypoints.Marks.ShowsNames);
+        Take(pair, new());
+        Assert.False(There());
     });
 
     [InstalledRetailFact(windowsOnly: true)]

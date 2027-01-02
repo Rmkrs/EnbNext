@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using EnbNext.Presentation;
 
 namespace EnbNext.Engine;
 
@@ -24,6 +25,7 @@ internal sealed unsafe class EnbOwnLog(EnbOwnDesk desk, EnbSClient client) : Enb
     private bool _follows = true, _entered;
 
     public override string Name => "Log";
+    protected internal override EnbUiGroup AsAWhole => EnbUiGroup.ModernLog;
 
     internal EnbCaptainsLogWindow? Page => (client.ChatPanel as EnbChatPanel)?.PageF8 is EnbCaptainsLogWindow { Open7C: true, TextBC: not null, PageC0: not null } page ? page : null;
     protected override bool Stands => Page is not null;
@@ -185,7 +187,7 @@ internal sealed unsafe class EnbOwnLog(EnbOwnDesk desk, EnbSClient client) : Enb
         double at = x + wideBack + gap * 3, label = Math.Ceiling(Measure(number, text));
         Text(number, new(at, y, label, head), Quiet, text);
         var box = new EnbUiRect(at + label + gap * 2, y, Math.Round(52 * u), head);
-        Frame(EnbOwnFrameKind.Info, box);
+        SearchFrame(box);
         Place(Number, 0, box, "Click to type the page to turn to (1 to 999).");
         Text(_number.WithCaret(), box, Plain, text, 1);
         at = box.Right + gap * 2;
@@ -197,7 +199,7 @@ internal sealed unsafe class EnbOwnLog(EnbOwnDesk desk, EnbSClient client) : Enb
         y += head + gap * 2;
 
         var area = new EnbUiRect(x, y, wide, body);
-        Frame(EnbOwnFrameKind.Info, area);
+        SearchFrame(area);
         Place(Writing, 0, area, "");
         double left = x + inner, room = wide - inner * 2 - 8 * u, top = y + inner / 2;
         CutLines(_room = room);
@@ -251,8 +253,9 @@ internal sealed unsafe class EnbOwnLog(EnbOwnDesk desk, EnbSClient client) : Enb
                 if (!page.TextBC!.IsActive) Write(page);
                 if (_lines.Count == 0) break;
                 Now();
-                int line = Math.Clamp(_first + (int)Math.Floor((PressPoint.Y - _writing.Y) / Math.Max(1, LineHeight)), 0, _lines.Count - 1);
-                SetCursor(IndexAt(line, PressPoint.X - _writing.X));
+                var at = Inside(PressPoint);
+                int line = Math.Clamp(_first + (int)Math.Floor((at.Y - _writing.Y) / Math.Max(1, LineHeight)), 0, _lines.Count - 1);
+                SetCursor(IndexAt(line, at.X - _writing.X));
                 break;
         }
     }

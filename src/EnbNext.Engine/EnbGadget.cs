@@ -187,7 +187,7 @@ public abstract unsafe class EnbGadget : IEnbViewInterfaceObject
     /// <summary>vt+0x18 0050A940.</summary>
     public virtual int Slot18() => 0;
 
-    /// <summary>Not in the original client: it stands for space itself, and has the mouse also while the player has hidden the interface (<see cref="EnbOwnInterface.IsHidden"/>).</summary>
+    /// <summary>Not in the original client: it stands for space itself or for the room of a station, and has the mouse also while the player has hidden the interface (<see cref="EnbOwnInterface.IsHidden"/>).</summary>
     internal virtual bool IsOfSpace => false;
     /// <summary>vt+0x1C 0050A960.</summary>
     public virtual int Slot1C() => 0;
@@ -711,6 +711,7 @@ public abstract unsafe class EnbGadget : IEnbViewInterfaceObject
     /// the event for its window when it was not there.</para></summary>
     public static EnbInputEvent RunInput(EnbGadgetListManager manager)
     {
+        LetGoElsewhere.Clear();
         EventGadget = null;
         EventFlags = 0;
         EnbOwnInterface.Ask(manager);
@@ -719,7 +720,9 @@ public abstract unsafe class EnbGadget : IEnbViewInterfaceObject
         while (more)
         {
             EnbInputHandlers.GetEvent(out e);
-            if (!EnbOwnSmallMenus.Take(in e, manager) && !EnbOwnInterface.Take(in e) && e.Key is not (0x10 or 0x11 or 0x12)) break;
+            bool taken = EnbOwnSmallMenus.Take(in e, manager) || EnbOwnInterface.Take(in e);
+            if (!taken && e.Key is not (0x10 or 0x11 or 0x12)) break;
+            if (taken && IsKeyLetGo(in e)) LetGoElsewhere.Add(e);
             more = EnbInputHandlers.PeekEvent(out e);
         }
         if (e.Key == 0)
@@ -799,6 +802,8 @@ public abstract unsafe class EnbGadget : IEnbViewInterfaceObject
             else gadget.StartFlash(false, null);
         }
 
+        // A line that is typed in has made the event its own.
+        if (IsKeyLetGo(in LastEvent) && e.Key != LastEvent.Key) LetGoElsewhere.Add(LastEvent);
         (manager.UnderMouse3C, s_underMouse) = (s_underMouse, manager.UnderMouse3C);
         if (taker is not null && (events & 0x1111) != 0 && manager.BringToFront(taker.Group08))
         {
@@ -807,6 +812,11 @@ public abstract unsafe class EnbGadget : IEnbViewInterfaceObject
         }
         return e;
     }
+
+    /// <summary>Not in the original client: the keys whose release went to a line or a window in the last <see cref="RunInput"/>, and to nobody else. Who was told that one of them is held has to hear of it (<see cref="EnbSClient.HandleEvent"/>).</summary>
+    internal static readonly List<EnbInputEvent> LetGoElsewhere = [];
+
+    private static bool IsKeyLetGo(in EnbInputEvent e) => (e.Flags & 0x1000) != 0 && e.Key is > 4 and < 0x100;
 
     private static float Clamp01(float v) => !(v >= 0f) ? 0f : v > 1f ? 1f : v;
 

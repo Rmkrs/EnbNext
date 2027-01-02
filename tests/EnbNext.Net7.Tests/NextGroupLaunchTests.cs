@@ -102,7 +102,7 @@ public sealed class NextGroupLaunchTests : IDisposable
     private static readonly EnbOwnCharacterRow[] s_rows =
     [
         new("Jenna", "Online", "", "Luna\nIn space - Group leader"), new("Ann of the very long name", "Starting"), new("Bo", "Offline", "Client exited.", "", CanStart: true), new("Cy", "Failed", "No password.", "", CanStart: true),
-        new("Di", "Waiting"), new("Ed", "Online", "", "Mars\nDocked - Not grouped", CanInvite: true),
+        new("Di", "Waiting"), new("Ed", "Online", "", "Mars\nDocked - Not grouped", CanInvite: true, CanQuit: true),
     ];
 
     /// <summary>Its place, its rows, the buttons, the light, folded and not, in both looks.</summary>
@@ -188,6 +188,10 @@ public sealed class NextGroupLaunchTests : IDisposable
                 Told("launch " + i, s_rows[i].CanStart && beside == 0 ? ["start " + i] : []);
                 Assert.Null(HitOf(both, EnbOwnMyCharacters.Launch, 0));
             }
+
+            both.Click(HitOf(both, EnbOwnMyCharacters.Row, i)!.Value.Center, right: true);
+            both.Click(HitOf(both, EnbOwnMyCharacters.Leave, 0)!.Value.Center);
+            Told("quit " + i, s_rows[i].CanQuit ? ["quit " + i] : []);
         }
 
         both.Click(HitOf(both, EnbOwnMyCharacters.InviteAll, 0)!.Value.Center);
@@ -198,6 +202,16 @@ public sealed class NextGroupLaunchTests : IDisposable
         both.Show(s_rows[..5]);
         both.Frame();
         Assert.Null(HitOf(both, EnbOwnMyCharacters.Launch, 0));
+
+        // Another one comes in above him, and he is meant all the same.
+        both.Show(s_rows);
+        both.Frame();
+        both.Click(HitOf(both, EnbOwnMyCharacters.Row, 5)!.Value.Center, right: true);
+        both.Show([new("Abe", "Online", CanQuit: true), .. s_rows]);
+        both.Frame();
+        both.Known.Told.Clear();
+        both.Click(HitOf(both, EnbOwnMyCharacters.Leave, 0)!.Value.Center);
+        Told("quit the same one", "quit 6");
     });
 
     /// <summary>The Modern UI: the menus on the right button have the earlier client's entries, each does its thing, and for whom it was opened; the title moves the panel.</summary>
@@ -233,6 +247,7 @@ public sealed class NextGroupLaunchTests : IDisposable
             var at = HitOf(both, EnbOwnMyCharacters.Row, i)!.Value.Center;
             Choose(at, 0, s_rows[i].CanStart ? ["start " + i] : []);
             Choose(at, 1, s_rows[i].CanInvite ? ["invite " + i] : []);
+            Choose(at, 2, s_rows[i].CanQuit ? ["quit " + i] : []);
         }
 
         // Ed is in another place and somewhere else by the time he is asked, and the next time he is gone.
@@ -266,6 +281,33 @@ public sealed class NextGroupLaunchTests : IDisposable
         Choose(title, 1);
         both.Pair.Point(new(1, 1));
         Same(both, "not folded");
+
+        // It has no cross, so its gear is seen only while the mouse is on it or what the gear opened is there.
+        Assert.Null(HitOf(both, EnbOwnWindow.Gear, 0));
+        both.Pair.Point(HitOf(both, EnbOwnMyCharacters.Row, 2)!.Value.Center);
+        both.Frame();
+        var gear = HitOf(both, EnbOwnWindow.Gear, 0)!.Value;
+        both.Pair.Point(gear.Center);
+        both.Frame();
+        both.Pair.Put(1);
+        both.Frame();
+        both.Pair.Put(1, 0x1000);
+        both.Frame();
+        Assert.Equal(["Background", "Use for all windows"], menu.Entries.Select(static e => e.Label));
+        var track = menu.TrackOf("Background")!.Value;
+        both.Pair.Point(new(track.X + track.Width / 4, track.Center.Y));
+        both.Pair.Put(1);
+        both.Frame();
+        Same(both, "a quarter");
+        Assert.Equal((.25, .25f), (both.Pair.Desk.Grounds.Of("Characters"), both.Panel.Elements.OfType<EnbOwnFrame>().First().Opacity));
+        both.Pair.Point(new(track.X - 50, track.Center.Y));
+        both.Pair.Put(1, 0x1000);
+        menu.Close();
+        both.Pair.Point(new(1, 1));
+        Same(both, "no ground");
+        Assert.Null(HitOf(both, EnbOwnWindow.Gear, 0));
+        both.Pair.Desk.Grounds.Restore(null);
+        both.Panel.Dirty();
 
         // Dragged by its title, with the earlier client's.
         both.Pair.Point(title);

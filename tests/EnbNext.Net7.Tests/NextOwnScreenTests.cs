@@ -74,7 +74,7 @@ public sealed unsafe class NextOwnScreenTests(ITestOutputHelper output) : IDispo
         }
 
         output.WriteLine(string.Join(' ', pressed));
-        Assert.Equal(station ? "Inventory Vault Equipment Skills Missions Factions Map Galaxy Local Music Items Social Log Help Options" : "Inventory Equipment Skills Missions Factions Map Galaxy Local Music Items Social Log Help Options", string.Join(' ', pressed));
+        Assert.Equal("Inventory Vault Equipment Skills Missions Factions Map Galaxy Local Music Items Social Log Help Options", string.Join(' ', pressed));
         Assert.DoesNotContain(client.Told, static text => text.Contains("FAULT", StringComparison.Ordinal));
     });
 

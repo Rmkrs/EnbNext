@@ -7,6 +7,8 @@ namespace EnbNext.Engine;
 public sealed partial class EnbClientBridge
 {
     private const int TurnsLeft = 0x40000, TurnsRight = 0x40001, Rests = 0x60000;
+    // The first two are shares for each picture in the original client. Here they are those of a picture at 60 a second, whatever there are.
+    private const float Picture = 1000f / 60;
     private const float Fades = 0.85f, Follows = 0.2f, TurnRateScale = 50f;                                                 // 00AEEA98, 00AEEA94, 00AEEA40
 
     /// <summary>+0x58: where the eye stands beside the bone of the camera (<see cref="Shake"/>).</summary>
@@ -19,6 +21,9 @@ public sealed partial class EnbClientBridge
         EyeOffset58 = new Vector3(4f * offset.X, 4f * offset.Y, 0f);
         if (offset.X != 0f || offset.Y != 0f) PlayGesture(0x30000, 1f, 0, -1);
     }
+    // So long ago the head was turned last, in milliseconds.
+    private float _still;
+
     /// <summary>+0x64: how the ship turns, smoothed: the bridge leans with +0x68 and +0x6C.</summary>
     public Vector3 Turn64;
 
@@ -76,13 +81,18 @@ public sealed partial class EnbClientBridge
         eye.M14 = ((float)(eye.M12 * off.Y) + (float)(eye.M13 * off.Z)) + (float)(off.X * eye.M11) + eye.M14;
         eye.M24 = ((float)(eye.M22 * off.Y) + (float)(eye.M21 * off.X)) + (float)(eye.M23 * off.Z) + eye.M24;
         eye.M34 = ((float)(eye.M32 * off.Y) + (float)(eye.M31 * off.X)) + (float)(eye.M33 * off.Z) + eye.M34;
-        // Nobody turned the head in this frame: it goes back.
-        if (Byte78 != 0) Byte78 = 0;
-        else
+        // Nobody has turned the head for longer than such a picture: it goes back. A slow hand does not move the mouse in every one of many pictures.
+        float time = MathF.Min(EnbCameraModule.Elapsed, 3 * Picture); // behind a picture that took long it goes on and does not jump
+        if (Byte78 != 0) (Byte78, _still) = (0, 0f);
+        else if (_still + time is var still && still > Picture)
         {
-            Heading74 *= Fades;
-            Tilt70 *= Fades;
+            float part = MathF.Pow(Fades, (still - MathF.Max(_still, Picture)) / Picture);
+            Heading74 *= part;
+            Tilt70 *= part;
+            _still = still;
         }
+        else _still = still;
+
         camera.ValidateTransform();
         var seen = EnbMatrix3D.MultiplyTransform(in camera.Transform, in eye);
         camera.SetTransform(in seen);
@@ -90,13 +100,14 @@ public sealed partial class EnbClientBridge
         Vector3 rate;
         ship.PositionState->Vt->GetTurnRate(ship.PositionState, &rate, Owner4.Time10BC);
         rate = CameraIndex18 == 0 ? new Vector3(rate.X * TurnRateScale, rate.Y * TurnRateScale, rate.Z * TurnRateScale) : default;
-        Turn64 = new Vector3(Follow(Turn64.X, rate.X), Follow(Turn64.Y, rate.Y), Follow(Turn64.Z, rate.Z));
+        float share = 1f - MathF.Pow(1f - Follows, time / Picture);
+        Turn64 = new Vector3(Follow(Turn64.X, rate.X, share), Follow(Turn64.Y, rate.Y, share), Follow(Turn64.Z, rate.Z, share));
         var lean = LeanOf(Turn64);
         model.SetTransform(in lean);
         Ambient80.Update((int)Owner4.Time10BC);
     }
 
-    private static float Follow(float now, float to) => (float)((float)(to - now) * Follows) + now;
+    private static float Follow(float now, float to, float share) => (float)((float)(to - now) * share) + now;
 
     // Two rows of a matrix turned before it: a = a cos + b sin, b = b cos - a sin; and the other way round.
     private static void TurnY(ref float a, ref float b, double sin, float cos) => (a, b) = ((float)(a * cos) + (float)(b * sin), (float)(b * cos) - (float)(a * sin));

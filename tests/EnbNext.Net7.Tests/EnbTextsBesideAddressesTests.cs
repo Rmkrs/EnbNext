@@ -19,6 +19,7 @@ public sealed partial class EnbTextsBesideAddressesTests
         ("EnbBrowserLinks", "lkey", "the same"),
         ("EnbSClient.Commands", "OOC", "the name of the channel; the text of src beside it is the command"),
         ("EnbNextComposeWindow", "%s.%s", "a number and a name in a list of Next's own"),
+        ("EnbOwnClock", "%3d : %s : %s", "the time of the stopwatch, which is Next's own"),
         ("EnbOpenGlVs11Shader", "%s-%03d", "a line of a shader"),
     ];
 

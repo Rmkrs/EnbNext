@@ -16,7 +16,7 @@ public unsafe partial class EnbSClient
     int IEnbInterfaceClient.Mode136C => Mode;
     bool IEnbInterfaceClient.IsCameraAway => IsCameraAway;
     void IEnbInterfaceClient.SetThrust(int direction) => SetThrust(direction, false);
-    bool? IEnbInterfaceClient.PrepareWarp1354() => (MainView1354?.Radar80 as EnbRadarSystem)?.PrepareWarp();
+    bool? IEnbInterfaceClient.PrepareWarp1354() => (MainView1354?.Radar80 as EnbRadarSystem)?.PrepareWarp(true);
     void IEnbInterfaceClient.ResetLoadedMap1368()
     {
         if (LoadingView is { Byte68: true }) ResetLoadedMap();

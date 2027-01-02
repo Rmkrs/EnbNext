@@ -186,4 +186,185 @@ public sealed unsafe class NextUseTargetTests : IDisposable
         Assert.Equal(modern ? ["take 3"] : [], others.Asked);
         others.Open = null;
     });
+
+    // Several that can mine; they stand there in the order that the client of the one that leads gives them.
+    private sealed class Crew : IEnbOwnFarHarvests
+    {
+        public readonly List<string> Asked = [];
+        public EnbOwnFarPilot[] Pilots = [];
+        public bool Held;
+        public EnbOwnFarHarvest? Open { get; set; }
+        public void Take(EnbOwnFarHarvest harvest, int slot) => Asked.Add(harvest.Pilot + " takes " + slot);
+        public void Close(EnbOwnFarHarvest harvest)
+        {
+            Asked.Add(harvest.Pilot + " closes");
+            (Open, Held) = (null, true);
+        }
+
+        public bool IsHeld(uint target) => Held;
+        public EnbOwnFarPilot[] At(uint target) => Pilots;
+        public void Prospect(EnbOwnFarPilot pilot, uint target) => Asked.Add(pilot.Name + " begins");
+        public void ProspectAgain(EnbOwnFarPilot pilot, uint target) => Asked.Add(pilot.Name + " begins again");
+        public int? ReactorOf(uint avatar) => null;
+
+        public string Said()
+        {
+            string all = string.Join(", ", Asked);
+            Asked.Clear();
+            return all;
+        }
+    }
+
+    private static EnbOwnFarPilot Pilot(string name, bool? hasRoom = true, uint verb = EnbVerbs.Prospect) => new(Guid.NewGuid(), name, verb, 1, [], hasRoom);
+
+    // Two slots of the hold can be used, and both are full, or one is free.
+    private static void Hold(NextHideInterfaceTests.Play play, bool isFull)
+    {
+        var cargo = &EnbItemsTestWorld.InventoryOf(play.Session.GetShipObject()!)->Cargo;
+        cargo->Property.State = 1;
+        for (int i = 0; i < cargo->End - cargo->Begin; i++)
+        {
+            var item = (EnbItemAuxData*)cargo->Begin[i];
+            EnbItemsTestWorld.Set(&item->ItemTemplateID, i == 0 ? 900 : i == 1 && !isFull ? -1 : i == 1 ? 901 : -2);
+            EnbItemsTestWorld.Set(&item->StackCount, i < 2 ? 1 : 0);
+        }
+    }
+
+    /// <summary>Of several that can mine the best with room in its hold does it. When it is full in the middle the next one goes on, but only when the server has closed the window before it, for so long the asteroid is that one's alone; refused, it is asked once more, and
+    /// nobody else.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheBestWithRoomMinesAndTheNextGoesOn() => _around.In(new(ModernUi: true), play =>
+    {
+        var hands = new Hands(play);
+        var crew = new Crew();
+        play.Things.Harvests = crew;
+        var rock = hands.Target(0x26, 51, EnbVerbs.Scan);
+        EnbOwnFarPilot ann = Pilot("Ann"), ben = Pilot("Ben"), cid = Pilot("Cid", verb: EnbVerbs.Prospect | 3), dee = Pilot("Dee", false);
+        void After(uint time)
+        {
+            uint from = play.Session.FrameTime;
+            while (play.Session.FrameTime - from < time)
+            {
+                play.Turns(1);
+                Thread.Sleep(5);
+            }
+        }
+
+        void Presses(string asked)
+        {
+            Assert.Empty(hands.Press());
+            Assert.Equal(asked, crew.Said());
+        }
+
+        // Out of range, then the best; the full one last, and only when there is no other.
+        crew.Pilots = [cid, ann, ben, dee];
+        Presses("Ann begins");
+        // Another has the asteroid and the server refuses: no one else is sent there.
+        Presses("Ann begins");
+        crew.Pilots = [cid, dee];
+        Presses("Dee begins");
+        crew.Pilots = [cid];
+        Presses("");
+
+        // What fits before what does not.
+        EnbOwnFarItem small = new(5, 571, "Ore", 1, 2, 0xD, 1, -1, 4), large = new(3, 570, "Ore", 1, 2, 0xD, 1, -1, 4, false);
+        crew.Pilots = [ann, ben, dee];
+        crew.Open = new("Ann", 51, [large, small]);
+        Presses("Ann takes 5");
+
+        // Full in the middle. The next one begins when the server has closed the window.
+        crew.Pilots = [ben, ann with { HasRoom = false }, dee];
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann closes");
+        After(EnbNextUseTarget.Pause * 3);
+        Presses("");
+        crew.Held = false;
+        After(EnbNextUseTarget.Pause + 100);
+        Assert.Equal("Ben begins", crew.Said());
+        crew.Open = new("Ben", 51, [small]);
+        After(EnbNextUseTarget.Again + 200);
+        Assert.Equal("", crew.Said());
+        Presses("Ben takes 5");
+
+        // It was too early for the server: once more, and no more.
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann closes");
+        crew.Held = false;
+        After(EnbNextUseTarget.Pause + 100);
+        Assert.Equal("Ben begins", crew.Said());
+        After(EnbNextUseTarget.Again + 100);
+        Assert.Equal("Ben begins again", crew.Said());
+        After(EnbNextUseTarget.Again * 2);
+        Assert.Equal("", crew.Said());
+
+        // The server does not close it, or the player looks at something else: nobody begins.
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann closes");
+        After(EnbNextUseTarget.Longest + 100);
+        crew.Held = false;
+        After(EnbNextUseTarget.Pause * 3);
+        Assert.Equal("", crew.Said());
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann closes");
+        hands.Target(0x26, 52, EnbVerbs.Scan);
+        crew.Held = false;
+        After(EnbNextUseTarget.Pause * 3);
+        Assert.Equal("", crew.Said());
+        hands.Target(0x26, 51, EnbVerbs.Scan);
+
+        // Nobody has room: the window stays, and the server says why not.
+        crew.Pilots = [ann with { HasRoom = false }, dee];
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann takes 3");
+        crew.Open = null;
+
+        // This client goes first while it has room, and comes in when another is full.
+        crew.Pilots = [ann, ben];
+        Hold(play, false);
+        hands.Verbs(rock, EnbVerbs.Scan, EnbVerbs.Prospect);
+        string own = Assert.Single(hands.Press());
+        Assert.StartsWith("2C ", own);
+        Assert.Equal("", crew.Said());
+        crew.Pilots = [ann with { HasRoom = false }];
+        crew.Open = new("Ann", 51, [large]);
+        Presses("Ann closes");
+        crew.Held = false;
+        hands.Heard();
+        After(EnbNextUseTarget.Pause + 100);
+        Assert.Equal([own], hands.Heard());
+        After(EnbNextUseTarget.Again + 100);
+        Assert.Equal([own], hands.Heard()); // once more, as the window has not come
+        Assert.Equal("", crew.Said());
+
+        // Full from the beginning, and in the middle of its own window.
+        crew.Pilots = [ann, ben];
+        Hold(play, true);
+        var ore = (EnbItemAuxData*)((EnbHarvestableAuxData*)rock.AuxDataTree)->HarvestableResources.Begin[2];
+        EnbItemsTestWorld.Set(&ore->ItemTemplateID, 570);
+        EnbItemsTestWorld.Set(&ore->StackCount, 4);
+        Presses("Ann begins");
+        hands.Cockpit.ShowHarvest(true);
+        play.Turns(3);
+        Assert.Equal([own], hands.Press());
+        Assert.Equal("", crew.Said());
+        After(EnbNextUseTarget.Pause * 3);
+        Assert.True(hands.Cockpit.HarvestCC!.Open7C);
+        Assert.Equal("", crew.Said());
+        hands.Cockpit.ShowHarvest(false);
+        After(EnbNextUseTarget.Pause + 100);
+        Assert.Equal("Ann begins", crew.Said());
+        crew.Open = new("Ann", 51, [small]);
+        play.Turns(3);
+
+        // Nobody else: its own window stays too.
+        crew.Open = null;
+        crew.Pilots = [dee];
+        hands.Cockpit.ShowHarvest(true);
+        play.Turns(3);
+        Assert.Equal([2], Slots(hands.Press()));
+        hands.Cockpit.ShowHarvest(false);
+        play.Turns(3);
+        Assert.Equal([own], hands.Press());
+        Assert.Equal("", crew.Said());
+    });
 }

@@ -61,7 +61,7 @@ public sealed unsafe partial class EnbStationRoom
         var sort = new EnbLocalInterfaceSort(this);
         try
         {
-            FloorB8 = new EnbStationFloorGadget();
+            FloorB8 = new EnbStationFloorGadget { Client = Client40!.GetSClient() };
             FloorB8.SetLastSortGroup(true);
             FloorB8.SetSort(1000);
             Gadgets64.Add(FloorB8, ActionFloor, View48, true, false);

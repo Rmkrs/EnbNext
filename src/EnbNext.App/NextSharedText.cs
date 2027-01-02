@@ -150,7 +150,7 @@ internal sealed class NextChatTabs(string folder, Action<string> log) : IDisposa
     public void Dispose() => _text.Dispose();
 }
 
-/// <summary>Not in the original client: the options of Next that are one set for all characters anyway (Quality of Life in startup.json), when another client of the player has kept others: they hold here within a second, but not while he chooses here.</summary>
+/// <summary>Not in the original client: the options of Next that are one set for all characters anyway (Quality of Life in startup.json), and the backgrounds of the windows, when another client of the player has kept others: they hold here within a second, but not while he chooses here.</summary>
 /// <param name="path">startup.json.</param>
 internal sealed class NextSharedQuality(EnbHostWindow window, string path, Action<string> log) : IDisposable
 {
@@ -165,6 +165,8 @@ internal sealed class NextSharedQuality(EnbHostWindow window, string path, Actio
     private EnbNext.Presentation.EnbQuickSetup? _setup = window.Preferences.QuickSetup;
     private readonly List<(EnbNext.Presentation.EnbQuickSetup Was, long At)> _setupBefore = [];
     private long _setupSince, _heldSince;
+    private Dictionary<string, double>? _groundsThere = window.Preferences.ModernBackgrounds, _grounds = window.Preferences.ModernBackgrounds;
+    private long _groundsSince;
     private DateTime _read;
     private long _seen, _next;
     // What he had here before, for some seconds: what this client keeps is written behind its back, so when he chooses quickly an older choice of his own can stand there, which is nobody else's.
@@ -189,6 +191,7 @@ internal sealed class NextSharedQuality(EnbHostWindow window, string path, Actio
             (_setup, _setupSince) = (window.Preferences.QuickSetup, now);
         }
 
+        if (!ReferenceEquals(_grounds, window.Preferences.ModernBackgrounds)) (_grounds, _groundsSince) = (window.Preferences.ModernBackgrounds, now);
         if (window.OnTrial || now < _next) return;
         _next = now + 1000;
         _watch.Watch(_paths);
@@ -211,6 +214,7 @@ internal sealed class NextSharedQuality(EnbHostWindow window, string path, Actio
         bool isAnother = there.QualityOfLife is { } its && its != _there;
         (_there, _read) = (there.QualityOfLife, written);
         TakeSetup(there);
+        TakeGrounds(there.ModernBackgrounds);
         _before.RemoveAll(static b => Environment.TickCount64 - b.At > OwnMs);
         if (!isAnother || there.QualityOfLife == window.Preferences.QualityOfLife || _before.Exists(b => b.Was == there.QualityOfLife)) return;
         window.Take(p => p with { QualityOfLife = there.QualityOfLife });
@@ -232,6 +236,44 @@ internal sealed class NextSharedQuality(EnbHostWindow window, string path, Actio
         window.Take(p => p with { QuickSetup = setup, EnhancedGraphics = isChosen ? there.EnhancedGraphics : p.EnhancedGraphics });
         window.Change(p => p with { QuickSetup = both }); // and what this one has changed meanwhile is written
         (_setup, _setupSince) = (both, 0);
+    }
+
+    // So long after a choice here it is in the file, also when that was held for a moment.
+    private const long WrittenWithin = 2000;
+
+    // How solid the backgrounds of the windows are, window by window: what was changed in the file since the last look. What was chosen here just now is written first: what stands there then is the later one.
+    private void TakeGrounds(Dictionary<string, double>? there)
+    {
+        var (before, mine) = (_groundsThere ?? [], window.Preferences.ModernBackgrounds ?? []);
+        if (Environment.TickCount64 - _groundsSince < WrittenWithin)
+        {
+            // What was chosen here and stands there by now is where another client goes on from, also back to what was there before.
+            Dictionary<string, double> seen = new(before);
+            foreach (string name in before.Keys.Union((there ?? []).Keys))
+                if (Of(there, name) is var its && its == Of(mine, name))
+                    if (its is { } solid) seen[name] = solid;
+                    else seen.Remove(name);
+            (_groundsThere, _read, _seen) = (seen, default, 0);
+            return;
+        }
+
+        _groundsThere = there;
+        Dictionary<string, double> both = new(mine);
+        bool changed = false;
+        foreach (string name in before.Keys.Union((there ?? []).Keys))
+        {
+            double? now = Of(there, name);
+            if (now == Of(before, name) || now == Of(mine, name)) continue;
+            changed = true;
+            if (now is { } solid) both[name] = solid;
+            else both.Remove(name);
+        }
+
+        if (!changed) return;
+        window.Take(p => p with { ModernBackgrounds = there });
+        window.Change(p => p with { ModernBackgrounds = both });
+        _grounds = both;
+        static double? Of(Dictionary<string, double>? of, string name) => of is not null && of.TryGetValue(name, out double solid) ? solid : null;
     }
 
     public void Dispose() => _watch.Dispose();

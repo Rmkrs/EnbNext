@@ -342,6 +342,15 @@ public sealed unsafe class NextModernSocialTests : IDisposable
         both.SameRequests("nothing else is done before the name is there");
         both.Type("Megan", "_friendInput");
         both.Compare("typed");
+        // Without a background the box is still seen.
+        both.Stage.Desk.Grounds.Set("Friends", 0);
+        window.Dirty();
+        Pass(both.Stage);
+        var box = window.Hits.Single(static h => h.Part == EnbOwnFriends.Field).Bounds;
+        Assert.Equal(.35f, window.Elements.OfType<EnbOwnFrame>().Single(f => f.Bounds == box).Opacity);
+        both.Stage.Desk.Grounds.Restore(null);
+        window.Dirty();
+        Pass(both.Stage);
         // Shift alone is no key to the line.
         Assert.False(EnbOwnTheirLine.Key(page.EntryB0.LineAC!, new EnbInputEvent { Key = 0x10 }));
         both.On(window, EnbOwnFriends.EntryPress, 1);

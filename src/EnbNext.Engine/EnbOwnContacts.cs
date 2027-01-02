@@ -87,7 +87,7 @@ internal sealed unsafe class EnbOwnContacts(EnbSClient client)
             {
                 if (node.NodeObject is not { } obj || obj == player || obj.IsLeftOut || !IsPlaced(obj)) continue;
                 cache.SetObject(obj);
-                if (!cache.CanBeTargeted() || obj != target && !cache.IsInRange()) continue;
+                if (!cache.CanBeTargeted() || obj != target && (!cache.IsInRange() || client.OwnLabels?.HidesEverywhere(obj) == true)) continue;
                 if (Count == _all.Count) _all.Add(new());
                 Write(_all[Count++], obj, obj == target, in cache, ref text);
             }

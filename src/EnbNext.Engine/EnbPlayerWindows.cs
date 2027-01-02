@@ -222,6 +222,9 @@ public sealed unsafe partial class EnbPlayerWindows : EnbInterfaceWindow, IEnbPl
         for (int key = PingKey; key <= GalaxyMapKey; key++) keys.RemoveKeys(Keys4C, NameOf(key));
     }
 
+    // The vault was opened in space: the server hears neither of that nor of its end.
+    private bool _onlyLooked;
+
     /// <summary>vt+0x68 00693E70(id) (RET 4): a button or a key opens its window, or closes it when it is open; what opens shuts the menu of the options. The sound: SR_scifielectronic40 when the map, the character or the ship was opened by its
     /// button, or the hold by its key, else 42. True for all but a number it does not know, and while <see cref="WorksBC"/> is off for that too.</summary>
     public override bool OnAction(int id)
@@ -234,7 +237,6 @@ public sealed unsafe partial class EnbPlayerWindows : EnbInterfaceWindow, IEnbPl
         }
         if (Apart && id is ShipButton or CargoKey or EquipmentKey or VaultKey)
         {
-            if (id == VaultKey && SClient?.IsStationShown != true) return true;
             Toggle(id switch { EquipmentKey => Equipment, VaultKey => Vault, _ => Cargo });
             ShutMenu();
             EnbBridgeInterfaceMesh.PlaySound("TextClick03.wav\0"u8);
@@ -450,7 +452,8 @@ public sealed unsafe partial class EnbPlayerWindows : EnbInterfaceWindow, IEnbPl
         if (Apart && window is Cargo or Equipment or Vault)
         {
             if (Find(window) is not { Open7C: false } alone) return false;
-            sclient.SendUiTrigger(TriggerOf(window));
+            if (alone is EnbVaultWindow vault) _onlyLooked = vault.IsOnlyLookedAt;
+            if (window != Vault || !_onlyLooked) sclient.SendUiTrigger(TriggerOf(window));
             alone.Open();
             return true;
         }
@@ -490,6 +493,7 @@ public sealed unsafe partial class EnbPlayerWindows : EnbInterfaceWindow, IEnbPl
                 break;
             case Equipment: sclient?.SendUiTrigger(0x10); break;
             case Character: sclient?.SendUiTrigger(3); break;
+            case Vault when _onlyLooked: _onlyLooked = false; break;
             case Vault: sclient?.SendUiTrigger(0x12); break;
             case Map: sclient?.SendUiTrigger(0x14); break;
         }

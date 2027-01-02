@@ -148,7 +148,7 @@ internal sealed unsafe class EnbOwnStationMap(EnbOwnDesk desk, EnbSClient client
 
         // The station, where it is, and at the right the room the player is in.
         string inRoom = _self is { } me ? "You are in the " + EnbStationNames.Room(me.Room) : "";
-        double roomWidth = inRoom.Length > 0 ? Measure(inRoom, text) + gap : 0, names = wide - head - gap - roomWidth;
+        double roomWidth = inRoom.Length > 0 ? Measure(inRoom, text) + gap : 0, signs = head + GearRoom(head), names = wide - signs - gap - roomWidth;
         string station = _stationName.Length > 0 ? _stationName : "Station Map";
         Text(Cut(station, names, title), new(x, y, names, head), Title, title);
         if (_stationName.Length > 0 && _sectorName.Length > 0)
@@ -156,7 +156,7 @@ internal sealed unsafe class EnbOwnStationMap(EnbOwnDesk desk, EnbSClient client
             double after = Math.Min(names, Measure(station, title)) + gap * 1.5;
             if (names - after > 40 * u) Text(Cut(_systemName.Length > 0 ? _sectorName + ", " + _systemName : _sectorName, names - after, text), new(x + after, y, names - after, head), s_quiet, text);
         }
-        if (inRoom.Length > 0) Text(inRoom, new(x, y, wide - head - gap, head), s_quiet, text, 2);
+        if (inRoom.Length > 0) Text(inRoom, new(x, y, wide - signs - gap, head), s_quiet, text, 2);
         Cross(new(bounds.X + width - pad - head, y, head, head));
         y += head + gap;
 

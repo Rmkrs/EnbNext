@@ -4,7 +4,8 @@
   EnbOwnStationMap 142,159 995.556x641.391
   frame Window 142,159 995.556x641.391 by 0.889
   picture 82x21 #31e8ff634788 148,169 82x21
-  picture 144x19 #a758323ac821 959,170 144x19
+  picture 144x19 #a758323ac821 938,170 144x19
+  picture 15x15 #bb44b3caf9a3 1089,171 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1107,168 21x21
   picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
   picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
@@ -92,6 +93,7 @@
   picture 9x9 #af8bb885a7eb 905,303 9x9
   picture 9x9 #af8bb885a7eb 353,303 9x9
   place -1/0 142,159 995.556x641.391 None
+  place -8/0 1086,167.889 21.333x21.333 None "Window settings"
   place -2/0 1107.333,167.889 21.333x21.333 None "Close"
   place 1/0 628,436.653 36.628x16 None "You"
   place 1/1 587,215.377 42.214x16 None "a text of 49 #3be8eea42765"
@@ -139,10 +141,11 @@
   place 1/43 629,583 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/44 905,303 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/45 353,303 9x9 None "a text of 39 #fb348d4cf32d"
+- 90
 - 89
-- 88
-- 88
+- 89
 - EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
+- EnbUiRect(X 1086, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 628, Y 436.653, Width 36.628, Height 16)
 - EnbUiRect(X 587, Y 215.377, Width 42.214, Height 16)
@@ -218,27 +221,26 @@
 - (Terminal, 0, 2)
 - ["fontclick.wav"]
 - True
-- (Terminal, 0, 3)
 > "before he goes"
-  =138
+  =140
 > "on his way 0"
-  =138
+  =140
 > "on his way 100"
-  =11
+  =12
   picture 12x12 #4a96af1001ff 626,391 12x12
   picture 26x19 #4703cea297dc 638,389 26x19
   =44
   picture 183x19 #d0e2cf917e3e 459,374 183x19
-  =34
+  =35
   place 1/0 626,388.927 36.628x16 None "You"
   =23
   place 1/24 461.705,374.049 190.295x16 None "a text of 75 #e826a25ec02b"
   =21
-* "on his way 200" 138 #2a17ec0f4221
-* "on his way 300" 137 #a2442ce30b34
-* "on his way 400" 137 #54c9e0b03cee
-* "there" 135 #ff0a6ac6f8fd
-- 464 more #3d573179aa19
+* "on his way 200" 140 #6f60ab2a3e65
+* "on his way 300" 139 #c25693525a25
+* "on his way 400" 139 #b33412038097
+* "there" 137 #a73d1b217091
+- 472 more #3ce60d539e17
 == ItIsAsToday
 --
 - True
@@ -246,6 +248,7 @@
   EnbOwnStationMap 142,159 995.556x641.391
   frame Window 142,159 995.556x641.391 by 0.889
   picture 82x21 #31e8ff634788 148,169 82x21
+  picture 15x15 #bb44b3caf9a3 1089,171 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1107,168 21x21
   picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
   picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
@@ -329,187 +332,7 @@
   picture 9x9 #af8bb885a7eb 905,303 9x9
   picture 9x9 #af8bb885a7eb 353,303 9x9
   place -1/0 142,159 995.556x641.391 None
-  place -2/0 1107.333,167.889 21.333x21.333 None "Close"
-  place 1/0 563,272.141 59.252x16 None "a text of 54 #32b3871c2521"
-  place 1/1 512.261,324.41 57.739x16 None "a text of 53 #bd9298b4321f"
-  place 1/2 697,323.098 93.699x16 None "a text of 59 #a6f35c9cd1c2"
-  place 1/3 700,269.914 39.959x16 None "a text of 50 #841624cbb396"
-  place 1/4 590,581.312 57.739x16 None "a text of 50 #7a6da6249cfa"
-  place 1/5 667,581.312 58.45x16 None "a text of 51 #7c1bbfe4ad2a"
-  place 1/6 936,267.58 57.739x16 None "a text of 50 #ed0a72c1915a"
-  place 1/7 180,289 9x9 None "a text of 60 #687ddaaf2f11"
-  place 1/8 179,332.65 112.426x16 None "a text of 59 #454e50de5db5"
-  place 1/9 899.441,283 182.858x26.333 None "a text of 70 #79b5150f02c3"
-  place 1/10 984,223.257 65.201x16 None "a text of 50 #a9b0e9fad129"
-  place 1/11 902.509,228.878 67.491x16 None "a text of 50 #72be6f4a1c34"
-  place 1/12 1051,226.983 67.643x16 None "a text of 50 #e024d9237358"
-  place 1/13 1012,688.144 68.141x16 None "a text of 50 #c044b540bed3"
-  place 1/14 1076,247 9x9 None "a text of 70 #c357b98514a6"
-  place 1/15 1042,331.168 67.449x16 None "a text of 50 #117af3a84209"
-  place 1/16 1011.894,259 56.396x26.333 None "a text of 50 #1653811951be"
-  place 1/17 1055,293 9x9 None "a text of 50 #0144dfe4ce93"
-  place 1/18 387.614,305.422 190.386x16 None "a text of 75 #ee0b698febad"
-  place 1/19 635,226.57 61.062x16 None "a text of 55 #7677a2aeaa3a"
-  place 1/20 625.647,254.542 63.353x16 None "a text of 55 #9d53379f52ed"
-  place 1/21 717,295.449 69.879x16 None "a text of 56 #19b2b2aca9f4"
-  place 1/22 643,374.049 190.295x16 None "a text of 75 #e826a25ec02b"
-  place 1/23 575,344.117 63.311x16 None "a text of 55 #781332385b91"
-  place 1/24 554.811,254.008 63.189x16 None "a text of 55 #7c0d2eb87013"
-  place 1/25 664,237 9x9 None "a text of 55 #e7a168677ab6"
-  place 1/26 628.689,288.108 63.311x16 None "a text of 55 #ede43b54b588"
-  place 1/27 934.811,246.68 63.189x16 None "a text of 52 #53e75bddad50"
-  place 1/28 270,351.535 196.815x16 None "a text of 73 #a0efeb5350fd"
-  place 1/29 328,275.34 67.491x16 None "a text of 53 #307a1dcb3b09"
-  place 1/30 297,248.706 69.782x16 None "a text of 53 #31d3b8156a32"
-  place 1/31 198,259.866 69.934x16 None "a text of 53 #d6242d85f328"
-  place 1/32 318,264 9x9 None "a text of 53 #2af3b52fbe39"
-  place 1/33 308,346 9x9 None "a text of 73 #8a19e9b249b9"
-  place 1/34 157.26,315.43 69.74x16 None "a text of 53 #cce54081e5a4"
-  place 1/35 218.382,240.356 69.618x16 None "a text of 53 #ad57e19d8db9"
-  place 1/36 215.647,276.266 70.353x16 None "a text of 53 #135e56e12717"
-  place 1/37 187,274 9x9 None "a text of 53 #1ae318d06b94"
-  place 1/38 531,303 9x9 None "a text of 36 #cecd7f281f8a"
-  place 1/39 629,406 9x9 None "a text of 36 #4195ae74c806"
-  place 1/40 727,303 9x9 None "a text of 36 #af618978454c"
-  place 1/41 629,583 9x9 None "a text of 39 #fb348d4cf32d"
-  place 1/42 905,303 9x9 None "a text of 39 #fb348d4cf32d"
-  place 1/43 353,303 9x9 None "a text of 39 #fb348d4cf32d"
-- 84
-- 83
-- 83
-- EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
-- EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
-- EnbUiRect(X 563, Y 272.141, Width 59.252, Height 16)
-- EnbUiRect(X 512.261, Y 324.41, Width 57.739, Height 16)
-- EnbUiRect(X 697, Y 323.098, Width 93.699, Height 16)
-- EnbUiRect(X 700, Y 269.914, Width 39.959, Height 16)
-- EnbUiRect(X 590, Y 581.312, Width 57.739, Height 16)
-- EnbUiRect(X 667, Y 581.312, Width 58.45, Height 16)
-- EnbUiRect(X 936, Y 267.58, Width 57.739, Height 16)
-- EnbUiRect(X 180, Y 289, Width 9, Height 9)
-- EnbUiRect(X 179, Y 332.65, Width 112.426, Height 16)
-- EnbUiRect(X 899.441, Y 283, Width 182.858, Height 26.333)
-- EnbUiRect(X 984, Y 223.257, Width 65.201, Height 16)
-- EnbUiRect(X 902.509, Y 228.878, Width 67.491, Height 16)
-- EnbUiRect(X 1051, Y 226.983, Width 67.643, Height 16)
-- EnbUiRect(X 1012, Y 688.144, Width 68.141, Height 16)
-- EnbUiRect(X 1076, Y 247, Width 9, Height 9)
-- EnbUiRect(X 1042, Y 331.168, Width 67.449, Height 16)
-- EnbUiRect(X 1011.894, Y 259, Width 56.396, Height 26.333)
-- EnbUiRect(X 1055, Y 293, Width 9, Height 9)
-- EnbUiRect(X 387.614, Y 305.422, Width 190.386, Height 16)
-- EnbUiRect(X 635, Y 226.57, Width 61.062, Height 16)
-- EnbUiRect(X 625.647, Y 254.542, Width 63.353, Height 16)
-- EnbUiRect(X 717, Y 295.449, Width 69.879, Height 16)
-- EnbUiRect(X 643, Y 374.049, Width 190.295, Height 16)
-- EnbUiRect(X 575, Y 344.117, Width 63.311, Height 16)
-- EnbUiRect(X 554.811, Y 254.008, Width 63.189, Height 16)
-- EnbUiRect(X 664, Y 237, Width 9, Height 9)
-- EnbUiRect(X 628.689, Y 288.108, Width 63.311, Height 16)
-- EnbUiRect(X 934.811, Y 246.68, Width 63.189, Height 16)
-- EnbUiRect(X 270, Y 351.535, Width 196.815, Height 16)
-- EnbUiRect(X 328, Y 275.34, Width 67.491, Height 16)
-- EnbUiRect(X 297, Y 248.706, Width 69.782, Height 16)
-- EnbUiRect(X 198, Y 259.866, Width 69.934, Height 16)
-- EnbUiRect(X 318, Y 264, Width 9, Height 9)
-- EnbUiRect(X 308, Y 346, Width 9, Height 9)
-- EnbUiRect(X 157.26, Y 315.43, Width 69.74, Height 16)
-- EnbUiRect(X 218.382, Y 240.356, Width 69.618, Height 16)
-- EnbUiRect(X 215.647, Y 276.266, Width 70.353, Height 16)
-- EnbUiRect(X 187, Y 274, Width 9, Height 9)
-- EnbUiRect(X 531, Y 303, Width 9, Height 9)
-- EnbUiRect(X 629, Y 406, Width 9, Height 9)
-- EnbUiRect(X 727, Y 303, Width 9, Height 9)
-- EnbUiRect(X 629, Y 583, Width 9, Height 9)
-- EnbUiRect(X 905, Y 303, Width 9, Height 9)
-- EnbUiRect(X 353, Y 303, Width 9, Height 9)
-> "with its name"
-  =2
-  picture 82x21 #1f13260e71e9 148,169 82x21
-  picture 61x19 #acd74f383610 234,170 61x19
-  picture 21x21 #e0b28907217b 1107,168 21x21
-  picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
-  picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
-  picture 72x21 #adc52d8262a5 598,311 72x21
-  picture 53x21 #3b13b91328a8 607,611 53x21
-  picture 51x21 #3bd65102b1fa 980,428 51x21
-  picture 54x21 #b42a0af11115 252,297 54x21
-  picture 9x9 #264ad8005042 563,276 9x9
-  picture 52x19 #039546b2c464 572,272 52x19
-  picture 9x9 #264ad8005042 561,328 9x9
-  picture 51x19 #7d628aea3937 509,324 51x19
-  picture 9x9 #264ad8005042 697,327 9x9
-  picture 87x19 #dc69b496e5de 706,323 87x19
-  picture 9x9 #264ad8005042 700,273 9x9
-  picture 33x19 #dd311a12260e 709,270 33x19
-  picture 9x9 #264ad8005042 590,585 9x9
-  picture 51x19 #7d628aea3937 599,581 51x19
-  picture 9x9 #264ad8005042 667,585 9x9
-  picture 51x19 #9ba8c86fa951 676,581 51x19
-  picture 9x9 #264ad8005042 936,271 9x9
-  picture 51x19 #7d628aea3937 945,267 51x19
-  picture 9x9 #264ad8005042 180,289 9x9
-  picture 9x9 #264ad8005042 179,336 9x9
-  picture 105x19 #83f55307286f 188,332 105x19
-  picture 9x9 #f4797639f8c1 986,283 9x9
-  picture 187x19 #6aa9403558f5 896,293 187x19
-  picture 9x9 #f4797639f8c1 984,227 9x9
-  picture 58x19 #f37d7ab80399 993,223 58x19
-  picture 9x9 #f4797639f8c1 961,232 9x9
-  picture 60x19 #d4cdd8e28267 900,228 60x19
-  picture 9x9 #f4797639f8c1 1051,230 9x9
-  picture 60x19 #3e796b623e9b 1060,227 60x19
-  picture 9x9 #f4797639f8c1 1012,692 9x9
-  picture 61x19 #7a0cca41b73f 1021,688 61x19
-  picture 9x9 #f4797639f8c1 1076,247 9x9
-  picture 9x9 #f4797639f8c1 1042,335 9x9
-  picture 60x19 #c289786a8a0d 1051,331 60x19
-  picture 9x9 #f4797639f8c1 1036,259 9x9
-  picture 61x19 #f7e50d379ba0 1009,269 61x19
-  picture 9x9 #f4797639f8c1 1055,293 9x9
-  picture 9x9 #df293ce76efd 569,309 9x9
-  picture 183x19 #e720a6ab3293 385,305 183x19
-  picture 9x9 #df293ce76efd 635,230 9x9
-  picture 54x19 #cc2a2a1dc66e 644,226 54x19
-  picture 9x9 #df293ce76efd 680,258 9x9
-  picture 56x19 #16fd40fc72f5 623,254 56x19
-  picture 9x9 #df293ce76efd 717,299 9x9
-  picture 63x19 #5713bcfe57f1 726,295 63x19
-  picture 9x9 #df293ce76efd 643,378 9x9
-  picture 183x19 #d0e2cf917e3e 652,374 183x19
-  picture 9x9 #df293ce76efd 575,348 9x9
-  picture 56x19 #db48df1d7c99 584,344 56x19
-  picture 9x9 #df293ce76efd 609,258 9x9
-  picture 56x19 #d96bd3ef1d21 552,254 56x19
-  picture 9x9 #df293ce76efd 664,237 9x9
-  picture 9x9 #df293ce76efd 683,292 9x9
-  picture 56x19 #410ef78aa098 626,288 56x19
-  picture 9x9 #df293ce76efd 989,250 9x9
-  picture 56x19 #d96bd3ef1d21 932,246 56x19
-  picture 9x9 #df293ce76efd 270,355 9x9
-  picture 190x19 #bfecac8976f8 279,351 190x19
-  picture 9x9 #df293ce76efd 328,279 9x9
-  picture 60x19 #f6bee6dc8f8f 337,275 60x19
-  picture 9x9 #df293ce76efd 297,252 9x9
-  picture 63x19 #f42d9f25096f 306,248 63x19
-  picture 9x9 #df293ce76efd 198,263 9x9
-  picture 63x19 #e7c533f22e0c 207,259 63x19
-  picture 9x9 #df293ce76efd 318,264 9x9
-  picture 9x9 #df293ce76efd 308,346 9x9
-  picture 9x9 #df293ce76efd 218,319 9x9
-  picture 63x19 #0170d7163cf0 154,315 63x19
-  picture 9x9 #df293ce76efd 279,244 9x9
-  picture 62x19 #04d8c8211603 215,240 62x19
-  picture 9x9 #df293ce76efd 277,280 9x9
-  picture 63x19 #fef373a089be 213,276 63x19
-  picture 9x9 #df293ce76efd 187,274 9x9
-  picture 9x9 #af8bb885a7eb 531,303 9x9
-  picture 9x9 #af8bb885a7eb 629,406 9x9
-  picture 9x9 #af8bb885a7eb 727,303 9x9
-  picture 9x9 #af8bb885a7eb 629,583 9x9
-  picture 9x9 #af8bb885a7eb 905,303 9x9
-  picture 9x9 #af8bb885a7eb 353,303 9x9
-  place -1/0 142,159 995.556x641.391 None
+  place -8/0 1086,167.889 21.333x21.333 None "Window settings"
   place -2/0 1107.333,167.889 21.333x21.333 None "Close"
   place 1/0 563,272.141 59.252x16 None "a text of 54 #32b3871c2521"
   place 1/1 512.261,324.41 57.739x16 None "a text of 53 #bd9298b4321f"
@@ -559,6 +382,7 @@
 - 84
 - 84
 - EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
+- EnbUiRect(X 1086, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 563, Y 272.141, Width 59.252, Height 16)
 - EnbUiRect(X 512.261, Y 324.41, Width 57.739, Height 16)
@@ -585,14 +409,30 @@
 - EnbUiRect(X 643, Y 374.049, Width 190.295, Height 16)
 - EnbUiRect(X 575, Y 344.117, Width 63.311, Height 16)
 - EnbUiRect(X 554.811, Y 254.008, Width 63.189, Height 16)
-> "with long names"
+- EnbUiRect(X 664, Y 237, Width 9, Height 9)
+- EnbUiRect(X 628.689, Y 288.108, Width 63.311, Height 16)
+- EnbUiRect(X 934.811, Y 246.68, Width 63.189, Height 16)
+- EnbUiRect(X 270, Y 351.535, Width 196.815, Height 16)
+- EnbUiRect(X 328, Y 275.34, Width 67.491, Height 16)
+- EnbUiRect(X 297, Y 248.706, Width 69.782, Height 16)
+- EnbUiRect(X 198, Y 259.866, Width 69.934, Height 16)
+- EnbUiRect(X 318, Y 264, Width 9, Height 9)
+- EnbUiRect(X 308, Y 346, Width 9, Height 9)
+- EnbUiRect(X 157.26, Y 315.43, Width 69.74, Height 16)
+- EnbUiRect(X 218.382, Y 240.356, Width 69.618, Height 16)
+- EnbUiRect(X 215.647, Y 276.266, Width 70.353, Height 16)
+- EnbUiRect(X 187, Y 274, Width 9, Height 9)
+- EnbUiRect(X 531, Y 303, Width 9, Height 9)
+- EnbUiRect(X 629, Y 406, Width 9, Height 9)
+- EnbUiRect(X 727, Y 303, Width 9, Height 9)
+- EnbUiRect(X 629, Y 583, Width 9, Height 9)
+- EnbUiRect(X 905, Y 303, Width 9, Height 9)
+- EnbUiRect(X 353, Y 303, Width 9, Height 9)
+> "with its name"
   =2
-  picture 242x21 #b8739e46bc18 148,169 242x21
-  picture 526x19 #8f07d8f123be 394,170 526x19
-  =128
-> "without the station"
-  =2
-  picture 82x21 #31e8ff634788 148,169 82x21
+  picture 82x21 #1f13260e71e9 148,169 82x21
+  picture 61x19 #acd74f383610 234,170 61x19
+  picture 15x15 #bb44b3caf9a3 1089,171 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1107,168 21x21
   picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
   picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
@@ -676,6 +516,7 @@
   picture 9x9 #af8bb885a7eb 905,303 9x9
   picture 9x9 #af8bb885a7eb 353,303 9x9
   place -1/0 142,159 995.556x641.391 None
+  place -8/0 1086,167.889 21.333x21.333 None "Window settings"
   place -2/0 1107.333,167.889 21.333x21.333 None "Close"
   place 1/0 563,272.141 59.252x16 None "a text of 54 #32b3871c2521"
   place 1/1 512.261,324.41 57.739x16 None "a text of 53 #bd9298b4321f"
@@ -721,70 +562,238 @@
   place 1/41 629,583 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/42 905,303 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/43 353,303 9x9 None "a text of 39 #fb348d4cf32d"
-* "without the sector" 131 #0b855ee476d5
-* "Loric came" 137 #0cae60a96564
-* "Brenna too" 139 #0f9f4400bfd7
-* "Loric went on" 139 #0f9f4400bfd7
-* "over 0" 141 #2a1206e19129
-* "over 1" 141 #e0639c48c87f
-* "over 2" 141 #222f8abae609
-* "over 3" 141 #500ac65761e9
-* "over 4" 141 #fb806dd10c6f
-* "over 5" 141 #16636aab5f9e
-* "over 6" 141 #2083dd6b1901
-* "over 7" 141 #6d5b78842a8d
-* "over 8" 141 #1a91723f108e
-* "over 9" 141 #6b77e1cccf69
-* "over 10" 141 #dc7225cf58c0
-* "over 11" 141 #1d7067fc3b62
-* "over 12" 141 #2e35611679a2
-* "over 13" 141 #e666baae19f6
-* "over 14" 141 #e7276c741100
-* "over 15" 141 #f4ede1de0cc5
-* "over 16" 141 #fbd30d727fe7
-* "over 17" 141 #87e3fafcae89
-* "over 18" 141 #87d6006a924b
-* "over 19" 141 #27364f32415d
-* "over 20" 141 #bfbc5aa46e53
-* "over 21" 141 #5083b94ad0f1
-* "over 22" 141 #cfd81241b152
-* "over 23" 141 #f511e9b49e7c
-* "over 24" 141 #9f5ecab1d592
-* "over 25" 141 #4b1886d62be0
-* "over 26" 141 #8c334692dc32
-* "over 27" 141 #38fecad3e87a
-* "over 28" 141 #c1f1b45181b8
-* "over 29" 141 #c20b91cded77
-* "over 30" 141 #c96eb4ba7083
-* "over 31" 141 #c420cdc4c47f
-* "over 32" 141 #4b2afa53c852
-* "over 33" 141 #1d0e95a2dd40
-* "over 34" 141 #2db1b7d27bd1
-* "over 35" 141 #8cef2644f07f
-* "over 36" 141 #03b689ce8018
-* "over 37" 141 #f1fd8f37096e
-* "over 38" 141 #4d5fd2ae8ad6
-* "over 39" 141 #46198139fd7c
-* "over 40" 141 #24ed41a27a5b
-* "over 41" 141 #a9227ab90347
-* "over 42" 141 #0b5cc1dd1ced
-* "over 43" 141 #6ad1e4660bef
-* "over 44" 141 #77874e2dcb99
-* "over 45" 141 #405b8ddc50cf
-* "over 46" 141 #823eff9d20d4
-* "over the cross" 140 #1c34d6aa315d
-* "in the room 2" 135 #dcfad204d072
-* "in the room 1" 134 #fedf6fafe43c
-* "in the room 3" 134 #1514af11e1ff
-* "in the room 1" 134 #bd2d9e726882
-* "in the room 0" 135 #e0d7cc61a2c2
-- 3067 more #ad59ad5c59ee
+- 86
+- 85
+- 85
+- EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
+- EnbUiRect(X 1086, Y 167.889, Width 21.333, Height 21.333)
+- EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
+- EnbUiRect(X 563, Y 272.141, Width 59.252, Height 16)
+- EnbUiRect(X 512.261, Y 324.41, Width 57.739, Height 16)
+- EnbUiRect(X 697, Y 323.098, Width 93.699, Height 16)
+- EnbUiRect(X 700, Y 269.914, Width 39.959, Height 16)
+- EnbUiRect(X 590, Y 581.312, Width 57.739, Height 16)
+- EnbUiRect(X 667, Y 581.312, Width 58.45, Height 16)
+- EnbUiRect(X 936, Y 267.58, Width 57.739, Height 16)
+- EnbUiRect(X 180, Y 289, Width 9, Height 9)
+- EnbUiRect(X 179, Y 332.65, Width 112.426, Height 16)
+- EnbUiRect(X 899.441, Y 283, Width 182.858, Height 26.333)
+- EnbUiRect(X 984, Y 223.257, Width 65.201, Height 16)
+- EnbUiRect(X 902.509, Y 228.878, Width 67.491, Height 16)
+- EnbUiRect(X 1051, Y 226.983, Width 67.643, Height 16)
+- EnbUiRect(X 1012, Y 688.144, Width 68.141, Height 16)
+- EnbUiRect(X 1076, Y 247, Width 9, Height 9)
+- EnbUiRect(X 1042, Y 331.168, Width 67.449, Height 16)
+- EnbUiRect(X 1011.894, Y 259, Width 56.396, Height 26.333)
+- EnbUiRect(X 1055, Y 293, Width 9, Height 9)
+- EnbUiRect(X 387.614, Y 305.422, Width 190.386, Height 16)
+- EnbUiRect(X 635, Y 226.57, Width 61.062, Height 16)
+- EnbUiRect(X 625.647, Y 254.542, Width 63.353, Height 16)
+- EnbUiRect(X 717, Y 295.449, Width 69.879, Height 16)
+- EnbUiRect(X 643, Y 374.049, Width 190.295, Height 16)
+> "with long names"
+  =2
+  picture 242x21 #b8739e46bc18 148,169 242x21
+  picture 526x19 #8f07d8f123be 394,170 526x19
+  =130
+> "without the station"
+  =2
+  picture 82x21 #31e8ff634788 148,169 82x21
+  picture 15x15 #bb44b3caf9a3 1089,171 15x15 opacity 0.45
+  picture 21x21 #e0b28907217b 1107,168 21x21
+  picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
+  picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
+  picture 72x21 #adc52d8262a5 598,311 72x21
+  picture 53x21 #3b13b91328a8 607,611 53x21
+  picture 51x21 #3bd65102b1fa 980,428 51x21
+  picture 54x21 #b42a0af11115 252,297 54x21
+  picture 9x9 #264ad8005042 563,276 9x9
+  picture 52x19 #039546b2c464 572,272 52x19
+  picture 9x9 #264ad8005042 561,328 9x9
+  picture 51x19 #7d628aea3937 509,324 51x19
+  picture 9x9 #264ad8005042 697,327 9x9
+  picture 87x19 #dc69b496e5de 706,323 87x19
+  picture 9x9 #264ad8005042 700,273 9x9
+  picture 33x19 #dd311a12260e 709,270 33x19
+  picture 9x9 #264ad8005042 590,585 9x9
+  picture 51x19 #7d628aea3937 599,581 51x19
+  picture 9x9 #264ad8005042 667,585 9x9
+  picture 51x19 #9ba8c86fa951 676,581 51x19
+  picture 9x9 #264ad8005042 936,271 9x9
+  picture 51x19 #7d628aea3937 945,267 51x19
+  picture 9x9 #264ad8005042 180,289 9x9
+  picture 9x9 #264ad8005042 179,336 9x9
+  picture 105x19 #83f55307286f 188,332 105x19
+  picture 9x9 #f4797639f8c1 986,283 9x9
+  picture 187x19 #6aa9403558f5 896,293 187x19
+  picture 9x9 #f4797639f8c1 984,227 9x9
+  picture 58x19 #f37d7ab80399 993,223 58x19
+  picture 9x9 #f4797639f8c1 961,232 9x9
+  picture 60x19 #d4cdd8e28267 900,228 60x19
+  picture 9x9 #f4797639f8c1 1051,230 9x9
+  picture 60x19 #3e796b623e9b 1060,227 60x19
+  picture 9x9 #f4797639f8c1 1012,692 9x9
+  picture 61x19 #7a0cca41b73f 1021,688 61x19
+  picture 9x9 #f4797639f8c1 1076,247 9x9
+  picture 9x9 #f4797639f8c1 1042,335 9x9
+  picture 60x19 #c289786a8a0d 1051,331 60x19
+  picture 9x9 #f4797639f8c1 1036,259 9x9
+  picture 61x19 #f7e50d379ba0 1009,269 61x19
+  picture 9x9 #f4797639f8c1 1055,293 9x9
+  picture 9x9 #df293ce76efd 569,309 9x9
+  picture 183x19 #e720a6ab3293 385,305 183x19
+  picture 9x9 #df293ce76efd 635,230 9x9
+  picture 54x19 #cc2a2a1dc66e 644,226 54x19
+  picture 9x9 #df293ce76efd 680,258 9x9
+  picture 56x19 #16fd40fc72f5 623,254 56x19
+  picture 9x9 #df293ce76efd 717,299 9x9
+  picture 63x19 #5713bcfe57f1 726,295 63x19
+  picture 9x9 #df293ce76efd 643,378 9x9
+  picture 183x19 #d0e2cf917e3e 652,374 183x19
+  picture 9x9 #df293ce76efd 575,348 9x9
+  picture 56x19 #db48df1d7c99 584,344 56x19
+  picture 9x9 #df293ce76efd 609,258 9x9
+  picture 56x19 #d96bd3ef1d21 552,254 56x19
+  picture 9x9 #df293ce76efd 664,237 9x9
+  picture 9x9 #df293ce76efd 683,292 9x9
+  picture 56x19 #410ef78aa098 626,288 56x19
+  picture 9x9 #df293ce76efd 989,250 9x9
+  picture 56x19 #d96bd3ef1d21 932,246 56x19
+  picture 9x9 #df293ce76efd 270,355 9x9
+  picture 190x19 #bfecac8976f8 279,351 190x19
+  picture 9x9 #df293ce76efd 328,279 9x9
+  picture 60x19 #f6bee6dc8f8f 337,275 60x19
+  picture 9x9 #df293ce76efd 297,252 9x9
+  picture 63x19 #f42d9f25096f 306,248 63x19
+  picture 9x9 #df293ce76efd 198,263 9x9
+  picture 63x19 #e7c533f22e0c 207,259 63x19
+  picture 9x9 #df293ce76efd 318,264 9x9
+  picture 9x9 #df293ce76efd 308,346 9x9
+  picture 9x9 #df293ce76efd 218,319 9x9
+  picture 63x19 #0170d7163cf0 154,315 63x19
+  picture 9x9 #df293ce76efd 279,244 9x9
+  picture 62x19 #04d8c8211603 215,240 62x19
+  picture 9x9 #df293ce76efd 277,280 9x9
+  picture 63x19 #fef373a089be 213,276 63x19
+  picture 9x9 #df293ce76efd 187,274 9x9
+  picture 9x9 #af8bb885a7eb 531,303 9x9
+  picture 9x9 #af8bb885a7eb 629,406 9x9
+  picture 9x9 #af8bb885a7eb 727,303 9x9
+  picture 9x9 #af8bb885a7eb 629,583 9x9
+  picture 9x9 #af8bb885a7eb 905,303 9x9
+  picture 9x9 #af8bb885a7eb 353,303 9x9
+  place -1/0 142,159 995.556x641.391 None
+  place -8/0 1086,167.889 21.333x21.333 None "Window settings"
+  place -2/0 1107.333,167.889 21.333x21.333 None "Close"
+  place 1/0 563,272.141 59.252x16 None "a text of 54 #32b3871c2521"
+  place 1/1 512.261,324.41 57.739x16 None "a text of 53 #bd9298b4321f"
+  place 1/2 697,323.098 93.699x16 None "a text of 59 #a6f35c9cd1c2"
+  place 1/3 700,269.914 39.959x16 None "a text of 50 #841624cbb396"
+  place 1/4 590,581.312 57.739x16 None "a text of 50 #7a6da6249cfa"
+  place 1/5 667,581.312 58.45x16 None "a text of 51 #7c1bbfe4ad2a"
+  place 1/6 936,267.58 57.739x16 None "a text of 50 #ed0a72c1915a"
+  place 1/7 180,289 9x9 None "a text of 60 #687ddaaf2f11"
+  place 1/8 179,332.65 112.426x16 None "a text of 59 #454e50de5db5"
+  place 1/9 899.441,283 182.858x26.333 None "a text of 70 #79b5150f02c3"
+  place 1/10 984,223.257 65.201x16 None "a text of 50 #a9b0e9fad129"
+  place 1/11 902.509,228.878 67.491x16 None "a text of 50 #72be6f4a1c34"
+  place 1/12 1051,226.983 67.643x16 None "a text of 50 #e024d9237358"
+  place 1/13 1012,688.144 68.141x16 None "a text of 50 #c044b540bed3"
+  place 1/14 1076,247 9x9 None "a text of 70 #c357b98514a6"
+  place 1/15 1042,331.168 67.449x16 None "a text of 50 #117af3a84209"
+  place 1/16 1011.894,259 56.396x26.333 None "a text of 50 #1653811951be"
+  place 1/17 1055,293 9x9 None "a text of 50 #0144dfe4ce93"
+  place 1/18 387.614,305.422 190.386x16 None "a text of 75 #ee0b698febad"
+  place 1/19 635,226.57 61.062x16 None "a text of 55 #7677a2aeaa3a"
+  place 1/20 625.647,254.542 63.353x16 None "a text of 55 #9d53379f52ed"
+  place 1/21 717,295.449 69.879x16 None "a text of 56 #19b2b2aca9f4"
+  place 1/22 643,374.049 190.295x16 None "a text of 75 #e826a25ec02b"
+  place 1/23 575,344.117 63.311x16 None "a text of 55 #781332385b91"
+  place 1/24 554.811,254.008 63.189x16 None "a text of 55 #7c0d2eb87013"
+  place 1/25 664,237 9x9 None "a text of 55 #e7a168677ab6"
+  place 1/26 628.689,288.108 63.311x16 None "a text of 55 #ede43b54b588"
+  place 1/27 934.811,246.68 63.189x16 None "a text of 52 #53e75bddad50"
+  place 1/28 270,351.535 196.815x16 None "a text of 73 #a0efeb5350fd"
+  place 1/29 328,275.34 67.491x16 None "a text of 53 #307a1dcb3b09"
+  place 1/30 297,248.706 69.782x16 None "a text of 53 #31d3b8156a32"
+  place 1/31 198,259.866 69.934x16 None "a text of 53 #d6242d85f328"
+  place 1/32 318,264 9x9 None "a text of 53 #2af3b52fbe39"
+  place 1/33 308,346 9x9 None "a text of 73 #8a19e9b249b9"
+  place 1/34 157.26,315.43 69.74x16 None "a text of 53 #cce54081e5a4"
+  place 1/35 218.382,240.356 69.618x16 None "a text of 53 #ad57e19d8db9"
+  place 1/36 215.647,276.266 70.353x16 None "a text of 53 #135e56e12717"
+  place 1/37 187,274 9x9 None "a text of 53 #1ae318d06b94"
+  place 1/38 531,303 9x9 None "a text of 36 #cecd7f281f8a"
+  place 1/39 629,406 9x9 None "a text of 36 #4195ae74c806"
+  place 1/40 727,303 9x9 None "a text of 36 #af618978454c"
+  place 1/41 629,583 9x9 None "a text of 39 #fb348d4cf32d"
+  place 1/42 905,303 9x9 None "a text of 39 #fb348d4cf32d"
+  place 1/43 353,303 9x9 None "a text of 39 #fb348d4cf32d"
+* "without the sector" 133 #fefc74785976
+* "Loric came" 139 #adb919fb18ea
+* "Brenna too" 141 #80f8fe3c9aa8
+* "Loric went on" 141 #80f8fe3c9aa8
+* "over 0" 143 #2de32cbe9b50
+* "over 1" 143 #13b72b4c34fe
+* "over 2" 143 #bbe3b4f3d341
+* "over 3" 143 #65a0d781c746
+* "over 4" 143 #e2badf482ebe
+* "over 5" 143 #e7e727fd1766
+* "over 6" 143 #f62fd2a9629f
+* "over 7" 143 #4ff2559a3809
+* "over 8" 143 #f2bb469d016c
+* "over 9" 143 #89bb9f36b7e6
+* "over 10" 143 #cc2cdd06da6e
+* "over 11" 143 #e281de7a3b40
+* "over 12" 143 #e4939eebc516
+* "over 13" 143 #756501693e29
+* "over 14" 143 #1bc276648ede
+* "over 15" 143 #6b857d038862
+* "over 16" 143 #d38359968988
+* "over 17" 143 #65223f79945b
+* "over 18" 143 #f7c4f31b48e6
+* "over 19" 143 #2858d6369d22
+* "over 20" 143 #5b3db25abb85
+* "over 21" 143 #7f407a16f6df
+* "over 22" 143 #9e241b1e77e6
+* "over 23" 143 #57f50d929261
+* "over 24" 143 #e8d9a7d89d31
+* "over 25" 143 #58add9f5ded7
+* "over 26" 143 #39c2d07a13ce
+* "over 27" 143 #39af76a6e009
+* "over 28" 143 #73c08125479a
+* "over 29" 143 #61b705f1a9bb
+* "over 30" 143 #27554c77460d
+* "over 31" 143 #cbe7e6e054e2
+* "over 32" 143 #998538a9df9a
+* "over 33" 143 #0fabdeab7030
+* "over 34" 143 #a7ec1828a186
+* "over 35" 143 #9ec8f5ba0352
+* "over 36" 143 #54e2bff80638
+* "over 37" 143 #e86203e46c76
+* "over 38" 143 #ef42817bc823
+* "over 39" 143 #3af6f5667fac
+* "over 40" 143 #56f0917336b8
+* "over 41" 143 #38e9c0ea3fc9
+* "over 42" 143 #e0ecba47196e
+* "over 43" 143 #3e54d2358950
+* "over 44" 143 #66e757348f1a
+* "over 45" 143 #dba57e34ce56
+* "over 46" 143 #15b76eb7d526
+* "over the cross" 142 #1eef948de1a1
+* "in the room 2" 137 #6ff5e90de725
+* "in the room 1" 136 #1469a9d0b201
+* "in the room 3" 136 #89eb5251d966
+* "in the room 1" 136 #e2974d08ab8e
+* "in the room 0" 137 #85e2b876fc62
+- 3128 more #f35069eb56c0
 --
 - True
 > "open"
   EnbOwnStationMap 277.6,56.8 468.632x654
   frame Window 277.6,56.8 468.632x654 by 0.75
   picture 86x21 #acde1c770137 282.4,65.6 68.8x16.8
+  picture 16x16 #962d9aacf724 705.6,67.2 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 720.8,64 17.6x17.6
   picture 1x1 #514970ce425b 285.1,88.3 453.632x615
   picture 655x888 #24aea987dc69 285.1,88.3 453.632x615
@@ -852,171 +861,7 @@
   picture 9x9 #af8bb885a7eb 571.2,173.6 7.2x7.2
   picture 9x9 #af8bb885a7eb 384,173.6 7.2x7.2
   place -1/0 277.6,56.8 468.632x654 None
-  place -2/0 720.732,64.3 18x18 None "Close"
-  place 1/0 499.2,178.151 49.912x14 None "a text of 54 #32b3871c2521"
-  place 1/1 500,164.8 7.2x7.2 None "a text of 53 #bd9298b4321f"
-  place 1/2 424.417,164.8 69.527x22.325 None "a text of 59 #a6f35c9cd1c2"
-  place 1/3 446.035,182.4 24.184x22.325 None "a text of 50 #841624cbb396"
-  place 1/4 470.4,247.716 48.636x14 None "a text of 50 #7a6da6249cfa"
-  place 1/5 484.8,251.2 7.2x7.2 None "a text of 51 #7c1bbfe4ad2a"
-  place 1/6 584.8,159.623 48.636x14 None "a text of 50 #ed0a72c1915a"
-  place 1/7 304.8,139.977 89.364x14 None "a text of 60 #687ddaaf2f11"
-  place 1/8 304.8,200.946 94.778x14 None "a text of 59 #454e50de5db5"
-  place 1/9 510.413,132.875 154.599x22.325 None "a text of 70 #79b5150f02c3"
-  place 1/10 611.2,137.6 7.2x7.2 None "a text of 50 #a9b0e9fad129"
-  place 1/11 636,148 7.2x7.2 None "a text of 50 #72be6f4a1c34"
-  place 1/12 646.4,170.235 56.993x14 None "a text of 50 #e024d9237358"
-  place 1/13 596.8,164 7.2x7.2 None "a text of 50 #c044b540bed3"
-  place 1/14 608,192 7.2x7.2 None "a text of 70 #c357b98514a6"
-  place 1/15 559.171,197.23 56.829x14 None "a text of 50 #117af3a84209"
-  place 1/16 623.2,150.4 7.2x7.2 None "a text of 50 #1653811951be"
-  place 1/17 624.8,170.4 7.2x7.2 None "a text of 50 #0144dfe4ce93"
-  place 1/18 510.4,144.8 7.2x7.2 None "a text of 75 #ee0b698febad"
-  place 1/19 468,179.2 7.2x7.2 None "a text of 55 #7677a2aeaa3a"
-  place 1/20 460.8,186.4 7.2x7.2 None "a text of 55 #9d53379f52ed"
-  place 1/21 456.247,131.275 49.429x22.325 None "a text of 56 #19b2b2aca9f4"
-  place 1/22 477.6,97.103 160.48x14 None "a text of 75 #e826a25ec02b"
-  place 1/23 506.4,122.4 7.2x7.2 None "a text of 55 #781332385b91"
-  place 1/24 477.198,186.4 43.785x22.325 None "a text of 55 #7c0d2eb87013"
-  place 1/25 464.8,170.4 7.2x7.2 None "a text of 55 #e7a168677ab6"
-  place 1/26 466.4,120.8 7.2x7.2 None "a text of 55 #ede43b54b588"
-  place 1/27 603.2,156 7.2x7.2 None "a text of 52 #53e75bddad50"
-  place 1/28 312,150.4 7.2x7.2 None "a text of 73 #a0efeb5350fd"
-  place 1/29 335.2,141.6 7.2x7.2 None "a text of 53 #307a1dcb3b09"
-  place 1/30 357.6,151.2 7.2x7.2 None "a text of 53 #31d3b8156a32"
-  place 1/31 363.2,185.283 58.926x14 None "a text of 53 #d6242d85f328"
-  place 1/32 357.6,196.8 7.2x7.2 None "a text of 53 #2af3b52fbe39"
-  place 1/33 335.2,206.4 7.2x7.2 None "a text of 73 #8a19e9b249b9"
-  place 1/34 312,196.8 7.2x7.2 None "a text of 53 #cce54081e5a4"
-  place 1/35 348,144.8 7.2x7.2 None "a text of 53 #ad57e19d8db9"
-  place 1/36 321.6,144 7.2x7.2 None "a text of 53 #135e56e12717"
-  place 1/37 363.2,155.037 58.762x14 None "a text of 53 #1ae318d06b94"
-  place 1/38 440.8,173.6 7.2x7.2 None "a text of 36 #cecd7f281f8a"
-  place 1/39 477.6,195.2 7.2x7.2 None "a text of 36 #4195ae74c806"
-  place 1/40 515.2,173.6 7.2x7.2 None "a text of 36 #af618978454c"
-  place 1/41 477.6,251.2 7.2x7.2 None "a text of 39 #fb348d4cf32d"
-  place 1/42 571.2,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
-  place 1/43 384,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
-- 68
-- 67
-- 67
-- EnbUiRect(X 277.6, Y 56.8, Width 468.632, Height 654)
-- EnbUiRect(X 720.732, Y 64.3, Width 18, Height 18)
-- EnbUiRect(X 499.2, Y 178.151, Width 49.912, Height 14)
-- EnbUiRect(X 500, Y 164.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 424.417, Y 164.8, Width 69.527, Height 22.325)
-- EnbUiRect(X 446.035, Y 182.4, Width 24.184, Height 22.325)
-- EnbUiRect(X 470.4, Y 247.716, Width 48.636, Height 14)
-- EnbUiRect(X 484.8, Y 251.2, Width 7.2, Height 7.2)
-- EnbUiRect(X 584.8, Y 159.623, Width 48.636, Height 14)
-- EnbUiRect(X 304.8, Y 139.977, Width 89.364, Height 14)
-- EnbUiRect(X 304.8, Y 200.946, Width 94.778, Height 14)
-- EnbUiRect(X 510.413, Y 132.875, Width 154.599, Height 22.325)
-- EnbUiRect(X 611.2, Y 137.6, Width 7.2, Height 7.2)
-- EnbUiRect(X 636, Y 148, Width 7.2, Height 7.2)
-- EnbUiRect(X 646.4, Y 170.235, Width 56.993, Height 14)
-- EnbUiRect(X 596.8, Y 164, Width 7.2, Height 7.2)
-- EnbUiRect(X 608, Y 192, Width 7.2, Height 7.2)
-- EnbUiRect(X 559.171, Y 197.23, Width 56.829, Height 14)
-- EnbUiRect(X 623.2, Y 150.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 624.8, Y 170.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 510.4, Y 144.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 468, Y 179.2, Width 7.2, Height 7.2)
-- EnbUiRect(X 460.8, Y 186.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 456.247, Y 131.275, Width 49.429, Height 22.325)
-- EnbUiRect(X 477.6, Y 97.103, Width 160.48, Height 14)
-- EnbUiRect(X 506.4, Y 122.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 477.198, Y 186.4, Width 43.785, Height 22.325)
-- EnbUiRect(X 464.8, Y 170.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 466.4, Y 120.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 603.2, Y 156, Width 7.2, Height 7.2)
-- EnbUiRect(X 312, Y 150.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 335.2, Y 141.6, Width 7.2, Height 7.2)
-- EnbUiRect(X 357.6, Y 151.2, Width 7.2, Height 7.2)
-- EnbUiRect(X 363.2, Y 185.283, Width 58.926, Height 14)
-- EnbUiRect(X 357.6, Y 196.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 335.2, Y 206.4, Width 7.2, Height 7.2)
-- EnbUiRect(X 312, Y 196.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 348, Y 144.8, Width 7.2, Height 7.2)
-- EnbUiRect(X 321.6, Y 144, Width 7.2, Height 7.2)
-- EnbUiRect(X 363.2, Y 155.037, Width 58.762, Height 14)
-- EnbUiRect(X 440.8, Y 173.6, Width 7.2, Height 7.2)
-- EnbUiRect(X 477.6, Y 195.2, Width 7.2, Height 7.2)
-- EnbUiRect(X 515.2, Y 173.6, Width 7.2, Height 7.2)
-- EnbUiRect(X 477.6, Y 251.2, Width 7.2, Height 7.2)
-- EnbUiRect(X 571.2, Y 173.6, Width 7.2, Height 7.2)
-- EnbUiRect(X 384, Y 173.6, Width 7.2, Height 7.2)
-> "with its name"
-  =2
-  picture 86x21 #96cbe0797547 282.4,65.6 68.8x16.8
-  picture 64x20 #2d4fa6c43ee4 355.2,66.4 51.2x16
-  picture 22x22 #ec192853a134 720.8,64 17.6x17.6
-  picture 1x1 #514970ce425b 285.1,88.3 453.632x615
-  picture 655x888 #24aea987dc69 285.1,88.3 453.632x615
-  picture 76x21 #565785384e67 450.4,148.8 60.8x16.8
-  picture 56x21 #ffc3bd118e02 459.2,500.8 44.8x16.8
-  picture 54x21 #843f429f356c 607.2,200.8 43.2x16.8
-  picture 56x21 #c88194349e8c 317.6,170.4 44.8x16.8
-  picture 9x9 #264ad8005042 499.2,181.6 7.2x7.2
-  picture 55x20 #8f3c85f364f0 506.4,178.4 44x16
-  picture 9x9 #264ad8005042 500,164.8 7.2x7.2
-  picture 9x9 #264ad8005042 455.2,164.8 7.2x7.2
-  picture 91x20 #3498fa042274 422.4,172.8 72.8x16
-  picture 9x9 #264ad8005042 454.4,182.4 7.2x7.2
-  picture 34x20 #31712727a2d7 444,190.4 27.2x16
-  picture 9x9 #264ad8005042 470.4,251.2 7.2x7.2
-  picture 53x20 #1b5a79487f72 477.6,247.2 42.4x16
-  picture 9x9 #264ad8005042 484.8,251.2 7.2x7.2
-  picture 9x9 #264ad8005042 584.8,163.2 7.2x7.2
-  picture 53x20 #1b5a79487f72 592,159.2 42.4x16
-  picture 9x9 #264ad8005042 304.8,143.2 7.2x7.2
-  picture 104x20 #eb1f24e1276d 312,140 83.2x16
-  picture 9x9 #264ad8005042 304.8,204 7.2x7.2
-  picture 111x20 #4e752b6fe0ba 312,200.8 88.8x16
-  picture 9x9 #f4797639f8c1 584,148 7.2x7.2
-  picture 197x20 #7ada48b79513 508,132.8 157.6x16
-  picture 9x9 #f4797639f8c1 611.2,137.6 7.2x7.2
-  picture 9x9 #f4797639f8c1 636,148 7.2x7.2
-  picture 9x9 #f4797639f8c1 646.4,173.6 7.2x7.2
-  picture 63x20 #27d91959bb03 653.6,170.4 50.4x16
-  picture 9x9 #f4797639f8c1 596.8,164 7.2x7.2
-  picture 9x9 #f4797639f8c1 608,192 7.2x7.2
-  picture 9x9 #f4797639f8c1 608.8,200.8 7.2x7.2
-  picture 63x20 #77f55e88f653 556.8,196.8 50.4x16
-  picture 9x9 #f4797639f8c1 623.2,150.4 7.2x7.2
-  picture 9x9 #f4797639f8c1 624.8,170.4 7.2x7.2
-  picture 9x9 #df293ce76efd 510.4,144.8 7.2x7.2
-  picture 9x9 #df293ce76efd 468,179.2 7.2x7.2
-  picture 9x9 #df293ce76efd 460.8,186.4 7.2x7.2
-  picture 9x9 #df293ce76efd 477.6,146.4 7.2x7.2
-  picture 66x20 #5ba0c6b56d18 453.6,131.2 52.8x16
-  picture 9x9 #df293ce76efd 477.6,100.8 7.2x7.2
-  picture 193x20 #3efaa86df639 484.8,96.8 154.4x16
-  picture 9x9 #df293ce76efd 506.4,122.4 7.2x7.2
-  picture 9x9 #df293ce76efd 495.2,186.4 7.2x7.2
-  picture 59x20 #634abf3972bd 474.4,194.4 47.2x16
-  picture 9x9 #df293ce76efd 464.8,170.4 7.2x7.2
-  picture 9x9 #df293ce76efd 466.4,120.8 7.2x7.2
-  picture 9x9 #df293ce76efd 603.2,156 7.2x7.2
-  picture 9x9 #df293ce76efd 312,150.4 7.2x7.2
-  picture 9x9 #df293ce76efd 335.2,141.6 7.2x7.2
-  picture 9x9 #df293ce76efd 357.6,151.2 7.2x7.2
-  picture 9x9 #df293ce76efd 363.2,188.8 7.2x7.2
-  picture 66x20 #e9da1fdcc881 370.4,184.8 52.8x16
-  picture 9x9 #df293ce76efd 357.6,196.8 7.2x7.2
-  picture 9x9 #df293ce76efd 335.2,206.4 7.2x7.2
-  picture 9x9 #df293ce76efd 312,196.8 7.2x7.2
-  picture 9x9 #df293ce76efd 348,144.8 7.2x7.2
-  picture 9x9 #df293ce76efd 321.6,144 7.2x7.2
-  picture 9x9 #df293ce76efd 363.2,158.4 7.2x7.2
-  picture 66x20 #58436717b19e 370.4,155.2 52.8x16
-  picture 9x9 #af8bb885a7eb 440.8,173.6 7.2x7.2
-  picture 9x9 #af8bb885a7eb 477.6,195.2 7.2x7.2
-  picture 9x9 #af8bb885a7eb 515.2,173.6 7.2x7.2
-  picture 9x9 #af8bb885a7eb 477.6,251.2 7.2x7.2
-  picture 9x9 #af8bb885a7eb 571.2,173.6 7.2x7.2
-  picture 9x9 #af8bb885a7eb 384,173.6 7.2x7.2
-  place -1/0 277.6,56.8 468.632x654 None
+  place -8/0 702.732,64.3 18x18 None "Window settings"
   place -2/0 720.732,64.3 18x18 None "Close"
   place 1/0 499.2,178.151 49.912x14 None "a text of 54 #32b3871c2521"
   place 1/1 500,164.8 7.2x7.2 None "a text of 53 #bd9298b4321f"
@@ -1066,6 +911,7 @@
 - 68
 - 68
 - EnbUiRect(X 277.6, Y 56.8, Width 468.632, Height 654)
+- EnbUiRect(X 702.732, Y 64.3, Width 18, Height 18)
 - EnbUiRect(X 720.732, Y 64.3, Width 18, Height 18)
 - EnbUiRect(X 499.2, Y 178.151, Width 49.912, Height 14)
 - EnbUiRect(X 500, Y 164.8, Width 7.2, Height 7.2)
@@ -1092,14 +938,30 @@
 - EnbUiRect(X 477.6, Y 97.103, Width 160.48, Height 14)
 - EnbUiRect(X 506.4, Y 122.4, Width 7.2, Height 7.2)
 - EnbUiRect(X 477.198, Y 186.4, Width 43.785, Height 22.325)
-> "with long names"
+- EnbUiRect(X 464.8, Y 170.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 466.4, Y 120.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 603.2, Y 156, Width 7.2, Height 7.2)
+- EnbUiRect(X 312, Y 150.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 335.2, Y 141.6, Width 7.2, Height 7.2)
+- EnbUiRect(X 357.6, Y 151.2, Width 7.2, Height 7.2)
+- EnbUiRect(X 363.2, Y 185.283, Width 58.926, Height 14)
+- EnbUiRect(X 357.6, Y 196.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 335.2, Y 206.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 312, Y 196.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 348, Y 144.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 321.6, Y 144, Width 7.2, Height 7.2)
+- EnbUiRect(X 363.2, Y 155.037, Width 58.762, Height 14)
+- EnbUiRect(X 440.8, Y 173.6, Width 7.2, Height 7.2)
+- EnbUiRect(X 477.6, Y 195.2, Width 7.2, Height 7.2)
+- EnbUiRect(X 515.2, Y 173.6, Width 7.2, Height 7.2)
+- EnbUiRect(X 477.6, Y 251.2, Width 7.2, Height 7.2)
+- EnbUiRect(X 571.2, Y 173.6, Width 7.2, Height 7.2)
+- EnbUiRect(X 384, Y 173.6, Width 7.2, Height 7.2)
+> "with its name"
   =2
-  picture 254x21 #83035e14cdb4 282.4,65.6 203.2x16.8
-  picture 283x20 #df49eed7523e 490.4,66.4 226.4x16
-  =112
-> "without the station"
-  =2
-  picture 86x21 #acde1c770137 282.4,65.6 68.8x16.8
+  picture 86x21 #96cbe0797547 282.4,65.6 68.8x16.8
+  picture 64x20 #2d4fa6c43ee4 355.2,66.4 51.2x16
+  picture 16x16 #962d9aacf724 705.6,67.2 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 720.8,64 17.6x17.6
   picture 1x1 #514970ce425b 285.1,88.3 453.632x615
   picture 655x888 #24aea987dc69 285.1,88.3 453.632x615
@@ -1167,6 +1029,7 @@
   picture 9x9 #af8bb885a7eb 571.2,173.6 7.2x7.2
   picture 9x9 #af8bb885a7eb 384,173.6 7.2x7.2
   place -1/0 277.6,56.8 468.632x654 None
+  place -8/0 702.732,64.3 18x18 None "Window settings"
   place -2/0 720.732,64.3 18x18 None "Close"
   place 1/0 499.2,178.151 49.912x14 None "a text of 54 #32b3871c2521"
   place 1/1 500,164.8 7.2x7.2 None "a text of 53 #bd9298b4321f"
@@ -1212,70 +1075,222 @@
   place 1/41 477.6,251.2 7.2x7.2 None "a text of 39 #fb348d4cf32d"
   place 1/42 571.2,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
   place 1/43 384,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
-* "without the sector" 115 #e7d843f4e811
-* "Loric came" 121 #25cc5b2cd3aa
-* "Brenna too" 124 #7d1d85eebacf
-* "Loric went on" 124 #7d1d85eebacf
-* "over 0" 126 #164a9d2665af
-* "over 1" 126 #5f8e26f7f14a
-* "over 2" 126 #43146c0ac4c2
-* "over 3" 126 #845c96e76330
-* "over 4" 126 #72c5f50c21ae
-* "over 5" 126 #140c3a5f748d
-* "over 6" 126 #0a9296849183
-* "over 7" 126 #51de39fb6c35
-* "over 8" 126 #4d24a1dfdf3e
-* "over 9" 126 #b714a19f60c1
-* "over 10" 126 #2b59b1c005a5
-* "over 11" 126 #5552475a1f97
-* "over 12" 126 #c5b43c8b8afc
-* "over 13" 126 #5ce958ebc2f6
-* "over 14" 126 #6c76c716dfee
-* "over 15" 126 #d69bbb0de682
-* "over 16" 126 #4b9d85781c3c
-* "over 17" 126 #9f3d2d8b62e2
-* "over 18" 126 #b2017ae2b544
-* "over 19" 126 #753473422b8a
-* "over 20" 126 #6ae59932cc2b
-* "over 21" 126 #d5608dc6472b
-* "over 22" 126 #efdf7de10036
-* "over 23" 126 #9be8002dd880
-* "over 24" 126 #51e7029c470f
-* "over 25" 126 #7c991d6153d7
-* "over 26" 126 #1a70a245412a
-* "over 27" 126 #1dbdc15411e2
-* "over 28" 126 #dfca3c711fca
-* "over 29" 126 #eff206df63ba
-* "over 30" 126 #2c2cdb3ece7a
-* "over 31" 126 #31cb5fa3cda0
-* "over 32" 126 #0b0897ced4bc
-* "over 33" 126 #714182a6c38d
-* "over 34" 126 #b6b8aa224abe
-* "over 35" 126 #87bd80c2d6eb
-* "over 36" 126 #e5f59395b5c1
-* "over 37" 126 #9bad85659485
-* "over 38" 126 #28a97710a980
-* "over 39" 126 #2c96799da8d5
-* "over 40" 126 #806a2c40f2c6
-* "over 41" 126 #d999d641b72f
-* "over 42" 126 #3fd7faed8fef
-* "over 43" 126 #2616bdbcd44c
-* "over 44" 126 #d1fba529ef4c
-* "over 45" 126 #7affb9b2fff2
-* "over 46" 126 #ab8d2ad9ff7a
-* "over the cross" 125 #ccf4114b1e36
-* "in the room 2" 119 #d9f2d71df785
-* "in the room 1" 118 #0613237c9250
-* "in the room 3" 119 #3872b4c03d79
-* "in the room 1" 118 #4cbc8ab50727
-* "in the room 0" 120 #371a59681373
-- 3067 more #2cace6902fe4
+- 70
+- 69
+- 69
+- EnbUiRect(X 277.6, Y 56.8, Width 468.632, Height 654)
+- EnbUiRect(X 702.732, Y 64.3, Width 18, Height 18)
+- EnbUiRect(X 720.732, Y 64.3, Width 18, Height 18)
+- EnbUiRect(X 499.2, Y 178.151, Width 49.912, Height 14)
+- EnbUiRect(X 500, Y 164.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 424.417, Y 164.8, Width 69.527, Height 22.325)
+- EnbUiRect(X 446.035, Y 182.4, Width 24.184, Height 22.325)
+- EnbUiRect(X 470.4, Y 247.716, Width 48.636, Height 14)
+- EnbUiRect(X 484.8, Y 251.2, Width 7.2, Height 7.2)
+- EnbUiRect(X 584.8, Y 159.623, Width 48.636, Height 14)
+- EnbUiRect(X 304.8, Y 139.977, Width 89.364, Height 14)
+- EnbUiRect(X 304.8, Y 200.946, Width 94.778, Height 14)
+- EnbUiRect(X 510.413, Y 132.875, Width 154.599, Height 22.325)
+- EnbUiRect(X 611.2, Y 137.6, Width 7.2, Height 7.2)
+- EnbUiRect(X 636, Y 148, Width 7.2, Height 7.2)
+- EnbUiRect(X 646.4, Y 170.235, Width 56.993, Height 14)
+- EnbUiRect(X 596.8, Y 164, Width 7.2, Height 7.2)
+- EnbUiRect(X 608, Y 192, Width 7.2, Height 7.2)
+- EnbUiRect(X 559.171, Y 197.23, Width 56.829, Height 14)
+- EnbUiRect(X 623.2, Y 150.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 624.8, Y 170.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 510.4, Y 144.8, Width 7.2, Height 7.2)
+- EnbUiRect(X 468, Y 179.2, Width 7.2, Height 7.2)
+- EnbUiRect(X 460.8, Y 186.4, Width 7.2, Height 7.2)
+- EnbUiRect(X 456.247, Y 131.275, Width 49.429, Height 22.325)
+- EnbUiRect(X 477.6, Y 97.103, Width 160.48, Height 14)
+> "with long names"
+  =2
+  picture 254x21 #83035e14cdb4 282.4,65.6 203.2x16.8
+  picture 261x20 #50bba42a081b 490.4,66.4 208.8x16
+  =114
+> "without the station"
+  =2
+  picture 86x21 #acde1c770137 282.4,65.6 68.8x16.8
+  picture 16x16 #962d9aacf724 705.6,67.2 12.8x12.8 opacity 0.45
+  picture 22x22 #ec192853a134 720.8,64 17.6x17.6
+  picture 1x1 #514970ce425b 285.1,88.3 453.632x615
+  picture 655x888 #24aea987dc69 285.1,88.3 453.632x615
+  picture 76x21 #565785384e67 450.4,148.8 60.8x16.8
+  picture 56x21 #ffc3bd118e02 459.2,500.8 44.8x16.8
+  picture 54x21 #843f429f356c 607.2,200.8 43.2x16.8
+  picture 56x21 #c88194349e8c 317.6,170.4 44.8x16.8
+  picture 9x9 #264ad8005042 499.2,181.6 7.2x7.2
+  picture 55x20 #8f3c85f364f0 506.4,178.4 44x16
+  picture 9x9 #264ad8005042 500,164.8 7.2x7.2
+  picture 9x9 #264ad8005042 455.2,164.8 7.2x7.2
+  picture 91x20 #3498fa042274 422.4,172.8 72.8x16
+  picture 9x9 #264ad8005042 454.4,182.4 7.2x7.2
+  picture 34x20 #31712727a2d7 444,190.4 27.2x16
+  picture 9x9 #264ad8005042 470.4,251.2 7.2x7.2
+  picture 53x20 #1b5a79487f72 477.6,247.2 42.4x16
+  picture 9x9 #264ad8005042 484.8,251.2 7.2x7.2
+  picture 9x9 #264ad8005042 584.8,163.2 7.2x7.2
+  picture 53x20 #1b5a79487f72 592,159.2 42.4x16
+  picture 9x9 #264ad8005042 304.8,143.2 7.2x7.2
+  picture 104x20 #eb1f24e1276d 312,140 83.2x16
+  picture 9x9 #264ad8005042 304.8,204 7.2x7.2
+  picture 111x20 #4e752b6fe0ba 312,200.8 88.8x16
+  picture 9x9 #f4797639f8c1 584,148 7.2x7.2
+  picture 197x20 #7ada48b79513 508,132.8 157.6x16
+  picture 9x9 #f4797639f8c1 611.2,137.6 7.2x7.2
+  picture 9x9 #f4797639f8c1 636,148 7.2x7.2
+  picture 9x9 #f4797639f8c1 646.4,173.6 7.2x7.2
+  picture 63x20 #27d91959bb03 653.6,170.4 50.4x16
+  picture 9x9 #f4797639f8c1 596.8,164 7.2x7.2
+  picture 9x9 #f4797639f8c1 608,192 7.2x7.2
+  picture 9x9 #f4797639f8c1 608.8,200.8 7.2x7.2
+  picture 63x20 #77f55e88f653 556.8,196.8 50.4x16
+  picture 9x9 #f4797639f8c1 623.2,150.4 7.2x7.2
+  picture 9x9 #f4797639f8c1 624.8,170.4 7.2x7.2
+  picture 9x9 #df293ce76efd 510.4,144.8 7.2x7.2
+  picture 9x9 #df293ce76efd 468,179.2 7.2x7.2
+  picture 9x9 #df293ce76efd 460.8,186.4 7.2x7.2
+  picture 9x9 #df293ce76efd 477.6,146.4 7.2x7.2
+  picture 66x20 #5ba0c6b56d18 453.6,131.2 52.8x16
+  picture 9x9 #df293ce76efd 477.6,100.8 7.2x7.2
+  picture 193x20 #3efaa86df639 484.8,96.8 154.4x16
+  picture 9x9 #df293ce76efd 506.4,122.4 7.2x7.2
+  picture 9x9 #df293ce76efd 495.2,186.4 7.2x7.2
+  picture 59x20 #634abf3972bd 474.4,194.4 47.2x16
+  picture 9x9 #df293ce76efd 464.8,170.4 7.2x7.2
+  picture 9x9 #df293ce76efd 466.4,120.8 7.2x7.2
+  picture 9x9 #df293ce76efd 603.2,156 7.2x7.2
+  picture 9x9 #df293ce76efd 312,150.4 7.2x7.2
+  picture 9x9 #df293ce76efd 335.2,141.6 7.2x7.2
+  picture 9x9 #df293ce76efd 357.6,151.2 7.2x7.2
+  picture 9x9 #df293ce76efd 363.2,188.8 7.2x7.2
+  picture 66x20 #e9da1fdcc881 370.4,184.8 52.8x16
+  picture 9x9 #df293ce76efd 357.6,196.8 7.2x7.2
+  picture 9x9 #df293ce76efd 335.2,206.4 7.2x7.2
+  picture 9x9 #df293ce76efd 312,196.8 7.2x7.2
+  picture 9x9 #df293ce76efd 348,144.8 7.2x7.2
+  picture 9x9 #df293ce76efd 321.6,144 7.2x7.2
+  picture 9x9 #df293ce76efd 363.2,158.4 7.2x7.2
+  picture 66x20 #58436717b19e 370.4,155.2 52.8x16
+  picture 9x9 #af8bb885a7eb 440.8,173.6 7.2x7.2
+  picture 9x9 #af8bb885a7eb 477.6,195.2 7.2x7.2
+  picture 9x9 #af8bb885a7eb 515.2,173.6 7.2x7.2
+  picture 9x9 #af8bb885a7eb 477.6,251.2 7.2x7.2
+  picture 9x9 #af8bb885a7eb 571.2,173.6 7.2x7.2
+  picture 9x9 #af8bb885a7eb 384,173.6 7.2x7.2
+  place -1/0 277.6,56.8 468.632x654 None
+  place -8/0 702.732,64.3 18x18 None "Window settings"
+  place -2/0 720.732,64.3 18x18 None "Close"
+  place 1/0 499.2,178.151 49.912x14 None "a text of 54 #32b3871c2521"
+  place 1/1 500,164.8 7.2x7.2 None "a text of 53 #bd9298b4321f"
+  place 1/2 424.417,164.8 69.527x22.325 None "a text of 59 #a6f35c9cd1c2"
+  place 1/3 446.035,182.4 24.184x22.325 None "a text of 50 #841624cbb396"
+  place 1/4 470.4,247.716 48.636x14 None "a text of 50 #7a6da6249cfa"
+  place 1/5 484.8,251.2 7.2x7.2 None "a text of 51 #7c1bbfe4ad2a"
+  place 1/6 584.8,159.623 48.636x14 None "a text of 50 #ed0a72c1915a"
+  place 1/7 304.8,139.977 89.364x14 None "a text of 60 #687ddaaf2f11"
+  place 1/8 304.8,200.946 94.778x14 None "a text of 59 #454e50de5db5"
+  place 1/9 510.413,132.875 154.599x22.325 None "a text of 70 #79b5150f02c3"
+  place 1/10 611.2,137.6 7.2x7.2 None "a text of 50 #a9b0e9fad129"
+  place 1/11 636,148 7.2x7.2 None "a text of 50 #72be6f4a1c34"
+  place 1/12 646.4,170.235 56.993x14 None "a text of 50 #e024d9237358"
+  place 1/13 596.8,164 7.2x7.2 None "a text of 50 #c044b540bed3"
+  place 1/14 608,192 7.2x7.2 None "a text of 70 #c357b98514a6"
+  place 1/15 559.171,197.23 56.829x14 None "a text of 50 #117af3a84209"
+  place 1/16 623.2,150.4 7.2x7.2 None "a text of 50 #1653811951be"
+  place 1/17 624.8,170.4 7.2x7.2 None "a text of 50 #0144dfe4ce93"
+  place 1/18 510.4,144.8 7.2x7.2 None "a text of 75 #ee0b698febad"
+  place 1/19 468,179.2 7.2x7.2 None "a text of 55 #7677a2aeaa3a"
+  place 1/20 460.8,186.4 7.2x7.2 None "a text of 55 #9d53379f52ed"
+  place 1/21 456.247,131.275 49.429x22.325 None "a text of 56 #19b2b2aca9f4"
+  place 1/22 477.6,97.103 160.48x14 None "a text of 75 #e826a25ec02b"
+  place 1/23 506.4,122.4 7.2x7.2 None "a text of 55 #781332385b91"
+  place 1/24 477.198,186.4 43.785x22.325 None "a text of 55 #7c0d2eb87013"
+  place 1/25 464.8,170.4 7.2x7.2 None "a text of 55 #e7a168677ab6"
+  place 1/26 466.4,120.8 7.2x7.2 None "a text of 55 #ede43b54b588"
+  place 1/27 603.2,156 7.2x7.2 None "a text of 52 #53e75bddad50"
+  place 1/28 312,150.4 7.2x7.2 None "a text of 73 #a0efeb5350fd"
+  place 1/29 335.2,141.6 7.2x7.2 None "a text of 53 #307a1dcb3b09"
+  place 1/30 357.6,151.2 7.2x7.2 None "a text of 53 #31d3b8156a32"
+  place 1/31 363.2,185.283 58.926x14 None "a text of 53 #d6242d85f328"
+  place 1/32 357.6,196.8 7.2x7.2 None "a text of 53 #2af3b52fbe39"
+  place 1/33 335.2,206.4 7.2x7.2 None "a text of 73 #8a19e9b249b9"
+  place 1/34 312,196.8 7.2x7.2 None "a text of 53 #cce54081e5a4"
+  place 1/35 348,144.8 7.2x7.2 None "a text of 53 #ad57e19d8db9"
+  place 1/36 321.6,144 7.2x7.2 None "a text of 53 #135e56e12717"
+  place 1/37 363.2,155.037 58.762x14 None "a text of 53 #1ae318d06b94"
+  place 1/38 440.8,173.6 7.2x7.2 None "a text of 36 #cecd7f281f8a"
+  place 1/39 477.6,195.2 7.2x7.2 None "a text of 36 #4195ae74c806"
+  place 1/40 515.2,173.6 7.2x7.2 None "a text of 36 #af618978454c"
+  place 1/41 477.6,251.2 7.2x7.2 None "a text of 39 #fb348d4cf32d"
+  place 1/42 571.2,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
+  place 1/43 384,173.6 7.2x7.2 None "a text of 39 #fb348d4cf32d"
+* "without the sector" 117 #5e78787bb6de
+* "Loric came" 123 #8107450e7aab
+* "Brenna too" 126 #1e16b3c74085
+* "Loric went on" 126 #1e16b3c74085
+* "over 0" 128 #601167ca31c5
+* "over 1" 128 #b63a3355b1de
+* "over 2" 128 #bc06e1b0a5a0
+* "over 3" 128 #afd1058ee401
+* "over 4" 128 #111ff1572940
+* "over 5" 128 #f75ad3e2e822
+* "over 6" 128 #f5f90bd89745
+* "over 7" 128 #fcdcef6f3728
+* "over 8" 128 #07999e147ed0
+* "over 9" 128 #35ef1d43e3b3
+* "over 10" 128 #75fd1e24ca49
+* "over 11" 128 #94983ac37e69
+* "over 12" 128 #1b1209624d8d
+* "over 13" 128 #e2ef3eddaa83
+* "over 14" 128 #cba72e1e4f13
+* "over 15" 128 #29a05f0714e4
+* "over 16" 128 #0e8dab7efe64
+* "over 17" 128 #ad9135e58a4e
+* "over 18" 128 #4e583d163363
+* "over 19" 128 #bf0edce9b570
+* "over 20" 128 #7fb3ee756f6b
+* "over 21" 128 #8e329062b87b
+* "over 22" 128 #f895492b13da
+* "over 23" 128 #fc104abee6a3
+* "over 24" 128 #0aab7ed90392
+* "over 25" 128 #70b26b068a36
+* "over 26" 128 #9518500900f6
+* "over 27" 128 #355c8fa46c31
+* "over 28" 128 #b73e239c3adb
+* "over 29" 128 #a171298aed0b
+* "over 30" 128 #1b04268e70b7
+* "over 31" 128 #51bdd0c0d934
+* "over 32" 128 #2104051d53f5
+* "over 33" 128 #c69f37b4fcab
+* "over 34" 128 #9f5f313da7c5
+* "over 35" 128 #ae4e644534ea
+* "over 36" 128 #0a6c40cbec2d
+* "over 37" 128 #19b422d1374d
+* "over 38" 128 #8f4031e03ad5
+* "over 39" 128 #6f29a7d3519a
+* "over 40" 128 #d04181a7a0df
+* "over 41" 128 #f09ea7d939bd
+* "over 42" 128 #c03c58ef3be4
+* "over 43" 128 #d2af71216e98
+* "over 44" 128 #96221da2e71b
+* "over 45" 128 #06f73721a332
+* "over 46" 128 #80f1c3659ed9
+* "over the cross" 127 #729d5b0fe771
+* "in the room 2" 121 #523bf0d4f0d8
+* "in the room 1" 120 #84be4f009370
+* "in the room 3" 121 #b0af3708fa06
+* "in the room 1" 120 #885abbe0d523
+* "in the room 0" 122 #7869c8226c3d
+- 3128 more #3939defa27bd
 --
 - True
 > "open"
   EnbOwnStationMap 333,131 933.333x638.507
   frame Window 333,131 933.333x638.507 by 0.833
   picture 77x20 #3e56dad1f0ca 338,140 77x20
+  picture 14x14 #ea49f9cc5104 1221,142 14x14 opacity 0.45
   picture 20x20 #c27efb11ff23 1238,139 20x20
   picture 1x1 #514970ce425b 341.333,166 916.667x595.174
   picture 556x361 #c1aeb9b7da10 341.333,166 916.667x595.174
@@ -1356,184 +1371,7 @@
   picture 8x8 #b816ef6fc39b 1057,286 8x8
   picture 8x8 #b816ef6fc39b 534,288 8x8
   place -1/0 333,131 933.333x638.507 None
-  place -2/0 1238,139.333 20x20 None "Close"
-  place 1/0 753,237.21 55.236x15 None "a text of 54 #32b3871c2521"
-  place 1/1 757,335.123 53.818x15 None "a text of 53 #bd9298b4321f"
-  place 1/2 847,321.751 87.53x15 None "a text of 59 #a6f35c9cd1c2"
-  place 1/3 842,239.835 37.149x15 None "a text of 50 #841624cbb396"
-  place 1/4 772,544.719 53.818x15 None "a text of 50 #7a6da6249cfa"
-  place 1/5 825,544.719 54.484x15 None "a text of 51 #7c1bbfe4ad2a"
-  place 1/6 1083,250.264 53.818x15 None "a text of 50 #ed0a72c1915a"
-  place 1/7 430,264.645 99.071x15 None "a text of 60 #687ddaaf2f11"
-  place 1/8 380.114,300 94.587x24.25 None "a text of 59 #454e50de5db5"
-  place 1/9 916.946,221.883 182.054x15 None "a text of 70 #79b5150f02c3"
-  place 1/10 1151,196.049 60.813x15 None "a text of 50 #a9b0e9fad129"
-  place 1/11 1156.039,220.992 62.961x15 None "a text of 50 #72be6f4a1c34"
-  place 1/12 1179.897,281.505 63.103x15 None "a text of 50 #e024d9237358"
-  place 1/13 1118,262 8x8 None "a text of 50 #c044b540bed3"
-  place 1/14 974.031,326.391 181.969x15 None "a text of 70 #c357b98514a6"
-  place 1/15 1177,368.777 62.921x15 None "a text of 50 #117af3a84209"
-  place 1/16 1157.96,229 52.996x24.25 None "a text of 50 #1653811951be"
-  place 1/17 1163.195,260.75 52.421x24.25 None "a text of 50 #0144dfe4ce93"
-  place 1/18 711.375,353 167.675x24.25 None "a text of 75 #ee0b698febad"
-  place 1/19 760.702,220.75 46.434x24.25 None "a text of 55 #7677a2aeaa3a"
-  place 1/20 797,206.324 59.081x15 None "a text of 55 #9d53379f52ed"
-  place 1/21 864,279.632 65.199x15 None "a text of 56 #19b2b2aca9f4"
-  place 1/22 796,325 8x8 None "a text of 75 #e826a25ec02b"
-  place 1/23 692.959,296.345 59.041x15 None "a text of 55 #781332385b91"
-  place 1/24 770,257.586 58.927x15 None "a text of 55 #7c0d2eb87013"
-  place 1/25 823,235 8x8 None "a text of 55 #e7a168677ab6"
-  place 1/26 835,262.654 59.041x15 None "a text of 55 #ede43b54b588"
-  place 1/27 1134,244 8x8 None "a text of 52 #53e75bddad50"
-  place 1/28 452,301 8x8 None "a text of 73 #a0efeb5350fd"
-  place 1/29 478,246.402 62.961x15 None "a text of 53 #307a1dcb3b09"
-  place 1/30 477,229.85 65.108x15 None "a text of 53 #31d3b8156a32"
-  place 1/31 452,274 8x8 None "a text of 53 #d6242d85f328"
-  place 1/32 494,333.04 65.718x15 None "a text of 53 #2af3b52fbe39"
-  place 1/33 470,328 8x8 None "a text of 73 #8a19e9b249b9"
-  place 1/34 430,313 8x8 None "a text of 53 #cce54081e5a4"
-  place 1/35 397.046,247.168 64.954x15 None "a text of 53 #ad57e19d8db9"
-  place 1/36 496,238 8x8 None "a text of 53 #135e56e12717"
-  place 1/37 504,276 8x8 None "a text of 53 #1ae318d06b94"
-  place 1/38 702,288 8x8 None "a text of 36 #cecd7f281f8a"
-  place 1/39 798,380 8x8 None "a text of 36 #4195ae74c806"
-  place 1/40 890,286 8x8 None "a text of 36 #af618978454c"
-  place 1/41 798,547 8x8 None "a text of 39 #fb348d4cf32d"
-  place 1/42 1057,286 8x8 None "a text of 39 #fb348d4cf32d"
-  place 1/43 534,288 8x8 None "a text of 39 #fb348d4cf32d"
-- 81
-- 80
-- 80
-- EnbUiRect(X 333, Y 131, Width 933.333, Height 638.507)
-- EnbUiRect(X 1238, Y 139.333, Width 20, Height 20)
-- EnbUiRect(X 753, Y 237.21, Width 55.236, Height 15)
-- EnbUiRect(X 757, Y 335.123, Width 53.818, Height 15)
-- EnbUiRect(X 847, Y 321.751, Width 87.53, Height 15)
-- EnbUiRect(X 842, Y 239.835, Width 37.149, Height 15)
-- EnbUiRect(X 772, Y 544.719, Width 53.818, Height 15)
-- EnbUiRect(X 825, Y 544.719, Width 54.484, Height 15)
-- EnbUiRect(X 1083, Y 250.264, Width 53.818, Height 15)
-- EnbUiRect(X 430, Y 264.645, Width 99.071, Height 15)
-- EnbUiRect(X 380.114, Y 300, Width 94.587, Height 24.25)
-- EnbUiRect(X 916.946, Y 221.883, Width 182.054, Height 15)
-- EnbUiRect(X 1151, Y 196.049, Width 60.813, Height 15)
-- EnbUiRect(X 1156.039, Y 220.992, Width 62.961, Height 15)
-- EnbUiRect(X 1179.897, Y 281.505, Width 63.103, Height 15)
-- EnbUiRect(X 1118, Y 262, Width 8, Height 8)
-- EnbUiRect(X 974.031, Y 326.391, Width 181.969, Height 15)
-- EnbUiRect(X 1177, Y 368.777, Width 62.921, Height 15)
-- EnbUiRect(X 1157.96, Y 229, Width 52.996, Height 24.25)
-- EnbUiRect(X 1163.195, Y 260.75, Width 52.421, Height 24.25)
-- EnbUiRect(X 711.375, Y 353, Width 167.675, Height 24.25)
-- EnbUiRect(X 760.702, Y 220.75, Width 46.434, Height 24.25)
-- EnbUiRect(X 797, Y 206.324, Width 59.081, Height 15)
-- EnbUiRect(X 864, Y 279.632, Width 65.199, Height 15)
-- EnbUiRect(X 796, Y 325, Width 8, Height 8)
-- EnbUiRect(X 692.959, Y 296.345, Width 59.041, Height 15)
-- EnbUiRect(X 770, Y 257.586, Width 58.927, Height 15)
-- EnbUiRect(X 823, Y 235, Width 8, Height 8)
-- EnbUiRect(X 835, Y 262.654, Width 59.041, Height 15)
-- EnbUiRect(X 1134, Y 244, Width 8, Height 8)
-- EnbUiRect(X 452, Y 301, Width 8, Height 8)
-- EnbUiRect(X 478, Y 246.402, Width 62.961, Height 15)
-- EnbUiRect(X 477, Y 229.85, Width 65.108, Height 15)
-- EnbUiRect(X 452, Y 274, Width 8, Height 8)
-- EnbUiRect(X 494, Y 333.04, Width 65.718, Height 15)
-- EnbUiRect(X 470, Y 328, Width 8, Height 8)
-- EnbUiRect(X 430, Y 313, Width 8, Height 8)
-- EnbUiRect(X 397.046, Y 247.168, Width 64.954, Height 15)
-- EnbUiRect(X 496, Y 238, Width 8, Height 8)
-- EnbUiRect(X 504, Y 276, Width 8, Height 8)
-- EnbUiRect(X 702, Y 288, Width 8, Height 8)
-- EnbUiRect(X 798, Y 380, Width 8, Height 8)
-- EnbUiRect(X 890, Y 286, Width 8, Height 8)
-- EnbUiRect(X 798, Y 547, Width 8, Height 8)
-- EnbUiRect(X 1057, Y 286, Width 8, Height 8)
-- EnbUiRect(X 534, Y 288, Width 8, Height 8)
-> "with its name"
-  =2
-  picture 77x20 #3d00edd5f077 338,140 77x20
-  picture 58x18 #c29c1e79f80e 419,142 58x18
-  picture 20x20 #c27efb11ff23 1238,139 20x20
-  picture 1x1 #514970ce425b 341.333,166 916.667x595.174
-  picture 556x361 #c1aeb9b7da10 341.333,166 916.667x595.174
-  picture 68x20 #b69282084502 767,286 68x20
-  picture 50x20 #f699886995cb 778,600 50x20
-  picture 49x20 #37ab015c547e 1122,276 49x20
-  picture 51x20 #11a3bc03a950 451,283 51x20
-  picture 8x8 #25ec8327b3b8 753,241 8x8
-  picture 49x18 #9b7ec1be014e 760,237 49x18
-  picture 8x8 #25ec8327b3b8 757,339 8x8
-  picture 48x18 #a804d7b395c6 764,335 48x18
-  picture 8x8 #25ec8327b3b8 847,325 8x8
-  picture 82x18 #5fa62693fae8 854,321 82x18
-  picture 8x8 #25ec8327b3b8 842,243 8x8
-  picture 31x18 #3cb510a4dbae 850,240 31x18
-  picture 8x8 #25ec8327b3b8 772,548 8x8
-  picture 48x18 #a804d7b395c6 780,544 48x18
-  picture 8x8 #25ec8327b3b8 825,548 8x8
-  picture 48x18 #5eccce1159d5 832,544 48x18
-  picture 8x8 #25ec8327b3b8 1083,254 8x8
-  picture 48x18 #a804d7b395c6 1090,250 48x18
-  picture 8x8 #25ec8327b3b8 430,268 8x8
-  picture 93x18 #b9613aafd317 438,264 93x18
-  picture 8x8 #25ec8327b3b8 423,300 8x8
-  picture 99x18 #72e75e5059ea 377,309 99x18
-  picture 8x8 #e27bef149d90 1091,225 8x8
-  picture 176x18 #5c3c2465e8bf 914,222 176x18
-  picture 8x8 #e27bef149d90 1151,200 8x8
-  picture 55x18 #dde01524457a 1158,196 55x18
-  picture 8x8 #e27bef149d90 1211,224 8x8
-  picture 57x18 #c2e4d93cad4b 1153,221 57x18
-  picture 8x8 #e27bef149d90 1235,285 8x8
-  picture 57x18 #727c1e7a2526 1177,281 57x18
-  picture 8x8 #e27bef149d90 1118,262 8x8
-  picture 8x8 #e27bef149d90 1148,330 8x8
-  picture 176x18 #48776562dbd9 971,326 176x18
-  picture 8x8 #e27bef149d90 1177,372 8x8
-  picture 57x18 #a61739d31480 1184,369 57x18
-  picture 8x8 #e27bef149d90 1180,229 8x8
-  picture 57x18 #5f03b40095f7 1155,238 57x18
-  picture 8x8 #e27bef149d90 1185,277 8x8
-  picture 57x18 #158a3963aed6 1160,260 57x18
-  picture 8x8 #8f07587288ad 791,353 8x8
-  picture 172x18 #1b3849ef8941 708,362 172x18
-  picture 8x8 #8f07587288ad 780,237 8x8
-  picture 51x18 #338205767a7b 758,220 51x18
-  picture 8x8 #8f07587288ad 797,210 8x8
-  picture 53x18 #8c649d250678 804,206 53x18
-  picture 8x8 #8f07587288ad 864,283 8x8
-  picture 59x18 #e2978ab3baa0 872,279 59x18
-  picture 8x8 #8f07587288ad 796,325 8x8
-  picture 8x8 #8f07587288ad 744,300 8x8
-  picture 53x18 #31b7b67b8ae6 690,296 53x18
-  picture 8x8 #8f07587288ad 770,261 8x8
-  picture 53x18 #7bf6502c000d 778,257 53x18
-  picture 8x8 #8f07587288ad 823,235 8x8
-  picture 8x8 #8f07587288ad 835,266 8x8
-  picture 53x18 #65a7500472c8 842,262 53x18
-  picture 8x8 #8f07587288ad 1134,244 8x8
-  picture 8x8 #8f07587288ad 452,301 8x8
-  picture 8x8 #8f07587288ad 478,250 8x8
-  picture 57x18 #831aa4c7f858 486,246 57x18
-  picture 8x8 #8f07587288ad 477,233 8x8
-  picture 59x18 #00d44e869ca5 484,230 59x18
-  picture 8x8 #8f07587288ad 452,274 8x8
-  picture 8x8 #8f07587288ad 494,337 8x8
-  picture 60x18 #9cb27275e65e 502,333 60x18
-  picture 8x8 #8f07587288ad 470,328 8x8
-  picture 8x8 #8f07587288ad 430,313 8x8
-  picture 8x8 #8f07587288ad 454,251 8x8
-  picture 59x18 #881d1a519a21 394,247 59x18
-  picture 8x8 #8f07587288ad 496,238 8x8
-  picture 8x8 #8f07587288ad 504,276 8x8
-  picture 8x8 #b816ef6fc39b 702,288 8x8
-  picture 8x8 #b816ef6fc39b 798,380 8x8
-  picture 8x8 #b816ef6fc39b 890,286 8x8
-  picture 8x8 #b816ef6fc39b 798,547 8x8
-  picture 8x8 #b816ef6fc39b 1057,286 8x8
-  picture 8x8 #b816ef6fc39b 534,288 8x8
-  place -1/0 333,131 933.333x638.507 None
+  place -8/0 1218,139.333 20x20 None "Window settings"
   place -2/0 1238,139.333 20x20 None "Close"
   place 1/0 753,237.21 55.236x15 None "a text of 54 #32b3871c2521"
   place 1/1 757,335.123 53.818x15 None "a text of 53 #bd9298b4321f"
@@ -1583,6 +1421,7 @@
 - 81
 - 81
 - EnbUiRect(X 333, Y 131, Width 933.333, Height 638.507)
+- EnbUiRect(X 1218, Y 139.333, Width 20, Height 20)
 - EnbUiRect(X 1238, Y 139.333, Width 20, Height 20)
 - EnbUiRect(X 753, Y 237.21, Width 55.236, Height 15)
 - EnbUiRect(X 757, Y 335.123, Width 53.818, Height 15)
@@ -1609,14 +1448,30 @@
 - EnbUiRect(X 796, Y 325, Width 8, Height 8)
 - EnbUiRect(X 692.959, Y 296.345, Width 59.041, Height 15)
 - EnbUiRect(X 770, Y 257.586, Width 58.927, Height 15)
-> "with long names"
+- EnbUiRect(X 823, Y 235, Width 8, Height 8)
+- EnbUiRect(X 835, Y 262.654, Width 59.041, Height 15)
+- EnbUiRect(X 1134, Y 244, Width 8, Height 8)
+- EnbUiRect(X 452, Y 301, Width 8, Height 8)
+- EnbUiRect(X 478, Y 246.402, Width 62.961, Height 15)
+- EnbUiRect(X 477, Y 229.85, Width 65.108, Height 15)
+- EnbUiRect(X 452, Y 274, Width 8, Height 8)
+- EnbUiRect(X 494, Y 333.04, Width 65.718, Height 15)
+- EnbUiRect(X 470, Y 328, Width 8, Height 8)
+- EnbUiRect(X 430, Y 313, Width 8, Height 8)
+- EnbUiRect(X 397.046, Y 247.168, Width 64.954, Height 15)
+- EnbUiRect(X 496, Y 238, Width 8, Height 8)
+- EnbUiRect(X 504, Y 276, Width 8, Height 8)
+- EnbUiRect(X 702, Y 288, Width 8, Height 8)
+- EnbUiRect(X 798, Y 380, Width 8, Height 8)
+- EnbUiRect(X 890, Y 286, Width 8, Height 8)
+- EnbUiRect(X 798, Y 547, Width 8, Height 8)
+- EnbUiRect(X 1057, Y 286, Width 8, Height 8)
+- EnbUiRect(X 534, Y 288, Width 8, Height 8)
+> "with its name"
   =2
-  picture 227x20 #635efb6dfcfe 338,140 227x20
-  picture 493x18 #aa366b45211f 569,142 493x18
-  =125
-> "without the station"
-  =2
-  picture 77x20 #3e56dad1f0ca 338,140 77x20
+  picture 77x20 #3d00edd5f077 338,140 77x20
+  picture 58x18 #c29c1e79f80e 419,142 58x18
+  picture 14x14 #ea49f9cc5104 1221,142 14x14 opacity 0.45
   picture 20x20 #c27efb11ff23 1238,139 20x20
   picture 1x1 #514970ce425b 341.333,166 916.667x595.174
   picture 556x361 #c1aeb9b7da10 341.333,166 916.667x595.174
@@ -1697,6 +1552,7 @@
   picture 8x8 #b816ef6fc39b 1057,286 8x8
   picture 8x8 #b816ef6fc39b 534,288 8x8
   place -1/0 333,131 933.333x638.507 None
+  place -8/0 1218,139.333 20x20 None "Window settings"
   place -2/0 1238,139.333 20x20 None "Close"
   place 1/0 753,237.21 55.236x15 None "a text of 54 #32b3871c2521"
   place 1/1 757,335.123 53.818x15 None "a text of 53 #bd9298b4321f"
@@ -1742,70 +1598,235 @@
   place 1/41 798,547 8x8 None "a text of 39 #fb348d4cf32d"
   place 1/42 1057,286 8x8 None "a text of 39 #fb348d4cf32d"
   place 1/43 534,288 8x8 None "a text of 39 #fb348d4cf32d"
-* "without the sector" 128 #3cbcce4af232
-* "Loric came" 134 #a916ec5eacdb
-* "Brenna too" 137 #2c23732aea7b
-* "Loric went on" 137 #2c23732aea7b
-* "over 0" 139 #0b337e5a028d
-* "over 1" 139 #1abac6ffc783
-* "over 2" 139 #51daac48d842
-* "over 3" 139 #e02dbf3dcbe9
-* "over 4" 139 #0bbcfaf0b0ce
-* "over 5" 139 #8b3f7be57518
-* "over 6" 139 #8ff7220b2f02
-* "over 7" 139 #f1c129ce3696
-* "over 8" 139 #81a3194390ff
-* "over 9" 139 #56f92e981df4
-* "over 10" 139 #e99133b08581
-* "over 11" 139 #980576f78af2
-* "over 12" 139 #515728b116d0
-* "over 13" 139 #d95ace487e50
-* "over 14" 139 #80436661c5be
-* "over 15" 139 #5a8212b8427b
-* "over 16" 139 #1663e32e130d
-* "over 17" 139 #7b18871ab3eb
-* "over 18" 139 #f3ad7c5634b6
-* "over 19" 139 #81cc0d5d6fee
-* "over 20" 139 #2c42fc532d48
-* "over 21" 139 #93ad4d95ff59
-* "over 22" 139 #6e90fcb2ca0a
-* "over 23" 139 #fbf89ac3308f
-* "over 24" 139 #40c4df4eae14
-* "over 25" 139 #0cefdb5d3b71
-* "over 26" 139 #79b7ad71e368
-* "over 27" 139 #80a6c67f844f
-* "over 28" 139 #a4349fdffd3b
-* "over 29" 139 #aec3d7d7494f
-* "over 30" 139 #023a8a76ec07
-* "over 31" 139 #bf7565867de0
-* "over 32" 139 #0a822d6d5995
-* "over 33" 139 #175f3adb700d
-* "over 34" 139 #7b0aa4a1926f
-* "over 35" 139 #7d7dac299bd0
-* "over 36" 139 #8174bf834a75
-* "over 37" 139 #80085b6d4c0a
-* "over 38" 139 #8b3db21ebdf3
-* "over 39" 139 #f4c22fa4846a
-* "over 40" 139 #9ec3cc47136c
-* "over 41" 139 #92a28f0e48ea
-* "over 42" 139 #863731584495
-* "over 43" 139 #e4ae4bdc7075
-* "over 44" 139 #ecd16dc142db
-* "over 45" 139 #897fc30f20f1
-* "over 46" 139 #925a767eb33a
-* "over the cross" 138 #90e8c6cddf78
-* "in the room 2" 132 #1039cd01d4ec
-* "in the room 1" 132 #bcd4fd045424
-* "in the room 3" 132 #41a6554a5efb
-* "in the room 1" 132 #d5f494e19412
-* "in the room 0" 132 #63b194d994b4
-- 3067 more #05ce8c065a65
+- 83
+- 82
+- 82
+- EnbUiRect(X 333, Y 131, Width 933.333, Height 638.507)
+- EnbUiRect(X 1218, Y 139.333, Width 20, Height 20)
+- EnbUiRect(X 1238, Y 139.333, Width 20, Height 20)
+- EnbUiRect(X 753, Y 237.21, Width 55.236, Height 15)
+- EnbUiRect(X 757, Y 335.123, Width 53.818, Height 15)
+- EnbUiRect(X 847, Y 321.751, Width 87.53, Height 15)
+- EnbUiRect(X 842, Y 239.835, Width 37.149, Height 15)
+- EnbUiRect(X 772, Y 544.719, Width 53.818, Height 15)
+- EnbUiRect(X 825, Y 544.719, Width 54.484, Height 15)
+- EnbUiRect(X 1083, Y 250.264, Width 53.818, Height 15)
+- EnbUiRect(X 430, Y 264.645, Width 99.071, Height 15)
+- EnbUiRect(X 380.114, Y 300, Width 94.587, Height 24.25)
+- EnbUiRect(X 916.946, Y 221.883, Width 182.054, Height 15)
+- EnbUiRect(X 1151, Y 196.049, Width 60.813, Height 15)
+- EnbUiRect(X 1156.039, Y 220.992, Width 62.961, Height 15)
+- EnbUiRect(X 1179.897, Y 281.505, Width 63.103, Height 15)
+- EnbUiRect(X 1118, Y 262, Width 8, Height 8)
+- EnbUiRect(X 974.031, Y 326.391, Width 181.969, Height 15)
+- EnbUiRect(X 1177, Y 368.777, Width 62.921, Height 15)
+- EnbUiRect(X 1157.96, Y 229, Width 52.996, Height 24.25)
+- EnbUiRect(X 1163.195, Y 260.75, Width 52.421, Height 24.25)
+- EnbUiRect(X 711.375, Y 353, Width 167.675, Height 24.25)
+- EnbUiRect(X 760.702, Y 220.75, Width 46.434, Height 24.25)
+- EnbUiRect(X 797, Y 206.324, Width 59.081, Height 15)
+- EnbUiRect(X 864, Y 279.632, Width 65.199, Height 15)
+- EnbUiRect(X 796, Y 325, Width 8, Height 8)
+> "with long names"
+  =2
+  picture 227x20 #635efb6dfcfe 338,140 227x20
+  picture 493x18 #aa366b45211f 569,142 493x18
+  =127
+> "without the station"
+  =2
+  picture 77x20 #3e56dad1f0ca 338,140 77x20
+  picture 14x14 #ea49f9cc5104 1221,142 14x14 opacity 0.45
+  picture 20x20 #c27efb11ff23 1238,139 20x20
+  picture 1x1 #514970ce425b 341.333,166 916.667x595.174
+  picture 556x361 #c1aeb9b7da10 341.333,166 916.667x595.174
+  picture 68x20 #b69282084502 767,286 68x20
+  picture 50x20 #f699886995cb 778,600 50x20
+  picture 49x20 #37ab015c547e 1122,276 49x20
+  picture 51x20 #11a3bc03a950 451,283 51x20
+  picture 8x8 #25ec8327b3b8 753,241 8x8
+  picture 49x18 #9b7ec1be014e 760,237 49x18
+  picture 8x8 #25ec8327b3b8 757,339 8x8
+  picture 48x18 #a804d7b395c6 764,335 48x18
+  picture 8x8 #25ec8327b3b8 847,325 8x8
+  picture 82x18 #5fa62693fae8 854,321 82x18
+  picture 8x8 #25ec8327b3b8 842,243 8x8
+  picture 31x18 #3cb510a4dbae 850,240 31x18
+  picture 8x8 #25ec8327b3b8 772,548 8x8
+  picture 48x18 #a804d7b395c6 780,544 48x18
+  picture 8x8 #25ec8327b3b8 825,548 8x8
+  picture 48x18 #5eccce1159d5 832,544 48x18
+  picture 8x8 #25ec8327b3b8 1083,254 8x8
+  picture 48x18 #a804d7b395c6 1090,250 48x18
+  picture 8x8 #25ec8327b3b8 430,268 8x8
+  picture 93x18 #b9613aafd317 438,264 93x18
+  picture 8x8 #25ec8327b3b8 423,300 8x8
+  picture 99x18 #72e75e5059ea 377,309 99x18
+  picture 8x8 #e27bef149d90 1091,225 8x8
+  picture 176x18 #5c3c2465e8bf 914,222 176x18
+  picture 8x8 #e27bef149d90 1151,200 8x8
+  picture 55x18 #dde01524457a 1158,196 55x18
+  picture 8x8 #e27bef149d90 1211,224 8x8
+  picture 57x18 #c2e4d93cad4b 1153,221 57x18
+  picture 8x8 #e27bef149d90 1235,285 8x8
+  picture 57x18 #727c1e7a2526 1177,281 57x18
+  picture 8x8 #e27bef149d90 1118,262 8x8
+  picture 8x8 #e27bef149d90 1148,330 8x8
+  picture 176x18 #48776562dbd9 971,326 176x18
+  picture 8x8 #e27bef149d90 1177,372 8x8
+  picture 57x18 #a61739d31480 1184,369 57x18
+  picture 8x8 #e27bef149d90 1180,229 8x8
+  picture 57x18 #5f03b40095f7 1155,238 57x18
+  picture 8x8 #e27bef149d90 1185,277 8x8
+  picture 57x18 #158a3963aed6 1160,260 57x18
+  picture 8x8 #8f07587288ad 791,353 8x8
+  picture 172x18 #1b3849ef8941 708,362 172x18
+  picture 8x8 #8f07587288ad 780,237 8x8
+  picture 51x18 #338205767a7b 758,220 51x18
+  picture 8x8 #8f07587288ad 797,210 8x8
+  picture 53x18 #8c649d250678 804,206 53x18
+  picture 8x8 #8f07587288ad 864,283 8x8
+  picture 59x18 #e2978ab3baa0 872,279 59x18
+  picture 8x8 #8f07587288ad 796,325 8x8
+  picture 8x8 #8f07587288ad 744,300 8x8
+  picture 53x18 #31b7b67b8ae6 690,296 53x18
+  picture 8x8 #8f07587288ad 770,261 8x8
+  picture 53x18 #7bf6502c000d 778,257 53x18
+  picture 8x8 #8f07587288ad 823,235 8x8
+  picture 8x8 #8f07587288ad 835,266 8x8
+  picture 53x18 #65a7500472c8 842,262 53x18
+  picture 8x8 #8f07587288ad 1134,244 8x8
+  picture 8x8 #8f07587288ad 452,301 8x8
+  picture 8x8 #8f07587288ad 478,250 8x8
+  picture 57x18 #831aa4c7f858 486,246 57x18
+  picture 8x8 #8f07587288ad 477,233 8x8
+  picture 59x18 #00d44e869ca5 484,230 59x18
+  picture 8x8 #8f07587288ad 452,274 8x8
+  picture 8x8 #8f07587288ad 494,337 8x8
+  picture 60x18 #9cb27275e65e 502,333 60x18
+  picture 8x8 #8f07587288ad 470,328 8x8
+  picture 8x8 #8f07587288ad 430,313 8x8
+  picture 8x8 #8f07587288ad 454,251 8x8
+  picture 59x18 #881d1a519a21 394,247 59x18
+  picture 8x8 #8f07587288ad 496,238 8x8
+  picture 8x8 #8f07587288ad 504,276 8x8
+  picture 8x8 #b816ef6fc39b 702,288 8x8
+  picture 8x8 #b816ef6fc39b 798,380 8x8
+  picture 8x8 #b816ef6fc39b 890,286 8x8
+  picture 8x8 #b816ef6fc39b 798,547 8x8
+  picture 8x8 #b816ef6fc39b 1057,286 8x8
+  picture 8x8 #b816ef6fc39b 534,288 8x8
+  place -1/0 333,131 933.333x638.507 None
+  place -8/0 1218,139.333 20x20 None "Window settings"
+  place -2/0 1238,139.333 20x20 None "Close"
+  place 1/0 753,237.21 55.236x15 None "a text of 54 #32b3871c2521"
+  place 1/1 757,335.123 53.818x15 None "a text of 53 #bd9298b4321f"
+  place 1/2 847,321.751 87.53x15 None "a text of 59 #a6f35c9cd1c2"
+  place 1/3 842,239.835 37.149x15 None "a text of 50 #841624cbb396"
+  place 1/4 772,544.719 53.818x15 None "a text of 50 #7a6da6249cfa"
+  place 1/5 825,544.719 54.484x15 None "a text of 51 #7c1bbfe4ad2a"
+  place 1/6 1083,250.264 53.818x15 None "a text of 50 #ed0a72c1915a"
+  place 1/7 430,264.645 99.071x15 None "a text of 60 #687ddaaf2f11"
+  place 1/8 380.114,300 94.587x24.25 None "a text of 59 #454e50de5db5"
+  place 1/9 916.946,221.883 182.054x15 None "a text of 70 #79b5150f02c3"
+  place 1/10 1151,196.049 60.813x15 None "a text of 50 #a9b0e9fad129"
+  place 1/11 1156.039,220.992 62.961x15 None "a text of 50 #72be6f4a1c34"
+  place 1/12 1179.897,281.505 63.103x15 None "a text of 50 #e024d9237358"
+  place 1/13 1118,262 8x8 None "a text of 50 #c044b540bed3"
+  place 1/14 974.031,326.391 181.969x15 None "a text of 70 #c357b98514a6"
+  place 1/15 1177,368.777 62.921x15 None "a text of 50 #117af3a84209"
+  place 1/16 1157.96,229 52.996x24.25 None "a text of 50 #1653811951be"
+  place 1/17 1163.195,260.75 52.421x24.25 None "a text of 50 #0144dfe4ce93"
+  place 1/18 711.375,353 167.675x24.25 None "a text of 75 #ee0b698febad"
+  place 1/19 760.702,220.75 46.434x24.25 None "a text of 55 #7677a2aeaa3a"
+  place 1/20 797,206.324 59.081x15 None "a text of 55 #9d53379f52ed"
+  place 1/21 864,279.632 65.199x15 None "a text of 56 #19b2b2aca9f4"
+  place 1/22 796,325 8x8 None "a text of 75 #e826a25ec02b"
+  place 1/23 692.959,296.345 59.041x15 None "a text of 55 #781332385b91"
+  place 1/24 770,257.586 58.927x15 None "a text of 55 #7c0d2eb87013"
+  place 1/25 823,235 8x8 None "a text of 55 #e7a168677ab6"
+  place 1/26 835,262.654 59.041x15 None "a text of 55 #ede43b54b588"
+  place 1/27 1134,244 8x8 None "a text of 52 #53e75bddad50"
+  place 1/28 452,301 8x8 None "a text of 73 #a0efeb5350fd"
+  place 1/29 478,246.402 62.961x15 None "a text of 53 #307a1dcb3b09"
+  place 1/30 477,229.85 65.108x15 None "a text of 53 #31d3b8156a32"
+  place 1/31 452,274 8x8 None "a text of 53 #d6242d85f328"
+  place 1/32 494,333.04 65.718x15 None "a text of 53 #2af3b52fbe39"
+  place 1/33 470,328 8x8 None "a text of 73 #8a19e9b249b9"
+  place 1/34 430,313 8x8 None "a text of 53 #cce54081e5a4"
+  place 1/35 397.046,247.168 64.954x15 None "a text of 53 #ad57e19d8db9"
+  place 1/36 496,238 8x8 None "a text of 53 #135e56e12717"
+  place 1/37 504,276 8x8 None "a text of 53 #1ae318d06b94"
+  place 1/38 702,288 8x8 None "a text of 36 #cecd7f281f8a"
+  place 1/39 798,380 8x8 None "a text of 36 #4195ae74c806"
+  place 1/40 890,286 8x8 None "a text of 36 #af618978454c"
+  place 1/41 798,547 8x8 None "a text of 39 #fb348d4cf32d"
+  place 1/42 1057,286 8x8 None "a text of 39 #fb348d4cf32d"
+  place 1/43 534,288 8x8 None "a text of 39 #fb348d4cf32d"
+* "without the sector" 130 #e1a0dfed2bd6
+* "Loric came" 136 #989f7db84703
+* "Brenna too" 139 #e1e7594a7061
+* "Loric went on" 139 #e1e7594a7061
+* "over 0" 141 #0988d87e0660
+* "over 1" 141 #19235240b3eb
+* "over 2" 141 #13f7dbb10606
+* "over 3" 141 #9be071143f03
+* "over 4" 141 #1bdab4909641
+* "over 5" 141 #62532c5661fe
+* "over 6" 141 #8af8c05618e0
+* "over 7" 141 #3281ad2a8356
+* "over 8" 141 #d068476801d9
+* "over 9" 141 #e92313f42a22
+* "over 10" 141 #de8e3b176f70
+* "over 11" 141 #16db08e2f104
+* "over 12" 141 #671d0d1fdbc9
+* "over 13" 141 #ddb1fc4cf48a
+* "over 14" 141 #81252a429293
+* "over 15" 141 #50f3d83109cb
+* "over 16" 141 #ab074aeb0bef
+* "over 17" 141 #4182f319a4a3
+* "over 18" 141 #93b26a0d000d
+* "over 19" 141 #101e65a03e3c
+* "over 20" 141 #f5aa97909e09
+* "over 21" 141 #a205aade3cb9
+* "over 22" 141 #ac208b51f6cf
+* "over 23" 141 #eaf662c6da6f
+* "over 24" 141 #b4dec5e2f22f
+* "over 25" 141 #f46ebfc58d86
+* "over 26" 141 #70a0596022b0
+* "over 27" 141 #b4998625991d
+* "over 28" 141 #27b9f2da5c08
+* "over 29" 141 #1050e5fb8605
+* "over 30" 141 #c7e3501d84eb
+* "over 31" 141 #bf5429302e0c
+* "over 32" 141 #daf3db0b9406
+* "over 33" 141 #be91a8064481
+* "over 34" 141 #2351286c72d4
+* "over 35" 141 #d0797de68373
+* "over 36" 141 #5b4f351543a7
+* "over 37" 141 #b4b84d6f188e
+* "over 38" 141 #1c978979b850
+* "over 39" 141 #dedceb85834e
+* "over 40" 141 #fcc880380467
+* "over 41" 141 #8ccc89aebcae
+* "over 42" 141 #d470e90933da
+* "over 43" 141 #75a8094982d0
+* "over 44" 141 #e9931ea5057e
+* "over 45" 141 #23be6fc28b1e
+* "over 46" 141 #ddb89eeba059
+* "over the cross" 140 #801d48ceb671
+* "in the room 2" 134 #149eb9d0a033
+* "in the room 1" 134 #6b8ed8f1fabe
+* "in the room 3" 134 #639ce58adeba
+* "in the room 1" 134 #9c4db6c54910
+* "in the room 0" 134 #4ea559b78da2
+- 3128 more #5c8c362656f9
 --
 - True
 > "open"
   EnbOwnStationMap 58,15 523.775x450
   frame Window 58,15 523.775x450 by 0.75
   picture 70x18 #2a46b862d0fa 62,23 70x18
+  picture 13x13 #74dcbaa1d713 541,25 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 556,22 18x18
   picture 1x1 #514970ce425b 65.5,46.5 508.775x411
   picture 588x475 #a4e6846c5846 65.5,46.5 508.775x411
@@ -1879,177 +1900,7 @@
   picture 8x8 #b816ef6fc39b 495,123 8x8
   picture 8x8 #b816ef6fc39b 238,123 8x8
   place -1/0 58,15 523.775x450 None
-  place -2/0 556.275,22.5 18x18 None "Close"
-  place 1/0 388,143.092 50.712x14 None "a text of 54 #32b3871c2521"
-  place 1/1 392,103.328 49.436x14 None "a text of 53 #bd9298b4321f"
-  place 1/2 268.223,102.979 79.777x14 None "a text of 59 #a6f35c9cd1c2"
-  place 1/3 345,143.173 34.434x14 None "a text of 50 #841624cbb396"
-  place 1/4 352,239.618 49.436x14 None "a text of 50 #7a6da6249cfa"
-  place 1/5 380,243 8x8 None "a text of 51 #7c1bbfe4ad2a"
-  place 1/6 510,102.312 49.436x14 None "a text of 50 #ed0a72c1915a"
-  place 1/7 119,181.888 90.164x14 None "a text of 60 #687ddaaf2f11"
-  place 1/8 208,177.884 95.578x14 None "a text of 59 #454e50de5db5"
-  place 1/9 505,110 8x8 None "a text of 70 #79b5150f02c3"
-  place 1/10 514,107 8x8 None "a text of 50 #a9b0e9fad129"
-  place 1/11 554,111 8x8 None "a text of 50 #72be6f4a1c34"
-  place 1/12 555,135 8x8 None "a text of 50 #e024d9237358"
-  place 1/13 509.787,151.338 58.213x14 None "a text of 50 #c044b540bed3"
-  place 1/14 372.228,185.525 164.772x14 None "a text of 70 #c357b98514a6"
-  place 1/15 447.371,152.266 57.629x14 None "a text of 50 #117af3a84209"
-  place 1/16 543,107 8x8 None "a text of 50 #1653811951be"
-  place 1/17 544,131 8x8 None "a text of 50 #0144dfe4ce93"
-  place 1/18 394,135 8x8 None "a text of 75 #ee0b698febad"
-  place 1/19 371,139 8x8 None "a text of 55 #7677a2aeaa3a"
-  place 1/20 294.827,137.237 54.173x14 None "a text of 55 #9d53379f52ed"
-  place 1/21 342,116 8x8 None "a text of 56 #19b2b2aca9f4"
-  place 1/22 373,106 8x8 None "a text of 75 #e826a25ec02b"
-  place 1/23 380,123 8x8 None "a text of 55 #781332385b91"
-  place 1/24 359.566,149 43.785x23.125 None "a text of 55 #7c0d2eb87013"
-  place 1/25 354,149 8x8 None "a text of 55 #e7a168677ab6"
-  place 1/26 351,127 8x8 None "a text of 55 #ede43b54b588"
-  place 1/27 515,116 8x8 None "a text of 52 #53e75bddad50"
-  place 1/28 108.927,161.875 156.531x23.125 None "a text of 73 #a0efeb5350fd"
-  place 1/29 150,177 8x8 None "a text of 53 #307a1dcb3b09"
-  place 1/30 85.999,133 49.347x23.125 None "a text of 53 #31d3b8156a32"
-  place 1/31 123.558,49 49.476x23.125 None "a text of 53 #d6242d85f328"
-  place 1/32 129.7,69 49.896x23.125 None "a text of 53 #2af3b52fbe39"
-  place 1/33 184,68.983 166.705x14 None "a text of 73 #8a19e9b249b9"
-  place 1/34 195.017,114 49.312x23.125 None "a text of 53 #cce54081e5a4"
-  place 1/35 71.541,84.228 59.459x14 None "a text of 53 #ad57e19d8db9"
-  place 1/36 144,144.177 60.079x14 None "a text of 53 #135e56e12717"
-  place 1/37 204,132 8x8 None "a text of 53 #1ae318d06b94"
-  place 1/38 325,123 8x8 None "a text of 36 #cecd7f281f8a"
-  place 1/39 366,155 8x8 None "a text of 36 #4195ae74c806"
-  place 1/40 407,123 8x8 None "a text of 36 #af618978454c"
-  place 1/41 366,243 8x8 None "a text of 39 #fb348d4cf32d"
-  place 1/42 495,123 8x8 None "a text of 39 #fb348d4cf32d"
-  place 1/43 238,123 8x8 None "a text of 39 #fb348d4cf32d"
-- 74
-- 73
-- 73
-- EnbUiRect(X 58, Y 15, Width 523.775, Height 450)
-- EnbUiRect(X 556.275, Y 22.5, Width 18, Height 18)
-- EnbUiRect(X 388, Y 143.092, Width 50.712, Height 14)
-- EnbUiRect(X 392, Y 103.328, Width 49.436, Height 14)
-- EnbUiRect(X 268.223, Y 102.979, Width 79.777, Height 14)
-- EnbUiRect(X 345, Y 143.173, Width 34.434, Height 14)
-- EnbUiRect(X 352, Y 239.618, Width 49.436, Height 14)
-- EnbUiRect(X 380, Y 243, Width 8, Height 8)
-- EnbUiRect(X 510, Y 102.312, Width 49.436, Height 14)
-- EnbUiRect(X 119, Y 181.888, Width 90.164, Height 14)
-- EnbUiRect(X 208, Y 177.884, Width 95.578, Height 14)
-- EnbUiRect(X 505, Y 110, Width 8, Height 8)
-- EnbUiRect(X 514, Y 107, Width 8, Height 8)
-- EnbUiRect(X 554, Y 111, Width 8, Height 8)
-- EnbUiRect(X 555, Y 135, Width 8, Height 8)
-- EnbUiRect(X 509.787, Y 151.338, Width 58.213, Height 14)
-- EnbUiRect(X 372.228, Y 185.525, Width 164.772, Height 14)
-- EnbUiRect(X 447.371, Y 152.266, Width 57.629, Height 14)
-- EnbUiRect(X 543, Y 107, Width 8, Height 8)
-- EnbUiRect(X 544, Y 131, Width 8, Height 8)
-- EnbUiRect(X 394, Y 135, Width 8, Height 8)
-- EnbUiRect(X 371, Y 139, Width 8, Height 8)
-- EnbUiRect(X 294.827, Y 137.237, Width 54.173, Height 14)
-- EnbUiRect(X 342, Y 116, Width 8, Height 8)
-- EnbUiRect(X 373, Y 106, Width 8, Height 8)
-- EnbUiRect(X 380, Y 123, Width 8, Height 8)
-- EnbUiRect(X 359.566, Y 149, Width 43.785, Height 23.125)
-- EnbUiRect(X 354, Y 149, Width 8, Height 8)
-- EnbUiRect(X 351, Y 127, Width 8, Height 8)
-- EnbUiRect(X 515, Y 116, Width 8, Height 8)
-- EnbUiRect(X 108.927, Y 161.875, Width 156.531, Height 23.125)
-- EnbUiRect(X 150, Y 177, Width 8, Height 8)
-- EnbUiRect(X 85.999, Y 133, Width 49.347, Height 23.125)
-- EnbUiRect(X 123.558, Y 49, Width 49.476, Height 23.125)
-- EnbUiRect(X 129.7, Y 69, Width 49.896, Height 23.125)
-- EnbUiRect(X 184, Y 68.983, Width 166.705, Height 14)
-- EnbUiRect(X 195.017, Y 114, Width 49.312, Height 23.125)
-- EnbUiRect(X 71.541, Y 84.228, Width 59.459, Height 14)
-- EnbUiRect(X 144, Y 144.177, Width 60.079, Height 14)
-- EnbUiRect(X 204, Y 132, Width 8, Height 8)
-- EnbUiRect(X 325, Y 123, Width 8, Height 8)
-- EnbUiRect(X 366, Y 155, Width 8, Height 8)
-- EnbUiRect(X 407, Y 123, Width 8, Height 8)
-- EnbUiRect(X 366, Y 243, Width 8, Height 8)
-- EnbUiRect(X 495, Y 123, Width 8, Height 8)
-- EnbUiRect(X 238, Y 123, Width 8, Height 8)
-> "with its name"
-  =2
-  picture 70x18 #a7dd13083cab 62,23 70x18
-  picture 53x17 #ff33c9e0bd47 135,24 53x17
-  picture 18x18 #a37277aab3a5 556,22 18x18
-  picture 1x1 #514970ce425b 65.5,46.5 508.775x411
-  picture 588x475 #a4e6846c5846 65.5,46.5 508.775x411
-  picture 62x18 #7371127df22a 339,123 62x18
-  picture 46x18 #2bb3cc329124 347,340 46x18
-  picture 44x18 #0aad59adf766 502,131 44x18
-  picture 46x18 #9ca5b45a4b6b 139,119 46x18
-  picture 8x8 #25ec8327b3b8 388,146 8x8
-  picture 45x17 #c822d083147b 395,143 45x17
-  picture 8x8 #25ec8327b3b8 392,106 8x8
-  picture 44x17 #ad7c779b9013 399,103 44x17
-  picture 8x8 #25ec8327b3b8 340,106 8x8
-  picture 74x17 #be02c8180cda 265,103 74x17
-  picture 8x8 #25ec8327b3b8 345,146 8x8
-  picture 29x17 #918e7dfb91d5 352,143 29x17
-  picture 8x8 #25ec8327b3b8 352,243 8x8
-  picture 44x17 #ad7c779b9013 359,239 44x17
-  picture 8x8 #25ec8327b3b8 380,243 8x8
-  picture 8x8 #25ec8327b3b8 510,105 8x8
-  picture 44x17 #ad7c779b9013 517,102 44x17
-  picture 8x8 #25ec8327b3b8 119,185 8x8
-  picture 84x17 #8fc8ae1d7706 126,182 84x17
-  picture 8x8 #25ec8327b3b8 208,181 8x8
-  picture 90x17 #6f829e5afd73 215,178 90x17
-  picture 8x8 #e27bef149d90 505,110 8x8
-  picture 8x8 #e27bef149d90 514,107 8x8
-  picture 8x8 #e27bef149d90 554,111 8x8
-  picture 8x8 #e27bef149d90 555,135 8x8
-  picture 8x8 #e27bef149d90 560,154 8x8
-  picture 52x17 #4b7dc500d3d8 507,151 52x17
-  picture 8x8 #e27bef149d90 529,189 8x8
-  picture 159x17 #65e9449ba0d2 369,185 159x17
-  picture 8x8 #e27bef149d90 497,155 8x8
-  picture 52x17 #e68abee7ea17 444,152 52x17
-  picture 8x8 #e27bef149d90 543,107 8x8
-  picture 8x8 #e27bef149d90 544,131 8x8
-  picture 8x8 #8f07587288ad 394,135 8x8
-  picture 8x8 #8f07587288ad 371,139 8x8
-  picture 8x8 #8f07587288ad 341,140 8x8
-  picture 48x17 #4c597856bc9d 292,137 48x17
-  picture 8x8 #8f07587288ad 342,116 8x8
-  picture 8x8 #8f07587288ad 373,106 8x8
-  picture 8x8 #8f07587288ad 380,123 8x8
-  picture 8x8 #8f07587288ad 377,149 8x8
-  picture 48x17 #12e3986ed146 357,158 48x17
-  picture 8x8 #8f07587288ad 354,149 8x8
-  picture 8x8 #8f07587288ad 351,127 8x8
-  picture 8x8 #8f07587288ad 515,116 8x8
-  picture 8x8 #8f07587288ad 183,177 8x8
-  picture 161x17 #49a253263f73 106,162 161x17
-  picture 8x8 #8f07587288ad 150,177 8x8
-  picture 8x8 #8f07587288ad 107,133 8x8
-  picture 54x17 #2036c85123ec 83,142 54x17
-  picture 8x8 #8f07587288ad 144,49 8x8
-  picture 54x17 #ec35394a691f 121,58 54x17
-  picture 8x8 #8f07587288ad 151,69 8x8
-  picture 54x17 #f013f10cf69d 127,78 54x17
-  picture 8x8 #8f07587288ad 184,72 8x8
-  picture 161x17 #5e322ecaacd7 191,69 161x17
-  picture 8x8 #8f07587288ad 216,114 8x8
-  picture 54x17 #6b174e9238fb 192,123 54x17
-  picture 8x8 #8f07587288ad 123,87 8x8
-  picture 54x17 #f0b1db10c2bf 69,84 54x17
-  picture 8x8 #8f07587288ad 144,147 8x8
-  picture 54x17 #46757616f1d8 151,144 54x17
-  picture 8x8 #8f07587288ad 204,132 8x8
-  picture 8x8 #b816ef6fc39b 325,123 8x8
-  picture 8x8 #b816ef6fc39b 366,155 8x8
-  picture 8x8 #b816ef6fc39b 407,123 8x8
-  picture 8x8 #b816ef6fc39b 366,243 8x8
-  picture 8x8 #b816ef6fc39b 495,123 8x8
-  picture 8x8 #b816ef6fc39b 238,123 8x8
-  place -1/0 58,15 523.775x450 None
+  place -8/0 538.275,22.5 18x18 None "Window settings"
   place -2/0 556.275,22.5 18x18 None "Close"
   place 1/0 388,143.092 50.712x14 None "a text of 54 #32b3871c2521"
   place 1/1 392,103.328 49.436x14 None "a text of 53 #bd9298b4321f"
@@ -2099,6 +1950,7 @@
 - 74
 - 74
 - EnbUiRect(X 58, Y 15, Width 523.775, Height 450)
+- EnbUiRect(X 538.275, Y 22.5, Width 18, Height 18)
 - EnbUiRect(X 556.275, Y 22.5, Width 18, Height 18)
 - EnbUiRect(X 388, Y 143.092, Width 50.712, Height 14)
 - EnbUiRect(X 392, Y 103.328, Width 49.436, Height 14)
@@ -2125,14 +1977,30 @@
 - EnbUiRect(X 373, Y 106, Width 8, Height 8)
 - EnbUiRect(X 380, Y 123, Width 8, Height 8)
 - EnbUiRect(X 359.566, Y 149, Width 43.785, Height 23.125)
-> "with long names"
+- EnbUiRect(X 354, Y 149, Width 8, Height 8)
+- EnbUiRect(X 351, Y 127, Width 8, Height 8)
+- EnbUiRect(X 515, Y 116, Width 8, Height 8)
+- EnbUiRect(X 108.927, Y 161.875, Width 156.531, Height 23.125)
+- EnbUiRect(X 150, Y 177, Width 8, Height 8)
+- EnbUiRect(X 85.999, Y 133, Width 49.347, Height 23.125)
+- EnbUiRect(X 123.558, Y 49, Width 49.476, Height 23.125)
+- EnbUiRect(X 129.7, Y 69, Width 49.896, Height 23.125)
+- EnbUiRect(X 184, Y 68.983, Width 166.705, Height 14)
+- EnbUiRect(X 195.017, Y 114, Width 49.312, Height 23.125)
+- EnbUiRect(X 71.541, Y 84.228, Width 59.459, Height 14)
+- EnbUiRect(X 144, Y 144.177, Width 60.079, Height 14)
+- EnbUiRect(X 204, Y 132, Width 8, Height 8)
+- EnbUiRect(X 325, Y 123, Width 8, Height 8)
+- EnbUiRect(X 366, Y 155, Width 8, Height 8)
+- EnbUiRect(X 407, Y 123, Width 8, Height 8)
+- EnbUiRect(X 366, Y 243, Width 8, Height 8)
+- EnbUiRect(X 495, Y 123, Width 8, Height 8)
+- EnbUiRect(X 238, Y 123, Width 8, Height 8)
+> "with its name"
   =2
-  picture 205x18 #4b295f2ff760 62,23 205x18
-  picture 281x17 #3562da722476 270,24 281x17
-  =118
-> "without the station"
-  =2
-  picture 70x18 #2a46b862d0fa 62,23 70x18
+  picture 70x18 #a7dd13083cab 62,23 70x18
+  picture 53x17 #ff33c9e0bd47 135,24 53x17
+  picture 13x13 #74dcbaa1d713 541,25 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 556,22 18x18
   picture 1x1 #514970ce425b 65.5,46.5 508.775x411
   picture 588x475 #a4e6846c5846 65.5,46.5 508.775x411
@@ -2206,6 +2074,7 @@
   picture 8x8 #b816ef6fc39b 495,123 8x8
   picture 8x8 #b816ef6fc39b 238,123 8x8
   place -1/0 58,15 523.775x450 None
+  place -8/0 538.275,22.5 18x18 None "Window settings"
   place -2/0 556.275,22.5 18x18 None "Close"
   place 1/0 388,143.092 50.712x14 None "a text of 54 #32b3871c2521"
   place 1/1 392,103.328 49.436x14 None "a text of 53 #bd9298b4321f"
@@ -2251,79 +2120,239 @@
   place 1/41 366,243 8x8 None "a text of 39 #fb348d4cf32d"
   place 1/42 495,123 8x8 None "a text of 39 #fb348d4cf32d"
   place 1/43 238,123 8x8 None "a text of 39 #fb348d4cf32d"
-* "without the sector" 121 #171379b9f342
-* "Loric came" 127 #68ebafcbfd13
-* "Brenna too" 129 #4a2c6176c676
-* "Loric went on" 129 #4a2c6176c676
-* "over 0" 131 #1e25f9c03bc9
-* "over 1" 131 #810f2304a287
-* "over 2" 131 #951a02c44244
-* "over 3" 131 #2920da639532
-* "over 4" 131 #3b501bd528ba
-* "over 5" 131 #878854e7ebb2
-* "over 6" 131 #d872e99931f7
-* "over 7" 131 #e80eef2c71e3
-* "over 8" 131 #ecf5dc585da3
-* "over 9" 131 #3cd01408de3e
-* "over 10" 131 #9297bf5afc8c
-* "over 11" 131 #92169f1532e9
-* "over 12" 131 #a65d013ae482
-* "over 13" 131 #d8d2ba6bc3c4
-* "over 14" 131 #f4808d1995c5
-* "over 15" 131 #54779f6021e2
-* "over 16" 131 #55ad8e7bbb17
-* "over 17" 131 #78920aa3cf0a
-* "over 18" 131 #2884053c6e78
-* "over 19" 131 #4b8d16da43f9
-* "over 20" 131 #954b40564858
-* "over 21" 131 #dcaf694d80a3
-* "over 22" 131 #7355349e3085
-* "over 23" 131 #357993948325
-* "over 24" 131 #432c33705ca4
-* "over 25" 131 #8d2954f99cdf
-* "over 26" 131 #9da2241c5d74
-* "over 27" 131 #19e6a56f194e
-* "over 28" 131 #15edf1fdea49
-* "over 29" 131 #6ef1970be81e
-* "over 30" 131 #02bc471e8669
-* "over 31" 131 #39f14442f664
-* "over 32" 131 #0913d353be05
-* "over 33" 131 #1e5143e03d52
-* "over 34" 131 #8e1d5a7c0aed
-* "over 35" 131 #93013f802170
-* "over 36" 131 #e5a2ca31d0c5
-* "over 37" 131 #e069128d5393
-* "over 38" 131 #9ba23644527d
-* "over 39" 131 #ef279c44ef85
-* "over 40" 131 #542a729934f9
-* "over 41" 131 #62166ea975ac
-* "over 42" 131 #e17f8d6376b6
-* "over 43" 131 #9987c04eb31b
-* "over 44" 131 #d5e285be7844
-* "over 45" 131 #06428a26e4eb
-* "over 46" 131 #4eb798bb4588
-* "over the cross" 130 #99e6a21fc6f0
-* "in the room 2" 125 #34b7b0eea45a
-* "in the room 1" 125 #7f10993f18ce
-* "in the room 3" 125 #b08729fea69f
-* "in the room 1" 125 #1e039f88921b
-* "in the room 0" 125 #a164507592fb
-- 3067 more #2195584908f2
+- 76
+- 75
+- 75
+- EnbUiRect(X 58, Y 15, Width 523.775, Height 450)
+- EnbUiRect(X 538.275, Y 22.5, Width 18, Height 18)
+- EnbUiRect(X 556.275, Y 22.5, Width 18, Height 18)
+- EnbUiRect(X 388, Y 143.092, Width 50.712, Height 14)
+- EnbUiRect(X 392, Y 103.328, Width 49.436, Height 14)
+- EnbUiRect(X 268.223, Y 102.979, Width 79.777, Height 14)
+- EnbUiRect(X 345, Y 143.173, Width 34.434, Height 14)
+- EnbUiRect(X 352, Y 239.618, Width 49.436, Height 14)
+- EnbUiRect(X 380, Y 243, Width 8, Height 8)
+- EnbUiRect(X 510, Y 102.312, Width 49.436, Height 14)
+- EnbUiRect(X 119, Y 181.888, Width 90.164, Height 14)
+- EnbUiRect(X 208, Y 177.884, Width 95.578, Height 14)
+- EnbUiRect(X 505, Y 110, Width 8, Height 8)
+- EnbUiRect(X 514, Y 107, Width 8, Height 8)
+- EnbUiRect(X 554, Y 111, Width 8, Height 8)
+- EnbUiRect(X 555, Y 135, Width 8, Height 8)
+- EnbUiRect(X 509.787, Y 151.338, Width 58.213, Height 14)
+- EnbUiRect(X 372.228, Y 185.525, Width 164.772, Height 14)
+- EnbUiRect(X 447.371, Y 152.266, Width 57.629, Height 14)
+- EnbUiRect(X 543, Y 107, Width 8, Height 8)
+- EnbUiRect(X 544, Y 131, Width 8, Height 8)
+- EnbUiRect(X 394, Y 135, Width 8, Height 8)
+- EnbUiRect(X 371, Y 139, Width 8, Height 8)
+- EnbUiRect(X 294.827, Y 137.237, Width 54.173, Height 14)
+- EnbUiRect(X 342, Y 116, Width 8, Height 8)
+- EnbUiRect(X 373, Y 106, Width 8, Height 8)
+> "with long names"
+  =2
+  picture 205x18 #4b295f2ff760 62,23 205x18
+  picture 265x17 #811b7f6e50cb 270,24 265x17
+  =120
+> "without the station"
+  =2
+  picture 70x18 #2a46b862d0fa 62,23 70x18
+  picture 13x13 #74dcbaa1d713 541,25 13x13 opacity 0.45
+  picture 18x18 #a37277aab3a5 556,22 18x18
+  picture 1x1 #514970ce425b 65.5,46.5 508.775x411
+  picture 588x475 #a4e6846c5846 65.5,46.5 508.775x411
+  picture 62x18 #7371127df22a 339,123 62x18
+  picture 46x18 #2bb3cc329124 347,340 46x18
+  picture 44x18 #0aad59adf766 502,131 44x18
+  picture 46x18 #9ca5b45a4b6b 139,119 46x18
+  picture 8x8 #25ec8327b3b8 388,146 8x8
+  picture 45x17 #c822d083147b 395,143 45x17
+  picture 8x8 #25ec8327b3b8 392,106 8x8
+  picture 44x17 #ad7c779b9013 399,103 44x17
+  picture 8x8 #25ec8327b3b8 340,106 8x8
+  picture 74x17 #be02c8180cda 265,103 74x17
+  picture 8x8 #25ec8327b3b8 345,146 8x8
+  picture 29x17 #918e7dfb91d5 352,143 29x17
+  picture 8x8 #25ec8327b3b8 352,243 8x8
+  picture 44x17 #ad7c779b9013 359,239 44x17
+  picture 8x8 #25ec8327b3b8 380,243 8x8
+  picture 8x8 #25ec8327b3b8 510,105 8x8
+  picture 44x17 #ad7c779b9013 517,102 44x17
+  picture 8x8 #25ec8327b3b8 119,185 8x8
+  picture 84x17 #8fc8ae1d7706 126,182 84x17
+  picture 8x8 #25ec8327b3b8 208,181 8x8
+  picture 90x17 #6f829e5afd73 215,178 90x17
+  picture 8x8 #e27bef149d90 505,110 8x8
+  picture 8x8 #e27bef149d90 514,107 8x8
+  picture 8x8 #e27bef149d90 554,111 8x8
+  picture 8x8 #e27bef149d90 555,135 8x8
+  picture 8x8 #e27bef149d90 560,154 8x8
+  picture 52x17 #4b7dc500d3d8 507,151 52x17
+  picture 8x8 #e27bef149d90 529,189 8x8
+  picture 159x17 #65e9449ba0d2 369,185 159x17
+  picture 8x8 #e27bef149d90 497,155 8x8
+  picture 52x17 #e68abee7ea17 444,152 52x17
+  picture 8x8 #e27bef149d90 543,107 8x8
+  picture 8x8 #e27bef149d90 544,131 8x8
+  picture 8x8 #8f07587288ad 394,135 8x8
+  picture 8x8 #8f07587288ad 371,139 8x8
+  picture 8x8 #8f07587288ad 341,140 8x8
+  picture 48x17 #4c597856bc9d 292,137 48x17
+  picture 8x8 #8f07587288ad 342,116 8x8
+  picture 8x8 #8f07587288ad 373,106 8x8
+  picture 8x8 #8f07587288ad 380,123 8x8
+  picture 8x8 #8f07587288ad 377,149 8x8
+  picture 48x17 #12e3986ed146 357,158 48x17
+  picture 8x8 #8f07587288ad 354,149 8x8
+  picture 8x8 #8f07587288ad 351,127 8x8
+  picture 8x8 #8f07587288ad 515,116 8x8
+  picture 8x8 #8f07587288ad 183,177 8x8
+  picture 161x17 #49a253263f73 106,162 161x17
+  picture 8x8 #8f07587288ad 150,177 8x8
+  picture 8x8 #8f07587288ad 107,133 8x8
+  picture 54x17 #2036c85123ec 83,142 54x17
+  picture 8x8 #8f07587288ad 144,49 8x8
+  picture 54x17 #ec35394a691f 121,58 54x17
+  picture 8x8 #8f07587288ad 151,69 8x8
+  picture 54x17 #f013f10cf69d 127,78 54x17
+  picture 8x8 #8f07587288ad 184,72 8x8
+  picture 161x17 #5e322ecaacd7 191,69 161x17
+  picture 8x8 #8f07587288ad 216,114 8x8
+  picture 54x17 #6b174e9238fb 192,123 54x17
+  picture 8x8 #8f07587288ad 123,87 8x8
+  picture 54x17 #f0b1db10c2bf 69,84 54x17
+  picture 8x8 #8f07587288ad 144,147 8x8
+  picture 54x17 #46757616f1d8 151,144 54x17
+  picture 8x8 #8f07587288ad 204,132 8x8
+  picture 8x8 #b816ef6fc39b 325,123 8x8
+  picture 8x8 #b816ef6fc39b 366,155 8x8
+  picture 8x8 #b816ef6fc39b 407,123 8x8
+  picture 8x8 #b816ef6fc39b 366,243 8x8
+  picture 8x8 #b816ef6fc39b 495,123 8x8
+  picture 8x8 #b816ef6fc39b 238,123 8x8
+  place -1/0 58,15 523.775x450 None
+  place -8/0 538.275,22.5 18x18 None "Window settings"
+  place -2/0 556.275,22.5 18x18 None "Close"
+  place 1/0 388,143.092 50.712x14 None "a text of 54 #32b3871c2521"
+  place 1/1 392,103.328 49.436x14 None "a text of 53 #bd9298b4321f"
+  place 1/2 268.223,102.979 79.777x14 None "a text of 59 #a6f35c9cd1c2"
+  place 1/3 345,143.173 34.434x14 None "a text of 50 #841624cbb396"
+  place 1/4 352,239.618 49.436x14 None "a text of 50 #7a6da6249cfa"
+  place 1/5 380,243 8x8 None "a text of 51 #7c1bbfe4ad2a"
+  place 1/6 510,102.312 49.436x14 None "a text of 50 #ed0a72c1915a"
+  place 1/7 119,181.888 90.164x14 None "a text of 60 #687ddaaf2f11"
+  place 1/8 208,177.884 95.578x14 None "a text of 59 #454e50de5db5"
+  place 1/9 505,110 8x8 None "a text of 70 #79b5150f02c3"
+  place 1/10 514,107 8x8 None "a text of 50 #a9b0e9fad129"
+  place 1/11 554,111 8x8 None "a text of 50 #72be6f4a1c34"
+  place 1/12 555,135 8x8 None "a text of 50 #e024d9237358"
+  place 1/13 509.787,151.338 58.213x14 None "a text of 50 #c044b540bed3"
+  place 1/14 372.228,185.525 164.772x14 None "a text of 70 #c357b98514a6"
+  place 1/15 447.371,152.266 57.629x14 None "a text of 50 #117af3a84209"
+  place 1/16 543,107 8x8 None "a text of 50 #1653811951be"
+  place 1/17 544,131 8x8 None "a text of 50 #0144dfe4ce93"
+  place 1/18 394,135 8x8 None "a text of 75 #ee0b698febad"
+  place 1/19 371,139 8x8 None "a text of 55 #7677a2aeaa3a"
+  place 1/20 294.827,137.237 54.173x14 None "a text of 55 #9d53379f52ed"
+  place 1/21 342,116 8x8 None "a text of 56 #19b2b2aca9f4"
+  place 1/22 373,106 8x8 None "a text of 75 #e826a25ec02b"
+  place 1/23 380,123 8x8 None "a text of 55 #781332385b91"
+  place 1/24 359.566,149 43.785x23.125 None "a text of 55 #7c0d2eb87013"
+  place 1/25 354,149 8x8 None "a text of 55 #e7a168677ab6"
+  place 1/26 351,127 8x8 None "a text of 55 #ede43b54b588"
+  place 1/27 515,116 8x8 None "a text of 52 #53e75bddad50"
+  place 1/28 108.927,161.875 156.531x23.125 None "a text of 73 #a0efeb5350fd"
+  place 1/29 150,177 8x8 None "a text of 53 #307a1dcb3b09"
+  place 1/30 85.999,133 49.347x23.125 None "a text of 53 #31d3b8156a32"
+  place 1/31 123.558,49 49.476x23.125 None "a text of 53 #d6242d85f328"
+  place 1/32 129.7,69 49.896x23.125 None "a text of 53 #2af3b52fbe39"
+  place 1/33 184,68.983 166.705x14 None "a text of 73 #8a19e9b249b9"
+  place 1/34 195.017,114 49.312x23.125 None "a text of 53 #cce54081e5a4"
+  place 1/35 71.541,84.228 59.459x14 None "a text of 53 #ad57e19d8db9"
+  place 1/36 144,144.177 60.079x14 None "a text of 53 #135e56e12717"
+  place 1/37 204,132 8x8 None "a text of 53 #1ae318d06b94"
+  place 1/38 325,123 8x8 None "a text of 36 #cecd7f281f8a"
+  place 1/39 366,155 8x8 None "a text of 36 #4195ae74c806"
+  place 1/40 407,123 8x8 None "a text of 36 #af618978454c"
+  place 1/41 366,243 8x8 None "a text of 39 #fb348d4cf32d"
+  place 1/42 495,123 8x8 None "a text of 39 #fb348d4cf32d"
+  place 1/43 238,123 8x8 None "a text of 39 #fb348d4cf32d"
+* "without the sector" 123 #4cddd97d0013
+* "Loric came" 129 #3fef92636243
+* "Brenna too" 131 #0e15506afd56
+* "Loric went on" 131 #0e15506afd56
+* "over 0" 133 #048eb117b2a1
+* "over 1" 133 #677acfd22cb4
+* "over 2" 133 #75807ee307d0
+* "over 3" 133 #cca010f72591
+* "over 4" 133 #7bc71f0a30ef
+* "over 5" 133 #9ce750457b4b
+* "over 6" 133 #3dffb928c64f
+* "over 7" 133 #69406e01d8e1
+* "over 8" 133 #85ff1b61e2f6
+* "over 9" 133 #01a7f282c328
+* "over 10" 133 #fa655c9093ad
+* "over 11" 133 #68f92844b042
+* "over 12" 133 #be53e3df75a5
+* "over 13" 133 #fafc6de38bc0
+* "over 14" 133 #6dd9ca29a725
+* "over 15" 133 #fc98a7b4ad5f
+* "over 16" 133 #ce6a48fc2300
+* "over 17" 133 #14ffe7496eea
+* "over 18" 133 #c6423e487b5e
+* "over 19" 133 #ae91e299a5ba
+* "over 20" 133 #3b3f7eba996d
+* "over 21" 133 #04d9320efcb6
+* "over 22" 133 #318f4c37ef47
+* "over 23" 133 #f4dbfc5e8734
+* "over 24" 133 #46f0d6eabf21
+* "over 25" 133 #bb976a1e449f
+* "over 26" 133 #b2554823eed7
+* "over 27" 133 #0bafbe61857a
+* "over 28" 133 #6feb0bea2733
+* "over 29" 133 #775de7c54c58
+* "over 30" 133 #aae1cf21581a
+* "over 31" 133 #00f9d09fe2e6
+* "over 32" 133 #af9232d58c50
+* "over 33" 133 #bbb63485611b
+* "over 34" 133 #c7aee510790a
+* "over 35" 133 #1ea6afe09185
+* "over 36" 133 #c2aee670d161
+* "over 37" 133 #eb270dc846a5
+* "over 38" 133 #6fa39d4e0431
+* "over 39" 133 #3a97d66aba8a
+* "over 40" 133 #750c4853f3ff
+* "over 41" 133 #591dbecd7edd
+* "over 42" 133 #63f909b94f07
+* "over 43" 133 #2193ca934f69
+* "over 44" 133 #afefeb5a7591
+* "over 45" 133 #540696d83019
+* "over 46" 133 #0e089987a0c2
+* "over the cross" 132 #e2aabbcf32f3
+* "in the room 2" 127 #9055d105df9e
+* "in the room 1" 127 #bb5f33c78a9f
+* "in the room 3" 127 #f58c1ec206ea
+* "in the room 1" 127 #0f3f768140c7
+* "in the room 0" 127 #e71fefe34336
+- 3128 more #5655e2980d87
 == TheClientOpensIt
 --
 > "being drawn"
   EnbOwnStationMap 142,108 995.556x744.635
   frame Window 142,108 995.556x744.635 by 0.889
   picture 82x21 #31e8ff634788 148,118 82x21
+  picture 15x15 #bb44b3caf9a3 1089,120 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1107,117 21x21
   picture 1x1 #514970ce425b 150.889,145.333 977.778x698.413
   picture 124x19 #3cc2f3bd2912 155,148 124x19
   place -1/0 142,108 995.556x744.635 None
+  place -8/0 1086,116.889 21.333x21.333 None "Window settings"
   place -2/0 1107.333,116.889 21.333x21.333 None "Close"
+- 6
 - 5
-- 4
-- 4
+- 5
 - EnbUiRect(X 142, Y 108, Width 995.556, Height 744.635)
+- EnbUiRect(X 1086, Y 116.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 1107.333, Y 116.889, Width 21.333, Height 21.333)
 - False
 - ["TextClick01.wav"]
@@ -2333,7 +2362,8 @@
   EnbOwnStationMap 142,159 995.556x641.391
   frame Window 142,159 995.556x641.391 by 0.889
   picture 82x21 #31e8ff634788 148,169 82x21
-  picture 144x19 #a758323ac821 959,170 144x19
+  picture 144x19 #a758323ac821 938,170 144x19
+  picture 15x15 #bb44b3caf9a3 1089,171 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1107,168 21x21
   picture 1x1 #514970ce425b 150.889,196.333 977.778x595.169
   picture 460x280 #b77dc81b5300 150.889,196.333 977.778x595.169
@@ -2419,6 +2449,7 @@
   picture 9x9 #af8bb885a7eb 905,303 9x9
   picture 9x9 #af8bb885a7eb 353,303 9x9
   place -1/0 142,159 995.556x641.391 None
+  place -8/0 1086,167.889 21.333x21.333 None "Window settings"
   place -2/0 1107.333,167.889 21.333x21.333 None "Close"
   place 1/0 628,436.653 36.628x16 None "You"
   place 1/1 563,272.141 59.252x16 None "a text of 54 #32b3871c2521"
@@ -2465,10 +2496,11 @@
   place 1/42 629,583 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/43 905,303 9x9 None "a text of 39 #fb348d4cf32d"
   place 1/44 353,303 9x9 None "a text of 39 #fb348d4cf32d"
+- 88
 - 87
-- 86
-- 86
+- 87
 - EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
+- EnbUiRect(X 1086, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 628, Y 436.653, Width 36.628, Height 16)
 - EnbUiRect(X 563, Y 272.141, Width 59.252, Height 16)
@@ -2516,11 +2548,12 @@
 - EnbUiRect(X 905, Y 303, Width 9, Height 9)
 - EnbUiRect(X 353, Y 303, Width 9, Height 9)
 > "-396 along 3"
-  =135
+  =137
+- 88
 - 87
-- 86
-- 86
+- 87
 - EnbUiRect(X 142, Y 159, Width 995.556, Height 641.391)
+- EnbUiRect(X 1086, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 1107.333, Y 167.889, Width 21.333, Height 21.333)
 - EnbUiRect(X 628, Y 436.653, Width 36.628, Height 16)
 - EnbUiRect(X 563, Y 272.141, Width 59.252, Height 16)
@@ -2545,408 +2578,406 @@
 - EnbUiRect(X 635, Y 226.57, Width 61.062, Height 16)
 - EnbUiRect(X 625.647, Y 254.542, Width 63.353, Height 16)
 - EnbUiRect(X 717, Y 295.449, Width 69.879, Height 16)
-- EnbUiRect(X 643, Y 374.049, Width 190.295, Height 16)
-- EnbUiRect(X 575, Y 344.117, Width 63.311, Height 16)
 > "-392 along 3"
-  =135
+  =137
 > "-388 along 3"
-  =135
-* "-384 along 3" 135 #54d9075fe2c2
-* "-380 along 3" 135 #54d9075fe2c2
-* "-376 along 3" 135 #54d9075fe2c2
-* "-372 along 3" 135 #54d9075fe2c2
-* "-368 along 3" 135 #54d9075fe2c2
-* "-364 along 3" 135 #54d9075fe2c2
-* "-360 along 3" 135 #54d9075fe2c2
-* "-356 along 3" 135 #54d9075fe2c2
-* "-352 along 3" 135 #54d9075fe2c2
-* "-348 along 3" 135 #54d9075fe2c2
-* "-344 along 3" 135 #54d9075fe2c2
-* "-340 along 3" 135 #54d9075fe2c2
-* "-336 along 3" 135 #54d9075fe2c2
-* "-332 along 3" 135 #54d9075fe2c2
-* "-328 along 3" 135 #54d9075fe2c2
-* "-324 along 3" 135 #54d9075fe2c2
-* "-320 along 3" 135 #54d9075fe2c2
-* "-316 along 3" 135 #54d9075fe2c2
-* "-312 along 3" 135 #54d9075fe2c2
-* "-308 along 3" 135 #54d9075fe2c2
-* "-304 along 3" 135 #54d9075fe2c2
-* "-300 along 3" 135 #54d9075fe2c2
-* "-296 along 3" 135 #54d9075fe2c2
-* "-292 along 3" 135 #54d9075fe2c2
-* "-288 along 3" 135 #54d9075fe2c2
-* "-284 along 3" 135 #54d9075fe2c2
-* "-280 along 3" 135 #54d9075fe2c2
-* "-276 along 3" 135 #54d9075fe2c2
-* "-272 along 3" 135 #54d9075fe2c2
-* "-268 along 3" 135 #54d9075fe2c2
-* "-264 along 3" 135 #54d9075fe2c2
-* "-260 along 3" 135 #54d9075fe2c2
-* "-256 along 3" 135 #54d9075fe2c2
-* "-252 along 3" 135 #54d9075fe2c2
-* "-248 along 3" 135 #54d9075fe2c2
-* "-244 along 3" 135 #54d9075fe2c2
-* "-240 along 3" 135 #54d9075fe2c2
-* "-236 along 3" 138 #671a38e47204
-* "-232 along 3" 138 #3a0b54e233b7
-* "-228 along 3" 138 #d4942c5e4098
-* "-224 along 3" 138 #472267754170
-* "-220 along 3" 138 #90a9886496ac
-* "-216 along 3" 138 #410394f3b90e
-* "-212 along 3" 138 #d9ea19891058
-* "-208 along 3" 138 #605debaf8f36
-* "-204 along 3" 138 #500993854b7a
-* "-200 along 3" 138 #70f86e6c8986
-* "-196 along 3" 138 #364cd42cf9d5
-* "-192 along 3" 138 #d0c3198b8e77
-* "-188 along 3" 138 #cc0f70073960
-* "-184 along 3" 138 #54fbc89affa3
-* "-180 along 3" 138 #d7712b86afdd
-* "-176 along 3" 138 #3bdb889f123f
-* "-172 along 3" 138 #00c1037d9d76
-* "-168 along 3" 138 #eafc9297326b
-* "-164 along 3" 138 #019782c67ddc
-* "-160 along 3" 138 #83d1d235a66c
-* "-156 along 3" 138 #aadde1f8f3ed
-* "-152 along 3" 138 #28dc507b2b75
-* "-148 along 3" 138 #222937ee8a63
-* "-144 along 3" 138 #dbe442cca743
-* "-140 along 3" 137 #ab9d9de29e8a
-* "-136 along 3" 138 #7e0bf2fbea67
-* "-132 along 3" 138 #7aa228cb0c5c
-* "-128 along 3" 138 #72ea3f2f922d
-* "-124 along 3" 138 #d370d4ba89ba
-* "-120 along 3" 138 #29e2b0a7f4d7
-* "-116 along 3" 138 #165ae022059f
-* "-112 along 3" 138 #894bc5305652
-* "-108 along 3" 138 #e173a2090dab
-* "-104 along 3" 138 #097c7ee8aaff
-* "-100 along 3" 138 #33c02de37a14
-* "-96 along 3" 138 #f4937ad0fc96
-* "-92 along 3" 138 #9c649bf15647
-* "-88 along 3" 138 #25a8261bfbf2
-* "-84 along 3" 138 #cab8048c0b07
-* "-80 along 3" 138 #c603b830085d
-* "-76 along 3" 138 #10cefb6e4698
-* "-72 along 3" 138 #cfacd861811e
-* "-68 along 3" 138 #180b54cb5981
-* "-64 along 3" 138 #d8ad081c80d1
-* "-60 along 3" 138 #46639c73c859
-* "-56 along 3" 138 #5431ced4bf1a
-* "-52 along 3" 138 #ab879bf2512a
-* "-48 along 3" 138 #49b5aafb8d2a
-* "-44 along 3" 138 #7502035087da
-* "-40 along 3" 138 #ec026171f677
-* "-36 along 3" 138 #6f3ecb93bae3
-* "-32 along 3" 138 #3cc33713983c
-* "-28 along 3" 138 #a90927c62062
-* "-24 along 3" 138 #63f135a24173
-* "-20 along 3" 138 #02365a969e6a
-* "-16 along 3" 137 #6253784e6505
-* "-12 along 3" 137 #a91db37c1253
-* "-8 along 3" 137 #7f94394e8964
-* "-4 along 3" 137 #39ff2c3ff019
-* "0 along 3" 137 #47776cda595e
-* "4 along 3" 138 #c0fc73f922a6
-* "8 along 3" 137 #a988ef0fd602
-* "12 along 3" 136 #8225c80032e6
-* "16 along 3" 136 #6bae21798830
-* "20 along 3" 138 #e8ee3f2c7cec
-* "24 along 3" 138 #bb3acf240f79
-* "28 along 3" 138 #3b2764a77924
-* "32 along 3" 138 #36ac79f5d511
-* "36 along 3" 138 #c8ca88e55ad5
-* "40 along 3" 138 #fd2a61a13d7e
-* "44 along 3" 135 #54d9075fe2c2
-* "48 along 3" 135 #54d9075fe2c2
-* "52 along 3" 135 #54d9075fe2c2
-* "56 along 3" 135 #54d9075fe2c2
-* "60 along 3" 135 #54d9075fe2c2
-* "64 along 3" 135 #54d9075fe2c2
-* "68 along 3" 135 #54d9075fe2c2
-* "72 along 3" 135 #54d9075fe2c2
-* "76 along 3" 135 #54d9075fe2c2
-* "80 along 3" 135 #54d9075fe2c2
-* "84 along 3" 135 #54d9075fe2c2
-* "88 along 3" 135 #54d9075fe2c2
-* "92 along 3" 135 #54d9075fe2c2
-* "96 along 3" 135 #54d9075fe2c2
-* "100 along 3" 135 #54d9075fe2c2
-* "104 along 3" 135 #54d9075fe2c2
-* "108 along 3" 135 #54d9075fe2c2
-* "112 along 3" 135 #54d9075fe2c2
-* "116 along 3" 135 #54d9075fe2c2
-* "120 along 3" 135 #54d9075fe2c2
-* "124 along 3" 135 #54d9075fe2c2
-* "128 along 3" 135 #54d9075fe2c2
-* "132 along 3" 135 #54d9075fe2c2
-* "136 along 3" 135 #54d9075fe2c2
-* "140 along 3" 135 #54d9075fe2c2
-* "144 along 3" 135 #54d9075fe2c2
-* "148 along 3" 135 #54d9075fe2c2
-* "152 along 3" 135 #54d9075fe2c2
-* "156 along 3" 135 #54d9075fe2c2
-* "160 along 3" 135 #54d9075fe2c2
-* "164 along 3" 135 #54d9075fe2c2
-* "168 along 3" 135 #54d9075fe2c2
-* "172 along 3" 135 #54d9075fe2c2
-* "176 along 3" 135 #54d9075fe2c2
-* "180 along 3" 135 #54d9075fe2c2
-* "184 along 3" 135 #54d9075fe2c2
-* "188 along 3" 135 #54d9075fe2c2
-* "192 along 3" 135 #54d9075fe2c2
-* "196 along 3" 135 #54d9075fe2c2
-* "200 along 3" 135 #54d9075fe2c2
-* "204 along 3" 135 #54d9075fe2c2
-* "208 along 3" 135 #54d9075fe2c2
-* "212 along 3" 135 #54d9075fe2c2
-* "216 along 3" 135 #54d9075fe2c2
-* "220 along 3" 135 #54d9075fe2c2
-* "224 along 3" 135 #54d9075fe2c2
-* "228 along 3" 135 #54d9075fe2c2
-* "232 along 3" 135 #54d9075fe2c2
-* "236 along 3" 135 #54d9075fe2c2
-* "240 along 3" 135 #54d9075fe2c2
-* "244 along 3" 135 #54d9075fe2c2
-* "248 along 3" 135 #54d9075fe2c2
-* "252 along 3" 135 #54d9075fe2c2
-* "256 along 3" 135 #54d9075fe2c2
-* "260 along 3" 135 #54d9075fe2c2
-* "264 along 3" 135 #54d9075fe2c2
-* "268 along 3" 135 #54d9075fe2c2
-* "272 along 3" 135 #54d9075fe2c2
-* "276 along 3" 135 #54d9075fe2c2
-* "280 along 3" 135 #54d9075fe2c2
-* "284 along 3" 135 #54d9075fe2c2
-* "288 along 3" 135 #54d9075fe2c2
-* "292 along 3" 135 #54d9075fe2c2
-* "296 along 3" 135 #54d9075fe2c2
-* "300 along 3" 135 #54d9075fe2c2
-* "304 along 3" 135 #54d9075fe2c2
-* "308 along 3" 135 #54d9075fe2c2
-* "312 along 3" 135 #54d9075fe2c2
-* "316 along 3" 135 #54d9075fe2c2
-* "320 along 3" 135 #54d9075fe2c2
-* "324 along 3" 135 #54d9075fe2c2
-* "328 along 3" 135 #54d9075fe2c2
-* "332 along 3" 135 #54d9075fe2c2
-* "336 along 3" 135 #54d9075fe2c2
-* "340 along 3" 135 #54d9075fe2c2
-* "344 along 3" 135 #54d9075fe2c2
-* "348 along 3" 135 #54d9075fe2c2
-* "352 along 3" 135 #54d9075fe2c2
-* "356 along 3" 135 #54d9075fe2c2
-* "360 along 3" 135 #54d9075fe2c2
-* "364 along 3" 135 #54d9075fe2c2
-* "368 along 3" 135 #54d9075fe2c2
-* "372 along 3" 135 #54d9075fe2c2
-* "376 along 3" 135 #54d9075fe2c2
-* "380 along 3" 135 #54d9075fe2c2
-* "384 along 3" 135 #54d9075fe2c2
-* "388 along 3" 135 #54d9075fe2c2
-* "392 along 3" 135 #54d9075fe2c2
-* "396 along 3" 135 #54d9075fe2c2
-* "400 along 3" 135 #54d9075fe2c2
-* "-400 along 7" 135 #54d9075fe2c2
-* "-396 along 7" 135 #54d9075fe2c2
-* "-392 along 7" 135 #54d9075fe2c2
-* "-388 along 7" 135 #54d9075fe2c2
-* "-384 along 7" 135 #54d9075fe2c2
-* "-380 along 7" 135 #54d9075fe2c2
-* "-376 along 7" 135 #54d9075fe2c2
-* "-372 along 7" 135 #54d9075fe2c2
-* "-368 along 7" 135 #54d9075fe2c2
-* "-364 along 7" 135 #54d9075fe2c2
-* "-360 along 7" 135 #54d9075fe2c2
-* "-356 along 7" 135 #54d9075fe2c2
-* "-352 along 7" 135 #54d9075fe2c2
-* "-348 along 7" 135 #54d9075fe2c2
-* "-344 along 7" 135 #54d9075fe2c2
-* "-340 along 7" 135 #54d9075fe2c2
-* "-336 along 7" 135 #54d9075fe2c2
-* "-332 along 7" 135 #54d9075fe2c2
-* "-328 along 7" 135 #54d9075fe2c2
-* "-324 along 7" 135 #54d9075fe2c2
-* "-320 along 7" 135 #54d9075fe2c2
-* "-316 along 7" 135 #54d9075fe2c2
-* "-312 along 7" 135 #54d9075fe2c2
-* "-308 along 7" 135 #54d9075fe2c2
-* "-304 along 7" 135 #54d9075fe2c2
-* "-300 along 7" 135 #54d9075fe2c2
-* "-296 along 7" 135 #54d9075fe2c2
-* "-292 along 7" 135 #54d9075fe2c2
-* "-288 along 7" 135 #54d9075fe2c2
-* "-284 along 7" 135 #54d9075fe2c2
-* "-280 along 7" 135 #54d9075fe2c2
-* "-276 along 7" 135 #54d9075fe2c2
-* "-272 along 7" 135 #54d9075fe2c2
-* "-268 along 7" 135 #54d9075fe2c2
-* "-264 along 7" 135 #54d9075fe2c2
-* "-260 along 7" 135 #54d9075fe2c2
-* "-256 along 7" 135 #54d9075fe2c2
-* "-252 along 7" 138 #5bd66d185f28
-* "-248 along 7" 138 #a44fc0fbdd42
-* "-244 along 7" 138 #ba425ce3acdc
-* "-240 along 7" 137 #81486838e7aa
-* "-236 along 7" 137 #e652b9334a9a
-* "-232 along 7" 138 #982c35e05ca2
-* "-228 along 7" 138 #6053b3b15589
-* "-224 along 7" 137 #78194c6969f5
-* "-220 along 7" 137 #88d5a0845bdf
-* "-216 along 7" 137 #560359be5c19
-* "-212 along 7" 137 #fdb3b5fe3872
-* "-208 along 7" 137 #ae0c6b26e39c
-* "-204 along 7" 137 #8287f887d7a0
-* "-200 along 7" 137 #03b086b38d2b
-* "-196 along 7" 137 #79826fc5c630
-* "-192 along 7" 137 #2d6c7c0bc6b8
-* "-188 along 7" 137 #7195db501014
-* "-184 along 7" 137 #899fcf9efa78
-* "-180 along 7" 137 #04a565f4d9d7
-* "-176 along 7" 137 #d7078f10e91a
-* "-172 along 7" 137 #34f05798aff8
-* "-168 along 7" 137 #b857d927adb8
-* "-164 along 7" 137 #41a6cfe732c6
-* "-160 along 7" 137 #5e72ad5bfd2c
-* "-156 along 7" 137 #12acd6f630ee
-* "-152 along 7" 137 #abb5ac7c3d96
-* "-148 along 7" 138 #545981df11fe
-* "-144 along 7" 138 #f7e5dbf67e8e
-* "-140 along 7" 138 #bf37ae0821f5
-* "-136 along 7" 138 #415844a08b47
-* "-132 along 7" 138 #11a8d5669442
-* "-128 along 7" 138 #1421b9b0236f
-* "-124 along 7" 138 #e4e6acc7131e
-* "-120 along 7" 138 #45d2b4ea69e3
-* "-116 along 7" 138 #173494aa971e
-* "-112 along 7" 138 #e003c6b7e59f
-* "-108 along 7" 138 #302052943a27
-* "-104 along 7" 138 #b3c501318785
-* "-100 along 7" 138 #2a9278a31ddd
-* "-96 along 7" 138 #412ad1221c0f
-* "-92 along 7" 138 #4f437be02385
-* "-88 along 7" 138 #02dab8a57622
-* "-84 along 7" 138 #a737ba3a3392
-* "-80 along 7" 138 #1ae99e865b08
-* "-76 along 7" 138 #ca75db1bc4dc
-* "-72 along 7" 138 #8095c28196a2
-* "-68 along 7" 137 #33379ef0130c
-* "-64 along 7" 137 #589ecf8b894c
-* "-60 along 7" 137 #224d7b6eab98
-* "-56 along 7" 137 #6409913ef5c3
-* "-52 along 7" 138 #d8f3620ae564
-* "-48 along 7" 138 #1f4edd07d11a
-* "-44 along 7" 137 #f8a5b289506a
-* "-40 along 7" 137 #40e0cca5e9f3
-* "-36 along 7" 137 #faea322fc475
-* "-32 along 7" 137 #c51ea396f498
-* "-28 along 7" 137 #3b305b76c454
-* "-24 along 7" 137 #e57df0b5ad93
-* "-20 along 7" 137 #a49a4bbe5b59
-* "-16 along 7" 137 #83dd91feb408
-* "-12 along 7" 137 #d1a70ae2d641
-* "-8 along 7" 137 #1dc237764865
-* "-4 along 7" 137 #1e08e9d7eea9
-* "0 along 7" 137 #47776cda595e
-* "4 along 7" 138 #a129d0f26956
-* "8 along 7" 138 #4441ffb85d2f
-* "12 along 7" 138 #069562be5a34
-* "16 along 7" 137 #562a3291a0c0
-* "20 along 7" 137 #b75980ed0db4
-* "24 along 7" 137 #6306fc3e5081
-* "28 along 7" 138 #bd39f237f55c
-* "32 along 7" 138 #125c39670c13
-* "36 along 7" 138 #b70c2c31af83
-* "40 along 7" 138 #548ed0385821
-* "44 along 7" 138 #539fdf949ed2
-* "48 along 7" 138 #a4d365b3070c
-* "52 along 7" 138 #4d01014c1211
-* "56 along 7" 138 #cb2ce8466fe1
-* "60 along 7" 138 #7ebb3a3dff6a
-* "64 along 7" 138 #18b1e0ceffe7
-* "68 along 7" 138 #18248c9b40ee
-* "72 along 7" 138 #23028a9b1365
-* "76 along 7" 138 #fe2f1962ca6d
-* "80 along 7" 138 #c3bb0a4bb516
-* "84 along 7" 138 #f7077dd26f13
-* "88 along 7" 138 #4f339a88472a
-* "92 along 7" 137 #cf0ed4d6e1d4
-* "96 along 7" 137 #c4ac00e4b41b
-* "100 along 7" 137 #755718d54d82
-* "104 along 7" 137 #034a32168723
-* "108 along 7" 137 #b962104be67e
-* "112 along 7" 137 #15944fcdf63e
-* "116 along 7" 137 #6bf01286a825
-* "120 along 7" 137 #74451589a805
-* "124 along 7" 138 #49c1f6900fd9
-* "128 along 7" 138 #4dc52445ea17
-* "132 along 7" 138 #28bf80532747
-* "136 along 7" 138 #5bac5522f317
-* "140 along 7" 138 #99ae34d0abb8
-* "144 along 7" 138 #5baec89e7a84
-* "148 along 7" 137 #591880c3c46e
-* "152 along 7" 137 #2ad1091eec2f
-* "156 along 7" 137 #295c4e0f63bd
-* "160 along 7" 137 #9a1b068a6d99
-* "164 along 7" 137 #67718d9bd95a
-* "168 along 7" 137 #95362e41a11f
-* "172 along 7" 137 #5324a027267f
-* "176 along 7" 137 #f2b85b575c79
-* "180 along 7" 137 #6d7a4cf6f582
-* "184 along 7" 137 #a57cb15ac621
-* "188 along 7" 137 #6ee5e21850cd
-* "192 along 7" 137 #8ebd7e93c2dd
-* "196 along 7" 138 #f0cfc07bfce0
-* "200 along 7" 138 #b154215a98f3
-* "204 along 7" 138 #95259aa507f6
-* "208 along 7" 135 #54d9075fe2c2
-* "212 along 7" 135 #54d9075fe2c2
-* "216 along 7" 135 #54d9075fe2c2
-* "220 along 7" 135 #54d9075fe2c2
-* "224 along 7" 135 #54d9075fe2c2
-* "228 along 7" 135 #54d9075fe2c2
-* "232 along 7" 135 #54d9075fe2c2
-* "236 along 7" 135 #54d9075fe2c2
-* "240 along 7" 135 #54d9075fe2c2
-* "244 along 7" 135 #54d9075fe2c2
-* "248 along 7" 135 #54d9075fe2c2
-* "252 along 7" 135 #54d9075fe2c2
-* "256 along 7" 135 #54d9075fe2c2
-* "260 along 7" 135 #54d9075fe2c2
-* "264 along 7" 135 #54d9075fe2c2
-* "268 along 7" 135 #54d9075fe2c2
-* "272 along 7" 135 #54d9075fe2c2
-* "276 along 7" 135 #54d9075fe2c2
-* "280 along 7" 135 #54d9075fe2c2
-* "284 along 7" 135 #54d9075fe2c2
-* "288 along 7" 135 #54d9075fe2c2
-* "292 along 7" 135 #54d9075fe2c2
-* "296 along 7" 135 #54d9075fe2c2
-* "300 along 7" 135 #54d9075fe2c2
-* "304 along 7" 135 #54d9075fe2c2
-* "308 along 7" 135 #54d9075fe2c2
-* "312 along 7" 135 #54d9075fe2c2
-* "316 along 7" 135 #54d9075fe2c2
-* "320 along 7" 135 #54d9075fe2c2
-* "324 along 7" 135 #54d9075fe2c2
-* "328 along 7" 135 #54d9075fe2c2
-* "332 along 7" 135 #54d9075fe2c2
-* "336 along 7" 135 #54d9075fe2c2
-* "340 along 7" 135 #54d9075fe2c2
-* "344 along 7" 135 #54d9075fe2c2
-* "348 along 7" 135 #54d9075fe2c2
-* "352 along 7" 135 #54d9075fe2c2
-* "356 along 7" 135 #54d9075fe2c2
-* "360 along 7" 135 #54d9075fe2c2
-* "364 along 7" 135 #54d9075fe2c2
-* "368 along 7" 135 #54d9075fe2c2
-* "372 along 7" 135 #54d9075fe2c2
-* "376 along 7" 135 #54d9075fe2c2
-* "380 along 7" 135 #54d9075fe2c2
-* "384 along 7" 135 #54d9075fe2c2
-* "388 along 7" 135 #54d9075fe2c2
-* "392 along 7" 135 #54d9075fe2c2
-* "396 along 7" 135 #54d9075fe2c2
-* "400 along 7" 135 #54d9075fe2c2
-- 20205 more #c198494a0ab3
+  =137
+* "-384 along 3" 137 #16dc6e1bd6be
+* "-380 along 3" 137 #16dc6e1bd6be
+* "-376 along 3" 137 #16dc6e1bd6be
+* "-372 along 3" 137 #16dc6e1bd6be
+* "-368 along 3" 137 #16dc6e1bd6be
+* "-364 along 3" 137 #16dc6e1bd6be
+* "-360 along 3" 137 #16dc6e1bd6be
+* "-356 along 3" 137 #16dc6e1bd6be
+* "-352 along 3" 137 #16dc6e1bd6be
+* "-348 along 3" 137 #16dc6e1bd6be
+* "-344 along 3" 137 #16dc6e1bd6be
+* "-340 along 3" 137 #16dc6e1bd6be
+* "-336 along 3" 137 #16dc6e1bd6be
+* "-332 along 3" 137 #16dc6e1bd6be
+* "-328 along 3" 137 #16dc6e1bd6be
+* "-324 along 3" 137 #16dc6e1bd6be
+* "-320 along 3" 137 #16dc6e1bd6be
+* "-316 along 3" 137 #16dc6e1bd6be
+* "-312 along 3" 137 #16dc6e1bd6be
+* "-308 along 3" 137 #16dc6e1bd6be
+* "-304 along 3" 137 #16dc6e1bd6be
+* "-300 along 3" 137 #16dc6e1bd6be
+* "-296 along 3" 137 #16dc6e1bd6be
+* "-292 along 3" 137 #16dc6e1bd6be
+* "-288 along 3" 137 #16dc6e1bd6be
+* "-284 along 3" 137 #16dc6e1bd6be
+* "-280 along 3" 137 #16dc6e1bd6be
+* "-276 along 3" 137 #16dc6e1bd6be
+* "-272 along 3" 137 #16dc6e1bd6be
+* "-268 along 3" 137 #16dc6e1bd6be
+* "-264 along 3" 137 #16dc6e1bd6be
+* "-260 along 3" 137 #16dc6e1bd6be
+* "-256 along 3" 137 #16dc6e1bd6be
+* "-252 along 3" 137 #16dc6e1bd6be
+* "-248 along 3" 137 #16dc6e1bd6be
+* "-244 along 3" 137 #16dc6e1bd6be
+* "-240 along 3" 137 #16dc6e1bd6be
+* "-236 along 3" 140 #0bd208c01785
+* "-232 along 3" 140 #a7762d30090e
+* "-228 along 3" 140 #4cc75247e35a
+* "-224 along 3" 140 #c4a76e8acc7d
+* "-220 along 3" 140 #541fc972bb5e
+* "-216 along 3" 140 #914a6d4edb8c
+* "-212 along 3" 140 #c047fc51e009
+* "-208 along 3" 140 #95aed24392e0
+* "-204 along 3" 140 #782c55237949
+* "-200 along 3" 140 #4f002c2db4c3
+* "-196 along 3" 140 #eb8f00f24e48
+* "-192 along 3" 140 #a9337478bf3d
+* "-188 along 3" 140 #5ca10c986e31
+* "-184 along 3" 140 #872dfc4277be
+* "-180 along 3" 140 #1db5a209e558
+* "-176 along 3" 140 #27fe9f9c2ea6
+* "-172 along 3" 140 #cc1b1a41ed8d
+* "-168 along 3" 140 #1fea8e866a3f
+* "-164 along 3" 140 #bc214eee28a3
+* "-160 along 3" 140 #af784970d692
+* "-156 along 3" 140 #2ea1b51bef06
+* "-152 along 3" 140 #af837299bbe1
+* "-148 along 3" 140 #c61e954b6286
+* "-144 along 3" 140 #47c78e01f354
+* "-140 along 3" 139 #b99b5caac4a3
+* "-136 along 3" 140 #1d72b5bce6ab
+* "-132 along 3" 140 #5169f8de6e72
+* "-128 along 3" 140 #ba673b32d6e0
+* "-124 along 3" 140 #e56a003d3f00
+* "-120 along 3" 140 #9c013c873831
+* "-116 along 3" 140 #bfc97629afb0
+* "-112 along 3" 140 #4a66f4dce366
+* "-108 along 3" 140 #2cd900b3f8c4
+* "-104 along 3" 140 #fdcafbcbb5fc
+* "-100 along 3" 140 #d8647bab0e2f
+* "-96 along 3" 140 #d612cab4b72b
+* "-92 along 3" 140 #2cac4ff63f6b
+* "-88 along 3" 140 #a7898c52c664
+* "-84 along 3" 140 #e82264f28aa7
+* "-80 along 3" 140 #8d0c4fe78ba5
+* "-76 along 3" 140 #b8ff10ffd62a
+* "-72 along 3" 140 #de8f09f3d7f7
+* "-68 along 3" 140 #618092f9267d
+* "-64 along 3" 140 #ab8bca143a95
+* "-60 along 3" 140 #cbb9a671eaec
+* "-56 along 3" 140 #e0fb4eea4476
+* "-52 along 3" 140 #14532b87903c
+* "-48 along 3" 140 #db45aa89f4d4
+* "-44 along 3" 140 #8238081ba6db
+* "-40 along 3" 140 #c85da2a8e981
+* "-36 along 3" 140 #5fc56d4ccfd5
+* "-32 along 3" 140 #2aa2facb2230
+* "-28 along 3" 140 #212e3603d2b0
+* "-24 along 3" 140 #b48743a81fc1
+* "-20 along 3" 140 #21d05eb4ea76
+* "-16 along 3" 139 #62b1357e028b
+* "-12 along 3" 139 #2e001f3382cd
+* "-8 along 3" 139 #dd5ea81cf5fd
+* "-4 along 3" 139 #d68c73621528
+* "0 along 3" 139 #a9e7bfff8b22
+* "4 along 3" 140 #71aebc506853
+* "8 along 3" 139 #e586f46c8430
+* "12 along 3" 138 #dd08c4449eed
+* "16 along 3" 138 #7fc056479750
+* "20 along 3" 140 #76c8ddf7da9e
+* "24 along 3" 140 #b37b3aa43105
+* "28 along 3" 140 #044ca2dae1fc
+* "32 along 3" 140 #ccb53e8cd648
+* "36 along 3" 140 #3fd4d09da47d
+* "40 along 3" 140 #00722efe5b3b
+* "44 along 3" 137 #16dc6e1bd6be
+* "48 along 3" 137 #16dc6e1bd6be
+* "52 along 3" 137 #16dc6e1bd6be
+* "56 along 3" 137 #16dc6e1bd6be
+* "60 along 3" 137 #16dc6e1bd6be
+* "64 along 3" 137 #16dc6e1bd6be
+* "68 along 3" 137 #16dc6e1bd6be
+* "72 along 3" 137 #16dc6e1bd6be
+* "76 along 3" 137 #16dc6e1bd6be
+* "80 along 3" 137 #16dc6e1bd6be
+* "84 along 3" 137 #16dc6e1bd6be
+* "88 along 3" 137 #16dc6e1bd6be
+* "92 along 3" 137 #16dc6e1bd6be
+* "96 along 3" 137 #16dc6e1bd6be
+* "100 along 3" 137 #16dc6e1bd6be
+* "104 along 3" 137 #16dc6e1bd6be
+* "108 along 3" 137 #16dc6e1bd6be
+* "112 along 3" 137 #16dc6e1bd6be
+* "116 along 3" 137 #16dc6e1bd6be
+* "120 along 3" 137 #16dc6e1bd6be
+* "124 along 3" 137 #16dc6e1bd6be
+* "128 along 3" 137 #16dc6e1bd6be
+* "132 along 3" 137 #16dc6e1bd6be
+* "136 along 3" 137 #16dc6e1bd6be
+* "140 along 3" 137 #16dc6e1bd6be
+* "144 along 3" 137 #16dc6e1bd6be
+* "148 along 3" 137 #16dc6e1bd6be
+* "152 along 3" 137 #16dc6e1bd6be
+* "156 along 3" 137 #16dc6e1bd6be
+* "160 along 3" 137 #16dc6e1bd6be
+* "164 along 3" 137 #16dc6e1bd6be
+* "168 along 3" 137 #16dc6e1bd6be
+* "172 along 3" 137 #16dc6e1bd6be
+* "176 along 3" 137 #16dc6e1bd6be
+* "180 along 3" 137 #16dc6e1bd6be
+* "184 along 3" 137 #16dc6e1bd6be
+* "188 along 3" 137 #16dc6e1bd6be
+* "192 along 3" 137 #16dc6e1bd6be
+* "196 along 3" 137 #16dc6e1bd6be
+* "200 along 3" 137 #16dc6e1bd6be
+* "204 along 3" 137 #16dc6e1bd6be
+* "208 along 3" 137 #16dc6e1bd6be
+* "212 along 3" 137 #16dc6e1bd6be
+* "216 along 3" 137 #16dc6e1bd6be
+* "220 along 3" 137 #16dc6e1bd6be
+* "224 along 3" 137 #16dc6e1bd6be
+* "228 along 3" 137 #16dc6e1bd6be
+* "232 along 3" 137 #16dc6e1bd6be
+* "236 along 3" 137 #16dc6e1bd6be
+* "240 along 3" 137 #16dc6e1bd6be
+* "244 along 3" 137 #16dc6e1bd6be
+* "248 along 3" 137 #16dc6e1bd6be
+* "252 along 3" 137 #16dc6e1bd6be
+* "256 along 3" 137 #16dc6e1bd6be
+* "260 along 3" 137 #16dc6e1bd6be
+* "264 along 3" 137 #16dc6e1bd6be
+* "268 along 3" 137 #16dc6e1bd6be
+* "272 along 3" 137 #16dc6e1bd6be
+* "276 along 3" 137 #16dc6e1bd6be
+* "280 along 3" 137 #16dc6e1bd6be
+* "284 along 3" 137 #16dc6e1bd6be
+* "288 along 3" 137 #16dc6e1bd6be
+* "292 along 3" 137 #16dc6e1bd6be
+* "296 along 3" 137 #16dc6e1bd6be
+* "300 along 3" 137 #16dc6e1bd6be
+* "304 along 3" 137 #16dc6e1bd6be
+* "308 along 3" 137 #16dc6e1bd6be
+* "312 along 3" 137 #16dc6e1bd6be
+* "316 along 3" 137 #16dc6e1bd6be
+* "320 along 3" 137 #16dc6e1bd6be
+* "324 along 3" 137 #16dc6e1bd6be
+* "328 along 3" 137 #16dc6e1bd6be
+* "332 along 3" 137 #16dc6e1bd6be
+* "336 along 3" 137 #16dc6e1bd6be
+* "340 along 3" 137 #16dc6e1bd6be
+* "344 along 3" 137 #16dc6e1bd6be
+* "348 along 3" 137 #16dc6e1bd6be
+* "352 along 3" 137 #16dc6e1bd6be
+* "356 along 3" 137 #16dc6e1bd6be
+* "360 along 3" 137 #16dc6e1bd6be
+* "364 along 3" 137 #16dc6e1bd6be
+* "368 along 3" 137 #16dc6e1bd6be
+* "372 along 3" 137 #16dc6e1bd6be
+* "376 along 3" 137 #16dc6e1bd6be
+* "380 along 3" 137 #16dc6e1bd6be
+* "384 along 3" 137 #16dc6e1bd6be
+* "388 along 3" 137 #16dc6e1bd6be
+* "392 along 3" 137 #16dc6e1bd6be
+* "396 along 3" 137 #16dc6e1bd6be
+* "400 along 3" 137 #16dc6e1bd6be
+* "-400 along 7" 137 #16dc6e1bd6be
+* "-396 along 7" 137 #16dc6e1bd6be
+* "-392 along 7" 137 #16dc6e1bd6be
+* "-388 along 7" 137 #16dc6e1bd6be
+* "-384 along 7" 137 #16dc6e1bd6be
+* "-380 along 7" 137 #16dc6e1bd6be
+* "-376 along 7" 137 #16dc6e1bd6be
+* "-372 along 7" 137 #16dc6e1bd6be
+* "-368 along 7" 137 #16dc6e1bd6be
+* "-364 along 7" 137 #16dc6e1bd6be
+* "-360 along 7" 137 #16dc6e1bd6be
+* "-356 along 7" 137 #16dc6e1bd6be
+* "-352 along 7" 137 #16dc6e1bd6be
+* "-348 along 7" 137 #16dc6e1bd6be
+* "-344 along 7" 137 #16dc6e1bd6be
+* "-340 along 7" 137 #16dc6e1bd6be
+* "-336 along 7" 137 #16dc6e1bd6be
+* "-332 along 7" 137 #16dc6e1bd6be
+* "-328 along 7" 137 #16dc6e1bd6be
+* "-324 along 7" 137 #16dc6e1bd6be
+* "-320 along 7" 137 #16dc6e1bd6be
+* "-316 along 7" 137 #16dc6e1bd6be
+* "-312 along 7" 137 #16dc6e1bd6be
+* "-308 along 7" 137 #16dc6e1bd6be
+* "-304 along 7" 137 #16dc6e1bd6be
+* "-300 along 7" 137 #16dc6e1bd6be
+* "-296 along 7" 137 #16dc6e1bd6be
+* "-292 along 7" 137 #16dc6e1bd6be
+* "-288 along 7" 137 #16dc6e1bd6be
+* "-284 along 7" 137 #16dc6e1bd6be
+* "-280 along 7" 137 #16dc6e1bd6be
+* "-276 along 7" 137 #16dc6e1bd6be
+* "-272 along 7" 137 #16dc6e1bd6be
+* "-268 along 7" 137 #16dc6e1bd6be
+* "-264 along 7" 137 #16dc6e1bd6be
+* "-260 along 7" 137 #16dc6e1bd6be
+* "-256 along 7" 137 #16dc6e1bd6be
+* "-252 along 7" 140 #5db13990343a
+* "-248 along 7" 140 #5d93e8173591
+* "-244 along 7" 140 #9602350019a7
+* "-240 along 7" 139 #91fb721357d9
+* "-236 along 7" 139 #26dd0be21b26
+* "-232 along 7" 140 #791d41e49136
+* "-228 along 7" 140 #5b93d682f411
+* "-224 along 7" 139 #f8d59761f867
+* "-220 along 7" 139 #54714f63f4e4
+* "-216 along 7" 139 #40fd06b8fa70
+* "-212 along 7" 139 #feefd14eaddc
+* "-208 along 7" 139 #096ef52a81b3
+* "-204 along 7" 139 #7b3af1f83185
+* "-200 along 7" 139 #21d6ded12d0b
+* "-196 along 7" 139 #55977d26ba10
+* "-192 along 7" 139 #306d9b9e6a4b
+* "-188 along 7" 139 #c85478d001a4
+* "-184 along 7" 139 #84bc978e8a76
+* "-180 along 7" 139 #b66ce1e34977
+* "-176 along 7" 139 #d0795114f8fc
+* "-172 along 7" 139 #afd88520e3fd
+* "-168 along 7" 139 #1b3b9c250b83
+* "-164 along 7" 139 #09f813145555
+* "-160 along 7" 139 #d21713d3c9a3
+* "-156 along 7" 139 #3ecb878b6d33
+* "-152 along 7" 139 #8709163e0e2f
+* "-148 along 7" 140 #a87362159ce2
+* "-144 along 7" 140 #8a3b6acf8dba
+* "-140 along 7" 140 #1c69b525fae0
+* "-136 along 7" 140 #f400a863c8e3
+* "-132 along 7" 140 #4fdc2c92f6de
+* "-128 along 7" 140 #080af0e54493
+* "-124 along 7" 140 #87b466ae4791
+* "-120 along 7" 140 #5baf52ca09bc
+* "-116 along 7" 140 #8f7147be80ac
+* "-112 along 7" 140 #45eedd3208e3
+* "-108 along 7" 140 #158b999b266c
+* "-104 along 7" 140 #ec96e4655549
+* "-100 along 7" 140 #597638388668
+* "-96 along 7" 140 #dfcb48d2d424
+* "-92 along 7" 140 #0824b8e47023
+* "-88 along 7" 140 #53117168a5ab
+* "-84 along 7" 140 #155d8764c945
+* "-80 along 7" 140 #645229d4ef2b
+* "-76 along 7" 140 #3c3994cd0438
+* "-72 along 7" 140 #df25138ef759
+* "-68 along 7" 139 #16175edd1f4a
+* "-64 along 7" 139 #7d0f5b7b2a4e
+* "-60 along 7" 139 #410fedff2028
+* "-56 along 7" 139 #52bb28fb315d
+* "-52 along 7" 140 #42d8cebc9261
+* "-48 along 7" 140 #b3a23125d079
+* "-44 along 7" 139 #4c44310d02db
+* "-40 along 7" 139 #da8ca3afb361
+* "-36 along 7" 139 #830e18d969f5
+* "-32 along 7" 139 #609d04740f03
+* "-28 along 7" 139 #287a7060d63b
+* "-24 along 7" 139 #f4f17b288166
+* "-20 along 7" 139 #94dafe31be4e
+* "-16 along 7" 139 #bdc59e7daabc
+* "-12 along 7" 139 #8605befaba50
+* "-8 along 7" 139 #77e3f2c92072
+* "-4 along 7" 139 #a04a02ea0d11
+* "0 along 7" 139 #a9e7bfff8b22
+* "4 along 7" 140 #4baf5dce5b5f
+* "8 along 7" 140 #d1e619186cc7
+* "12 along 7" 140 #582d02f7e3a4
+* "16 along 7" 139 #6d2d81324da4
+* "20 along 7" 139 #a260820b7c2c
+* "24 along 7" 139 #7025c24dba54
+* "28 along 7" 140 #8bb245fd1c19
+* "32 along 7" 140 #b6925e4ad3aa
+* "36 along 7" 140 #f3583c60435c
+* "40 along 7" 140 #463c2c30b821
+* "44 along 7" 140 #5730ec826004
+* "48 along 7" 140 #7fde554b50dc
+* "52 along 7" 140 #1a2d5c73dc02
+* "56 along 7" 140 #8cc84376b32f
+* "60 along 7" 140 #84bdd4bf7b46
+* "64 along 7" 140 #bd9348429184
+* "68 along 7" 140 #5aef5aa3b388
+* "72 along 7" 140 #719a64315e9d
+* "76 along 7" 140 #c9ef35e12f7a
+* "80 along 7" 140 #0e309127e451
+* "84 along 7" 140 #c5d152a9d4e9
+* "88 along 7" 140 #3345f6db459f
+* "92 along 7" 139 #0c98de07f0aa
+* "96 along 7" 139 #b1777ac6379f
+* "100 along 7" 139 #b1432fe357fe
+* "104 along 7" 139 #cbf6d61fcf26
+* "108 along 7" 139 #6b85a3948c90
+* "112 along 7" 139 #92bdc5936737
+* "116 along 7" 139 #0120d019e81b
+* "120 along 7" 139 #a18812bd0adf
+* "124 along 7" 140 #db238b50de7d
+* "128 along 7" 140 #e7e6ca9beaf9
+* "132 along 7" 140 #140d4f954969
+* "136 along 7" 140 #8704686bf49b
+* "140 along 7" 140 #f1b371d78cdf
+* "144 along 7" 140 #9dc1d07188df
+* "148 along 7" 139 #17458a900d66
+* "152 along 7" 139 #35a54d30b6e0
+* "156 along 7" 139 #02a388383785
+* "160 along 7" 139 #371bc0cd1b79
+* "164 along 7" 139 #46fd6dd35aca
+* "168 along 7" 139 #4eefda8d300f
+* "172 along 7" 139 #49b4468b78cb
+* "176 along 7" 139 #c5f838b90e0c
+* "180 along 7" 139 #626d8995f7d2
+* "184 along 7" 139 #b8129e6ac43c
+* "188 along 7" 139 #3d89d3403acd
+* "192 along 7" 139 #5d42fb9440a4
+* "196 along 7" 140 #1921a039a2fe
+* "200 along 7" 140 #155e118f27a4
+* "204 along 7" 140 #3be4e64926b4
+* "208 along 7" 137 #16dc6e1bd6be
+* "212 along 7" 137 #16dc6e1bd6be
+* "216 along 7" 137 #16dc6e1bd6be
+* "220 along 7" 137 #16dc6e1bd6be
+* "224 along 7" 137 #16dc6e1bd6be
+* "228 along 7" 137 #16dc6e1bd6be
+* "232 along 7" 137 #16dc6e1bd6be
+* "236 along 7" 137 #16dc6e1bd6be
+* "240 along 7" 137 #16dc6e1bd6be
+* "244 along 7" 137 #16dc6e1bd6be
+* "248 along 7" 137 #16dc6e1bd6be
+* "252 along 7" 137 #16dc6e1bd6be
+* "256 along 7" 137 #16dc6e1bd6be
+* "260 along 7" 137 #16dc6e1bd6be
+* "264 along 7" 137 #16dc6e1bd6be
+* "268 along 7" 137 #16dc6e1bd6be
+* "272 along 7" 137 #16dc6e1bd6be
+* "276 along 7" 137 #16dc6e1bd6be
+* "280 along 7" 137 #16dc6e1bd6be
+* "284 along 7" 137 #16dc6e1bd6be
+* "288 along 7" 137 #16dc6e1bd6be
+* "292 along 7" 137 #16dc6e1bd6be
+* "296 along 7" 137 #16dc6e1bd6be
+* "300 along 7" 137 #16dc6e1bd6be
+* "304 along 7" 137 #16dc6e1bd6be
+* "308 along 7" 137 #16dc6e1bd6be
+* "312 along 7" 137 #16dc6e1bd6be
+* "316 along 7" 137 #16dc6e1bd6be
+* "320 along 7" 137 #16dc6e1bd6be
+* "324 along 7" 137 #16dc6e1bd6be
+* "328 along 7" 137 #16dc6e1bd6be
+* "332 along 7" 137 #16dc6e1bd6be
+* "336 along 7" 137 #16dc6e1bd6be
+* "340 along 7" 137 #16dc6e1bd6be
+* "344 along 7" 137 #16dc6e1bd6be
+* "348 along 7" 137 #16dc6e1bd6be
+* "352 along 7" 137 #16dc6e1bd6be
+* "356 along 7" 137 #16dc6e1bd6be
+* "360 along 7" 137 #16dc6e1bd6be
+* "364 along 7" 137 #16dc6e1bd6be
+* "368 along 7" 137 #16dc6e1bd6be
+* "372 along 7" 137 #16dc6e1bd6be
+* "376 along 7" 137 #16dc6e1bd6be
+* "380 along 7" 137 #16dc6e1bd6be
+* "384 along 7" 137 #16dc6e1bd6be
+* "388 along 7" 137 #16dc6e1bd6be
+* "392 along 7" 137 #16dc6e1bd6be
+* "396 along 7" 137 #16dc6e1bd6be
+* "400 along 7" 137 #16dc6e1bd6be
+- 20607 more #413763eef5f2

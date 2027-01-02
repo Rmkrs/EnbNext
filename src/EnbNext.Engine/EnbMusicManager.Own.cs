@@ -14,6 +14,10 @@ public sealed unsafe partial class EnbMusicManager
 
     private EnbNextMusic? _own;
     private bool _asked;            // the next piece that begins was asked for
+    private bool _listens;          // to a radio station
+    private EnbAudibleSound* _station;
+    private int _stationOf;         // the generation of its sound
+    private uint _stationAt;
 
     /// <summary>The music player of Next; none, or one that nobody touches: the music is retail's.</summary>
     internal EnbNextMusic? Own
@@ -33,6 +37,62 @@ public sealed unsafe partial class EnbMusicManager
         for (int i = 0; i < Types; i++) EnbMusicCategory.Clear(Category(i));
         if (_s->Alone != null && _s->Alone->Vt->GetState(_s->Alone) == 2) StopAlone();
         _asked = false;
+        StopStation();
+    }
+
+    /// <summary>The sound of the station, not counted; null while there is none.</summary>
+    internal EnbAudibleSound* StationSound => _station;
+
+    private void StopStation()
+    {
+        _listens = false;
+        if (_station == null) return;
+        _station->Vt->Stop(_station, true);
+        EnbHeapRefCountClass.ReleaseRef(&_station->Base.Counted);
+        _station = null;
+    }
+
+    // In the frame before anything else. True: the player listens to a radio station. The music of the game is silent then, whatever happens, and goes on with another piece when he leaves the station.
+    private bool PlaysStation(EnbNextMusic own)
+    {
+        if (own.Station is not { } now)
+        {
+            if (!_listens) return false;
+            _listens = false;
+            if (_station != null) PassOver(ref _station);
+            (_s->NextTime, _s->IsOn) = (0, true);
+            return false;
+        }
+
+        if (!_listens)
+        {
+            (_listens, _stationOf) = (true, 0);
+            if (_s->CurrentType != -1 && Category(_s->CurrentType) is var category && category->Music != null) PassOverPiece(category);
+        }
+
+        if (_s->Alone != null) PassOver(ref _s->Alone);
+        Change(-1);
+        // One that has stopped plays what came of it.
+        if (_station != null && now.State is not (EnbRadioState.Playing or EnbRadioState.Waiting)) PassOver(ref _station);
+        if (now.State != EnbRadioState.Playing) return true;
+        bool plays = _station != null && _station->Vt->IsPlaying(_station);
+        uint time = EnbTimerOrigin.GetMilliseconds();
+        if (now.Generation == _stationOf && (plays || time - _stationAt < 1000)) return true;
+        if (_station != null) PassOver(ref _station);
+        (_stationOf, _stationAt) = (now.Generation, time);
+        fixed (byte* name = System.Text.Encoding.ASCII.GetBytes(EnbNextMusic.NameOf(now) + "\0")) _station = EnbWWAudioClass.CreateSoundEffect(EnbWWAudio.Engine, name);
+        if (_station == null) return true;
+        _station->Vt->SetSoundType(_station, 0);
+        _station->Vt->SetLoopCount(_station, 0);
+        _station->Vt->Play(_station, true);
+        return true;
+    }
+
+    private static void PassOverPiece(EnbMusicCategory* category)
+    {
+        PassOver(ref category->Music);
+        category->IsFadingOut = false;
+        if (category->Queue.Count != 0 && category->Queue.Front.Count <= category->CurrentComponent) EnbMusicCategory.DropFirst(category);
     }
 
     /// <summary>What plays or is held, not counted; null for silence.</summary>
@@ -74,13 +134,7 @@ public sealed unsafe partial class EnbMusicManager
         if (next || asked is not null)
         {
             if (_s->WantedSector != -1) EnterSector();
-            if (category->Music != null)
-            {
-                PassOver(ref category->Music);
-                category->IsFadingOut = false;
-                if (category->Queue.Count != 0 && category->Queue.Front.Count <= category->CurrentComponent) EnbMusicCategory.DropFirst(category);
-            }
-
+            if (category->Music != null) PassOverPiece(category);
             if (asked is not null) EnbMusicCategory.AddFirst(category, own.ThemeOf(asked.Theme));
             else if (category->Queue.Count == 0) Fill(type, starbaseRace);
             (_s->NextTime, _s->IsOn, _asked) = (0, true, true);

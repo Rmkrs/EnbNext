@@ -10,6 +10,9 @@ internal enum EnbLagKind { None, LowFrameRate, Stutter, Freeze, Manual }
 /// <summary>A detected lag problem: its kind and a sentence for the player and the report.</summary>
 internal readonly record struct EnbLagDetection(EnbLagKind Kind, string Summary, DateTime DetectedAtUtc);
 
+/// <summary>A frame of a second or more, in milliseconds, and why it is not judged; null: it is.</summary>
+internal readonly record struct EnbLagStop(float Total, float Input, float Queued, float Ticks, float Render, string? Excuse);
+
 /// <summary>
 /// Next: a flight recorder of the frame loop and a detector of lag the player would notice. It keeps the times of the
 /// last <see cref="FrameCapacity"/> frames and a per-second timeline of the last <see cref="SecondCapacity"/> seconds
@@ -66,7 +69,10 @@ internal sealed class EnbLagMonitor
     // The previous frame, completed when the next one starts.
     private long _pendingBegin, _pendingHandled, _pendingDrained, _pendingTicked, _pendingRendered;
     private bool _pendingEligible, _hasPending;
+    private string? _pendingExcuse;
     private long _holdUntil;
+    private EnbOwnChange _heldBy;
+    private EnbLagStop? _stop;
     private EnbLagDetection? _detected;
     private bool _taken;
 
@@ -77,14 +83,15 @@ internal sealed class EnbLagMonitor
     public EnbLagDetection? Detected => _detected;
 
     /// <summary>Frames starting within this time are not judged (a world entry, a sector change, a changed window).</summary>
-    public void Hold(TimeSpan duration)
+    public void Hold(TimeSpan duration, EnbOwnChange why = EnbOwnChange.None)
     {
         long until = Stopwatch.GetTimestamp() + (long)(duration.TotalSeconds * Stopwatch.Frequency);
-        if (until > _holdUntil) _holdUntil = until;
+        if (until > _holdUntil) (_holdUntil, _heldBy) = (until, why);
     }
 
     /// <summary>One frame of the loop, with the times it finished handling input, queued work, ticks and rendering.</summary>
-    public void Frame(long begin, long handled, long drained, long ticked, long rendered, bool eligible)
+    /// <param name="excuse">Why it is not eligible, for the log.</param>
+    public void Frame(long begin, long handled, long drained, long ticked, long rendered, bool eligible, string? excuse = null)
     {
         if (_hasPending && begin > _pendingBegin)
         {
@@ -92,9 +99,30 @@ internal sealed class EnbLagMonitor
             // eligible, held by nothing and this frame is eligible too (no pause in between).
             bool judged = _pendingEligible && eligible && _pendingBegin >= _holdUntil;
             Record(_pendingBegin, begin, judged);
+            // At a rate of one or two pictures a second, chosen for the background, each of them is that long.
+            if (Ms(_pendingBegin, begin) is var total and >= (float)FreezeMilliseconds && total * FrameRateCap >= 2500)
+                _stop = new(total, Ms(_pendingBegin, _pendingHandled), Ms(_pendingHandled, _pendingDrained), Ms(_pendingDrained, _pendingTicked), Ms(_pendingTicked, _pendingRendered), judged ? null : ExcuseOf(excuse));
         }
         _pendingBegin = begin; _pendingHandled = handled; _pendingDrained = drained; _pendingTicked = ticked; _pendingRendered = rendered;
-        _pendingEligible = eligible; _hasPending = true;
+        _pendingEligible = eligible; _pendingExcuse = excuse; _hasPending = true;
+    }
+
+    // Of the previous frame: its own, then a hold, then that of the frame behind it.
+    private string ExcuseOf(string? next)
+    {
+        if (!_pendingEligible) return _pendingExcuse ?? "not judged";
+        if (_pendingBegin < _holdUntil) return EnbTurnMarks.NameOf(_heldBy) ?? "not judged";
+        return "in the next picture " + (next ?? "nothing was judged");
+    }
+
+    public bool HasStop => _stop is not null;
+
+    /// <summary>The frame of a second or more that ended just now, judged or not; once.</summary>
+    public EnbLagStop? TakeStop()
+    {
+        var stop = _stop;
+        _stop = null;
+        return stop;
     }
 
     /// <summary>The problem found, the first time it is asked for; null afterwards and until one is found.</summary>

@@ -53,6 +53,18 @@ internal abstract unsafe class EnbOwnStock(EnbOwnDesk desk) : EnbOwnItemWindow(d
     /// <summary>How wide the list is: two of them stand side by side on the screen when there is room, and it is not narrower than the icons are.</summary>
     protected double ListRoom(double icons) => Math.Max(icons, Math.Floor(Math.Min(ListWidth * Unit, (Desk.Size.Width - 24 * Unit) / 2 - 26 * Unit)));
 
+    /// <summary>A slot of it is locked: then the server is not asked to sort.</summary>
+    protected bool HasLock
+    {
+        get
+        {
+            foreach (ref readonly var item in Items) if (item.IsLocked) return true;
+            return false;
+        }
+    }
+
+    protected const string LockedTip = "Not while a slot is locked.";
+
     /// <summary>It is one of those that are looked for.</summary>
     protected abstract bool Matches(EnbItemDefinition? item);
 

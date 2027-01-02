@@ -80,7 +80,7 @@
 - "Everything else"
 - 0.33
 - False
-- 785 more #7b0b7ca1ba0d
+- 785 more #dcfb5ac3def0
 --
 - 10
 - 169
@@ -162,27 +162,191 @@
 - "Everything else"
 - 1
 - True
-- 785 more #c00c555f63a6
+- 785 more #4d6cd654d8d8
 --
-- 10
+- 11
 - 169
-- 130.5
+- 122.5
 - 474
-- 349.5
+- 357.5
 - 176.393
-- 328.108
+- 336.108
 - 261
-- 343.892
+- 351.892
 - 371.893
-- 328.108
+- 336.108
 - 466.717
-- 343.892
+- 351.892
+- 0
+- "Enable Route Planner"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 149.5, Width 16, Height 16)
+- True
+- 1
+- "Enable Auto Pilot"
+- 0.33
+- False
+- False
+- EnbUiRect(X 200, Y 165.5, Width 16, Height 16)
+- True
+- 2
+- "Autopilot prefers my routes"
+- 0.33
+- False
+- True
+- EnbUiRect(X 200, Y 181.5, Width 16, Height 16)
+- True
+- 3
+- "Use wormholes in routes"
+- 0.33
+- False
+- False
+- EnbUiRect(X 200, Y 197.5, Width 16, Height 16)
+- True
+- 4
+- "a text of 20 #9bf1d22df5a5"
+- 1
+- null
+- null
+- null
+- True
+- 5
+- "Shade map outside the sector"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 229.5, Width 16, Height 16)
+- True
+- 6
+- "Enable map markers"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 245.5, Width 16, Height 16)
+- True
+- 7
+- "Enable waypoint arrow"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 261.5, Width 16, Height 16)
+- True
+- 8
+- "a text of 17 #619750dbbda5"
+- 0.33
+- null
+- null
+- null
+- True
+- 9
+- "Show distance"
+- 0.33
+- False
+- 1029 more #2adac658d333
+--
+- 11
+- 169
+- 122.5
+- 474
+- 357.5
+- 176.393
+- 336.108
+- 261
+- 351.892
+- 371.893
+- 336.108
+- 466.717
+- 351.892
+- 0
+- "Enable Route Planner"
+- 1
+- True
+- True
+- EnbUiRect(X 176, Y 149.5, Width 16, Height 16)
+- True
+- 1
+- "Enable Auto Pilot"
+- 1
+- True
+- True
+- EnbUiRect(X 200, Y 165.5, Width 16, Height 16)
+- True
+- 2
+- "Autopilot prefers my routes"
+- 1
+- True
+- True
+- EnbUiRect(X 200, Y 181.5, Width 16, Height 16)
+- True
+- 3
+- "Use wormholes in routes"
+- 1
+- True
+- True
+- EnbUiRect(X 200, Y 197.5, Width 16, Height 16)
+- True
+- 4
+- "a text of 20 #9bf1d22df5a5"
+- 1
+- null
+- null
+- null
+- True
+- 5
+- "Shade map outside the sector"
+- 1
+- True
+- True
+- EnbUiRect(X 176, Y 229.5, Width 16, Height 16)
+- True
+- 6
+- "Enable map markers"
+- 1
+- True
+- True
+- EnbUiRect(X 176, Y 245.5, Width 16, Height 16)
+- True
+- 7
+- "Enable waypoint arrow"
+- 1
+- True
+- True
+- EnbUiRect(X 176, Y 261.5, Width 16, Height 16)
+- True
+- 8
+- "a text of 17 #1a7e5a5633dd"
+- 1
+- null
+- null
+- null
+- True
+- 9
+- "Show distance"
+- 1
+- True
+- 951 more #854a7035d069
+--
+- 12
+- 169
+- 114.5
+- 474
+- 365.5
+- 176.393
+- 344.108
+- 261
+- 359.892
+- 371.893
+- 344.108
+- 466.717
+- 359.892
 - 0
 - "Enable Modern UI"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 157.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
 - False
 - 1
 - "a text of 19 #63fb49547254"
@@ -196,75 +360,75 @@
 - 0.33
 - False
 - False
-- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 173.5, Width 16, Height 16)
 - False
 - 3
+- "Portrait on your own frame"
+- 0.33
+- False
+- True
+- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- False
+- 4
 - "Percentages on experience bars"
 - 0.33
 - False
 - False
 - EnbUiRect(X 200, Y 205.5, Width 16, Height 16)
 - False
-- 4
+- 5
 - "Experience values on experience bars"
 - 0.33
 - False
 - False
 - EnbUiRect(X 200, Y 221.5, Width 16, Height 16)
 - False
-- 5
+- 6
 - "Right-click on target to cancel targeting"
 - 0.33
 - False
 - False
 - EnbUiRect(X 200, Y 237.5, Width 16, Height 16)
 - False
-- 6
+- 7
 - "Hide corpses in space (loot them from Local)"
 - 0.33
 - False
 - False
 - EnbUiRect(X 200, Y 253.5, Width 16, Height 16)
 - False
-- 7
-- "Keep the Local window open on Escape"
+- 8
+- "Hide harvestables you cannot mine"
 - 0.33
 - False
 - False
 - EnbUiRect(X 200, Y 269.5, Width 16, Height 16)
 - False
-- 8
-- "Connection indicator in the button bar"
-- 0.33
-- False
-- False
-- EnbUiRect(X 200, Y 285.5, Width 16, Height 16)
-- False
 - 9
-- "Attacker names on damage you take"
+- "Keep the Local window open on Escape"
 - 0.33
 - False
-- 718 more #c510e6a384a8
+- 1042 more #ccfa09186162
 --
-- 10
+- 12
 - 169
-- 130.5
+- 114.5
 - 474
-- 349.5
+- 365.5
 - 176.393
-- 328.108
+- 344.108
 - 261
-- 343.892
+- 359.892
 - 371.893
-- 328.108
+- 344.108
 - 466.717
-- 343.892
+- 359.892
 - 0
 - "Enable Modern UI"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 157.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
 - True
 - 1
 - "a text of 19 #21b05527b060"
@@ -278,89 +442,89 @@
 - 1
 - True
 - True
-- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 173.5, Width 16, Height 16)
 - True
 - 3
+- "Portrait on your own frame"
+- 1
+- True
+- False
+- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- True
+- 4
 - "Percentages on experience bars"
 - 1
 - True
 - True
 - EnbUiRect(X 200, Y 205.5, Width 16, Height 16)
 - True
-- 4
+- 5
 - "Experience values on experience bars"
 - 1
 - True
 - True
 - EnbUiRect(X 200, Y 221.5, Width 16, Height 16)
 - True
-- 5
+- 6
 - "Right-click on target to cancel targeting"
 - 1
 - True
 - True
 - EnbUiRect(X 200, Y 237.5, Width 16, Height 16)
 - True
-- 6
+- 7
 - "Hide corpses in space (loot them from Local)"
 - 1
 - True
 - True
 - EnbUiRect(X 200, Y 253.5, Width 16, Height 16)
 - True
-- 7
-- "Keep the Local window open on Escape"
+- 8
+- "Hide harvestables you cannot mine"
 - 1
 - True
 - True
 - EnbUiRect(X 200, Y 269.5, Width 16, Height 16)
 - True
-- 8
-- "Connection indicator in the button bar"
-- 1
-- True
-- True
-- EnbUiRect(X 200, Y 285.5, Width 16, Height 16)
-- True
 - 9
-- "Attacker names on damage you take"
+- "Keep the Local window open on Escape"
 - 1
 - True
-- 718 more #6befb324175b
+- 1042 more #a160b92c68b2
 --
-- 20
+- 24
 - 169
-- 50.5
+- 18.5
 - 474
-- 429.5
+- 461.5
 - 176.393
-- 408.108
+- 440.108
 - 261
-- 423.892
+- 455.892
 - 371.893
-- 408.108
+- 440.108
 - 466.717
-- 423.892
+- 455.892
 - 0
 - "Auto-accept trade"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 77.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 45.5, Width 16, Height 16)
 - False
 - 1
 - "Auto form up"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 93.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 61.5, Width 16, Height 16)
 - False
 - 2
 - "Enable damage meter"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 109.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 77.5, Width 16, Height 16)
 - False
 - 3
 - "a text of 21 #fec5ae2b36cd"
@@ -374,75 +538,75 @@
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 109.5, Width 16, Height 16)
 - False
 - 5
 - "Enable local multiboxing"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 157.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 125.5, Width 16, Height 16)
 - False
 - 6
 - "Enable mission tracker"
 - 1
 - True
 - False
-- EnbUiRect(X 176, Y 173.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
 - False
 - 7
 - "Track new missions automatically"
 - 0.33
 - False
 - False
-- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 157.5, Width 16, Height 16)
 - False
 - 8
 - "Show in stations"
 - 0.33
 - False
 - False
-- EnbUiRect(X 200, Y 205.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 173.5, Width 16, Height 16)
 - False
 - 9
 - "Tracker background"
 - 0.33
 - False
-- 4308 more #d45634b3f8b2
+- 6021 more #6af83a5fb25c
 --
-- 20
+- 24
 - 169
-- 50.5
+- 18.5
 - 474
-- 429.5
+- 461.5
 - 176.393
-- 408.108
+- 440.108
 - 261
-- 423.892
+- 455.892
 - 371.893
-- 408.108
+- 440.108
 - 466.717
-- 423.892
+- 455.892
 - 0
 - "Auto-accept trade"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 77.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 45.5, Width 16, Height 16)
 - True
 - 1
 - "Auto form up"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 93.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 61.5, Width 16, Height 16)
 - True
 - 2
 - "Enable damage meter"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 109.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 77.5, Width 16, Height 16)
 - True
 - 3
 - "a text of 21 #f572c1e41151"
@@ -456,43 +620,43 @@
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 109.5, Width 16, Height 16)
 - True
 - 5
 - "Enable local multiboxing"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 157.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 125.5, Width 16, Height 16)
 - True
 - 6
 - "Enable mission tracker"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 173.5, Width 16, Height 16)
+- EnbUiRect(X 176, Y 141.5, Width 16, Height 16)
 - True
 - 7
 - "Track new missions automatically"
 - 1
 - True
 - True
-- EnbUiRect(X 200, Y 189.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 157.5, Width 16, Height 16)
 - True
 - 8
 - "Show in stations"
 - 1
 - True
 - True
-- EnbUiRect(X 200, Y 205.5, Width 16, Height 16)
+- EnbUiRect(X 200, Y 173.5, Width 16, Height 16)
 - True
 - 9
 - "Tracker background"
 - 1
 - True
-- 4308 more #769ec6e6490d
+- 6021 more #b33fb83efc56
 --
-- 3
+- 5
 - 169
 - 112
 - 474
@@ -511,70 +675,70 @@
 - True
 - False
 - EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
+- False
 - 1
-- "Discord Rich Presence"
+- "Tell my group when my reactor is low"
 - 1
 - True
 - False
 - EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
+- False
 - 2
-- "Share character name"
+- "a text of 19 #954e33ee0b56"
 - 0.33
+- null
+- null
+- null
 - False
-- False
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites False, AutoAcceptTrade False, AutoFormUp False, LootAll False, MapSectorShading False, MapMarkers False, WaypointArrow False, WaypointArrowSize 100, WaypointArrowDistance True, WaypointArrowHeight False, MissionTracker False, MissionTrackerStations False, MissionTrackerBackground True, MissionTrackerAutoTrack False, ModernUi False, FixedTooltips False, ModernChatTextSize 12, AlwaysShowLabels False, LabelKinds 511, BarPercentages False, ExperiencePercentages False, ExperienceValues False, RightClickCancelsTarget False, HideCorpses False, KeepLocalOnEscape False, StationFreeMovement False, ConnectionIndicator False, AttackerNames False, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes False, LagReports True, LagReportsAutomatic False, BlackBox False, BlackBoxAutomatic False, StrictTargeting False, StrictHarvestTypes False, StrictEnemyNames False, HideWarpTunnel False), EnbDiscordPresenceOptions(Enabled False, IncludeCharacterName False), EnbMultiboxOptions(Enabled False, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 10, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter False, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), False, False)
-- 0
-- "Auto-accept group invites"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
-- 1
-- "Discord Rich Presence"
-- 1
-- True
-- False
-- EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
-- 2
-- "Share character name"
-- 0.33
-- False
-- False
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites True, AutoAcceptTrade False, AutoFormUp False, LootAll False, MapSectorShading False, MapMarkers False, WaypointArrow False, WaypointArrowSize 100, WaypointArrowDistance True, WaypointArrowHeight False, MissionTracker False, MissionTrackerStations False, MissionTrackerBackground True, MissionTrackerAutoTrack False, ModernUi False, FixedTooltips False, ModernChatTextSize 12, AlwaysShowLabels False, LabelKinds 511, BarPercentages False, ExperiencePercentages False, ExperienceValues False, RightClickCancelsTarget False, HideCorpses False, KeepLocalOnEscape False, StationFreeMovement False, ConnectionIndicator False, AttackerNames False, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes False, LagReports True, LagReportsAutomatic False, BlackBox False, BlackBoxAutomatic False, StrictTargeting False, StrictHarvestTypes False, StrictEnemyNames False, HideWarpTunnel False), EnbDiscordPresenceOptions(Enabled False, IncludeCharacterName False), EnbMultiboxOptions(Enabled False, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 10, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter False, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), False, False)
-- 0
-- "Auto-accept group invites"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
-- 1
-- "Discord Rich Presence"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
-- 2
-- "Share character name"
-- 1
-- True
-- False
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites True, AutoAcceptTrade False, AutoFormUp False, LootAll False, MapSectorShading False, MapMarkers False, WaypointArrow False, WaypointArrowSize 100, WaypointArrowDistance True, WaypointArrowHeight False, MissionTracker False, MissionTrackerStations False, MissionTrackerBackground True, MissionTrackerAutoTrack False, ModernUi False, FixedTooltips False, ModernChatTextSize 12, AlwaysShowLabels False, LabelKinds 511, BarPercentages False, ExperiencePercentages False, ExperienceValues False, RightClickCancelsTarget False, HideCorpses False, KeepLocalOnEscape False, StationFreeMovement False, ConnectionIndicator False, AttackerNames False, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes False, LagReports True, LagReportsAutomatic False, BlackBox False, BlackBoxAutomatic False, StrictTargeting False, StrictHarvestTypes False, StrictEnemyNames False, HideWarpTunnel False), EnbDiscordPresenceOptions(Enabled True, IncludeCharacterName False), EnbMultiboxOptions(Enabled False, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 10, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter False, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), False, False)
-- 0
-- 65 more #4660af88e6a5
---
 - 3
+- "Discord Rich Presence"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 187, Width 16, Height 16)
+- False
+- 4
+- "Share character name"
+- 0.33
+- False
+- False
+- EnbUiRect(X 200, Y 203, Width 16, Height 16)
+- False
+- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites False, AutoAcceptTrade False, AutoFormUp False, LootAll False, MapSectorShading False, MapMarkers False, WaypointArrow False, WaypointArrowSize 100, WaypointArrowDistance True, WaypointArrowHeight False, MissionTracker False, MissionTrackerStations False, MissionTrackerBackground True, MissionTrackerAutoTrack False, ModernUi False, FixedTooltips False, ModernChatTextSize 12, AlwaysShowLabels False, LabelKinds 511, BarPercentages False, ExperiencePercentages False, ExperienceValues False, RightClickCancelsTarget False, HideCorpses False, KeepLocalOnEscape False, StationFreeMovement False, ConnectionIndicator False, AttackerNames False, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes False, LagReports True, LagReportsAutomatic False, BlackBox False, BlackBoxAutomatic False, StrictTargeting False, StrictHarvestTypes False, StrictEnemyNames False, HideWarpTunnel False, StationLetterKeys True, OwnPortrait True, CameraTurnSpeed 100, Clock False, ClockHours 0, ClockSeconds False, ClockDate False, Stopwatch False, HideHarvestables False, PreferSavedRoutes True, WarpRoute 0), EnbDiscordPresenceOptions(Enabled False, IncludeCharacterName False), EnbMultiboxOptions(Enabled False, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 10, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter False, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False, ReactorMessage False, ReactorMessagePercent 50), False, False)
+- 342
+- 178
+- 468
+- 181
+- 0
+- "Auto-accept group invites"
+- 1
+- True
+- True
+- EnbUiRect(X 176, Y 139, Width 16, Height 16)
+- False
+- 1
+- "Tell my group when my reactor is low"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 155, Width 16, Height 16)
+- False
+- 2
+- "a text of 19 #954e33ee0b56"
+- 0.33
+- null
+- null
+- null
+- False
+- 3
+- "Discord Rich Presence"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 187, Width 16, Height 16)
+- 225 more #349d755946f1
+--
+- 5
 - 169
 - 112
 - 474
@@ -593,232 +757,68 @@
 - True
 - True
 - EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
+- False
 - 1
+- "Tell my group when my reactor is low"
+- 1
+- True
+- False
+- EnbUiRect(X 176, Y 155, Width 16, Height 16)
+- False
+- 2
+- "a text of 19 #954e33ee0b56"
+- 0.33
+- null
+- null
+- null
+- False
+- 3
 - "Discord Rich Presence"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
-- 2
+- EnbUiRect(X 176, Y 187, Width 16, Height 16)
+- False
+- 4
 - "Share character name"
 - 1
 - True
 - True
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites True, AutoAcceptTrade True, AutoFormUp True, LootAll True, MapSectorShading True, MapMarkers True, WaypointArrow True, WaypointArrowSize 150, WaypointArrowDistance False, WaypointArrowHeight True, MissionTracker True, MissionTrackerStations True, MissionTrackerBackground False, MissionTrackerAutoTrack True, ModernUi True, FixedTooltips True, ModernChatTextSize 15, AlwaysShowLabels True, LabelKinds 5, BarPercentages True, ExperiencePercentages True, ExperienceValues True, RightClickCancelsTarget True, HideCorpses True, KeepLocalOnEscape True, StationFreeMovement True, ConnectionIndicator True, AttackerNames True, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes True, LagReports True, LagReportsAutomatic True, BlackBox True, BlackBoxAutomatic True, StrictTargeting True, StrictHarvestTypes True, StrictEnemyNames True, HideWarpTunnel True), EnbDiscordPresenceOptions(Enabled True, IncludeCharacterName True), EnbMultiboxOptions(Enabled True, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 25, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter True, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), True, True)
+- EnbUiRect(X 200, Y 203, Width 16, Height 16)
+- False
+- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites True, AutoAcceptTrade True, AutoFormUp True, LootAll True, MapSectorShading True, MapMarkers True, WaypointArrow True, WaypointArrowSize 150, WaypointArrowDistance False, WaypointArrowHeight True, MissionTracker True, MissionTrackerStations True, MissionTrackerBackground False, MissionTrackerAutoTrack True, ModernUi True, FixedTooltips True, ModernChatTextSize 15, AlwaysShowLabels True, LabelKinds 5, BarPercentages True, ExperiencePercentages True, ExperienceValues True, RightClickCancelsTarget True, HideCorpses True, KeepLocalOnEscape True, StationFreeMovement True, ConnectionIndicator True, AttackerNames True, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes True, LagReports True, LagReportsAutomatic True, BlackBox True, BlackBoxAutomatic True, StrictTargeting True, StrictHarvestTypes True, StrictEnemyNames True, HideWarpTunnel True, StationLetterKeys False, OwnPortrait False, CameraTurnSpeed 100, Clock True, ClockHours 0, ClockSeconds False, ClockDate False, Stopwatch True, HideHarvestables True, PreferSavedRoutes True, WarpRoute 0), EnbDiscordPresenceOptions(Enabled True, IncludeCharacterName True), EnbMultiboxOptions(Enabled True, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 25, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter True, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False, ReactorMessage False, ReactorMessagePercent 50), True, True)
+- 342
+- 178
+- 468
+- 181
 - 0
 - "Auto-accept group invites"
 - 1
 - True
 - False
 - EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
-- 1
-- "Discord Rich Presence"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
-- 2
-- "Share character name"
-- 1
-- True
-- True
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites False, AutoAcceptTrade True, AutoFormUp True, LootAll True, MapSectorShading True, MapMarkers True, WaypointArrow True, WaypointArrowSize 150, WaypointArrowDistance False, WaypointArrowHeight True, MissionTracker True, MissionTrackerStations True, MissionTrackerBackground False, MissionTrackerAutoTrack True, ModernUi True, FixedTooltips True, ModernChatTextSize 15, AlwaysShowLabels True, LabelKinds 5, BarPercentages True, ExperiencePercentages True, ExperienceValues True, RightClickCancelsTarget True, HideCorpses True, KeepLocalOnEscape True, StationFreeMovement True, ConnectionIndicator True, AttackerNames True, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes True, LagReports True, LagReportsAutomatic True, BlackBox True, BlackBoxAutomatic True, StrictTargeting True, StrictHarvestTypes True, StrictEnemyNames True, HideWarpTunnel True), EnbDiscordPresenceOptions(Enabled True, IncludeCharacterName True), EnbMultiboxOptions(Enabled True, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 25, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter True, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), True, True)
-- 0
-- "Auto-accept group invites"
-- 1
-- True
 - False
-- EnbUiRect(X 176, Y 139, Width 16, Height 16)
-- null
 - 1
-- "Discord Rich Presence"
+- "Tell my group when my reactor is low"
 - 1
 - True
 - False
 - EnbUiRect(X 176, Y 155, Width 16, Height 16)
-- null
-- 2
-- "Share character name"
-- 0.33
-- False
-- True
-- EnbUiRect(X 200, Y 171, Width 16, Height 16)
-- null
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites False, AutoAcceptTrade True, AutoFormUp True, LootAll True, MapSectorShading True, MapMarkers True, WaypointArrow True, WaypointArrowSize 150, WaypointArrowDistance False, WaypointArrowHeight True, MissionTracker True, MissionTrackerStations True, MissionTrackerBackground False, MissionTrackerAutoTrack True, ModernUi True, FixedTooltips True, ModernChatTextSize 15, AlwaysShowLabels True, LabelKinds 5, BarPercentages True, ExperiencePercentages True, ExperienceValues True, RightClickCancelsTarget True, HideCorpses True, KeepLocalOnEscape True, StationFreeMovement True, ConnectionIndicator True, AttackerNames True, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes True, LagReports True, LagReportsAutomatic True, BlackBox True, BlackBoxAutomatic True, StrictTargeting True, StrictHarvestTypes True, StrictEnemyNames True, HideWarpTunnel True), EnbDiscordPresenceOptions(Enabled False, IncludeCharacterName True), EnbMultiboxOptions(Enabled True, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 25, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter True, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), True, True)
-- 0
-- 65 more #70459ec803a3
---
-- 9
-- 169
-- 138.5
-- 474
-- 341.5
-- 176.393
-- 320.108
-- 261
-- 335.892
-- 371.893
-- 320.108
-- 466.717
-- 335.892
-- 0
-- "Enable Route Planner"
-- 1
-- True
-- False
-- EnbUiRect(X 176, Y 165.5, Width 16, Height 16)
-- False
-- 1
-- "Enable Auto Pilot"
-- 0.33
-- False
-- False
-- EnbUiRect(X 200, Y 181.5, Width 16, Height 16)
 - False
 - 2
-- "Use wormholes in routes"
+- "a text of 19 #954e33ee0b56"
 - 0.33
-- False
-- False
-- EnbUiRect(X 200, Y 197.5, Width 16, Height 16)
+- null
+- null
+- null
 - False
 - 3
-- "Shade map outside the sector"
-- 1
-- True
-- False
-- EnbUiRect(X 176, Y 213.5, Width 16, Height 16)
-- False
-- 4
-- "Enable map markers"
-- 1
-- True
-- False
-- EnbUiRect(X 176, Y 229.5, Width 16, Height 16)
-- False
-- 5
-- "Enable waypoint arrow"
-- 1
-- True
-- False
-- EnbUiRect(X 176, Y 245.5, Width 16, Height 16)
-- False
-- 6
-- "a text of 17 #619750dbbda5"
-- 0.33
-- null
-- null
-- null
-- False
-- 7
-- "Show distance"
-- 0.33
-- False
-- True
-- EnbUiRect(X 200, Y 277.5, Width 16, Height 16)
-- False
-- 8
-- "Always show height difference"
-- 0.33
-- False
-- False
-- EnbUiRect(X 200, Y 293.5, Width 16, Height 16)
-- False
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites False, AutoAcceptTrade False, AutoFormUp False, LootAll False, MapSectorShading False, MapMarkers False, WaypointArrow False, WaypointArrowSize 100, WaypointArrowDistance True, WaypointArrowHeight False, MissionTracker False, MissionTrackerStations False, MissionTrackerBackground True, MissionTrackerAutoTrack False, ModernUi False, FixedTooltips False, ModernChatTextSize 12, AlwaysShowLabels False, LabelKinds 511, BarPercentages False, ExperiencePercentages False, ExperienceValues False, RightClickCancelsTarget False, HideCorpses False, KeepLocalOnEscape False, StationFreeMovement False, ConnectionIndicator False, AttackerNames False, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes False, LagReports True, LagReportsAutomatic False, BlackBox False, BlackBoxAutomatic False, StrictTargeting False, StrictHarvestTypes False, StrictEnemyNames False, HideWarpTunnel False), EnbDiscordPresenceOptions(Enabled False, IncludeCharacterName False), EnbMultiboxOptions(Enabled False, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 10, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter False, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), False, False)
-- 342
-- 268.5
-- 468
-- 769 more #186335dc83ab
---
-- 9
-- 169
-- 138.5
-- 474
-- 341.5
-- 176.393
-- 320.108
-- 261
-- 335.892
-- 371.893
-- 320.108
-- 466.717
-- 335.892
-- 0
-- "Enable Route Planner"
+- "Discord Rich Presence"
 - 1
 - True
 - True
-- EnbUiRect(X 176, Y 165.5, Width 16, Height 16)
-- True
-- 1
-- "Enable Auto Pilot"
-- 1
-- True
-- True
-- EnbUiRect(X 200, Y 181.5, Width 16, Height 16)
-- True
-- 2
-- "Use wormholes in routes"
-- 1
-- True
-- True
-- EnbUiRect(X 200, Y 197.5, Width 16, Height 16)
-- True
-- 3
-- "Shade map outside the sector"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 213.5, Width 16, Height 16)
-- True
-- 4
-- "Enable map markers"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 229.5, Width 16, Height 16)
-- True
-- 5
-- "Enable waypoint arrow"
-- 1
-- True
-- True
-- EnbUiRect(X 176, Y 245.5, Width 16, Height 16)
-- True
-- 6
-- "a text of 17 #1a7e5a5633dd"
-- 1
-- null
-- null
-- null
-- True
-- 7
-- "Show distance"
-- 1
-- True
-- False
-- EnbUiRect(X 200, Y 277.5, Width 16, Height 16)
-- True
-- 8
-- "Always show height difference"
-- 1
-- True
-- True
-- EnbUiRect(X 200, Y 293.5, Width 16, Height 16)
-- True
-- (EnbQualityOfLifeOptions(MuteBackgroundAudio False, AutoAcceptGroupInvites True, AutoAcceptTrade True, AutoFormUp True, LootAll True, MapSectorShading True, MapMarkers True, WaypointArrow True, WaypointArrowSize 150, WaypointArrowDistance False, WaypointArrowHeight True, MissionTracker True, MissionTrackerStations True, MissionTrackerBackground False, MissionTrackerAutoTrack True, ModernUi True, FixedTooltips True, ModernChatTextSize 15, AlwaysShowLabels True, LabelKinds 5, BarPercentages True, ExperiencePercentages True, ExperienceValues True, RightClickCancelsTarget True, HideCorpses True, KeepLocalOnEscape True, StationFreeMovement True, ConnectionIndicator True, AttackerNames True, HideGutterRail False, HiddenIconKinds 0, StationLookSpeed 100, ChatTimes False, ChatKeepHistory False, ChatSaveLogs False, RouteWormholes True, LagReports True, LagReportsAutomatic True, BlackBox True, BlackBoxAutomatic True, StrictTargeting True, StrictHarvestTypes True, StrictEnemyNames True, HideWarpTunnel True), EnbDiscordPresenceOptions(Enabled True, IncludeCharacterName True), EnbMultiboxOptions(Enabled True, CombinePresence False, InviteAfterLaunch False, FollowLeaderTarget False, FollowLeaderFire False, ShortcutButtons 3, ShowDamageMeter False, EncounterPauseSeconds 25, FollowLeaderDock False, FollowLeaderLaunch False, AutoFormation 0, FollowLeaderStation False, SharedStationSpawn False, StationFollowDistance 15, EnableDamageMeter True, ShowCharacterPanel True, FollowLeaderWormhole False, SharedHarvest False, SharedReactor False), True, True)
-- 342
-- 268.5
-- 468
-- 769 more #d157b9b50bac
+- EnbUiRect(X 176, Y 187, Width 16, Height 16)
+- 225 more #54cbf2d90b87
 == TheMenuHasTodaysButtons
 --
 - 177.5

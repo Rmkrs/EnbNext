@@ -279,8 +279,11 @@ public sealed unsafe class EnbOptionKeysWindow : EnbOptionPage
     private static EnbKeyChord ChordOf(in EnbInputEvent e) => new() { Key = e.Key, Flags = e.Flags };
 
     // What the page says, for that of the Modern UI too: 00B831A4, 00B8317C, 00B831F8; 00B83204, 00B831FC; 00B83110, 00B831C0.
-    internal static string AsksToTake(in EnbInputEvent key, EnbKeyMapping* other, EnbKeyMapping* its) => $"{TextOf(in key)} is already tied to:\n{TextOf(other->GetText())}\nDo you want to change it to:\n{TextOf(its->GetText())}?";
-    internal static string AsksToClear(EnbKeyChord now, EnbKeyMapping* its) => $"Do you wish to clear {TextOf(new EnbInputEvent { Key = now.Key, Flags = now.Flags })} from {TextOf(its->GetText())}?";
+    /// <summary>What the action is called: as retail says it, and in the Modern UI a window by its title.</summary>
+    internal static string NameOf(EnbKeyMapping* its) => EnbControlKeysManager.WindowOf(its->Definition) is >= 0 and var window ? EnbNext.Assets.EnbNextControls.Windows[window].Title : TextOf(its->GetText());
+
+    internal static string AsksToTake(in EnbInputEvent key, EnbKeyMapping* other, EnbKeyMapping* its) => $"{TextOf(in key)} is already tied to:\n{NameOf(other)}\nDo you want to change it to:\n{NameOf(its)}?";
+    internal static string AsksToClear(EnbKeyChord now, EnbKeyMapping* its) => $"Do you wish to clear {TextOf(new EnbInputEvent { Key = now.Key, Flags = now.Flags })} from {NameOf(its)}?";
     internal static string Refuses(in EnbInputEvent key) => key.Key == 0 ? "Ctrl, Alt, and Shift cannot be used alone.  They can be used as modifiers to other keys." : TextOf(in key) + "\nis not allowed as a hot key!\n";
 
     private void TakeKey(EnbClientKeys keys)

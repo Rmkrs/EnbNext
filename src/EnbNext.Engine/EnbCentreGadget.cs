@@ -17,6 +17,14 @@ public class EnbCentreGadget : EnbRectGadget
     /// <summary>+0x48 / +0x4C: where the mouse was in the last step.</summary>
     public float LastX48, LastY4C;
 
+    // The original multiplies the way of the mouse, as a part of the window, by 0.1 and the milliseconds of the picture: the more pictures, the less the same way of the hand does. Here a point
+    // of the mouse always does the same: what it does there at 60 pictures a second in a window of 1920 x 1080.
+    private const double Picture = 1000.0 / 60;
+    internal const float Across = (float)(.1 * Picture / 1919), Down = (float)(.1 * Picture / 1079);
+
+    // Where the mouse stands after it was put back: the middle of a window is seldom a whole point, and nobody has moved it there.
+    private float _homeX, _homeY;
+
     /// <summary>0050A850(x, y, width, height, client) (RET 0x14): the wheel (0x1000) and a mouse whose right button is not held (0x80).</summary>
     public EnbCentreGadget(int x, int y, int width, int height, IEnbInterfaceClient client) : base(x, y, width, height, 0x1080) => Client40 = client;
 
@@ -29,6 +37,7 @@ public class EnbCentreGadget : EnbRectGadget
 
     /// <summary>vt+0x2C 0050ABC0(event, x, y, events) (RET 0x10). Nothing without the foreground, in another state than the client's current one, or
     /// when the mouse stands where it stood (a NaN stands too). Alt switches shift and control off.
+    /// <para>Not as in the original client: while it turns, the way is counted in points from where the mouse was put back to, and the time of the picture has no part in it.</para>
     /// <para>From the bridge (+0x117C 0): with control and a bridge that holds a scene its angles go with the mouse. From outside: the wheel makes
     /// the distance e^-0.5 or e^0.5 times (0.5..10) and is done, true; shift moves the distance, else control the angles. The first step only
     /// takes the button (vt+0x68 with 1 as the event) and what there is; the angle up stays within 85 degrees after it.</para>
@@ -40,7 +49,8 @@ public class EnbCentreGadget : EnbRectGadget
         bool alt = EnbInputHandlers.KeyboardQuery(0x12, 0);
         bool shift = !alt && EnbInputHandlers.KeyboardQuery(0x10, 0);
         bool control = !alt && EnbInputHandlers.KeyboardQuery(0x11, 0);
-        if (!(LastX48 < x || LastX48 > x) && !(LastY4C < y || LastY4C > y)) return false;
+        bool wheel = (events & 0x1000) != 0 && Client40.IsOutside117C;
+        if (Idle44 || wheel ? !(LastX48 < x || LastX48 > x) && !(LastY4C < y || LastY4C > y) : !(_homeX < x || _homeX > x) && !(_homeY < y || _homeY > y)) return false;
         LastX48 = x;
         LastY4C = y;
         if (shift || control)
@@ -48,11 +58,10 @@ public class EnbCentreGadget : EnbRectGadget
             var sclient = Client40.GetSClient()!;
             sclient.SetCameraTurned(sclient.FrameTime10BC, 0);
         }
-        var dx8 = EnbW3DAssetManager.Instance!.Dx8!;
-        float scale = (float)((double)(uint)(dx8.TextureClock - dx8.PreviousTextureClock) * 0.1f);
+        float speed = Client40.CameraTurnSpeed;
         if (!Client40.IsOutside117C)
         {
-            scale *= 0.5f;
+            speed *= 0.5f;
             if (Client40.Bridge128C is not { Held14: not null } bridge || !control) return Rest();
             if (Idle44)
             {
@@ -61,13 +70,14 @@ public class EnbCentreGadget : EnbRectGadget
             }
             else
             {
-                x = (float)((float)(0.5f - x) * scale) + bridge.Heading74;
-                y = Limit((float)((float)(y - 0.5f) * scale) + bridge.Tilt70);
+                var (right, down) = Way(x, y);
+                x = bridge.Heading74 - right * Across * speed;
+                y = Limit(bridge.Tilt70 + down * Down * speed);
             }
             bridge.SetHeading(x);
             bridge.SetTilt(y);
         }
-        else if ((events & 0x1000) != 0)
+        else if (wheel)
         {
             float by;
             if (e.Key == 0x101) by = -0.5f;
@@ -89,7 +99,7 @@ public class EnbCentreGadget : EnbRectGadget
                 y = 0f;
                 Start();
             }
-            else y = (float)(y - 0.5f) * scale;
+            else y = Way(x, y).Down * Down;
             var camera = Client40.Camera12A8;
             camera.Distance0C = Zoom(y, camera.Distance0C);
             camera.Moved28 = true;
@@ -104,8 +114,9 @@ public class EnbCentreGadget : EnbRectGadget
             }
             else
             {
-                x = (float)((float)(0.5f - x) * scale) + camera.Heading08;
-                y = Limit((float)((float)(y - 0.5f) * scale) + camera.Tilt10);
+                var (right, down) = Way(x, y);
+                x = camera.Heading08 - right * Across * speed;
+                y = Limit(camera.Tilt10 + down * Down * speed);
             }
             camera.Heading08 = x;
             camera.Tilt10 = y;
@@ -113,8 +124,16 @@ public class EnbCentreGadget : EnbRectGadget
         }
         else return Rest();
         EnbInputHandlers.SetMousePosition(0.5f, 0.5f);
+        EnbInputHandlers.GetMousePosition(out _homeX, out _homeY);
         Client40.GetSClient()!.Mouse1274.Hide005153B0();
         return true;
+    }
+
+    // How many points the mouse has gone since it was put back.
+    private (float Right, float Down) Way(float x, float y)
+    {
+        EnbInputHandlers.Host!.GetClientRect(out int left, out int top, out int right, out int bottom);
+        return (MathF.Round((x - _homeX) * (right - left - 1)), MathF.Round((y - _homeY) * (bottom - top - 1)));
     }
 
     private bool Rest()

@@ -93,7 +93,7 @@ public sealed unsafe class NextModernFactionsTests : IDisposable
             if (random.Next(20) == 0) both.Belong(both.FactionAt(random.Next(32)));
             both.Frame();
             both.Pair.Point(new(1, 1));
-            var hits = both.Factions.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Body)).ToArray();
+            var hits = both.Factions.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Gear or EnbOwnWindow.Body)).ToArray();
             var others = hits.Where(h => h.Part is not (EnbOwnFactions.Row or EnbOwnFactions.Word)).ToArray();
             var hit = others.Length > 0 && random.Next(2) == 0 ? others[random.Next(others.Length)] : hits[random.Next(hits.Length)];
             both.To(both.Factions, hit.Part, hit.Index);
@@ -442,7 +442,7 @@ public sealed unsafe class NextModernFactionsTests : IDisposable
         for (int step = 0; step < 400; step++)
         {
             string what = "step " + step;
-            var hits = both.Window.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.ScrollThumb or EnbOwnWindow.ScrollTrack)).ToArray();
+            var hits = both.Window.Hits.Where(h => h.Part is not (EnbOwnWindow.CloseButton or EnbOwnWindow.Gear or EnbOwnWindow.ScrollThumb or EnbOwnWindow.ScrollTrack or EnbOwnWindow.ClearLine)).ToArray();
             var others = hits.Where(h => h.Part != EnbOwnCommands.Row).ToArray();
             var hit = random.Next(2) == 0 ? others[random.Next(others.Length)] : hits[random.Next(hits.Length)];
             both.Point(hit.Part, hit.Index);
@@ -543,6 +543,12 @@ public sealed unsafe class NextModernFactionsTests : IDisposable
         // Escape: the text, the pane, the window.
         both.Point(EnbOwnWindow.Line);
         Assert.True(both.Stage.Put(1) && both.Stage.Put(1, 0x1000));
+        Assert.True(both.Stage.Put('G'));
+        Assert.Equal("g", both.Window.SearchText);
+        both.Frame();
+        both.Point(EnbOwnWindow.ClearLine);
+        Assert.True(both.Stage.Put(1) && both.Stage.Put(1, 0x1000));
+        Assert.Equal(("", false), (both.Window.SearchText, both.Desk.Typing is null));
         Assert.True(both.Stage.Put('G'));
         Assert.Equal("g", both.Window.SearchText);
         Assert.True(both.Stage.Put(0x1B));

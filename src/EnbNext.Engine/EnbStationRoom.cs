@@ -107,6 +107,12 @@ public sealed class EnbStationOccupant
 /// <summary>The whole screen under a room: a click that nobody else takes (0x44 bytes, vtable 00AFE174, constructor 006B6050). Its listener hears nothing; the window has its event.</summary>
 public sealed class EnbStationFloorGadget() : EnbRectGadget(0, 0, 640, 480, 0xFF)
 {
+    /// <summary>Not in retail: whose mouse it is.</summary>
+    internal IEnbInterfaceClient? Client;
+
+    // Not while an item is dragged: with the interface hidden nobody sees where it goes, and here it would be thrown away.
+    internal override bool IsOfSpace => Client?.Mouse1274.Drag2C is null;
+
     /// <summary>vt+0x1C 006B60A0 (raw: itself): an item that is let go here is thrown away, as in space (005A0740).</summary>
     public override int Slot1C() => 1;
 

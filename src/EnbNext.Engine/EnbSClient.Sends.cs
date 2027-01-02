@@ -10,10 +10,25 @@ public unsafe partial class EnbSClient
     /// <summary>+0x13C1: the player has asked in the cockpit to be towed (00581AED); the command (0074AF58) does not set it. The hangar of the station he comes to reads it, and it is over (006415B0).</summary>
     public bool AsksForTow13C1 { get; internal set; }
 
-    void IEnbInterfaceClient.SendTurn(float part) => SendNumber(EnbIdAndNumberPacket.TurnTable, PlayerObjectId, BitConverter.SingleToUInt32Bits(part));
-    void IEnbInterfaceClient.SendTilt(float part) => SendNumber(EnbIdAndNumberPacket.TiltTable, PlayerObjectId, BitConverter.SingleToUInt32Bits(part));
+    void IEnbInterfaceClient.SendTurn(float part)
+    {
+        if (part != 0f) PlayersDeeds?.Steered(); // Next's own
+        SendNumber(EnbIdAndNumberPacket.TurnTable, PlayerObjectId, BitConverter.SingleToUInt32Bits(part));
+    }
+
+    void IEnbInterfaceClient.SendTilt(float part)
+    {
+        if (part != 0f) PlayersDeeds?.Steered(); // Next's own
+        SendNumber(EnbIdAndNumberPacket.TiltTable, PlayerObjectId, BitConverter.SingleToUInt32Bits(part));
+    }
+
     void IEnbInterfaceClient.SendLootRequest() => SendNumber(EnbIdAndNumberPacket.LootTable, (uint)StartId1138, 0);
-    void IEnbInterfaceClient.SendMove(int kind) => SendByte(EnbIdAndBytePacket.MoveTable, (byte)kind);
+    void IEnbInterfaceClient.SendMove(int kind)
+    {
+        PlayersDeeds?.Steered(); // Next's own
+        SendByte(EnbIdAndBytePacket.MoveTable, (byte)kind);
+    }
+
     void IEnbInterfaceClient.SendDistressBeacon(bool on) => SendByte(EnbIdAndBytePacket.BeaconTable, on ? (byte)1 : (byte)0);
     void IEnbInterfaceClient.SendRescueDetailsRequest() => SendId(EnbIdPacket.RescueDetailsTable);
 
@@ -47,6 +62,7 @@ public unsafe partial class EnbSClient
 
     void IEnbInterfaceClient.SendInventoryTransaction(int from, int fromSlot, int to, int toSlot, int count)
     {
+        if (EnbInventoryTransaction.IsShut(this, from, to) || OwnLocks?.Stops(from, fromSlot, to, toSlot) == true) return;
         EnbInventoryTransactionPacket packet;
         EnbInventoryTransactionPacket.Construct(&packet);
         packet.Id = ShipObjectId;
@@ -60,6 +76,7 @@ public unsafe partial class EnbSClient
 
     void IEnbInterfaceClient.SendInventorySort(int inventory, int first, int second, int third, bool reverse)
     {
+        if (EnbInventoryTransaction.IsShut(this, inventory, inventory) || OwnLocks?.HasAny(inventory) == true) return;
         EnbInventorySortPacket packet;
         EnbInventorySortPacket.Construct(&packet);
         packet.Id = PlayerObjectId;
@@ -85,6 +102,7 @@ public unsafe partial class EnbSClient
 
     void IEnbInterfaceClient.SendUseItem(byte inventory, byte slot)
     {
+        if (EnbInventoryTransaction.IsShut(this, inventory, inventory)) return;
         EnbUseItemPacket packet;
         EnbUseItemPacket.Construct(&packet);
         packet.Id = ShipObjectId;
@@ -126,6 +144,8 @@ public unsafe partial class EnbSClient
         fixed (EnbObjectIdList* way = &radar.Warp40.List) EnbWarpPacket.Construct(&packet, (uint)StartId1138, way);
         SendPacket(&packet.Base);
         EnbWarpPacket.Destruct(&packet);
+        OwnWarpRoute?.Sent();
+        OwnWarpPlan?.Sent();
     }
 
     /// <summary>The packet 0xA3 as 0056B700, 005C9580 and 005910D0 make it: a player, a channel, a text; none is an empty one.</summary>

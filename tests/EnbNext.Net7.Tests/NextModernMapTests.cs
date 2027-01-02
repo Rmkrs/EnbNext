@@ -199,8 +199,8 @@ public sealed unsafe class NextModernMapTests : IDisposable
         {
             EnbOwnGalaxyMap.View when Data is not null => index == 0 ? "mmap/view/3d" : "mmap/view/schematic", EnbOwnGalaxyMap.Home when Data is not null => "mmap/home", EnbOwnGalaxyMap.PlanFound when Data is not null => "mmap/plotfound",
             EnbOwnWindow.Nothing or EnbOwnMap.Map => null, EnbOwnWindow.Body => "mmap/title", EnbOwnWindow.Line => "mmap/find", EnbOwnMap.Exit => "mmap/close", EnbOwnMap.Match => "mmap/match/" + index, EnbOwnMap.Wiki => "mmap/wiki/" + index,
-            EnbOwnMap.Background => "mmap/background", EnbOwnMap.ClearRoute => "mmap/clearroute", EnbOwnMap.Sizing => "mmap/resize", EnbOwnSectorMap.Kind => "mmap/names/" + index, EnbOwnSectorMap.Coordinates => "mmap/coords",
-            EnbOwnSectorMap.ToGalaxy => "mmap/togalaxy", EnbOwnSectorMap.AddMarker => "mmap/marker", _ => "?" + part,
+            EnbOwnWindow.Gear => "mmap/gear", EnbOwnMap.ClearRoute => "mmap/clearroute", EnbOwnMap.Sizing => "mmap/resize", EnbOwnSectorMap.Kind => "mmap/names/" + index, EnbOwnSectorMap.Coordinates => "mmap/coords",
+            EnbOwnSectorMap.ToGalaxy => "mmap/togalaxy", EnbOwnSectorMap.AddMarker => "mmap/marker", EnbOwnSectorMap.MarkerNames => "mmap/names/markers", _ => "?" + part,
         };
         private static bool IsRing(EnbInterfaceTextElement e, Rect map) => e.Texture.Width == e.Texture.Height && e.Texture.Width > 4 && e.Bounds.Center.X < map.Right;
 
@@ -390,42 +390,92 @@ public sealed unsafe class NextModernMapTests : IDisposable
         Assert.Equal((0, 0), (both.Map.ShownNames, both.Pip.LabelsC4.Count));
         Do("planets", EnbOwnSectorMap.Kind, 0);
         Do("coordinates", EnbOwnSectorMap.Coordinates);
-        Do("the background", EnbOwnMap.Background);
         Do("the wiki", EnbOwnMap.Wiki, 1);
         Assert.Equal(["Saturn"], both.Wikis);
         Do("the wiki, the right button", EnbOwnMap.Wiki, 1, true);
         NextFixed.Is((object)both.Wikis);
         Do("the panel", EnbOwnWindow.Body);
-        Assert.Equal((12, (1, true, .5)), (kept.Count, kept[^1]));
+        Assert.Equal((11, (1, true, .59)), (kept.Count, kept[^1]));
         both.Click(EnbOwnMap.Exit);
         Assert.Equal(["close 4 True"], both.World.Windows.Said);
     });
 
-    /// <summary>The background goes with the slider while that is moved, and nothing else of the map does; where the slider was not moved it is as thick as before there was one. It is kept once for each drag and each turning of the wheel, however that ends.</summary>
+    /// <summary>What is drawn on a map, and the mouse on it, go to the very edges of its ground, on the same whole pixels: the sector map, the galaxy, and its plan. The name of the sector one is in is green.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(1)]
+    [InlineData(1.25)]
+    [InlineData(1.5)]
+    [InlineData(1.1)]
+    public void AMapIsDrawnToTheEdgesOfItsGround(double scale) => Rig.With(rig =>
+    {
+        EnbInputHandlers.Keyboard = _keys;
+        byte[] galaxy = NextModernGalaxyTests.MakeGalaxy();
+        uint saturn = Net7GalaxyMapCodec.DecodeCurrentGeometry(galaxy).Sectors.First(s => s.Name == "Saturn").SectorHashId;
+        foreach (bool isGalaxy in (bool[])[false, true])
+        {
+            using var both = isGalaxy ? new Pair(rig, scale, [], galaxy, saturn) : new Pair(rig, scale, Sector);
+            both.Open();
+            for (int view = 0; view < (isGalaxy ? 2 : 1); view++)
+            {
+                if (view == 1) both.Click(EnbOwnGalaxyMap.View, 1);
+                var (shown, surface) = (both.Shown, both.Desk.Surface);
+                var ground = surface.PixelsOf(shown.Content, EnbUiPlacement.Identity);
+                // The ground has the same edges, but runs on under the rounded edge of the panel, where space was seen.
+                var all = surface.PixelsOf(shown.Elements.OfType<EnbInterfaceTextElement>().First().Bounds, EnbUiPlacement.Identity);
+                Assert.Equal((ground.X, ground.Y, ground.Height), (all.X, all.Y, all.Height));
+                Assert.InRange(all.Width - ground.Width, 3 * scale, 12 * scale);
+                Assert.Equal(ground, surface.PixelsOf(shown.Hits.Single(h => h.Part == EnbOwnMap.Map).Bounds, EnbUiPlacement.Identity));
+                // The panel begins where the map ends.
+                Assert.Equal(ground.X + ground.Width, surface.PixelsOf(shown.Elements.OfType<EnbOwnFrame>().First(static f => f.Kind == EnbOwnFrameKind.Window).Bounds, EnbUiPlacement.Identity).X);
+                if (view == 0)
+                {
+                    Assert.Equal(shown.Content, shown.Elements.OfType<EnbOwnView>().Single().Bounds);
+                    var place = (isGalaxy ? both.Maps.Galaxy.Pip! : (EnbMapPip)both.Pip).Place14;
+                    float across = both.Desk.Dx8.DisplayWidth / 640f, down = both.Desk.Dx8.DisplayHeight / 480f;
+                    Assert.Equal((ground.X, ground.Y, ground.X + ground.Width, ground.Y + ground.Height), ((int)MathF.Round((place.Left14 + 320) * across), (int)MathF.Round((240 - place.Top20) * down), (int)MathF.Round((place.Right1C + 320) * across), (int)MathF.Round((240 - place.Bottom18) * down)));
+                }
+
+                foreach (var (x, y) in (ReadOnlySpan<(double, double)>)[(.5, ground.Height / 2), (ground.Width - .5, ground.Height / 2), (ground.Width / 2, .5), (ground.Width / 2, ground.Height - .5)])
+                {
+                    both.Point(new((ground.X + x) / scale, (ground.Y + y) / scale));
+                    Assert.Equal((x, y, EnbOwnMap.Map), (x, y, shown.Hover.Part));
+                }
+            }
+
+            var green = both.Shown.Elements.OfType<EnbInterfaceTextElement>().Where(e => e.Bounds.X >= both.Shown.Content.Right && e.Texture.Pixels.Span.ToArray().Any(static p => p is { R: > 90 and < 115, G: > 240, B: > 105 and < 125, A: > 240 })).ToArray();
+            if (isGalaxy) Assert.Empty(green);
+            else Assert.True(Assert.Single(green).Bounds.Y < both.Shown.Bounds.Y + 60 * Math.Max(.75, both.Desk.Size.Height / 1080));
+        }
+    });
+
+    /// <summary>The background is black and goes with the slider while that is moved, and nothing else of the map does; where the slider was not moved it is as thick as before there was one. It is kept once for each drag and each turning of the wheel, however that ends.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void TheBackgroundGoesWithTheSlider() => With(1, both =>
     {
         both.Open();
         var kept = new List<double>();
         both.Map.ChoiceChanged = () => kept.Add(both.Map.Solid);
-        // The thickness of the ground; null: the frame of a window.
-        int? Ground()
+        // The thickness of the ground, which is black, with no frame of a window there.
+        int Ground()
         {
             var map = both.Map.Content;
-            bool IsIt(Rect r) => r.X < map.X && r.Y < map.Y && r.Right > map.Right && r.Bottom > map.Bottom && r.Right < map.Right + 20;
+            bool IsIt(Rect r) => (r.X, r.Y, r.Height) == (map.X, map.Y, map.Height) && r.Right > map.Right;
             var fill = both.Map.Elements.OfType<EnbInterfaceTextElement>().Where(e => IsIt(e.Bounds)).ToList();
-            var frame = both.Map.Elements.OfType<EnbOwnFrame>().Where(f => IsIt(f.Bounds)).ToList();
-            Assert.Equal(1, fill.Count + frame.Count);
-            return fill.Count == 0 ? null : fill[0].Texture.Pixels.Span[0].A;
+            Assert.DoesNotContain(both.Map.Elements.OfType<EnbOwnFrame>(), f => IsIt(f.Bounds));
+            var ground = Assert.Single(fill).Texture.Pixels.Span[0];
+            Assert.Equal((0, 0, 0), (ground.R, ground.G, ground.B));
+            return ground.A;
         }
 
         Assert.Equal(150, Ground());
         var names = both.Names();
-        var track = both.At(EnbOwnMap.Background);
+        both.Click(EnbOwnWindow.Gear);
+        Assert.Equal(["Background", "Zoom out further"], both.Desk.Menu.Entries.Select(static e => e.Label)); // none for all windows: a map has its own way
+        var track = both.Desk.Menu.TrackOf("Background")!.Value;
         double y = track.Center.Y;
         both.Point(track.Center);
         Assert.True(both.Put(1));
-        foreach (var (x, solid, ground) in new (double, double, int?)[] { (track.X + track.Width / 4, .25, 63), (track.X - 30, 0, 0), (track.Right + 30, 1, null), (track.Center.X, .5, 127) })
+        foreach (var (x, solid, ground) in new (double, double, int)[] { (track.X + track.Width / 4, .25, 63), (track.X - 30, 0, 0), (track.Right + 30, 1, 255), (track.Center.X, .5, 127) })
         {
             both.Point(new(x, y));
             Assert.Equal((solid, ground), (both.Map.Solid, Ground()));
@@ -453,14 +503,15 @@ public sealed unsafe class NextModernMapTests : IDisposable
         Assert.Equal(.07, Math.Abs(both.Map.Solid - .5), 6);
         Assert.Equal(zoom, both.Pip.Zoom58);
         Assert.Equal([.5], kept);
-        both.Now += 600;
-        both.Pass(5);
+        both.Desk.Menu.Close();
         Assert.Equal([.5, both.Map.Solid], kept);
 
-        // The map closes, or the loading map comes, before the wheel is still and while the button is held.
+        // The map closes, or the loading map comes, behind a turn of the wheel and while the button is held.
         void Ends(Action begins, Action ends)
         {
             kept.Clear();
+            if (!both.Desk.Menu.IsOpen) both.Click(EnbOwnWindow.Gear);
+            both.Point(new(track.X + 3, y));
             begins();
             Assert.Empty(kept);
             ends();
@@ -581,6 +632,12 @@ public sealed unsafe class NextModernMapTests : IDisposable
         Assert.False(both.Map.IsOpen);
         both.Open();
         Assert.Equal(("", 0u), (both.Map.Search.Text, both.Pip.Own!.Found));
+        Search();
+        both.Click(EnbOwnWindow.ClearLine);
+        Assert.Equal(("", 0u, true), (both.Map.Search.Text, both.Pip.Own!.Found, both.Map.Search.IsTyping));
+        Assert.Empty(both.Map.FoundNames);
+        both.Type("ara");
+        Assert.Equal("ara", both.Map.Search.Text);
     });
 
     [InstalledRetailFact(windowsOnly: true)]
@@ -1210,6 +1267,70 @@ public sealed unsafe class NextModernMapTests : IDisposable
             Assert.True(both.Kept.At.ContainsKey("Map") && both.Kept.Size.ContainsKey("Map")); // and it is kept so
         }
         finally { EnbInputHandlers.State = before!; }
+    });
+
+    /// <summary>"Zoom out further": as small as in the original window, all in its place, and back again.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void ItGoesAsFarOutAsTheOriginal() => With(1, both =>
+    {
+        // What the original window shows at its smallest: twice what there is.
+        both.World.Window.Open();
+        both.Pass(3);
+        both.Maps.Leave();
+        both.World.Pass();
+        for (int i = 0; i < 40; i++) both.Pip.Zoom(-.1f);
+        Assert.Equal(.5f, both.Pip.Zoom58);
+        var there = both.Pip.Range84;
+
+        both.Open();
+        var kept = new List<int>();
+        both.Map.ChoiceChanged = () => kept.Add(both.Map.ShownNames);
+        void Out()
+        {
+            both.Point(both.In(.03, .03)); // on nothing that would show its name
+            for (int i = 0; i < 40; i++) both.Pip.Zoom(-.1f);
+            both.Pass();
+        }
+
+        void Turn()
+        {
+            both.Click(EnbOwnWindow.Gear);
+            both.Point(both.Desk.Menu.Entries.First(static e => e.Label == "Zoom out further").Bounds.Center);
+            both.Press();
+            // The tick turns at the click: opened again it looks the same.
+            List<(Rect, object)> Seen() => [.. both.Desk.Menu.Shown.Select(static e => (e.Bounds, (object)e.Texture))];
+            var here = both.Desk.Pointer;
+            var clicked = Seen();
+            both.Desk.Menu.Close();
+            both.Click(EnbOwnWindow.Gear);
+            both.Point(here);
+            Assert.Equal(clicked, Seen());
+            both.Desk.Menu.Close();
+            both.Pass();
+        }
+
+        Out();
+        Assert.Equal(1f, both.Pip.Zoom58);
+        var names = both.Names();
+        Turn();
+        Out();
+        var at = both.Pip.Place14;
+        float wide = at.Width24 / both.Pip.Scale5C / there.X, high = at.Height28 / both.Pip.Scale5C / there.Y;
+        Assert.Equal(2f, Math.Min(wide, high), 3);
+
+        // All of it is there, with its names, in the middle, and cannot be drawn away.
+        Assert.Equal(names, both.Names());
+        foreach (var thing in Sector.Where(static t => t.Known && t.Navigation)) Assert.True(both.Map.Content.Contains(both.PlaceOf(thing.Id)), thing.Name);
+        var eye = both.Pip.Eye68;
+        both.Drag(false, both.In(.9, .9), both.In(.6, .6), both.In(.2, .2));
+        Assert.Equal(eye, both.Pip.Eye68);
+        both.Same("further out");
+
+        Turn();
+        Assert.Equal(1f, both.Pip.Zoom58);
+        Assert.Equal([128 | 7, 7], kept);
+        both.Map.Restore(128 | 7, false, 1);
+        Assert.Equal(128 | 7, both.Map.ShownNames);
     });
 
     /// <summary>Made larger where it opened, before it was ever moved: its upper left corner stays.</summary>

@@ -54,6 +54,7 @@ internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
     }
 
     public override string Name => "Items";
+    protected internal override EnbUiGroup AsAWhole => EnbUiGroup.ModernItems;
     protected override EnbUiPoint LeastSize => new(700, 420);
 
     /// <summary>The page of an item in the wiki; none: there is no button for it.</summary>
@@ -271,6 +272,8 @@ internal sealed class EnbOwnCatalogueWindow : EnbOwnPage
             if (_cardOf != shown) (_card, _cardOf) = (_cards.Item(item, all.Nothing, EnbInventoryPeek.NoSlot, null, client: _client), shown);
         }
         else (_card, _cardOf) = (null, -1);
+        (_layout.Factor, _layout.Share) = (Desk.Factor, Share);
+        foreach (var other in _besides) (other.Factor, other.Share) = (Desk.Factor, Share);
         if (_card is null || _layout.CardLayout(_card, Desk.Size, Desk.Scale) is not { } card)
         {
             Frame(EnbOwnFrameKind.Info, pane);

@@ -36,7 +36,7 @@ internal sealed class EnbOwnMultiboxButton(EnbOwnMultiboxMenu menu) : IEnbOwnMul
 /// is made when the player has several clients for the first time; until then the window is retail's.</summary>
 public sealed unsafe partial class EnbPlayerWindows
 {
-    private const int MultiboxButton = 0x20;
+    internal const int MultiboxButton = 0x20;
     private static readonly string[] s_multiboxBars = ["BARS_BOTTOM", "COMBAT_BAR", "EXPLORE_BAR", "TRADE_BAR"];
 
     /// <summary>Null: there is none.</summary>

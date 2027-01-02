@@ -31,7 +31,6 @@ public sealed unsafe class NextDisplayPagesTests : IDisposable
         public EnbDisplayChoice Size { get; set; } = new(1280, 720, EnbDisplayMode.Windowed);
         public IReadOnlyList<EnbDisplayChoice> Sizes { get; set; } = [new(2560, 1440, EnbDisplayMode.BorderlessFullscreen), new(1280, 720, EnbDisplayMode.Windowed), new(1024, 768, EnbDisplayMode.Windowed)];
         public double? UiScale { get; set; }
-        public double SystemScale => 1.5;
         public IReadOnlyList<double?> UiScales => [null, 1, 1.25, 2];
         public string? Textures { get; set; } = "";
         public IReadOnlyList<string?> TexturePacks { get; set; } = ["", null, "Better"];
@@ -275,7 +274,7 @@ public sealed unsafe class NextDisplayPagesTests : IDisposable
             if (cards) Same(RectOf(page.ListButton(EnbOptionDisplayWindow.Card)!), "card");
             else Assert.Null(page.List(EnbOptionDisplayWindow.Card));
             string Says(int which) => Rig.TextOf(page.ListWord(which)!);
-            Assert.Equal(("UI Scale: System (150%)", "Textures: Original  v"), (Says(0), Says(1)));
+            Assert.Equal(("UI Scale: System", "Textures: Original  v"), (Says(0), Says(1)));
             void OnButtons()
             {
                 Draw(s);
@@ -337,6 +336,42 @@ public sealed unsafe class NextDisplayPagesTests : IDisposable
         page = Page<EnbOptionDisplayWindow>(s, EnbChatPanel.OwnPages + EnbOptionsMenuWindow.Advanced);
         page.OnAction(EnbOptionPage.ExitId);
         Assert.Equal(["begin", "cancel"], display.Did);
+        (s.Client.OwnOptions, s.Client.OwnDisplay) = (null, null);
+    });
+
+    /// <summary>The strength of the bloom has its slider on the line of the bloom, in steps of 5%; it is dim without the bloom and without the better graphics.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheStrengthOfTheBloom() => With(s =>
+    {
+        var display = new Display();
+        display.Enhanced = new(true, true);
+        (s.Client.OwnOptions, s.Client.OwnDisplay) = (new(new Keeper()), display);
+        var page = Page<EnbOptionDisplayWindow>(s, EnbChatPanel.OwnPages + EnbOptionsMenuWindow.Advanced);
+        var slide = page.StrengthSlide!;
+        string Says() => Rig.TextOf(page.Word(EnbOptionDisplayWindow.Glow)!);
+        Assert.Equal((true, 20f, "Bloom (100%)"), (slide.IsEnabled(), slide.Value_D4, Says()));
+        var (line, track, last) = (RectOf(page.Switch(EnbOptionDisplayWindow.Glow)!), RectOf(page, "track00"), RectOf(page, "track04"));
+        Assert.True(Math.Abs(line.Center.Y - track.Center.Y) < 4 && Math.Abs(track.X - last.X) < .6 && Math.Abs(track.Width - last.Width) < .6, $"{line} {track} {last}");
+        Draw(s);
+        foreach (int place in new[] { 19, 10, 0, 20 })
+        {
+            slide.SetValue(place, false);
+            page.Step();
+            Assert.Equal((place * 5, $"Bloom ({place * 5}%)"), (display.Enhanced.BloomStrength, Says()));
+        }
+
+        slide.SetValue(8f, false);
+        page.Step();
+        EnbAllocations.None(50, page.Step);
+        page.OnAction(EnbOptionDisplayWindow.FirstRow + EnbOptionDisplayWindow.Glow);
+        Assert.Equal((false, false, 40), (display.Enhanced.Bloom, slide.IsEnabled(), display.Enhanced.BloomStrength));
+        page.OnAction(EnbOptionDisplayWindow.FirstRow + EnbOptionDisplayWindow.Glow);
+        Assert.True(slide.IsEnabled());
+        page.OnAction(EnbOptionDisplayWindow.FirstRow);
+        Assert.False(slide.IsEnabled());
+        s.Sounds.Clear();
+        page.OnAction(EnbOptionDisplayWindow.Ok);
+        Done(s, page, 1);
         (s.Client.OwnOptions, s.Client.OwnDisplay) = (null, null);
     });
 

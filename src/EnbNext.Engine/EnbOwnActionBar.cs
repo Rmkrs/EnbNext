@@ -9,11 +9,11 @@ using EnbNext.RetailRender;
 
 namespace EnbNext.Engine;
 
-/// <summary>Not in the original client: the action bar: all twelve places of the client's shortcuts at once, those of the bank it does not show too, and over it the bar of what the player prepares. What lies in a place, what it can do and what is
+/// <summary>Not in the original client: the action bar: all twelve places of the client's shortcuts at once, those of the bank it does not show too, or six of them as the original client has them (<see cref="EnbOwnHud.OneBank"/>), and over it the bar of what the player prepares. What lies in a place, what it can do and what is
 /// sent are the client's (<see cref="EnbShortcutBarWindow"/>), which stays open behind it.</summary>
 internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterfaceClient?> client, Func<EnbShortcutBarWindow?> bars) : EnbOwnHud(desk)
 {
-    internal const int Shortcut = 1, Count = 12;
+    internal const int Shortcut = 1, BankButton = 2, Count = 12;
     private const int InBank = Count / 2;
 
     public override string Name => "ActionBar";
@@ -48,6 +48,60 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
     private static EnbShortcutBar BarOf(EnbShortcutBarWindow window, int i) => window.BarsAC[i % InBank / EnbShortcutBar.PlaceCount];
     private EnbSlotGadget? Contents(int i) => bars() is { } window ? BarOf(window, i).GetContents(i / InBank, i % EnbShortcutBar.PlaceCount) as EnbSlotGadget : null;
 
+    // ---- one bank at a time
+
+    // Which sides the player has switched to their second bank; Alt is held, and each side shows the other one than that.
+    private readonly bool[] _second = new bool[2];
+    private bool _alt;
+
+    private static int SideOf(int i) => i % InBank / EnbShortcutBar.PlaceCount;
+    private bool IsSecond(int side) => _second[side] != _alt;
+
+    /// <summary>Alt shows the other six.</summary>
+    internal bool Swaps => HasOneBank;
+
+    private void SayBank(int side) => Desk.Sound?.Invoke(IsSecond(side) ? "bank_toggle_a_sn_1.wav" : "bank_toggle_b_sn_1.wav");
+
+    private Action<int>[]? _shows;
+
+    // The client has put something into that bank by itself: the side goes there, as in the original. While Alt is held both are seen, one now and one when it goes up, and nothing is switched.
+    private void ShowBank(int side, int group)
+    {
+        bool second = group == 1;
+        if (!HasOneBank || _alt || _second[side] == second) return;
+        _second[side] = second;
+        SayBank(side);
+        LookAgain();
+        Dirty();
+    }
+
+    private bool ReadBanks(EnbShortcutBarWindow window)
+    {
+        bool one = HasOneBank, alt = one && _isThere && EnbInputHandlers.Keyboard is not null && EnbInputHandlers.KeyboardQuery(0x12, 0), changed = alt != _alt;
+        if (changed)
+        {
+            _alt = alt;
+            // Something else lies under the mouse.
+            LookAgain();
+            if (one && _isThere)
+            {
+                SayBank(0);
+                if (IsSecond(0) != IsSecond(1)) SayBank(1);
+            }
+        }
+
+        // The keys of the first six are the client's: its bar behind this one has the bank that is shown without Alt. One that is held hears its end first.
+        if (!window.IsUnseen) return changed;
+        for (int side = 0; side < _second.Length; side++)
+        {
+            var bar = window.BarsAC[side];
+            int bank = one && _second[side] ? 1 : 0;
+            if (bar.Group4C != bank && !bar.IsEmpty && !Array.Exists(bar.Places10, static p => p.KeyHeld6C)) bar.SetGroup(bank, false);
+        }
+
+        return changed;
+    }
+
     // ---- what is there
 
     protected override bool Read()
@@ -57,6 +111,9 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
         bool changed = Keep(ref _isThere, theirs is not null && window is not null && theirs.View1350 is not EnbStationView);
         if (window is null || theirs is null) return changed;
         foreach (var bar in window.BarsAC) bar.Used ??= Uses;
+        _shows ??= [group => ShowBank(0, group), group => ShowBank(1, group)];
+        for (int side = 0; side < _shows.Length; side++) window.BarsAC[side].Shows = window.IsUnseen ? _shows[side] : null;
+        changed |= ReadBanks(window);
         var keys = EnbControlKeysManager.Find(theirs.GetSClient());
         for (int i = 0; i < Count; i++)
         {
@@ -221,8 +278,11 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
         // The picture of a slot stands on the bone of its button.
         ref readonly var bone = ref button.Model.Transform;
         var iconDesign = picture.Design with { X = bone.M14 + picture.Design.X, Y = picture.Design.Y - bone.M24 };
-        for (int i = 0; i < Count; i++)
+        bool one = HasOneBank;
+        if (one) for (int side = 0; side < _second.Length; side++) PutBank(side);
+        for (int place = 0; place < (one ? InBank : Count); place++)
         {
+            int i = one && IsSecond(SideOf(place)) ? place + InBank : place;
             var r = SlotAt(i);
             bool hovered = Hover == (Shortcut, i) || IsAimedAt(Shortcut, i), dragged = Desk.DraggedShortcut.Shows(this, i);
             ref var seen = ref _places[i];
@@ -234,10 +294,25 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
                 if (hovered) Icon(icon, at);
             }
             if (!dragged && seen.Signs != 0) PutSigns(in seen, r);
-            Say(seen.Label, new(r.X + 3, r.Bottom - 13, r.Width - 6, 11), new(1, .93f, .55f), 12, 2);
+            Say(one ? _places[_alt ? place + InBank : place].Label : seen.Label, new(r.X + 3, r.Bottom - 13, r.Width - 6, 11), new(1, .93f, .55f), 12, 2);
             Spot(Shortcut, i, r);
         }
         if (_prepares >= 0) PutPreparing();
+    }
+
+    private void PutBank(int side)
+    {
+        var r = BankAt(side);
+        Bounds = Bounds.Union(Up(r));
+        bool held = Held == (BankButton, side) && PressedButton == 1, lit = !held && Hover == (BankButton, side);
+        foreach (string part in (ReadOnlySpan<string>)["BANK_0", IsSecond(side) ? "BANK_0_1" : "BANK_0_0"])
+        {
+            if (Piece("tsi01a_short", part, r) is not { } model) continue;
+            if (held) model.Colour = EnbOwnModel.Dim;
+            model.Lit = lit;
+        }
+
+        Spot(BankButton, side, r);
     }
 
     private void PutSigns(in Seen seen, EnbUiRect r)
@@ -256,7 +331,8 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
     private void PutPreparing()
     {
         const double width = 220, height = 18;
-        var r = new EnbUiRect(Room.Width / 2 - width / 2, SlotAt(0).Y - 6 - height, width, height);
+        // Over the engine, when that stands between the halves and is higher than the slots.
+        var r = new EnbUiRect(Room.Width / 2 - width / 2, SlotAt(0).Y - (IsHalved ? EngineHigh - Slot : 0) - 6 - height, width, height);
         Box(EnbOwnFrameKind.Info, r);
         Gauge("tsi01a", "REACTOR_BAR0", new(r.X + 4, r.Y + 4, r.Width - 8, r.Height - 8), _progress);
         var line = new EnbUiRect(r.X + 6, r.Y, r.Width - 12, r.Height);
@@ -308,7 +384,14 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
     }
 
     protected override void Hovers(int part, int index) => _tipOf = null;
-    protected override string? Says(int part, int index) => part == Shortcut && _tipOf is not null ? _tip : null;
+    protected override string? Says(int part, int index) => part == BankButton ? s_banks[index * 2 + (IsSecond(index) ? 1 : 0)] : part == Shortcut && _tipOf is not null ? _tip : null;
+
+    private static readonly string[] s_banks =
+    [
+        "Slots 1-3: first set\nClick to switch to the second set.", "Slots 1-3: second set\nClick to switch to the first set.",
+        "Slots 4-6: first set\nClick to switch to the second set.", "Slots 4-6: second set\nClick to switch to the first set.",
+    ];
+
     protected override EnbTooltipCard? CardOf(int part, int index) => part == Shortcut && _tipOf is not null ? _card : null;
 
     // ---- the mouse
@@ -356,6 +439,15 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
     {
         var gadget = _pressed;
         _pressed = null;
+        if (part == BankButton && !right)
+        {
+            _second[index] = !_second[index];
+            Desk.Sound?.Invoke("SR_generalclick04.wav");
+            SayBank(index);
+            LookAgain(); // what is said about it changes at once
+            return;
+        }
+
         if (part != Shortcut || gadget is null || Contents(index) != gadget || bars() is not { } window || client()?.GetSClient() is not { } theirs) return;
         if (right)
         {
@@ -376,9 +468,10 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
         BarOf(window, index).ReleaseContents(index / InBank, index % EnbShortcutBar.PlaceCount);
     }
 
-    /// <summary>The key of that place: what lies there is used as with a key of the client's own bar.</summary>
+    /// <summary>The key of that place: what lies there is used as with a key of the client's own bar. Where one bank is shown the last six keys are for what Alt would show.</summary>
     internal void Use(int index)
     {
+        if (HasOneBank && _second[SideOf(index)]) index = (index + InBank) % Count;
         if (!_isThere || Contents(index) is not { } gadget || bars() is not { } window || client()?.GetSClient() is not { } theirs) return;
         if (theirs.IsPlayerIncapacitated())
         {
@@ -459,7 +552,7 @@ internal sealed unsafe class EnbOwnActionBar(EnbOwnDesk desk, Func<IEnbInterface
     protected override void Closed()
     {
         if (Desk.DraggedShortcut.IsOf(this)) Desk.DraggedShortcut.End();
-        if (bars() is { } window) foreach (var bar in window.BarsAC) bar.Used = null;
+        if (bars() is { } window) foreach (var bar in window.BarsAC) (bar.Used, bar.Shows) = (null, null);
         (_pressed, _tipOf, _card) = (null, null, null);
         foreach (ref var place in _places.AsSpan()) (place.Gadget, place.Icon) = (null, null);
     }

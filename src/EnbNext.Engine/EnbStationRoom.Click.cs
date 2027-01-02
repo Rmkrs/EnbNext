@@ -23,10 +23,13 @@ public sealed unsafe partial class EnbStationRoom
 
     private void Play(byte[][] sounds) => EnbRslSoundSystem.LoadAudioResource(sounds[Whose is >= 0 and < 4 ? Whose : 3], 2);
 
+    /// <summary>Nothing else moves him, and no window is open.</summary>
+    internal bool TakesKeys => !(Byte1FC || Byte1FD || Byte1FE || Byte1FF || Byte200 || Byte201 || ViewB0.HasPanel || Signs1F8 is { Open7C: true });
+
     /// <summary>vt+0x68 00638500(id) (RET 4), only while nothing else moves him and no window is open: the ship (he leaves), a person, a terminal, another player (from 100 on), and the keys of the room.</summary>
     public override bool OnAction(int id)
     {
-        if (Byte1FC || Byte1FD || Byte1FE || Byte1FF || Byte200 || Byte201 || ViewB0.HasPanel || Signs1F8 is { Open7C: true }) return false;
+        if (!TakesKeys) return false;
         if (id >= ActionOthers)
         {
             Begin(ActionOthers, id - ActionOthers);
@@ -298,7 +301,7 @@ public sealed unsafe partial class EnbStationRoom
             return;
         }
 
-        if (Key21A) return;
+        if (Key21A || OwnWalk is { LooksRound: true }) return;
         var view = ViewB0;
         for (int i = 0; i < MaxPlaces; i++)
         {

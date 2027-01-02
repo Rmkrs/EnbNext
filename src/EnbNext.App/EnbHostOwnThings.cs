@@ -47,6 +47,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
     private readonly Action<string> _log, _showFolder;
     private readonly NextMarkerFile _markers;
     private readonly NextTrackerFile _tracked;
+    private readonly NextLockFile _locks;
+    private readonly NextRouteFile _savedRoutes;
+    private readonly NextAvoidedFile _avoided;
+    private readonly NextRadioFile _radio;
     private readonly NextCharacterFile _character;
     private readonly NextMultiboxFile _multibox;
     private readonly NextChoices _choices;
@@ -77,6 +81,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         (_host, _folder, _log, _font, _showFolder) = (host, folder, log, font, showFolder);
         _markers = new NextMarkerFile(folder, log);
         _tracked = new NextTrackerFile(folder, log);
+        _locks = new NextLockFile(folder, log);
+        _savedRoutes = new NextRouteFile(folder, log);
+        _avoided = new NextAvoidedFile(folder, log);
+        _radio = new NextRadioFile(folder, log);
         _character = new NextCharacterFile(folder, log);
         _multibox = new NextMultiboxFile(folder, log);
         _game = new NextGameOptions(folder, log);
@@ -95,14 +103,20 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         {
             Options = () => Options.Now,
             Scale = () => host.Window.Scale,
+            Chosen = () => host.Window.ChosenScale,
             Front = () => host.Front,
             Places = kept,
             Choices = kept,
             Markers = _markers.Book,
             Tracked = _tracked.Book,
+            Locks = _locks.Book,
+            SavedRoutes = _savedRoutes.Book,
+            Avoided = _avoided.Book,
             Lines = Lines,
             Music = () => (kept.Music.Combat, kept.Music.Races, music),
             OpenMusicFolder = ShowMusic,
+            Stations = _radio,
+            Radio = static () => new NextRadio(),
             OpenLogFolder = () => Show(logs, "the logs", []),
             ChatTabs = ChatFile(".json"),
             Layout = _layout,
@@ -111,6 +125,7 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             Focus = () => Focus,
             Title = () => _name.Length == 0 ? "EnbNext" : "EnbNext: " + _name,
             SetTitle = setTitle,
+            HasTitle = () => host.Window.HasTitle,
             Connection = () => host.Network.Connection,
             Circles = () => _circles,
             Browser = browser,
@@ -185,6 +200,7 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         Things = new EnbOwnThings(client, _things);
         TakeCharacter();
         _things.SetTitle(_things.Title());
+        Things.Play.WarpRoute.Log = Things.Play.Autopilot.Log = _log;
         Box = new NextMultibox(client, NextMultiboxPilot.Of(_host.Server, _host.AccountName, (uint)EnbHostLaunch.NumberOf(character), _name), _instance) { Play = Things.Play, Options = _multibox.Now, Log = _log };
         Things.Play.Damage.Changed = now => Options.Keep(Options.Kept with { Multibox = now }); // the button of the meter
         Things.Harvests = Box;
@@ -192,7 +208,11 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         client.OwnDeeds = Box;
         client.OwnEars = Box;
         _characters.Take(Box);
-        Focus = new NextMultiboxFocus(_instance, _name, _host.Window, _host.Window.Preferences.FocusNameSize) { KeepNameSize = size => _host.Window.Change(p => p with { FocusNameSize = size }) };
+        Focus = new NextMultiboxFocus(_instance, _name, _host.Window, _host.Window.Preferences.FocusNameSize, _host.Window.Preferences.FocusHidesInterface)
+        {
+            KeepNameSize = size => _host.Window.Change(p => p with { FocusNameSize = size }),
+            KeepHidesInterface = on => _host.Window.Change(p => p with { FocusHidesInterface = on }),
+        };
     }
 
     /// <summary>The launch of a group in this client; null: there is none in this program.</summary>
@@ -248,6 +268,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
     {
         _markers.Step();
         _tracked.Step();
+        _locks.Step();
+        _savedRoutes.Step();
+        _avoided.Step();
+        _radio.Step();
         _keys.Step();
         if (Things is not { } things)
         {
@@ -257,7 +281,12 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         }
 
         _displayFile.Step();
-        if (_game.Step()) EnbTextStyleManager.Instance?.ReadFontOptions();
+        if (_game.Step())
+        {
+            EnbTextStyleManager.Instance?.ReadFontOptions();
+            things.Client.TakeChatColours();
+        }
+
         _choices.Step();
         _quality.Step();
         if (_tabs.Step()) things.Modern?.Chat.Reload();
@@ -361,6 +390,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         _displayFile.Finish(Left());
         _markers.Finish(Left());
         _tracked.Finish(Left());
+        _locks.Finish(Left());
+        _savedRoutes.Finish(Left());
+        _avoided.Finish(Left());
+        _radio.Finish(Left());
         _character.Finish(Left());
         _multibox.Finish(Left());
         _keys.Finish(Left());
@@ -378,6 +411,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         Leave();
         _markers.Step();
         _tracked.Step();
+        _locks.Step();
+        _savedRoutes.Step();
+        _avoided.Step();
+        _radio.Step();
         _game.Leave();
         _game.Dispose();
         if (ReferenceEquals(EnbControlKeysManager.Own, _keys)) EnbControlKeysManager.Own = null;
@@ -417,6 +454,8 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("LocalStation", true) => (p.ModernLocalStationWidth, p.ModernLocalStationRows),
             ("Wiki", false) => (p.ModernWikiX, p.ModernWikiY),
             ("Database", false) => (p.ModernDatabaseX, p.ModernDatabaseY),
+            ("WikiTab", false) => (p.ModernWikiTabX, p.ModernWikiTabY),
+            ("DatabaseTab", false) => (p.ModernDatabaseTabX, p.ModernDatabaseTabY),
             ("Database", true) => (p.ModernDatabaseWidth, p.ModernDatabaseHeight),
             ("Page", false) => (p.ModernPageX, p.ModernPageY),
             ("Wiki", true) => (p.ModernWikiWidth, p.ModernWikiHeight),
@@ -444,6 +483,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("Items", true) => (p.ModernItemsWidth, p.ModernItemsHeight),
             ("WaypointArrow", false) => (p.WaypointArrowX, p.WaypointArrowY),
             ("MissionTracker", false) => (p.MissionTrackerX, p.MissionTrackerY),
+            ("Clock", false) => (p.ClockX, p.ClockY),
+            ("Stopwatch", false) => (p.StopwatchX, p.StopwatchY),
+            ("Clock", true) => (p.ClockSize, p.ClockSize),
+            ("Stopwatch", true) => (p.StopwatchSize, p.StopwatchSize),
             _ => (null, null),
         };
 
@@ -461,6 +504,8 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("LocalStation", true) => p with { ModernLocalStationWidth = x, ModernLocalStationRows = y },
             ("Wiki", false) => p with { ModernWikiX = x, ModernWikiY = y },
             ("Database", false) => p with { ModernDatabaseX = x, ModernDatabaseY = y },
+            ("WikiTab", false) => p with { ModernWikiTabX = x, ModernWikiTabY = y },
+            ("DatabaseTab", false) => p with { ModernDatabaseTabX = x, ModernDatabaseTabY = y },
             ("Database", true) => p with { ModernDatabaseWidth = x, ModernDatabaseHeight = y },
             ("Page", false) => p with { ModernPageX = x, ModernPageY = y },
             ("Wiki", true) => p with { ModernWikiWidth = x, ModernWikiHeight = y },
@@ -488,6 +533,10 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
             ("Items", true) => p with { ModernItemsWidth = x, ModernItemsHeight = y },
             ("WaypointArrow", false) => p with { WaypointArrowX = x, WaypointArrowY = y },
             ("MissionTracker", false) => p with { MissionTrackerX = x, MissionTrackerY = y },
+            ("Clock", false) => p with { ClockX = x, ClockY = y },
+            ("Stopwatch", false) => p with { StopwatchX = x, StopwatchY = y },
+            ("Clock", true) => p with { ClockSize = x },
+            ("Stopwatch", true) => p with { StopwatchSize = x },
             _ => p, // it is where it opens: EnbOwnThingsTests names those that have no place
         };
 
@@ -525,6 +574,12 @@ internal sealed class EnbHostOwnThings : IEnbHostFeature, IEnbOwnCommands, IEnbO
         {
             get => (EnbStartupPreferences.Solid(Now.ModernGalaxySeeThrough, Now.ModernGalaxySolid), Now.ModernGalaxySchematic);
             set => window.Change(p => p with { ModernGalaxySeeThrough = value.Solid < 1, ModernGalaxySolid = value.Solid, ModernGalaxySchematic = value.IsFlat });
+        }
+
+        public Dictionary<string, double>? Grounds
+        {
+            get => Now.ModernBackgrounds;
+            set => window.Change(p => p with { ModernBackgrounds = value });
         }
 
         public double? TalkText

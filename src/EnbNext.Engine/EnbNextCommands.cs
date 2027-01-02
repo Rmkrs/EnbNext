@@ -43,14 +43,19 @@ internal sealed class EnbNextFrameRate
     }
 }
 
-/// <summary>The counter of frames in the title of the window (with the Modern UI "/fps" puts it there, without it the original shows its own on the picture). When the interface is changed over while one of them is shown, the other takes its place, so that
+/// <summary>The counter of frames in the title of the window (with the Modern UI "/fps" puts it there, without it the original shows its own on the picture), or on the picture while the window has no title bar (<see cref="OnPicture"/>). When the interface is changed over while one of them is shown, the other takes its place, so that
 /// "/fps" can always switch off what is seen. The host calls <see cref="Step"/> once a frame; while no counter is shown that makes nothing.</summary>
-public sealed class EnbNextFrameTitle(EnbSClient client, Func<bool> isModern, Func<string> windowTitle, Action<string> setTitle)
+public sealed class EnbNextFrameTitle(EnbSClient client, Func<bool> isModern, Func<string> windowTitle, Action<string> setTitle, Func<bool>? hasTitle = null)
 {
     private readonly FrameTitleAverage _average = new();
+    private bool _bare;
+    private double _milliseconds;
 
     public Func<bool> IsModern { get; } = isModern;
     public bool IsShown { get; private set; }
+
+    /// <summary>What stands on the picture (<see cref="EnbOwnFrameRate"/>): the last half second, the same object until the next; null: nothing.</summary>
+    internal string? OnPicture { get; private set; }
 
     public void Toggle() => Show(!IsShown);
 
@@ -58,10 +63,11 @@ public sealed class EnbNextFrameTitle(EnbSClient client, Func<bool> isModern, Fu
     {
         IsShown = on;
         _average.Reset();
-        if (!on) setTitle(windowTitle());
+        if (!on && !_bare) setTitle(windowTitle());
+        (OnPicture, _milliseconds, _bare) = (null, 0, false);
     }
 
-    /// <summary>The start of a frame, by the clock of <see cref="System.Diagnostics.Stopwatch"/>; the title is written twice a second.</summary>
+    /// <summary>The start of a frame, by the clock of <see cref="System.Diagnostics.Stopwatch"/>; the counter is written twice a second.</summary>
     public void Step(long timestamp)
     {
         if (IsShown != IsModern() && (IsShown || client.Byte1155))
@@ -71,7 +77,17 @@ public sealed class EnbNextFrameTitle(EnbSClient client, Func<bool> isModern, Fu
             client.DebugPage14EC = modern ? 0 : 1;
             Show(modern);
         }
-        if (IsShown && _average.Add(timestamp, out double milliseconds))
-            setTitle(string.Create(CultureInfo.InvariantCulture, $"{windowTitle()} — {1000 / milliseconds:F1} FPS | {milliseconds:F2} ms"));
+        if (!IsShown) return;
+        bool bare = hasTitle?.Invoke() == false, moves = bare != _bare;
+        if (moves)
+        {
+            (_bare, OnPicture) = (bare, null);
+            if (bare) setTitle(windowTitle());
+        }
+
+        if (_average.Add(timestamp, out double milliseconds)) _milliseconds = milliseconds;
+        else if (!moves || _milliseconds == 0) return;
+        if (bare) OnPicture = string.Create(CultureInfo.InvariantCulture, $"{1000 / _milliseconds:F0} FPS | {_milliseconds:F2} ms");
+        else setTitle(string.Create(CultureInfo.InvariantCulture, $"{windowTitle()} — {1000 / _milliseconds:F1} FPS | {_milliseconds:F2} ms"));
     }
 }

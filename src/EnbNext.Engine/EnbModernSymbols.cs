@@ -208,6 +208,10 @@ internal static class EnbModernSymbols
                 return [Fill(4.5f, 5, 14.5f, 12, 4.5f, 19), Fill(15.5f, 5, 19, 5, 19, 19, 15.5f, 19)];
             case "previous": // Previous: a bar and a triangle pointing left.
                 return [Fill(19.5f, 5, 9.5f, 12, 19.5f, 19), Fill(5, 5, 8.5f, 5, 8.5f, 19, 5, 19)];
+            case "reset": // Anew: a ring that is open, with an arrow at its end.
+                return [Arc(12, 12.8f, 7.6f, -38, 215, 2.2f), Fill(11.2f, 3, 19.2f, 3.2f, 15, 10.4f)];
+            case "lock": // A padlock: its body and the shackle.
+                return [Fill(4.5f, 11, 19.5f, 11, 19.5f, 21.5f, 4.5f, 21.5f), Path(2.6f, false, 7.5f, 11.5f, 7.5f, 7.5f, 9, 4.5f, 12, 3.3f, 15, 4.5f, 16.5f, 7.5f, 16.5f, 11.5f)];
             case "submenu": // The arrow of a menu entry that opens another menu.
                 return [Path(2.2f, false, 9, 6, 15, 12, 9, 18)];
             case "back": // The same arrow, pointing left (a slider's step down).

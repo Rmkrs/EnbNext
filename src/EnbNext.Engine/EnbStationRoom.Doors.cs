@@ -225,6 +225,7 @@ public sealed unsafe partial class EnbStationRoom
             Tell(4);
             SendRoomChange(to, RoomAC);
             ViewB0.Walk1EC = (Key214, Key215, Key216, Key217, Byte1B3);
+            OwnWalk?.KeepKeys();
             ViewB0.ChangeRoom(to);
             StandStill();
             Byte21C = true;

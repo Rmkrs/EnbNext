@@ -129,7 +129,7 @@ public sealed unsafe class EnbStationPictureTests : IDisposable
             view.Render(true);
             if (time != 0) rate = (float)(1f / (float)(time * 0.001f)) * 0.1f + (float)(rate * 0.9f);
             Assert.Equal(rate, view.Rate1C8);
-            Assert.Equal([$"FPS = {Math.Round(rate, MidpointRounding.ToEven),4}\n-26214400 bytes free (AGP + Video)\n|FFFFFFFF", $"PB=39679 SB={client.Graphics.StarBudget} LB=39678 LOD=7\n|FFFF0000", "drawn", "empty"], texts.Log);
+            Assert.Equal([$"FPS = {Math.Round(rate, MidpointRounding.ToEven),4}\n|FFFFFFFF", $"PB=39679 SB={client.Graphics.StarBudget} LB=39678 LOD=7\n|FFFF0000", "drawn", "empty"], texts.Log);
             texts.Log.Clear();
         }
 

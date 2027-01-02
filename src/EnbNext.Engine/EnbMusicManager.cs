@@ -87,6 +87,7 @@ public sealed unsafe partial class EnbMusicManager
             EnbMusicCategory.Clear(Category(i));
         }
         StopAlone();
+        StopStation();
         _ini.Dispose();
         _ini = default;
         for (int i = 0; i < Types; i++)
@@ -269,7 +270,7 @@ public sealed unsafe partial class EnbMusicManager
     public void Update(EnbMusicType kind, int level, int race, int starbaseRace)
     {
         int type = (int)kind is >= 0 and < Types ? (int)kind : -1;
-        if (_own is { } own && HoldsAlone(own)) return;
+        if (_own is { } own && (PlaysStation(own) || HoldsAlone(own))) return;
         if (_s->Alone != null)
         {
             if (_s->Alone->Vt->IsPlaying(_s->Alone)) return;
@@ -345,7 +346,7 @@ public sealed unsafe partial class EnbMusicManager
     public void PlayAlone(int number)
     {
         StopAlone();
-        if (number < 0 || _ini.IsNull) return;
+        if (number < 0 || _ini.IsNull || _own?.Station is not null) return;
         byte[] section = System.Text.Encoding.ASCII.GetBytes($"MusicTheme-{number:000}");
         if (_ini.FindSection(section) == null) return;
         Span<byte> name = stackalloc byte[0x20];

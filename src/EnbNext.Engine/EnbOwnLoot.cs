@@ -9,11 +9,11 @@ namespace EnbNext.Engine;
 /// <summary>What another client of the player mines, for the window of the one that leads: its name, the asteroid, and what is in its window. The same one as long as nothing of it is new.</summary>
 internal sealed record EnbOwnFarHarvest(string Pilot, uint Target, EnbOwnFarItem[] Items);
 
-/// <summary>One thing in it; <paramref name="Icon"/>: the number of its icon in basset.ini, -1 none.</summary>
-internal readonly record struct EnbOwnFarItem(int Slot, int Id, string Name, int Category, int Subcategory, int Type, int Level, int Icon, int Count);
+/// <summary>One thing in it; <paramref name="Icon"/>: the number of its icon in basset.ini, -1 none; <paramref name="Fits"/>: it goes into the hold there.</summary>
+internal readonly record struct EnbOwnFarItem(int Slot, int Id, string Name, int Category, int Subcategory, int Type, int Level, int Icon, int Count, bool Fits = true);
 
-/// <summary>One of them that knows an asteroid this client looks at: his button "Prospect" as his scanner has it (0: none; its low bits: not now), the level and what is in it.</summary>
-internal sealed record EnbOwnFarPilot(Guid Client, string Name, uint Verb, int Level, string[] Contents);
+/// <summary>One of them that knows an asteroid this client looks at: his button "Prospect" as his scanner has it (0: none; its low bits: not now), the level and what is in it; and whether something of that goes into his hold, null: he does not say.</summary>
+internal sealed record EnbOwnFarPilot(Guid Client, string Name, uint Verb, int Level, string[] Contents, bool? HasRoom = null);
 
 /// <summary>What the Modern UI knows of the player's other clients (NextMultibox): for the window of the loot, the frame of the target (<see cref="EnbOwnTarget"/>) and that of the group (<see cref="EnbOwnGroup"/>).</summary>
 internal interface IEnbOwnFarHarvests
@@ -23,10 +23,15 @@ internal interface IEnbOwnFarHarvests
     void Take(EnbOwnFarHarvest harvest, int slot);
     void Close(EnbOwnFarHarvest harvest);
 
-    /// <summary>Those that know that asteroid, by name. The same array as long as nothing of it is new.</summary>
+    /// <summary>One of them still has that asteroid for himself: the server has not closed his window.</summary>
+    bool IsHeld(uint target) => false;
+
+    /// <summary>Those that know that asteroid, the best at mining first, and behind them those whose hold is full. The same array as long as nothing of it is new.</summary>
     EnbOwnFarPilot[] At(uint target);
     /// <summary>He presses his own button "Prospect" for it.</summary>
     void Prospect(EnbOwnFarPilot pilot, uint target);
+    /// <summary>The same, but for one who has the window open by now: that stays.</summary>
+    void ProspectAgain(EnbOwnFarPilot pilot, uint target) => Prospect(pilot, target);
     /// <summary>The reactor of that member of the group in whole percent; null: he is none of them, or does not share it.</summary>
     int? ReactorOf(uint avatar);
 }
@@ -134,13 +139,13 @@ internal sealed unsafe class EnbOwnLoot(EnbOwnDesk desk, Func<EnbOwnFinds> find,
             rows = _rows.Rows;
         }
         string heading = (mines ? "Harvest" : "Loot") + (_name.Length > 0 ? ": " + _name : "");
-        double grid = Columns * slot + (Columns - 1) * gap, content = Math.Round(Math.Clamp(Measure(heading, title) + row + gap, grid, grid * (far is null ? 1.7 : 1.9)));
+        double grid = Columns * slot + (Columns - 1) * gap, content = Math.Round(Math.Clamp(Measure(heading, title) + row + GearRoom(row) + gap, grid, grid * (far is null ? 1.7 : 1.9)));
         bool all = far is null && _state.Offers;
         double width = content + pad * 2, height = pad + row + gap * 2 + rows * slot + (rows - 1) * gap + (all ? gap * 2 + button : 0) + pad;
         var at = PlaceAt(width, height, Desk.Size.Width * .5 + 160 * u, Desk.Size.Height * .32);
         Frame(EnbOwnFrameKind.Window, at, Body);
         double x = at.X + pad, y = at.Y + pad;
-        Text(Cut(heading, content - row - gap, title), new(x, y, content - row - gap, row), Title, title);
+        Text(Cut(heading, content - row - GearRoom(row) - gap, title), new(x, y, content - row - GearRoom(row) - gap, row), Title, title);
         _cross = far is not null ? "Stop harvesting (" + far.Pilot + ")" : mines ? "Stop harvesting" : "Close";
         Cross(new(at.X + width - pad - row, y, row, row), 1, _cross);
         y += row + gap * 2;

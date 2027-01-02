@@ -176,6 +176,9 @@ public abstract class EnbUiView : EnbView, IEnbGadgetView, IEnbClientViewBase
     /// <summary>Not in the original client: a picture of the client's alone, while the player waits; Next's windows rest (<see cref="IEnbOwnWindow.Rests"/>).</summary>
     public virtual bool IsWaiting => false;
 
+    /// <summary>Not in the original client: what lies over what always stands on the screen and under the windows; <see cref="EnbOwnInterface"/> asks for it once in a picture.</summary>
+    internal virtual void DrawUnderWindows() { }
+
     /// <summary>vt+0xC UIViewClass::Render 0065B330(clear the screen) (RET 4; raw): both scenes with their cameras; 0. The profiler's scope (00B8C5EC) is not ported.</summary>
     public override int Render(bool flag)
     {

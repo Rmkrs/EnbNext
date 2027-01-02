@@ -90,6 +90,7 @@ public sealed unsafe class EnbNextOutgoingComparisonTests : IDisposable
     [Fact]
     public void ActionsAndItemsAreTheSame()
     {
+        Client.ActiveView1350 = Client.CockpitView135C = new EnbPacketTestClient.Cockpit(); // in space the vault is only looked at
         // The action is a signed byte in retail's constructor and a number in Next's writer: alike for all there are (0 to 0x1E).
         Same(0x2C, () => { var (a, t, v) = (_random.Next(0x20), Number(), Number()); Window.SendPlayerAction(a, t, (int)v); });
         Same(0x2D, () => { var (a, n, v) = (_random.Next(0x20), Name(), Number()); Give(n, p => Window.SendPlayerActionByName(a, p, (int)v)); });

@@ -31,18 +31,18 @@ public sealed class Net7AssetDirectAuditTestsAsset05
             Assert.DoesNotContain(legacyLocalCompatibility, production, StringComparison.OrdinalIgnoreCase);
         }
 
-        // One file may speak TLS, and only as a client: the ticket of the login, which is encrypted as retail's own
-        // client gets it. It takes no certificate by a rule of its own.
-        const string ticket = "src/EnbNext.Net7/Retail/EnbSecureTicketFetch.cs";
+        // Two files may speak TLS, and only as a client: the ticket of the login, which is encrypted as retail's own
+        // client gets it, and the radio of the music player. They take no certificate by a rule of their own.
+        const string ticket = "src/EnbNext.Net7/Retail/EnbSecureTicketFetch.cs", radio = "src/EnbNext.App/NextRadio.cs";
         string[] secure = Directory.EnumerateFiles(Path.Combine(FindRepoRoot(), "src"), "*.cs", SearchOption.AllDirectories)
             .Where(path => !path.Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj"))
             .Where(path => File.ReadAllText(path) is var text && (text.Contains("SslStream", StringComparison.OrdinalIgnoreCase)
                 || text.Contains("TrustForTests", StringComparison.Ordinal)))
             .Select(path => Path.GetRelativePath(FindRepoRoot(), path).Replace('\\', '/'))
             .ToArray();
-        Assert.Equal([ticket], secure);
+        Assert.Equal([radio, ticket], secure.Order(StringComparer.Ordinal));
         foreach (string accepts in new[] { "AuthenticateAsServer", "CertificateValidation", "ValidationCallback", "ChainPolicy", "TrustForTests =", "AllowNameMismatch", "ServicePointManager" })
-            Assert.DoesNotContain(accepts, Source(ticket), StringComparison.OrdinalIgnoreCase);
+            foreach (string file in secure) Assert.DoesNotContain(accepts, Source(file), StringComparison.OrdinalIgnoreCase);
 
         string repo = FindRepoRoot();
         string[] legacyCertificateArtifacts = Directory

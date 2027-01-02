@@ -443,7 +443,13 @@ internal sealed class EnbHostWindow(IEnbDisplayWindow window, EnbStartupPreferen
 
     /// <summary>Pixels for one unit of the interface.</summary>
     public double Scale => window.Scale;
+    /// <summary>The same as far as the player chose it; 1 when it is the screen's, or that of a small picture.</summary>
+    internal double ChosenScale => !_isThumbnail && Preferences.UiScale is >= 1 and <= 2 and { } scale ? scale : 1;
+    private bool _isThumbnail;
     public void SetTitle(string title) => window.SetTitle(title);
+
+    /// <summary>The player sees a title bar: not in full screen, and not at a place of focus mode.</summary>
+    internal bool HasTitle => !InFocusMode && window.State != EnbWindowState.FullScreen;
 
     /// <summary>The scale of the interface, 1 to 2, or null for the screen's. False: the interface has no room in this window then.</summary>
     internal bool SetUiScale(double? scale)
@@ -466,13 +472,20 @@ internal sealed class EnbHostWindow(IEnbDisplayWindow window, EnbStartupPreferen
 
     internal void Commit() => _trial = null;
 
-    /// <summary>Everything as it was at <see cref="Begin"/>.</summary>
+    // What can be chosen on the pages that begin a trial, as it was; the rest as it is now.
+    private static EnbStartupPreferences Back(EnbStartupPreferences was, EnbStartupPreferences now) => Lay(was, now) with
+    {
+        TexturePack = was.TexturePack, TextureOverrides = was.TextureOverrides, GraphicsAdapter = was.GraphicsAdapter, EnhancedGraphics = was.EnhancedGraphics,
+        FpsCap = was.FpsCap, GameplayFps = was.GameplayFps, BackgroundFpsCap = was.BackgroundFpsCap, BackgroundGameplayFps = was.BackgroundGameplayFps,
+    };
+
+    /// <summary>What was on trial is as it was at <see cref="Begin"/>.</summary>
     internal void Cancel()
     {
         if (_trial is not { } trial) return;
         _trial = null;
         (_system, _own) = (trial.System, trial.Own);
-        Use(trial.Before, trial.State);
+        Use(Back(trial.Before, Preferences), trial.State);
     }
 
     /// <summary>Other choices, with their own place and size: a character that has some of its own, or the way back from it.</summary>
@@ -561,6 +574,7 @@ internal sealed class EnbHostWindow(IEnbDisplayWindow window, EnbStartupPreferen
         }
 
         // A small picture has the whole interface: 640 x 480 units in it.
+        _isThumbnail = isThumbnail;
         window.ThumbnailScale = isThumbnail ? Math.Min(1, Math.Min(area.Width * window.Density / 640, area.Height * window.Density / 480)) : null;
         window.RefreshSize();
         window.Place(area.X, area.Y, area.Width, area.Height);
@@ -571,6 +585,7 @@ internal sealed class EnbHostWindow(IEnbDisplayWindow window, EnbStartupPreferen
     {
         if (_beforeFocus is not { } state) return;
         _beforeFocus = null;
+        _isThumbnail = false;
         window.ThumbnailScale = null;
         Applying(() => window.Frame(true));
         Use(Preferences, state);
@@ -585,4 +600,19 @@ internal sealed class EnbStartupPreferencesFile(string path, Action<string> log)
 {
     internal static string DefaultPath => Environment.GetEnvironmentVariable("ENBNEXT_STARTUP_PREFERENCES")
         ?? EnbNext.Installation.EnbOwnPlaces.Of("startup.json");
+
+    private readonly string _histories = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "modern-chat");
+
+    // With "Keep chat history" off the kept lines are deleted, and they are there only when it was on: so without the file it is on where there are some.
+    protected override EnbStartupPreferences Without()
+    {
+        var nothing = base.Without();
+        try
+        {
+            return Directory.Exists(_histories) && Directory.EnumerateFiles(_histories, "*.history.jsonl").Any() ? nothing with { QualityOfLife = new(ChatKeepHistory: true) } : nothing;
+        }
+        catch (Exception fault) when (EnbNext.Installation.EnbDisk.IsOfTheDisk(fault)) { return nothing; }
+    }
+
+    protected override EnbStartupPreferences Filled => new() { QualityOfLife = new(), EnhancedGraphics = EnbNext.Rendering.EnbEnhancedGraphicsOptions.Default, DiscordPresence = new() };
 }

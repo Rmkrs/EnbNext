@@ -4,6 +4,7 @@
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -27,6 +28,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -39,6 +41,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -65,7 +70,7 @@
 - ["mode 4"]
 - []
 > "can begin"
-  =6
+  =7
   picture 1x1 #6ed280cc99e3 323.444,277.444 280.889x21
   picture 35x19 #680cbb5b2bff 326,280 35x19
   picture 1x1 #f8de494d620f 323.444,298.444 280.889x21
@@ -92,6 +97,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27
   picture 76x19 #9262aab99750 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 280.889x21 None "Alloy\nClick to choose it"
   place 2/1 323.444,298.444 280.889x21 None "Bronze\nClick to choose it"
@@ -106,6 +112,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -143,6 +152,7 @@
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 60x21 #9d06212561d5 258,217 60x21
   picture 45x19 #569a1e203fdb 266,219 45x19
@@ -173,6 +183,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -187,6 +198,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -218,7 +232,7 @@
 - ["mode 1"]
 - []
 > "one has no name"
-  =11
+  =12
   icon "im_0.tga" 267,272 21.444x21.444
   picture 179x19 #e5e73ddcdda5 291,274 179x19
   frame Info 632,216.556 389.889x462 by 0.889
@@ -242,6 +256,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -257,6 +272,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -296,6 +314,7 @@
   EnbOwnAnalysing 102,63 435x322.5
   frame Window 102,63 435x322.5 by 0.75
   picture 49x18 #a8240894492e 106,71 49x18
+  picture 13x13 #74dcbaa1d713 496,73 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 512,70 18x18
   frame Info 109.5,93 420x285 by 0.75
   picture 24x15 #269b65515834 116,98 24x15
@@ -323,6 +342,7 @@
   picture 198x22 #dd3d85d66f55 322,348 198x22
   picture 51x17 #f49f2ad90c21 396,352 51x17
   place -1/0 102,63 435x322.5 None
+  place -8/0 493.5,70.5 18x18 None "Window settings"
   place -2/0 511.5,70.5 18x18 None "Close"
   place 1/0 118,114 48x48 None
   place 1/131072 472,114 48x48 None
@@ -336,6 +356,9 @@
   place 3/6 322,348 198x22 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 102, Y 63, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 493.5, Y 70.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 511.5, Y 70.5, Width 18, Height 18)
 - "Close"
@@ -364,15 +387,18 @@
 - ["mode 2"]
 - []
 > "step 0: chances"
-  =18
+  =19
   picture 35x17 #eed36699f19b 284,239 35x17
   =3
   picture 25x17 #e331c7db16cc 294,257 25x17
   =1
   picture 25x17 #775cff516649 498,257 25x17
-  =16
+  =17
 - "mterm/frame"
 - EnbUiRect(X 102, Y 63, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 493.5, Y 70.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 511.5, Y 70.5, Width 18, Height 18)
 - "Close"
@@ -401,9 +427,12 @@
 - ["mode 2"]
 - []
 > "step 1: back"
-  =41
+  =43
 - "mterm/frame"
 - EnbUiRect(X 102, Y 63, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 493.5, Y 70.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 511.5, Y 70.5, Width 18, Height 18)
 - "Close"
@@ -415,17 +444,8 @@
 - EnbUiRect(X 118, Y 186, Width 39, Height 39)
 - "a text of 16 #577d85a19d52"
 - EnbUiRect(X 164, Y 186, Width 39, Height 39)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 208, Y 186, Width 39, Height 39)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 254, Y 186, Width 39, Height 39)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 298, Y 186, Width 39, Height 39)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 344, Y 186, Width 39, Height 39)
-- "terminal/go"
 > "step 2: a thing"
-  =8
+  =9
   icon "icon_grey.tga" 118,114 48x48
   icon "" 119,116 46x44
   picture 16x17 #3b650362243b 134,111 16x17
@@ -469,6 +489,7 @@
   picture 198x22 #dd3d85d66f55 322,348 198x22
   picture 51x17 #f49f2ad90c21 396,352 51x17
   place -1/0 102,63 435x322.5 None
+  place -8/0 493.5,70.5 18x18 None "Window settings"
   place -2/0 511.5,70.5 18x18 None "Close"
   place 1/0 118,114 48x48 None
   place 1/131072 472,114 48x48 None
@@ -480,71 +501,72 @@
   place 1/65541 344,186 39x39 None
   place 3/5 118,348 198x22 None "Begin Analyze/Dismantle"
   place 3/6 322,348 198x22 None "Inventory"
-* "step 3: a thing" 54 #109e865ca788
-* "step 4: a thing" 51 #4a0c144b790e
-* "step 5: a thing" 53 #23a5de967191
-* "step 6: a thing" 56 #bcfd03cb4de6
-* "step 7: back" 56 #bcfd03cb4de6
-* "step 8: slot" 60 #6d3dec7dec85
-* "step 9: chances" 60 #645f0bd44fc5
-* "step 10: slot" 58 #53b5cae5256f
-* "step 11: a thing" 63 #7ff5a8420744
-* "step 12: slot" 66 #f76098019474
-* "step 13: back" 59 #16841c884a1c
-* "step 14: slot" 63 #9cf13f85501f
-* "step 15: go" 59 #16841c884a1c
-* "step 16: slot" 66 #f76098019474
-* "step 17: failure" 66 #f76098019474
-* "step 18: chances" 66 #f3e2083ed9a7
-* "step 19: go" 59 #2d7f887206e0
-* "step 20: slot" 66 #f3e2083ed9a7
-* "step 21: go" 59 #2d7f887206e0
-* "step 22: slot" 63 #044c5b4fee02
-* "step 23: a thing" 51 #db9fb9383320
-* "step 24: a thing" 56 #2588ccc1161c
-* "step 25: go" 53 #6bb72269f871
-* "step 26: slot" 55 #168be8ead2c7
-* "step 27: slot" 55 #168be8ead2c7
-* "step 28: answer" 55 #039f90585ee0
-* "step 29: slot" 57 #797d7d58efe4
-* "step 30: time" 56 #b9324ce564a6
-* "step 31: back" 52 #797df15177d9
-* "step 32: go" 52 #797df15177d9
-* "step 33: go" 52 #797df15177d9
-* "step 34: go" 52 #797df15177d9
-* "step 35: failure" 52 #797df15177d9
-* "step 36: chances" 52 #0ef3f7176bc2
-* "step 37: slot" 54 #6b503950c3a6
-* "step 38: go" 52 #0ef3f7176bc2
-* "step 39: slot" 61 #abfb68de6606
-* "step 40: back" 52 #0ef3f7176bc2
-* "step 41: a thing" 59 #2aeafa89ed2c
-* "step 42: slot" 63 #34958ae7a318
-* "step 43: back" 59 #2aeafa89ed2c
-* "step 44: a thing" 52 #4fd8d8e65911
-* "step 45: back" 52 #4fd8d8e65911
-* "step 46: failure" 53 #215438bc65f4
-* "step 47: a thing" 51 #7348f70459cb
-* "step 48: chances" 51 #0b46fa242fad
-* "step 49: chances" 51 #448e28a4893d
-* "step 50: a thing" 53 #8e26acec32ef
-* "step 51: a thing" 55 #4abb73661732
-* "step 52: a thing" 53 #e52b8c5ec868
-* "step 53: back" 53 #e52b8c5ec868
-* "step 54: slot" 55 #b737bb7edb17
-* "step 55: a thing" 57 #2991b351f6a0
-* "step 56: a thing" 58 #1092eaf1e186
-* "step 57: chances" 58 #c8e39c795600
-* "step 58: back" 54 #0f39d43f1e77
-* "step 59: back" 54 #0f39d43f1e77
-* "damaged" 54 #5d3681395cf4
-* "once more" 53 #3589a5f17629
-- 1847 more #0911acb465b9
+* "step 3: a thing" 56 #99dda83cc07a
+* "step 4: a thing" 53 #81dfa360ddb3
+* "step 5: a thing" 55 #139bba89be22
+* "step 6: a thing" 58 #0579949fbea0
+* "step 7: back" 58 #0579949fbea0
+* "step 8: slot" 62 #0ae55a7c85e0
+* "step 9: chances" 62 #27d6f5beb41e
+* "step 10: slot" 60 #682cd1c36392
+* "step 11: a thing" 65 #4e1be7bc50d4
+* "step 12: slot" 68 #647065db793e
+* "step 13: back" 61 #e57a8f14a792
+* "step 14: slot" 65 #c87a20ce94e5
+* "step 15: go" 61 #e57a8f14a792
+* "step 16: slot" 68 #647065db793e
+* "step 17: failure" 68 #647065db793e
+* "step 18: chances" 68 #a212ada69c87
+* "step 19: go" 61 #bc0d0f5535f5
+* "step 20: slot" 68 #a212ada69c87
+* "step 21: go" 61 #bc0d0f5535f5
+* "step 22: slot" 65 #3583ac2678e8
+* "step 23: a thing" 53 #ca7b92a341b4
+* "step 24: a thing" 58 #24dbba3ddb16
+* "step 25: go" 55 #430b7b481f99
+* "step 26: slot" 57 #5f69ac62ff22
+* "step 27: slot" 57 #5f69ac62ff22
+* "step 28: answer" 57 #2927fd139c0b
+* "step 29: slot" 59 #08c77052e021
+* "step 30: time" 58 #a1603697bf63
+* "step 31: back" 54 #2ded4a848f32
+* "step 32: go" 54 #2ded4a848f32
+* "step 33: go" 54 #2ded4a848f32
+* "step 34: go" 54 #2ded4a848f32
+* "step 35: failure" 54 #2ded4a848f32
+* "step 36: chances" 54 #5f1085af5404
+* "step 37: slot" 56 #b2a0d8054a69
+* "step 38: go" 54 #5f1085af5404
+* "step 39: slot" 63 #43f4765ce53d
+* "step 40: back" 54 #5f1085af5404
+* "step 41: a thing" 61 #cf3fbc9304fa
+* "step 42: slot" 65 #5bdde2066b67
+* "step 43: back" 61 #cf3fbc9304fa
+* "step 44: a thing" 54 #735a94462669
+* "step 45: back" 54 #735a94462669
+* "step 46: failure" 55 #6c33e8f7b433
+* "step 47: a thing" 53 #b60bc17859f4
+* "step 48: chances" 53 #2b545ac31c2e
+* "step 49: chances" 53 #5b08efc06ca6
+* "step 50: a thing" 55 #2ffbb8375bd9
+* "step 51: a thing" 57 #62c8f8be49df
+* "step 52: a thing" 55 #183a0ffb7c2f
+* "step 53: back" 55 #183a0ffb7c2f
+* "step 54: slot" 57 #106378f9077c
+* "step 55: a thing" 59 #bf7501d5c667
+* "step 56: a thing" 60 #f9b28bee7d58
+* "step 57: chances" 60 #d8a96624a84b
+* "step 58: back" 56 #fdec729ea222
+* "step 59: back" 56 #fdec729ea222
+* "damaged" 56 #c9ff05320621
+* "once more" 55 #72a44cd2ed21
+- 2036 more #477836cb97f4
 --
 > "opened"
   EnbOwnAnalysing 294.4,178.4 435x322.5
   frame Window 294.4,178.4 435x322.5 by 0.75
   picture 60x21 #9e76d89541eb 299.2,187.2 48x16.8
+  picture 16x16 #962d9aacf724 688.8,188.8 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 704,185.6 17.6x17.6
   frame Info 301.9,208.4 420x285 by 0.75
   picture 29x18 #1db8dec7f7a7 308.8,214.4 23.2x14.4
@@ -572,6 +594,7 @@
   picture 248x28 #fa37f4a944ba 515.2,464 198.4x22.4
   picture 62x20 #b7422ee54010 588.8,468 49.6x16
   place -1/0 294.4,178.4 435x322.5 None
+  place -8/0 685.9,185.9 18x18 None "Window settings"
   place -2/0 703.9,185.9 18x18 None "Close"
   place 1/0 311.2,229.6 48x48 None
   place 1/131072 664.8,229.6 48x48 None
@@ -585,6 +608,9 @@
   place 3/6 515.2,464 198.4x22.4 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 294.4, Y 178.4, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 685.9, Y 185.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 703.9, Y 185.9, Width 18, Height 18)
 - "Close"
@@ -613,7 +639,7 @@
 - ["mode 2"]
 - []
 > "step 0: slot"
-  =8
+  =9
   model -309.2,-53.2 38.4x38.4 at 664.8,229.6 48x48 lit
   picture 60x60 #847b7315c04b 664.8,229.6 48x48
   picture 99x20 #3f127847fe2d 365.6,237.6 79.2x16
@@ -637,6 +663,7 @@
   picture 248x28 #fa37f4a944ba 515.2,464 198.4x22.4
   picture 62x20 #b7422ee54010 588.8,468 49.6x16
   place -1/0 294.4,178.4 435x322.5 None
+  place -8/0 685.9,185.9 18x18 None "Window settings"
   place -2/0 703.9,185.9 18x18 None "Close"
   place 1/0 311.2,229.6 48x48 None
   place 1/131072 664.8,229.6 48x48 None
@@ -651,6 +678,9 @@
   mouse on 1/131072 ""
 - "mterm/frame"
 - EnbUiRect(X 294.4, Y 178.4, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 685.9, Y 185.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 703.9, Y 185.9, Width 18, Height 18)
 - "Close"
@@ -683,7 +713,7 @@
 - ["mode 2"]
 - []
 > "step 1: a thing"
-  =8
+  =9
   icon "icon_brown.tga" 311.2,229.6 48x48
   icon "" 312.8,232.8 44.8x41.6 light 0.5
   picture 14x20 #d0aa4dc879fe 329.6,227.2 11.2x16
@@ -718,6 +748,7 @@
   picture 248x28 #fa37f4a944ba 515.2,464 198.4x22.4
   picture 62x20 #b7422ee54010 588.8,468 49.6x16
   place -1/0 294.4,178.4 435x322.5 None
+  place -8/0 685.9,185.9 18x18 None "Window settings"
   place -2/0 703.9,185.9 18x18 None "Close"
   place 1/0 311.2,229.6 48x48 None
   place 1/131072 664.8,229.6 48x48 None
@@ -734,6 +765,9 @@
     ["Description"] "What it is." #E6EDFF
 - "mterm/frame"
 - EnbUiRect(X 294.4, Y 178.4, Width 435, Height 322.5)
+- "?-8"
+- EnbUiRect(X 685.9, Y 185.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 703.9, Y 185.9, Width 18, Height 18)
 - "Close"
@@ -741,17 +775,8 @@
 - EnbUiRect(X 311.2, Y 229.6, Width 48, Height 48)
 - "a text of 17 #eec70e5f4cf2"
 - EnbUiRect(X 664.8, Y 229.6, Width 48, Height 48)
-- "a text of 16 #6102023e028f"
-- EnbUiRect(X 311.2, Y 301.6, Width 39, Height 39)
-- "a text of 16 #577d85a19d52"
-- EnbUiRect(X 356, Y 301.6, Width 39, Height 39)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 400.8, Y 301.6, Width 39, Height 39)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 445.6, Y 301.6, Width 39, Height 39)
-- "a text of 16 #f0f23ad622dd"
 > "step 2: slot"
-  =11
+  =12
   model -309.2,-53.2 38.4x38.4 at 664.8,229.6 48x48
   =3
   picture 57x20 #377f2d350b29 365.6,237.6 45.6x16
@@ -768,173 +793,174 @@
   model -309.2,-53.2 38.4x38.4 at 491.2,301.6 39x39
   model -309.2,-53.2 38.4x38.4 at 536,301.6 39x39 lit
   picture 49x49 #08d56db1402d 536,301.6 39x39
-  =24
+  =25
   mouse on 1/65541 ""
-* "step 3: a thing" 55 #d94dbfaaef89
-* "step 4: a thing" 60 #c2b6b0687a9f
-* "step 5: slot" 60 #836c8dd94a60
-* "step 6: slot" 65 #4f9761c66942
-* "step 7: back" 56 #a2f13945d76a
-* "step 8: back" 56 #a2f13945d76a
-* "step 9: a thing" 56 #25772e977873
-* "step 10: slot" 58 #5d8db4a65ecd
-* "step 11: a thing" 52 #46bd016d3e7a
-* "step 12: slot" 54 #0dffa68773c6
-* "step 13: slot" 52 #46bd016d3e7a
-* "step 14: a thing" 65 #6aa028b41d76
-* "step 15: a thing" 56 #4b7bd5513592
-* "step 16: a thing" 56 #db8789ad6752
-* "step 17: slot" 54 #61d26e0514f5
-* "step 18: failure" 56 #31e89bdcd940
-* "step 19: a thing" 65 #f090d1ca9e61
-* "step 20: a thing" 55 #50671a30a9bd
-* "step 21: back" 53 #ef9dcce82297
-* "step 22: go" 53 #ef9dcce82297
-* "step 23: go" 53 #ef9dcce82297
-* "step 24: a thing" 59 #f3d43812bd34
-* "step 25: slot" 61 #01ec848a2731
-* "step 26: a thing" 56 #8b2c788ecece
-* "step 27: a thing" 66 #e6dcb1cfea27
-* "step 28: chances" 66 #714072899e8d
-* "step 29: back" 62 #7d4d00122b5e
-* "step 30: a thing" 57 #9b6c72b56707
-* "step 31: chances" 57 #ad8deb8e6026
-* "step 32: a thing" 52 #eaf504e2c0a3
-* "step 33: go" 52 #eaf504e2c0a3
-* "step 34: slot" 54 #5dd6c2c3076c
-* "step 35: slot" 56 #1602b65eb539
-* "step 36: slot" 56 #9a4b2b1b372c
-* "step 37: go" 52 #eaf504e2c0a3
-* "step 38: a thing" 57 #a69e7d2cc8b3
-* "step 39: failure" 56 #a3887c8939a3
-* "step 40: a thing" 57 #4cac932f03f6
-* "step 41: a thing" 60 #c98b5e33de99
-* "step 42: a thing" 61 #0f87940abb82
-* "step 43: failure" 62 #49ed900b84bf
-* "step 44: a thing" 56 #8eb9fb59e597
-* "step 45: a thing" 65 #e5e5f839006c
-* "step 46: go" 66 #21cd821b0ebc
-* "step 47: answer" 66 #e3ed166bb1e4
-* "step 48: slot" 70 #f1406e573ceb
-* "step 49: slot" 70 #631633970ace
-* "step 50: slot" 75 #7980fe3a4dcb
-* "step 51: slot" 70 #233ba1d63294
-* "step 52: chances" 70 #47d2772ad110
-* "step 53: slot" 70 #561202b762c7
-* "step 54: slot" 70 #6dea199ef9ad
-* "step 55: slot" 75 #2a4eb5d917a6
-* "step 56: slot" 70 #75650302cb3f
-* "step 57: back" 65 #2c217393d917
-* "step 58: slot" 69 #fbb3bfda58cd
-* "step 59: slot" 69 #3eab599366f1
-* "step 60: slot" 69 #abda30520f83
-* "step 61: slot" 69 #a7cbaae0b3ee
-* "step 62: slot" 74 #aa6e595a455d
-* "step 63: slot" 69 #fbb3bfda58cd
-* "step 64: go" 65 #2c217393d917
-* "step 65: slot" 69 #fbb3bfda58cd
-* "step 66: go" 65 #2c217393d917
-* "step 67: failure" 63 #66e0b2eccb3a
-* "step 68: go" 63 #66e0b2eccb3a
-* "step 69: failure" 65 #2c217393d917
-* "step 70: chances" 65 #fdbb4abc9d1f
-* "step 71: back" 65 #fdbb4abc9d1f
-* "step 72: failure" 63 #49028f26f1a3
-* "step 73: go" 63 #49028f26f1a3
-* "step 74: failure" 65 #fdbb4abc9d1f
-* "step 75: go" 65 #fdbb4abc9d1f
-* "step 76: slot" 74 #2eb9cd905d0d
-* "step 77: a thing" 64 #a8fc4d277115
-* "step 78: a thing" 61 #70c1c08c3aab
-* "step 79: slot" 56 #336a1fc19293
-* "step 80: failure" 55 #aa85609048cb
-* "step 81: a thing" 52 #fb0c8b584944
-* "step 82: slot" 54 #49e7dc45011a
-* "step 83: a thing" 56 #7f8b5f25f372
-* "step 84: back" 54 #f7a0f781aad5
-* "step 85: go" 55 #019ed8a285de
-* "step 86: chances" 55 #a71ab6c730d3
-* "step 87: answer" 55 #abab6c93601d
-* "step 88: back" 54 #5d4d2a3989e9
-* "step 89: slot" 56 #1ea24e3f7955
-* "step 90: chances" 56 #1cb46bae7502
-* "step 91: go" 54 #9c3939c54556
-* "step 92: go" 54 #9c3939c54556
-* "step 93: a thing" 59 #34f74a95f424
-* "step 94: slot" 63 #0e460155163d
-* "step 95: failure" 63 #0e460155163d
-* "step 96: a thing" 60 #ef75f8dc7ee7
-* "step 97: failure" 61 #7a6540a45b60
-* "step 98: a thing" 53 #6c53351b2451
-* "step 99: a thing" 62 #c945695c5221
-* "step 100: back" 58 #cdd12bf6fd93
-* "step 101: slot" 62 #c945695c5221
-* "step 102: back" 58 #cdd12bf6fd93
-* "step 103: slot" 67 #9e9ca8a5ee5b
-* "step 104: slot" 62 #d4cf5f97dd11
-* "step 105: a thing" 57 #6000a41f23b9
-* "step 106: slot" 55 #08bfabbec264
-* "step 107: failure" 53 #a5d9262b2292
-* "step 108: go" 51 #a8070c3bed7c
-* "step 109: failure" 51 #a8070c3bed7c
-* "step 110: back" 51 #a8070c3bed7c
-* "step 111: a thing" 56 #75aa3d2da876
-* "step 112: slot" 60 #3f33280569ce
-* "step 113: go" 56 #75aa3d2da876
-* "step 114: failure" 56 #75aa3d2da876
-* "step 115: slot" 60 #c95e662d5a81
-* "step 116: slot" 60 #27effc3c7775
-* "step 117: failure" 62 #66d6643c141a
-* "step 118: a thing" 57 #f3879688b571
-* "step 119: back" 53 #171964ec835e
-* "step 120: failure" 53 #171964ec835e
-* "step 121: slot" 55 #c1a6b7e1f834
-* "step 122: a thing" 63 #31b97f0c9353
-* "step 123: slot" 60 #353f5e0de4f4
-* "step 124: back" 56 #6dc5fcc0875e
-* "step 125: go" 57 #d47fc75c8eb3
-* "step 126: time" 56 #ceea6b2bf957
-* "step 127: slot" 58 #ef9abc381632
-* "step 128: slot" 58 #ef9abc381632
-* "step 129: slot" 60 #cfa4811dbe03
-* "step 130: slot" 60 #2706af612349
-* "step 131: slot" 60 #d3a3fb5f9120
-* "step 132: chances" 60 #60a89bfd5e21
-* "step 133: answer" 60 #aaa4e3e9cd1f
-* "step 134: a thing" 52 #2080b1e7adcc
-* "step 135: slot" 52 #2080b1e7adcc
-* "step 136: slot" 52 #32473bc021d3
-* "step 137: slot" 52 #d64ebdb30235
-* "step 138: go" 51 #63978f2f2d4c
-* "step 139: answer" 51 #f8d1b8d73d91
-* "step 140: chances" 51 #6e4c28130da6
-* "step 141: slot" 55 #29aecc858ead
-* "step 142: time" 54 #862a23d753a0
-* "step 143: slot" 52 #d4fdb0a7243c
-* "step 144: a thing" 56 #fcf02b4b1e41
-* "step 145: a thing" 57 #294fdbc59f63
-* "step 146: chances" 57 #832885237758
-* "step 147: chances" 57 #6213a0c13b4a
-* "step 148: a thing" 65 #172f1d993ae2
-* "step 149: go" 58 #b0e126ffe55b
-* "step 150: a thing" 52 #dc7f2871ab76
-* "step 151: go" 53 #3b46117421b4
-* "step 152: slot" 57 #7afdbd4239fb
-* "step 153: slot" 57 #7afdbd4239fb
-* "step 154: slot" 62 #4e0f6e409e12
-* "step 155: slot" 62 #4e0f6e409e12
-* "step 156: chances" 62 #f4fc87bcc722
-* "step 157: chances" 62 #df014d2e3685
-* "step 158: slot" 55 #563c714cf21e
-* "step 159: time" 54 #33c41a662f2f
-* "damaged" 51 #ecf45c0e08cb
-* "once more" 50 #5c3a722b0ceb
-- 5039 more #dbf320b2551d
+* "step 3: a thing" 57 #da6236ad1fd5
+* "step 4: a thing" 62 #579b2354030b
+* "step 5: slot" 62 #8693a8f44535
+* "step 6: slot" 67 #af11be6cabc1
+* "step 7: back" 58 #ce7315d346bc
+* "step 8: back" 58 #ce7315d346bc
+* "step 9: a thing" 58 #f88cf776d70c
+* "step 10: slot" 60 #4cb111d220a5
+* "step 11: a thing" 54 #0e7963b85258
+* "step 12: slot" 56 #139cafa30e41
+* "step 13: slot" 54 #0e7963b85258
+* "step 14: a thing" 67 #cfa834e1185c
+* "step 15: a thing" 58 #52665fa4e77a
+* "step 16: a thing" 58 #c94e03338795
+* "step 17: slot" 56 #7012bb8acd64
+* "step 18: failure" 58 #989246f8a35b
+* "step 19: a thing" 67 #39698af35f4f
+* "step 20: a thing" 57 #7d47a4f13dc8
+* "step 21: back" 55 #1b38e250e24e
+* "step 22: go" 55 #1b38e250e24e
+* "step 23: go" 55 #1b38e250e24e
+* "step 24: a thing" 61 #db6a9341e32f
+* "step 25: slot" 63 #e35e85d4a66c
+* "step 26: a thing" 58 #41f40b3ac7c1
+* "step 27: a thing" 68 #b52f9d4d0b79
+* "step 28: chances" 68 #a54e8df816e0
+* "step 29: back" 64 #0a0e71bf5d05
+* "step 30: a thing" 59 #2d5ee783b80c
+* "step 31: chances" 59 #10d8a1ed5af0
+* "step 32: a thing" 54 #ff32c6348078
+* "step 33: go" 54 #ff32c6348078
+* "step 34: slot" 56 #3c873a6cb06f
+* "step 35: slot" 58 #8c35c25842f4
+* "step 36: slot" 58 #6d4d8d628277
+* "step 37: go" 54 #ff32c6348078
+* "step 38: a thing" 59 #dac9b44c7ce7
+* "step 39: failure" 58 #9d4ad173d5dc
+* "step 40: a thing" 59 #eecf6e4be66e
+* "step 41: a thing" 62 #75499024c5dc
+* "step 42: a thing" 63 #f32ff56f828b
+* "step 43: failure" 64 #2622d9c4a694
+* "step 44: a thing" 58 #4c22b51a68c4
+* "step 45: a thing" 67 #2d2bb9fb0320
+* "step 46: go" 68 #fdeed393da41
+* "step 47: answer" 68 #5b80e6a5d2aa
+* "step 48: slot" 72 #55ad6504fe8c
+* "step 49: slot" 72 #e782e6ed5ec3
+* "step 50: slot" 77 #4b834b7ced90
+* "step 51: slot" 72 #38f5db9e95e9
+* "step 52: chances" 72 #ebe0a5c27090
+* "step 53: slot" 72 #9c1dfdf117d6
+* "step 54: slot" 72 #0a7213f63e83
+* "step 55: slot" 77 #5285cf93a642
+* "step 56: slot" 72 #ef4077834aba
+* "step 57: back" 67 #b007b35f336c
+* "step 58: slot" 71 #98294e8d825a
+* "step 59: slot" 71 #b0accf716072
+* "step 60: slot" 71 #21240b617a9e
+* "step 61: slot" 71 #bdf39954ba97
+* "step 62: slot" 76 #fa1af441816d
+* "step 63: slot" 71 #98294e8d825a
+* "step 64: go" 67 #b007b35f336c
+* "step 65: slot" 71 #98294e8d825a
+* "step 66: go" 67 #b007b35f336c
+* "step 67: failure" 65 #e0aadd95d425
+* "step 68: go" 65 #e0aadd95d425
+* "step 69: failure" 67 #b007b35f336c
+* "step 70: chances" 67 #e59b2b2a049b
+* "step 71: back" 67 #e59b2b2a049b
+* "step 72: failure" 65 #75f3b90b4ec6
+* "step 73: go" 65 #75f3b90b4ec6
+* "step 74: failure" 67 #e59b2b2a049b
+* "step 75: go" 67 #e59b2b2a049b
+* "step 76: slot" 76 #b127ac130f16
+* "step 77: a thing" 66 #fe383b017571
+* "step 78: a thing" 63 #9d0e0680b4a8
+* "step 79: slot" 58 #4a62e3384bc0
+* "step 80: failure" 57 #5b86f0b9f255
+* "step 81: a thing" 54 #2da7c6757ad9
+* "step 82: slot" 56 #e0b0f9b3f38c
+* "step 83: a thing" 58 #29b7118eaf74
+* "step 84: back" 56 #0e7c889c20ae
+* "step 85: go" 57 #1e384ede8f2c
+* "step 86: chances" 57 #aa36e4cbb111
+* "step 87: answer" 57 #af09e04d15d6
+* "step 88: back" 56 #fb83123f9efb
+* "step 89: slot" 58 #f80e70034b1d
+* "step 90: chances" 58 #addbaedfc9bd
+* "step 91: go" 56 #f102dee940b4
+* "step 92: go" 56 #f102dee940b4
+* "step 93: a thing" 61 #c91badcec5a2
+* "step 94: slot" 65 #5291eeb2624f
+* "step 95: failure" 65 #5291eeb2624f
+* "step 96: a thing" 62 #8abf733231ba
+* "step 97: failure" 63 #4f7c7a177fe2
+* "step 98: a thing" 55 #cc818f7e5dd1
+* "step 99: a thing" 64 #76d015dc0911
+* "step 100: back" 60 #c2074d635c75
+* "step 101: slot" 64 #76d015dc0911
+* "step 102: back" 60 #c2074d635c75
+* "step 103: slot" 69 #ddd008c7ef4c
+* "step 104: slot" 64 #638e489d2ef3
+* "step 105: a thing" 59 #d5c80eab9fbf
+* "step 106: slot" 57 #0fbb1d6e7808
+* "step 107: failure" 55 #54915dd1f57f
+* "step 108: go" 53 #665a2e9175b4
+* "step 109: failure" 53 #665a2e9175b4
+* "step 110: back" 53 #665a2e9175b4
+* "step 111: a thing" 58 #d723c3e83ea5
+* "step 112: slot" 62 #be64d59965aa
+* "step 113: go" 58 #d723c3e83ea5
+* "step 114: failure" 58 #d723c3e83ea5
+* "step 115: slot" 62 #56dbf0b45932
+* "step 116: slot" 62 #7de4bc357d0a
+* "step 117: failure" 64 #05a275afa978
+* "step 118: a thing" 59 #e5a505bdb417
+* "step 119: back" 55 #8f94a66c0305
+* "step 120: failure" 55 #8f94a66c0305
+* "step 121: slot" 57 #d2d7d2ddd673
+* "step 122: a thing" 65 #23c504ffc6b9
+* "step 123: slot" 62 #602608cd9482
+* "step 124: back" 58 #f7684ca3035d
+* "step 125: go" 59 #0c5bec33709c
+* "step 126: time" 58 #866d5135fee2
+* "step 127: slot" 60 #2e44b08473ce
+* "step 128: slot" 60 #2e44b08473ce
+* "step 129: slot" 62 #95f27f456d7c
+* "step 130: slot" 62 #6c4df04568b0
+* "step 131: slot" 62 #9653c79a9765
+* "step 132: chances" 62 #2e7193bac31f
+* "step 133: answer" 62 #9388ef9f1dac
+* "step 134: a thing" 54 #de303b79fbd5
+* "step 135: slot" 54 #de303b79fbd5
+* "step 136: slot" 54 #3b140b17aeb5
+* "step 137: slot" 54 #4ec0c9856c16
+* "step 138: go" 53 #60bc300fa01d
+* "step 139: answer" 53 #2e97dbd7756b
+* "step 140: chances" 53 #de8f2dd48f83
+* "step 141: slot" 57 #ebd4c8998eda
+* "step 142: time" 56 #3e6465a056d6
+* "step 143: slot" 54 #1e161d696b8d
+* "step 144: a thing" 58 #f3aedf5af213
+* "step 145: a thing" 59 #ad36e830c6e9
+* "step 146: chances" 59 #b899bbba7916
+* "step 147: chances" 59 #590b736fe402
+* "step 148: a thing" 67 #e7c3ca2c7b9b
+* "step 149: go" 60 #d5c8338df96b
+* "step 150: a thing" 54 #5b58cae123aa
+* "step 151: go" 55 #1b53587d61fa
+* "step 152: slot" 59 #e5d5a4911faf
+* "step 153: slot" 59 #e5d5a4911faf
+* "step 154: slot" 64 #738cac48850e
+* "step 155: slot" 64 #738cac48850e
+* "step 156: chances" 64 #33424e98849d
+* "step 157: chances" 64 #40defe57cc04
+* "step 158: slot" 57 #77036292a6c1
+* "step 159: time" 56 #11d1564b025d
+* "damaged" 53 #e73e7cfd12e7
+* "once more" 52 #9e72ef61102a
+- 5528 more #9c9fb8af7e38
 --
 > "opened"
   EnbOwnAnalysing 382,231 515.778x382.444
   frame Window 382,231 515.778x382.444 by 0.889
   picture 57x21 #68f24718408c 388,241 57x21
+  picture 15x15 #bb44b3caf9a3 849,243 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 868,240 21x21
   frame Info 390.889,266.556 498x338 by 0.889
   picture 28x17 #5dc0d5ffb8eb 399,273 28x17
@@ -962,6 +988,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -975,6 +1002,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1003,7 +1033,7 @@
 - ["mode 2"]
 - []
 > "step 0: a thing"
-  =9
+  =10
   icon "icon_blue.tga" 821,291 57x57
   icon "" 823,295 53x49
   picture 10x19 #2192af630f74 844,288 10x19
@@ -1033,6 +1063,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -1046,6 +1077,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1074,9 +1108,12 @@
 - ["mode 2"]
 - ["17 Item may not be dismantled."]
 > "step 1: go"
-  =49
+  =51
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1088,17 +1125,8 @@
 - EnbUiRect(X 402, Y 377, Width 46, Height 46)
 - "a text of 16 #577d85a19d52"
 - EnbUiRect(X 455, Y 377, Width 46, Height 46)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 508, Y 377, Width 46, Height 46)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 561, Y 377, Width 46, Height 46)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 614, Y 377, Width 46, Height 46)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 667, Y 377, Width 46, Height 46)
-- "terminal/go"
 > "step 2: slot"
-  =7
+  =8
   model -309.2,-53.2 38.4x38.4 at 402,291 57x57 lit
   picture 57x57 #789a4918e382 402,291 57x57
   model -309.2,-53.2 38.4x38.4 at 821,291 57x57
@@ -1131,6 +1159,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -1143,172 +1172,173 @@
   place 3/5 402,569 234x27 None "Begin Analyze/Dismantle"
   place 3/6 643,569 234x27 None "Inventory"
   mouse on 1/0 "Drag an item here to analyze or dismantle it"
-* "step 3: slot" 53 #4d73796c7146
-* "step 4: slot" 51 #24f4a1740bcf
-* "step 5: slot" 51 #5b6879205970
-* "step 6: failure" 53 #19d725827ab7
-* "step 7: slot" 53 #a47542fb4fa6
-* "step 8: go" 51 #eae81aba3f2c
-* "step 9: go" 51 #eae81aba3f2c
-* "step 10: chances" 51 #53625fd865ad
-* "step 11: go" 51 #53625fd865ad
-* "step 12: slot" 53 #eacaeb31a0e7
-* "step 13: a thing" 51 #a26d4468ab65
-* "step 14: slot" 51 #7a328cea3716
-* "step 15: a thing" 55 #f2bb37c19b56
-* "step 16: a thing" 56 #798b85c97639
-* "step 17: slot" 56 #1371ac8f9a5e
-* "step 18: go" 53 #77f09d07f5f3
-* "step 19: answer" 53 #c36df96183a2
-* "step 20: slot" 60 #06d63816ddda
-* "step 21: slot" 60 #06d63816ddda
-* "step 22: chances" 60 #40bdea822ff7
-* "step 23: go" 53 #5442e025a4bd
-* "step 24: time" 52 #8b3b8ae73f5f
-* "step 25: failure" 50 #dcd7ad737ab2
-* "step 26: slot" 54 #b38de4fd5960
-* "step 27: a thing" 57 #141ee25910b6
-* "step 28: slot" 59 #c473d0918e36
-* "step 29: slot" 59 #3d6cd13f9419
-* "step 30: chances" 59 #df14ff66da2f
-* "step 31: slot" 59 #5f76412304fe
-* "step 32: a thing" 68 #8fe673c5e004
-* "step 33: go" 64 #1fb0e5af22b5
-* "step 34: slot" 71 #cbbc4e75fedc
-* "step 35: go" 64 #1fb0e5af22b5
-* "step 36: slot" 71 #cbbc4e75fedc
-* "step 37: a thing" 55 #087d95252763
-* "step 38: a thing" 62 #ab66cc6672ff
-* "step 39: a thing" 48 #8fcc29a002f2
-* "step 40: back" 46 #0b5c5a51ee2f
-* "step 41: a thing" 58 #47052e017d7f
-* "step 42: go" 59 #457f86c8f2c2
-* "step 43: slot" 63 #ad00eecd34e8
-* "step 44: slot" 66 #b7030fb49e49
-* "step 45: slot" 61 #621f1fa9a246
-* "step 46: slot" 61 #621f1fa9a246
-* "step 47: answer" 61 #87358981be37
-* "step 48: slot" 63 #ee01e2b528ad
-* "step 49: go" 59 #b197196ed97b
-* "step 50: slot" 66 #b9aeb775139e
-* "step 51: time" 65 #4d4c631d1776
-* "step 52: a thing" 51 #ba5ba953e844
-* "step 53: back" 49 #9fdea978aa97
-* "step 54: a thing" 54 #42b771816c95
-* "step 55: a thing" 57 #6d337ef9a9d1
-* "step 56: chances" 57 #ebd24f00ca23
-* "step 57: a thing" 61 #4466bddffc7c
-* "step 58: a thing" 59 #cdf39482ee18
-* "step 59: a thing" 56 #bebd0108a3b3
-* "step 60: a thing" 58 #c94ee6c4f294
-* "step 61: slot" 65 #b37caaaaee84
-* "step 62: back" 58 #c94ee6c4f294
-* "step 63: a thing" 56 #b42183fb953f
-* "step 64: slot" 63 #602e711974a7
-* "step 65: a thing" 58 #0239ac6021e0
-* "step 66: slot" 60 #10b1ddf7820a
-* "step 67: go" 57 #7ba430eaf8ab
-* "step 68: slot" 61 #ebbb29daf045
-* "step 69: answer" 62 #925e8d8ba9d9
-* "step 70: slot" 62 #8a6c352801a9
-* "step 71: slot" 60 #5df084955cd4
-* "step 72: slot" 62 #925e8d8ba9d9
-* "step 73: slot" 62 #bf62a81e5b55
-* "step 74: chances" 62 #0e939220dfeb
-* "step 75: slot" 62 #0e939220dfeb
-* "step 76: slot" 60 #6e127ef73c84
-* "step 77: slot" 62 #0e939220dfeb
-* "step 78: chances" 62 #a0db2faf8e03
-* "step 79: slot" 60 #3b78ad06f36b
-* "step 80: back" 56 #3d707a196f35
-* "step 81: chances" 56 #5fbc557b04b7
-* "step 82: a thing" 51 #0accc3d75536
-* "step 83: slot" 53 #dfa64b4f854a
-* "step 84: a thing" 63 #ed91d832ce36
-* "step 85: slot" 63 #ed91d832ce36
-* "step 86: a thing" 55 #b4d9fea24aa2
-* "step 87: a thing" 52 #8047450234bb
-* "step 88: failure" 52 #8047450234bb
-* "step 89: slot" 54 #6a6ab525b799
-* "step 90: slot" 52 #8047450234bb
-* "step 91: a thing" 64 #2d4759d17926
-* "step 92: failure" 66 #aea961907d24
-* "step 93: go" 63 #3115d383b6aa
-* "step 94: answer" 63 #36268f1d2ae6
-* "step 95: chances" 63 #fcc70170d082
-* "step 96: slot" 67 #33b96a1a198d
-* "step 97: go" 63 #fcc70170d082
-* "step 98: back" 62 #c336bec120e9
-* "step 99: slot" 66 #3bedfe9bee97
-* "step 100: chances" 66 #331ff730dbf0
-* "step 101: a thing" 55 #adff682456a1
-* "step 102: slot" 55 #86405b5f6843
-* "step 103: slot" 60 #7b31ae54cb6f
-* "step 104: slot" 55 #86405b5f6843
-* "step 105: a thing" 51 #d57800bdf774
-* "step 106: a thing" 62 #adf9ce185a07
-* "step 107: slot" 62 #f21bf728ae83
-* "step 108: back" 58 #33eaf67393fe
-* "step 109: slot" 67 #23cf340e5eed
-* "step 110: a thing" 61 #1a6685e0b1ba
-* "step 111: back" 59 #04606176ca04
-* "step 112: go" 60 #303b1c626c5d
-* "step 113: time" 59 #1fbc03d844c8
-* "step 114: slot" 63 #fcb9400764ca
-* "step 115: slot" 61 #fd8de2b37b55
-* "step 116: slot" 61 #fd8de2b37b55
-* "step 117: slot" 63 #fcb9400764ca
-* "step 118: slot" 61 #fd8de2b37b55
-* "step 119: slot" 61 #42514e8ca61f
-* "step 120: slot" 63 #5fa276fbb50e
-* "step 121: chances" 63 #0ac30ae49f1c
-* "step 122: slot" 63 #0ac30ae49f1c
-* "step 123: chances" 63 #822d5f058fad
-* "step 124: answer" 63 #f25b8e6e455f
-* "step 125: a thing" 61 #608c95dad780
-* "step 126: go" 60 #e7f5eca4e3b8
-* "step 127: answer" 60 #62155938302a
-* "step 128: slot" 62 #7cd4e8e738ee
-* "step 129: go" 60 #62155938302a
-* "step 130: back" 59 #cff7f002a827
-* "step 131: slot" 63 #8790b50be9be
-* "step 132: chances" 63 #caf23a94a9eb
-* "step 133: a thing" 64 #c5d579f1b792
-* "step 134: slot" 64 #9c5d64e79875
-* "step 135: failure" 62 #b06138182b66
-* "step 136: back" 58 #1415ac1ced83
-* "step 137: slot" 65 #7277aa664ed9
-* "step 138: a thing" 63 #4abc4a2962ed
-* "step 139: go" 56 #b093e66950fc
-* "step 140: a thing" 58 #b3d3777c3672
-* "step 141: a thing" 52 #4b71526b4949
-* "step 142: slot" 56 #fdaf1bcf5d06
-* "step 143: a thing" 55 #129d66556c0a
-* "step 144: chances" 55 #6246f2a272a4
-* "step 145: slot" 53 #65725637aa5e
-* "step 146: a thing" 50 #d27d69f1670b
-* "step 147: go" 49 #aaab4039f56e
-* "step 148: time" 48 #164430b14167
-* "step 149: slot" 50 #2a889cbd7402
-* "step 150: time" 50 #2a889cbd7402
-* "step 151: slot" 50 #06a5fbb31cb2
-* "step 152: answer" 50 #5c7c862fb6d9
-* "step 153: back" 48 #39f02e9a9184
-* "step 154: go" 48 #39f02e9a9184
-* "step 155: slot" 50 #5041c2f54cbb
-* "step 156: a thing" 51 #e6d90b65636a
-* "step 157: back" 49 #261bf9b1af7b
-* "step 158: back" 49 #261bf9b1af7b
-* "step 159: slot" 51 #6848342c52b2
-* "damaged" 53 #a96f2fa8ca3d
-* "once more" 52 #d0e8aef2f874
-- 5071 more #6f3d9d5f7465
+* "step 3: slot" 55 #236bd551e528
+* "step 4: slot" 53 #99c6c23f05ad
+* "step 5: slot" 53 #a879295b19bf
+* "step 6: failure" 55 #f48e4d970b82
+* "step 7: slot" 55 #a58cbda57509
+* "step 8: go" 53 #b147f2572406
+* "step 9: go" 53 #b147f2572406
+* "step 10: chances" 53 #a1aabf20e3ba
+* "step 11: go" 53 #a1aabf20e3ba
+* "step 12: slot" 55 #7108abdca13c
+* "step 13: a thing" 53 #39418ffb7493
+* "step 14: slot" 53 #de6792065271
+* "step 15: a thing" 57 #29f464d52052
+* "step 16: a thing" 58 #da1c409a8b8f
+* "step 17: slot" 58 #108b611c5af5
+* "step 18: go" 55 #82f2067f5682
+* "step 19: answer" 55 #a5b7c912fe0d
+* "step 20: slot" 62 #ee8b4e8b125f
+* "step 21: slot" 62 #ee8b4e8b125f
+* "step 22: chances" 62 #058c56e3a4ae
+* "step 23: go" 55 #1052c98fc4b4
+* "step 24: time" 54 #96dc8016a145
+* "step 25: failure" 52 #7a9dacc4b5c8
+* "step 26: slot" 56 #a20de20c8400
+* "step 27: a thing" 59 #4a023d97fe89
+* "step 28: slot" 61 #a807bfea8723
+* "step 29: slot" 61 #96e7c7c7d393
+* "step 30: chances" 61 #23e6f3cc892a
+* "step 31: slot" 61 #72997bdc3ff5
+* "step 32: a thing" 70 #dcc99ddefc6b
+* "step 33: go" 66 #84b39c8f2c95
+* "step 34: slot" 73 #ac24a8b65296
+* "step 35: go" 66 #84b39c8f2c95
+* "step 36: slot" 73 #ac24a8b65296
+* "step 37: a thing" 57 #28bfe3fa7f66
+* "step 38: a thing" 64 #8b038febd60d
+* "step 39: a thing" 50 #1375368792bb
+* "step 40: back" 48 #fd901b3f1442
+* "step 41: a thing" 60 #43085c011471
+* "step 42: go" 61 #efb4202f9d10
+* "step 43: slot" 65 #ca76067c8c50
+* "step 44: slot" 68 #6c31f5ad5589
+* "step 45: slot" 63 #9abaf9c58471
+* "step 46: slot" 63 #9abaf9c58471
+* "step 47: answer" 63 #728ddefb24fd
+* "step 48: slot" 65 #4e1ced772f88
+* "step 49: go" 61 #e81a0f7c5686
+* "step 50: slot" 68 #1773a8047cbb
+* "step 51: time" 67 #ad695a3c854d
+* "step 52: a thing" 53 #73f70b6cdfb0
+* "step 53: back" 51 #afbe0a399121
+* "step 54: a thing" 56 #4ab76968478b
+* "step 55: a thing" 59 #ebf3398d7e40
+* "step 56: chances" 59 #5a5c7da34f9a
+* "step 57: a thing" 63 #d23e42ca5ce2
+* "step 58: a thing" 61 #d63c30586d89
+* "step 59: a thing" 58 #1362170b1ae0
+* "step 60: a thing" 60 #2f9b1af997fa
+* "step 61: slot" 67 #27b8132a5a20
+* "step 62: back" 60 #2f9b1af997fa
+* "step 63: a thing" 58 #78805b60726b
+* "step 64: slot" 65 #fbc9c209a0f3
+* "step 65: a thing" 60 #5c6ae5453cfb
+* "step 66: slot" 62 #0d563fe1a554
+* "step 67: go" 59 #8ee90f71c874
+* "step 68: slot" 63 #2bb8a78fd89c
+* "step 69: answer" 64 #fc093c624f6b
+* "step 70: slot" 64 #ecd925912d7e
+* "step 71: slot" 62 #04d45bc4289c
+* "step 72: slot" 64 #fc093c624f6b
+* "step 73: slot" 64 #86d43c9ff73f
+* "step 74: chances" 64 #56e5f1a84c3a
+* "step 75: slot" 64 #56e5f1a84c3a
+* "step 76: slot" 62 #96ba6275e48d
+* "step 77: slot" 64 #56e5f1a84c3a
+* "step 78: chances" 64 #c5b4e2e12836
+* "step 79: slot" 62 #a98db347c78e
+* "step 80: back" 58 #2e5c85b44d56
+* "step 81: chances" 58 #9965e109fc0f
+* "step 82: a thing" 53 #08ae1d8ca2fa
+* "step 83: slot" 55 #aba87c3e7bfd
+* "step 84: a thing" 65 #db8735d0bac5
+* "step 85: slot" 65 #db8735d0bac5
+* "step 86: a thing" 57 #623f10eb5993
+* "step 87: a thing" 54 #ae2614c32d70
+* "step 88: failure" 54 #ae2614c32d70
+* "step 89: slot" 56 #23e5e16e09c0
+* "step 90: slot" 54 #ae2614c32d70
+* "step 91: a thing" 66 #f139835bdb04
+* "step 92: failure" 68 #364ba499d7d3
+* "step 93: go" 65 #23bdada033a9
+* "step 94: answer" 65 #d5a3de1dd9eb
+* "step 95: chances" 65 #6b2cd5f5453e
+* "step 96: slot" 69 #b1ecad2e48f3
+* "step 97: go" 65 #6b2cd5f5453e
+* "step 98: back" 64 #0cd2cf71db48
+* "step 99: slot" 68 #4f833b43209a
+* "step 100: chances" 68 #c1ee4a7deaca
+* "step 101: a thing" 57 #a83b56280654
+* "step 102: slot" 57 #8577078f1293
+* "step 103: slot" 62 #56468528498d
+* "step 104: slot" 57 #8577078f1293
+* "step 105: a thing" 53 #d2b2e9186c79
+* "step 106: a thing" 64 #e5916f6be4ca
+* "step 107: slot" 64 #ef9ebfc63769
+* "step 108: back" 60 #b2dc4ec6760c
+* "step 109: slot" 69 #a0dfec826055
+* "step 110: a thing" 63 #03ebaa66d8a6
+* "step 111: back" 61 #4874c0e3276b
+* "step 112: go" 62 #e6b28bbe5554
+* "step 113: time" 61 #080807f6e1ec
+* "step 114: slot" 65 #2765e13de55c
+* "step 115: slot" 63 #ba124ae77dde
+* "step 116: slot" 63 #ba124ae77dde
+* "step 117: slot" 65 #2765e13de55c
+* "step 118: slot" 63 #ba124ae77dde
+* "step 119: slot" 63 #68de10a53537
+* "step 120: slot" 65 #fbdaca10cd12
+* "step 121: chances" 65 #0555a7032300
+* "step 122: slot" 65 #0555a7032300
+* "step 123: chances" 65 #e0cb767be918
+* "step 124: answer" 65 #90d223c9cf1a
+* "step 125: a thing" 63 #3436e469f655
+* "step 126: go" 62 #1ba040238a04
+* "step 127: answer" 62 #9d9975ab5e36
+* "step 128: slot" 64 #15bf7244dce6
+* "step 129: go" 62 #9d9975ab5e36
+* "step 130: back" 61 #d8170bcbfc67
+* "step 131: slot" 65 #f525d1241474
+* "step 132: chances" 65 #a23b493f9c5d
+* "step 133: a thing" 66 #3b6a20c19e4e
+* "step 134: slot" 66 #e2663fa8d9a5
+* "step 135: failure" 64 #0879a9aa20e3
+* "step 136: back" 60 #8ffa598f2762
+* "step 137: slot" 67 #90a787e511e4
+* "step 138: a thing" 65 #b762b33494ff
+* "step 139: go" 58 #d36e76ac4e29
+* "step 140: a thing" 60 #a47d1317abed
+* "step 141: a thing" 54 #9134dd6e8098
+* "step 142: slot" 58 #7d55c4cc8a15
+* "step 143: a thing" 57 #dd9ebae56fab
+* "step 144: chances" 57 #43007ca752e6
+* "step 145: slot" 55 #e7cdaed193d9
+* "step 146: a thing" 52 #591740e9153d
+* "step 147: go" 51 #b372b3c46a5d
+* "step 148: time" 50 #7fff08c9c254
+* "step 149: slot" 52 #041d5fe3db33
+* "step 150: time" 52 #041d5fe3db33
+* "step 151: slot" 52 #4c770393729f
+* "step 152: answer" 52 #c3d24bfbc67f
+* "step 153: back" 50 #13ae162e2d9f
+* "step 154: go" 50 #13ae162e2d9f
+* "step 155: slot" 52 #da7690399906
+* "step 156: a thing" 53 #6dad28584fa8
+* "step 157: back" 51 #b22a6fdc5746
+* "step 158: back" 51 #b22a6fdc5746
+* "step 159: slot" 53 #f0aa4f33e738
+* "damaged" 55 #b30e9ca3fd52
+* "once more" 54 #be22945e8196
+- 5560 more #e60adcb97335
 == AnotherLineUnderAPressIsNotTaken
 --
 > "opened"
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -1332,6 +1362,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -1344,6 +1375,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1375,6 +1409,7 @@
   EnbOwnAnalysing 382,231 515.778x382.444
   frame Window 382,231 515.778x382.444 by 0.889
   picture 57x21 #68f24718408c 388,241 57x21
+  picture 15x15 #bb44b3caf9a3 849,243 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 868,240 21x21
   frame Info 390.889,266.556 498x338 by 0.889
   picture 28x17 #5dc0d5ffb8eb 399,273 28x17
@@ -1402,6 +1437,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -1415,6 +1451,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1443,7 +1482,7 @@
 - ["mode 2"]
 - []
 > "works"
-  =3
+  =4
   picture 21x21 #e0b28907217b 868,240 21x21 opacity 0.45
   =4
   icon "icon_brown.tga" 402,291 57x57
@@ -1472,6 +1511,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27 opacity 0.55
   picture 59x19 #a23f449dd13c 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -1485,6 +1525,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1513,7 +1556,7 @@
 - ["mode 2", "action 2"]
 - []
 > "dismantled"
-  =3
+  =4
   picture 21x21 #e0b28907217b 868,240 21x21
   =24
   picture 115x19 #b785e1e07db8 399,488 115x19
@@ -1523,6 +1566,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -1536,6 +1580,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1547,38 +1594,34 @@
 - EnbUiRect(X 402, Y 377, Width 46, Height 46)
 - "a text of 16 #577d85a19d52"
 - EnbUiRect(X 455, Y 377, Width 46, Height 46)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 508, Y 377, Width 46, Height 46)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 561, Y 377, Width 46, Height 46)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 614, Y 377, Width 46, Height 46)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 667, Y 377, Width 46, Height 46)
-- "terminal/go"
 > "something else lies there"
-  =24
+  =25
   picture 53x19 #a1378f73458c 399,460 53x19
   =1
   picture 46x19 #73082585f33e 640,460 46x19
   =4
   picture 51x19 #bf55a0754834 493,574 51x19
-  =14
-* "can begin again" 46 #a650017662a0
-* "and does" 45 #65d7f779dfe4
-- 94 more #0ef3bca8fa89
+  =15
+* "can begin again" 48 #f9080b1d4101
+* "and does" 47 #802d2a857baa
+- 112 more #85b06fe68772
 == ItWaitsForItsData
 --
 > "opened"
   EnbOwnAnalysing 382,231 515.778x382.444
   frame Window 382,231 515.778x382.444 by 0.889
   picture 57x21 #68f24718408c 388,241 57x21
+  picture 15x15 #bb44b3caf9a3 849,243 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 868,240 21x21
   picture 153x19 #bcae25275ecc 563,427 153x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1589,12 +1632,17 @@
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 153x19 #bcae25275ecc 563,439 153x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1605,12 +1653,17 @@
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   picture 153x19 #bcae25275ecc 563,431 153x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -1622,6 +1675,7 @@
   EnbOwnMaking 15,21 610x427.5
   frame Window 15,21 610x427.5 by 0.75
   picture 84x18 #cec065973981 20,29 84x18
+  picture 13x13 #74dcbaa1d713 584,31 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 600,28 18x18
   picture 51x18 #44bf48bdf27e 22,51 51x18
   picture 39x17 #3cb78a560d42 28,53 39x17
@@ -1652,6 +1706,7 @@
   picture 120x22 #6eb009b83d0b 488,412 120x22 opacity 0.55
   picture 65x17 #5b08a396f62c 516,415 65x17
   place -1/0 15,21 610x427.5 None
+  place -8/0 581.5,28.5 18x18 None "Window settings"
   place -2/0 599.5,28.5 18x18 None "Close"
   place 4/3 22,51 51x18 None "Recall recent formula list."
   place 4/0 76,51 54x18 None "Choose the kind of item"
@@ -1666,6 +1721,9 @@
   place 3/6 488,412 120x22 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 15, Y 21, Width 610, Height 427.5)
+- "?-8"
+- EnbUiRect(X 581.5, Y 28.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 599.5, Y 28.5, Width 18, Height 18)
 - "Close"
@@ -1697,7 +1755,7 @@
 - ["mode 1"]
 - []
 > "step 0: slot"
-  =19
+  =20
   model -309.2,-53.2 38.4x38.4 at 364,144 36x36 lit
   picture 36x36 #b52068166d59 364,144 36x36
   model -309.2,-53.2 38.4x38.4 at 404,144 36x36
@@ -1713,6 +1771,7 @@
   picture 120x22 #6eb009b83d0b 488,412 120x22 opacity 0.55
   picture 65x17 #5b08a396f62c 516,415 65x17
   place -1/0 15,21 610x427.5 None
+  place -8/0 581.5,28.5 18x18 None "Window settings"
   place -2/0 599.5,28.5 18x18 None "Close"
   place 4/3 22,51 51x18 None "Recall recent formula list."
   place 4/0 76,51 54x18 None "Choose the kind of item"
@@ -1728,6 +1787,9 @@
   mouse on 1/65537 ""
 - "mterm/frame"
 - EnbUiRect(X 15, Y 21, Width 610, Height 427.5)
+- "?-8"
+- EnbUiRect(X 581.5, Y 28.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 599.5, Y 28.5, Width 18, Height 18)
 - "Close"
@@ -1763,7 +1825,7 @@
 - ["mode 1"]
 - []
 > "step 1: components"
-  =16
+  =17
   icon "icon_brown.tga" 324,72 48x48
   icon "" 325,74 46x44
   picture 19x17 #9b57da88f4d1 338,69 19x17
@@ -1801,6 +1863,7 @@
   picture 120x22 #6eb009b83d0b 488,412 120x22 opacity 0.55
   picture 65x17 #5b08a396f62c 516,415 65x17
   place -1/0 15,21 610x427.5 None
+  place -8/0 581.5,28.5 18x18 None "Window settings"
   place -2/0 599.5,28.5 18x18 None "Close"
   place 4/3 22,51 51x18 None "Recall recent formula list."
   place 4/0 76,51 54x18 None "Choose the kind of item"
@@ -1818,18 +1881,12 @@
     ["Description"] "What it is." #E6EDFF
 - "mterm/frame"
 - EnbUiRect(X 15, Y 21, Width 610, Height 427.5)
+- "?-8"
+- EnbUiRect(X 581.5, Y 28.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
-- EnbUiRect(X 599.5, Y 28.5, Width 18, Height 18)
-- "Close"
-- "terminalRecent"
-- EnbUiRect(X 22, Y 51, Width 51, Height 18)
-- "Recall recent formula list."
-- "terminal/ITEM00"
-- EnbUiRect(X 76, Y 51, Width 54, Height 18)
-- "Choose the kind of item"
-- "a text of 19 #0203ab66641e"
 > "step 2: components"
-  =18
+  =19
   picture 12x17 #32a3d6988950 342,69 12x17
   =1
   picture 47x17 #2142929f71c3 378,80 47x17
@@ -1863,6 +1920,7 @@
   picture 120x22 #6eb009b83d0b 488,412 120x22 opacity 0.55
   picture 65x17 #5b08a396f62c 516,415 65x17
   place -1/0 15,21 610x427.5 None
+  place -8/0 581.5,28.5 18x18 None "Window settings"
   place -2/0 599.5,28.5 18x18 None "Close"
   place 4/3 22,51 51x18 None "Recall recent formula list."
   place 4/0 76,51 54x18 None "Choose the kind of item"
@@ -1878,89 +1936,90 @@
   mouse on 1/65537 "Nameless Dust of a Very Long Name that does not Fit into Two Lines of any Window of any Terminal there is in this Station or in the next one\n"
   card "Nameless Dust of a Very Long Name that does not Fit into Two Lines of any Window of any Terminal there is in this Station or in the next one" #FFFFFF, "a text of 12 #6ecd5b60d3f9" #8CFF8C, null, with its picture in a frame
     ["Description"] "What it is." #E6EDFF
-* "step 3: slot" 66 #e8a0ef43e148
-* "step 4: money or failure" 67 #1549d44b31ea
-* "step 5: slot" 65 #1810908e7c1b
-* "step 6: slot" 65 #1810908e7c1b
-* "step 7: slot" 65 #8bdaae30284d
-* "step 8: slot" 67 #9f2bea1b0098
-* "step 9: wheel" 67 #5bfd10405e8c
-* "step 10: slot" 67 #d55342385ae5
-* "step 11: components" 67 #e194a0a3776b
-* "step 12: slot" 65 #499c6e9ab94f
-* "step 13: slot" 65 #b7190dead5d9
-* "step 14: slot" 65 #b7190dead5d9
-* "step 15: wheel" 67 #3ac1f9d4eea8
-* "step 16: components" 67 #31aeb1ae9df3
-* "step 17: slot" 67 #b077a56ad768
-* "step 18: slot" 69 #1e128b86197d
-* "step 19: slot" 69 #1e128b86197d
-* "step 20: slot" 69 #7402b0ebd19f
-* "step 21: slot" 69 #1e128b86197d
-* "step 22: slot" 69 #1e128b86197d
-* "step 23: slot" 67 #31aeb1ae9df3
-* "step 24: wheel" 69 #412e85df52c3
-* "step 25: wheel" 69 #7402b0ebd19f
-* "step 26: slot" 67 #b077a56ad768
-* "step 27: slot" 67 #b077a56ad768
-* "step 28: slot" 67 #31aeb1ae9df3
-* "step 29: recent" 84 #3d14b78ace2d
-* "step 30: row" 85 #1bf1aa43dd95
-* "step 31: money or failure" 84 #0eda87a65daf
-* "step 32: row" 84 #4f552adb6e9a
-* "step 33: slot" 88 #11781a37d745
-* "step 34: slot" 88 #94529f8d2577
-* "step 35: recent" 84 #4f552adb6e9a
-* "step 36: components" 83 #42a4aa625c55
-* "step 37: slot" 87 #ae2de349d944
-* "step 38: slot" 87 #69ff317eea9f
-* "step 39: wheel" 90 #971baeb25684
-* "step 40: slot" 87 #ae2de349d944
-* "step 41: slot" 87 #fad9dcdc55c4
-* "step 42: money or failure" 87 #b5aee99f86fc
-* "step 43: row" 81 #e74c8da5ff3e
-* "step 44: row" 80 #9248e3f6063c
-* "step 45: slot" 84 #37bc588653f3
-* "step 46: make" 80 #9248e3f6063c
-* "step 47: slot" 84 #c8fb04d432ba
-* "step 48: row" 81 #b990dfebfb34
-* "step 49: make" 81 #b990dfebfb34
-* "step 50: components" 83 #0a8ef65708a2
-* "step 51: make" 83 #0a8ef65708a2
-* "step 52: components" 87 #3e3dfdda9349
-* "step 53: recent" 87 #3e3dfdda9349
-* "step 54: components" 79 #d7830a746a83
-* "step 55: make" 80 #cddf5e97051d
-* "step 56: slot" 82 #90e9532ced1b
-* "step 57: slot" 82 #90e9532ced1b
-* "step 58: slot" 82 #68be43be9637
-* "step 59: slot" 82 #90e9532ced1b
-* "step 60: slot" 82 #68be43be9637
-* "step 61: components" 80 #55498157c331
-* "step 62: slot" 80 #55498157c331
-* "step 63: slot" 80 #55498157c331
-* "step 64: slot" 80 #734a542867fe
-* "step 65: slot" 80 #bb9097bca571
-* "step 66: time" 78 #94991baf8c18
-* "step 67: slot" 78 #c3051f1126d0
-* "step 68: make" 76 #b3d9fa7fce7b
-* "step 69: row" 75 #bfdbf3f90997
-* "step 70: slot" 77 #10d06bff36e2
-* "step 71: components" 94 #4ed252b38d2f
-* "step 72: slot" 91 #cd16bab16b01
-* "step 73: row" 85 #e06a0ee8d71d
-* "step 74: slot" 92 #e27ff1acb612
-* "step 75: slot" 89 #c84571ca3e86
-* "step 76: slot" 92 #e27ff1acb612
-* "step 77: recent" 85 #e06a0ee8d71d
-* "step 78: make" 85 #e06a0ee8d71d
-* "step 79: money or failure" 85 #766f1f1e300a
-- 4117 more #4ce1082c814a
+* "step 3: slot" 68 #dbe7dc10c110
+* "step 4: money or failure" 69 #73dab4688470
+* "step 5: slot" 67 #d6e02a5258a6
+* "step 6: slot" 67 #d6e02a5258a6
+* "step 7: slot" 67 #efb11e4a7765
+* "step 8: slot" 69 #7082e8c33a24
+* "step 9: wheel" 69 #2730f88e1938
+* "step 10: slot" 69 #a8e84d5f4be9
+* "step 11: components" 69 #ef6d4b66dced
+* "step 12: slot" 67 #81c3aff97468
+* "step 13: slot" 67 #d7cc336527cb
+* "step 14: slot" 67 #d7cc336527cb
+* "step 15: wheel" 69 #206ee13f3285
+* "step 16: components" 69 #f35fa21c9835
+* "step 17: slot" 69 #0a1619c6a885
+* "step 18: slot" 71 #9e5db6728773
+* "step 19: slot" 71 #9e5db6728773
+* "step 20: slot" 71 #78244df1615d
+* "step 21: slot" 71 #9e5db6728773
+* "step 22: slot" 71 #9e5db6728773
+* "step 23: slot" 69 #f35fa21c9835
+* "step 24: wheel" 71 #7c67e04fbb56
+* "step 25: wheel" 71 #78244df1615d
+* "step 26: slot" 69 #0a1619c6a885
+* "step 27: slot" 69 #0a1619c6a885
+* "step 28: slot" 69 #f35fa21c9835
+* "step 29: recent" 86 #5bba992caafc
+* "step 30: row" 87 #b7ac53b27bed
+* "step 31: money or failure" 86 #932b7bb9db6b
+* "step 32: row" 86 #713486194740
+* "step 33: slot" 90 #f8abe0f1a994
+* "step 34: slot" 90 #aa2df21eaa15
+* "step 35: recent" 86 #713486194740
+* "step 36: components" 85 #412cf886894e
+* "step 37: slot" 89 #e1dec31f57fa
+* "step 38: slot" 89 #7ea52bf2175f
+* "step 39: wheel" 92 #9b1385dd20bb
+* "step 40: slot" 89 #e1dec31f57fa
+* "step 41: slot" 89 #cf7248762b28
+* "step 42: money or failure" 89 #bc0e85807c4b
+* "step 43: row" 83 #2efa1eb8bfaf
+* "step 44: row" 82 #d34f6f256d28
+* "step 45: slot" 86 #706dd8a962f7
+* "step 46: make" 82 #d34f6f256d28
+* "step 47: slot" 86 #d9d2adb83dc6
+* "step 48: row" 83 #db6fd8012240
+* "step 49: make" 83 #db6fd8012240
+* "step 50: components" 85 #2853e1ead640
+* "step 51: make" 85 #2853e1ead640
+* "step 52: components" 89 #5bcc2b791bc5
+* "step 53: recent" 89 #5bcc2b791bc5
+* "step 54: components" 81 #50186a98af2b
+* "step 55: make" 82 #a6b88e38c6a0
+* "step 56: slot" 84 #3c6a0bcd8d45
+* "step 57: slot" 84 #3c6a0bcd8d45
+* "step 58: slot" 84 #1fc8f77bc4d9
+* "step 59: slot" 84 #3c6a0bcd8d45
+* "step 60: slot" 84 #1fc8f77bc4d9
+* "step 61: components" 82 #6d41bb4f21e0
+* "step 62: slot" 82 #6d41bb4f21e0
+* "step 63: slot" 82 #6d41bb4f21e0
+* "step 64: slot" 82 #c0d43c343987
+* "step 65: slot" 82 #673df549f491
+* "step 66: time" 80 #663aa7686281
+* "step 67: slot" 80 #101382f8232c
+* "step 68: make" 78 #ae38de8a0b37
+* "step 69: row" 77 #e11925ef87cf
+* "step 70: slot" 79 #6b9106fd42f6
+* "step 71: components" 96 #743e0f671bc0
+* "step 72: slot" 93 #589ace8c48ce
+* "step 73: row" 87 #073ff36586c6
+* "step 74: slot" 94 #5528a40a3e32
+* "step 75: slot" 91 #ae90c8cff93c
+* "step 76: slot" 94 #5528a40a3e32
+* "step 77: recent" 87 #073ff36586c6
+* "step 78: make" 87 #073ff36586c6
+* "step 79: money or failure" 87 #0c1d638f4e02
+- 4360 more #d624a56ac663
 --
 > "opened"
   EnbOwnMaking 182.4,136 660x427.5
   frame Window 182.4,136 660x427.5 by 0.75
   picture 103x21 #61199f5785e2 187.2,144.8 82.4x16.8
+  picture 16x16 #962d9aacf724 801.6,146.4 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 816.8,143.2 17.6x17.6
   picture 64x22 #d42982bfb2d7 189.6,166.4 51.2x17.6
   picture 47x20 #27dca03318d3 196,168 37.6x16
@@ -1991,6 +2050,7 @@
   picture 150x28 #4a218d4b5c1d 705.6,526.4 120x22.4 opacity 0.55
   picture 80x20 #1c460f01ccd9 733.6,530.4 64x16
   place -1/0 182.4,136 660x427.5 None
+  place -8/0 798.9,143.5 18x18 None "Window settings"
   place -2/0 816.9,143.5 18x18 None "Close"
   place 4/3 189.6,166.4 51.2x17.6 None "Recall recent formula list."
   place 4/0 244,166.4 54.4x17.6 None "Choose the kind of item"
@@ -2005,6 +2065,9 @@
   place 3/6 705.6,526.4 120x22.4 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 182.4, Y 136, Width 660, Height 427.5)
+- "?-8"
+- EnbUiRect(X 798.9, Y 143.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 816.9, Y 143.5, Width 18, Height 18)
 - "Close"
@@ -2036,7 +2099,7 @@
 - ["mode 1"]
 - []
 > "step 0: slot"
-  =16
+  =17
   model -309.2,-53.2 38.4x38.4 at 777.6,187.2 48x48 lit
   picture 60x60 #847b7315c04b 777.6,187.2 48x48
   picture 83x18 #3ead1369033c 512.8,244 66.4x14.4
@@ -2055,6 +2118,7 @@
   picture 150x28 #4a218d4b5c1d 705.6,526.4 120x22.4 opacity 0.55
   picture 80x20 #1c460f01ccd9 733.6,530.4 64x16
   place -1/0 182.4,136 660x427.5 None
+  place -8/0 798.9,143.5 18x18 None "Window settings"
   place -2/0 816.9,143.5 18x18 None "Close"
   place 4/3 189.6,166.4 51.2x17.6 None "Recall recent formula list."
   place 4/0 244,166.4 54.4x17.6 None "Choose the kind of item"
@@ -2070,6 +2134,9 @@
   mouse on 1/131072 ""
 - "mterm/frame"
 - EnbUiRect(X 182.4, Y 136, Width 660, Height 427.5)
+- "?-8"
+- EnbUiRect(X 798.9, Y 143.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 816.9, Y 143.5, Width 18, Height 18)
 - "Close"
@@ -2105,236 +2172,231 @@
 - ["mode 1"]
 - []
 > "step 1: slot"
-  =16
+  =17
   model -309.2,-53.2 38.4x38.4 at 777.6,187.2 48x48
   picture 83x18 #3ead1369033c 512.8,244 66.4x14.4
   model -309.2,-53.2 38.4x38.4 at 515.2,259.2 36x36 lit
   picture 45x45 #c210bde196a7 515.2,259.2 36x36
-  =26
+  =27
   mouse on 1/65536 ""
 - "mterm/frame"
 - EnbUiRect(X 182.4, Y 136, Width 660, Height 427.5)
+- "?-8"
+- EnbUiRect(X 798.9, Y 143.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
-- EnbUiRect(X 816.9, Y 143.5, Width 18, Height 18)
-- "Close"
-- "terminalRecent"
-- EnbUiRect(X 189.6, Y 166.4, Width 51.2, Height 17.6)
-- "Recall recent formula list."
-- "terminal/ITEM00"
-- EnbUiRect(X 244, Y 166.4, Width 54.4, Height 17.6)
-- "Choose the kind of item"
-- "a text of 19 #0203ab66641e"
 > "step 2: slot"
-  =16
+  =17
   model -309.2,-53.2 38.4x38.4 at 777.6,187.2 48x48 lit
   picture 60x60 #847b7315c04b 777.6,187.2 48x48
   picture 83x18 #3ead1369033c 512.8,244 66.4x14.4
   model -309.2,-53.2 38.4x38.4 at 515.2,259.2 36x36
-  =26
+  =27
   mouse on 1/131072 ""
-* "step 3: way" 51 #07c68533e57c
-* "step 4: choice" 57 #4181b5e719d9
-* "step 5: components" 75 #3c1dcb2df629
-* "step 6: choice" 78 #bf086e6d9390
-* "step 7: slot" 82 #74a95f48e445
-* "step 8: choice" 154 #8a4a8071d9ec
-* "step 9: slot" 161 #cbec1796c1eb
-* "step 10: wheel" 156 #76849bb32f3c
-* "step 11: row" 152 #1463fe45aebc
-* "step 12: make" 152 #1463fe45aebc
-* "step 13: wheel" 155 #b3d6b75b75dd
-* "step 14: slot" 160 #cbcccdac64a3
-* "step 15: components" 164 #efee77ec0ed4
-* "step 16: wheel" 161 #acb4e6669019
-* "step 17: row" 154 #d8f133d31133
-* "step 18: money or failure" 154 #c7188f43d3aa
-* "step 19: components" 150 #96e5fa0ca6ff
-* "step 20: money or failure" 150 #6ea24d4f87c8
-* "step 21: slot" 152 #00b765c2e5e7
-* "step 22: make" 150 #6ea24d4f87c8
-* "step 23: components" 152 #d9f4154c8520
-* "step 24: components" 155 #c088dff2a423
-* "step 25: slot" 157 #33a336919e71
-* "step 26: components" 156 #026d186c7c9e
-* "step 27: way" 74 #73a72c6e21a5
-* "step 28: choice" 109 #d26a68e3682d
-* "step 29: row" 109 #a845d6ed0f9f
-* "step 30: make" 109 #a845d6ed0f9f
-* "step 31: components" 112 #d3b50171a538
-* "step 32: row" 111 #7df4e2855c34
-* "step 33: components" 117 #679947f4b5aa
-* "step 34: slot" 121 #37084b9a259c
-* "step 35: make" 118 #1cb578c71044
-* "step 36: slot" 122 #ec0087a10537
-* "step 37: slot" 122 #6e304e498c63
-* "step 38: slot" 127 #a7598df5a048
-* "step 39: slot" 122 #c94009fb2239
-* "step 40: slot" 122 #ec0087a10537
-* "step 41: slot" 122 #bf194c1b7f55
-* "step 42: slot" 122 #57ed2718f9dd
-* "step 43: slot" 122 #bf194c1b7f55
-* "step 44: time" 120 #d7ce360fa9e1
-* "step 45: make" 116 #3150c4bd2097
-* "step 46: components" 116 #56cb519ae232
-* "step 47: recent" 84 #9dcea44bcdfa
-* "step 48: components" 90 #587620f532d6
-* "step 49: row" 87 #02ae79c2096b
-* "step 50: row" 87 #02ae79c2096b
-* "step 51: row" 87 #02ae79c2096b
-* "step 52: make" 87 #02ae79c2096b
-* "step 53: slot" 91 #666b9c156fe2
-* "step 54: slot" 91 #666b9c156fe2
-* "step 55: row" 88 #776e429be9a8
-* "step 56: recent" 88 #776e429be9a8
-* "step 57: slot" 92 #8d9dfb7e5d78
-* "step 58: wheel" 90 #7d7704c7bedf
-* "step 59: components" 89 #977bcca54012
-* "step 60: components" 85 #0e7ac0e9e983
-* "step 61: row" 80 #af17c732ccb1
-* "step 62: wheel" 84 #42e15d55bfe0
-* "step 63: way" 65 #94ca096e1111
-* "step 64: slot" 67 #cfc5490f8f23
-* "step 65: slot" 67 #cfc5490f8f23
-* "step 66: wheel" 69 #c70e24637045
-* "step 67: wheel" 69 #c70e24637045
-* "step 68: recent" 80 #575cf3dd4dea
-* "step 69: slot" 82 #f76cfd6e7755
-* "step 70: slot" 82 #6d0c3469a91f
-* "step 71: wheel" 82 #9e76964fe061
-* "step 72: row" 81 #9a14cdc5af42
-* "step 73: components" 90 #f5b7f8987658
-* "step 74: slot" 97 #1316dadeec68
-* "step 75: row" 90 #71a718cda23d
-* "step 76: make" 90 #71a718cda23d
-* "step 77: way" 74 #7c70e9062dd5
-* "step 78: slot" 78 #8feb94413ec9
-* "step 79: money or failure" 79 #2e881f3a83d5
-* "step 80: components" 77 #6a2fbe085690
-* "step 81: slot" 77 #9f11ede73447
-* "step 82: wheel" 77 #9f11ede73447
-* "step 83: make" 73 #f36d23d3a16c
-* "step 84: wheel" 75 #290b0f8f660e
-* "step 85: slot" 77 #d241696b3808
-* "step 86: slot" 75 #e60eb37a038b
-* "step 87: slot" 77 #a7b6b5f1a145
-* "step 88: answer" 75 #0ba9852317b3
-* "step 89: slot" 75 #1883cebdb32a
-* "step 90: slot" 73 #422de297a044
-* "step 91: money or failure" 73 #a5ccf7feced6
-* "step 92: slot" 75 #1da059dc678d
-* "step 93: make" 71 #630a8eaa1d24
-* "step 94: choice" 74 #cc2386106b6a
-* "step 95: slot" 78 #c0abb5f85956
-* "step 96: money or failure" 78 #c8cdfb282fb4
-* "step 97: slot" 78 #c8cdfb282fb4
-* "step 98: slot" 78 #ad4b01e6bcf6
-* "step 99: slot" 78 #aa1655a2a8ed
-* "step 100: slot" 78 #94c252684153
-* "step 101: components" 77 #2473ee508ea8
-* "step 102: slot" 80 #f7fb87515902
-* "step 103: slot" 77 #60b61573a278
-* "step 104: wheel" 75 #f97a1616d584
-* "step 105: slot" 80 #f7fb87515902
-* "step 106: money or failure" 80 #6def3d559fd6
-* "step 107: slot" 75 #5ed069db1388
-* "step 108: slot" 77 #0b22db627b3b
-* "step 109: slot" 75 #5ed069db1388
-* "step 110: slot" 77 #fef1efa746f4
-* "step 111: way" 70 #39e842240bbd
-* "step 112: choice" 73 #c8509a9cfb32
-* "step 113: slot" 75 #5ed069db1388
-* "step 114: components" 71 #61c1f402dc1b
-* "step 115: slot" 71 #61c1f402dc1b
-* "step 116: slot" 71 #abe30774b08e
-* "step 117: way" 64 #a00b644279a4
-* "step 118: choice" 67 #af2a72d7846c
-* "step 119: components" 76 #43025d758b47
-* "step 120: choice" 81 #8492ef6d905e
-* "step 121: slot" 83 #c79bcf1b5d73
-* "step 122: slot" 85 #e0dfaeec896f
-* "step 123: components" 78 #1e62e0e38714
-* "step 124: slot" 76 #17e4bdf056fb
-* "step 125: slot" 78 #89c2fa25e4cc
-* "step 126: choice" 130 #c5368202a01a
-* "step 127: money or failure" 130 #f751eabc0248
-* "step 128: row" 130 #5e578caee88d
-* "step 129: slot" 132 #e88aa88cc12d
-* "step 130: make" 130 #5e578caee88d
-* "step 131: slot" 134 #90ad9a9b3b2e
-* "step 132: wheel" 132 #753d7246ae2c
-* "step 133: make" 130 #5e578caee88d
-* "step 134: slot" 132 #e88aa88cc12d
-* "step 135: slot" 132 #e88aa88cc12d
-* "step 136: row" 131 #96de67074871
-* "step 137: row" 130 #d5b925e89193
-* "step 138: components" 135 #ef5938fe8673
-* "step 139: components" 127 #70796ae4fc02
-* "step 140: make" 127 #9a216b3b7fd3
-* "step 141: slot" 131 #a1871e057628
-* "step 142: slot" 131 #a1871e057628
-* "step 143: slot" 131 #a1871e057628
-* "step 144: components" 139 #7aab5ec5c5a5
-* "step 145: slot" 139 #c6f9fae7907c
-* "step 146: time" 137 #a916a86f3f28
-* "step 147: slot" 135 #a2c5131184fe
-* "step 148: row" 134 #3fe9c3b53e7a
-* "step 149: slot" 138 #50eb3dc922c9
-* "step 150: make" 134 #3fe9c3b53e7a
-* "step 151: level" 124 #1a92475251da
-* "step 152: level" 125 #ad39129c17a0
-* "step 153: wheel" 129 #fc649d52a67c
-* "step 154: slot" 127 #a99da3a1c496
-* "step 155: components" 137 #74702292d19c
-* "step 156: wheel" 132 #29e9e0d3ef43
-* "step 157: level" 129 #3fc1837d498f
-* "step 158: components" 131 #f600b22949b1
-* "step 159: make" 131 #cf8f061280e1
-* "step 160: time" 129 #35ef35acbd8b
-* "step 161: components" 126 #f9ae3b2bb0f9
-* "step 162: row" 124 #0af596cf0a17
-* "step 163: slot" 126 #c4d1d55088b5
-* "step 164: row" 123 #daea1654b1a0
-* "step 165: level" 124 #ed4e3891a701
-* "step 166: slot" 131 #bfb96acecddb
-* "step 167: components" 131 #b11468553c38
-* "step 168: wheel" 126 #3b059477c208
-* "step 169: recent" 80 #c11a2a383f40
-* "step 170: components" 88 #3bd6bdb539a8
-* "step 171: row" 86 #aca070d0ab60
-* "step 172: slot" 90 #39b1efa16619
-* "step 173: components" 86 #abed686b0290
-* "step 174: row" 80 #adeab943ab37
-* "step 175: components" 82 #64c79bc5548f
-* "step 176: slot" 89 #b1e4ff01e2fc
-* "step 177: row" 81 #9d3b237ec49e
-* "step 178: row" 81 #61124adef840
-* "step 179: row" 80 #668799932072
-* "step 180: make" 80 #668799932072
-* "step 181: row" 81 #e53af3dca95f
-* "step 182: components" 88 #a439b26928c2
-* "step 183: wheel" 92 #c09b04281067
-* "step 184: row" 86 #5c3344f0c4e1
-* "step 185: row" 86 #fb2310ae0b28
-* "step 186: money or failure" 86 #77050e12cf67
-* "step 187: make" 86 #77050e12cf67
-* "step 188: slot" 93 #ee562dd22fea
-* "step 189: way" 70 #3b1c1bb6d889
-* "step 190: choice" 73 #ad7cf8ba114a
-* "step 191: components" 70 #9d3e9608b35f
-* "step 192: components" 70 #8a72fd75aae1
-* "step 193: slot" 79 #01bacf439001
-* "step 194: slot" 79 #01bacf439001
-* "step 195: components" 76 #068829ea28b2
-* "step 196: slot" 71 #4b6107558b1f
-* "step 197: slot" 73 #821201ff79bf
-* "step 198: slot" 73 #6d666519a36a
-* "step 199: slot" 76 #068829ea28b2
-- 13993 more #9d441e5cae99
+* "step 3: way" 53 #ace18ddcc819
+* "step 4: choice" 59 #ca8f0cad3ac6
+* "step 5: components" 77 #d54dd3473630
+* "step 6: choice" 80 #6a33939e084a
+* "step 7: slot" 84 #46980d22ee69
+* "step 8: choice" 156 #587943f92135
+* "step 9: slot" 163 #f2bb81134cac
+* "step 10: wheel" 158 #d71266e2acab
+* "step 11: row" 154 #fcaeaffc1596
+* "step 12: make" 154 #fcaeaffc1596
+* "step 13: wheel" 157 #1d8160d3d954
+* "step 14: slot" 162 #c66bef4d8154
+* "step 15: components" 166 #de0bc844c58b
+* "step 16: wheel" 163 #0a025807e098
+* "step 17: row" 156 #76b94a83e6ce
+* "step 18: money or failure" 156 #2593fc029eb9
+* "step 19: components" 152 #5b253838e75c
+* "step 20: money or failure" 152 #7f184fc2f663
+* "step 21: slot" 154 #705a2d3ab89f
+* "step 22: make" 152 #7f184fc2f663
+* "step 23: components" 154 #af72ff92bc51
+* "step 24: components" 157 #4a49f8a5503d
+* "step 25: slot" 159 #c552c6573d37
+* "step 26: components" 158 #06c7841f6e6f
+* "step 27: way" 76 #32e230a9e74b
+* "step 28: choice" 111 #ade308bb9241
+* "step 29: row" 111 #1ec9346ee24b
+* "step 30: make" 111 #1ec9346ee24b
+* "step 31: components" 114 #1ab8396cfc8f
+* "step 32: row" 113 #9532e8af8148
+* "step 33: components" 119 #756464a32115
+* "step 34: slot" 123 #c4d7839a325e
+* "step 35: make" 120 #77780f6b032c
+* "step 36: slot" 124 #994997d8b962
+* "step 37: slot" 124 #c2bc3f1de12f
+* "step 38: slot" 129 #2cb921e24956
+* "step 39: slot" 124 #d7fa1e4ae187
+* "step 40: slot" 124 #994997d8b962
+* "step 41: slot" 124 #2be24a5624e0
+* "step 42: slot" 124 #1eef42a11193
+* "step 43: slot" 124 #2be24a5624e0
+* "step 44: time" 122 #e4c07852db74
+* "step 45: make" 118 #033451d44e3d
+* "step 46: components" 118 #df1efe181695
+* "step 47: recent" 86 #d07878b8a364
+* "step 48: components" 92 #04c0fbc868d3
+* "step 49: row" 89 #99f3cf84fa0d
+* "step 50: row" 89 #99f3cf84fa0d
+* "step 51: row" 89 #99f3cf84fa0d
+* "step 52: make" 89 #99f3cf84fa0d
+* "step 53: slot" 93 #6fd31fd1e066
+* "step 54: slot" 93 #6fd31fd1e066
+* "step 55: row" 90 #7757db617418
+* "step 56: recent" 90 #7757db617418
+* "step 57: slot" 94 #93aeb680f28c
+* "step 58: wheel" 92 #2de5f3b82512
+* "step 59: components" 91 #7ef4bad21f41
+* "step 60: components" 87 #6cba2e9a7f09
+* "step 61: row" 82 #072827475c48
+* "step 62: wheel" 86 #a2c1cc4f892b
+* "step 63: way" 67 #dfbdf992c48e
+* "step 64: slot" 69 #acf6ea59ec69
+* "step 65: slot" 69 #acf6ea59ec69
+* "step 66: wheel" 71 #6d6cb036a85c
+* "step 67: wheel" 71 #6d6cb036a85c
+* "step 68: recent" 82 #d1b626448199
+* "step 69: slot" 84 #940f03289ef0
+* "step 70: slot" 84 #90c8519b1490
+* "step 71: wheel" 84 #3a74674576bc
+* "step 72: row" 83 #81872bde6278
+* "step 73: components" 92 #840c800bd722
+* "step 74: slot" 99 #12d103880179
+* "step 75: row" 92 #d8c2452a6fcf
+* "step 76: make" 92 #d8c2452a6fcf
+* "step 77: way" 76 #70385630d708
+* "step 78: slot" 80 #c71031bf3d05
+* "step 79: money or failure" 81 #62c04e84dee3
+* "step 80: components" 79 #95caaec13af8
+* "step 81: slot" 79 #ac620ba9b8d0
+* "step 82: wheel" 79 #ac620ba9b8d0
+* "step 83: make" 75 #7d5055e5715d
+* "step 84: wheel" 77 #8e6b25e7c319
+* "step 85: slot" 79 #4d4f27a9dc64
+* "step 86: slot" 77 #cccf11c94922
+* "step 87: slot" 79 #e3a3feb676c2
+* "step 88: answer" 77 #c53a32342a51
+* "step 89: slot" 77 #e42c32754b58
+* "step 90: slot" 75 #90e04a570bd6
+* "step 91: money or failure" 75 #3c206a91d944
+* "step 92: slot" 77 #1916abcb4856
+* "step 93: make" 73 #a96b3fb56e15
+* "step 94: choice" 76 #e42228ee65f3
+* "step 95: slot" 80 #9ae1b120e216
+* "step 96: money or failure" 80 #4ad935c0bbfd
+* "step 97: slot" 80 #4ad935c0bbfd
+* "step 98: slot" 80 #4dd09836bc67
+* "step 99: slot" 80 #29b60da808a9
+* "step 100: slot" 80 #c381f5ab522d
+* "step 101: components" 79 #2bbdadfd7c38
+* "step 102: slot" 82 #8ac362e97689
+* "step 103: slot" 79 #38468628cf68
+* "step 104: wheel" 77 #45568bf7b1c5
+* "step 105: slot" 82 #8ac362e97689
+* "step 106: money or failure" 82 #93f71d3285ec
+* "step 107: slot" 77 #02b0c8cf3816
+* "step 108: slot" 79 #730e133fb02c
+* "step 109: slot" 77 #02b0c8cf3816
+* "step 110: slot" 79 #4f8512f28020
+* "step 111: way" 72 #00fecf77fa2f
+* "step 112: choice" 75 #f06601dc37b4
+* "step 113: slot" 77 #02b0c8cf3816
+* "step 114: components" 73 #6ff43873c62d
+* "step 115: slot" 73 #6ff43873c62d
+* "step 116: slot" 73 #1fbf25048142
+* "step 117: way" 66 #016f18654a48
+* "step 118: choice" 69 #343de1ad37c6
+* "step 119: components" 78 #fd0dadbe5246
+* "step 120: choice" 83 #0e578437ece8
+* "step 121: slot" 85 #904c2df364e3
+* "step 122: slot" 87 #5e0ed5fab6d9
+* "step 123: components" 80 #4ce2a202cc34
+* "step 124: slot" 78 #4a072a76868a
+* "step 125: slot" 80 #c227de0611f3
+* "step 126: choice" 132 #069844e84870
+* "step 127: money or failure" 132 #eae3221311ca
+* "step 128: row" 132 #69fce3654368
+* "step 129: slot" 134 #2c127c5cb155
+* "step 130: make" 132 #69fce3654368
+* "step 131: slot" 136 #c7c87aed4633
+* "step 132: wheel" 134 #e529c136427b
+* "step 133: make" 132 #69fce3654368
+* "step 134: slot" 134 #2c127c5cb155
+* "step 135: slot" 134 #2c127c5cb155
+* "step 136: row" 133 #21817d3bcb3a
+* "step 137: row" 132 #b989451ade07
+* "step 138: components" 137 #fb40ba5766f8
+* "step 139: components" 129 #e04ecf4fb743
+* "step 140: make" 129 #4497e3e549e9
+* "step 141: slot" 133 #26918d5a07d0
+* "step 142: slot" 133 #26918d5a07d0
+* "step 143: slot" 133 #26918d5a07d0
+* "step 144: components" 141 #90bb07da6ebe
+* "step 145: slot" 141 #767c95692233
+* "step 146: time" 139 #2f27032dce66
+* "step 147: slot" 137 #9ded74c0621f
+* "step 148: row" 136 #ec60c8387679
+* "step 149: slot" 140 #3f4a8f360b12
+* "step 150: make" 136 #ec60c8387679
+* "step 151: level" 126 #6bca2bd94c0c
+* "step 152: level" 127 #bc2d1339baa6
+* "step 153: wheel" 131 #af7150b356de
+* "step 154: slot" 129 #26071957a64d
+* "step 155: components" 139 #9c968bbf16c1
+* "step 156: wheel" 134 #3d86a698fa20
+* "step 157: level" 131 #e2a84c21dbee
+* "step 158: components" 133 #d5aa13212286
+* "step 159: make" 133 #4435f6710dd8
+* "step 160: time" 131 #ee174eb63029
+* "step 161: components" 128 #ec212ef2abf4
+* "step 162: row" 126 #7dea25ef1ed2
+* "step 163: slot" 128 #a9d24c9ae6f6
+* "step 164: row" 125 #abd2a28eb196
+* "step 165: level" 126 #9fce4090c236
+* "step 166: slot" 133 #f69f55782773
+* "step 167: components" 133 #82480bf65994
+* "step 168: wheel" 128 #9ba080eb265c
+* "step 169: recent" 82 #5477f9e95af9
+* "step 170: components" 90 #4da62ba7892d
+* "step 171: row" 88 #8976efcd8389
+* "step 172: slot" 92 #e2ab04e2fa15
+* "step 173: components" 88 #4b4990eb35bd
+* "step 174: row" 82 #01b52aae09f4
+* "step 175: components" 84 #651e894266a6
+* "step 176: slot" 91 #5506277434ac
+* "step 177: row" 83 #43697999cc19
+* "step 178: row" 83 #1682c62bf93c
+* "step 179: row" 82 #ceadf1e772ba
+* "step 180: make" 82 #ceadf1e772ba
+* "step 181: row" 83 #2e78a1364de7
+* "step 182: components" 90 #5731e8426b00
+* "step 183: wheel" 94 #2cbf5f396ae9
+* "step 184: row" 88 #5cfc84fc47bd
+* "step 185: row" 88 #68f9ff7072ef
+* "step 186: money or failure" 88 #79645b13487e
+* "step 187: make" 88 #79645b13487e
+* "step 188: slot" 95 #6fe74348f0ff
+* "step 189: way" 72 #bbdea396c7df
+* "step 190: choice" 75 #b7422e1f6316
+* "step 191: components" 72 #697acceb15ab
+* "step 192: components" 72 #7b22c0c20c63
+* "step 193: slot" 81 #c9eb958878a0
+* "step 194: slot" 81 #c9eb958878a0
+* "step 195: components" 78 #588ab7ae4e4a
+* "step 196: slot" 73 #6eb04a92b1ff
+* "step 197: slot" 75 #9ec71e9430d6
+* "step 198: slot" 75 #491a9c8cf7c8
+* "step 199: slot" 78 #588ab7ae4e4a
+- 14596 more #5f0caf8cd9f5
 --
 > "opened"
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 60x21 #9d06212561d5 258,217 60x21
   picture 45x19 #569a1e203fdb 266,219 45x19
@@ -2365,6 +2427,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -2379,6 +2442,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -2410,7 +2476,7 @@
 - ["mode 1"]
 - []
 > "step 0: way"
-  =11
+  =12
   icon "im_0.tga" 267,272 21.444x21.444
   picture 179x19 #e5e73ddcdda5 291,274 179x19
   picture 1x1 #f8de494d620f 261.444,294.889 359.889x25
@@ -2437,6 +2503,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -2453,6 +2520,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -2490,7 +2560,7 @@
 - ["mode 1", "action 0"]
 - []
 > "step 1: slot"
-  =24
+  =25
   model -309.2,-53.2 38.4x38.4 at 739,327 43x43 lit
   picture 43x43 #cf8816c76791 739,327 43x43
   model -309.2,-53.2 38.4x38.4 at 787,327 43x43
@@ -2505,6 +2575,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -2522,16 +2593,10 @@
   mouse on 1/65538 ""
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
-- "terminal/exit"
-- EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
-- "Close"
-- "terminalRecent"
-- EnbUiRect(X 258, Y 217, Width 60, Height 21)
-- "Recall recent formula list."
-- "terminal/ITEM00"
-- EnbUiRect(X 321, Y 217, Width 64, Height 21)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
 > "step 2: slot"
-  =19
+  =20
   model -309.2,-53.2 38.4x38.4 at 643,241 57x57 lit
   picture 57x57 #789a4918e382 643,241 57x57
   model -309.2,-53.2 38.4x38.4 at 954,241 57x57
@@ -2539,212 +2604,213 @@
   model -309.2,-53.2 38.4x38.4 at 643,327 43x43
   model -309.2,-53.2 38.4x38.4 at 691,327 43x43
   model -309.2,-53.2 38.4x38.4 at 739,327 43x43
-  =26
+  =27
   mouse on 1/0 "The manufactured item appears here"
-* "step 3: slot" 53 #f1f229bdef2c
-* "step 4: slot" 53 #793013401f4b
-* "step 5: slot" 53 #2faefb1c50a4
-* "step 6: slot" 53 #793013401f4b
-* "step 7: slot" 53 #f1f229bdef2c
-* "step 8: choice" 57 #f729dc9906c8
-* "step 9: money or failure" 57 #1c2bd416fba2
-* "step 10: money or failure" 57 #c516a18a423b
-* "step 11: slot" 59 #a44808ad7a42
-* "step 12: slot" 59 #776d146e41f2
-* "step 13: choice" 56 #6e891fbc1ca5
-* "step 14: components" 75 #b333df9e4145
-* "step 15: slot" 79 #cc88fc119799
-* "step 16: slot" 79 #86c7901d22a5
-* "step 17: way" 68 #6f8e69559063
-* "step 18: components" 67 #250c3b85886d
-* "step 19: slot" 71 #1f86e4735bd5
-* "step 20: slot" 71 #85c004520ed6
-* "step 21: choice" 73 #76daf007de02
-* "step 22: slot" 77 #83e207804219
-* "step 23: choice" 69 #7e9ef26abcbf
-* "step 24: slot" 73 #8adf3a47a706
-* "step 25: slot" 73 #7bc265238347
-* "step 26: slot" 73 #a2d67eef9e77
-* "step 27: slot" 71 #ca2e17c3df24
-* "step 28: choice" 108 #ad2d2725aa48
-* "step 29: row" 109 #9be269627a15
-* "step 30: wheel" 113 #548cb12ab646
-* "step 31: wheel" 111 #470fca4ba06a
-* "step 32: row" 109 #9be269627a15
-* "step 33: make" 109 #9be269627a15
-* "step 34: make" 109 #9be269627a15
-* "step 35: way" 73 #32c8a99b5802
-* "step 36: way" 109 #9be269627a15
-* "step 37: make" 109 #9be269627a15
-* "step 38: row" 109 #9be269627a15
-* "step 39: make" 109 #9be269627a15
-* "step 40: slot" 113 #548cb12ab646
-* "step 41: slot" 113 #5bfdd9bfbb18
-* "step 42: slot" 113 #548cb12ab646
-* "step 43: money or failure" 113 #37c2f4156304
-* "step 44: slot" 111 #b5a198439df1
-* "step 45: slot" 113 #f59ea0622a02
-* "step 46: row" 109 #4c0aee45bb73
-* "step 47: level" 107 #b24d5342fd90
-* "step 48: row" 107 #b24d5342fd90
-* "step 49: slot" 111 #1a960b748911
-* "step 50: wheel" 109 #16b49f9b0ef8
-* "step 51: slot" 111 #1a960b748911
-* "step 52: slot" 111 #1a960b748911
-* "step 53: slot" 111 #e3ee030e5097
-* "step 54: level" 106 #6e4d1a32b906
-* "step 55: row" 106 #6e4d1a32b906
-* "step 56: components" 107 #ad1bd2b6dd85
-* "step 57: make" 108 #e1967de9b4fa
-* "step 58: money or failure" 108 #e0c5ee4c4f2c
-* "step 59: wheel" 110 #f19446c0d134
-* "step 60: components" 110 #397374543ad7
-* "step 61: level" 105 #43290412f9b9
-* "step 62: slot" 109 #cd819726e840
-* "step 63: components" 106 #b80994485a38
-* "step 64: components" 110 #f530761dc637
-* "step 65: slot" 112 #50ae89e26f98
-* "step 66: slot" 117 #64f26d9e74c2
-* "step 67: wheel" 110 #c79afbacb914
-* "step 68: components" 114 #3cf341f27629
-* "step 69: level" 113 #7e8379deaa01
-* "step 70: level" 112 #56970481ae2b
-* "step 71: slot" 114 #976342eef8fb
-* "step 72: wheel" 114 #976342eef8fb
-* "step 73: components" 109 #081aa78d8ebb
-* "step 74: slot" 109 #f0719e4a8f72
-* "step 75: slot" 109 #081aa78d8ebb
-* "step 76: slot" 114 #1fda3bc9c746
-* "step 77: slot" 111 #491dc48e521a
-* "step 78: slot" 111 #98c9bf71f4d9
-* "step 79: slot" 114 #1fda3bc9c746
-* "step 80: time" 112 #0d56aea9903a
-* "step 81: wheel" 112 #0d56aea9903a
-* "step 82: make" 105 #b74a41400fce
-* "step 83: slot" 112 #0d56aea9903a
-* "step 84: level" 104 #d3c836c12f5d
-* "step 85: answer" 104 #d3c836c12f5d
-* "step 86: way" 67 #92a1a94051f3
-* "step 87: components" 70 #5d7ba5e8329e
-* "step 88: choice" 73 #af405bba3a51
-* "step 89: slot" 77 #b81d8b786535
-* "step 90: slot" 75 #1d0cdff26512
-* "step 91: components" 76 #c1edcae48ce4
-* "step 92: components" 72 #51454caa58c6
-* "step 93: recent" 78 #139513a32899
-* "step 94: components" 85 #b5daa2d08635
-* "step 95: slot" 89 #e9164c54a2a9
-* "step 96: slot" 87 #454b40d974ae
-* "step 97: recent" 85 #b5daa2d08635
-* "step 98: row" 84 #2dcf3d0647a2
-* "step 99: make" 84 #2dcf3d0647a2
-* "step 100: money or failure" 84 #64c45b001676
-* "step 101: make" 84 #64c45b001676
-* "step 102: money or failure" 84 #4e57e5fe083d
-* "step 103: components" 84 #f30a46f6a339
-* "step 104: make" 84 #5635f7bc9385
-* "step 105: slot" 88 #71b2b16f8e5f
-* "step 106: slot" 86 #a08a4bdab4c5
-* "step 107: slot" 86 #5c60451fa954
-* "step 108: slot" 88 #71b2b16f8e5f
-* "step 109: slot" 88 #66655474b0ad
-* "step 110: slot" 86 #a08a4bdab4c5
-* "step 111: components" 98 #49ae8416c0d5
-* "step 112: slot" 98 #49ae8416c0d5
-* "step 113: slot" 95 #ea53c9eed6c6
-* "step 114: slot" 98 #49ae8416c0d5
-* "step 115: slot" 98 #49ae8416c0d5
-* "step 116: slot" 95 #ea53c9eed6c6
-* "step 117: wheel" 95 #8733587df989
-* "step 118: slot" 95 #278a34a5d8de
-* "step 119: wheel" 95 #acfa8faf71c2
-* "step 120: components" 87 #fc980646edd2
-* "step 121: slot" 89 #acda6685fa13
-* "step 122: slot" 89 #c5d303c3d082
-* "step 123: time" 87 #6fc1d18c6433
-* "step 124: slot" 90 #15e166ffd0e8
-* "step 125: row" 82 #1b0d7aa78a98
-* "step 126: components" 87 #aa290ddb7ee2
-* "step 127: components" 88 #f637c063814f
-* "step 128: make" 89 #7395209581e9
-* "step 129: components" 80 #5921b53065bf
-* "step 130: slot" 84 #6136bcba1369
-* "step 131: slot" 82 #fad6fa11727a
-* "step 132: slot" 82 #f3be49571c27
-* "step 133: components" 91 #2208eeeab13a
-* "step 134: slot" 91 #2208eeeab13a
-* "step 135: components" 84 #8f52a08ab27c
-* "step 136: money or failure" 84 #18682bd9e971
-* "step 137: time" 82 #2b713ef036bb
-* "step 138: slot" 82 #38b2e65e7720
-* "step 139: row" 79 #5cf334f299a7
-* "step 140: row" 78 #6f5b8c4a9b20
-* "step 141: slot" 80 #5a06850071a4
-* "step 142: slot" 82 #5181d602b6e9
-* "step 143: components" 82 #0b0aad36ff39
-* "step 144: slot" 80 #3f92eb2da996
-* "step 145: slot" 80 #e80c0150bd55
-* "step 146: slot" 85 #264c31d96364
-* "step 147: money or failure" 85 #23de3c3d607d
-* "step 148: row" 76 #953fc724872b
-* "step 149: components" 86 #807fd3eb5a0c
-* "step 150: components" 88 #fd763dbe191e
-* "step 151: make" 88 #fd763dbe191e
-* "step 152: slot" 95 #55c960a74ed0
-* "step 153: row" 89 #58af9ea4bff1
-* "step 154: slot" 93 #82790ba3b995
-* "step 155: make" 89 #58af9ea4bff1
-* "step 156: row" 88 #7a358bb07f84
-* "step 157: row" 89 #f45bf9b14ef5
-* "step 158: slot" 93 #41fee6c1bed1
-* "step 159: wheel" 91 #2ed721e0aba3
-* "step 160: make" 89 #f45bf9b14ef5
-* "step 161: row" 89 #f0888f04ae46
-* "step 162: row" 89 #f0888f04ae46
-* "step 163: slot" 96 #958fc1af3a89
-* "step 164: make" 89 #f0888f04ae46
-* "step 165: slot" 93 #ba00420c9287
-* "step 166: way" 73 #1a1135c8a9fb
-* "step 167: components" 62 #99b13f407a5d
-* "step 168: make" 62 #99b13f407a5d
-* "step 169: components" 63 #461c9b343a64
-* "step 170: components" 70 #adcf7cd3a90c
-* "step 171: make" 71 #f61a5a1a0069
-* "step 172: slot" 75 #7ac55f7d06b0
-* "step 173: money or failure" 75 #8afccd47498b
-* "step 174: slot" 78 #4b1e62c23403
-* "step 175: money or failure" 78 #531ed1fb74d9
-* "step 176: time" 76 #0ad5a756b24c
-* "step 177: slot" 71 #ade4d4769e85
-* "step 178: slot" 76 #0ad5a756b24c
-* "step 179: answer" 76 #64be2ca6c4cd
-* "step 180: slot" 71 #a14628f3d735
-* "step 181: components" 71 #94b3699c5388
-* "step 182: make" 69 #c17d00d685b8
-* "step 183: slot" 73 #3a32115777f4
-* "step 184: time" 71 #ca4bfab0561f
-* "step 185: make" 67 #8a3d2cba1b4c
-* "step 186: slot" 71 #89ac15164ef0
-* "step 187: components" 72 #8771d88e4a59
-* "step 188: recent" 81 #5c7520a63cf0
-* "step 189: slot" 83 #1f82ea1f3104
-* "step 190: row" 82 #3f8bc923fcc9
-* "step 191: wheel" 86 #213cd6734762
-* "step 192: way" 66 #ca16d2d6ae54
-* "step 193: choice" 72 #5f418f83b1ea
-* "step 194: money or failure" 71 #30bbe36fa457
-* "step 195: slot" 75 #b38450ec537b
-* "step 196: slot" 75 #b38450ec537b
-* "step 197: components" 76 #4c884d29b58a
-* "step 198: money or failure" 77 #79fdd27ee5c6
-* "step 199: slot" 77 #79fdd27ee5c6
-- 11678 more #020d1bb8f558
+* "step 3: slot" 55 #bfb64f1a07c9
+* "step 4: slot" 55 #efcd5461b23a
+* "step 5: slot" 55 #eec8e987f559
+* "step 6: slot" 55 #efcd5461b23a
+* "step 7: slot" 55 #bfb64f1a07c9
+* "step 8: choice" 59 #d6d0f08a68a5
+* "step 9: money or failure" 59 #9e460adc0c5f
+* "step 10: money or failure" 59 #955337f7a31e
+* "step 11: slot" 61 #5186fa133078
+* "step 12: slot" 61 #4c9ef9828f5d
+* "step 13: choice" 58 #025b01880a95
+* "step 14: components" 77 #5265d33214f0
+* "step 15: slot" 81 #29a715330400
+* "step 16: slot" 81 #b7ad57288b5d
+* "step 17: way" 70 #1e28f66fff7b
+* "step 18: components" 69 #882a4169df6a
+* "step 19: slot" 73 #c3e8a280e003
+* "step 20: slot" 73 #36a4ea813d40
+* "step 21: choice" 75 #4f7b10730dc4
+* "step 22: slot" 79 #0870b874153f
+* "step 23: choice" 71 #f372832529ec
+* "step 24: slot" 75 #3dda348faf1a
+* "step 25: slot" 75 #eedfb95bbeb2
+* "step 26: slot" 75 #cd208982c6b5
+* "step 27: slot" 73 #5685088fe92e
+* "step 28: choice" 110 #a8fca2b6f65d
+* "step 29: row" 111 #4685a158ffdf
+* "step 30: wheel" 115 #12491066d73e
+* "step 31: wheel" 113 #7aace65d3ba2
+* "step 32: row" 111 #4685a158ffdf
+* "step 33: make" 111 #4685a158ffdf
+* "step 34: make" 111 #4685a158ffdf
+* "step 35: way" 75 #7dca78da39eb
+* "step 36: way" 111 #4685a158ffdf
+* "step 37: make" 111 #4685a158ffdf
+* "step 38: row" 111 #4685a158ffdf
+* "step 39: make" 111 #4685a158ffdf
+* "step 40: slot" 115 #12491066d73e
+* "step 41: slot" 115 #9d4034d2c7db
+* "step 42: slot" 115 #12491066d73e
+* "step 43: money or failure" 115 #38e71423c768
+* "step 44: slot" 113 #afa8cc7e6ecf
+* "step 45: slot" 115 #9abf75e546c6
+* "step 46: row" 111 #5a823710da9b
+* "step 47: level" 109 #55f276d945ce
+* "step 48: row" 109 #55f276d945ce
+* "step 49: slot" 113 #f966a5ce85a4
+* "step 50: wheel" 111 #d0dc93b05c44
+* "step 51: slot" 113 #f966a5ce85a4
+* "step 52: slot" 113 #f966a5ce85a4
+* "step 53: slot" 113 #ebff17f36c7b
+* "step 54: level" 108 #446ee3ed2ef6
+* "step 55: row" 108 #446ee3ed2ef6
+* "step 56: components" 109 #a6dd74a409e9
+* "step 57: make" 110 #dcc4deee93f6
+* "step 58: money or failure" 110 #6abac3a904d9
+* "step 59: wheel" 112 #9a0ec2124070
+* "step 60: components" 112 #9e9fc160555a
+* "step 61: level" 107 #6477d080c871
+* "step 62: slot" 111 #cd75a005c48d
+* "step 63: components" 108 #2dc1edb4a246
+* "step 64: components" 112 #38a2a2807331
+* "step 65: slot" 114 #06fb740807e2
+* "step 66: slot" 119 #c4a26927903d
+* "step 67: wheel" 112 #a6c471409ac6
+* "step 68: components" 116 #b6e56ca4d7a1
+* "step 69: level" 115 #92698e1ed9ed
+* "step 70: level" 114 #ca99ce4944ee
+* "step 71: slot" 116 #7600edca08d7
+* "step 72: wheel" 116 #7600edca08d7
+* "step 73: components" 111 #6cdd37d82788
+* "step 74: slot" 111 #3ab8d52ab1bc
+* "step 75: slot" 111 #6cdd37d82788
+* "step 76: slot" 116 #7872372a9d94
+* "step 77: slot" 113 #2f7376d9fd0e
+* "step 78: slot" 113 #7fd4cb8ba219
+* "step 79: slot" 116 #7872372a9d94
+* "step 80: time" 114 #5b551081a5bf
+* "step 81: wheel" 114 #5b551081a5bf
+* "step 82: make" 107 #6c7187f7ae95
+* "step 83: slot" 114 #5b551081a5bf
+* "step 84: level" 106 #0c9fdae9d424
+* "step 85: answer" 106 #0c9fdae9d424
+* "step 86: way" 69 #7ed224008f43
+* "step 87: components" 72 #9163506d9d14
+* "step 88: choice" 75 #b46f192d4469
+* "step 89: slot" 79 #cafd88938223
+* "step 90: slot" 77 #d896939c143f
+* "step 91: components" 78 #2c9e4b9bb0ea
+* "step 92: components" 74 #98b2107eef60
+* "step 93: recent" 80 #2922fe6e0c92
+* "step 94: components" 87 #c85a8a155624
+* "step 95: slot" 91 #07c8f568932b
+* "step 96: slot" 89 #68d11cf1e4d9
+* "step 97: recent" 87 #c85a8a155624
+* "step 98: row" 86 #253a52f3560b
+* "step 99: make" 86 #253a52f3560b
+* "step 100: money or failure" 86 #ea93c08f3ba1
+* "step 101: make" 86 #ea93c08f3ba1
+* "step 102: money or failure" 86 #ad31c56e15b0
+* "step 103: components" 86 #3784488d68c2
+* "step 104: make" 86 #1d68b467662e
+* "step 105: slot" 90 #93138bf8c0a9
+* "step 106: slot" 88 #e75fe8513028
+* "step 107: slot" 88 #d2befb7d9781
+* "step 108: slot" 90 #93138bf8c0a9
+* "step 109: slot" 90 #667fd5c23b85
+* "step 110: slot" 88 #e75fe8513028
+* "step 111: components" 100 #44c4a072c0cb
+* "step 112: slot" 100 #44c4a072c0cb
+* "step 113: slot" 97 #edda7850de56
+* "step 114: slot" 100 #44c4a072c0cb
+* "step 115: slot" 100 #44c4a072c0cb
+* "step 116: slot" 97 #edda7850de56
+* "step 117: wheel" 97 #9d895ae8f639
+* "step 118: slot" 97 #aabe920a1ca7
+* "step 119: wheel" 97 #decec69adbb5
+* "step 120: components" 89 #e859fb041184
+* "step 121: slot" 91 #e2a3f2cc0497
+* "step 122: slot" 91 #88397ae6549a
+* "step 123: time" 89 #d948367cedc6
+* "step 124: slot" 92 #dd24a197b239
+* "step 125: row" 84 #8dc49e8a612b
+* "step 126: components" 89 #f5160e8427d2
+* "step 127: components" 90 #f569460f8dc7
+* "step 128: make" 91 #21d369ba4569
+* "step 129: components" 82 #900384a5fbaa
+* "step 130: slot" 86 #b2a5c83e8e4e
+* "step 131: slot" 84 #29b24a83876f
+* "step 132: slot" 84 #0361e5b7734e
+* "step 133: components" 93 #e86d4caf10e0
+* "step 134: slot" 93 #e86d4caf10e0
+* "step 135: components" 86 #b6a74ca00f3b
+* "step 136: money or failure" 86 #6cd7a472ec2b
+* "step 137: time" 84 #1a8e350a8c79
+* "step 138: slot" 84 #09bc3229ee2f
+* "step 139: row" 81 #c92c93c0a589
+* "step 140: row" 80 #5712de61d8df
+* "step 141: slot" 82 #2e868ece87d8
+* "step 142: slot" 84 #5946a516acaa
+* "step 143: components" 84 #7768c8419c7b
+* "step 144: slot" 82 #c28af5ad02a0
+* "step 145: slot" 82 #035c76936c64
+* "step 146: slot" 87 #82dfa1814930
+* "step 147: money or failure" 87 #9e483200b76e
+* "step 148: row" 78 #027fbf525d72
+* "step 149: components" 88 #0fbdb83d2206
+* "step 150: components" 90 #e1d67ca067ed
+* "step 151: make" 90 #e1d67ca067ed
+* "step 152: slot" 97 #997b2dc54cd4
+* "step 153: row" 91 #9f1a0c7a7a30
+* "step 154: slot" 95 #f4d924074aa0
+* "step 155: make" 91 #9f1a0c7a7a30
+* "step 156: row" 90 #987f02325c45
+* "step 157: row" 91 #bb56c4093c65
+* "step 158: slot" 95 #8226652d70f1
+* "step 159: wheel" 93 #2eab25e90503
+* "step 160: make" 91 #bb56c4093c65
+* "step 161: row" 91 #27276941a3af
+* "step 162: row" 91 #27276941a3af
+* "step 163: slot" 98 #9c0064a54ebd
+* "step 164: make" 91 #27276941a3af
+* "step 165: slot" 95 #5917f9e2a7c6
+* "step 166: way" 75 #ed3f93ed2c66
+* "step 167: components" 64 #ed100aeb43e9
+* "step 168: make" 64 #ed100aeb43e9
+* "step 169: components" 65 #fc1c8feff8b1
+* "step 170: components" 72 #fcfe643874f4
+* "step 171: make" 73 #327ae2bf76e0
+* "step 172: slot" 77 #dd95547c169e
+* "step 173: money or failure" 77 #f13a7d3a5b3a
+* "step 174: slot" 80 #be185f73e4e9
+* "step 175: money or failure" 80 #0b1fb26cde12
+* "step 176: time" 78 #f364b7e10ea7
+* "step 177: slot" 73 #10a5e7a418e7
+* "step 178: slot" 78 #f364b7e10ea7
+* "step 179: answer" 78 #67631a1c74d3
+* "step 180: slot" 73 #4bf7716d8c3f
+* "step 181: components" 73 #640e6f6c7572
+* "step 182: make" 71 #6dbccae3e021
+* "step 183: slot" 75 #caec9d025b6f
+* "step 184: time" 73 #e78c46a7c83f
+* "step 185: make" 69 #648d120d0abd
+* "step 186: slot" 73 #1e3e4f379514
+* "step 187: components" 74 #2c853a00fd47
+* "step 188: recent" 83 #be059c7d1b8b
+* "step 189: slot" 85 #d5b90743a83a
+* "step 190: row" 84 #44742ee82db8
+* "step 191: wheel" 88 #3b0dbb81a1b2
+* "step 192: way" 68 #b3efb6871192
+* "step 193: choice" 74 #9ccb7970d602
+* "step 194: money or failure" 73 #fcb2e35a90fa
+* "step 195: slot" 77 #70fa4b7febf5
+* "step 196: slot" 77 #70fa4b7febf5
+* "step 197: components" 78 #e627c6cdb012
+* "step 198: money or failure" 79 #4b79de228e8e
+* "step 199: slot" 79 #4b79de228e8e
+- 12281 more #d63c7e1fd38a
 == NoLineIsTakenWhileItRefines
 --
 > "opened"
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -2768,6 +2834,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -2780,6 +2847,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -2806,7 +2876,7 @@
 - ["mode 4"]
 - []
 > "on its way"
-  =6
+  =7
   picture 52x19 #17e5cfe1c3f5 326,280 52x19
   picture 1x1 #f8de494d620f 323.444,298.444 280.889x21
   picture 49x19 #a6e56e7a6278 326,301 49x19
@@ -2848,6 +2918,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 280.889x21 None "Alloy 00\nClick to choose it"
   place 2/1 323.444,298.444 280.889x21 None "Alloy 01\nClick to choose it"
@@ -2872,6 +2943,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -2917,14 +2991,8 @@
 - EnbUiRect(X 626, Y 363, Width 43, Height 43)
 - "a text of 16 #577d85a19d52"
 - EnbUiRect(X 674, Y 363, Width 43, Height 43)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 722, Y 363, Width 43, Height 43)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 770, Y 363, Width 43, Height 43)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 818, Y 363, Width 43, Height 43)
 > "told"
-  =9
+  =10
   picture 51x19 #d5117cfc06d2 326,322 51x19
   picture 1x1 #6ed280cc99e3 323.444,340.444 280.889x21
   picture 274x19 #bbe49c7b4f75 326,343 274x19
@@ -2962,6 +3030,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 280.889x21 None "Alloy 00\nClick to choose it"
   place 2/1 323.444,298.444 280.889x21 None "Alloy 01\nClick to choose it"
@@ -2985,19 +3054,20 @@
   place 3/2 626,590 158x27 None "Begin refining."
   place 3/3 791,590 158x27 None "Refine stack"
 > "over"
-  =68
-* "another one" 69 #24a906f567f2
-* "on its way" 69 #a2b1cfe1a72a
-* "told" 68 #e301202ea306
-* "over" 68 #e301202ea306
-* "another one" 69 #24a906f567f2
-- 451 more #ffedfadd0e76
+  =70
+* "another one" 71 #67b6e7f58a71
+* "on its way" 71 #d40820ac84e1
+* "told" 70 #9bc4c3ff515d
+* "over" 70 #9bc4c3ff515d
+* "another one" 71 #67b6e7f58a71
+- 478 more #5a4ec39aff62
 == RefiningIsAsToday
 --
 > "opened"
   EnbOwnRefining 234.4,166.4 555x352.5
   frame Window 234.4,166.4 555x352.5 by 0.75
   picture 61x21 #a31cb01cd28e 239.2,175.2 48.8x16.8
+  picture 16x16 #962d9aacf724 748.8,176.8 12.8x12.8 opacity 0.45
   picture 22x22 #ec192853a134 764,173.6 17.6x17.6
   frame Info 241.9,196.4 243x315 by 0.75
   picture 140x18 #5cca67a4e2b7 245.6,202.4 112x14.4
@@ -3021,6 +3091,7 @@
   picture 166x28 #b399c78971ff 639.2,481.6 132.8x22.4 opacity 0.55
   picture 80x20 #510cc84fba8d 673.6,485.6 64x16
   place -1/0 234.4,166.4 555x352.5 None
+  place -8/0 745.9,173.9 18x18 None "Window settings"
   place -2/0 763.9,173.9 18x18 None "Close"
   place 1/0 500,217.6 48x48 None
   place 1/65536 500,289.6 36x36 None
@@ -3033,6 +3104,9 @@
   place 3/3 639.2,481.6 132.8x22.4 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 234.4, Y 166.4, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 745.9, Y 173.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 763.9, Y 173.9, Width 18, Height 18)
 - "Close"
@@ -3059,13 +3133,16 @@
 - ["mode 4"]
 - []
 > "step 0: money"
-  =18
+  =19
   picture 52x20 #f6c398217dde 596.8,339.2 41.6x16
   =1
   picture 48x20 #a6220b2ea8a7 736.8,339.2 38.4x16
-  =15
+  =16
 - "mterm/frame"
 - EnbUiRect(X 234.4, Y 166.4, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 745.9, Y 173.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 763.9, Y 173.9, Width 18, Height 18)
 - "Close"
@@ -3092,7 +3169,7 @@
 - ["mode 4"]
 - []
 > "step 1: slot"
-  =9
+  =10
   model -309.2,-53.2 38.4x38.4 at 500,217.6 48x48 lit
   picture 60x60 #847b7315c04b 500,217.6 48x48
   picture 52x18 #97e46db2ee75 497.6,274.4 41.6x14.4
@@ -3111,6 +3188,7 @@
   picture 166x28 #b399c78971ff 639.2,481.6 132.8x22.4 opacity 0.55
   picture 80x20 #510cc84fba8d 673.6,485.6 64x16
   place -1/0 234.4,166.4 555x352.5 None
+  place -8/0 745.9,173.9 18x18 None "Window settings"
   place -2/0 763.9,173.9 18x18 None "Close"
   place 1/0 500,217.6 48x48 None
   place 1/65536 500,289.6 36x36 None
@@ -3124,6 +3202,9 @@
   mouse on 1/0 "The refined item appears here"
 - "mterm/frame"
 - EnbUiRect(X 234.4, Y 166.4, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 745.9, Y 173.9, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 763.9, Y 173.9, Width 18, Height 18)
 - "Close"
@@ -3139,17 +3220,8 @@
 - EnbUiRect(X 620, Y 289.6, Width 36, Height 36)
 - "a text of 16 #f0f23ad622dd"
 - EnbUiRect(X 660, Y 289.6, Width 36, Height 36)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 700, Y 289.6, Width 36, Height 36)
-- "terminal/go"
-- EnbUiRect(X 500, Y 481.6, Width 132.8, Height 22.4)
-- "Begin refining."
-- "terminal/r_stack"
-- EnbUiRect(X 639.2, Y 481.6, Width 132.8, Height 22.4)
-- "Refine stack"
-- "The refined item appears here"
 > "step 2: wheel"
-  =9
+  =10
   model -309.2,-53.2 38.4x38.4 at 500,217.6 48x48
   picture 52x18 #97e46db2ee75 497.6,274.4 41.6x14.4
   model -309.2,-53.2 38.4x38.4 at 500,289.6 36x36
@@ -3167,6 +3239,7 @@
   picture 166x28 #b399c78971ff 639.2,481.6 132.8x22.4 opacity 0.55
   picture 80x20 #510cc84fba8d 673.6,485.6 64x16
   place -1/0 234.4,166.4 555x352.5 None
+  place -8/0 745.9,173.9 18x18 None "Window settings"
   place -2/0 763.9,173.9 18x18 None "Close"
   place 1/0 500,217.6 48x48 None
   place 1/65536 500,289.6 36x36 None
@@ -3178,209 +3251,210 @@
   place 3/2 500,481.6 132.8x22.4 None "Begin refining."
   place 3/3 639.2,481.6 132.8x22.4 None "Refine stack"
   mouse on 3/2 "Begin refining."
-* "step 3: money" 37 #23fbc7add51f
-* "step 4: slot" 38 #b09b394743c3
-* "step 5: answer" 38 #b09b394743c3
-* "step 6: slot" 38 #4f4062e251bc
-* "step 7: components" 59 #60df6d8d9efb
-* "step 8: failure" 60 #99a7da524b0b
-* "step 9: components" 58 #06c28b9797ca
-* "step 10: components" 57 #6290c775bbb4
-* "step 11: answer" 57 #6290c775bbb4
-* "step 12: money" 57 #025edea42846
-* "step 13: slot" 57 #025edea42846
-* "step 14: failure" 58 #5e3e8063a6c4
-* "step 15: components" 61 #12110eed5837
-* "step 16: another list" 77 #4bd0785e19ed
-* "step 17: money" 77 #a4809ddd8956
-* "step 18: another list" 65 #eb7174893ed9
-* "step 19: components" 58 #22032235fc54
-* "step 20: failure" 57 #f9952ce6a2ca
-* "step 21: slot" 59 #6ffc0e33ffde
-* "step 22: money" 59 #b0c1f5f85058
-* "step 23: slot" 57 #1c70430b1c3a
-* "step 24: failure" 56 #cf1056a86ce8
-* "step 25: money" 56 #ae4f59720dfd
-* "step 26: failure" 58 #7a3e14ba6847
-* "step 27: failure" 56 #ae4f59720dfd
-* "step 28: row" 55 #17f9cf43f6da
-* "step 29: slot" 57 #fccb76922999
-* "step 30: row" 54 #87e38ed0d757
-* "step 31: row" 54 #87e38ed0d757
-* "step 32: row" 54 #87e38ed0d757
-* "step 33: press" 54 #87e38ed0d757
-* "step 34: slot" 58 #be0aa4f5c54a
-* "step 35: wheel" 61 #f9a071c9b04e
-* "step 36: another list" 88 #8694829dda61
-* "step 37: press" 81 #978ec6e776f3
-* "step 38: press" 81 #978ec6e776f3
-* "step 39: press" 81 #978ec6e776f3
-* "step 40: components" 82 #7506f03b6b57
-* "step 41: press" 83 #886546821362
-* "step 42: row" 83 #7d55b17fff0c
-* "step 43: slot" 87 #f91a5ebe0fb8
-* "step 44: answer" 87 #f91a5ebe0fb8
-* "step 45: press" 83 #7d55b17fff0c
-* "step 46: press" 83 #7d55b17fff0c
-* "step 47: row" 82 #b2d4264f2b65
-* "step 48: failure" 83 #b330885c469f
-* "step 49: wheel" 85 #f49c5eaf8965
-* "step 50: failure" 86 #d1406dc92010
-* "step 51: components" 79 #e625b2c88d0a
-* "step 52: wheel" 79 #ea6ba863f83c
-* "step 53: another list" 73 #120349d41fc0
-* "step 54: another list" 52 #6f7860fb6e84
-* "step 55: components" 60 #98df5b85b7f1
-* "step 56: row" 59 #a4117d71fe6a
-* "step 57: components" 59 #afb7e16b5504
-* "step 58: slot" 66 #759ec61d3bd2
-* "step 59: slot" 63 #a0448bbbe97f
-* "step 60: components" 63 #996be4190873
-* "step 61: answer" 63 #27d2c0e34cb8
-* "step 62: wheel" 63 #5a4109fafb30
-* "step 63: row" 55 #a055a686f646
-* "step 64: row" 55 #a055a686f646
-* "step 65: slot" 59 #70ae2f4544b3
-* "step 66: wheel" 57 #c99752ea9eee
-* "step 67: components" 58 #e8087d4c8bb4
-* "step 68: slot" 63 #cb127b039ec7
-* "step 69: row" 57 #13ae00ce9907
-* "step 70: slot" 64 #f9f7d4e8a903
-* "step 71: components" 55 #0064d2bd4d16
-* "step 72: press" 53 #27793a346529
-* "step 73: failure" 52 #2f9aef760111
-* "step 74: another list" 91 #4afe0136938a
-* "step 75: row" 91 #c33adc4857ce
-* "step 76: answer" 91 #5e7623e2b66e
-* "step 77: slot" 93 #f709239bb9f5
-* "step 78: row" 90 #2c79bc17a61e
-* "step 79: slot" 97 #23c5a56a91df
-* "step 80: slot" 92 #e7f79bbd7ec1
-* "step 81: row" 90 #4f5ff849e23f
-* "step 82: slot" 97 #8443e9c61b9a
-* "step 83: wheel" 92 #5af548b4e2c6
-* "step 84: press" 90 #4f44ac268150
-* "step 85: failure" 89 #78543722e8e3
-* "step 86: press" 89 #78543722e8e3
-* "step 87: money" 89 #037ddc972c03
-* "step 88: press" 89 #037ddc972c03
-* "step 89: components" 94 #0f2b56389114
-* "step 90: components" 97 #edbcaea976f3
-* "step 91: money" 97 #3d2ac1681e92
-* "step 92: press" 98 #d7abba947045
-* "step 93: money" 98 #18ef46840d69
-* "step 94: answer" 98 #18ef46840d69
-* "step 95: money" 98 #1d94aec9235c
-* "step 96: row" 97 #e4e8a5417963
-* "step 97: failure" 97 #e4e8a5417963
-* "step 98: answer" 97 #e4e8a5417963
-* "step 99: slot" 101 #745f66981897
-* "step 100: wheel" 99 #f3cd294267a3
-* "step 101: wheel" 100 #4327171390ba
-* "step 102: row" 97 #9f4a99fcdcf8
-* "step 103: wheel" 104 #216201b53537
-* "step 104: wheel" 99 #1fe25136a572
-* "step 105: row" 97 #e79b97004c27
-* "step 106: another list" 55 #38d9a2f914b5
-* "step 107: another list" 97 #69ce64ceca12
-* "step 108: row" 98 #536001f3d74c
-* "step 109: row" 97 #0e9ee6b72a6f
-* "step 110: slot" 101 #547073258ffb
-* "step 111: press" 97 #0e9ee6b72a6f
-* "step 112: wheel" 100 #658f3dd5edef
-* "step 113: press" 98 #1d5dbef4625b
-* "step 114: wheel" 99 #0cf26e9fdd95
-* "step 115: answer" 99 #0cf26e9fdd95
-* "step 116: failure" 99 #0cf26e9fdd95
-* "step 117: wheel" 100 #673cef456fc4
-* "step 118: press" 98 #1d5dbef4625b
-* "step 119: another list" 97 #4ca235ff4a1d
-* "step 120: failure" 99 #87dee9fe3f16
-* "step 121: row" 99 #87dee9fe3f16
-* "step 122: wheel" 106 #14b73e93a070
-* "step 123: row" 99 #ecad81b98e36
-* "step 124: failure" 97 #edb05f8b9991
-* "step 125: press" 97 #edb05f8b9991
-* "step 126: failure" 98 #833f9c747081
-* "step 127: row" 99 #fda909f4474d
-* "step 128: failure" 99 #fda909f4474d
-* "step 129: failure" 98 #0df2a2c4f2e2
-* "step 130: slot" 102 #f8b328d30d3a
-* "step 131: wheel" 99 #8169b62769d2
-* "step 132: wheel" 100 #d6eb8cf79c86
-* "step 133: failure" 101 #f41d444ee656
-* "step 134: wheel" 100 #06f3ba2da85e
-* "step 135: press" 98 #b3cc926411a1
-* "step 136: press" 98 #b3cc926411a1
-* "step 137: row" 99 #da5312491d42
-* "step 138: slot" 103 #be129e9ec152
-* "step 139: money" 103 #17e06c2b8986
-* "step 140: press" 99 #228ed4efd854
-* "step 141: press" 99 #228ed4efd854
-* "step 142: press" 99 #228ed4efd854
-* "step 143: components" 99 #94f1c912a04e
-* "step 144: row" 99 #48a4226e1e75
-* "step 145: slot" 101 #b115ea12eb08
-* "step 146: press" 99 #48a4226e1e75
-* "step 147: components" 96 #f5908f44cfd8
-* "step 148: components" 97 #991e0952c409
-* "step 149: failure" 98 #377eca39fd93
-* "step 150: press" 98 #377eca39fd93
-* "step 151: components" 98 #1bbcba6a4cb1
-* "step 152: row" 98 #88e261fcebed
-* "step 153: answer" 98 #88e261fcebed
-* "step 154: failure" 96 #d171f493bf00
-* "step 155: answer" 96 #d171f493bf00
-* "step 156: slot" 103 #fcd749a53b5b
-* "step 157: failure" 104 #e1be3d133dae
-* "step 158: answer" 104 #e1be3d133dae
-* "step 159: slot" 104 #f877522767bf
-* "step 160: failure" 104 #f877522767bf
-* "step 161: money" 104 #f38161da5bc2
-* "step 162: failure" 105 #8a68817bef51
-* "step 163: components" 98 #b4d0ace5fa22
-* "step 164: press" 94 #19b490cc82eb
-* "step 165: answer" 94 #19b490cc82eb
-* "step 166: wheel" 96 #c5210917d804
-* "step 167: press" 94 #675c6dcef8ee
-* "step 168: failure" 94 #675c6dcef8ee
-* "step 169: failure" 94 #675c6dcef8ee
-* "step 170: money" 94 #ae287066ff38
-* "step 171: money" 94 #b060ad988550
-* "step 172: press" 94 #b060ad988550
-* "step 173: wheel" 96 #4a41b34606d7
-* "step 174: money" 96 #874a9b9b0017
-* "step 175: row" 93 #83a32081200b
-* "step 176: components" 92 #a08cb928627b
-* "step 177: failure" 91 #2911bd98f0a8
-* "step 178: failure" 90 #4f58a96635bf
-* "step 179: components" 87 #59f86378cc73
-* "step 180: wheel" 89 #64fef32509a5
-* "step 181: row" 88 #1060b07ccf5e
-* "step 182: wheel" 90 #614334fd7733
-* "step 183: another list" 49 #b22921d4dea2
-* "step 184: money" 49 #9de633f958b0
-* "step 185: money" 49 #de186a91e014
-* "step 186: components" 52 #0c2f5ca09a26
-* "step 187: wheel" 52 #1c7ca6cf247c
-* "step 188: money" 52 #188b2df9ad01
-* "step 189: another list" 74 #ae80c9c36097
-* "step 190: row" 74 #8e89436c558f
-* "step 191: press" 74 #8e89436c558f
-* "step 192: answer" 74 #8e89436c558f
-* "step 193: answer" 74 #8e89436c558f
-* "step 194: press" 74 #8e89436c558f
-* "step 195: press" 74 #8e89436c558f
-* "step 196: press" 74 #8e89436c558f
-* "step 197: components" 73 #57da9ecd90ef
-* "step 198: money" 73 #bd7034055405
-* "step 199: press" 73 #bd7034055405
-- 12712 more #37a4717d17ef
+* "step 3: money" 39 #65ecf6a3f3e9
+* "step 4: slot" 40 #8ff9123c9d33
+* "step 5: answer" 40 #8ff9123c9d33
+* "step 6: slot" 40 #f5671f564a13
+* "step 7: components" 61 #d46a14bc8cec
+* "step 8: failure" 62 #b6a9770eef1a
+* "step 9: components" 60 #1c2974257d75
+* "step 10: components" 59 #2dc43d3501ac
+* "step 11: answer" 59 #2dc43d3501ac
+* "step 12: money" 59 #914a630efb84
+* "step 13: slot" 59 #914a630efb84
+* "step 14: failure" 60 #997cda77ea84
+* "step 15: components" 63 #fa4512afb710
+* "step 16: another list" 79 #aab4a348a31a
+* "step 17: money" 79 #46a214e4c821
+* "step 18: another list" 67 #22613c41b14f
+* "step 19: components" 60 #ce3bf5cd750f
+* "step 20: failure" 59 #d9f9becd4c58
+* "step 21: slot" 61 #211f1b19e1a6
+* "step 22: money" 61 #0b005ae30f6e
+* "step 23: slot" 59 #49bb5ac27f85
+* "step 24: failure" 58 #2a8468f5c076
+* "step 25: money" 58 #5fcf4b8a3b61
+* "step 26: failure" 60 #96c3790ef474
+* "step 27: failure" 58 #5fcf4b8a3b61
+* "step 28: row" 57 #5a22540582d1
+* "step 29: slot" 59 #b4c5feb64222
+* "step 30: row" 56 #53ee421e9692
+* "step 31: row" 56 #53ee421e9692
+* "step 32: row" 56 #53ee421e9692
+* "step 33: press" 56 #53ee421e9692
+* "step 34: slot" 60 #e1d2b20ff33b
+* "step 35: wheel" 63 #e37fab9d2016
+* "step 36: another list" 90 #c9244b29e493
+* "step 37: press" 83 #7aa103e7bc9c
+* "step 38: press" 83 #7aa103e7bc9c
+* "step 39: press" 83 #7aa103e7bc9c
+* "step 40: components" 84 #0867c804126c
+* "step 41: press" 85 #08698a94a47d
+* "step 42: row" 85 #67b570955e59
+* "step 43: slot" 89 #a35da99fe607
+* "step 44: answer" 89 #a35da99fe607
+* "step 45: press" 85 #67b570955e59
+* "step 46: press" 85 #67b570955e59
+* "step 47: row" 84 #3a9f2cc5b850
+* "step 48: failure" 85 #59a67bb4a7cf
+* "step 49: wheel" 87 #b01ebabb7286
+* "step 50: failure" 88 #3302d027f009
+* "step 51: components" 81 #598b4e0b70c6
+* "step 52: wheel" 81 #078d7ab17d45
+* "step 53: another list" 75 #adf420df6c53
+* "step 54: another list" 54 #d5da4c8a0ea3
+* "step 55: components" 62 #1db6f6cf94ab
+* "step 56: row" 61 #9a6fb55a72e3
+* "step 57: components" 61 #5d5c6784a834
+* "step 58: slot" 68 #9b7700685cc6
+* "step 59: slot" 65 #3c8535cf4bce
+* "step 60: components" 65 #1cb6b078fdee
+* "step 61: answer" 65 #18037aa5b98a
+* "step 62: wheel" 65 #dcd81497072f
+* "step 63: row" 57 #ec126b06405c
+* "step 64: row" 57 #ec126b06405c
+* "step 65: slot" 61 #445464feeaa1
+* "step 66: wheel" 59 #f1b0980a8f32
+* "step 67: components" 60 #bb3d0cc3b44d
+* "step 68: slot" 65 #9c79825e6478
+* "step 69: row" 59 #6ef0288828f3
+* "step 70: slot" 66 #b1e55cb7c0ca
+* "step 71: components" 57 #121c3ee05863
+* "step 72: press" 55 #1972fdb0229f
+* "step 73: failure" 54 #e09df19909e0
+* "step 74: another list" 93 #9dff252b1b38
+* "step 75: row" 93 #77e243bd79a0
+* "step 76: answer" 93 #b0f112d0f58f
+* "step 77: slot" 95 #f6e8520b4644
+* "step 78: row" 92 #dc5e47797677
+* "step 79: slot" 99 #f70408dd3a6a
+* "step 80: slot" 94 #a814eb17e8ad
+* "step 81: row" 92 #ad9cb44ee7a9
+* "step 82: slot" 99 #0d4b15571942
+* "step 83: wheel" 94 #c217f1bd22d7
+* "step 84: press" 92 #102de20dfc1d
+* "step 85: failure" 91 #51ae24d7c490
+* "step 86: press" 91 #51ae24d7c490
+* "step 87: money" 91 #1909228d97f6
+* "step 88: press" 91 #1909228d97f6
+* "step 89: components" 96 #b1c3ca85b1d7
+* "step 90: components" 99 #bb4eb47f66a7
+* "step 91: money" 99 #aa002360cd37
+* "step 92: press" 100 #74c298e37752
+* "step 93: money" 100 #aa7fc540e178
+* "step 94: answer" 100 #aa7fc540e178
+* "step 95: money" 100 #26a8dfba818c
+* "step 96: row" 99 #e238704c5c0e
+* "step 97: failure" 99 #e238704c5c0e
+* "step 98: answer" 99 #e238704c5c0e
+* "step 99: slot" 103 #9f3b45649929
+* "step 100: wheel" 101 #eb82c4b32299
+* "step 101: wheel" 102 #9ca4ed6b7bd8
+* "step 102: row" 99 #8a3fd5bc82fd
+* "step 103: wheel" 106 #deae641c8d22
+* "step 104: wheel" 101 #41b9e78f083a
+* "step 105: row" 99 #c6bf6600ca02
+* "step 106: another list" 57 #4daa0933f73d
+* "step 107: another list" 99 #2e1ca1858973
+* "step 108: row" 100 #ae01f1976cf1
+* "step 109: row" 99 #7385bde7dbe3
+* "step 110: slot" 103 #18dff92fca65
+* "step 111: press" 99 #7385bde7dbe3
+* "step 112: wheel" 102 #29b52f467e12
+* "step 113: press" 100 #ad5515fa8dc7
+* "step 114: wheel" 101 #0527cf638507
+* "step 115: answer" 101 #0527cf638507
+* "step 116: failure" 101 #0527cf638507
+* "step 117: wheel" 102 #f81a1f558b60
+* "step 118: press" 100 #ad5515fa8dc7
+* "step 119: another list" 99 #d0a3b8a9920e
+* "step 120: failure" 101 #ffc189ee0310
+* "step 121: row" 101 #ffc189ee0310
+* "step 122: wheel" 108 #3e384771b7ed
+* "step 123: row" 101 #04fba036cfc1
+* "step 124: failure" 99 #63cebb5e92c6
+* "step 125: press" 99 #63cebb5e92c6
+* "step 126: failure" 100 #ecf12bbffbad
+* "step 127: row" 101 #b7ed66dc2a1c
+* "step 128: failure" 101 #b7ed66dc2a1c
+* "step 129: failure" 100 #ef2fa6dd62b7
+* "step 130: slot" 104 #d983b2d680dc
+* "step 131: wheel" 101 #5ade340bff66
+* "step 132: wheel" 102 #cf8ea80b1a0e
+* "step 133: failure" 103 #5472a509d1db
+* "step 134: wheel" 102 #1bac49743751
+* "step 135: press" 100 #772a4efe6463
+* "step 136: press" 100 #772a4efe6463
+* "step 137: row" 101 #556d28828c10
+* "step 138: slot" 105 #c944be6f4d48
+* "step 139: money" 105 #650966027bac
+* "step 140: press" 101 #b3278431f0be
+* "step 141: press" 101 #b3278431f0be
+* "step 142: press" 101 #b3278431f0be
+* "step 143: components" 101 #7cc503139a4f
+* "step 144: row" 101 #c7123954142f
+* "step 145: slot" 103 #f76a4c19aff2
+* "step 146: press" 101 #c7123954142f
+* "step 147: components" 98 #b31a9f280b86
+* "step 148: components" 99 #50758be121c1
+* "step 149: failure" 100 #383a90c7a364
+* "step 150: press" 100 #383a90c7a364
+* "step 151: components" 100 #697fd531567e
+* "step 152: row" 100 #e069c7e16afd
+* "step 153: answer" 100 #e069c7e16afd
+* "step 154: failure" 98 #823682abacc5
+* "step 155: answer" 98 #823682abacc5
+* "step 156: slot" 105 #fc03d5cb67e5
+* "step 157: failure" 106 #814fe4b98fcc
+* "step 158: answer" 106 #814fe4b98fcc
+* "step 159: slot" 106 #1a9d95307219
+* "step 160: failure" 106 #1a9d95307219
+* "step 161: money" 106 #e4d75d3e698d
+* "step 162: failure" 107 #d51db6ec5aa3
+* "step 163: components" 100 #20494381c592
+* "step 164: press" 96 #783ade51555b
+* "step 165: answer" 96 #783ade51555b
+* "step 166: wheel" 98 #3bd18fc2b0c3
+* "step 167: press" 96 #8e964b943af2
+* "step 168: failure" 96 #8e964b943af2
+* "step 169: failure" 96 #8e964b943af2
+* "step 170: money" 96 #94c162517c8f
+* "step 171: money" 96 #7c426ea73dc5
+* "step 172: press" 96 #7c426ea73dc5
+* "step 173: wheel" 98 #2c6d00701b5c
+* "step 174: money" 98 #286bda1ff4cf
+* "step 175: row" 95 #70af895b619d
+* "step 176: components" 94 #d443cde45d04
+* "step 177: failure" 93 #a68c4087c5d2
+* "step 178: failure" 92 #18a0b1157aa6
+* "step 179: components" 89 #f8b45cd141fe
+* "step 180: wheel" 91 #07524c7b7108
+* "step 181: row" 90 #89819d378d0f
+* "step 182: wheel" 92 #eadcd808a511
+* "step 183: another list" 51 #18dcebab7140
+* "step 184: money" 51 #84615164359e
+* "step 185: money" 51 #d792117e2be6
+* "step 186: components" 54 #4e9c559f819a
+* "step 187: wheel" 54 #da481d3b753c
+* "step 188: money" 54 #2f45274d7484
+* "step 189: another list" 76 #34bee9b70613
+* "step 190: row" 76 #18f7e29b51b4
+* "step 191: press" 76 #18f7e29b51b4
+* "step 192: answer" 76 #18f7e29b51b4
+* "step 193: answer" 76 #18f7e29b51b4
+* "step 194: press" 76 #18f7e29b51b4
+* "step 195: press" 76 #18f7e29b51b4
+* "step 196: press" 76 #18f7e29b51b4
+* "step 197: components" 75 #7dec014883b0
+* "step 198: money" 75 #2672054addea
+* "step 199: press" 75 #2672054addea
+- 13315 more #28689028a2c7
 --
 > "opened"
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -3404,6 +3478,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -3416,6 +3491,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -3442,7 +3520,7 @@
 - ["mode 4"]
 - []
 > "step 0: slot"
-  =9
+  =10
   model -309.2,-53.2 38.4x38.4 at 626,277 57x57 lit
   picture 57x57 #789a4918e382 626,277 57x57
   picture 50x17 #c4a96b0699b3 623,345 50x17
@@ -3461,6 +3539,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -3474,6 +3553,9 @@
   mouse on 1/0 "The refined item appears here"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -3504,7 +3586,7 @@
 - ["mode 4"]
 - []
 > "step 1: components"
-  =10
+  =11
   icon "icon_grey.tga" 626,277 57x57
   icon "" 628,281 53x49
   picture 17x19 #de91f5d3cd7c 646,274 17x19
@@ -3540,6 +3622,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -3558,6 +3641,9 @@
     ["Description"] "What it is." #E6EDFF
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -3569,17 +3655,8 @@
 - EnbUiRect(X 674, Y 363, Width 43, Height 43)
 - "a text of 16 #d8ff8fd9208c"
 - EnbUiRect(X 722, Y 363, Width 43, Height 43)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 770, Y 363, Width 43, Height 43)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 818, Y 363, Width 43, Height 43)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 866, Y 363, Width 43, Height 43)
-- "terminal/go"
-- EnbUiRect(X 626, Y 590, Width 158, Height 27)
-- "Begin refining."
 > "step 2: slot"
-  =9
+  =10
   model -309.2,-53.2 38.4x38.4 at 626,277 57x57
   =3
   picture 41x19 #d2a6d00e76f3 690,287 41x19
@@ -3605,213 +3682,214 @@
   icon "" 868,367 39x35
   picture 12x16 #4a4c907622e4 882,360 12x16
   picture 43x43 #cf8816c76791 866,363 43x43
-  =19
+  =20
   mouse on 1/65541 "Raw Ore\n"
   card "Raw Ore" #FFFFFF, "a text of 12 #238ccca08ddc" #8CFF8C, null, with its picture in a frame
     ["Description"] "What it is." #E6EDFF
-* "step 3: another list" 101 #3060c3d822de
-* "step 4: slot" 99 #735b23b55175
-* "step 5: components" 99 #8fbc548bb60d
-* "step 6: slot" 94 #2889849add35
-* "step 7: slot" 99 #03bf17ffca74
-* "step 8: components" 99 #ba227c6fd84e
-* "step 9: money" 99 #e52f08c99bf9
-* "step 10: failure" 101 #95343f66050a
-* "step 11: wheel" 93 #e3416f77fb3a
-* "step 12: slot" 94 #6f1ff763d799
-* "step 13: another list" 51 #75137ec31b18
-* "step 14: wheel" 51 #75137ec31b18
-* "step 15: components" 61 #1f887408388e
-* "step 16: answer" 61 #d28951b6e1d6
-* "step 17: failure" 59 #41f22c37f0d0
-* "step 18: wheel" 56 #48a193e8b26c
-* "step 19: another list" 99 #ea50bf3b2c23
-* "step 20: another list" 99 #438e55dc8c34
-* "step 21: wheel" 97 #5220d93d4ebb
-* "step 22: components" 93 #9b63292601c7
-* "step 23: components" 100 #a1e06df3e262
-* "step 24: answer" 100 #a1e06df3e262
-* "step 25: slot" 100 #0db9d2479863
-* "step 26: another list" 63 #d4717d831153
-* "step 27: another list" 100 #cef4caf098f3
-* "step 28: slot" 98 #517aba6cbca1
-* "step 29: money" 98 #8ca8df15984c
-* "step 30: row" 96 #9fe3fc9a0751
-* "step 31: another list" 55 #cb5d97f54c79
-* "step 32: row" 55 #cb5d97f54c79
-* "step 33: press" 55 #cb5d97f54c79
-* "step 34: wheel" 59 #74d746f57388
-* "step 35: components" 50 #30c4120e9869
-* "step 36: slot" 48 #8df140bc5300
-* "step 37: money" 48 #e1aaa3ce182f
-* "step 38: wheel" 48 #e1aaa3ce182f
-* "step 39: row" 46 #f2b0d2b4d247
-* "step 40: components" 56 #bd67afc43304
-* "step 41: components" 50 #e6c68ccc1f33
-* "step 42: money" 50 #154a03f044a5
-* "step 43: press" 50 #154a03f044a5
-* "step 44: slot" 54 #f6da9742a606
-* "step 45: money" 54 #9beee05fcea7
-* "step 46: wheel" 54 #597f87121545
-* "step 47: wheel" 51 #377af6b47eb6
-* "step 48: another list" 93 #07953b37e810
-* "step 49: press" 92 #9ba7f5a86b85
-* "step 50: money" 92 #2fc2408cec18
-* "step 51: slot" 101 #b16f639e6e45
-* "step 52: components" 105 #5e6f9ee6306e
-* "step 53: answer" 105 #5e6f9ee6306e
-* "step 54: answer" 105 #5e6f9ee6306e
-* "step 55: row" 97 #a20bce4d9e4f
-* "step 56: failure" 99 #b3e9c57411ac
-* "step 57: failure" 97 #a20bce4d9e4f
-* "step 58: components" 96 #3707d5bb6382
-* "step 59: failure" 97 #ada602e98aaa
-* "step 60: press" 97 #752864d46c08
-* "step 61: money" 97 #0a3d6bf1329b
-* "step 62: row" 98 #4ba6b7266a52
-* "step 63: row" 97 #20d6f561ddf8
-* "step 64: money" 97 #53f03d43c9f4
-* "step 65: failure" 96 #5ad1b8880a01
-* "step 66: components" 93 #51540e2ebcf4
-* "step 67: press" 94 #b36ec9a880ce
-* "step 68: answer" 94 #82a8eb59b34f
-* "step 69: components" 95 #455953d67987
-* "step 70: wheel" 103 #ca67beb01347
-* "step 71: another list" 63 #0ad9ad0684ca
-* "step 72: slot" 63 #ea146a3d727c
-* "step 73: another list" 65 #7876627cbc6d
-* "step 74: answer" 65 #7876627cbc6d
-* "step 75: wheel" 62 #d79c0015308b
-* "step 76: slot" 60 #06b1417ce4ec
-* "step 77: row" 58 #9990927542f1
-* "step 78: press" 58 #9990927542f1
-* "step 79: answer" 58 #9990927542f1
-* "step 80: components" 55 #eb0c69cffa26
-* "step 81: failure" 56 #9d826232aa31
-* "step 82: another list" 67 #31d090d8f457
-* "step 83: failure" 67 #31d090d8f457
-* "step 84: slot" 69 #ec833644bb00
-* "step 85: slot" 69 #ec833644bb00
-* "step 86: slot" 71 #e8e1fd5b5a3e
-* "step 87: row" 67 #68ca5a958227
-* "step 88: wheel" 71 #4898915d1a9a
-* "step 89: row" 67 #68ca5a958227
-* "step 90: components" 64 #b3a593f26ee5
-* "step 91: press" 64 #146d39259811
-* "step 92: press" 64 #146d39259811
-* "step 93: row" 63 #937a337a8651
-* "step 94: slot" 65 #19b0c774f77c
-* "step 95: failure" 64 #fc41b461f10e
-* "step 96: money" 64 #2360597395a3
-* "step 97: failure" 65 #b1f9fd0e2ff8
-* "step 98: components" 75 #c4ef8ac309a9
-* "step 99: press" 73 #6579e5a5cbe1
-* "step 100: money" 73 #1dc4ba103e18
-* "step 101: press" 73 #1dc4ba103e18
-* "step 102: press" 73 #1dc4ba103e18
-* "step 103: wheel" 77 #043a5959dd43
-* "step 104: money" 77 #b135119f7f4b
-* "step 105: answer" 77 #92c279cf72cc
-* "step 106: another list" 105 #f5a0d5448156
-* "step 107: failure" 103 #6faa421cf8b8
-* "step 108: failure" 103 #6faa421cf8b8
-* "step 109: answer" 103 #6faa421cf8b8
-* "step 110: press" 99 #4883ea1c049b
-* "step 111: wheel" 103 #6faa421cf8b8
-* "step 112: row" 99 #609ae13a9cd7
-* "step 113: another list" 87 #000a969e036c
-* "step 114: row" 87 #1b8c3b457c57
-* "step 115: row" 87 #8ad8b716202d
-* "step 116: press" 87 #8ad8b716202d
-* "step 117: components" 88 #99d9c4da7c29
-* "step 118: press" 88 #99d9c4da7c29
-* "step 119: press" 88 #99d9c4da7c29
-* "step 120: press" 88 #99d9c4da7c29
-* "step 121: money" 88 #7ee3a8c5fb02
-* "step 122: press" 88 #7ee3a8c5fb02
-* "step 123: answer" 88 #7ee3a8c5fb02
-* "step 124: row" 87 #da4b196b6998
-* "step 125: row" 87 #f5a2ad142057
-* "step 126: wheel" 89 #9fa11fccd14a
-* "step 127: press" 87 #f5a2ad142057
-* "step 128: failure" 88 #902540975a17
-* "step 129: wheel" 89 #fce8f7a8d5a8
-* "step 130: row" 88 #8a6389edbfd9
-* "step 131: wheel" 90 #3c43c13850aa
-* "step 132: failure" 91 #4507a2f42942
-* "step 133: press" 89 #949f70c40fdb
-* "step 134: wheel" 91 #f0a8f2ea3f39
-* "step 135: row" 90 #8c2752484b28
-* "step 136: failure" 90 #8c2752484b28
-* "step 137: press" 90 #8c2752484b28
-* "step 138: money" 90 #81c6e6cc26fc
-* "step 139: money" 90 #1e5a57750252
-* "step 140: slot" 94 #520a2539642a
-* "step 141: row" 90 #df141e3e0edb
-* "step 142: components" 86 #d719ac5543ae
-* "step 143: answer" 86 #fa7afbd8968e
-* "step 144: press" 86 #fa7afbd8968e
-* "step 145: failure" 86 #fa7afbd8968e
-* "step 146: slot" 93 #1e90b08668e5
-* "step 147: another list" 105 #94a814594005
-* "step 148: row" 97 #cb93f3e9b4f3
-* "step 149: slot" 104 #5162b3e1e8a7
-* "step 150: row" 98 #443db14cf79b
-* "step 151: answer" 98 #443db14cf79b
-* "step 152: slot" 100 #ca447ab0ae8d
-* "step 153: press" 98 #443db14cf79b
-* "step 154: row" 97 #61af44e7aea3
-* "step 155: press" 97 #61af44e7aea3
-* "step 156: answer" 97 #61af44e7aea3
-* "step 157: row" 97 #ae3283a93969
-* "step 158: row" 98 #2bad1f0def08
-* "step 159: row" 98 #2bad1f0def08
-* "step 160: components" 94 #f7d309422dd1
-* "step 161: press" 94 #cc4a18798431
-* "step 162: components" 90 #1e0d8bcafac8
-* "step 163: row" 90 #c0692d78fabb
-* "step 164: press" 90 #c0692d78fabb
-* "step 165: another list" 46 #1f215507201a
-* "step 166: components" 53 #3f4e109cc711
-* "step 167: slot" 60 #9e710bd82103
-* "step 168: answer" 60 #319722f2a3a3
-* "step 169: another list" 103 #1a621be1b0cc
-* "step 170: row" 97 #1f5017289992
-* "step 171: wheel" 99 #2c4404ffbf21
-* "step 172: failure" 98 #97e780ac808d
-* "step 173: wheel" 102 #89986ce9a4ea
-* "step 174: slot" 102 #89986ce9a4ea
-* "step 175: press" 95 #074aa83891f5
-* "step 176: answer" 95 #074aa83891f5
-* "step 177: row" 95 #eaf47291e2e6
-* "step 178: another list" 76 #8e379768cb24
-* "step 179: press" 76 #8e379768cb24
-* "step 180: press" 76 #8e379768cb24
-* "step 181: components" 82 #5290303bdf5b
-* "step 182: press" 82 #c6382e4f0406
-* "step 183: answer" 82 #c6382e4f0406
-* "step 184: row" 82 #c6382e4f0406
-* "step 185: failure" 82 #c6382e4f0406
-* "step 186: row" 82 #adfcb18c7c23
-* "step 187: wheel" 84 #892439925a5f
-* "step 188: press" 82 #adfcb18c7c23
-* "step 189: wheel" 84 #5f2855a0e98a
-* "step 190: press" 82 #adfcb18c7c23
-* "step 191: components" 73 #c52dfa29cc82
-* "step 192: money" 73 #4aefcaaecc18
-* "step 193: row" 74 #bf0070736178
-* "step 194: slot" 81 #ffc6c260f7fc
-* "step 195: money" 81 #928357a9dcb6
-* "step 196: components" 78 #55d795270753
-* "step 197: answer" 78 #cc5d91c6568e
-* "step 198: components" 82 #e6544ec76147
-* "step 199: wheel" 76 #be03d4d6b80d
-- 12418 more #29047b83fc4b
+* "step 3: another list" 103 #14e4954cf4a7
+* "step 4: slot" 101 #4d47560d71e8
+* "step 5: components" 101 #3e6cf17c7172
+* "step 6: slot" 96 #2387e1d865c7
+* "step 7: slot" 101 #4f48e137ffdc
+* "step 8: components" 101 #8bdcbe50e35c
+* "step 9: money" 101 #7be2b357e194
+* "step 10: failure" 103 #1a158cb46258
+* "step 11: wheel" 95 #27ca131cbd38
+* "step 12: slot" 96 #37c24da848bd
+* "step 13: another list" 53 #f226fe464796
+* "step 14: wheel" 53 #f226fe464796
+* "step 15: components" 63 #05d8b723bcf8
+* "step 16: answer" 63 #48afacc21c9d
+* "step 17: failure" 61 #ed3c6f4378cb
+* "step 18: wheel" 58 #ea233e2df609
+* "step 19: another list" 101 #769344ab0a7a
+* "step 20: another list" 101 #ce21c6a79d9b
+* "step 21: wheel" 99 #7080fe1cb3e0
+* "step 22: components" 95 #d98b7b99ebae
+* "step 23: components" 102 #889fb15eda04
+* "step 24: answer" 102 #889fb15eda04
+* "step 25: slot" 102 #328c780a5441
+* "step 26: another list" 65 #18a3b2899ccc
+* "step 27: another list" 102 #4e1e823c83c8
+* "step 28: slot" 100 #b7381128e611
+* "step 29: money" 100 #539e60a5a07e
+* "step 30: row" 98 #a885ac4dc861
+* "step 31: another list" 57 #a6aa4255aa6e
+* "step 32: row" 57 #a6aa4255aa6e
+* "step 33: press" 57 #a6aa4255aa6e
+* "step 34: wheel" 61 #45fbedc15a46
+* "step 35: components" 52 #21a49f8fbfac
+* "step 36: slot" 50 #c101e7f0b01d
+* "step 37: money" 50 #1cc7fdd480ca
+* "step 38: wheel" 50 #1cc7fdd480ca
+* "step 39: row" 48 #740e00b9d9c6
+* "step 40: components" 58 #9efe8b014221
+* "step 41: components" 52 #62743cd980e0
+* "step 42: money" 52 #fffcc380d19a
+* "step 43: press" 52 #fffcc380d19a
+* "step 44: slot" 56 #4859d6b7b4a1
+* "step 45: money" 56 #2c76f0bfee06
+* "step 46: wheel" 56 #1b0220592ac0
+* "step 47: wheel" 53 #4ce887789d59
+* "step 48: another list" 95 #2c046b641a7b
+* "step 49: press" 94 #17226a68b7ab
+* "step 50: money" 94 #2e97396790c5
+* "step 51: slot" 103 #9fed6e4ccd9e
+* "step 52: components" 107 #e444d0b967a7
+* "step 53: answer" 107 #e444d0b967a7
+* "step 54: answer" 107 #e444d0b967a7
+* "step 55: row" 99 #a01df241bf7f
+* "step 56: failure" 101 #67e4e7788081
+* "step 57: failure" 99 #a01df241bf7f
+* "step 58: components" 98 #76c69d618062
+* "step 59: failure" 99 #6f57cb5a133f
+* "step 60: press" 99 #cea9213dbfd5
+* "step 61: money" 99 #91fb698d8787
+* "step 62: row" 100 #fd8a4e50cc7b
+* "step 63: row" 99 #909f4937b71e
+* "step 64: money" 99 #c2a4359c296d
+* "step 65: failure" 98 #76eeaa1f1fee
+* "step 66: components" 95 #91d107b301b7
+* "step 67: press" 96 #1fb3cbe20a69
+* "step 68: answer" 96 #b1dc93880f83
+* "step 69: components" 97 #aeb03043195b
+* "step 70: wheel" 105 #896ea6441740
+* "step 71: another list" 65 #186cb28c7415
+* "step 72: slot" 65 #c17269e05838
+* "step 73: another list" 67 #7187c9305f3a
+* "step 74: answer" 67 #7187c9305f3a
+* "step 75: wheel" 64 #296af7b1fda4
+* "step 76: slot" 62 #a1caee3bbbc1
+* "step 77: row" 60 #269cd3fbfa2a
+* "step 78: press" 60 #269cd3fbfa2a
+* "step 79: answer" 60 #269cd3fbfa2a
+* "step 80: components" 57 #b7520e8db49f
+* "step 81: failure" 58 #b1f24b2b3967
+* "step 82: another list" 69 #8a8858f652bc
+* "step 83: failure" 69 #8a8858f652bc
+* "step 84: slot" 71 #6a782ca3c47c
+* "step 85: slot" 71 #6a782ca3c47c
+* "step 86: slot" 73 #fee80da3a363
+* "step 87: row" 69 #d7f568590838
+* "step 88: wheel" 73 #b59f75fdfb7b
+* "step 89: row" 69 #d7f568590838
+* "step 90: components" 66 #7a0e35704837
+* "step 91: press" 66 #7e04b55a5ee8
+* "step 92: press" 66 #7e04b55a5ee8
+* "step 93: row" 65 #6e39d9f5eacc
+* "step 94: slot" 67 #dc7f89872f91
+* "step 95: failure" 66 #774c875e60de
+* "step 96: money" 66 #2894fc0d9b56
+* "step 97: failure" 67 #3c70b471fd98
+* "step 98: components" 77 #2828fbf61a22
+* "step 99: press" 75 #37d78f6c3830
+* "step 100: money" 75 #74132a9f4c18
+* "step 101: press" 75 #74132a9f4c18
+* "step 102: press" 75 #74132a9f4c18
+* "step 103: wheel" 79 #e1a064dcd704
+* "step 104: money" 79 #a6ebc32e8018
+* "step 105: answer" 79 #b5d660343471
+* "step 106: another list" 107 #ab197afc76ca
+* "step 107: failure" 105 #5069e983ccf2
+* "step 108: failure" 105 #5069e983ccf2
+* "step 109: answer" 105 #5069e983ccf2
+* "step 110: press" 101 #534c98ac580d
+* "step 111: wheel" 105 #5069e983ccf2
+* "step 112: row" 101 #5cf8fcab81b5
+* "step 113: another list" 89 #932ce86ea66f
+* "step 114: row" 89 #ca2e50cf7e6b
+* "step 115: row" 89 #6b8618ae3653
+* "step 116: press" 89 #6b8618ae3653
+* "step 117: components" 90 #055ff42985c4
+* "step 118: press" 90 #055ff42985c4
+* "step 119: press" 90 #055ff42985c4
+* "step 120: press" 90 #055ff42985c4
+* "step 121: money" 90 #032535d1805c
+* "step 122: press" 90 #032535d1805c
+* "step 123: answer" 90 #032535d1805c
+* "step 124: row" 89 #e8b006417182
+* "step 125: row" 89 #f9856ffdfcd6
+* "step 126: wheel" 91 #a5daaa29e029
+* "step 127: press" 89 #f9856ffdfcd6
+* "step 128: failure" 90 #580e5c059f59
+* "step 129: wheel" 91 #1bf2b79c3ce4
+* "step 130: row" 90 #e6810682824c
+* "step 131: wheel" 92 #c86a80a83536
+* "step 132: failure" 93 #ea386ea8a291
+* "step 133: press" 91 #bf9f9cc27734
+* "step 134: wheel" 93 #7ae9dc3ec1ee
+* "step 135: row" 92 #ba5d10088b94
+* "step 136: failure" 92 #ba5d10088b94
+* "step 137: press" 92 #ba5d10088b94
+* "step 138: money" 92 #4c41fd40053c
+* "step 139: money" 92 #3beba2b1e8ba
+* "step 140: slot" 96 #b96fa1e9b602
+* "step 141: row" 92 #c4713b8c4697
+* "step 142: components" 88 #135537a98a0d
+* "step 143: answer" 88 #1c3b1457bf5b
+* "step 144: press" 88 #1c3b1457bf5b
+* "step 145: failure" 88 #1c3b1457bf5b
+* "step 146: slot" 95 #b5665e178293
+* "step 147: another list" 107 #9b901833decc
+* "step 148: row" 99 #e29c5dad70fd
+* "step 149: slot" 106 #d45e3b1c8e14
+* "step 150: row" 100 #0f597dc42af3
+* "step 151: answer" 100 #0f597dc42af3
+* "step 152: slot" 102 #0d2d497436a5
+* "step 153: press" 100 #0f597dc42af3
+* "step 154: row" 99 #db94d2bd8450
+* "step 155: press" 99 #db94d2bd8450
+* "step 156: answer" 99 #db94d2bd8450
+* "step 157: row" 99 #ed50fdc01576
+* "step 158: row" 100 #23e0432c9f88
+* "step 159: row" 100 #23e0432c9f88
+* "step 160: components" 96 #f9d0cf2eb2d1
+* "step 161: press" 96 #69c255e8fdde
+* "step 162: components" 92 #dac6fc4d67da
+* "step 163: row" 92 #68b0b24f02c6
+* "step 164: press" 92 #68b0b24f02c6
+* "step 165: another list" 48 #38ca5c92b965
+* "step 166: components" 55 #7e71fdb18bc6
+* "step 167: slot" 62 #92fb785a9f28
+* "step 168: answer" 62 #b2c2a7307652
+* "step 169: another list" 105 #e0a7c7893052
+* "step 170: row" 99 #51858d404d4c
+* "step 171: wheel" 101 #456d46e7e7c6
+* "step 172: failure" 100 #5661fa537beb
+* "step 173: wheel" 104 #b933384c0712
+* "step 174: slot" 104 #b933384c0712
+* "step 175: press" 97 #e39310da6fa9
+* "step 176: answer" 97 #e39310da6fa9
+* "step 177: row" 97 #743f28bd2e90
+* "step 178: another list" 78 #0fcc638807e8
+* "step 179: press" 78 #0fcc638807e8
+* "step 180: press" 78 #0fcc638807e8
+* "step 181: components" 84 #91f2daf9d9dd
+* "step 182: press" 84 #b21c40382e45
+* "step 183: answer" 84 #b21c40382e45
+* "step 184: row" 84 #b21c40382e45
+* "step 185: failure" 84 #b21c40382e45
+* "step 186: row" 84 #3b0d4ae8ade7
+* "step 187: wheel" 86 #560fc0c2d5ba
+* "step 188: press" 84 #3b0d4ae8ade7
+* "step 189: wheel" 86 #1667050ad47e
+* "step 190: press" 84 #3b0d4ae8ade7
+* "step 191: components" 75 #901e5476c001
+* "step 192: money" 75 #bd252de0f621
+* "step 193: row" 76 #81ec8b3a90fb
+* "step 194: slot" 83 #359f907885fc
+* "step 195: money" 83 #dc68e400ba40
+* "step 196: components" 80 #b0b732f4c17f
+* "step 197: answer" 80 #eaea6d460789
+* "step 198: components" 84 #ec1b18a0cd21
+* "step 199: wheel" 78 #3fd7c97e2fba
+- 13021 more #0f6ca87f956f
 --
 > "opened"
   EnbOwnRefining 42,51 555x352.5
   frame Window 42,51 555x352.5 by 0.75
   picture 50x18 #29d21a700bce 46,59 50x18
+  picture 13x13 #74dcbaa1d713 556,61 13x13 opacity 0.45
   picture 18x18 #a37277aab3a5 572,58 18x18
   frame Info 49.5,81 243x315 by 0.75
   picture 114x15 #aa9fcffd852f 52,86 114x15
@@ -3835,6 +3913,7 @@
   picture 133x22 #91e2402234fc 446,366 133x22 opacity 0.55
   picture 66x17 #75db4f62769e 480,370 66x17
   place -1/0 42,51 555x352.5 None
+  place -8/0 553.5,58.5 18x18 None "Window settings"
   place -2/0 571.5,58.5 18x18 None "Close"
   place 1/0 308,102 48x48 None
   place 1/65536 308,174 36x36 None
@@ -3847,6 +3926,9 @@
   place 3/3 446,366 133x22 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 42, Y 51, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 553.5, Y 58.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 571.5, Y 58.5, Width 18, Height 18)
 - "Close"
@@ -3873,7 +3955,7 @@
 - ["mode 4"]
 - []
 > "step 0: wheel"
-  =16
+  =17
   model -309.2,-53.2 38.4x38.4 at 508,174 36x36 lit
   picture 36x36 #b52068166d59 508,174 36x36
   picture 28x17 #24ef5702fecd 304,224 28x17
@@ -3885,6 +3967,7 @@
   picture 133x22 #91e2402234fc 446,366 133x22 opacity 0.55
   picture 66x17 #75db4f62769e 480,370 66x17
   place -1/0 42,51 555x352.5 None
+  place -8/0 553.5,58.5 18x18 None "Window settings"
   place -2/0 571.5,58.5 18x18 None "Close"
   place 1/0 308,102 48x48 None
   place 1/65536 308,174 36x36 None
@@ -3898,6 +3981,9 @@
   mouse on 1/65541 ""
 - "mterm/frame"
 - EnbUiRect(X 42, Y 51, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 553.5, Y 58.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 571.5, Y 58.5, Width 18, Height 18)
 - "Close"
@@ -3928,16 +4014,19 @@
 - ["mode 4"]
 - []
 > "step 1: slot"
-  =13
+  =14
   model -309.2,-53.2 38.4x38.4 at 388,174 36x36 lit
   picture 36x36 #b52068166d59 388,174 36x36
   model -309.2,-53.2 38.4x38.4 at 428,174 36x36
   model -309.2,-53.2 38.4x38.4 at 468,174 36x36
   model -309.2,-53.2 38.4x38.4 at 508,174 36x36
-  =19
+  =20
   mouse on 1/65538 ""
 - "mterm/frame"
 - EnbUiRect(X 42, Y 51, Width 555, Height 352.5)
+- "?-8"
+- EnbUiRect(X 553.5, Y 58.5, Width 18, Height 18)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 571.5, Y 58.5, Width 18, Height 18)
 - "Close"
@@ -3949,127 +4038,119 @@
 - EnbUiRect(X 348, Y 174, Width 36, Height 36)
 - "a text of 16 #d8ff8fd9208c"
 - EnbUiRect(X 388, Y 174, Width 36, Height 36)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 428, Y 174, Width 36, Height 36)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 468, Y 174, Width 36, Height 36)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 508, Y 174, Width 36, Height 36)
-- "terminal/go"
-- EnbUiRect(X 308, Y 366, Width 133, Height 22)
-- "Begin refining."
 > "step 2: slot"
-  =13
+  =14
   model -309.2,-53.2 38.4x38.4 at 388,174 36x36
   model -309.2,-53.2 38.4x38.4 at 428,174 36x36
   model -309.2,-53.2 38.4x38.4 at 468,174 36x36 lit
   picture 36x36 #b52068166d59 468,174 36x36
-  =20
+  =21
   mouse on 1/65540 ""
-* "step 3: another list" 44 #23b22c3028d5
-* "step 4: failure" 46 #31f19edd0df5
-* "step 5: components" 59 #181cb3af2383
-* "step 6: slot" 57 #fac990e8294f
-* "step 7: money" 57 #f818efd2b875
-* "step 8: answer" 57 #f818efd2b875
-* "step 9: row" 56 #9a282cfad5df
-* "step 10: answer" 56 #196e9b22f50a
-* "step 11: failure" 54 #15b5d76519ed
-* "step 12: wheel" 61 #84a753501784
-* "step 13: answer" 61 #84a753501784
-* "step 14: answer" 61 #84a753501784
-* "step 15: failure" 62 #81bedac6531c
-* "step 16: press" 55 #225aab78205c
-* "step 17: another list" 54 #82be2a8bc45b
-* "step 18: row" 54 #f6e75a246e8c
-* "step 19: components" 46 #7b4a501dd335
-* "step 20: press" 46 #7b4a501dd335
-* "step 21: money" 46 #206009d61f7b
-* "step 22: money" 46 #5b0c2a8bd98e
-* "step 23: components" 59 #ca3e23807308
-* "step 24: components" 58 #417afb19803a
-* "step 25: row" 59 #963abf442d31
-* "step 26: another list" 59 #92f686c5b513
-* "step 27: wheel" 61 #e071bf3b6aba
-* "step 28: money" 61 #85fd9b4f0579
-* "step 29: components" 59 #7d45d8e36a7d
-* "step 30: answer" 59 #208eaa5f12ff
-* "step 31: components" 60 #267ffee1b9d0
-* "step 32: press" 58 #01caa029d511
-* "step 33: wheel" 59 #d998ed5e355d
-* "step 34: row" 58 #c7e5e3f710a8
-* "step 35: money" 58 #8370f1c8ff77
-* "step 36: press" 58 #8370f1c8ff77
-* "step 37: answer" 58 #1554710c89df
-* "step 38: press" 58 #1554710c89df
-* "step 39: failure" 57 #06f12c8120a1
-* "step 40: row" 57 #06f12c8120a1
-* "step 41: components" 55 #04ff981c6453
-* "step 42: row" 54 #4cc923c4cf22
-* "step 43: components" 59 #2a06d7fe0f57
-* "step 44: components" 55 #25a854bb4f3e
-* "step 45: wheel" 57 #363ed8ef9d58
-* "step 46: press" 55 #25a854bb4f3e
-* "step 47: press" 55 #25a854bb4f3e
-* "step 48: slot" 57 #b606a8732ac9
-* "step 49: answer" 57 #0aad82b845e4
-* "step 50: wheel" 62 #76f0a60df662
-* "step 51: press" 55 #48712c1f7a1b
-* "step 52: row" 55 #48712c1f7a1b
-* "step 53: wheel" 62 #fc56406a19c6
-* "step 54: another list" 99 #35b002acbe3b
-* "step 55: press" 92 #c37722907eb3
-* "step 56: failure" 93 #be05aa360aa2
-* "step 57: press" 93 #be05aa360aa2
-* "step 58: money" 93 #aa97c3f82bce
-* "step 59: row" 94 #ec19ab7eea65
-* "step 60: money" 94 #98b59f3dffec
-* "step 61: row" 93 #75cad0559574
-* "step 62: components" 95 #14db394bfd71
-* "step 63: wheel" 103 #1cd42d7e6739
-* "step 64: row" 95 #9c2ae1a8fbdf
-* "step 65: components" 92 #e1c9f41ae5e3
-* "step 66: money" 92 #39afcf971108
-* "step 67: slot" 94 #7e2d616fd867
-* "step 68: row" 92 #7e9bdf1e0ee8
-* "step 69: answer" 92 #7e9bdf1e0ee8
-* "step 70: another list" 63 #689922af2d85
-* "step 71: failure" 62 #4579d5b6348f
-* "step 72: answer" 62 #4579d5b6348f
-* "step 73: slot" 69 #662bfe21c720
-* "step 74: money" 69 #7fdc7564e040
-* "step 75: failure" 71 #30a6683a8d0d
-* "step 76: components" 72 #14f7ae01b941
-* "step 77: money" 72 #aa30f03cd7c1
-* "step 78: slot" 72 #aa30f03cd7c1
-* "step 79: slot" 67 #2bd2245bd209
-* "step 80: money" 67 #ef03890c08ab
-* "step 81: money" 67 #f24c86154570
-* "step 82: answer" 67 #f24c86154570
-* "step 83: row" 66 #8fd9cc975343
-* "step 84: components" 71 #1853474d20c0
-* "step 85: components" 73 #cdb3165e362c
-* "step 86: row" 73 #7095374c16f4
-* "step 87: slot" 77 #5f022e7efecd
-* "step 88: failure" 76 #6833a220e82a
-* "step 89: press" 72 #e5cc1a766b03
-* "step 90: slot" 79 #680e3f412bd0
-* "step 91: money" 79 #62d2fe2f5932
-* "step 92: answer" 79 #62d2fe2f5932
-* "step 93: slot" 76 #9aafd792ee8d
-* "step 94: press" 72 #3dba67deeffa
-* "step 95: another list" 62 #44a6c3d59902
-* "step 96: wheel" 66 #a3a9c2981da1
-* "step 97: failure" 66 #a3a9c2981da1
-* "step 98: answer" 66 #dbb421bb3679
-* "step 99: wheel" 64 #4e97a6cef06f
-- 4606 more #f4cc10373fe7
+* "step 3: another list" 46 #63734328f206
+* "step 4: failure" 48 #742c0f7417cc
+* "step 5: components" 61 #2eec1e78c1c8
+* "step 6: slot" 59 #a6cd02393764
+* "step 7: money" 59 #042d85d1d675
+* "step 8: answer" 59 #042d85d1d675
+* "step 9: row" 58 #eb2a16623537
+* "step 10: answer" 58 #420790800d07
+* "step 11: failure" 56 #ccee2812bef1
+* "step 12: wheel" 63 #9de4a6ad8aa5
+* "step 13: answer" 63 #9de4a6ad8aa5
+* "step 14: answer" 63 #9de4a6ad8aa5
+* "step 15: failure" 64 #1d1879c393da
+* "step 16: press" 57 #415ad25fcbc6
+* "step 17: another list" 56 #21c85a8fc673
+* "step 18: row" 56 #93a610fcbe9a
+* "step 19: components" 48 #f389e7dfc0a2
+* "step 20: press" 48 #f389e7dfc0a2
+* "step 21: money" 48 #916e6c69bae7
+* "step 22: money" 48 #e36873db504f
+* "step 23: components" 61 #27ffebd10aa9
+* "step 24: components" 60 #2f43470e9143
+* "step 25: row" 61 #3324e143f6b4
+* "step 26: another list" 61 #2aefedadb006
+* "step 27: wheel" 63 #d6008d6c05d8
+* "step 28: money" 63 #266004e57a1d
+* "step 29: components" 61 #7ad7aefb0872
+* "step 30: answer" 61 #90584d420b7b
+* "step 31: components" 62 #22aa564a34cc
+* "step 32: press" 60 #bddb5ac4ea19
+* "step 33: wheel" 61 #6af99d6f0877
+* "step 34: row" 60 #199b9213e7d7
+* "step 35: money" 60 #8eb031701248
+* "step 36: press" 60 #8eb031701248
+* "step 37: answer" 60 #09c7ad2afe29
+* "step 38: press" 60 #09c7ad2afe29
+* "step 39: failure" 59 #aef2298effbe
+* "step 40: row" 59 #aef2298effbe
+* "step 41: components" 57 #4fc5ebf39ad2
+* "step 42: row" 56 #3985fa81a385
+* "step 43: components" 61 #7887e4b2f3bf
+* "step 44: components" 57 #e68827e73237
+* "step 45: wheel" 59 #baf600a86404
+* "step 46: press" 57 #e68827e73237
+* "step 47: press" 57 #e68827e73237
+* "step 48: slot" 59 #9f268cd12ccb
+* "step 49: answer" 59 #f5a3d8a7c161
+* "step 50: wheel" 64 #54b0d0867730
+* "step 51: press" 57 #8f0c9e1f95e8
+* "step 52: row" 57 #8f0c9e1f95e8
+* "step 53: wheel" 64 #a5f646f8091f
+* "step 54: another list" 101 #876efd1a418e
+* "step 55: press" 94 #513605bdb33c
+* "step 56: failure" 95 #4e493ecd24d6
+* "step 57: press" 95 #4e493ecd24d6
+* "step 58: money" 95 #6e9de3cbdf7b
+* "step 59: row" 96 #e2696eba08b1
+* "step 60: money" 96 #31c2449322f5
+* "step 61: row" 95 #88455633cdbf
+* "step 62: components" 97 #1274d402982f
+* "step 63: wheel" 105 #2ab9c54715af
+* "step 64: row" 97 #dae98a6628bc
+* "step 65: components" 94 #8e668172fe90
+* "step 66: money" 94 #9d33036efb4f
+* "step 67: slot" 96 #8dcc14123d8b
+* "step 68: row" 94 #b454b548d01b
+* "step 69: answer" 94 #b454b548d01b
+* "step 70: another list" 65 #3e8dcf2dea58
+* "step 71: failure" 64 #e956eb4c4d58
+* "step 72: answer" 64 #e956eb4c4d58
+* "step 73: slot" 71 #c7afec667ccd
+* "step 74: money" 71 #45109740fa3a
+* "step 75: failure" 73 #1bf4945e335d
+* "step 76: components" 74 #ff52e731155c
+* "step 77: money" 74 #8e19de24151b
+* "step 78: slot" 74 #8e19de24151b
+* "step 79: slot" 69 #c0225ebc2c16
+* "step 80: money" 69 #cf48c8fe01e4
+* "step 81: money" 69 #8b8b0aac1a2a
+* "step 82: answer" 69 #8b8b0aac1a2a
+* "step 83: row" 68 #246b0f8fd21c
+* "step 84: components" 73 #5d038244eb6f
+* "step 85: components" 75 #c7eb2dd6a4b7
+* "step 86: row" 75 #6357c1fbb346
+* "step 87: slot" 79 #afbe44a64ea6
+* "step 88: failure" 78 #7ad4c87d8303
+* "step 89: press" 74 #d249530ea0aa
+* "step 90: slot" 81 #c85c5fd1c502
+* "step 91: money" 81 #eb0430c27d1b
+* "step 92: answer" 81 #eb0430c27d1b
+* "step 93: slot" 78 #78045a8b671d
+* "step 94: press" 74 #1d427a6107b8
+* "step 95: another list" 64 #b9ed08fadefb
+* "step 96: wheel" 68 #9ffb2c5b6f23
+* "step 97: failure" 68 #9ffb2c5b6f23
+* "step 98: answer" 68 #29c8d6c28856
+* "step 99: wheel" 66 #e20ac0fe46e8
+- 4909 more #ea0290327ea5
 == TheChosenRowComesIntoSight
 --
 > "opened"
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -4093,6 +4174,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -4105,6 +4187,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4131,7 +4216,7 @@
 - ["mode 4"]
 - []
 > "out of sight above"
-  =6
+  =7
   picture 51x19 #e85a0c1068c3 326,280 51x19
   picture 1x1 #f8de494d620f 323.444,298.444 268.889x21
   picture 48x19 #e451f9360806 326,301 48x19
@@ -4178,6 +4263,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 268.889x21 None "a text of 27 #c5d3c5106452"
   place 2/1 323.444,298.444 268.889x21 None "a text of 27 #6d88c34dc2c8"
@@ -4209,6 +4295,9 @@
   mouse on 2/2 "a text of 27 #6cabad658fa0"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4254,14 +4343,8 @@
 - "a text of 15 #bc65a379165a"
 - EnbUiRect(X 323.444, Y 550.444, Width 268.889, Height 21)
 - "a text of 27 #be37c310fef3"
-- "a text of 15 #4aafa93d2015"
-- EnbUiRect(X 323.444, Y 571.444, Width 268.889, Height 21)
-- "a text of 27 #f5013be40348"
-- "a text of 15 #32731b428455"
-- EnbUiRect(X 323.444, Y 592.444, Width 268.889, Height 21)
-- "a text of 27 #c0da27f74ab6"
 > "from above"
-  =6
+  =7
   picture 1x1 #6ed280cc99e3 323.444,277.444 268.889x21
   picture 51x19 #ba1179d3c0cf 326,280 51x19
   picture 1x1 #f8de494d620f 323.444,298.444 268.889x21
@@ -4309,6 +4392,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 268.889x21 None "a text of 27 #fb20847c7f2f"
   place 2/1 323.444,298.444 268.889x21 None "a text of 94 #d300b8447d74"
@@ -4339,7 +4423,7 @@
   place 3/3 791,590 158x27 None "Refine stack"
   mouse on 2/2 "a text of 27 #792daf69545f"
 > "out of sight below"
-  =6
+  =7
   picture 52x19 #17e5cfe1c3f5 326,280 52x19
   picture 1x1 #f8de494d620f 323.444,298.444 268.889x21
   picture 49x19 #a6e56e7a6278 326,301 49x19
@@ -4386,6 +4470,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 268.889x21 None "Alloy 00\nClick to choose it"
   place 2/1 323.444,298.444 268.889x21 None "Alloy 01\nClick to choose it"
@@ -4415,16 +4500,17 @@
   place 3/2 626,590 158x27 None "Begin refining."
   place 3/3 791,590 158x27 None "Refine stack"
   mouse on 2/2 "a text of 27 #12896f657a2a"
-* "from below" 81 #e652d7c4a082
-* "failed" 83 #35167180e464
-* "moved" 85 #0d4213c264e4
-- 441 more #8ef237508adc
+* "from below" 83 #321f7325d595
+* "failed" 85 #f52d1eb1c1f2
+* "moved" 87 #467dc67325ef
+- 462 more #a8d1fcd13565
 == TheClientOpensItAndTheRoomStays
 --
 > "opened"
   EnbOwnAnalysing 382,231 515.778x382.444
   frame Window 382,231 515.778x382.444 by 0.889
   picture 57x21 #68f24718408c 388,241 57x21
+  picture 15x15 #bb44b3caf9a3 849,243 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 868,240 21x21
   frame Info 390.889,266.556 498x338 by 0.889
   picture 28x17 #5dc0d5ffb8eb 399,273 28x17
@@ -4452,6 +4538,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -4465,6 +4552,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4493,12 +4583,15 @@
 - ["mode 2"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 868,240 21x21
-  =37
+  =38
   mouse on -2/0 "Close"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4531,7 +4624,7 @@
 - ["mode 2"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #e0b28907217b 868,240 21x21
   =11
   model -309.2,-53.2 38.4x38.4 at 614,377 46x46 lit
@@ -4550,6 +4643,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -4564,6 +4658,9 @@
   mouse on 1/65540 ""
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4571,17 +4668,8 @@
 - EnbUiRect(X 402, Y 291, Width 57, Height 57)
 - "a text of 17 #eec70e5f4cf2"
 - EnbUiRect(X 821, Y 291, Width 57, Height 57)
-- "a text of 16 #6102023e028f"
-- EnbUiRect(X 402, Y 377, Width 46, Height 46)
-- "a text of 16 #577d85a19d52"
-- EnbUiRect(X 455, Y 377, Width 46, Height 46)
-- "a text of 16 #d8ff8fd9208c"
-- EnbUiRect(X 508, Y 377, Width 46, Height 46)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 561, Y 377, Width 46, Height 46)
-- "a text of 16 #f0f23ad622dd"
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 868,240 21x21
   =11
   model -309.2,-53.2 38.4x38.4 at 614,377 46x46
@@ -4599,6 +4687,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -4611,12 +4700,13 @@
   place 3/5 402,569 234x27 None "Begin Analyze/Dismantle"
   place 3/6 643,569 234x27 None "Inventory"
   mouse on -2/0 "Close"
-- 48 more #7833724d6637
+- 60 more #a05253217acf
 --
 > "opened"
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 60x21 #9d06212561d5 258,217 60x21
   picture 45x19 #569a1e203fdb 266,219 45x19
@@ -4647,6 +4737,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -4661,6 +4752,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4692,12 +4786,15 @@
 - ["mode 1"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 1001,190 21x21
-  =41
+  =42
   mouse on -2/0 "Close"
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4733,33 +4830,28 @@
 - ["mode 1"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #e0b28907217b 1001,190 21x21
-  =41
+  =42
   mouse on -1/0
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
-- EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
-- "Close"
-- "terminalRecent"
-- EnbUiRect(X 258, Y 217, Width 60, Height 21)
-- "Recall recent formula list."
-- "terminal/ITEM00"
-- EnbUiRect(X 321, Y 217, Width 64, Height 21)
-- "Choose the kind of item"
-- "a text of 19 #0203ab66641e"
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 1001,190 21x21
-  =41
+  =42
   mouse on -2/0 "Close"
-- 60 more #5bf2d91a2f08
+- 72 more #07878a91feb4
 --
 > "opened"
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -4783,6 +4875,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -4795,6 +4888,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4821,12 +4917,15 @@
 - ["mode 4"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 939,226 21x21
-  =32
+  =33
   mouse on -2/0 "Close"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4857,12 +4956,15 @@
 - ["mode 4"]
 - []
 > "opened"
-  =3
+  =4
   picture 21x21 #e0b28907217b 939,226 21x21
-  =32
+  =33
   mouse on -1/0
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -4874,27 +4976,19 @@
 - EnbUiRect(X 674, Y 363, Width 43, Height 43)
 - "a text of 16 #d8ff8fd9208c"
 - EnbUiRect(X 722, Y 363, Width 43, Height 43)
-- "a text of 16 #f5a24c07eba6"
-- EnbUiRect(X 770, Y 363, Width 43, Height 43)
-- "a text of 16 #f0f23ad622dd"
-- EnbUiRect(X 818, Y 363, Width 43, Height 43)
-- "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 866, Y 363, Width 43, Height 43)
-- "terminal/go"
-- EnbUiRect(X 626, Y 590, Width 158, Height 27)
-- "Begin refining."
 > "opened"
-  =3
+  =4
   picture 21x21 #953d30fa570a 939,226 21x21
-  =32
+  =33
   mouse on -2/0 "Close"
-- 40 more #3d1e6964e57f
+- 52 more #a230e26d860f
 == TheOnlyChoiceIsMadeAndTheLastOnesAreListed
 --
 > "opened"
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 60x21 #9d06212561d5 258,217 60x21
   picture 45x19 #569a1e203fdb 266,219 45x19
@@ -4965,6 +5059,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 72x21 None "Choose the kind of item"
@@ -4996,6 +5091,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"
@@ -5071,21 +5169,19 @@
 - "a text of 16 #f0f23ad622dd"
 - EnbUiRect(X 835, Y 327, Width 43, Height 43)
 - "a text of 16 #3e57f5cba176"
-- EnbUiRect(X 883, Y 327, Width 43, Height 43)
-- "terminal/go"
-- EnbUiRect(X 869, Y 643, Width 142, Height 27)
 > "chosen"
-  =46
+  =47
   picture 1x1 #6ed280cc99e3 261.444,319.333 359.889x21
   picture 49x19 #097c21a979b0 264,321 49x19
-  =54
-- 86 more #b57402972868
+  =55
+- 92 more #d6a563705167
 == ThingsGoThereAndBack
 --
 > "opened"
   EnbOwnAnalysing 382,231 515.778x382.444
   frame Window 382,231 515.778x382.444 by 0.889
   picture 57x21 #68f24718408c 388,241 57x21
+  picture 15x15 #bb44b3caf9a3 849,243 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 868,240 21x21
   frame Info 390.889,266.556 498x338 by 0.889
   picture 28x17 #5dc0d5ffb8eb 399,273 28x17
@@ -5113,6 +5209,7 @@
   picture 234x27 #a265c398b9d0 643,569 234x27
   picture 59x19 #df3a33da3a16 730,574 59x19
   place -1/0 382,231 515.778x382.444 None
+  place -8/0 846.222,239.889 21.333x21.333 None "Window settings"
   place -2/0 867.556,239.889 21.333x21.333 None "Close"
   place 1/0 402,291 57x57 None
   place 1/131072 821,291 57x57 None
@@ -5126,6 +5223,9 @@
   place 3/6 643,569 234x27 None "Inventory"
 - "mterm/frame"
 - EnbUiRect(X 382, Y 231, Width 515.778, Height 382.444)
+- "?-8"
+- EnbUiRect(X 846.222, Y 239.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 867.556, Y 239.889, Width 21.333, Height 21.333)
 - "Close"
@@ -5159,6 +5259,7 @@
   EnbOwnRefining 311,217 657.778x417.444
   frame Window 311,217 657.778x417.444 by 0.889
   picture 59x21 #0725104e4e01 317,227 59x21
+  picture 15x15 #bb44b3caf9a3 920,229 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 939,226 21x21
   frame Info 319.889,252.556 288x373 by 0.889
   picture 133x17 #5ed47a16ee51 324,259 133x17
@@ -5182,6 +5283,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 1/0 626,277 57x57 None
   place 1/65536 626,363 43x43 None
@@ -5194,6 +5296,9 @@
   place 3/3 791,590 158x27 None "Refine stack"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -5220,7 +5325,7 @@
 - ["mode 4"]
 - []
 > "moved"
-  =6
+  =7
   picture 51x19 #09f064f9d657 326,280 51x19
   picture 1x1 #f8de494d620f 323.444,298.444 268.889x21
   picture 51x19 #ddfc2da8549b 326,301 51x19
@@ -5267,6 +5372,7 @@
   picture 158x27 #3e8b4415d552 791,590 158x27 opacity 0.55
   picture 76x19 #bbe64e797cbe 832,595 76x19
   place -1/0 311,217 657.778x417.444 None
+  place -8/0 917.222,225.889 21.333x21.333 None "Window settings"
   place -2/0 938.556,225.889 21.333x21.333 None "Close"
   place 2/0 323.444,277.444 268.889x21 None "a text of 27 #65c02d55d0ba"
   place 2/1 323.444,298.444 268.889x21 None "a text of 27 #f07baf008d43"
@@ -5298,6 +5404,9 @@
   mouse on 2/2 "a text of 27 #c9fbef4cee11"
 - "mterm/frame"
 - EnbUiRect(X 311, Y 217, Width 657.778, Height 417.444)
+- "?-8"
+- EnbUiRect(X 917.222, Y 225.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 938.556, Y 225.889, Width 21.333, Height 21.333)
 - "Close"
@@ -5343,14 +5452,8 @@
 - "a text of 15 #bc65a379165a"
 - EnbUiRect(X 323.444, Y 550.444, Width 268.889, Height 21)
 - "a text of 27 #6d6197bdcf4b"
-- "a text of 15 #4aafa93d2015"
-- EnbUiRect(X 323.444, Y 571.444, Width 268.889, Height 21)
-- "a text of 27 #c5d3c5106452"
-- "a text of 15 #32731b428455"
-- EnbUiRect(X 323.444, Y 592.444, Width 268.889, Height 21)
-- "a text of 27 #6d88c34dc2c8"
 > "another list"
-  =6
+  =7
   picture 258x19 #76e31cbd8ade 326,280 258x19
   =1
   picture 46x19 #de33dabdf6dd 326,301 46x19
@@ -5378,7 +5481,7 @@
   picture 51x19 #f20917b5485d 326,595 51x19
   =1
   picture 7x176 #63f585a19a33 598,280 7x176
-  =20
+  =21
   place 2/0 323.444,277.444 268.889x21 None "a text of 94 #d300b8447d74"
   place 2/1 323.444,298.444 268.889x21 None "a text of 27 #792daf69545f"
   place 2/2 323.444,319.444 268.889x21 None "a text of 27 #469a6342bda2"
@@ -5399,13 +5502,14 @@
   place -6/0 595,280 13x176 None
   =9
   mouse on 2/2 "a text of 27 #469a6342bda2"
-- 113 more #3d439b0d1850
+- 122 more #07c8908542e7
 == WithoutAChosenOneNothingIsMade
 --
 > "opened"
   EnbOwnMaking 249,181 781.778x506.444
   frame Window 249,181 781.778x506.444 by 0.889
   picture 98x21 #e60eab31a1d5 255,191 98x21
+  picture 15x15 #bb44b3caf9a3 982,193 15x15 opacity 0.45
   picture 21x21 #e0b28907217b 1001,190 21x21
   picture 60x21 #9d06212561d5 258,217 60x21
   picture 45x19 #569a1e203fdb 266,219 45x19
@@ -5436,6 +5540,7 @@
   picture 142x27 #516995736ee3 869,643 142x27 opacity 0.55
   picture 76x19 #2250f2fadce5 902,648 76x19
   place -1/0 249,181 781.778x506.444 None
+  place -8/0 979.222,189.889 21.333x21.333 None "Window settings"
   place -2/0 1000.556,189.889 21.333x21.333 None "Close"
   place 4/3 258,217 60x21 None "Recall recent formula list."
   place 4/0 321,217 64x21 None "Choose the kind of item"
@@ -5450,6 +5555,9 @@
   place 3/6 869,643 142x27 None "Begin manufacturing."
 - "mterm/frame"
 - EnbUiRect(X 249, Y 181, Width 781.778, Height 506.444)
+- "?-8"
+- EnbUiRect(X 979.222, Y 189.889, Width 21.333, Height 21.333)
+- "Window settings"
 - "terminal/exit"
 - EnbUiRect(X 1000.556, Y 189.889, Width 21.333, Height 21.333)
 - "Close"

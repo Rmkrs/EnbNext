@@ -21,6 +21,7 @@ internal sealed unsafe class EnbOwnHowMany(EnbOwnDesk desk, Func<EnbInventoryWin
     private bool _moved;
 
     public override string Name => "HowMany";
+    protected override bool HasSettings => false;
     private EnbQuantityGadget? Theirs => asking() is { TransactionC4: { State00: 1, Quantity08: { Done40: false } bar } } ? bar : null;
     protected override bool Stands => Theirs is not null;
 

@@ -6,19 +6,20 @@ using EnbNext.RetailRender;
 
 namespace EnbNext.Engine;
 
-/// <summary>Not in the original client: the engine beside the action bar: ahead, astern and the warp in the arrangement of the cockpit, with the speed and the word of the warp between them, and the round buttons of the autopilot and of the damage meter.
+/// <summary>Not in the original client: the engine beside the action bar, or between its halves: ahead, astern and the warp in the arrangement of the cockpit, with the speed and the word of the warp between them, and the round buttons of the autopilot and of the damage meter.
 /// The three do what the buttons of the client's cockpit do, which hear each press and release from here; the cockpit itself stays as it is behind them.</summary>
 internal sealed unsafe class EnbOwnEngine(EnbOwnDesk desk, Func<IEnbInterfaceClient?> client, Func<EnbCockpitWindow?> cockpit) : EnbOwnHud(desk)
 {
     internal const int Ahead = 1, Astern = 2, Warp = 3, Autopilot = 4, Meter = 5;
 
-    // The arcs stand further apart than in the cockpit and are wider, so that the speed and the word of the warp have room beside its button.
-    private const double Opening = 8, Stretch = 1.5, Round = 22, Row = 12, TextSize = 11;
+    private const double Opening = EngineOpening, Round = EngineRound, Row = 12, TextSize = 11;
 
     private static readonly byte* s_warpState = EnbInternedText.Intern("PrivateWarpState"u8);
 
     public override string Name => "Engine";
-    protected override EnbUiGroup Part => EnbUiGroup.Engine;
+    // Between the halves of the action bar it is moved and scaled with them.
+    protected override EnbUiGroup Part => IsHalved ? EnbUiGroup.ActionBar : EnbUiGroup.Engine;
+    protected override bool HasPart => !IsHalved;
     protected override int Arrangement => BarArrangement;
 
     /// <summary>The player has the damage meter; it is shown; what the button does.</summary>
@@ -88,20 +89,22 @@ internal sealed unsafe class EnbOwnEngine(EnbOwnDesk desk, Func<IEnbInterfaceCli
     private readonly char[] _text = new char[16];
 
     // It keeps the height it has beside one row, and stands in the middle beside two.
-    private EnbUiRect HubAt(double right, EnbUiRect first, double band, EnbUiRect design)
+    private static EnbUiRect HubAt(double right, double top, double band, EnbUiRect design)
     {
-        double height = Slot + 4 + ExperienceRow, width = Stretch * (height - Opening) * design.Width / Math.Max(1e-6, design.Height);
-        return new(right - width, first.Y + (band - height) / 2, width, height);
+        double width = EngineWide(design);
+        return new(right - width, top + (band - EngineHigh) / 2, width, EngineHigh);
     }
 
-    /// <summary>Where it begins on the screen, wherever the player has moved it, also in a station.</summary>
+    /// <summary>Where it begins on the screen, or the action bar with it, wherever the player has moved it, also in a station.</summary>
     internal double Left
     {
         get
         {
             Measure();
-            double x = SlotAt(0).X - 8 - Round;
-            if (Desk.Models["tsi01a", "WARP"] is { } warp && Desk.Models["tsi01a", "THROTTLE"] is { } ahead && Desk.Models["tsi01a", "REVERSE"] is { } astern) x = HubAt(x - 6, default, 0, ahead.Design.Union(astern.Design).Union(warp.Design)).X;
+            double x = SlotAt(0).X;
+            if (IsHalved) return (HasOneBank ? BankAt(0).X : x) * Zoom;
+            x -= EngineEdge + Round;
+            if (EngineDesign is { } design) x = HubAt(x - EngineGap, 0, 0, design).X;
             return x * Zoom;
         }
     }
@@ -110,12 +113,22 @@ internal sealed unsafe class EnbOwnEngine(EnbOwnDesk desk, Func<IEnbInterfaceCli
     {
         if (!Has(There)) return;
         EnbUiRect first = SlotAt(0), last = SlotAt(11);
-        double band = last.Bottom + 4 + ExperienceRow - first.Y, x = first.X - 8 - Round, top = first.Y + (band - 2 * Round - 4) / 2;
-        Bounds = Up(new(x, top, Round, 2 * Round + 4));
+        double band = last.Bottom + 4 + ExperienceRow - first.Y, x = first.X - EngineEdge - Round, top = first.Y, right = x - EngineGap;
+        var (autopilot, meter) = (new EnbUiRect(x, top + (band - 2 * Round - 4) / 2, Round, Round), new EnbUiRect(x, top + (band - 2 * Round - 4) / 2 + Round + 4, Round, Round));
+        if (IsHalved)
+        {
+            // It ends at the bottom with the slots, over the experience, with a round button on each side.
+            (top, band) = (last.Bottom - EngineHigh, EngineHigh);
+            autopilot = new(SlotAt(InHalf - 1).Right + EngineEdge, top + (band - Round) / 2, Round, Round);
+            meter = autopilot with { X = SlotAt(InHalf).X - EngineEdge - Round };
+            right = meter.X - EngineGap;
+        }
+
+        Bounds = Up(autopilot.Union(meter));
         if (Desk.Models["tsi01a", "WARP"] is { } warp && Desk.Models["tsi01a", "THROTTLE"] is { } ahead && Desk.Models["tsi01a", "REVERSE"] is { } astern)
         {
             var design = ahead.Design.Union(astern.Design).Union(warp.Design);
-            var hub = HubAt(x - 6, first, band, design);
+            var hub = HubAt(right, top, band, design);
             Bounds = Bounds.Union(Up(hub));
             var closed = hub with { Height = hub.Height - Opening };
             var middle = Map(warp.Design, design, closed);
@@ -130,8 +143,8 @@ internal sealed unsafe class EnbOwnEngine(EnbOwnDesk desk, Func<IEnbInterfaceCli
             EnbRgb colour = Has(OutOfOrder) ? new(1, .62f, .2f) : Has(Warps) ? new(.45f, .8f, 1) : Has(CanWarp) ? new(.45f, 1, .45f) : new(.5f, .55f, .6f);
             Say(Has(OutOfOrder) ? "Distress" : "Warp", new(middle.Right + 2, middle.Center.Y - Row / 2, hub.Right - middle.Right - 2, Row), colour, TextSize, 1);
         }
-        if (Has(HasPilot)) PutRound(Autopilot, "A", Has(PilotFlies), Has(PilotFlies | PilotCan), new(x, top, Round, Round));
-        if (Has(MeterThere)) PutRound(Meter, "D", Has(MeterShown), true, new(x, top + Round + 4, Round, Round));
+        if (Has(HasPilot)) PutRound(Autopilot, "A", Has(PilotFlies), Has(PilotFlies | PilotCan), autopilot);
+        if (Has(MeterThere)) PutRound(Meter, "D", Has(MeterShown), true, meter);
     }
 
     private void PutButton(int part, string dark, string light, bool on, bool can, EnbUiRect r)

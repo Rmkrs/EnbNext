@@ -456,6 +456,198 @@ public sealed unsafe class NextStationWalkTests(Xunit.Abstractions.ITestOutputHe
         Assert.False(mouse.Hidden24);
     });
 
+    /// <summary>The cursor is away as long as a button turns the view, in whatever order the two go down and up, also while he walks with the keys: a door, a person and a terminal that come under its place do not show it again, and say nothing. Before and behind it they do as always.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public void TheCursorStaysAwayWhileTheMouseTurnsTheView() => Station((rig, client, play) =>
+    {
+        play.Take(new EnbQualityOfLifeOptions(StationFreeMovement: true));
+        Go(rig, client, play, 1);
+        var room = client.Room;
+        var person = room.PlayerCC!.Person04!;
+        var mouse = (EnbInterfaceMouse)client.Mouse!;
+        person.F2F5 = 1;
+        EnbUiButtonGadget[] near = [room.Doors118.First(d => d is not null)!, room.People13C.First(p => p?.Person04 is not null)!.Gadget14!, room.TerminalsF8.First(t => t is not null)!];
+        foreach (var gadget in near)
+        {
+            // He stands beside it, and it comes under the mouse in each frame.
+            void Frame(bool there = true)
+            {
+                var what = gadget == near[1] ? room.People13C.First(p => p?.Person04 is not null)!.Person04! : gadget.Object30!;
+                what.ValidateTransform();
+                person.SetPosition(new(what.Transform.M14, what.Transform.M24, what.Transform.M34));
+                foreach (var one in near) one.Flags2C &= ~0x14u;
+                if (there) gadget.Flags2C |= 0x14;
+                room.Steer();
+                room.StepNearnessNow();
+            }
+
+            void Left(bool down)
+            {
+                if (down) _held.Down.Add(1);
+                else _held.Down.Remove(1);
+                if (down) room.FloorB8!.WasPressed = true;
+            }
+
+            void Right(bool down)
+            {
+                if (down) _held.Down.Add(2);
+                else _held.Down.Remove(2);
+                room.Key21A = down;
+            }
+
+            int which = Array.IndexOf(near, gadget);
+            void Away(string when)
+            {
+                foreach (bool there in new[] { true, false, true })
+                {
+                    Frame(there);
+                    Assert.True(mouse.Hidden24 && mouse.Sprite04 is null, $"{which}: {when}");
+                    Assert.True(client.View.MouseText1B8!.IsHidden(), $"{which}: {when}, its text");
+                }
+            }
+
+            void There(int picture)
+            {
+                Frame();
+                Frame();
+                Assert.Equal((which, false, picture), (which, mouse.Hidden24, mouse.Picture0C));
+                Assert.NotNull(mouse.Sprite04);
+            }
+
+            int shown = gadget == near[0] ? 7 : gadget == near[1] ? 5 : 6;
+            There(shown);
+            Left(true);
+            Away("the left one");
+            room.Key214 = true;
+            Away("the left one, ahead");
+            room.Key214 = false;
+            room.Key216 = true;
+            Away("the left one, aside");
+            room.Key216 = false;
+            Right(true);
+            Away("the right one too");
+            Left(false);
+            Away("the right one alone");
+            Left(true);
+            Away("the left one again");
+            Right(false);
+            Away("the left one alone");
+            Left(false);
+            There(shown);
+            Right(true);
+            Away("the right one");
+            Right(false);
+            There(shown);
+        }
+    });
+
+    /// <summary>W, A, S and D walk and step aside while the option and the one above it are on, whatever else has the letter; the player's own keys go on beside them. Without it the letters are the player's keys.</summary>
+    [InstalledRetailTheory(windowsOnly: true)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void TheLettersWalk(bool free, bool letters) => Station((rig, client, play) =>
+    {
+        play.Take(new EnbQualityOfLifeOptions(StationFreeMovement: free, StationLetterKeys: letters));
+        Go(rig, client, play, 1);
+        var room = client.Room;
+        var person = room.PlayerCC!.Person04!;
+        person.F2F5 = 1;
+        void Key(int key, bool down, int held = 0)
+        {
+            var e = new EnbInputEvent { Key = (ushort)key, Flags = (ushort)(held | (down ? 0 : 0x1000)) };
+            client.HandleEvent(ref e);
+        }
+
+        // The way he goes against where the camera looks: ahead is 0, to the left a quarter turn; null: he stands.
+        int? Goes()
+        {
+            Step(rig, client, play, 1);
+            if ((person.F2F8 & 0xF) == 0) return null;
+            var from = (person.F330[3], person.F330[7]);
+            Step(rig, client, play, 40);
+            (person.F330[3], person.F330[7]) = from; // no wall and no door comes into it
+            return (int)MathF.Round(MathF.IEEERemainder(person.F310, MathF.Tau) * -180f / MathF.PI) + ((person.F2F8 & 2) != 0 ? 180 : 0);
+        }
+
+        bool on = free && letters;
+        Assert.Null(Goes());
+        foreach (var (key, course) in new[] { ('W', 0), ('S', 180), ('A', 90), ('D', -90) })
+        {
+            person.F310 = 0f;
+            Key(key, true);
+            Assert.Equal(key == 'A' && !on, room.Key214);       // "Begin moving forward", as the installed keys have it
+            int? goes = Goes();
+            Assert.True(goes == (on ? course : key == 'A' ? 0 : null), $"{key}: {goes}");
+            Key(key, false);
+            Assert.False(room.Key214);
+            Assert.Null(Goes());
+        }
+
+        if (!on) return;
+        // Two of them at once, and one beside a key of the player's.
+        person.F310 = 0f;
+        Key('W', true);
+        Key('D', true);
+        Assert.Equal(-45, Goes());
+        Key('W', false);
+        Key(0x25, true);     // the arrow to the left
+        Assert.True(room.Key216);
+        Assert.Null(Goes());
+        Key('D', false);
+        person.F310 = 0f;
+        Assert.Equal(90, Goes());
+        Key(0x25, false);
+        Key('Z', true);
+        person.F310 = 0f;
+        Assert.Equal(180, Goes());
+        Key('Z', false);
+
+        // With Shift, Ctrl or Alt they are not meant; who lets that go first, or takes it later, is not left walking.
+        foreach (int held in new[] { 0x100, 0x200, 0x400 })
+        {
+            Key('W', true, held);
+            Assert.Null(Goes());
+            Key('W', true);
+            Assert.NotNull(Goes());
+            Key('W', false, held);
+            Assert.Null(Goes());
+        }
+
+        // Nobody walks while he types or while a window is open, and nobody goes on walking behind it by himself.
+        Key('W', true);
+        room.Byte1FE = true;
+        Step(rig, client, play, 1);
+        room.Byte1FE = false;
+        Assert.Null(Goes());
+        room.Byte1FD = true;
+        Key('W', true);
+        room.Byte1FD = false;
+        Assert.Null(Goes());
+
+        // Through a door he goes on with what he holds, until he lets it go.
+        int next = Enumerable.Range(2, 2).First(i => room.FindWayTo(i) is not null);
+        var way = room.FindWayTo(next)!.Value;
+        Key('W', true);
+        (person.F330[3], person.F330[7]) = (way.X, way.Y);
+        for (int i = 0; i < 400 && (client.Room == room || client.Room.PlayerCC!.Person04!.Way318.Count != 0); i++) Step(rig, client, play, 1);
+        room = client.Room;
+        person = room.PlayerCC!.Person04!;
+        Assert.Equal(next, room.RoomAC);
+        Step(rig, client, play, 1);
+        Assert.Equal(1, person.F2F8 & 0xF);
+        Key('W', false);
+        Assert.Null(Goes());
+
+        // The option goes off while one is held.
+        Key('W', true);
+        Assert.NotNull(Goes());
+        play.Take(new EnbQualityOfLifeOptions(StationFreeMovement: true, StationLetterKeys: false));
+        Assert.Null(Goes());
+        play.Take(new EnbQualityOfLifeOptions(StationFreeMovement: true));
+        Assert.Null(Goes());
+    });
+
     /// <summary>A left button that goes down on the floor of the room comes to it through the input of the client.</summary>
     [InstalledRetailFact(windowsOnly: true)]
     public void TheFloorHearsTheButton() => Station((rig, client, play) =>

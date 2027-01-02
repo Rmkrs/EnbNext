@@ -217,7 +217,7 @@ public abstract unsafe class EnbSlotWindow : EnbInterfaceWindow, IEnbSlotWindow,
     }
 
     /// <summary>What is in the slots can be dragged now, for Next's own windows.</summary>
-    internal bool IsDragged => (FlagsB8 & Drags) != 0;
+    internal virtual bool IsDragged => (FlagsB8 & Drags) != 0;
 
     /// <summary>005D0A20(on) (RET 4; decompile; it lies with the hold): a press chooses the slot.</summary>
     public void SetChooses(bool on) => FlagsB8 = (byte)(on ? FlagsB8 | Chooses : FlagsB8 & ~Chooses);

@@ -1,3 +1,4 @@
+using EnbNext.Net7.Retail;
 using EnbNext.App;
 using EnbNext.Engine;
 using EnbNext.Presentation;
@@ -27,6 +28,174 @@ public sealed class EnbHostFocusTests : IDisposable
             return false;
         }
     }
+
+    /// <summary>A small picture shows no interface in space when the player wants that. A question and a hit on the hull bring it back: the one for as long as it waits, the other for a while. The large one has its interface at once; what he hid himself stays hidden.</summary>
+    [InstalledRetailFact(windowsOnly: true)]
+    public unsafe void ASmallPictureHidesItsInterface() => EnbHostLoopTests.Alone(server =>
+    {
+        using var client = new Whole(_root, server);
+        var session = EnbOwnThingsTests.Enters(client);
+        session.SetMode(0);
+        var own = client.Own;
+        own.Options.Keep(own.Options.Kept with { Multibox = own.Options.Kept.Multibox with { Enabled = true } });
+        client.Until(() => own.Box!.Bus is not null, "the way to the others");
+        var id = Guid.NewGuid();
+        var other = new MultiboxPeer(own.Others, new(id, "Sunrise", Guid.Empty, 1, "Another", 0, null, false, false, [], "", null, false));
+        try
+        {
+            client.Until(() => own.Focus!.Bus!.Peers.Length == 1, "the other one");
+            var hidden = own.Things!.Hidden;
+            long now = 100_000;
+            hidden.Clock = () => now;
+            void Turns()
+            {
+                for (int i = 0; i < 4; i++) Assert.True(client.Host.Turn());
+            }
+
+            void Small(bool hides)
+            {
+                other.PublishFocus(new(DateTime.UtcNow.Ticks, true, id, 0, 0, 2560, 1400, 24, hides));
+                _ = other.AnnounceAsync();
+                client.Until(() => own.Focus!.IsThumbnail && own.Focus.HidesInterface == hides, "the small picture");
+                Turns();
+            }
+
+            void Large()
+            {
+                client.Surface.Events.Enqueue(Mouse(SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN));
+                client.Until(() => !own.Focus!.IsThumbnail, "the large one");
+                Turns();
+            }
+
+            Small(false);
+            Assert.False(hidden.IsHidden);
+            Small(true);
+            Assert.True(hidden.IsHidden);
+
+            session.ShownQuestion!.Ask("YES_NO"u8, false, "Well?"u8, 0x140, true, false);
+            Turns();
+            Assert.False(hidden.IsHidden);
+            now += 10 * EnbNextHiddenInterface.Stays;
+            Turns();
+            Assert.False(hidden.IsHidden);
+            session.ShownQuestion.Close();
+            Turns();
+            Assert.False(hidden.IsHidden);
+            now += EnbNextHiddenInterface.Stays;
+            Turns();
+            Assert.True(hidden.IsHidden);
+
+            var ship = (EnbShipAuxData*)session.GetPlayerObject()!.AuxDataTree;
+            Assert.True(ship != null);
+            EnbItemsTestWorld.Set(&ship->HullPoints, 100f);
+            Turns();
+            Assert.True(hidden.IsHidden);
+            EnbItemsTestWorld.Set(&ship->HullPoints, 90f);
+            Turns();
+            Assert.False(hidden.IsHidden);
+            now += EnbNextHiddenInterface.Stays;
+            Turns();
+            Assert.True(hidden.IsHidden);
+
+            // A private message to him, and none that he wrote or that went to a channel.
+            var panel = (EnbChatPanel)session.ChatPanel!;
+            void Hears(string name)
+            {
+                fixed (byte* text = System.Text.Encoding.ASCII.GetBytes(name + "\0")) panel.HeardFrom(text);
+                Turns();
+            }
+
+            Hears("Megan");
+            Assert.False(hidden.IsHidden);
+            now += EnbNextHiddenInterface.Stays - 1;
+            Turns();
+            Assert.False(hidden.IsHidden);
+            Hears("Megan"); // once more, and the time begins again
+            now += EnbNextHiddenInterface.Stays - 1;
+            Turns();
+            Assert.False(hidden.IsHidden);
+            now++;
+            Turns();
+            Assert.True(hidden.IsHidden);
+            var looks = EnbClientAvatarData.CreateDefault(0, 0, 0);
+            "Jenna\0"u8.CopyTo(looks.Bytes.AsSpan(0xD4));
+            "Star\0"u8.CopyTo(looks.Bytes.AsSpan(0xE8));
+            session.Avatars.Set(session.PlayerObjectId, new EnbClientAvatarObject(looks, 0, 1, null) { F221 = 1 });
+            foreach (string name in new[] { "Jenna", "Jenna Star" })
+            {
+                Hears(name);
+                Assert.True(hidden.IsHidden);
+            }
+
+            Hears("Jen");
+            Assert.False(hidden.IsHidden);
+            now += EnbNextHiddenInterface.Stays;
+            Turns();
+            Assert.True(hidden.IsHidden);
+
+            fixed (byte* line = "[Group] Megan: hello\0"u8) ((EnbNext.Engine.Packets.IEnbPacketSClient)session).AddChatMessage(4, line, false);
+            Turns();
+            Assert.True(hidden.IsHidden);
+
+            // The hold of a wreck and the mining window of the original look, and a question that only lights the button of the chat.
+            var cockpit = (EnbCockpitWindow)session.MainView1354!.Interface1D0!;
+            void Shows(string what)
+            {
+                Turns();
+                Assert.False(hidden.IsHidden, what);
+                now += EnbNextHiddenInterface.Stays;
+                Turns();
+                Assert.True(hidden.IsHidden, what);
+            }
+
+            foreach (bool mined in new[] { false, true })
+            {
+                var thing = EnbClientGameObject.Create(session, (byte)(mined ? 0x26 : 0x19), mined ? 51u : 50u);
+                session.AddGameObject(thing);
+                cockpit.ScannerD4!.SetTarget(thing);
+                Turns();
+                Assert.True(hidden.IsHidden);
+                if (mined) cockpit.ShowHarvest(true);
+                else cockpit.AllowLoot(thing);
+                Shows(mined ? "mined" : "the wreck");
+                if (mined) cockpit.ShowHarvest(false);
+                else cockpit.LootTarget();
+                Turns();
+                Assert.True(hidden.IsHidden);
+            }
+
+            foreach (uint number in new[] { 5u, 6u })
+            {
+                fixed (byte* text = "Well?\0"u8) session.OfferAction(text, number, 1);
+                Shows("question " + number);
+                Assert.True(panel.IsAsking264);
+            }
+
+            Large();
+            Assert.False(hidden.IsHidden);
+
+            // With the key it is hidden until he brings it back, as the large one too.
+            hidden.Toggle();
+            Small(true);
+            Assert.True(hidden.IsHidden);
+            Large();
+            Assert.True(hidden.IsHidden);
+            hidden.Toggle();
+            Turns();
+            Assert.False(hidden.IsHidden);
+            Small(true);
+            Assert.True(hidden.IsHidden);
+            own.Focus!.Set(false);
+            Turns();
+            Assert.False(hidden.IsHidden);
+            Assert.Empty(client.Told);
+            client.Host.End();
+        }
+        finally
+        {
+            other.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(30));
+        }
+    });
 
     private static SDL_Event Mouse(SDL_EventType type)
     {
